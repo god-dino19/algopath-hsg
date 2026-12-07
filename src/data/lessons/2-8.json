@@ -1,0 +1,106 @@
+{
+  "id": "2-8",
+  "title": "Thuật toán Tham lam (Greedy) & Chứng minh bằng phép hoán đổi (Exchange Argument)",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": null,
+  "analogy": "Thuật toán Tham lam giống như khi bạn đi siêu thị chỉ có 1 phút để vơ đồ vào giỏ có giới hạn cân nặng: bạn luôn chọn món đồ có vẻ 'hời' nhất ngay trước mắt mà không cần tính toán các bước sau. Tuy nhiên, tham lam chỉ đúng nếu bạn chứng minh được rằng việc 'chọn hời trước mắt' không làm hỏng kết quả cuối cùng!",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Thuật toán Tham lam (Greedy)** xây dựng lời giải từng bước một: tại mỗi bước, ta luôn đưa ra **lựa chọn tối ưu cục bộ** (tốt nhất ở thời điểm hiện tại) với kỳ vọng sẽ dẫn đến **tối ưu toàn cục**. Điểm hấp dẫn nhất của Tham lam là code cực kỳ ngắn gọn (thường chỉ cần `sort` theo một tiêu chí thông minh rồi duyệt 1 vòng `for` trong $O(N \\log N)$).\n\n**Các mô hình Tham lam kinh điển:**\n1. **Lập lịch (Interval Scheduling):** Chọn nhiều cuộc họp không giao nhau nhất $\\implies$ Luôn sắp xếp theo **thời điểm kết thúc tăng dần**.\n2. **Ghép cặp tối ưu:** Ghép $N$ nam với $N$ nữ sao cho độ lệch nhỏ nhất $\\implies$ Sắp xếp cả hai mảng tăng dần rồi ghép đôi tương ứng.\n3. **Tối ưu thứ tự thực hiện công việc:** Có $N$ việc, mỗi việc có thời gian $t_i$ và trọng số phạt $w_i$ $\\implies$ Dùng phép hoán đổi để tìm công thức sắp xếp.\n\n### 2. Cú pháp / Cơ chế hoạt động (Chứng minh bằng Exchange Argument)\nTham lam là con dao hai lưỡi: rất dễ nghĩ ra ý tưởng nhưng cũng rất dễ **ngộ nhận (WA)**. Công cụ mạnh nhất để kiểm chứng xem ý tưởng tham lam có đúng không là **Phép hoán đổi (Exchange Argument)**:\n- Giả sử có 2 phần tử $A$ và $B$ đứng cạnh nhau trong một phương án tối ưu.\n- Ta tính chi phí (hoặc lợi ích) nếu xếp **$A$ đứng trước $B$**, so sánh với trường hợp hoán đổi **$B$ đứng trước $A$**.\n- Rút gọn bất đẳng thức để tìm ra tiêu chí so sánh chuẩn xác cho hàm `cmp(A, B)` trong `std::sort`.\n\n**Ví dụ kinh điển:** Bạn cần làm $N$ bài tập, bài $i$ mất thời gian $t_i$ và có hệ số phạt $w_i$ cho mỗi phút chờ đến lúc làm xong. Nếu xếp $A$ trước $B$, tổng phạt của 2 bài này là $w_A \\cdot t_A + w_B \\cdot (t_A + t_B)$. Nếu xếp $B$ trước $A$, tổng phạt là $w_B \\cdot t_B + w_A \\cdot (t_B + t_A)$. Để $A$ trước $B$ tốt hơn, ta cần $w_B \\cdot t_A < w_A \\cdot t_B$. Đây chính là biểu thức viết thẳng vào hàm `cmp` (nhân chéo để tránh sai số chia số thực!).\n\n**Độ phức tạp:** Thường là $O(N \\log N)$ cho bước sắp xếp + $O(N)$ cho bước duyệt tham lam. Bộ nhớ $O(N)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Ngộ nhận tiêu chí sắp xếp:** Trong bài toán Lập lịch chọn nhiều cuộc họp nhất, nhiều học sinh chọn theo *\"thời điểm bắt đầu sớm nhất\"* hoặc *\"thời lượng ngắn nhất\"* — cả hai đều **SAI**! Phải chọn *\"thời điểm kết thúc sớm nhất\"* để nhường lại nhiều thời gian nhất cho các cuộc họp sau.\n- **Bẫy 2 — Chia số thực trong `cmp`:** Khi so sánh tỉ lệ $w_A / t_A > w_B / t_B$, tuyệt đối không chia kiểu `double` vì dễ gặp sai số. Hãy quy đồng nhân chéo: `1LL * a.w * b.t > 1LL * b.w * a.t` (nhớ ép kiểu `1LL` chống tràn `int`).\n- **Bẫy 3 — Không kiểm tra phản ví dụ (Counter-example):** Trước khi code tham lam trong phòng thi, hãy luôn dành 2 phút tự vẽ 1-2 test nhỏ cố tình phá vỡ ý tưởng của mình (ví dụ bài toán Đổi tiền với mệnh giá $\\{1, 3, 4\\}$ đổi $6$ đồng: tham lam chọn $4+1+1$ mất 3 tờ, nhưng tối ưu là $3+3$ chỉ mất 2 tờ $\\implies$ phải dùng Quy hoạch động!).",
+  "mermaidCode": "flowchart TD\n    A[Đọc bài toán tối ưu] --> B[Đề xuất tiêu chí chọn Tham lam]\n    B --> C[Thử tìm phản ví dụ nhỏ]\n    C -->|Tìm thấy phản ví dụ| D[Ý tưởng Tham lam SAI -> Đổi tiêu chí hoặc dùng QHĐ]\n    C -->|Không tìm thấy| E[Chứng minh bằng Exchange Argument]\n    E --> F[Rút ra công thức so sánh nhân chéo cho hàm cmp]\n    F --> G[Sắp xếp mảng O N log N]\n    G --> H[Duyệt 1 vòng for chọn nghiệm tối ưu O N]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Movie {\n    int start, end;\n};\n\n// Sắp xếp theo thời điểm kết thúc tăng dần\nbool cmp(const Movie &a, const Movie &b) {\n    if (a.end != b.end) return a.end < b.end;\n    return a.start < b.start;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    vector<Movie> movies = {{3, 5}, {4, 9}, {5, 8}, {1, 4}, {8, 10}};\n    sort(movies.begin(), movies.end(), cmp);\n\n    int count = 0;\n    int lastEnd = -1; // Thời điểm kết thúc của bộ phim vừa xem xong\n\n    for (auto &m : movies) {\n        if (m.start >= lastEnd) { // Phim này bắt đầu sau khi phim trước kết thúc\n            count++;\n            lastEnd = m.end;\n        }\n    }\n\n    cout << \"So bo phim xem duoc nhieu nhat: \" << count << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Sau khi sort",
+        "variables": "[(1,4), (3,5), (5,8), (4,9), (8,10)], lastEnd = -1, count = 0",
+        "note": "Sắp xếp các phim theo thời điểm kết thúc tăng dần."
+      },
+      {
+        "step": "Xét (1, 4)",
+        "variables": "start = 1 >= -1 -> Chọn! count = 1, lastEnd = 4",
+        "note": "Chọn phim đầu tiên kết thúc sớm nhất tại 4."
+      },
+      {
+        "step": "Xét (3, 5)",
+        "variables": "start = 3 < lastEnd (4) -> Bỏ qua",
+        "note": "Bị trùng lịch với phim (1, 4)."
+      },
+      {
+        "step": "Xét (5, 8)",
+        "variables": "start = 5 >= 4 -> Chọn! count = 2, lastEnd = 8",
+        "note": "Hợp lệ, cập nhật lastEnd = 8."
+      },
+      {
+        "step": "Xét (4, 9) và (8, 10)",
+        "variables": "(4,9) bỏ qua; (8,10) chọn -> count = 3, lastEnd = 10",
+        "note": "Kết thúc, xem được tối đa 3 bộ phim."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code trâu: Thử mọi tập con 2^N bộ phim kiểm tra không giao nhau -> O(2^N * N)\n// Với N = 100 đã hoàn toàn bất khả thi (2^100 > 10^30)\nint best = 0;\nfor (int mask = 0; mask < (1 << n); mask++) {\n    // Kiểm tra các phim trong mask có giao nhau không...\n}",
+    "optimalCode": "// Code tối ưu: Tham lam kết hợp sort -> O(N log N)\nsort(movies.begin(), movies.end(), cmp);\nint count = 0, lastEnd = -1;\nfor (auto &m : movies) {\n    if (m.start >= lastEnd) { count++; lastEnd = m.end; }\n}",
+    "explanation": "Code vét cạn thử mọi tổ hợp có độ phức tạp hàm mũ O(2^N), chỉ chạy được với N <= 20. Thuật toán Tham lam sắp xếp theo thời điểm kết thúc giảm độ phức tạp xuống O(N log N), xử lý mượt N = 2 * 10^5 trong chưa đầy 0.05 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Có $N$ bộ phim, phim thứ $i$ chiếu từ $a_i$ đến $b_i$. Bạn muốn xem nhiều phim trọn vẹn nhất có thể (có thể xem liên tiếp nếu $a_j \\ge b_i$). Tìm số phim tối đa.\n\n**Ví dụ 2 (Mức đề HSG - File `TASKS.INP` / `TASKS.OUT`):** Bạn có $N$ công việc ($N \\le 2 \\cdot 10^5$). Công việc $i$ mất thời gian $a_i$ và có hạn chót $d_i$ ($1 \\le a_i, d_i \\le 10^6$). Nếu bạn hoàn thành công việc $i$ tại thời điểm $f_i$, điểm thưởng nhận được là $d_i - f_i$ (có thể âm). Tìm tổng điểm thưởng lớn nhất có thể đạt được.\n- **Input mẫu:**\n```\n3\n6 10\n8 15\n5 12\n```\n- **Output mẫu:**\n```\n2\n```",
+    "analysis": "- **Ví dụ 1:** Chính là bài toán Lập lịch kinh điển ở phần Code mẫu (sort theo `end` tăng dần).\n- **Ví dụ 2 (Chứng minh bằng Exchange Argument):**\n  1. Tổng điểm thưởng là $\\sum (d_i - f_i) = \\sum d_i - \\sum f_i$. Vì $\\sum d_i$ là hằng số không đổi, nên muốn tổng điểm lớn nhất, ta phải làm cho tổng thời điểm hoàn thành $\\sum f_i$ **nhỏ nhất**!\n  2. Xét 2 công việc $A$ và $B$ kề nhau: nếu làm $A$ trước $B$, đóng góp vào $\\sum f_i$ là $a_A + (a_A + a_B) = 2a_A + a_B$. Nếu làm $B$ trước $A$, đóng góp là $2a_B + a_A$. Để $A$ trước $B$ tốt hơn, ta cần $a_A < a_B$.\n  3. **Kết luận bất ngờ:** Hạn chót $d_i$ không hề ảnh hưởng đến thứ tự làm! Ta chỉ cần sắp xếp các công việc theo **thời gian làm $a_i$ tăng dần** rồi thực hiện lần lượt.\n  4. **Bẫy `long long`:** Thời điểm hoàn thành $f_i$ có thể lên tới $N \\cdot a_i = 2 \\cdot 10^{11}$, tổng điểm có thể lên tới $10^{16}$, bắt buộc dùng `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Task {\n    long long duration, deadline;\n};\n\nbool cmp(const Task &a, const Task &b) {\n    return a.duration < b.duration;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"TASKS.INP\", \"r\")) {\n        freopen(\"TASKS.INP\", \"r\", stdin);\n        freopen(\"TASKS.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    cin >> n;\n    vector<Task> tasks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> tasks[i].duration >> tasks[i].deadline;\n    }\n\n    sort(tasks.begin(), tasks.end(), cmp);\n\n    long long currentTime = 0, totalReward = 0;\n    for (int i = 0; i < n; i++) {\n        currentTime += tasks[i].duration;\n        totalReward += (tasks[i].deadline - currentTime);\n    }\n\n    cout << totalReward << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong bài toán chọn nhiều cuộc họp không giao nhau nhất, tiêu chí sắp xếp nào sau đây luôn cho ra đáp án đúng?",
+      "options": [
+        "A. Thời điểm bắt đầu tăng dần",
+        "B. Thời lượng cuộc họp (end - start) tăng dần",
+        "C. Thời điểm kết thúc tăng dần",
+        "D. Thời điểm bắt đầu giảm dần"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chọn cuộc họp kết thúc sớm nhất luôn để lại khoảng thời gian trống phía sau lớn nhất cho các cuộc họp tiếp theo. Các tiêu chí A, B, D đều dễ dàng tìm ra phản ví dụ sai."
+    },
+    {
+      "question": "Trong hàm so sánh `cmp(a, b)` của `std::sort`, ta cần sắp xếp giảm dần theo tỉ số `a.w / a.t`. Cách viết nào sau đây chuẩn xác và an toàn nhất?",
+      "options": [
+        "A. return a.w / a.t > b.w / b.t;",
+        "B. return (double)a.w / a.t >= (double)b.w / b.t;",
+        "C. return 1LL * a.w * b.t > 1LL * b.w * a.t;",
+        "D. return a.w * b.t > b.w * a.t;"
+      ],
+      "correctIndex": 2,
+      "explanation": "Đáp án A bị chia nguyên làm mất phần thập phân. Đáp án B dùng `>=` vi phạm quy tắc strict weak ordering của `std::sort` (gây Runtime Error). Đáp án D dễ tràn `int`. Đáp án C nhân chéo có ép kiểu `1LL` là chuẩn nhất."
+    },
+    {
+      "question": "Cho hệ tiền tệ có các mệnh giá `{1, 3, 4}`. Cần đổi số tiền `S = 6` dùng ít tờ tiền nhất. Nếu dùng Tham lam (luôn chọn tờ lớn nhất có thể), kết quả sẽ là bao nhiêu tờ và đúng hay sai?",
+      "options": [
+        "A. 2 tờ - Đúng",
+        "B. 3 tờ (4 + 1 + 1) - Sai, vì đáp án tối ưu là 2 tờ (3 + 3)",
+        "C. 3 tờ (4 + 1 + 1) - Đúng",
+        "D. 6 tờ - Sai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đây là ví dụ kinh điển cho thấy bài toán Đổi tiền tổng quát KHÔNG thể giải bằng Tham lam mà phải dùng Quy hoạch động."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Movie Festival (Lập lịch kinh điển)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1629"
+    },
+    {
+      "title": "Tasks and Deadlines (Exchange Argument)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1630"
+    },
+    {
+      "title": "Stick Lengths (Tham lam trung vị)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1074"
+    },
+    {
+      "title": "Chuyên đề Thuật toán Tham lam",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/20"
+    }
+  ]
+}

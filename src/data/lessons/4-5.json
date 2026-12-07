@@ -1,0 +1,96 @@
+{
+  "id": "4-5",
+  "title": "Quy hoạch động Chữ số (Digit DP) & Tối ưu hóa QHĐ (Deque, Chia để trị, Bao lồi CHT)",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Digit DP giống như cách bạn đếm số lượng biển số xe đẹp từ 00000 đến 99999 bằng cách điền từng chữ số từ trái sang phải, chỉ cần nhớ xem mình có đang 'chạm trần' giới hạn trên hay không. Còn Tối ưu hóa QHĐ (CHT, Chia để trị) giống như việc bạn vứt bỏ hết các tuyến đường chắc chắn chậm hơn để chỉ giữ lại vài 'ứng viên vô địch' trên bao lồi, giúp tính toán nhanh gấp nghìn lần.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nỞ cấp độ Quốc gia (VOI), các bài toán Quy hoạch động thường có 2 thách thức cực lớn: (1) Miền giá trị lên tới $10^{18}$ hoặc $10^{1000}$ yêu cầu đếm số thỏa mãn tính chất về chữ số (**Digit DP**), và (2) Công thức QHĐ có độ phức tạp $O(N^2)$ hoặc $O(K \\cdot N^2)$ với $N \\le 10^5$ gây TLE, đòi hỏi phải dùng các kỹ thuật **Tối ưu hóa QHĐ** để hạ xuống $O(N)$ hoặc $O(N \\log N)$.\n\n- **Digit DP:** Dùng khi đề bài yêu cầu đếm số lượng số nguyên trong đoạn $[L, R]$ ($L, R \\le 10^{18}$) thỏa mãn điều kiện về chữ số (tổng chữ số bằng $S$, không có 2 chữ số kề nhau giống nhau, chia hết cho $K$...). Ta chuyển về tính `solve(R) - solve(L - 1)`.\n- **Tối ưu bằng Deque (Sliding Window DP):** Dùng khi $dp[i] = \\min_{i - K \\le j < i} (dp[j] + C(j)) + A(i)$.\n- **Tối ưu Chia để trị (Divide & Conquer DP):** Dùng khi $dp[k][i] = \\min_{j < i} (dp[k-1][j] + cost(j+1, i))$ và vị trí tối ưu $opt(k, i)$ có **tính đơn điệu** ($opt(k, i) \\le opt(k, i+1)$). Hạ từ $O(K N^2)$ xuống $O(K N \\log N)$.\n- **Kỹ thuật Bao lồi (Convex Hull Trick - CHT):** Dùng khi công thức chuyển có dạng tích chéo tuyến tính: $dp[i] = \\min_{j < i} (a_j \\cdot x_i + b_j) + c_i$. Mỗi trạng thái $j$ tương ứng với một đường thẳng $y = a_j x + b_j$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Digit DP (Đệ quy có nhớ — Memoization):**\nTa biểu diễn số $R$ thành xâu chữ số `S` độ dài $D$. Hàm đệ quy có các trạng thái cốt lõi:\n`long long dp(int pos, bool tight, bool leadingZero, int state)`\n- `pos`: Vị trí chữ số đang điền (từ `0` đến `D - 1`).\n- `tight`: Cờ đánh dấu các chữ số trước đó có đang bằng đúng tiền tố của $R$ hay không. Nếu `tight == true`, chữ số tiếp theo chỉ được chạy từ `0` đến `S[pos] - '0'`; ngược lại được chạy tự do từ `0` đến `9`.\n- `leadingZero`: Cờ đánh dấu các chữ số trước đó có toàn là `0` hay không (rất quan trọng nếu điều kiện cấm số 0 ở đầu hoặc cấm 2 số giống nhau kề nhau).\n- **Lưu ý nhớ (Memoization):** Chỉ lưu vào bảng `memo[pos][state]` khi `!tight && !leadingZero` để có thể tái sử dụng bảng `memo` cho nhiều bộ test mà không cần `memset` lại!\n- **Độ phức tạp:** $O(D \\times \\text{States} \\times 10)$, với $D \\le 19$ chạy tức thì.\n\n**b) Convex Hull Trick (CHT) với hệ số góc đơn điệu:**\nNếu $a_j$ giảm dần (tìm Min) và $x_i$ tăng dần, ta dùng một `deque` lưu các đường thẳng tạo nên bao lồi dưới:\n- Khi thêm đường thẳng $L_3$ vào cuối `deque` (sau $L_1, L_2$): Nếu giao điểm $X(L_1, L_3) \\le X(L_1, L_2)$ thì $L_2$ không bao giờ là tối ưu $\\implies$ `pop_back()`.\n- Khi truy vấn tại $x_i$: Chừng nào đường thẳng thứ 2 ở đầu `deque` cho giá trị nhỏ hơn hoặc bằng đường thẳng thứ 1 tại $x_i$, ta `pop_front()`.\n- **Độ phức tạp:** Mỗi đường thẳng vào và ra khỏi `deque` đúng 1 lần $\\implies$ **$O(N)$** thời gian và **$O(N)$** bộ nhớ!\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Lỗi `leadingZero` trong Digit DP:** Khi đếm số không có 2 chữ số kề nhau giống nhau, số `00052` thực chất là `52` (hợp lệ). Nếu không có biến `leadingZero`, chữ số `0` thứ hai sẽ bị coi là trùng với chữ số `0` thứ nhất và bị loại sai!\n- **Bẫy 2 — Tràn số `long long` trong CHT:** Khi kiểm tra điều kiện bỏ đường thẳng $L_2$ bằng nhân chéo: $(b_3 - b_1)(a_1 - a_2) \\le (b_2 - b_1)(a_1 - a_3)$, nếu $b_j \\approx 10^{18}$ và $a_j \\approx 10^6$, phép nhân sẽ đạt $10^{24}$ gây tràn `long long`! **Quy tắc vàng:** Bắt buộc ép kiểu `__int128_t` (hoặc dùng `long double` cẩn thận) khi nhân chéo trong CHT.\n- **Bẫy 3 — Không kiểm tra tính đơn điệu trước khi dùng D&C DP / CHT:** Nếu hệ số góc $a_j$ hoặc truy vấn $x_i$ không đơn điệu, `deque` CHT sẽ sai hoàn toàn — lúc đó phải dùng **Li Chao Tree** hoặc `std::multiset` (LineContainer) trong $O(N \\log N)$.",
+  "mermaidCode": "mindmap\n  root((Digit DP và Tối ưu QHĐ))\n    Digit DP\n      Trạng thái pos và tight\n      Cờ leadingZero tránh lỗi số 0 đầu\n      Tính f R trừ f L trừ 1\n    Tối ưu Deque\n      Cửa sổ trượt độ dài K\n      Hạ O N K xuống O N\n    Chia để trị DP\n      Điều kiện opt k i đơn điệu\n      Hạ O K N bình xuống O K N log N\n    Bao lồi CHT\n      Dạng đường thẳng y = ax + b\n      Dùng Deque đạt O N\n      Nhân chéo dùng int128 chống tràn",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Ví dụ Digit DP: Đếm số trong [0, R] không có 2 chữ số kề nhau giống nhau\nstring S;\nlong long memo[20][11]; // memo[pos][lastDigit] khi !tight && !leadingZero\n\nlong long solveDP(int pos, int last, bool tight, bool leadingZero) {\n    if (pos == (int)S.size()) return 1; // Đã điền xong tất cả chữ số\n    if (!tight && !leadingZero && memo[pos][last] != -1) {\n        return memo[pos][last]; // Trả về kết quả đã nhớ\n    }\n\n    int limit = tight ? (S[pos] - '0') : 9;\n    long long res = 0;\n\n    for (int d = 0; d <= limit; d++) {\n        // Nếu không phải số 0 ở đầu và trùng chữ số trước -> bỏ qua\n        if (!leadingZero && d == last) continue;\n        bool nextTight = tight && (d == limit);\n        bool nextLeadingZero = leadingZero && (d == 0);\n        res += solveDP(pos + 1, nextLeadingZero ? 10 : d, nextTight, nextLeadingZero);\n    }\n\n    if (!tight && !leadingZero) memo[pos][last] = res;\n    return res;\n}\n\nlong long countValid(long long x) {\n    if (x < 0) return 0;\n    S = to_string(x);\n    return solveDP(0, 10, true, true);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    memset(memo, -1, sizeof(memo));\n    long long L = 10, R = 25;\n    cout << \"So luong hop le trong [10, 25]: \" << countValid(R) - countValid(L - 1) << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo",
+        "variables": "x = 25 -> S = \"25\", pos = 0, last = 10, tight = true, leadingZero = true",
+        "note": "Bắt đầu điền chữ số hàng chục, limit = 2."
+      },
+      {
+        "step": "Nhánh d = 0",
+        "variables": "pos = 1, last = 10, tight = false, leadingZero = true",
+        "note": "Các số 1 chữ số (0..9): tất cả 10 số đều hợp lệ."
+      },
+      {
+        "step": "Nhánh d = 1",
+        "variables": "pos = 1, last = 1, tight = false, leadingZero = false",
+        "note": "Hàng đơn vị chạy 0..9 trừ số 1 -> có 9 số hợp lệ (10,12..19). Lưu memo[1][1] = 9."
+      },
+      {
+        "step": "Nhánh d = 2",
+        "variables": "pos = 1, last = 2, tight = true, leadingZero = false",
+        "note": "Hàng đơn vị chỉ chạy 0..5 trừ số 2 -> có 5 số (20,21,23,24,25). Tổng countValid(25) = 24."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code trâu: Duyệt từng số từ L đến R và kiểm tra chữ số -> O((R - L) * log10(R))\nlong long ans = 0;\nfor (long long x = L; x <= R; x++) {\n    string s = to_string(x);\n    bool ok = true;\n    for (int i = 1; i < (int)s.size(); i++)\n        if (s[i] == s[i - 1]) ok = false;\n    if (ok) ans++;\n}",
+    "optimalCode": "// Code tối ưu: Digit DP -> O(19 * 11 * 10) = ~2000 phép tính\nmemset(memo, -1, sizeof(memo));\nlong long ans = countValid(R) - countValid(L - 1);",
+    "explanation": "Với L = 0 và R = 10^18, code trâu cần 10^18 bước lặp (mất hàng trăm năm -> TLE tuyệt đối). Digit DP chỉ có 19 vị trí x 11 trạng thái chữ số trước x 10 nhánh chuyển, tổng cộng chưa tới 2,500 phép tính, chạy xong trong 0.001 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Digit DP cơ bản):** Đếm số lượng số nguyên trong đoạn $[A, B]$ ($0 \\le A \\le B \\le 10^{18}$) sao cho không có hai chữ số kề nhau nào giống nhau.\n\n**Ví dụ 2 (Mức đề VOI - Tối ưu Bao lồi CHT - File `FROG3.INP` / `FROG3.OUT`):** Có $N$ hòn đá ($N \\le 2 \\cdot 10^5$) với độ cao tăng dần $h_1 < h_2 < \\dots < h_N \\le 10^6$ và hằng số $C \\le 10^{12}$. Con ếch nhảy từ hòn đá $i$ sang $j$ ($i < j$) tốn chi phí $(h_j - h_i)^2 + C$. Tìm chi phí nhỏ nhất để nhảy từ hòn đá $1$ đến hòn đá $N$.\n- **Input mẫu:**\n```\n5 6\n1 2 3 4 5\n```\n- **Output mẫu:**\n```\n20\n```",
+    "analysis": "- **Ví dụ 1:** Chính là bài toán Digit DP ở phần Code mẫu.\n- **Ví dụ 2:**\n  1. Công thức QHĐ cơ bản: $dp[i] = \\min_{j < i} (dp[j] + (h_i - h_j)^2 + C)$ tốn $O(N^2)$ bị TLE.\n  2. Khai triển bình phương: $dp[i] = \\min_{j < i} \\big( (-2 h_j) \\cdot h_i + (dp[j] + h_j^2) \\big) + h_i^2 + C$.\n  3. Đặt đường thẳng $j$ là $y = a_j x + b_j$ với $a_j = -2 h_j$ (giảm dần vì $h_j$ tăng dần) và $b_j = dp[j] + h_j^2$. Truy vấn tại $x = h_i$ (tăng dần).\n  4. Vì cả $a_j$ giảm dần và $x_i$ tăng dần, ta áp dụng **CHT bằng Deque** trong $O(N)$! Dùng `__int128_t` khi nhân chéo kiểm tra giao điểm để tránh tràn `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Line {\n    long long a, b;\n    long long eval(long long x) const { return a * x + b; }\n};\n\n// Kiểm tra đường thẳng l2 có bị l1 và l3 che khuất hoàn toàn không\nbool isBad(const Line &l1, const Line &l2, const Line &l3) {\n    // So sánh giao điểm X(l1, l3) <= X(l1, l2) bằng __int128_t chống tràn\n    return (__int128_t)(l3.b - l1.b) * (l1.a - l2.a) <= (__int128_t)(l2.b - l1.b) * (l1.a - l3.a);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"FROG3.INP\", \"r\")) {\n        freopen(\"FROG3.INP\", \"r\", stdin);\n        freopen(\"FROG3.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    long long C;\n    cin >> n >> C;\n    vector<long long> h(n + 1), dp(n + 1, 0);\n    for (int i = 1; i <= n; i++) cin >> h[i];\n\n    deque<Line> hull;\n    hull.push_back({-2 * h[1], dp[1] + h[1] * h[1]});\n\n    for (int i = 2; i <= n; i++) {\n        // Loại bỏ các đường thẳng ở đầu deque không còn tối ưu tại x = h[i]\n        while (hull.size() >= 2 && hull[1].eval(h[i]) <= hull[0].eval(h[i])) {\n            hull.pop_front();\n        }\n        dp[i] = hull.front().eval(h[i]) + h[i] * h[i] + C;\n\n        Line newLine = {-2 * h[i], dp[i] + h[i] * h[i]};\n        // Duy trì tính bao lồi ở cuối deque\n        while (hull.size() >= 2 && isBad(hull[hull.size() - 2], hull.back(), newLine)) {\n            hull.pop_back();\n        }\n        hull.push_back(newLine);\n    }\n\n    cout << dp[n] << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong Digit DP, tại sao ta thường chỉ lưu bảng nhớ `memo[pos][state]` khi điều kiện `!tight && !leadingZero` đúng?",
+      "options": [
+        "A. Vì khi tight = true thì không thể tính được kết quả",
+        "B. Để giảm bộ nhớ và tái sử dụng bảng memo cho cả hai lần gọi solve(R) và solve(L - 1) mà không cần reset",
+        "C. Vì C++ không hỗ trợ mảng 4 chiều",
+        "D. Vì khi leadingZero = true thì kết quả luôn bằng 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khi `!tight && !leadingZero`, kết quả đệ quy chỉ phụ thuộc vào số lượng chữ số còn lại và `state`, hoàn toàn độc lập với cận trên $R$. Do đó bảng `memo` dùng chung được cho mọi truy vấn mà không bị sai."
+    },
+    {
+      "question": "Khi cài đặt Convex Hull Trick (CHT) bằng `deque`, tại sao phép kiểm tra `isBad(l1, l2, l3)` lại dễ bị sai (WA) nếu dùng kiểu `long long` thông thường?",
+      "options": [
+        "A. Vì phép chia số nguyên bị làm tròn",
+        "B. Vì tích (l3.b - l1.b) * (l1.a - l2.a) có thể lên tới 10^24, vượt xa giới hạn 9 * 10^18 của long long",
+        "C. Vì deque không lưu được số âm",
+        "D. Vì hệ số góc a bị bằng 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trong nhiều bài CHT (như Frog 3), `b = dp[j] + h[j]^2` có thể lên tới $10^{16} - 10^{18}$, khi nhân với hiệu hệ số góc $10^6$ sẽ tràn `long long`. Bắt buộc phải ép kiểu `__int128_t`."
+    },
+    {
+      "question": "Điều kiện bắt buộc để áp dụng kỹ thuật Tối ưu QHĐ Chia để trị (Divide & Conquer DP) hạ từ $O(K N^2)$ xuống $O(K N \\log N)$ là gì?",
+      "options": [
+        "A. Mảng đầu vào phải được sắp xếp tăng dần",
+        "B. Vị trí chuyển trạng thái tối ưu opt(k, i) phải đơn điệu: opt(k, i) <= opt(k, i + 1)",
+        "C. Chi phí cost(j, i) phải là hàm bậc nhất",
+        "D. K phải nhỏ hơn 20"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chia để trị DP dựa hoàn toàn vào tính đơn điệu của điểm chia tối ưu `opt(k, i) <= opt(k, i + 1)` để thu hẹp khoảng tìm kiếm cho nửa trái và nửa phải của mảng."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Counting Numbers (Digit DP kinh điển)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/2220"
+    },
+    {
+      "title": "AtCoder DP Z - Frog 3 (CHT kinh điển)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/atcoder_dp_z"
+    },
+    {
+      "title": "Chuyên đề Digit DP",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/44"
+    }
+  ]
+}

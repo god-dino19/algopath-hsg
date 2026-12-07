@@ -1,0 +1,106 @@
+{
+  "id": "2-6",
+  "title": "Chặt nhị phân trên đáp án (Binary Search on Answer) & Chặt nhị phân số thực",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": null,
+  "analogy": "Hãy tưởng tượng bạn cần tìm vận tốc tối thiểu để đi xe đạp từ nhà đến trường kịp giờ. Thay vì giải phương trình phức tạp, bạn đoán thử 15 km/h: nếu kịp giờ, bạn biết mọi vận tốc lớn hơn 15 đều kịp nên thử giảm xuống; nếu trễ giờ, bạn biết mọi vận tốc nhỏ hơn 15 đều trễ nên tăng lên. Đó chính là Chặt nhị phân trên đáp án!",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Chặt nhị phân trên đáp án (Binary Search on Answer)** là một trong những kỹ thuật quan trọng và hay ra nhất trong đề thi HSG cấp Cụm và Thành phố. Thay vì tìm kiếm trên một mảng có sẵn, ta **đoán trực tiếp giá trị đáp án `mid`** nằm trong một miền giá trị $[L, R]$, rồi viết một hàm `bool check(mid)` để kiểm tra xem giá trị `mid` đó có thỏa mãn yêu cầu đề bài hay không.\n\n**Dấu hiệu nhận biết kinh điển:**\n- Đề bài yêu cầu tìm: *\"Giá trị lớn nhất của giá trị nhỏ nhất\"* (Maximize the minimum) hoặc *\"Giá trị nhỏ nhất của giá trị lớn nhất\"* (Minimize the maximum).\n- Bài toán có **tính đơn điệu của hàm `check(x)`**: Nếu `x` thỏa mãn thì mọi giá trị lớn hơn `x` đều thỏa mãn (dạng `False, False, ..., True, True`), hoặc nếu `x` thỏa mãn thì mọi giá trị nhỏ hơn `x` đều thỏa mãn (dạng `True, True, ..., False, False`).\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Trên tập số nguyên:**\nTa xác định biên dưới `l` (đáp án nhỏ nhất có thể) và biên trên `r` (đáp án lớn nhất có thể, thường lên tới $10^9$ hoặc $10^{18}$).\n- Nếu tìm **giá trị nhỏ nhất thỏa mãn** (`False...False, True...True`): khi `check(mid) == true`, ta lưu `ans = mid` và thu hẹp về bên trái `r = mid - 1`; ngược lại `l = mid + 1`.\n- Nếu tìm **giá trị lớn nhất thỏa mãn** (`True...True, False...False`): khi `check(mid) == true`, ta lưu `ans = mid` và mở rộng sang phải `l = mid + 1`; ngược lại `r = mid - 1`.\n\n**b) Chặt nhị phân trên số thực (Double):**\nKhi đáp án là số thực (độ dài, vận tốc, điểm trung bình) yêu cầu sai số $10^{-6}$, tuyệt đối **KHÔNG** viết `while (r - l > 1e-9)` vì sai số dấu phẩy động (floating-point precision) khi `l, r` lớn có thể khiến vòng lặp chạy vô tận gây TLE! Thay vào đó, hãy **lặp cố định 80 đến 100 lần**: `for (int iter = 1; iter <= 100; iter++)`. Sau 100 lần chia đôi, độ dài đoạn tìm kiếm giảm đi $2^{100} \\approx 10^{30}$ lần, đảm bảo chính xác tuyệt đối.\n\n**Độ phức tạp:** Thời gian $O(T_{check} \\cdot \\log_2(R - L))$, trong đó $T_{check}$ thường là $O(N)$. Với $R - L = 10^{18}$, $\\log_2(10^{18}) \\approx 60$ lần gọi hàm `check`.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Chọn biên `l`, `r` quá hẹp:** Ví dụ có $N = 10^5$ máy, mỗi máy làm 1 sản phẩm tốn $10^9$ giây, cần làm $10^9$ sản phẩm thì đáp án lớn nhất có thể lên tới $10^{18}$, không phải $10^9$. Hãy luôn ước lượng trường hợp xấu nhất cho `r`.\n- **Bẫy 2 — Tràn số `long long` bên trong hàm `check(mid)`:** Khi `mid` lên tới $10^{18}$, phép cộng dồn số sản phẩm làm được `total += mid / a[i]` có thể vượt quá $9 \\cdot 10^{18}$ gây tràn `long long`! Mẹo cực hay: ngay trong vòng lặp của hàm `check`, nếu `total >= target` thì lập tức `return true;` luôn để chặn tràn số.\n- **Bẫy 3 — Không kiểm tra tính đơn điệu:** Nếu hàm `check(x)` không đơn điệu (lúc đúng lúc sai xen kẽ), chặt nhị phân sẽ sai hoàn toàn.",
+  "mermaidCode": "flowchart TD\n    A[\"Đọc đề: Tìm Min của Max hoặc Max của Min\"] --> B[Xác định miền đáp án L và R]\n    B --> C{Kiểu dữ liệu đáp án?}\n    C -->|Số nguyên| D[Vòng lặp while l <= r]\n    C -->|Số thực| E[Vòng lặp for 100 bước cố định]\n    D --> F[Gọi hàm check mid trong O N]\n    E --> F\n    F -->|check true| G[Lưu ans = mid và thu hẹp về phía tối ưu hơn]\n    F -->|check false| H[Bỏ nửa hiện tại, dịch biên sang phía còn lại]\n    G --> I[In kết quả ans]\n    H --> I",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nint n;\nlong long M, h[MAXN];\n\n// Kiểm tra xem đặt lưỡi cưa ở độ cao H có thu được >= M mét gỗ không\nbool check(long long H) {\n    long long wood = 0;\n    for (int i = 1; i <= n; i++) {\n        if (h[i] > H) {\n            wood += (h[i] - H);\n            if (wood >= M) return true; // Thoát sớm chống tràn số\n        }\n    }\n    return wood >= M;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    n = 4; M = 7;\n    long long sample[] = {0, 20, 15, 10, 17};\n    long long maxH = 0;\n    for (int i = 1; i <= n; i++) {\n        h[i] = sample[i];\n        maxH = max(maxH, h[i]);\n    }\n\n    // Tìm độ cao H lớn nhất thỏa mãn (dạng True...True, False...False)\n    long long l = 0, r = maxH, ans = 0;\n    while (l <= r) {\n        long long mid = l + (r - l) / 2;\n        if (check(mid)) {\n            ans = mid;   // Đủ gỗ -> lưu lại và thử nâng lưỡi cưa cao hơn\n            l = mid + 1;\n        } else {\n            r = mid - 1; // Thiếu gỗ -> bắt buộc hạ lưỡi cưa xuống\n        }\n    }\n    cout << \"Do cao luoi cua toi da: \" << ans << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo",
+        "variables": "h = [20, 15, 10, 17], M = 7, l = 0, r = 20, ans = 0",
+        "note": "Độ cao lưỡi cưa nằm trong đoạn [0, 20]."
+      },
+      {
+        "step": "Bước 1",
+        "variables": "mid = 10, wood = 10+5+0+7 = 22 >= 7",
+        "note": "check(10) = true -> ans = 10, thử nâng cao hơn: l = 11."
+      },
+      {
+        "step": "Bước 2",
+        "variables": "l = 11, r = 20, mid = 15, wood = 5+0+0+2 = 7 >= 7",
+        "note": "check(15) = true -> ans = 15, thử nâng cao hơn: l = 16."
+      },
+      {
+        "step": "Bước 3",
+        "variables": "l = 16, r = 20, mid = 18, wood = 2+0+0+0 = 2 < 7",
+        "note": "check(18) = false -> hạ xuống: r = 17."
+      },
+      {
+        "step": "Bước 4-5",
+        "variables": "mid = 16 (wood=5 < 7) -> r = 15 -> Dừng",
+        "note": "l = 16 > r = 15. Kết luận đáp án tối đa là ans = 15."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code trâu: Thử từng độ cao H từ maxH giảm dần về 0 -> O(N * maxH)\nfor (long long H = maxH; H >= 0; H--) {\n    if (check(H)) {\n        cout << H << '\\n';\n        break;\n    }\n}",
+    "optimalCode": "// Code tối ưu: Chặt nhị phân trên đáp án -> O(N * log(maxH))\nlong long l = 0, r = maxH, ans = 0;\nwhile (l <= r) {\n    long long mid = l + (r - l) / 2;\n    if (check(mid)) { ans = mid; l = mid + 1; }\n    else r = mid - 1;\n}\ncout << ans << '\\n';",
+    "explanation": "Với N = 10^5 và chiều cao cây tối đa maxH = 10^9, code trâu thử từng độ cao sẽ tốn tới N * maxH = 10^14 phép tính (chạy mất hàng tuần -> TLE). Chặt nhị phân chỉ gọi hàm check tối đa log2(10^9) = 30 lần, tổng cộng 3 * 10^6 phép tính, chạy xong trong 0.03 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Số thực):** Cho $N$ sợi dây có độ dài $a_1, a_2, ..., a_N$. Cần cắt chúng thành ít nhất $K$ đoạn dây có độ dài bằng nhau. Tìm độ dài lớn nhất có thể của mỗi đoạn (in chính xác 6 chữ số thập phân).\n\n**Ví dụ 2 (Mức đề HSG - File `FACTORY.INP` / `FACTORY.OUT`):** Một nhà máy có $N$ máy ($N \\le 2 \\cdot 10^5$), máy thứ $i$ cần $k_i$ giây ($1 \\le k_i \\le 10^9$) để sản xuất 1 sản phẩm. Các máy chạy song song. Tìm thời gian tối thiểu để sản xuất đủ ít nhất $T$ sản phẩm ($1 \\le T \\le 10^9$).\n- **Input mẫu:**\n```\n3 7\n3 2 5\n```\n- **Output mẫu:**\n```\n8\n```",
+    "analysis": "- **Ví dụ 1:** Chặt nhị phân số thực `l = 0, r = 1e9`, lặp 100 lần. Hàm `check(len)` tính tổng `floor(a[i] / len) >= K`.\n- **Ví dụ 2:**\n  1. Nhận thấy: Nếu trong thời gian $X$ giây nhà máy làm đủ $T$ sản phẩm, thì với mọi thời gian $> X$ chắc chắn cũng làm đủ (tính đơn điệu `False...False, True...True`).\n  2. Trong $X$ giây, máy thứ $i$ làm được $\\lfloor X / k_i \\rfloor$ sản phẩm. Tổng số sản phẩm là $\\sum \\lfloor X / k_i \\rfloor$.\n  3. **Bẫy `long long`:** Thời gian tối đa khi chỉ có 1 máy với $k_1 = 10^9$ và $T = 10^9$ là $10^{18}$ giây! Do đó `r = 1e18`. Ngoài ra, khi `mid = 1e18` và có $2 \\cdot 10^5$ máy có $k_i = 1$, tổng sản phẩm đạt $2 \\cdot 10^{23}$ gây tràn `long long`. Ta bắt buộc thoát sớm `if (products >= T) return true;` ngay trong vòng `for`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nint n;\nlong long T, k[MAXN];\n\nbool check(long long timeLimit) {\n    long long products = 0;\n    for (int i = 1; i <= n; i++) {\n        products += timeLimit / k[i];\n        if (products >= T) return true; // Chặn tràn số long long\n    }\n    return products >= T;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"FACTORY.INP\", \"r\")) {\n        freopen(\"FACTORY.INP\", \"r\", stdin);\n        freopen(\"FACTORY.OUT\", \"w\", stdout);\n    }\n\n    cin >> n >> T;\n    for (int i = 1; i <= n; i++) cin >> k[i];\n\n    long long l = 1, r = 1e18, ans = r;\n    while (l <= r) {\n        long long mid = l + (r - l) / 2;\n        if (check(mid)) {\n            ans = mid;   // Đủ sản phẩm -> thử giảm thời gian xuống\n            r = mid - 1;\n        } else {\n            l = mid + 1; // Chưa đủ -> cần thêm thời gian\n        }\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Khi chặt nhị phân trên số thực (`double`) với biên `l = 0, r = 1e9`, cách viết vòng lặp nào an toàn nhất để không bao giờ bị TLE do sai số dấu phẩy động?",
+      "options": [
+        "A. while (l <= r)",
+        "B. while (r - l > 1e-12)",
+        "C. for (int i = 1; i <= 100; i++)",
+        "D. while (l != r)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kiểu `double` chỉ có khoảng 15-17 chữ số có nghĩa. Khi `l, r` lớn cỡ $10^9$, khoảng cách giữa 2 số thực liên tiếp có thể lớn hơn $10^{-12}$, khiến `while (r - l > 1e-12)` lặp vô tận. Lặp cố định 100 bước luôn dừng và đạt độ chính xác cực cao."
+    },
+    {
+      "question": "Trong bài toán Factory Machines ($N = 2 \\cdot 10^5, k_i \\le 10^9, T \\le 10^9$), nếu trong hàm `check(mid)` ta không viết `if (products >= T) return true;` bên trong vòng `for` thì lỗi gì có thể xảy ra?",
+      "options": [
+        "A. Lỗi tràn bộ nhớ (MLE)",
+        "B. Lỗi tràn kiểu số nguyên long long (Overflow) dẫn đến kết quả âm và trả về false sai",
+        "C. Lỗi chia cho 0",
+        "D. Không có lỗi gì vì long long đủ lớn"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khi `mid = 5e17` và có $2 \\cdot 10^5$ máy với $k_i = 1$, biến `products` cộng dồn vượt quá $9 \\cdot 10^{18}$ sẽ bị tràn sang số âm, khiến `products >= T` bị sai thành `false`."
+    },
+    {
+      "question": "Khi nào KHÔNG thể áp dụng kỹ thuật Chặt nhị phân trên đáp án?",
+      "options": [
+        "A. Khi đáp án là số nguyên lớn lên tới 10^18",
+        "B. Khi đáp án là số thực",
+        "C. Khi hàm kiểm tra check(x) không có tính đơn điệu (lúc True lúc False xen kẽ)",
+        "D. Khi mảng đầu vào chưa được sắp xếp"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chặt nhị phân trên đáp án không yêu cầu mảng đầu vào phải sắp xếp, mà yêu cầu hàm `check(x)` phải đơn điệu (chia miền đáp án thành đúng 2 nửa True và False liên tiếp)."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Factory Machines (Kinh điển)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1620"
+    },
+    {
+      "title": "Array Division (Minimize the Maximum)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1085"
+    },
+    {
+      "title": "Chặt gỗ (EKO)",
+      "platform": "Luyện Code (LCOJ)",
+      "url": "https://luyencode.net/problem/eko"
+    },
+    {
+      "title": "Chặt nhị phân trên đáp án",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/18"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "3-10",
+  "title": "Bảng thưa (Sparse Table) cho truy vấn RMQ tĩnh O(1)",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Bảng thưa giống như việc bạn đo sẵn chiều cao của các nhóm học sinh theo từng cụm chuẩn dài 1, 2, 4, 8, 16 người. Khi thầy giáo hỏi bạn nào cao nhất từ số 3 đến số 12, bạn chỉ cần phủ lên đoạn đó đúng 2 cụm dài 8 (từ 3..10 và từ 5..12) — dù hai cụm có chồng lấn lên nhau một chút thì bạn cao nhất vẫn không hề thay đổi!",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**RMQ (Range Minimum/Maximum Query)** là bài toán: cho mảng tĩnh $A$ gồm $N$ phần tử ($N \\le 2 \\cdot 10^5$) và $Q$ truy vấn ($Q \\le 10^6$), mỗi truy vấn hỏi giá trị nhỏ nhất (hoặc lớn nhất, hoặc $\\gcd$) trong đoạn $[L, R]$.\n\nNếu dùng Segment Tree, mỗi truy vấn tốn $O(\\log N)$. Nhưng khi mảng **TĨNH (không có thao tác cập nhật phần tử)** và số lượng truy vấn $Q$ cực lớn, **Bảng thưa (Sparse Table)** là vũ khí tối thượng: tiền xử lý trong $O(N \\log N)$ và trả lời mỗi truy vấn chỉ trong đúng **$O(1)$** (1 phép so sánh duy nhất)!\n\nĐiều kiện áp dụng truy vấn $O(1)$ của Sparse Table là phép toán phải có **tính chất lũy đẳng (Idempotent)**: $f(x, x) = x$ — tức là tính trùng lặp một phần tử nhiều lần không làm sai kết quả. Các phép toán thỏa mãn gồm: **`min`, `max`, `gcd`, bitwise `AND (&)`, bitwise `OR (|)`**. *(Lưu ý: phép tính Tổng `sum` KHÔNG có tính lũy đẳng nên không truy vấn $O(1)$ bằng 2 đoạn chồng lấn được, hãy dùng Prefix Sum cho `sum`)*.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Định nghĩa bảng 2 chiều `st[k][i]`:**\n`st[k][i]` lưu kết quả (ví dụ `min`) của đoạn bắt đầu từ vị trí $i$ và có độ dài đúng bằng $2^k$, tức là đoạn $[i, i + 2^k - 1]$.\n- **Bài toán cơ sở ($k = 0$, độ dài $2^0 = 1$):** `st[0][i] = a[i]`.\n- **Công thức Quy hoạch động dựng bảng ($k$ từ $1$ đến $\\lfloor \\log_2 N \\rfloor$):**\n  Một đoạn dài $2^k$ bắt đầu từ $i$ được ghép từ 2 nửa dài $2^{k-1}$: nửa trái bắt đầu từ $i$ và nửa phải bắt đầu từ $i + 2^{k-1}$:\n  $$\\text{st}[k][i] = \\min\\big(\\text{st}[k-1][i],\\ \\text{st}[k-1][i + (1 \\ll (k - 1))]\\big)$$\n- **Trả lời truy vấn đoạn $[L, R]$ trong $O(1)$:**\n  1. Tính độ dài `len = R - L + 1` và số mũ lớn nhất $k = \\lfloor \\log_2(\\text{len}) \\rfloor$ (dùng mảng `lg[len]` tính sẵn hoặc `__lg(len)`).\n  2. Phủ đoạn $[L, R]$ bằng 2 đoạn độ dài $2^k$: đoạn đầu `[L, L + 2^k - 1]` và đoạn cuối `[R - 2^k + 1, R]`.\n  3. Đáp án là: `min(st[k][L], st[k][R - (1 << k) + 1])`.\n- **Độ phức tạp:** Tiền xử lý $O(N \\log N)$, truy vấn $O(1)$, bộ nhớ $O(N \\log N)$ (với $N = 2 \\cdot 10^5$, bảng `st[19][200005]` kiểu `int` tốn ~15 MB RAM).\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Đặt ngược thứ tự chiều mảng `st[MAXN][LOG]` thay vì `st[LOG][MAXN]`:** Khi dựng bảng, vòng ngoài duyệt `k`, vòng trong duyệt `i`. Đặt `st[LOG][MAXN]` giúp truy cập bộ nhớ liên tiếp trên RAM (tối ưu CPU Cache), chạy nhanh hơn gấp 3-4 lần so với `st[MAXN][LOG]`!\n- **Bẫy 2 — Khai báo `LOG` quá nhỏ:** Với $N = 2 \\cdot 10^5$, $\\log_2(2 \\cdot 10^5) \\approx 17.6$. Nếu chỉ khai báo `LOG = 17` thì `st[17]` bị vượt biên! Luôn khai báo `const int LOG = 19;` (cho $N \\le 2 \\cdot 10^5$) hoặc `LOG = 20` (cho $N \\le 10^6$).\n- **Bẫy 3 — Dùng hàm `log2(len)` của `<cmath>` trong truy vấn:** Hàm `log2` tính trên số thực `double` rất chậm và có thể sai số làm tròn! Luôn tiền xử lý mảng `lg[i] = lg[i / 2] + 1` hoặc dùng hàm nội tại `__lg(len)` của GCC (chạy trong 1 chu kỳ CPU).\n- **Bẫy 4 — Dùng nhầm cho bài toán có cập nhật:** Nếu đề bài có thao tác thay đổi giá trị `a[pos] = val`, Sparse Table sẽ vô dụng (mất $O(N \\log N)$ để dựng lại). Khi có cập nhật, bắt buộc phải dùng Segment Tree.",
+  "mermaidCode": "flowchart TD\n    A[Truy vấn đoạn tĩnh RMQ] --> B{Phép toán có tính lũy đẳng?}\n    B -->|Min Max GCD AND OR| C[Dùng Sparse Table O 1]\n    B -->|Tổng Sum| D[Dùng Prefix Sum O 1]\n    C --> E[Khởi tạo st 0 i = a i]\n    E --> F[Dựng bảng st k i từ 2 nửa k-1 trong O N log N]\n    F --> G[\"Truy vấn L R: tính k = __lg R-L+1\"]\n    G --> H[Lấy min của st k L và st k R-2^k+1 trong O 1]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nconst int LOG = 19; // Đủ cho N <= 2 * 10^5 (2^18 = 262144)\nint st[LOG][MAXN];  // Đặt chiều LOG trước để tối ưu CPU Cache\n\n// Dựng bảng thưa trong O(N log N)\nvoid buildSparseTable(int n, int a[]) {\n    for (int i = 1; i <= n; i++) st[0][i] = a[i]; // Đoạn độ dài 2^0 = 1\n    for (int k = 1; (1 << k) <= n; k++) {\n        for (int i = 1; i + (1 << k) - 1 <= n; i++) {\n            st[k][i] = min(st[k - 1][i], st[k - 1][i + (1 << (k - 1))]);\n        }\n    }\n}\n\n// Truy vấn Min đoạn [l, r] trong O(1)\nint queryMin(int l, int r) {\n    int k = __lg(r - l + 1); // Lấy floor(log2(len)) cực nhanh\n    return min(st[k][l], st[k][r - (1 << k) + 1]);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 6;\n    int a[7] = {0, 5, 2, 8, 1, 4, 7}; // 1-based\n    buildSparseTable(n, a);\n\n    cout << \"Min [1..3] = \" << queryMin(1, 3) << '\\n'; // 2\n    cout << \"Min [2..6] = \" << queryMin(2, 6) << '\\n'; // 1\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "k = 0 (độ dài 1)",
+        "variables": "st[0] = [_, 5, 2, 8, 1, 4, 7]",
+        "note": "Mỗi ô lưu chính giá trị a[i]."
+      },
+      {
+        "step": "k = 1 (độ dài 2)",
+        "variables": "st[1] = [_, 2, 2, 1, 1, 4]",
+        "note": "st[1][1]=min(5,2)=2, st[1][2]=min(2,8)=2, st[1][3]=min(8,1)=1..."
+      },
+      {
+        "step": "k = 2 (độ dài 4)",
+        "variables": "st[2] = [_, 1, 1, 1]",
+        "note": "st[2][1]=min(st[1][1], st[1][3])=min(2,1)=1 (đoạn [1..4])."
+      },
+      {
+        "step": "queryMin(2, 6)",
+        "variables": "len = 5 -> k = __lg(5) = 2 (2^2 = 4)",
+        "note": "Lấy min(st[2][2], st[2][6-4+1]) = min(st[2][2], st[2][3]) = min(1, 1) = 1."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code Trâu: Duyệt vòng lặp từ L đến R cho mỗi truy vấn\n// Độ phức tạp: O(Q * N)\nwhile (q--) {\n    int l, r;\n    cin >> l >> r;\n    int mn = 1e9;\n    for (int i = l; i <= r; i++) mn = min(mn, a[i]);\n    cout << mn << '\\n';\n}",
+    "optimalCode": "// Code Tối ưu: Sparse Table dựng 1 lần O(N log N), mỗi truy vấn O(1)\n// Độ phức tạp: O(N log N + Q)\nbuildSparseTable(n, a);\nwhile (q--) {\n    int l, r;\n    cin >> l >> r;\n    cout << queryMin(l, r) << '\\n';\n}",
+    "explanation": "Với $N = 2 \\cdot 10^5$ và $Q = 2 \\cdot 10^5$ truy vấn:\n- **Code Trâu:** Tốn $Q \\times N = 4 \\cdot 10^{10}$ phép tính $\\rightarrow$ Chắc chắn **TLE**.\n- **Code Tối ưu:** Dựng bảng tốn $2 \\cdot 10^5 \\times 18 \\approx 3.6 \\cdot 10^6$ phép tính, trả lời $2 \\cdot 10^5$ truy vấn tốn đúng $2 \\cdot 10^5$ phép tính $\\rightarrow$ Chạy **0.05 giây** (AC)."
+  },
+  "sampleProblem": {
+    "statement": "### Ví dụ 1 (Cơ bản): Truy vấn Min trên đoạn tĩnh\nCho mảng $N$ số nguyên ($N \\le 2 \\cdot 10^5$) và $Q$ truy vấn ($Q \\le 2 \\cdot 10^5$). Mỗi truy vấn cho $L, R$, in ra giá trị nhỏ nhất trong đoạn $[L, R]$.\n\n### Ví dụ 2 (Mức đề HSG thật - File `GCDSEG.INP` / `GCDSEG.OUT`):\nCho dãy $N$ số nguyên dương $a_1, a_2, \\dots, a_N$ ($1 \\le N \\le 2 \\cdot 10^5$, $1 \\le a_i \\le 10^{18}$) và $Q$ truy vấn ($1 \\le Q \\le 2 \\cdot 10^5$). Mỗi truy vấn cho 2 số $L, R$, hãy tìm **Ước chung lớn nhất (GCD)** của toàn bộ các phần tử trong đoạn $[L, R]$.\n- **Input (`GCDSEG.INP`):** Dòng 1 là $N, Q$. Dòng 2 là $N$ số $a_i$. $Q$ dòng tiếp theo chứa $L, R$.\n- **Output (`GCDSEG.OUT`):** $Q$ dòng, mỗi dòng là $\\gcd(a_L, a_{L+1}, \\dots, a_R)$.",
+    "analysis": "- **Phân tích Ví dụ 2:**\n  1. Phép toán `gcd` có tính lũy đẳng: $\\gcd(x, x) = x$, nên hoàn toàn áp dụng được Sparse Table!\n  2. Vì $a_i \\le 10^{18}$, bảng `st[LOG][MAXN]` bắt buộc khai báo kiểu `long long` (tốn $19 \\times 200005 \\times 8 \\approx 30\\text{ MB}$ RAM, cực kỳ an toàn).\n  3. Dùng `__gcd(u, v)` của C++17 (hoặc `__gcd(u, v)`). Tiền xử lý $O(N \\log N \\log(\\max A))$, trả lời mỗi truy vấn chỉ tốn 1 lần gọi `gcd`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nconst int LOG = 19;\nlong long st[LOG][MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"GCDSEG.INP\", \"r\")) {\n        freopen(\"GCDSEG.INP\", \"r\", stdin);\n        freopen(\"GCDSEG.OUT\", \"w\", stdout);\n    }\n\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    for (int i = 1; i <= n; i++) cin >> st[0][i];\n\n    for (int k = 1; (1 << k) <= n; k++) {\n        for (int i = 1; i + (1 << k) - 1 <= n; i++) {\n            st[k][i] = __gcd(st[k - 1][i], st[k - 1][i + (1 << (k - 1))]);\n        }\n    }\n\n    while (q--) {\n        int l, r;\n        cin >> l >> r;\n        int k = __lg(r - l + 1);\n        cout << __gcd(st[k][l], st[k][r - (1 << k) + 1]) << '\\n';\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Phép toán nào dưới đây KHÔNG THỂ trả lời truy vấn đoạn $[L, R]$ trong $O(1)$ bằng cách gộp 2 đoạn chồng lấn của Sparse Table?",
+      "options": [
+        "A. Tìm giá trị nhỏ nhất (Min)",
+        "B. Tìm ước chung lớn nhất (GCD)",
+        "C. Tính tổng các phần tử (Sum)",
+        "D. Phép toán Bitwise OR (|)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Phép cộng `Sum` không có tính lũy đẳng ($x + x \\ne x$). Nếu gộp 2 đoạn chồng lấn, các phần tử ở vùng giao nhau sẽ bị cộng 2 lần gây sai kết quả."
+    },
+    {
+      "question": "Trong Sparse Table với $N = 2 \\cdot 10^5$, tại sao khai báo `int st[19][200005];` lại chạy nhanh hơn `int st[200005][19];`?",
+      "options": [
+        "A. Vì tốn ít bộ nhớ RAM hơn",
+        "B. Vì khi duyệt vòng trong theo `i`, các ô `st[k][i]` nằm liên tiếp nhau trên RAM giúp tối ưu bộ nhớ đệm CPU Cache",
+        "C. Vì C++ không cho phép chiều thứ hai nhỏ hơn chiều thứ nhất",
+        "D. Không có sự khác biệt nào"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mảng 2 chiều trong C++ lưu theo hàng (Row-major order). Đặt chiều `LOG` ở trước giúp vòng lặp `for (int i = 1; ...)` truy cập liên tục trên cùng một hàng bộ nhớ, giảm tối đa Cache Miss."
+    },
+    {
+      "question": "Đề bài cho $N = 10^5$ và $Q = 10^5$ truy vấn gồm cả thao tác **cập nhật `a[pos] = val`** và **hỏi `min(L, R)`** xen kẽ nhau. Ta nên dùng cấu trúc dữ liệu nào?",
+      "options": [
+        "A. Sparse Table",
+        "B. Prefix Sum",
+        "C. Segment Tree (Cây phân đoạn)",
+        "D. Mảng hiệu (Difference Array)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sparse Table chỉ dùng cho mảng tĩnh (không cập nhật). Khi có thao tác cập nhật xen kẽ với truy vấn Min/Max đoạn, bắt buộc phải dùng Segment Tree ($O(\\log N)$ mỗi thao tác)."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Static Range Minimum Queries (RMQ chuẩn mực)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1647"
+    },
+    {
+      "title": "Chuyên đề Bảng thưa (Sparse Table)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/36"
+    },
+    {
+      "title": "RMQSQ - Range Minimum Query",
+      "platform": "VNOJ / SPOJ",
+      "url": "https://oj.vnoi.info/problems/"
+    }
+  ]
+}

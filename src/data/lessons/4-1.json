@@ -1,0 +1,106 @@
+{
+  "id": "4-1",
+  "title": "Thuật toán trên Cây: Đường kính cây & Tổ tiên chung gần nhất (LCA - Binary Lifting)",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Đường kính cây giống như việc tìm hai người họ hàng ở xa nhau nhất trong một gia phả khổng lồ. Còn LCA bằng Binary Lifting (Nâng nhị phân) giống như việc leo ngược cây gia phả bằng những bước nhảy siêu tốc dài 1, 2, 4, 8, 16 thế hệ thay vì đi từng đời một, giúp tìm ra cụ tổ chung gần nhất của hai người chỉ trong chớp mắt.",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Cây (Tree)** là đồ thị vô hướng liên thông gồm $N$ đỉnh và $N - 1$ cạnh, không có chu trình. Giữa hai đỉnh bất kỳ $u, v$ trên cây luôn tồn tại **duy nhất một đường đi đơn**. Trong đề thi HSG cấp Tỉnh/Thành phố và Quốc gia (VOI), hai bài toán nền tảng nhất trên cây mà bạn bắt buộc phải nắm trong lòng bàn tay là:\n- **Đường kính cây (Tree Diameter):** Tìm đường đi đơn dài nhất (theo số cạnh hoặc tổng trọng số dương) giữa hai đỉnh bất kỳ trên cây.\n- **Tổ tiên chung gần nhất (LCA - Lowest Common Ancestor):** Cho cây có gốc (thường chọn gốc 1) và $Q \\le 2 \\cdot 10^5$ truy vấn, mỗi truy vấn hỏi đỉnh sâu nhất vừa là tổ tiên của $u$, vừa là tổ tiên của $v$. Từ LCA, ta dễ dàng tính ngay **khoảng cách giữa 2 đỉnh bất kỳ** trên cây trong $O(\\log N)$ bằng công thức: $\\text{dist}(u, v) = d[u] + d[v] - 2 \\cdot d[\\text{LCA}(u, v)]$, hoặc tìm giá trị lớn nhất/nhỏ nhất trên đường đi từ $u$ đến $v$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Tìm Đường kính cây bằng 2 lần DFS/BFS (khi trọng số cạnh không âm):**\n- **Bước 1:** Chọn một đỉnh bất kỳ (ví dụ đỉnh $1$), chạy DFS/BFS tìm đỉnh $A$ xa đỉnh $1$ nhất.\n- **Bước 2:** Từ đỉnh $A$, chạy DFS/BFS lần thứ hai tìm đỉnh $B$ xa đỉnh $A$ nhất. Đường đi từ $A$ đến $B$ chính là **đường kính của cây**!\n- **Độ phức tạp:** Thời gian $O(N)$, bộ nhớ $O(N)$. *(Lưu ý: Nếu cây có cạnh trọng số âm, 2 lần DFS sẽ sai và phải chuyển sang dùng Tree DP ở bài 4-3)*.\n\n**b) Tổ tiên chung gần nhất (LCA) bằng Binary Lifting (Nâng nhị phân):**\n- **Ý tưởng:** Mọi bước nhảy $k$ bất kỳ đều phân tích được thành tổng các lũy thừa của $2$ (biểu diễn nhị phân). Ta dùng mảng `up[u][j]` lưu **tổ tiên thứ $2^j$ của đỉnh $u$** (với $0 \\le j \\le \\text{LOG}$, thường chọn $\\text{LOG} = 18$ hoặc $19$ vì $2^{18} = 262144 > 2 \\cdot 10^5$).\n- **Công thức QHĐ tiền xử lý trong 1 lần DFS:**\n  - `up[u][0] = parent` (tổ tiên thứ $2^0 = 1$ chính là cha trực tiếp).\n  - `up[u][j] = up[ up[u][j - 1] ][j - 1]` (tổ tiên thứ $2^j$ của $u$ là tổ tiên thứ $2^{j-1}$ của tổ tiên thứ $2^{j-1}$ của $u$).\n- **Thuật toán tìm `lca(u, v)`:**\n  1. Đảm bảo `depth[u] >= depth[v]` (nếu không thì `swap(u, v)`).\n  2. Cân bằng độ sâu: Đặt `diff = depth[u] - depth[v]`. Duyệt $j$ từ $0$ đến $\\text{LOG}$, nếu bit thứ $j$ của `diff` bật (`(diff >> j) & 1`), nhảy `u = up[u][j]`.\n  3. Nếu lúc này `u == v`, trả về `u` (vì $v$ chính là tổ tiên của $u$).\n  4. Nếu `u != v`, duyệt $j$ **giảm dần từ $\\text{LOG}$ về $0$**: nếu `up[u][j] != up[v][j]`, ta cùng nhảy `u = up[u][j]` và `v = up[v][j]`. Sau vòng lặp, $u$ và $v$ nằm ngay sát dưới LCA, nên kết quả là **`up[u][0]`**.\n- **Độ phức tạp:** Tiền xử lý $O(N \\log N)$, mỗi truy vấn LCA tốn $O(\\log N)$. Bộ nhớ $O(N \\log N)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Khai báo `LOG` quá nhỏ:** Với $N = 2 \\cdot 10^5$, cần $2^{18} = 262144$, nên mảng phải khai báo `up[MAXN][20]` (chỉ số $j$ từ $0$ đến $19$). Nếu chỉ khai báo `17`, cây hình đường thẳng (cây suy biến) sẽ nhảy không tới gốc gây WA.\n- **Bẫy 2 — Thứ tự chiều mảng và Cache Miss:** Với $N = 2 \\cdot 10^5$, mảng `up[200005][20]` tốn $2 \\cdot 10^5 \\times 20 \\times 4 \\approx 16\\text{ MB}$ (rất an toàn). Tuy nhiên nếu cần lưu thêm `long long maxEdge[200005][20]` (32 MB) thì phải kiểm tra kỹ giới hạn RAM 128 MB / 256 MB.\n- **Bẫy 3 — Gốc cây và cha của gốc:** Khi DFS từ gốc `1`, đặt `up[1][0] = 1` (hoặc `0` nếu `up[0][j] = 0`). Nếu đặt `up[1][0] = 1` và `depth[1] = 0`, mọi bước nhảy vượt quá gốc sẽ tự động dừng lại tại gốc `1`, cực kỳ an toàn không bao giờ bị truy cập mảng âm.\n- **Bẫy 4 — Tràn Stack khi DFS cây suy biến $N = 2 \\cdot 10^5$:** Cây có dạng đường thẳng dài $2 \\cdot 10^5$ đỉnh khiến hàm đệ quy `dfs` gọi lồng $2 \\cdot 10^5$ tầng! Trên máy chấm Windows/Themis mặc định Stack nhỏ có thể gây RTE nếu truyền nhiều biến cục bộ trong `dfs`. Hãy giảm thiểu biến cục bộ trong `dfs` hoặc dùng BFS để dựng `up[][]` nếu cần an toàn tuyệt đối.",
+  "mermaidCode": "flowchart TD\n    A[Bài toán truy vấn trên Cây] --> B{Yêu cầu bài toán}\n    B -->|Tìm 2 đỉnh xa nhất| C[\"Đường kính cây: 2 lần DFS\"]\n    B -->|Tìm tổ tiên chung và khoảng cách| D[LCA Binary Lifting]\n    C --> C1[DFS 1 từ đỉnh 1 tìm đỉnh xa nhất A]\n    C1 --> C2[DFS 2 từ A tìm đỉnh xa nhất B]\n    D --> D1[Tiền xử lý mảng up u j trong O N log N]\n    D1 --> D2[\"Bước 1: Đưa u và v về cùng độ sâu\"]\n    D2 --> D3[\"Bước 2: Nhảy đồng thời từ LOG về 0\"]\n    D3 --> D4[\"Khoảng cách: d u + d v - 2 d LCA\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nconst int LOG = 19; // 2^19 = 524288 > 2*10^5\n\nvector<int> adj[MAXN];\nint up[MAXN][LOG + 1]; // up[u][j] là tổ tiên thứ 2^j của u\nint depth[MAXN];       // Độ sâu của đỉnh u (gốc có độ sâu 0)\n\n// Tiền xử lý bảng up[][] và độ sâu trong O(N log N)\nvoid dfs(int u, int p) {\n    up[u][0] = p;\n    for (int j = 1; j <= LOG; ++j) {\n        up[u][j] = up[up[u][j - 1]][j - 1];\n    }\n    for (int v : adj[u]) {\n        if (v == p) continue;\n        depth[v] = depth[u] + 1;\n        dfs(v, u);\n    }\n}\n\n// Tìm tổ tiên chung gần nhất của u và v trong O(log N)\nint getLCA(int u, int v) {\n    if (depth[u] < depth[v]) swap(u, v); // Đảm bảo u sâu hơn hoặc bằng v\n    int diff = depth[u] - depth[v];\n    for (int j = 0; j <= LOG; ++j) {\n        if ((diff >> j) & 1) u = up[u][j]; // Đẩy u lên bằng độ sâu v\n    }\n    if (u == v) return u;\n    for (int j = LOG; j >= 0; --j) {\n        if (up[u][j] != up[v][j]) { // Nhảy đồng thời nếu chưa gặp nhau\n            u = up[u][j];\n            v = up[v][j];\n        }\n    }\n    return up[u][0]; // Cha trực tiếp chính là LCA\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Cây mẫu: 1-2, 1-3, 2-4, 2-5, 4-6\n    vector<pair<int,int>> edges = {{1,2},{1,3},{2,4},{2,5},{4,6}};\n    for (auto [u, v] : edges) { adj[u].push_back(v); adj[v].push_back(u); }\n    dfs(1, 1);\n    cout << \"LCA(6, 5) = \" << getLCA(6, 5) << '\\n'; // Output: 2\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Tiền xử lý DFS",
+        "variables": "depth: [1:0, 2:1, 3:1, 4:2, 5:2, 6:3] | up[6][0]=4, up[6][1]=2",
+        "note": "Đỉnh 6 có cha là 4 (nhảy 1) và ông là 2 (nhảy 2)."
+      },
+      {
+        "step": "Gọi getLCA(6, 5)",
+        "variables": "u = 6 (depth 3), v = 5 (depth 2) -> diff = 1",
+        "note": "Chênh lệch độ sâu là 1 (nhị phân 01)."
+      },
+      {
+        "step": "Cân bằng độ sâu",
+        "variables": "j = 0: bit 0 bật -> u = up[6][0] = 4",
+        "note": "Lúc này u = 4 và v = 5 cùng ở độ sâu 2, u != v."
+      },
+      {
+        "step": "Nhảy đồng thời",
+        "variables": "j = 1..19: up[4][j] == up[5][j] == 1 | j = 0: up[4][0] == up[5][0] == 2",
+        "note": "Tổ tiên 2^j của 4 và 5 luôn trùng nhau nên không nhảy thêm."
+      },
+      {
+        "step": "Trả kết quả",
+        "variables": "return up[4][0] = 2",
+        "note": "LCA(6, 5) = 2 chính xác."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Tìm LCA bằng cách leo từng bước 1 lên cha: O(N) mỗi truy vấn\nint lcaBrute(int u, int v) {\n    while (depth[u] > depth[v]) u = parent[u];\n    while (depth[v] > depth[u]) v = parent[v];\n    while (u != v) { u = parent[u]; v = parent[v]; }\n    return u;\n}\n// Với cây đường thẳng N = 2*10^5 và Q = 2*10^5 => Q * N = 4*10^10 (TLE)",
+    "optimalCode": "// Tìm LCA bằng Binary Lifting: O(log N) mỗi truy vấn\nint lcaOpt(int u, int v) {\n    if (depth[u] < depth[v]) swap(u, v);\n    int diff = depth[u] - depth[v];\n    for (int j = 0; j <= 19; ++j) if ((diff >> j) & 1) u = up[u][j];\n    if (u == v) return u;\n    for (int j = 19; j >= 0; --j)\n        if (up[u][j] != up[v][j]) { u = up[u][j]; v = up[v][j]; }\n    return up[u][0];\n}",
+    "explanation": "Trên cây suy biến thành đường thẳng dài N = 2 * 10^5 đỉnh, thuật toán leo từng bước mất O(N) cho mỗi truy vấn, với Q = 2 * 10^5 truy vấn tổng số phép tính lên tới 4 * 10^10 (TLE nặng). Binary Lifting chỉ mất tối đa 2 * 19 = 38 bước nhảy cho mỗi truy vấn, tổng cộng ~7.6 * 10^6 phép tính (chạy dưới 0.1 giây)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho cây $N$ đỉnh ($N \\le 2 \\cdot 10^5$) không trọng số. Tìm độ dài đường kính của cây.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `TREEDIST.INP` / `TREEDIST.OUT`):** Cho một cây có $N$ đỉnh ($1 \\le N \\le 2 \\cdot 10^5$). Cạnh thứ $i$ nối $u_i, v_i$ có trọng số nguyên dương $w_i$ ($1 \\le w_i \\le 10^9$). Cho $Q$ truy vấn ($Q \\le 2 \\cdot 10^5$), mỗi truy vấn gồm 2 đỉnh $a, b$. Hãy tính khoảng cách (tổng trọng số các cạnh trên đường đi đơn) giữa $a$ và $b$.\n- **Input mẫu:**\n```\n4 2\n1 2 1000000000\n2 3 1000000000\n2 4 500000000\n3 4\n1 3\n```\n- **Output mẫu:**\n```\n1500000000\n2000000000\n```",
+    "analysis": "- **Ví dụ 1:** Chạy DFS từ đỉnh 1 tìm đỉnh `A` xa nhất, rồi chạy DFS từ `A` tìm khoảng cách lớn nhất đến `B`. Thời gian $O(N)$.\n- **Ví dụ 2:**\n  1. Chọn đỉnh 1 làm gốc. Trong quá trình DFS dựng bảng `up[u][j]`, ta tính thêm mảng `distRoot[u]` là tổng trọng số cạnh từ gốc 1 đến đỉnh `u`.\n  2. Với mỗi truy vấn `(a, b)`, tìm `c = getLCA(a, b)`. Khoảng cách giữa `a` và `b` là: `distRoot[a] + distRoot[b] - 2 * distRoot[c]`.\n  3. **Bẫy `long long`:** Với $N = 2 \\cdot 10^5$ và $w_i = 10^9$, khoảng cách từ gốc tới một đỉnh có thể lên tới $2 \\cdot 10^{14}$, vượt xa kiểu `int`. Bắt buộc khai báo `long long distRoot[MAXN]`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nconst int LOG = 18;\n\nvector<pair<int, int>> adj[MAXN];\nint up[MAXN][LOG + 1], depth[MAXN];\nlong long distRoot[MAXN]; // Bắt buộc dùng long long chống tràn số\n\nvoid dfs(int u, int p) {\n    up[u][0] = p;\n    for (int j = 1; j <= LOG; ++j) {\n        up[u][j] = up[up[u][j - 1]][j - 1];\n    }\n    for (auto [v, w] : adj[u]) {\n        if (v == p) continue;\n        depth[v] = depth[u] + 1;\n        distRoot[v] = distRoot[u] + w;\n        dfs(v, u);\n    }\n}\n\nint getLCA(int u, int v) {\n    if (depth[u] < depth[v]) swap(u, v);\n    int diff = depth[u] - depth[v];\n    for (int j = 0; j <= LOG; ++j) {\n        if ((diff >> j) & 1) u = up[u][j];\n    }\n    if (u == v) return u;\n    for (int j = LOG; j >= 0; --j) {\n        if (up[u][j] != up[v][j]) {\n            u = up[u][j];\n            v = up[v][j];\n        }\n    }\n    return up[u][0];\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"TREEDIST.INP\", \"r\")) {\n        freopen(\"TREEDIST.INP\", \"r\", stdin);\n        freopen(\"TREEDIST.OUT\", \"w\", stdout);\n    }\n\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    for (int i = 1; i < n; ++i) {\n        int u, v, w;\n        cin >> u >> v >> w;\n        adj[u].push_back({v, w});\n        adj[v].push_back({u, w});\n    }\n\n    dfs(1, 1);\n    while (q--) {\n        int a, b;\n        cin >> a >> b;\n        int c = getLCA(a, b);\n        cout << distRoot[a] + distRoot[b] - 2 * distRoot[c] << '\\n';\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Khi nào thuật toán tìm Đường kính cây bằng 2 lần DFS/BFS sẽ cho ra kết quả SAI?",
+      "options": [
+        "A. Khi cây có số đỉnh N = 2 * 10^5",
+        "B. Khi cây suy biến thành một đường thẳng",
+        "C. Khi cây có các cạnh mang trọng số âm",
+        "D. Khi ta chọn đỉnh bắt đầu DFS đầu tiên là một đỉnh lá"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chứng minh của thuật toán 2 lần DFS dựa trên bất đẳng thức tam giác với trọng số không âm. Khi có cạnh trọng số âm, đỉnh xa nhất từ đỉnh bất kỳ không còn đảm bảo là một đầu mút của đường kính nữa; lúc này phải dùng Quy hoạch động trên cây (Tree DP)."
+    },
+    {
+      "question": "Trong vòng lặp nhảy đồng thời của hàm `getLCA(u, v)`, tại sao ta bắt buộc phải duyệt `j` GIẢM DẦN từ `LOG` về `0` mà không được duyệt tăng dần từ `0` lên `LOG`?",
+      "options": [
+        "A. Để code chạy nhanh hơn",
+        "B. Vì đây là cách biểu diễn nhị phân tham lam (giống chặt nhị phân) để nhảy bước lớn nhất có thể mà vẫn ở dưới LCA",
+        "C. Vì mảng `up[u][j]` chỉ lưu giá trị khi j lớn",
+        "D. Duyệt tăng dần hay giảm dần đều cho kết quả như nhau"
+      ],
+      "correctIndex": 1,
+      "explanation": "Muốn tiến sát ngay dưới LCA (cách LCA 1 cạnh), ta phải thử các bước nhảy lớn trước (từ bit cao nhất xuống bit thấp nhất). Nếu duyệt từ 0 lên, ta sẽ bỏ lỡ biểu diễn nhị phân chuẩn xác của khoảng cách cần nhảy và dừng sai vị trí."
+    },
+    {
+      "question": "Với cây có $N = 2 \\cdot 10^5$ đỉnh và $Q = 2 \\cdot 10^5$ truy vấn tìm LCA, giá trị `LOG` tối thiểu cần chọn để không bao giờ bị thiếu bước nhảy là bao nhiêu?",
+      "options": [
+        "A. LOG = 15 (2^15 = 32768)",
+        "B. LOG = 16 (2^16 = 65536)",
+        "C. LOG = 18 (2^18 = 262144)",
+        "D. LOG = 30 (2^30 = 10^9)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cần $2^{\\text{LOG}} \\ge N = 200,000$. Vì $2^{17} = 131072 < 200000$ còn $2^{18} = 262144 > 200000$, nên `LOG = 18` là tối thiểu an toàn (chọn 30 sẽ gây lãng phí RAM không cần thiết)."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Tree Diameter (Đường kính cây)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1131"
+    },
+    {
+      "title": "Company Queries II (LCA cơ bản)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1688"
+    },
+    {
+      "title": "Distance Queries (Khoảng cách 2 đỉnh dùng LCA)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1135"
+    },
+    {
+      "title": "LUBENICA - Tìm cạnh Min/Max trên đường đi bằng Binary Lifting",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/lubenica"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "1-7",
+  "title": "Làm quen STL (vector, lỗi size() - 1, sort O(N log N) & Comparator chuẩn)",
+  "stage": "Chặng 1: Cấp Trường",
+  "visualizerType": null,
+  "analogy": "`std::vector` giống như một đoàn tàu hỏa thông minh có thể tự động nối thêm toa mới mỗi khi có thêm hành khách (`push_back`), thay vì phải cố định số toa từ đầu như mảng tĩnh. Còn `std::sort` kèm Comparator giống như một trọng tài siêu tốc có thể sắp xếp 100.000 thí sinh trong chớp mắt theo đúng tiêu chí bạn tự đặt ra.",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**STL (Standard Template Library)** là vũ khí tối thượng của C++ trong lập trình thi đấu. Ở Chặng 1, hai công cụ quan trọng nhất bạn cần làm chủ là **`std::vector`** (mảng động thay thế mảng tĩnh khi không biết trước kích thước hoặc cần truyền vào hàm gọn gàng) và **`std::sort`** (hàm sắp xếp tốc độ cao $O(N \\log N)$ giúp giải quyết hàng loạt bài toán tìm kiếm, tham lam và gom nhóm).\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **`std::vector<T> v;`:**\n  - Khởi tạo có sẵn kích thước: `vector<int> v(n, 0);` (tạo $n$ phần tử đều bằng $0$). Độ phức tạp: $O(N)$.\n  - Thao tác cơ bản: `v.push_back(x)` (thêm cuối - $O(1)$ trung bình), `v.pop_back()` (xóa cuối - $O(1)$), `v.size()` (số phần tử - $O(1)$), `v.empty()` (kiểm tra rỗng - $O(1)$), `v.clear()` (xóa sạch - $O(N)$).\n- **`std::sort(first, last, cmp);`:**\n  - Sắp xếp mảng tĩnh `a[1..n]`: `sort(a + 1, a + n + 1);` (tăng dần).\n  - Sắp xếp vector `v`: `sort(v.begin(), v.end());` (tăng dần) hoặc `sort(v.begin(), v.end(), greater<int>());` (giảm dần).\n  - Độ phức tạp: $O(N \\log N)$ (dùng thuật toán Introsort), bộ nhớ phụ $O(\\log N)$.\n- **Hàm so sánh tùy biến (Comparator):** Khi cần sắp xếp `struct` hoặc theo tiêu chí riêng (VD: điểm giảm dần, nếu bằng điểm thì tên tăng dần), ta viết hàm `bool cmp(const T &a, const T &b)`. Hàm trả về `true` nếu muốn **`a` đứng trước `b`**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tử thần `v.size() - 1`:** Hàm `v.size()` trả về kiểu **số nguyên không dấu** (`size_t` / `unsigned long long`). Nếu vector `v` đang **rỗng** (`v.size() == 0`), phép tính `v.size() - 1` sẽ không ra `-1` mà bị **tràn ngược thành $18.446.744.073.709.551.615$** ($2^{64}-1$)! Khi đó vòng lặp `for (int i = 0; i < v.size() - 1; i++)` sẽ chạy vô tận và crash (RTE/TLE). **Cách sửa:** Luôn ép kiểu `(int)v.size() - 1` hoặc viết `i + 1 < v.size()`.\n- **Bẫy Strict Weak Ordering trong Comparator:** Khi viết `cmp(a, b)`, **TUYỆT ĐỐI KHÔNG** dùng dấu `<=` hoặc `>=` (ví dụ `return a <= b;` là SAI). Nếu `a == b`, hàm `cmp(a, b)` bắt buộc phải trả về `false`, nếu không `std::sort` sẽ bị lỗi bộ nhớ (Segmentation Fault / 0 điểm) trên các test có nhiều phần tử bằng nhau.\n- **Bẫy phạm vi nửa khoảng `[first, last)`:** `sort(a, a + n)` chỉ sắp xếp từ `a[0]` đến `a[n-1]`. Nếu dùng chỉ số từ `1` đến `n`, phải viết `sort(a + 1, a + n + 1)`.",
+  "mermaidCode": "mindmap\n  root((STL Co Ban))\n    std vector\n      Mang dong tu gian no\n      push_back va pop_back O1\n      Bay v.size tru 1 khi rong\n    std sort\n      Do phuc tap O N log N\n      Nua khoang first den last\n      greater de sap xep giam dan\n    Comparator tuy bien\n      Tra ve true neu a truoc b\n      Cam dung dau nho hon bang",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Student {\n    string name;\n    int score;\n};\n\n// Comparator chuan: Diem giam dan, neu bang diem thi ten tang dan\nbool cmp(const Student &a, const Student &b) {\n    if (a.score != b.score) return a.score > b.score; // Khong dung >=\n    return a.name < b.name;\n}\n\nint main() {\n    vector<Student> ds = {{\"An\", 8}, {\"Binh\", 9}, {\"Cuong\", 8}};\n    \n    // Sap xep vector trong O(N log N)\n    sort(ds.begin(), ds.end(), cmp);\n    \n    // Duyet an toan, tranh bay size() - 1\n    for (int i = 0; i < (int)ds.size(); i++) {\n        cout << ds[i].name << \": \" << ds[i].score << '\\n';\n    }\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Bước 1",
+        "variables": "ds = [(An,8), (Binh,9), (Cuong,8)]",
+        "note": "Khởi tạo vector gồm 3 học sinh."
+      },
+      {
+        "step": "Bước 2",
+        "variables": "cmp(Binh, An) -> true",
+        "note": "Binh có điểm 9 > 8 nên Binh được xếp lên đầu."
+      },
+      {
+        "step": "Bước 3",
+        "variables": "cmp(An, Cuong) -> true",
+        "note": "Cùng điểm 8, so sánh tên: \"An\" < \"Cuong\" nên An đứng trước Cuong."
+      },
+      {
+        "step": "Bước 4",
+        "variables": "Kết quả: Binh(9), An(8), Cuong(8)",
+        "note": "In danh sách đã sắp xếp chuẩn xác."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Sap xep noi bot (Bubble Sort): O(N^2)\nfor (int i = 0; i < n; i++) {\n    for (int j = i + 1; j < n; j++) {\n        if (a[i] > a[j]) swap(a[i], a[j]);\n    }\n}",
+    "optimalCode": "// Sap xep bang std::sort: O(N log N)\nsort(a.begin(), a.end());",
+    "explanation": "Với $N = 10^5$, Bubble Sort tốn $N^2 / 2 \\approx 5 \\cdot 10^9$ phép so sánh (mất ~50 giây -> TLE). `std::sort` chỉ tốn $N \\log_2 N \\approx 1.7 \\cdot 10^6$ phép so sánh (mất ~0.02 giây -> AC)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho mảng $N \\le 10^5$ số nguyên. Đếm xem có bao nhiêu giá trị phân biệt trong mảng.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `CHONQUA.INP` / `CHONQUA.OUT`):** Có $N \\le 10^5$ món quà, món thứ $i$ có giá trị $a_i$ ($|a_i| \\le 10^9$). Bạn được chọn đúng $K$ món quà ($1 \\le K \\le N$). Hãy tìm tổng giá trị lớn nhất có thể đạt được.\n- Input mẫu (`CHONQUA.INP`):\n`5 3`\n`4 -2 10 7 1`\n- Output mẫu (`CHONQUA.OUT`): `21` (chọn 10, 7, 4).",
+    "analysis": "- **Ví dụ 1:** Sắp xếp mảng tăng dần trong $O(N \\log N)$. Khi đó các số bằng nhau sẽ đứng sát nhau. Duyệt qua mảng, mỗi khi `a[i] != a[i-1]` thì tăng biến đếm.\n- **Ví dụ 2:** Để tổng $K$ món quà lớn nhất, ta sắp xếp mảng `vector<long long>` giảm dần bằng `greater<long long>()` trong $O(N \\log N)$, rồi cộng $K$ phần tử đầu tiên. **Bẫy `long long`:** $N = 10^5, a_i = 10^9 \\rightarrow$ tổng có thể lên tới $10^{14}$, bắt buộc dùng `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"CHONQUA.INP\", \"r\", stdin);\n    freopen(\"CHONQUA.OUT\", \"w\", stdout);\n\n    int n, k;\n    if (!(cin >> n >> k)) return 0;\n    vector<long long> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n\n    // Sap xep giam dan trong O(N log N)\n    sort(a.begin(), a.end(), greater<long long>());\n\n    long long ans = 0;\n    for (int i = 0; i < k; i++) ans += a[i];\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Cho `vector<int> v;` (đang rỗng). Điều gì xảy ra khi chạy vòng lặp `for (int i = 0; i < v.size() - 1; i++) cout << v[i];`?",
+      "options": [
+        "A. Không in ra gì và kết thúc bình thường",
+        "B. In ra số 0 rồi kết thúc",
+        "C. Bị tràn số không dấu (v.size() - 1 thành số cực lớn) dẫn đến Runtime Error / TLE",
+        "D. Báo lỗi biên dịch (Compile Error)"
+      ],
+      "correctIndex": 2,
+      "explanation": "`v.size()` có kiểu `size_t` (unsigned). Khi `v` rỗng, `0 - 1` tràn thành $2^{64}-1$. Vòng lặp sẽ chạy vào vùng nhớ rác `v[0]`, `v[1]`... gây crash chương trình."
+    },
+    {
+      "question": "Hàm Comparator nào sau đây viết SAI chuẩn C++ và có thể làm `std::sort` bị crash trên test lớn?",
+      "options": [
+        "A. bool cmp(int a, int b) { return a > b; }",
+        "B. bool cmp(int a, int b) { return a < b; }",
+        "C. bool cmp(int a, int b) { return a >= b; }",
+        "D. bool cmp(int a, int b) { return abs(a) < abs(b); }"
+      ],
+      "correctIndex": 2,
+      "explanation": "Comparator phải thỏa mãn Strict Weak Ordering: khi `a == b` bắt buộc trả về `false`. Cách C dùng `>=` sẽ trả về `true` khi `a == b`, làm thuật toán phân hoạch trong `std::sort` đi quá biên mảng và gây Segmentation Fault."
+    },
+    {
+      "question": "Để sắp xếp mảng tĩnh `int a[100005]` có các phần tử được lưu từ `a[1]` đến `a[n]`, câu lệnh nào đúng?",
+      "options": [
+        "A. sort(a, a + n);",
+        "B. sort(a + 1, a + n);",
+        "C. sort(a + 1, a + n + 1);",
+        "D. sort(a[1], a[n]);"
+      ],
+      "correctIndex": 2,
+      "explanation": "`std::sort(first, last)` sắp xếp trên nửa khoảng `[first, last)` (không bao gồm `last`). Do đó muốn sắp xếp từ `a[1]` đến `a[n]` phải truyền `a + 1` và `a + n + 1`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Distinct Numbers (Đếm số phân biệt bằng sort)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1621"
+    },
+    {
+      "title": "Sắp xếp mảng cơ bản",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/105"
+    },
+    {
+      "title": "Sắp xếp điểm tọa độ (Comparator)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/106"
+    }
+  ]
+}

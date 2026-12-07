@@ -1,0 +1,101 @@
+{
+  "id": "4-9",
+  "title": "Xâu nâng cao (Phần 2): Thuật toán Manacher & Mảng hậu tố (Suffix Array + LCP)",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Thuật toán Manacher giống như việc soi gương: nếu bạn đứng trong một hành lang đối xứng khổng lồ, bạn không cần đo lại từ đầu xem bên phải có giống bên trái không mà có thể chép ngay kết quả của hình ảnh phản chiếu bên trái. Còn Mảng hậu tố (Suffix Array) giống như mục lục tra cứu cuối sách giáo khoa đã xếp theo thứ tự bảng chữ cái giúp tìm mọi từ khóa chỉ trong tích tắc.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nỞ Chặng 3, ta đã dùng Băm xâu (Rolling Hash) kết hợp chặt nhị phân để tìm xâu đối xứng dài nhất trong $O(N \\log N)$ hoặc so sánh 2 xâu con trong $O(\\log N)$. Tuy nhiên, ở đấu trường VOI với $N \\le 10^6$ hoặc các bài toán đếm số xâu con phân biệt, tìm xâu con chung dài nhất của nhiều xâu, Hash có thể bị TLE hoặc rủi ro va chạm. Lúc này, hai vũ khí chuyên sâu nhất về xâu là **Manacher** và **Suffix Array + LCP**:\n- **Thuật toán Manacher:** Tìm bán kính của **mọi xâu con đối xứng (Palindrome)** có tâm tại mọi vị trí trong xâu chỉ trong **$O(N)$** tuyệt đối.\n- **Mảng hậu tố (Suffix Array - SA) & Mảng LCP (Longest Common Prefix):** Sắp xếp toàn bộ $N$ hậu tố của xâu theo thứ tự từ điển trong **$O(N \\log N)$** và dùng thuật toán **Kasai** tính mảng `lcp[i]` (độ dài tiền tố chung dài nhất giữa hai hậu tố đứng kề nhau trong SA) trong **$O(N)$**.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Thuật toán Manacher — $O(N)$:**\n- Để không phải chia 2 trường hợp đối xứng độ dài lẻ (`aba`) và chẵn (`abba`), ta chèn ký tự phân cách `#` vào giữa mọi ký tự và hai đầu: `\"abba\"` $\\to$ `\"#a#b#b#a#\"`. Khi đó mọi xâu đối xứng đều có độ dài lẻ!\n- Duy trì đoạn đối xứng `[l, r]` vươn xa nhất về bên phải hiện tại. Với tâm `i`, nếu `i < r`, ta tận dụng tính đối xứng gương qua tâm `l + r - i`: `p[i] = min(r - i, p[l + r - i])`, sau đó mới mở rộng thêm từng bước `while (t[i - p[i] - 1] == t[i + p[i] + 1]) p[i]++;`. Vì `r` chỉ tăng tối đa $2N$ lần, tổng thời gian là **$O(N)$**, bộ nhớ **$O(N)$**.\n- Độ dài xâu đối xứng thực tế tại tâm `i` trong xâu gốc chính là `p[i]`.\n\n**b) Suffix Array & Kasai LCP — $O(N \\log N)$:**\n- **Xây dựng SA (Prefix Doubling + Counting Sort):** Thêm ký tự sentinel nhỏ nhất (như `'$'` hoặc `'\\0'`) vào cuối xâu. Ở bước $k$, ta đã biết thứ hạng `rank[i]` của mọi hậu tố dựa trên $2^k$ ký tự đầu. Để sắp xếp theo $2^{k+1}$ ký tự đầu, mỗi hậu tố `i` được đại diện bởi cặp `(rank[i], rank[(i + 2^k) % n])`. Dùng Radix Sort (Counting Sort 2 lần) để sắp xếp trong $O(N)$. Lặp $\\lceil \\log_2 N \\rceil$ bước $\\implies$ Tổng **$O(N \\log N)$**, bộ nhớ **$O(N)$**.\n- **Thuật toán Kasai tính LCP — $O(N)$:** Dựa trên định lý: nếu hậu tố bắt đầu tại `i` có LCP với hậu tố đứng ngay sau nó trong SA là `h`, thì hậu tố `i + 1` chắc chắn có LCP ít nhất là `max(0, h - 1)`. Nhờ đó biến `h` chỉ giảm tối đa $N$ lần, tổng thời gian tính toàn bộ mảng `lcp[]` là **$O(N)$**.\n- **Ứng dụng kinh điển — Đếm số xâu con phân biệt:** Tổng số xâu con là $\\frac{N(N+1)}{2}$. Mỗi phần tử `lcp[i]` đại diện cho đúng `lcp[i]` xâu con bị trùng lặp với hậu tố đứng trước. Vậy số xâu con phân biệt là:\n$$\\text{Ans} = \\frac{N(N+1)}{2} - \\sum_{i=1}^{N-1} \\text{lcp}[i]$$\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy biên mảng trong Manacher:** Xâu biến đổi `t` có độ dài $2N + 1$ (hoặc $2N + 3$ nếu thêm 2 ký tự lính canh `^` ở đầu và `$` ở cuối để khỏi kiểm tra biên). Luôn khai báo mảng `p[]` kích thước tối thiểu `2 * MAXN + 5`.\n- **Bẫy thiếu ký tự kết thúc trong Suffix Array:** Bắt buộc nối thêm một ký tự nhỏ hơn mọi ký tự trong bảng chữ cái (ví dụ `s += '$'` với mã ASCII 36 < `'a'`) trước khi dựng SA, để đảm bảo không có hậu tố nào là tiền tố của hậu tố khác làm sai thứ tự vòng.\n- **Bẫy tràn số `long long`:** Khi đếm số xâu con phân biệt với $N = 10^5$, giá trị $\\frac{N(N+1)}{2} \\approx 5 \\cdot 10^9$ chắc chắn tràn `int`. Luôn tính bằng `1LL * n * (n + 1) / 2`.\n- **Bẫy hiệu năng:** Tránh dùng `std::sort` để sắp xếp cặp `(rank1, rank2)` trong vòng lặp Prefix Doubling vì độ phức tạp sẽ thành $O(N \\log^2 N)$ dễ TLE khi $N = 5 \\cdot 10^5$. Hãy dùng Counting Sort chuẩn $O(N \\log N)$.",
+  "mermaidCode": "mindmap\n  root((Xau Nang Cao P2))\n    Manacher O N\n      Chen ky tu phan cach\n      Doan doi xung xa nhat l r\n      Lay doi xung guong l+r-i\n      Tim moi tam doi xung chan le\n    Suffix Array O N log N\n      Them ky tu sentinel cuoi xau\n      Nhan doi tien to Prefix Doubling\n      Sap xep bang Counting Sort\n    Thuat toan Kasai LCP O N\n      Tinh tien to chung ke nhau\n      Dem xau con phan biet\n      Ket hop Sparse Table hoi LCP bat ky",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Thuật toán Manacher tìm xâu con đối xứng dài nhất trong O(N)\nint manacher(const string &s) {\n    // Chèn '^' ở đầu, '#' xen kẽ, '$' ở cuối để tránh kiểm tra biên\n    string t = \"^#\";\n    for (char c : s) {\n        t.push_back(c);\n        t.push_back('#');\n    }\n    t.push_back('$');\n\n    int n = t.size();\n    vector<int> p(n, 0);\n    int l = 0, r = 0, maxLen = 0;\n\n    for (int i = 1; i < n - 1; ++i) {\n        // Tận dụng tính đối xứng gương nếu i nằm trong [l, r]\n        if (i < r) p[i] = min(r - i, p[l + r - i]);\n\n        // Mở rộng đối xứng quanh tâm i\n        while (t[i - p[i] - 1] == t[i + p[i] + 1]) p[i]++;\n\n        // Cập nhật đoạn [l, r] vươn xa nhất về bên phải\n        if (i + p[i] > r) {\n            l = i - p[i];\n            r = i + p[i];\n        }\n        maxLen = max(maxLen, p[i]);\n    }\n    return maxLen;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    string s = \"abacaba\";\n    cout << \"Do dai Palindrome dai nhat: \" << manacher(s) << '\\n'; // Output: 7\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Biến đổi xâu s = \"aba\"",
+        "variables": "t = \"^#a#b#a#$\", l = 0, r = 0",
+        "note": "Chèn lính canh ^, $ và ký tự # xen kẽ."
+      },
+      {
+        "step": "i = 2 (t[2] = 'a')",
+        "variables": "p[2] = 1, l = 1, r = 3, maxLen = 1",
+        "note": "t[1]=='#' == t[3]=='#', cập nhật [l, r] = [1, 3]."
+      },
+      {
+        "step": "i = 4 (t[4] = 'b')",
+        "variables": "p[4] = 3, l = 1, r = 7, maxLen = 3",
+        "note": "Mở rộng được \"#a#b#a#\", bán kính p[4] = 3 (độ dài \"aba\")."
+      },
+      {
+        "step": "i = 6 (t[6] = 'a')",
+        "variables": "i < r (6 < 7) -> mirror = 1+7-6 = 2 -> p[6] = min(1, p[2]) = 1",
+        "note": "Chép ngay kết quả đối xứng gương p[2] = 1 mà không cần so sánh lại."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Đếm số xâu con phân biệt bằng cách cắt mọi xâu con đưa vào set\nset<string> st;\nfor (int i = 0; i < n; ++i)\n    for (int j = i; j < n; ++j)\n        st.insert(s.substr(i, j - i + 1));\ncout << st.size();\n// Độ phức tạp: O(N^3 log N) thời gian, O(N^3) bộ nhớ -> TLE & MLE khi N = 1000",
+    "optimalCode": "// Dùng Suffix Array O(N log N) + Kasai LCP O(N)\n// Tổng số xâu con phân biệt = N*(N+1)/2 - sum(lcp[i])\nlong long ans = 1LL * n * (n + 1) / 2;\nfor (int x : lcp) ans -= x;\ncout << ans;\n// Độ phức tạp: O(N log N) thời gian, O(N) bộ nhớ -> AC với N = 2*10^5",
+    "explanation": "Với N = 10^5, code trâu sinh ra 5 * 10^9 xâu con (chắc chắn MLE và TLE). Dùng Suffix Array kết hợp thuật toán Kasai chỉ tốn khoảng 1.7 * 10^6 phép tính và vài MB RAM, chạy dưới 0.1 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho xâu $S$ độ dài $N \\le 10^6$ gồm các chữ cái thường. Tìm độ dài xâu con đối xứng dài nhất của $S$.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `SUBSTR.INP` / `SUBSTR.OUT`):** Cho xâu $S$ độ dài $N \\le 2 \\cdot 10^5$ gồm các chữ cái thường `'a'..'z'`. Hãy đếm số lượng **xâu con liên tiếp phân biệt** của $S$.\n- Input mẫu (`SUBSTR.INP`): `ababa`\n- Output mẫu (`SUBSTR.OUT`): `9` (gồm: `a, b, ab, ba, aba, bab, abab, baba, ababa`).",
+    "analysis": "- **Ví dụ 1:** Áp dụng trực tiếp thuật toán Manacher $O(N)$ như phần Code minh họa.\n- **Ví dụ 2:**\n  1. Nối ký tự `'$'` vào cuối xâu `s` rồi dựng **Suffix Array** `sa[]` bằng Prefix Doubling + Counting Sort trong $O(N \\log N)$.\n  2. Bỏ hậu tố rỗng `'$'` (nằm ở `sa[0]`), dùng thuật toán **Kasai** tính mảng `lcp[]` trong $O(N)$.\n  3. Đáp án là `1LL * n * (n + 1) / 2 - sum(lcp)`. Chú ý dùng `long long` vì đáp án tối đa lên tới $\\approx 2 \\cdot 10^{10}$.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Xây dựng Suffix Array O(N log N) bằng Prefix Doubling + Counting Sort\nvector<int> buildSA(string s) {\n    s += '$';\n    int n = s.size(), alphabet = 256;\n    vector<int> p(n), c(n), cnt(max(alphabet, n), 0);\n\n    for (int i = 0; i < n; ++i) cnt[s[i]]++;\n    for (int i = 1; i < alphabet; ++i) cnt[i] += cnt[i - 1];\n    for (int i = 0; i < n; ++i) p[--cnt[s[i]]] = i;\n    c[p[0]] = 0;\n    int classes = 1;\n    for (int i = 1; i < n; ++i) {\n        if (s[p[i]] != s[p[i - 1]]) classes++;\n        c[p[i]] = classes - 1;\n    }\n\n    vector<int> pn(n), cn(n);\n    for (int h = 0; (1 << h) < n; ++h) {\n        for (int i = 0; i < n; ++i) {\n            pn[i] = p[i] - (1 << h);\n            if (pn[i] < 0) pn[i] += n;\n        }\n        fill(cnt.begin(), cnt.begin() + classes, 0);\n        for (int i = 0; i < n; ++i) cnt[c[pn[i]]]++;\n        for (int i = 1; i < classes; ++i) cnt[i] += cnt[i - 1];\n        for (int i = n - 1; i >= 0; --i) p[--cnt[c[pn[i]]]] = pn[i];\n        cn[p[0]] = 0;\n        classes = 1;\n        for (int i = 1; i < n; ++i) {\n            pair<int, int> cur = {c[p[i]], c[(p[i] + (1 << h)) % n]};\n            pair<int, int> prev = {c[p[i - 1]], c[(p[i - 1] + (1 << h)) % n]};\n            if (cur != prev) classes++;\n            cn[p[i]] = classes - 1;\n        }\n        c.swap(cn);\n        if (classes == n) break;\n    }\n    p.erase(p.begin()); // Bỏ hậu tố '$'\n    return p;\n}\n\n// Thuật toán Kasai tính mảng LCP trong O(N)\nvector<int> buildLCP(const string &s, const vector<int> &sa) {\n    int n = s.size();\n    vector<int> rank(n, 0), lcp(n - 1, 0);\n    for (int i = 0; i < n; ++i) rank[sa[i]] = i;\n    int k = 0;\n    for (int i = 0; i < n; ++i) {\n        if (rank[i] == n - 1) { k = 0; continue; }\n        int j = sa[rank[i] + 1];\n        while (i + k < n && j + k < n && s[i + k] == s[j + k]) k++;\n        lcp[rank[i]] = k;\n        if (k > 0) k--;\n    }\n    return lcp;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"SUBSTR.INP\", \"r\")) {\n        freopen(\"SUBSTR.INP\", \"r\", stdin);\n        freopen(\"SUBSTR.OUT\", \"w\", stdout);\n    }\n\n    string s;\n    if (!(cin >> s)) return 0;\n    int n = s.size();\n    vector<int> sa = buildSA(s);\n    vector<int> lcp = buildLCP(s, sa);\n\n    long long ans = 1LL * n * (n + 1) / 2;\n    for (int x : lcp) ans -= x;\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong thuật toán Manacher, tại sao người ta thường chèn ký tự `#` xen kẽ giữa các ký tự của xâu gốc?",
+      "options": [
+        "A. Để tăng độ dài xâu cho dễ chia hết cho 2",
+        "B. Để quy cả xâu đối xứng độ dài chẵn và độ dài lẻ về cùng một dạng tâm lẻ duy nhất",
+        "C. Để tránh tràn số nguyên",
+        "D. Để thuật toán chạy nhanh gấp đôi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Xâu đối xứng chẵn như \"abba\" có tâm nằm giữa hai chữ 'b'. Khi chèn `#` thành \"#a#b#b#a#\", tâm của nó chính là ký tự `#` ở giữa, giúp xử lý đồng nhất cả chẵn và lẻ trong 1 vòng lặp."
+    },
+    {
+      "question": "Cho xâu `S = \"aaaa\"` (độ dài $N = 4$). Mảng `lcp` của Suffix Array có các giá trị là `[1, 2, 3]`. Số xâu con phân biệt của `S` là bao nhiêu?",
+      "options": [
+        "A. 10",
+        "B. 6",
+        "C. 4",
+        "D. 3"
+      ],
+      "correctIndex": 2,
+      "explanation": "Áp dụng công thức `N*(N+1)/2 - sum(lcp) = 4*5/2 - (1 + 2 + 3) = 10 - 6 = 4` (gồm: \"a\", \"aa\", \"aaa\", \"aaaa\")."
+    },
+    {
+      "question": "Tại sao thuật toán Kasai tính toàn bộ mảng LCP chỉ mất $O(N)$ dù có vòng lặp `while` so sánh từng ký tự?",
+      "options": [
+        "A. Vì vòng while chạy tối đa 26 lần",
+        "B. Vì mỗi bước duyệt `i` giá trị `k` giảm đi tối đa 1, nên tổng số lần tăng `k` trong cả chương trình không quá $2N$",
+        "C. Vì các hậu tố đã được băm sẵn",
+        "D. Vì độ dài xâu luôn nhỏ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Giá trị `k` luôn nằm trong $[0, N]$ và chỉ giảm tối đa 1 đơn vị sau mỗi bước lặp của `i` (`if (k > 0) k--;`). Do đó tổng số lần lệnh `k++` thực thi trên toàn bộ vòng lặp là $O(N)$."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Longest Palindrome (Thuật toán Manacher)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1111"
+    },
+    {
+      "title": "Substring Distribution / Counting Patterns (Suffix Array)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/2105"
+    },
+    {
+      "title": "PALINY - Palindrome dài nhất",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/paliny"
+    },
+    {
+      "title": "DISUBSTR - Đếm xâu con phân biệt",
+      "platform": "VNOJ / SPOJ",
+      "url": "https://oj.vnoi.info/problem/subst1"
+    }
+  ]
+}

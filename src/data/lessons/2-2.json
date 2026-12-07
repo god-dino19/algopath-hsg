@@ -1,0 +1,106 @@
+{
+  "id": "2-2",
+  "title": "Mảng cộng dồn 1D/2D (Prefix Sum) & Mảng hiệu (Difference Array)",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": "prefix_sum",
+  "analogy": "Mảng cộng dồn giống như đồng hồ công-tơ-mét trên xe máy: muốn biết hôm nay bạn đi bao nhiêu km, bạn không cần cộng từng mét đường mà chỉ cần lấy số công-tơ-mét cuối ngày trừ đi số đầu ngày. Còn Mảng hiệu giống như việc ghi chú 'từ trạm 2 có thêm 5 khách lên, qua trạm 5 thì 5 khách đó xuống' để cuối tuyến mới cộng dồn lại số khách trên từng chặng.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong các bài toán xử lý mảng tĩnh (mảng không bị thay đổi xen kẽ với truy vấn), có hai nhu cầu cực kỳ phổ biến:\n- **Truy vấn tổng đoạn nhiều lần (Prefix Sum):** Cho mảng $A$ gồm $N$ phần tử và $Q$ truy vấn ($N, Q \\le 10^5$), mỗi truy vấn yêu cầu tính tổng các phần tử từ vị trí $L$ đến $R$. Dùng vòng lặp cộng trực tiếp tốn $O(Q \\cdot N) = 10^{10}$ (TLE). Mảng cộng dồn tiền xử lý trong $O(N)$ để trả lời mỗi truy vấn trong $O(1)$.\n- **Cập nhật cả đoạn nhiều lần (Difference Array):** Cho mảng $A$ và $Q$ thao tác, mỗi thao tác cộng thêm giá trị $V$ vào mọi phần tử từ $L$ đến $R$, sau đó mới in ra mảng cuối cùng. Dùng vòng lặp cộng trực tiếp tốn $O(Q \\cdot N)$ (TLE). Mảng hiệu xử lý mỗi thao tác cộng đoạn trong $O(1)$, sau đó khôi phục mảng trong $O(N)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Mảng cộng dồn 1D (1-based):**\n- Khởi tạo `P[0] = 0`. Với $i$ từ $1$ đến $N$: $P[i] = P[i-1] + A[i]$.\n- Tổng đoạn $[L, R]$ là: $\\text{Sum}(L, R) = P[R] - P[L-1]$.\n- **Độ phức tạp:** Tiền xử lý $O(N)$, truy vấn $O(1)$, bộ nhớ $O(N)$.\n\n**Mảng cộng dồn 2D (Ma trận $N \\times M$, 1-based):**\n- $P[i][j]$ là tổng hình chữ nhật từ góc $(1, 1)$ đến $(i, j)$.\n- Công thức dựng bảng: $P[i][j] = A[i][j] + P[i-1][j] + P[i][j-1] - P[i-1][j-1]$.\n- Tổng hình chữ nhật con từ $(x_1, y_1)$ đến $(x_2, y_2)$:\n$$\\text{Sum} = P[x_2][y_2] - P[x_1-1][y_2] - P[x_2][y_1-1] + P[x_1-1][y_1-1]$$\n- **Độ phức tạp:** Tiền xử lý $O(N \\cdot M)$, truy vấn $O(1)$, bộ nhớ $O(N \\cdot M)$.\n\n**Mảng hiệu 1D (Difference Array):**\n- Khởi tạo mảng hiệu $D$ bằng 0 (hoặc $D[i] = A[i] - A[i-1]$).\n- Để cộng thêm $V$ vào mọi phần tử trong đoạn $[L, R]$, chỉ cần đúng 2 dòng:\n  `D[L] += V;` và `D[R + 1] -= V;`.\n- Sau khi xong hết $Q$ thao tác, cộng dồn mảng $D$ (`D[i] += D[i-1]`) rồi cộng vào $A[i]$ là ra kết quả cuối cùng.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Luôn dùng chỉ số 1-based (`1..N`):** Khi dùng 1-based, phần tử `P[0]` tự động bằng 0 nên công thức `P[R] - P[L-1]` hoạt động trơn tru ngay cả khi `L = 1` mà không cần viết câu lệnh `if (L == 1)` rườm rà.\n- **Bẫy tràn số `long long`:** Dù $A[i] \\le 10^9$ vừa kiểu `int`, nhưng tổng của $10^5$ phần tử lên tới $10^{14}$, chắc chắn tràn `int`! Mảng `P[]` và mảng `D[]` **bắt buộc phải khai báo `long long`**.\n- **Bẫy biên mảng `R + 1` trong Mảng hiệu:** Khi `R = N`, lệnh `D[R + 1] -= V` sẽ ghi vào ô `D[N + 1]`. Do đó luôn khai báo kích thước mảng dư ít nhất 5 phần tử (`MAXN = 100005` hoặc `200005`).\n- **Bẫy dùng sai bài toán:** Nếu đề bài vừa cập nhật đoạn vừa xen kẽ hỏi tổng đoạn liên tục (Online), Prefix Sum / Difference Array sẽ không dùng được nữa mà phải nâng cấp lên Fenwick Tree (BIT) hoặc Segment Tree ở Chặng 3.",
+  "mermaidCode": "flowchart TD\n    A[Bài toán truy vấn trên đoạn tĩnh] --> B{Loại thao tác chính}\n    B -->|Hỏi tổng đoạn L đến R nhiều lần| C[Dùng Prefix Sum]\n    B -->|Cộng V vào đoạn L đến R nhiều lần| D[Dùng Difference Array]\n    C --> C1[\"Mảng 1D: P R trừ P L-1\"]\n    C --> C2[\"Mảng 2D: Bao hàm loại trừ 4 góc\"]\n    D --> D1[\"Cập nhật O 1: D L += V và D R+1 -= V\"]\n    D --> D2[Cộng dồn lại D ở cuối chương trình]\n    C1 --> E[Nhớ dùng long long và chỉ số 1-based]\n    D2 --> E",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long a[MAXN], pref[MAXN], diff[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 5;\n    // Mảng gốc 1-based: [0, 3, 1, 4, 2, 5]\n    long long initVal[] = {0, 3, 1, 4, 2, 5};\n    for (int i = 1; i <= n; ++i) {\n        a[i] = initVal[i];\n        pref[i] = pref[i - 1] + a[i]; // Xây mảng cộng dồn\n    }\n\n    // 1. Truy vấn tổng đoạn [2, 4] trong O(1)\n    cout << \"Tong [2..4] = \" << pref[4] - pref[1] << '\\n'; // 1 + 4 + 2 = 7\n\n    // 2. Mảng hiệu: Cộng 10 vào đoạn [2, 4] trong O(1)\n    diff[2] += 10;\n    diff[4 + 1] -= 10;\n\n    // Khôi phục mảng sau cập nhật\n    for (int i = 1; i <= n; ++i) {\n        diff[i] += diff[i - 1];\n        a[i] += diff[i];\n        cout << a[i] << \" \"; // Output: 3 11 14 12 5\n    }\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Xây pref[1..5]",
+        "variables": "pref = [0, 3, 4, 8, 10, 15]",
+        "note": "Mỗi ô pref[i] bằng tổng từ a[1] đến a[i]."
+      },
+      {
+        "step": "Tính Sum(2, 4)",
+        "variables": "pref[4] - pref[1] = 10 - 3 = 7",
+        "note": "Trả lời tức thì trong O(1), khớp với 1 + 4 + 2 = 7."
+      },
+      {
+        "step": "Cộng 10 đoạn [2, 4]",
+        "variables": "diff = [0, 0, +10, 0, 0, -10]",
+        "note": "Chỉ sửa đúng 2 vị trí là L=2 và R+1=5."
+      },
+      {
+        "step": "Cộng dồn mảng diff",
+        "variables": "diff = [0, 0, 10, 10, 10, 0]",
+        "note": "Hiệu ứng +10 lan đúng từ 2 đến 4 rồi triệt tiêu ở 5."
+      },
+      {
+        "step": "Cộng diff vào a",
+        "variables": "a = [0, 3, 11, 14, 12, 5]",
+        "note": "Mảng mới đã được cập nhật chính xác."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Trả lời Q truy vấn tổng đoạn [L, R] bằng vòng lặp\nwhile (q--) {\n    int l, r;\n    cin >> l >> r;\n    long long sum = 0;\n    for (int i = l; i <= r; ++i) sum += a[i];\n    cout << sum << '\\n';\n}\n// Độ phức tạp: O(Q * N). Với N = Q = 2*10^5 => 4*10^10 (TLE)",
+    "optimalCode": "// Xây mảng cộng dồn 1 lần O(N), trả lời mỗi truy vấn O(1)\nfor (int i = 1; i <= n; ++i) pref[i] = pref[i - 1] + a[i];\nwhile (q--) {\n    int l, r;\n    cin >> l >> r;\n    cout << pref[r] - pref[l - 1] << '\\n';\n}\n// Độ phức tạp: O(N + Q). Với N = Q = 2*10^5 => 4*10^5 phép tính (AC)",
+    "explanation": "Khi N = 2 * 10^5 và Q = 2 * 10^5, code trâu lặp cộng từng phần tử tốn tới 4 * 10^10 phép tính (chạy mất hơn 40 giây, chắc chắn TLE). Mảng cộng dồn hạ xuống còn 4 * 10^5 phép tính, chạy xong trong chưa đầy 0.05 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho mảng $N$ số nguyên ($N \\le 2 \\cdot 10^5$) và $Q$ truy vấn ($Q \\le 2 \\cdot 10^5$). Mỗi truy vấn cho $L, R$, in ra tổng đoạn $[L, R]$.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `RECTSUM.INP` / `RECTSUM.OUT`):** Cho ma trận $N \\times M$ ($N, M \\le 1000$) gồm các số nguyên $|A[i][j]| \\le 10^9$ và $Q$ truy vấn ($Q \\le 10^5$). Mỗi truy vấn cho 4 số $x_1, y_1, x_2, y_2$, hãy tính tổng các phần tử trong hình chữ nhật con có góc trên-trái $(x_1, y_1)$ và góc dưới-phải $(x_2, y_2)$.\n- Input mẫu:\n```\n2 2 1\n1 2\n3 4\n1 1 2 2\n```\n- Output mẫu: `10`",
+    "analysis": "- **Ví dụ 1:** Áp dụng trực tiếp Prefix Sum 1D `pref[r] - pref[l - 1]` với kiểu `long long`.\n- **Ví dụ 2:** Tổng tối đa của ma trận $1000 \\times 1000$ với phần tử $10^9$ lên tới $10^{15}$, bắt buộc dùng `long long` cho mảng `P[1005][1005]` (tốn khoảng 8 MB RAM, rất an toàn). Dựng mảng cộng dồn 2D bằng công thức `P[i][j] = a + P[i-1][j] + P[i][j-1] - P[i-1][j-1]`, sau đó trả lời mỗi truy vấn trong $O(1)$ bằng công thức bao hàm - loại trừ.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Lời giải Ví dụ 2 (Prefix Sum 2D chuẩn Themis)\nconst int MAXN = 1005;\nlong long P[MAXN][MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"RECTSUM.INP\", \"r\", stdin);\n    freopen(\"RECTSUM.OUT\", \"w\", stdout);\n\n    int n, m, q;\n    if (!(cin >> n >> m >> q)) return 0;\n\n    for (int i = 1; i <= n; ++i) {\n        for (int j = 1; j <= m; ++j) {\n            long long x;\n            cin >> x;\n            P[i][j] = x + P[i - 1][j] + P[i][j - 1] - P[i - 1][j - 1];\n        }\n    }\n\n    while (q--) {\n        int x1, y1, x2, y2;\n        cin >> x1 >> y1 >> x2 >> y2;\n        long long ans = P[x2][y2] - P[x1 - 1][y2] - P[x2][y1 - 1] + P[x1 - 1][y1 - 1];\n        cout << ans << '\\n';\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong công thức tính tổng hình chữ nhật con 2D `P[x2][y2] - P[x1-1][y2] - P[x2][y1-1] + P[x1-1][y1-1]`, tại sao cuối cùng lại phải CỘNG thêm `P[x1-1][y1-1]`?",
+      "options": [
+        "A. Để bù lại phần góc trên-trái đã bị trừ đi 2 lần",
+        "B. Để chống tràn số âm",
+        "C. Vì mảng đánh số từ 1 nên bị thiếu 1 phần tử",
+        "D. Không cần cộng cũng ra kết quả đúng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Khi trừ đi hình chữ nhật phía trên `P[x1-1][y2]` và hình chữ nhật bên trái `P[x2][y1-1]`, phần giao nhau ở góc trên-trái `P[x1-1][y1-1]` đã bị trừ tới 2 lần, nên phải cộng trả lại 1 lần theo nguyên lý bao hàm - loại trừ."
+    },
+    {
+      "question": "Mảng A có N = 10^5 phần tử với `A[i] = 10^9`. Nếu bạn khai báo `int pref[100005];` để tính mảng cộng dồn thì điều gì xảy ra trên Themis?",
+      "options": [
+        "A. Chạy đúng 100% vì mỗi A[i] <= 10^9",
+        "B. Bị WA vì tràn số kiểu int (tổng lên tới 10^14)",
+        "C. Bị MLE vì mảng quá lớn",
+        "D. Bị TLE vì kiểu int cộng chậm hơn long long"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dù từng phần tử `A[i]` vừa kiểu `int`, nhưng tổng cộng dồn của 10^5 phần tử lên tới 10^14, vượt xa giới hạn 2.14 * 10^9 của kiểu `int`, gây tràn số ra kết quả sai (WA)."
+    },
+    {
+      "question": "Cho mảng hiệu `D` độ dài N (chỉ số 1..N). Để cộng thêm giá trị V vào mọi phần tử thuộc đoạn [L, R], cặp lệnh nào đúng?",
+      "options": [
+        "A. `D[L] += V; D[R] -= V;`",
+        "B. `D[L - 1] += V; D[R] -= V;`",
+        "C. `D[L] += V; D[R + 1] -= V;`",
+        "D. `D[L] -= V; D[R + 1] += V;`"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ta muốn giá trị `+V` có hiệu lực tại vị trí `L`, giữ nguyên cho đến hết vị trí `R`, và bắt đầu mất hiệu lực từ vị trí `R + 1`, nên phải viết `D[L] += V;` và `D[R + 1] -= V;`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Static Range Sum Queries (Prefix Sum 1D)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1646"
+    },
+    {
+      "title": "Forest Queries (Prefix Sum 2D)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1652"
+    },
+    {
+      "title": "Mảng hiệu - Cập nhật đoạn",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/69"
+    },
+    {
+      "title": "Subarray Sums II (Prefix Sum nâng cao)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1661"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "2-1",
+  "title": "Sàng số nguyên tố Eratosthenes, sàng đoạn [L, R] & Sàng ước nguyên tố nhỏ nhất (SPF)",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": null,
+  "analogy": "Thay vì kiểm tra từng người trong một sân vận động 1 triệu người xem ai là gián điệp, bạn chỉ cần chỉ mặt người đầu tiên và gạch tên toàn bộ đồng bọn (bội số) của họ khỏi danh sách. Cứ lặp lại như vậy, những ai còn sống sót chắc chắn là người tốt (số nguyên tố).",
+  "theory": "### 1. Bản chất & Khi nào dùng\nKhi bài toán chỉ yêu cầu kiểm tra **1 số** $N$ có phải số nguyên tố hay không, thuật toán duyệt đến $\\sqrt{N}$ mất $O(\\sqrt{N})$ là quá đủ. Tuy nhiên, đề thi HSG thường cho **nhiều truy vấn** ($Q \\le 10^5$ hoặc $10^6$) hỏi số $X$ có phải số nguyên tố không, hoặc yêu cầu phân tích thừa số nguyên tố cho hàng trăm nghìn số. Lúc này, nếu chạy $O(\\sqrt{X})$ cho mỗi truy vấn, tổng độ phức tạp là $O(Q \\sqrt{X}) \\approx 10^9$, chắc chắn bị TLE.\n\n**Ba biến thể của Sàng số nguyên tố giải quyết triệt để vấn đề này:**\n- **Sàng Eratosthenes cơ bản:** Tìm toàn bộ số nguyên tố trong đoạn $[1, N]$ với $N \\le 10^7$.\n- **Sàng đoạn $[L, R]$ (Segmented Sieve):** Dùng khi $L, R$ rất lớn (lên tới $10^{12}$ hoặc $10^{14}$) nhưng độ dài đoạn $R - L \\le 10^6$. Không thể khai báo mảng kích thước $10^{12}$, ta chỉ tạo mảng độ dài $R - L + 1$ và dùng các số nguyên tố $\\le \\sqrt{R}$ để gạch bội trong đoạn $[L, R]$.\n- **Sàng ước nguyên tố nhỏ nhất (SPF - Smallest Prime Factor):** Thay vì chỉ đánh dấu `true/false`, ta lưu `minPrime[x]` là ước nguyên tố nhỏ nhất của $x$. Nhờ đó, ta phân tích thừa số nguyên tố của mọi số $x \\le 10^7$ chỉ trong $O(\\log x)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Sàng Eratosthenes cơ bản:**\n- Khởi tạo mảng `isPrime[0..N]` toàn `true`, đặt `isPrime[0] = isPrime[1] = false`.\n- Duyệt $i$ từ $2$ đến $\\sqrt{N}$: nếu `isPrime[i] == true`, duyệt các bội $j = i \\times i, i \\times i + i, \\dots \\le N$ và đánh dấu `isPrime[j] = false`. (Lý do bắt đầu từ $i \\times i$ vì các bội nhỏ hơn như $2i, 3i, \\dots, (i-1)i$ đã bị gạch bởi các số nguyên tố nhỏ hơn $i$).\n- **Độ phức tạp thời gian:** $O(N \\log \\log N)$ (với $N = 10^7$, chạy chỉ mất khoảng 0.08 giây).\n- **Độ phức tạp bộ nhớ:** $O(N)$ (mảng `bool` kích thước $10^7$ tốn khoảng 10 MB RAM).\n\n**Sàng đoạn $[L, R]$:**\n- Bước 1: Sàng thường tìm mọi số nguyên tố $p \\le \\sqrt{R}$.\n- Bước 2: Với mỗi $p$, tìm bội đầu tiên của $p$ nằm trong $[L, R]$ và lớn hơn hoặc bằng $p^2$ bằng công thức: `start = max(p * p, ((L + p - 1) / p) * p)`.\n- Bước 3: Gạch các chỉ số `j - L` trong mảng `isPrimeSeg[R - L + 1]`.\n\n**Sàng SPF:**\n- Ban đầu `minPrime[i] = 0`. Khi gặp `minPrime[i] == 0`, ta duyệt $j = i \\times i$ bước nhảy $i$; nếu `minPrime[j] == 0` thì gán `minPrime[j] = i`. Cuối cùng, với các số vẫn có `minPrime[i] == 0`, gán `minPrime[i] = i`.\n- Khi phân tích $x$: lặp `while (x > 1) { p = minPrime[x]; ...; x /= p; }`.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tràn số `i * i`:** Khi sàng đến $N = 10^7$, biến `i` chạy đến $\\sqrt{10^7} \\approx 3162$ nên `i * i` vẫn nằm trong `int`. Nhưng nếu bạn viết `for (int i = 2; i <= N; ++i)` rồi mới tính `j = i * i` mà không chặn `i * i <= N`, khi $i = 50000$ phép `i * i` sẽ tràn `int` thành số âm, gây lỗi truy cập mảng (RTE - Runtime Error). Luôn viết `for (int i = 2; 1LL * i * i <= N; ++i)`.\n- **Bẫy số 1 trong Sàng đoạn $[L, R]$:** Khi $L = 1$, công thức gạch bội không gạch số 1! Phải luôn có dòng `if (L == 1) isPrimeSeg[0] = false;`.\n- **Bẫy bộ nhớ MLE:** Đừng dùng `int isPrime[10000005]` (tốn 40 MB) nếu chỉ cần đúng/sai; hãy dùng `bool` (10 MB) hoặc `bitset<10000005>` (chỉ tốn 1.25 MB RAM!). Riêng mảng `minPrime` cho SPF bắt buộc dùng `int` nên giới hạn an toàn là $N \\le 10^7$ (40 MB).",
+  "mermaidCode": "mindmap\n  root((Sàng Số Nguyên Tố))\n    Eratosthenes cơ bản\n      Giới hạn N tối đa 10^7\n      Thời gian N log log N\n      Bắt đầu gạch từ i nhân i\n    Sàng đoạn L đến R\n      Dùng khi R tới 10^12\n      Độ dài R trừ L tối đa 10^6\n      Nhớ xử lý riêng L bằng 1\n    Sàng SPF minPrime\n      Lưu ước nguyên tố nhỏ nhất\n      Phân tích thừa số trong log N\n      Đếm ước và tổng ước siêu nhanh\n    Bẫy Themis\n      Tràn số int tại i nhân i\n      MLE nếu dùng int thay bool",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 1000000; // Giới hạn sàng 10^6\nint minPrime[MAXN + 5];   // minPrime[x] là ước nguyên tố nhỏ nhất của x\n\n// Hàm sàng SPF trong O(N log log N)\nvoid sieveSPF(int n) {\n    for (int i = 2; 1LL * i * i <= n; ++i) {\n        if (minPrime[i] == 0) { // i là số nguyên tố\n            for (int j = i * i; j <= n; j += i) {\n                if (minPrime[j] == 0) {\n                    minPrime[j] = i; // Gán ước nguyên tố nhỏ nhất cho j\n                }\n            }\n        }\n    }\n    for (int i = 2; i <= n; ++i) {\n        if (minPrime[i] == 0) minPrime[i] = i; // Chính nó là số nguyên tố\n    }\n}\n\n// Phân tích thừa số nguyên tố của x trong O(log x)\nvoid factorize(int x) {\n    while (x > 1) {\n        int p = minPrime[x];\n        cout << p << \" \";\n        x /= p;\n    }\n    cout << '\\n';\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    sieveSPF(MAXN);\n    factorize(60); // Output: 2 2 3 5\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo (n = 12)",
+        "variables": "minPrime[2..12] = 0",
+        "note": "Chưa có số nào được đánh dấu ước nguyên tố."
+      },
+      {
+        "step": "i = 2 (i*i = 4 <= 12)",
+        "variables": "minPrime[4]=2, [6]=2, [8]=2, [10]=2, [12]=2",
+        "note": "Gán ước nguyên tố nhỏ nhất là 2 cho các bội của 2 từ 4."
+      },
+      {
+        "step": "i = 3 (i*i = 9 <= 12)",
+        "variables": "minPrime[9]=3, [12] giữ nguyên là 2",
+        "note": "12 đã có minPrime[12] = 2 != 0 nên không bị ghi đè bởi 3."
+      },
+      {
+        "step": "Hoàn tất vòng 2",
+        "variables": "minPrime[2]=2, [3]=3, [5]=5, [7]=7, [11]=11",
+        "note": "Các số nguyên tố còn lại tự gán minPrime bằng chính nó."
+      },
+      {
+        "step": "Gọi factorize(12)",
+        "variables": "x=12->p=2 | x=6->p=2 | x=3->p=3 | x=1",
+        "note": "In ra 2 2 3 chỉ sau 3 phép chia."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Kiểm tra Q truy vấn bằng O(sqrt(X))\nbool isPrime(int x) {\n    if (x < 2) return false;\n    for (int i = 2; 1LL * i * i <= x; ++i)\n        if (x % i == 0) return false;\n    return true;\n}\n// Trong main: lặp Q lần gọi isPrime(x)\n// Với Q = 5*10^5, X = 10^6 => 5*10^8 phép tính (TLE)",
+    "optimalCode": "// Sàng 1 lần O(N log log N), mỗi truy vấn O(1)\nvector<bool> isPrime(1000005, true);\nisPrime[0] = isPrime[1] = false;\nfor (int i = 2; 1LL * i * i <= 1000000; ++i)\n    if (isPrime[i])\n        for (int j = i * i; j <= 1000000; j += i)\n            isPrime[j] = false;\n// Trong main: mỗi truy vấn chỉ cần đọc isPrime[x] trong O(1)",
+    "explanation": "Với Q = 500,000 truy vấn và X <= 10^6, code trâu tốn khoảng 5 * 10^5 * 10^3 = 5 * 10^8 phép tính, dễ vượt giới hạn 1 giây (TLE). Code tối ưu chỉ tốn ~2 * 10^6 phép tính để sàng 1 lần duy nhất, sau đó trả lời 500,000 truy vấn trong O(1) mỗi truy vấn (tổng < 0.05 giây)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho $Q$ truy vấn ($Q \\le 10^5$), mỗi truy vấn cho một số $N$ ($N \\le 10^6$). Hãy đếm số lượng ước nguyên tố khác nhau của $N$.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `PRIMECOUNT.INP` / `PRIMECOUNT.OUT`):** Cho hai số nguyên dương $L, R$ ($1 \\le L \\le R \\le 10^{12}$, $R - L \\le 10^6$). Đếm số lượng số nguyên tố nằm trong đoạn $[L, R]$.\n- Input mẫu: `1 10`\n- Output mẫu: `4` (gồm 2, 3, 5, 7)",
+    "analysis": "- **Ví dụ 1:** Dùng sàng SPF lưu `minPrime[x]`. Với mỗi truy vấn $N$, lặp lấy `p = minPrime[N]`, tăng biến đếm lên 1, rồi chia hết tất cả các thừa số `p` trong $N$ (`while (N % p == 0) N /= p;`). Độ phức tạp $O(Q \\log N)$.\n- **Ví dụ 2:** Vì $R \\le 10^{12}$, ta dùng **Sàng đoạn $[L, R]$**. Trước tiên sàng tất cả số nguyên tố $p \\le \\sqrt{10^{12}} = 10^6$. Sau đó tạo mảng `bool isPrimeSeg[R - L + 1]` khởi tạo `true`. Với mỗi $p$, tính `start = max(1LL * p * p, ((L + p - 1) / p) * p)` và gạch các bội `j` bằng cách gán `isPrimeSeg[j - L] = false`. Chú ý dùng `long long` cho $L, R, j$ và xử lý riêng trường hợp $L = 1$.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Lời giải cho Ví dụ 2 (Sàng đoạn [L, R] chuẩn Themis)\nconst int LIMIT = 1000000;\nbool isPrimeSmall[LIMIT + 5];\nvector<long long> primes;\n\nvoid sieveSmall() {\n    memset(isPrimeSmall, true, sizeof(isPrimeSmall));\n    isPrimeSmall[0] = isPrimeSmall[1] = false;\n    for (int i = 2; 1LL * i * i <= LIMIT; ++i) {\n        if (isPrimeSmall[i]) {\n            for (int j = i * i; j <= LIMIT; j += i)\n                isPrimeSmall[j] = false;\n        }\n    }\n    for (int i = 2; i <= LIMIT; ++i)\n        if (isPrimeSmall[i]) primes.push_back(i);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"PRIMECOUNT.INP\", \"r\", stdin);\n    freopen(\"PRIMECOUNT.OUT\", \"w\", stdout);\n\n    long long L, R;\n    if (!(cin >> L >> R)) return 0;\n\n    sieveSmall();\n    vector<bool> isPrimeSeg(R - L + 1, true);\n    if (L == 1) isPrimeSeg[0] = false; // Bẫy kinh điển khi L = 1\n\n    for (long long p : primes) {\n        if (p * p > R) break;\n        long long start = max(p * p, ((L + p - 1) / p) * p);\n        for (long long j = start; j <= R; j += p) {\n            isPrimeSeg[j - L] = false;\n        }\n    }\n\n    int ans = 0;\n    for (long long i = 0; i <= R - L; ++i) {\n        if (isPrimeSeg[i]) ans++;\n    }\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong sàng đoạn [L, R], nếu bộ test có L = 1, R = 10 và bạn quên dòng `if (L == 1) isPrimeSeg[0] = false;`, chương trình sẽ in ra kết quả nào?",
+      "options": [
+        "A. 4 (Vẫn đúng)",
+        "B. 5 (Bị WA vì đếm thừa số 1)",
+        "C. 3 (Đếm thiếu số 2)",
+        "D. Bị lỗi Runtime Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vòng lặp gạch bội luôn bắt đầu từ ít nhất là `p * p >= 4`, nên số 1 tại chỉ số `1 - L = 0` không bao giờ bị gạch. Nếu quên xử lý riêng `L == 1`, số 1 bị tính là số nguyên tố dẫn đến kết quả là 5 (WA)."
+    },
+    {
+      "question": "Đoạn code sàng Eratosthenes sau với `N = 1000000` bị lỗi gì khi chạy trên Themis?\n`for (int i = 2; i <= N; ++i) if (isPrime[i]) for (int j = i * i; j <= N; j += i) isPrime[j] = false;`",
+      "options": [
+        "A. Không có lỗi, chạy hoàn hảo",
+        "B. Bị TLE vì lặp thừa",
+        "C. Bị RTE (Runtime Error) vì tràn số int tại `i * i` khi i > 46340",
+        "D. Bị MLE vì tràn bộ nhớ"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vì vòng ngoài chạy `i <= N` (tới 10^6), khi `i` là số nguyên tố lớn hơn 46340 (ví dụ 46349), phép `i * i` vượt quá giới hạn kiểu `int` (2.14 * 10^9) và tràn thành số âm. Lúc này `j` âm làm truy cập `isPrime[j]` ngoài biên mảng gây RTE."
+    },
+    {
+      "question": "Để sàng số nguyên tố đến N = 5 * 10^7 với giới hạn bộ nhớ 64 MB, cách khai báo mảng nào an toàn nhất?",
+      "options": [
+        "A. `int isPrime[50000005];`",
+        "B. `long long isPrime[50000005];`",
+        "C. `bitset<50000005> isPrime;`",
+        "D. `vector<int> isPrime(50000005);`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`int` tốn 200 MB, `long long` tốn 400 MB đều bị MLE. Riêng `bitset<50000005>` chỉ dùng đúng 1 bit cho mỗi phần tử, tốn vỏn vẹn ~6.25 MB RAM và chạy cực nhanh."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Counting Divisors (Ứng dụng sàng SPF)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1713"
+    },
+    {
+      "title": "Sàng số nguyên tố trên đoạn",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/105"
+    },
+    {
+      "title": "PRIME1 - Prime Generator (Sàng đoạn)",
+      "platform": "VNOJ / SPOJ",
+      "url": "https://oj.vnoi.info/problem/pnumber"
+    },
+    {
+      "title": "Đếm số nguyên tố trong đoạn",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/snt"
+    }
+  ]
+}

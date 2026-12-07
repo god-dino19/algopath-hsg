@@ -1,0 +1,101 @@
+{
+  "id": "2-7",
+  "title": "Kỹ thuật Hai con trỏ (Two Pointers) & Cửa sổ trượt (Sliding Window)",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": "two_pointers",
+  "analogy": "Hãy tưởng tượng bạn dùng một khung cửa sổ có thể co giãn để nhìn một dãy nhà trên phố. Thay vì mỗi lần dịch khung lại phải đếm lại tất cả ngôi nhà bên trong từ đầu, bạn chỉ cần mở rộng mép phải thêm 1 nhà mới, và nếu khung quá chật thì kéo mép trái bỏ bớt nhà cũ đi — mỗi ngôi nhà chỉ bị đi qua đúng 2 lần!",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Hai con trỏ (Two Pointers)** là kỹ thuật dùng hai biến chỉ số `l` (trái) và `r` (phải) di chuyển trên mảng để tối ưu các bài toán duyệt cặp hoặc duyệt đoạn con liên tiếp từ $O(N^2)$ xuống **$O(N)$**.\n\nCó 3 mô hình phổ biến nhất trong phòng thi HSG:\n1. **Hai con trỏ cùng chiều (Cửa sổ co giãn):** Tìm đoạn con liên tiếp dài nhất/ngắn nhất có tổng $\\le S$ (hoặc $\\ge S$, hoặc chứa tối đa $K$ giá trị phân biệt). Điều kiện bắt buộc là mảng chỉ gồm **số không âm** (để khi mở rộng `r` tổng luôn tăng, co `l` tổng luôn giảm).\n2. **Hai con trỏ ngược chiều:** Đặt `l = 1`, `r = n` trên mảng đã sắp xếp tăng dần. Dùng để tìm 2 phần tử có tổng bằng $X$ (nếu `a[l] + a[r] < X` thì `l++`, ngược lại `r--`).\n3. **Cửa sổ trượt cố định (Sliding Window):** Duy trì đoạn $[i - K + 1, i]$ có độ dài cố định $K$. Khi trượt sang phải 1 bước, ta chỉ cần cộng thêm `a[i]` và trừ đi `a[i - K]` trong $O(1)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\nVới mô hình **Cửa sổ co giãn** (tìm đoạn con dài nhất có tổng $\\le S$ trên mảng số dương):\n- Khởi tạo `l = 1`, `currentSum = 0`, `maxLen = 0`.\n- Cho con trỏ `r` chạy từ `1` đến `n`:\n  + Thêm phần tử `a[r]` vào cửa sổ: `currentSum += a[r]`.\n  + Trong khi cửa sổ bị vi phạm (`while (currentSum > S)`), ta đẩy `l` sang phải: `currentSum -= a[l]; l++;`.\n  + Lúc này đoạn `[l, r]` chắc chắn hợp lệ, cập nhật `maxLen = max(maxLen, r - l + 1)`.\n\n**Tại sao có vòng `while` lồng trong `for` nhưng độ phức tạp vẫn là $O(N)$?**\nVì con trỏ `r` chỉ tăng từ $1$ đến $N$ (tối đa $N$ bước), và con trỏ `l` cũng chỉ tăng từ $1$ đến $N$ (tối đa $N$ bước, không bao giờ lùi lại). Tổng số phép dịch chuyển của cả hai con trỏ không vượt quá $2N \\implies$ Độ phức tạp thời gian là **$O(N)$**, bộ nhớ phụ **$O(1)$**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Mảng có số âm:** Hai con trỏ cùng chiều sẽ **SAI HOÀN TOÀN** nếu mảng chứa số âm! Vì khi `currentSum > S`, việc tăng `l` có thể bỏ đi một số âm làm tổng càng tăng thêm. Khi có số âm, phải chuyển sang dùng Prefix Sum kết hợp `map` hoặc Binary Search.\n- **Bẫy 2 — Tràn số `currentSum`:** Tổng các phần tử trong cửa sổ có thể lên tới $N \\cdot \\max(A_i) = 10^5 \\cdot 10^9 = 10^{14}$, bắt buộc dùng `long long`.\n- **Bẫy 3 — Lỗi `l > r`:** Khi có một phần tử đơn lẻ `a[r] > S`, vòng `while (currentSum > S)` sẽ đẩy `l` lên bằng `r + 1` và `currentSum` về `0`. Khi đó `r - l + 1 = 0`, công thức vẫn đúng nhưng cần chú ý điều kiện `while (l <= r && ...)` nếu có truy cập `a[l]`.",
+  "mermaidCode": "flowchart TD\n    A[Khởi tạo l = 1, sum = 0, maxLen = 0] --> B[Cho r chạy từ 1 đến n]\n    B --> C[Cộng a_r vào sum]\n    C --> D{sum > S ?}\n    D -->|Đúng| E[Trừ a_l khỏi sum và tăng l lên 1]\n    E --> D\n    D -->|Sai| F[Cập nhật maxLen = max maxLen, r - l + 1]\n    F --> G{Còn phần tử r tiếp theo?}\n    G -->|Có| B\n    G -->|Không| H[In kết quả maxLen]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long a[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 7;\n    long long S = 7;\n    long long sample[] = {0, 2, 1, 5, 1, 3, 2, 4}; // 1-based\n    for (int i = 1; i <= n; i++) a[i] = sample[i];\n\n    int l = 1, maxLen = 0;\n    long long currentSum = 0;\n\n    for (int r = 1; r <= n; r++) {\n        currentSum += a[r]; // Mở rộng cửa sổ sang phải\n\n        // Co cửa sổ từ bên trái nếu tổng vượt quá S\n        while (currentSum > S) {\n            currentSum -= a[l];\n            l++;\n        }\n\n        // Cập nhật độ dài đoạn hợp lệ dài nhất\n        maxLen = max(maxLen, r - l + 1);\n    }\n\n    cout << \"Do dai doan con dai nhat co tong <= 7: \" << maxLen << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "r = 1, 2",
+        "variables": "l = 1, r = 2, sum = 2 + 1 = 3 <= 7, maxLen = 2",
+        "note": "Cửa sổ [1..2] hợp lệ, độ dài là 2."
+      },
+      {
+        "step": "r = 3",
+        "variables": "sum = 3 + 5 = 8 > 7 -> bỏ a[1]=2 -> l = 2, sum = 6",
+        "note": "Co l từ 1 lên 2, cửa sổ [2..3] có tổng 6 <= 7, maxLen = 2."
+      },
+      {
+        "step": "r = 4",
+        "variables": "l = 2, r = 4, sum = 6 + 1 = 7 <= 7, maxLen = 3",
+        "note": "Cửa sổ [2..4] gồm [1, 5, 1] tổng = 7, cập nhật maxLen = 3."
+      },
+      {
+        "step": "r = 5",
+        "variables": "sum = 10 > 7 -> bỏ a[2]=1, a[3]=5 -> l = 4, sum = 4",
+        "note": "Co l lên 4, cửa sổ [4..5] gồm [1, 3] tổng = 4, maxLen vẫn là 3."
+      },
+      {
+        "step": "r = 6, 7",
+        "variables": "r=6: [4..6] tổng 6 (len=3); r=7: [6..7] tổng 6 (len=2)",
+        "note": "Kết thúc vòng lặp, đáp án cuối cùng là maxLen = 3."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code trâu: Duyệt mọi cặp (l, r) -> O(N^2) bị TLE khi N = 10^5\nint maxLen = 0;\nfor (int l = 1; l <= n; l++) {\n    long long sum = 0;\n    for (int r = l; r <= n; r++) {\n        sum += a[r];\n        if (sum <= S) maxLen = max(maxLen, r - l + 1);\n        else break;\n    }\n}",
+    "optimalCode": "// Code tối ưu: Hai con trỏ -> O(N) chạy trong 0.01s\nint l = 1, maxLen = 0;\nlong long sum = 0;\nfor (int r = 1; r <= n; r++) {\n    sum += a[r];\n    while (sum > S) { sum -= a[l]; l++; }\n    maxLen = max(maxLen, r - l + 1);\n}",
+    "explanation": "Với N = 10^5, code trâu phải duyệt lại từ đầu với mỗi vị trí l nên tốn khoảng N^2 / 2 = 5 * 10^9 phép tính (chắc chắn TLE). Kỹ thuật Hai con trỏ tận dụng tổng đã tính sẵn, mỗi phần tử chỉ được cộng vào 1 lần và trừ ra tối đa 1 lần, tổng cộng chỉ 2 * 10^5 phép tính."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Hai con trỏ ngược chiều):** Cho mảng $N$ số nguyên ($N \\le 2 \\cdot 10^5$) và số $X$. Tìm 2 vị trí phân biệt có tổng bằng $X$ (nếu không có in `IMPOSSIBLE`).\n\n**Ví dụ 2 (Mức đề HSG - File `SUBSEQ.INP` / `SUBSEQ.OUT`):** Cho mảng $N$ số nguyên dương ($N \\le 2 \\cdot 10^5, A_i \\le 10^9$) và số nguyên dương $S$ ($S \\le 10^{15}$). Đếm số lượng đoạn con liên tiếp $[l, r]$ có tổng các phần tử **không vượt quá $S$**.\n- **Input mẫu:**\n```\n5 5\n1 2 3 1 2\n```\n- **Output mẫu:**\n```\n9\n```",
+    "analysis": "- **Ví dụ 1:** Lưu mảng các `pair<int, int>` gồm `{giá trị, vị trí gốc}`, sắp xếp tăng dần theo giá trị. Đặt `l = 1, r = n`, nếu `a[l].first + a[r].first == X` thì in ra vị trí gốc; nếu nhỏ hơn thì `l++`, lớn hơn thì `r--`.\n- **Ví dụ 2:**\n  1. Dùng kỹ thuật Hai con trỏ cùng chiều. Với mỗi vị trí `r` cố định, sau khi đẩy `l` sang phải sao cho tổng đoạn $[l, r] \\le S$, ta nhận thấy: **mọi đoạn con kết thúc tại `r` và bắt đầu từ `l, l+1, ..., r` đều có tổng $\\le S$** (vì các số đều dương).\n  2. Số lượng đoạn con hợp lệ kết thúc tại `r` chính là `r - l + 1`. Ta chỉ cần cộng dồn `ans += (r - l + 1)` cho mọi `r` từ `1` đến `N`.\n  3. **Bẫy `long long`:** Số đoạn con tối đa là $\\frac{N(N+1)}{2} \\approx 2 \\cdot 10^{10}$, tràn `int`! Cả `S`, `sum` và `ans` đều phải là `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nlong long a[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"SUBSEQ.INP\", \"r\")) {\n        freopen(\"SUBSEQ.INP\", \"r\", stdin);\n        freopen(\"SUBSEQ.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    long long S;\n    cin >> n >> S;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n\n    int l = 1;\n    long long currentSum = 0, ans = 0;\n    for (int r = 1; r <= n; r++) {\n        currentSum += a[r];\n        while (currentSum > S) {\n            currentSum -= a[l];\n            l++;\n        }\n        // Tất cả các đoạn [l..r], [l+1..r], ..., [r..r] đều thỏa mãn\n        ans += (r - l + 1);\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Tại sao kỹ thuật Hai con trỏ cùng chiều (cửa sổ trượt co giãn) có vòng `while` nằm bên trong vòng `for` nhưng độ phức tạp vẫn là $O(N)$?",
+      "options": [
+        "A. Vì vòng while chỉ chạy tối đa 1 lần ở mỗi bước for",
+        "B. Vì cả hai con trỏ l và r đều chỉ tiến về phía trước tối đa N lần trong toàn bộ chương trình",
+        "C. Vì trình biên dịch C++ tự động tối ưu vòng while",
+        "D. Vì tổng số phần tử luôn nhỏ hơn 10^5"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dù có bước vòng `while` chạy nhiều lần, nhưng con trỏ `l` không bao giờ lùi lại nên tổng số lần thực thi lệnh `l++` trong cả chương trình không vượt quá $N$. Do đó tổng thời gian là $O(N)$."
+    },
+    {
+      "question": "Bài toán: Tìm đoạn con liên tiếp dài nhất có tổng $\\le S$ trên mảng có chứa **cả số âm và số dương**. Nếu dùng Hai con trỏ cùng chiều thì kết quả sẽ như thế nào?",
+      "options": [
+        "A. Chạy đúng 100% và đạt O(N)",
+        "B. Bị quá thời gian (TLE)",
+        "C. Ra kết quả sai (WA) vì tính đơn điệu của tổng đoạn bị phá vỡ",
+        "D. Bị lỗi tràn bộ nhớ (MLE)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Khi có số âm, việc mở rộng `r` có thể làm tổng giảm xuống, còn co `l` có thể làm tổng tăng lên, phá vỡ hoàn toàn điều kiện hoạt động của Hai con trỏ."
+    },
+    {
+      "question": "Trong bài toán đếm số đoạn con có tổng $\\le S$ với $N = 2 \\cdot 10^5$, nếu khai báo biến `int ans = 0;` thì sẽ gặp lỗi gì trên máy chấm Themis?",
+      "options": [
+        "A. Không có lỗi gì",
+        "B. Tràn số nguyên (Overflow) vì số đoạn con tối đa lên tới ~2 * 10^10 > 2 * 10^9",
+        "C. Lỗi biên dịch",
+        "D. Lỗi chạy chậm (TLE)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Với $N = 2 \\cdot 10^5$, tổng $1 + 2 + ... + N = \\frac{N(N+1)}{2} \\approx 2 \\cdot 10^{10}$, vượt xa giới hạn của kiểu `int`, bắt buộc phải dùng `long long`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Sum of Two Values (Hai con trỏ ngược chiều)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1640"
+    },
+    {
+      "title": "Subarray Sums I (Cửa sổ trượt co giãn)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1660"
+    },
+    {
+      "title": "Chuyên đề Hai con trỏ",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/19"
+    }
+  ]
+}

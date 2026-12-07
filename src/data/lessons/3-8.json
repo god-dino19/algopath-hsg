@@ -1,0 +1,101 @@
+{
+  "id": "3-8",
+  "title": "Số học đồng dư: Lũy thừa nhị phân, Nghịch đảo Modulo (Fermat nhỏ) & Tổ hợp C(n, k) mod M",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Lũy thừa nhị phân giống như việc gấp một tờ giấy: thay vì cộng từng tờ 1000 lần để có xấp dày 1000 tờ, bạn chỉ cần gấp đôi liên tiếp đúng 10 lần là đã vượt qua 1024 tờ! Còn Nghịch đảo Modulo giống như việc bạn muốn 'chia cho 2' trên mặt đồng hồ 7 giờ — bạn không chia được số lẻ, nhưng nhân với 4 trên đồng hồ 7 giờ lại cho đúng kết quả chia 2.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong các bài toán đếm tổ hợp và Quy hoạch động cấp Tỉnh/Thành phố, kết quả thường cực kỳ khổng lồ (như $2^{10^9}$ hay $C_{10^6}^{5 \\cdot 10^5}$), nên đề bài luôn yêu cầu in ra **số dư khi chia cho một số nguyên tố lớn** $M$ (thường là $M = 10^9 + 7$ hoặc $998244353$).\n\nPhép cộng, trừ, nhân đều giữ nguyên tính chất qua phép modulo, nhưng **PHÉP CHIA THÌ KHÔNG**: $(A / B) \\bmod M \\ne ((A \\bmod M) / (B \\bmod M)) \\bmod M$. Để thực hiện phép chia trong số học đồng dư (như tính tổ hợp $C_n^k = \\frac{n!}{k!(n-k)!} \\bmod M$), ta bắt buộc phải dùng **Lũy thừa nhị phân** kết hợp **Nghịch đảo Modulo**.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**1. Lũy thừa nhị phân (Binary Exponentiation) tính $a^b \\bmod M$ trong $O(\\log b)$:**\nDựa trên chia để trị theo từng bit nhị phân của số mũ $b$:\n- Nếu $b$ chẵn: $a^b = (a^2)^{b/2}$.\n- Nếu $b$ lẻ: $a^b = a \\cdot (a^2)^{(b-1)/2}$.\n- Độ phức tạp: $O(\\log_2 b)$ (với $b = 10^{18}$ chỉ mất tối đa 60 vòng lặp!), bộ nhớ $O(1)$.\n\n**2. Nghịch đảo Modulo bằng Định lý nhỏ Fermat:**\nKhi $M$ là **số nguyên tố** và $a$ không chia hết cho $M$, Định lý nhỏ Fermat khẳng định: $a^{M-1} \\equiv 1 \\pmod M \\implies a \\cdot a^{M-2} \\equiv 1 \\pmod M$.\nDo đó, **nghịch đảo modulo của $a$** là $a^{-1} \\equiv a^{M-2} \\pmod M$. Muốn chia cho $a$ dưới modulo $M$, ta chỉ cần **nhân với `binpow(a, M - 2)`**.\n\n**3. Tiền xử lý giai thừa tính $C_n^k \\pmod M$ trong $O(1)$ mỗi truy vấn:**\n- Tính mảng giai thừa `fact[i] = fact[i-1] * i % M` với $i = 1..N$ trong $O(N)$.\n- Tính nghịch đảo giai thừa lớn nhất `invFact[N] = binpow(fact[N], M - 2)` đúng 1 lần ($O(\\log M)$).\n- Tính ngược lại toàn bộ mảng `invFact` trong $O(N)$ bằng công thức cực thông minh: `invFact[i - 1] = invFact[i] * i % M`.\n- Trả lời mọi truy vấn $C_n^k \\pmod M$ trong $O(1)$: `fact[n] * invFact[k] % M * invFact[n - k] % M`.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Quên `a %= M` trước khi vào `binpow(a, b)`:** Nếu đề cho $a = 10^{18}$, ngay bước đầu tiên `a * a` sẽ bị tràn `long long` ($10^{36} > 9 \\cdot 10^{18}$)! Luôn viết `a %= MOD;` ở dòng đầu tiên của hàm `binpow`.\n- **Bẫy 2 — Tràn số khi nhân 3 số modulo cùng lúc:** Viết `fact[n] * invFact[k] * invFact[n - k] % MOD` sẽ bị tràn `long long` vì $(10^9)^3 = 10^{27}$! Phải lấy `% MOD` sau **từng phép nhân**: `fact[n] * invFact[k] % MOD * invFact[n - k] % MOD`.\n- **Bẫy 3 — Phép trừ ra số âm:** Khi tính `(A - B) % MOD`, nếu $A < B$ kết quả sẽ bị âm trong C++. Luôn viết `((A - B) % MOD + MOD) % MOD`.\n- **Bẫy 4 — Điều kiện biên của $C_n^k$:** Nếu $k < 0$ hoặc $k > n$, hàm `nCr(n, k)` phải trả về `0` ngay lập tức để tránh truy cập mảng âm `invFact[n - k]` gây Runtime Error.",
+  "mermaidCode": "mindmap\n  root((Số học đồng dư))\n    Lũy thừa nhị phân\n      Chia đôi số mũ b\n      Độ phức tạp O log b\n      Nhớ a %= MOD ở đầu hàm\n    Nghịch đảo Modulo\n      Điều kiện M nguyên tố\n      Fermat nhỏ: a mũ M-2 mod M\n      Biến phép chia thành phép nhân\n    Tổ hợp C n k mod M\n      Tiền xử lý fact trong O N\n      Tính ngược invFact trong O N\n      Truy vấn C n k trong O 1\n    Bẫy phòng thi\n      Tràn long long khi nhân 3 số\n      Số âm khi trừ dưới modulo\n      Lỗi biên khi k > n hoặc k < 0",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst long long MOD = 1e9 + 7;\nconst int MAXN = 1000005;\nlong long fact[MAXN], invFact[MAXN];\n\n// Lũy thừa nhị phân tính (a^b) % MOD trong O(log b)\nlong long binpow(long long a, long long b) {\n    long long res = 1;\n    a %= MOD; // Chống tràn nếu a ban đầu lớn hơn MOD\n    while (b > 0) {\n        if (b & 1) res = (res * a) % MOD; // Nếu bit cuối của b là 1\n        a = (a * a) % MOD;                // Bình phương cơ số\n        b >>= 1;                          // Chia đôi số mũ\n    }\n    return res;\n}\n\n// Tiền xử lý giai thừa và nghịch đảo giai thừa trong O(N)\nvoid precompute(int n) {\n    fact[0] = 1;\n    for (int i = 1; i <= n; i++) fact[i] = (fact[i - 1] * i) % MOD;\n    invFact[n] = binpow(fact[n], MOD - 2); // Fermat nhỏ\n    for (int i = n; i >= 1; i--) invFact[i - 1] = (invFact[i] * i) % MOD;\n}\n\n// Tính C(n, k) % MOD trong O(1)\nlong long nCr(int n, int k) {\n    if (k < 0 || k > n) return 0;\n    return fact[n] * invFact[k] % MOD * invFact[n - k] % MOD;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    precompute(1000000);\n    cout << \"C(5, 2) = \" << nCr(5, 2) << '\\n'; // Output: 10\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "binpow(3, 5) - Khởi tạo",
+        "variables": "a = 3, b = 5 (nhị phân 101), res = 1",
+        "note": "Bắt đầu tính 3^5 mod MOD."
+      },
+      {
+        "step": "Vòng 1 (b = 5 lẻ)",
+        "variables": "res = 1 * 3 = 3, a = 3 * 3 = 9, b = 2",
+        "note": "Bit cuối là 1 nên nhân res với a, sau đó bình phương a và chia đôi b."
+      },
+      {
+        "step": "Vòng 2 (b = 2 chẵn)",
+        "variables": "res = 3, a = 9 * 9 = 81, b = 1",
+        "note": "Bit cuối là 0 nên giữ nguyên res, tiếp tục bình phương a."
+      },
+      {
+        "step": "Vòng 3 (b = 1 lẻ)",
+        "variables": "res = 3 * 81 = 243, a = 6561, b = 0 -> Dừng",
+        "note": "Kết thúc vòng lặp, trả về 243 đúng bằng 3^5 chỉ sau 3 bước."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code Trâu: Tính a^b % MOD bằng vòng lặp nhân b lần\n// Độ phức tạp: O(b)\nlong long res = 1;\nfor (long long i = 1; i <= b; i++) {\n    res = (res * a) % MOD;\n}",
+    "optimalCode": "// Code Tối ưu: Lũy thừa nhị phân O(log b)\nlong long res = 1;\na %= MOD;\nwhile (b > 0) {\n    if (b & 1) res = (res * a) % MOD;\n    a = (a * a) % MOD;\n    b >>= 1;\n}",
+    "explanation": "Với $Q = 10^5$ truy vấn và số mũ $b = 10^9$:\n- **Code Trâu:** Mỗi truy vấn mất $10^9$ phép nhân $\\rightarrow$ Tổng $10^{14}$ phép tính $\\rightarrow$ Chắc chắn **TLE**.\n- **Code Tối ưu:** Mỗi truy vấn chỉ mất $\\log_2(10^9) \\approx 30$ phép nhân $\\rightarrow$ Tổng $3 \\cdot 10^6$ phép tính $\\rightarrow$ Chạy **0.04 giây** (AC)."
+  },
+  "sampleProblem": {
+    "statement": "### Ví dụ 1 (Cơ bản): Lũy thừa nhanh\nCho $Q \\le 10^5$ truy vấn, mỗi truy vấn gồm 2 số $a, b$ ($0 \\le a, b \\le 10^9$). Tính $a^b \\bmod (10^9 + 7)$ (quy ước $0^0 = 1$).\n\n### Ví dụ 2 (Mức đề HSG thật - File `CHIAKEO.INP` / `CHIAKEO.OUT`):\nCó $M$ viên kẹo giống hệt nhau cần chia cho $N$ em bé ($1 \\le N, M \\le 10^6$). Mỗi em bé có thể nhận $0$ hoặc nhiều viên kẹo. Hãy đếm số cách chia kẹo khác nhau, lấy phần dư khi chia cho $10^9 + 7$.\n- **Input (`CHIAKEO.INP`):** Dòng 1 chứa số bộ test $T$ ($1 \\le T \\le 10^5$). $T$ dòng tiếp theo mỗi dòng chứa 2 số $N, M$.\n- **Output (`CHIAKEO.OUT`):** $T$ dòng, mỗi dòng là số cách chia kẹo tương ứng.\n- **Ví dụ:** `N = 3, M = 2` $\\rightarrow$ Output: `6`.",
+    "analysis": "- **Phân tích Ví dụ 2:**\n  1. Theo **Bài toán Chia kẹo Euler (Stars and Bars)**, số nghiệm nguyên không âm của phương trình $x_1 + x_2 + \\dots + x_N = M$ chính là tổ hợp $C_{N + M - 1}^{N - 1}$.\n  2. Vì $N, M \\le 10^6$ nên $N + M - 1$ có thể lên tới **$2 \\cdot 10^6$**! Bẫy kinh điển: nhiều bạn chỉ tiền xử lý `fact` tới $10^6$ nên bị lỗi vượt biên mảng (RTE/WA). Phải khai báo `MAXN = 2000005`.\n  3. Tiền xử lý `fact[]` và `invFact[]` 1 lần duy nhất trước vòng `while (T--)`, sau đó mỗi truy vấn trả lời trong $O(1)$.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst long long MOD = 1e9 + 7;\nconst int MAXN = 2000005; // Phải đủ lớn cho N + M <= 2 * 10^6\nlong long fact[MAXN], invFact[MAXN];\n\nlong long binpow(long long a, long long b) {\n    long long res = 1;\n    a %= MOD;\n    while (b > 0) {\n        if (b & 1) res = (res * a) % MOD;\n        a = (a * a) % MOD;\n        b >>= 1;\n    }\n    return res;\n}\n\nvoid precompute() {\n    fact[0] = 1;\n    for (int i = 1; i < MAXN; i++) fact[i] = (fact[i - 1] * i) % MOD;\n    invFact[MAXN - 1] = binpow(fact[MAXN - 1], MOD - 2);\n    for (int i = MAXN - 1; i >= 1; i--) invFact[i - 1] = (invFact[i] * i) % MOD;\n}\n\nlong long nCr(int n, int k) {\n    if (k < 0 || k > n) return 0;\n    return fact[n] * invFact[k] % MOD * invFact[n - k] % MOD;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"CHIAKEO.INP\", \"r\")) {\n        freopen(\"CHIAKEO.INP\", \"r\", stdin);\n        freopen(\"CHIAKEO.OUT\", \"w\", stdout);\n    }\n\n    precompute();\n    int t;\n    if (!(cin >> t)) return 0;\n    while (t--) {\n        int n, m;\n        cin >> n >> m;\n        cout << nCr(n + m - 1, n - 1) << '\\n';\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Khi nào thì công thức nghịch đảo modulo $a^{-1} \\equiv a^{M-2} \\pmod M$ theo Định lý nhỏ Fermat ĐÚNG?",
+      "options": [
+        "A. Đúng với mọi số nguyên dương $M$",
+        "B. Chỉ đúng khi $M$ là số nguyên tố và $a$ không chia hết cho $M$",
+        "C. Chỉ đúng khi $M$ là số chẵn",
+        "D. Chỉ đúng khi $a < M$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Định lý nhỏ Fermat yêu cầu $M$ phải là số nguyên tố và $\\gcd(a, M) = 1$. Nếu $M$ là hợp số, phải dùng Thuật toán Euclid mở rộng (Extended Euclidean)."
+    },
+    {
+      "question": "Với `MOD = 1000000007`, biểu thức nào sau đây có nguy cơ bị tràn số `long long` khi tính $C_n^k \\pmod M$?",
+      "options": [
+        "A. `fact[n] * invFact[k] % MOD * invFact[n - k] % MOD`",
+        "B. `(fact[n] * invFact[k] % MOD) * invFact[n - k] % MOD`",
+        "C. `(fact[n] * invFact[k] * invFact[n - k]) % MOD`",
+        "D. Không có biểu thức nào bị tràn"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mỗi giá trị `fact` và `invFact` có thể lên tới $10^9$. Nhân cả 3 số với nhau trước khi `% MOD` sẽ ra $(10^9)^3 = 10^{27}$, vượt xa giới hạn $9 \\cdot 10^{18}$ của `long long`."
+    },
+    {
+      "question": "Nếu quên dòng `a %= MOD;` ở đầu hàm `binpow(a, b)` và đề cho $a = 10^{15}, b = 2, MOD = 10^9 + 7$, điều gì sẽ xảy ra?",
+      "options": [
+        "A. Chạy ra kết quả đúng bình thường",
+        "B. Bị tràn `long long` ở phép `a * a` dẫn đến WA",
+        "C. Bị TLE",
+        "D. Bị lỗi chia cho 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khi $a = 10^{15}$, phép tính `a * a` bằng $10^{30}$ làm tràn `long long` trước khi thực hiện `% MOD`. Luôn rút gọn `a %= MOD;` ngay đầu hàm."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Exponentiation (Lũy thừa nhị phân)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1095"
+    },
+    {
+      "title": "Binomial Coefficients (Tính C(n, k) mod M)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1079"
+    },
+    {
+      "title": "Distributing Apples (Bài toán Chia kẹo Euler)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1716"
+    },
+    {
+      "title": "Chuyên đề Số học đồng dư & Tổ hợp",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/14"
+    }
+  ]
+}

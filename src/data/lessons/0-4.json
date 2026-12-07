@@ -1,0 +1,96 @@
+{
+  "id": "0-4",
+  "title": "Toán tử số học, Chia dư số âm, Logic & Thao tác Bit cơ bản (&, |, ^, <<, >>)",
+  "stage": "Chặng 0: C++ Từ số 0",
+  "visualizerType": null,
+  "analogy": "Phép chia lấy dư (%) giống như kim đồng hồ: dù bạn quay 25 tiếng thì kim vẫn chỉ số 1 (25 % 12 = 1). Còn các phép toán Bit (&, |, ^, <<, >>) giống như việc bạn bật/tắt trực tiếp từng công tắc đèn nhị phân 0 và 1 bên trong con chip CPU, giúp tính toán nhanh như chớp.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nMọi thuật toán từ cơ bản đến nâng cao đều được xây dựng từ các phép toán số học (`+`, `-`, `*`, `/`, `%`), phép toán logic (`&&`, `||`, `!`) để kiểm tra điều kiện, và phép toán thao tác bit (`&`, `|`, `^`, `<<`, `>>`) để tối ưu tốc độ hoặc biểu diễn tập hợp (Bitmask ở Chặng 2-4).\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Toán tử số học & Phép chia trong C++:**\n- Nếu cả hai số đều là số nguyên, phép `/` là **chia lấy phần nguyên** (bỏ phần thập phân): `7 / 2 = 3`, `-7 / 2 = -3`.\n- Phép `%` (modulo) lấy **phần dư**: `7 % 2 = 1`. Lưu ý: `%` chỉ dùng cho số nguyên, không dùng được cho `double`.\n\n**b) Toán tử so sánh & Logic:**\n- So sánh: `==` (bằng), `!=` (khác), `<`, `<=`, `>`, `>=`.\n- Logic: `&&` (VÀ - đúng khi cả 2 cùng đúng), `||` (HOẶC - đúng khi ít nhất 1 cái đúng), `!` (PHỦ ĐỊNH - đảo đúng thành sai).\n\n**c) Thao tác Bit cơ bản (xử lý trực tiếp trên hệ nhị phân):**\n- `&` (AND): Bằng 1 khi cả hai bit đều là 1. **Mẹo:** `(n & 1)` trả về `1` nếu `n` lẻ, `0` nếu `n` chẵn.\n- `|` (OR): Bằng 1 khi ít nhất một bit là 1.\n- `^` (XOR): Bằng 1 khi hai bit khác nhau. Tính chất cực mạnh: `a ^ a = 0` và `a ^ 0 = a`.\n- `<<` (Dịch trái): `a << k` tương đương $a \\times 2^k$. Ví dụ `1 << 3` bằng $2^3 = 8$.\n- `>>` (Dịch phải): `a >> k` tương đương $\\lfloor a / 2^k \\rfloor$. Ví dụ `10 >> 1` bằng `5`.\n\n**Độ phức tạp:** Toàn bộ các phép toán số học, logic và thao tác bit đều thực thi trực tiếp trên thanh ghi CPU với thời gian $O(1)$ và bộ nhớ $O(1)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy chia dư số âm (`%` với số âm):** Trong Toán học, $-7 \\bmod 3 = 2$ (số dư luôn dương). Nhưng trong C++, `-7 % 3` lại trả về **`-1`**! Nếu bạn dùng kết quả này làm chỉ số mảng `a[x % k]` sẽ bị lỗi truy cập mảng âm (**RE - Runtime Error**). **Công thức vàng chống số dư âm:** `((a % m) + m) % m`.\n- **Bẫy tràn số với phép dịch bit `1 << k`:** Hằng số `1` mặc định là `int` (32-bit). Nếu bạn viết `1 << 31` hoặc `1 << 40`, nó sẽ bị **tràn số (Undefined Behavior)**. Luôn viết **`1LL << k`** khi $k \\ge 31$!\n- **Thứ tự ưu tiên toán tử Bit:** Các toán tử `&`, `|`, `^` có độ ưu tiên **thấp hơn** `==` và `!=`. Nếu viết `if (n & 1 == 0)` máy sẽ hiểu là `n & (1 == 0)` (luôn sai!). **Quy tắc vàng:** Luôn bọc phép toán bit trong ngoặc tròn: `if ((n & 1) == 0)`.",
+  "mermaidCode": "mindmap\n  root((Toan tu C++))\n    So hoc\n      Chia nguyen / va chia du %\n      Bay chia du so am dung a%m+m %m\n    So sanh va Logic\n      Bang == va Khac !=\n      AND && OR || NOT !\n    Thao tac Bit\n      AND & kiem tra chan le\n      OR | bat bit\n      XOR ^ triet tieu cap giong nhau\n      Dich trai << nhan 2^k\n      Dich phai >> chia 2^k",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = -7, m = 3;\n    int duC = a % m;                 // C++ tra ve -1\n    int duToan = ((a % m) + m) % m;  // Chuan toan hoc tra ve 2\n    \n    int n = 13; // Nhi phan: 1101\n    bool laLe = (n & 1);             // Kiem tra bit cuoi cung (1 -> le)\n    long long luyThua = (1LL << 35); // Tinh 2^35 an toan bang 1LL\n    \n    cout << \"Du C++: \" << duC << \" | Du chuan: \" << duToan << '\\n';\n    cout << \"13 la so le? \" << laLe << '\\n';\n    cout << \"2^35 = \" << luyThua << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Dòng 5-6",
+        "variables": "a = -7, m = 3, duC = -1",
+        "note": "Phép % trong C++ giữ nguyên dấu của số bị chia (-7)."
+      },
+      {
+        "step": "Dòng 7",
+        "variables": "duToan = 2",
+        "note": "(-1 + 3) % 3 = 2, đảm bảo số dư luôn nằm trong đoạn [0, m-1]."
+      },
+      {
+        "step": "Dòng 9-10",
+        "variables": "n = 13, laLe = true (1)",
+        "note": "1101 & 0001 = 0001 (khác 0 nên là true)."
+      },
+      {
+        "step": "Dòng 11",
+        "variables": "luyThua = 34359738368",
+        "note": "Dịch số 1LL sang trái 35 bit tính chính xác 2^35 mà không tràn int."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": null,
+    "optimalCode": null,
+    "explanation": null
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):**\nNhập vào số nguyên dương $N$ (số giây). Hãy đổi $N$ ra định dạng `giờ phút giây` (ví dụ `3665` giây = `1 1 5`).\n\n**Ví dụ 2 (Chuẩn đề thi HSG - Bẫy chia dư số âm & Đọc/Ghi file):**\nĐọc từ file `DONGHO.INP` ba số nguyên $A, B, M$ ($-10^{15} \\le A, B \\le 10^{15}$, $1 \\le M \\le 10^9$). Hãy tính phần dư không âm của hiệu $(A - B)$ khi chia cho $M$ (tức kết quả phải nằm trong đoạn $[0, M-1]$) và ghi vào file `DONGHO.OUT`.\n\n**Input mẫu (`DONGHO.INP`):**\n```\n5 12 4\n```\n**Output mẫu (`DONGHO.OUT`):**\n```\n1\n```",
+    "analysis": "- **Ví dụ 1:** `gio = N / 3600`, phần dư còn lại là `N % 3600`, từ đó `phut = (N % 3600) / 60` và `giay = N % 60`.\n- **Ví dụ 2 (Bẫy phòng thi):** Với $A = 5, B = 12, M = 4$, hiệu $A - B = -7$. Nếu viết `(a - b) % m` sẽ ra `-3` (SAI!). Ngoài ra, nếu $A = 10^{15}$ và $B = -10^{15}$, hiệu $A - B = 2 \\cdot 10^{15}$ vẫn nằm gọn trong `long long`. Ta áp dụng công thức chống số dư âm: `long long res = ((a - b) % m + m) % m;` sẽ cho ra `(-3 + 4) % 4 = 1` (CHÍNH XÁC).",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    // Doc ghi file chuan Themis cho Vi du 2\n    freopen(\"DONGHO.INP\", \"r\", stdin);\n    freopen(\"DONGHO.OUT\", \"w\", stdout);\n    \n    long long a, b, m;\n    cin >> a >> b >> m;\n    \n    // Cong thuc vang tinh so du khong am trong C++\n    long long ans = ((a - b) % m + m) % m;\n    cout << ans << '\\n';\n    \n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong C++, biểu thức `(-10) % 4` cho ra kết quả bằng bao nhiêu?",
+      "options": [
+        "A. 2",
+        "B. -2",
+        "C. 0",
+        "D. -1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trong C++, phép chia dư `%` lấy dấu theo số bị chia. Vì `-10 = (-2) * 4 + (-2)` nên `-10 % 4 = -2`."
+    },
+    {
+      "question": "Đoạn code `long long x = 1 << 32;` bị lỗi gì?",
+      "options": [
+        "A. Không có lỗi gì, `x` sẽ bằng $2^{32}$",
+        "B. Tràn số (Undefined Behavior) vì hằng số `1` mặc định là kiểu `int` 32-bit, không thể dịch trái 32 lần",
+        "C. Lỗi biên dịch vì không được dịch bit cho số 1",
+        "D. `x` sẽ luôn bằng 32"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hằng số `1` là kiểu `int` (chỉ có 32 bit từ 0 đến 31). Dịch trái 32 bit làm tràn hoàn toàn kiểu `int` trước khi gán vào `long long x`. Phải sửa thành `1LL << 32`."
+    },
+    {
+      "question": "Kết quả của phép toán XOR `7 ^ 5 ^ 7` là bao nhiêu?",
+      "options": [
+        "A. 0",
+        "B. 7",
+        "C. 5",
+        "D. 19"
+      ],
+      "correctIndex": 2,
+      "explanation": "Phép XOR có tính giao hoán và triệt tiêu cặp giống nhau (`a ^ a = 0`, `a ^ 0 = a`). Do đó `7 ^ 5 ^ 7 = (7 ^ 7) ^ 5 = 0 ^ 5 = 5`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "CB05 - Tìm số dư",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/cb05"
+    },
+    {
+      "title": "Bit Strings (Ứng dụng lũy thừa 2^N)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1617"
+    },
+    {
+      "title": "Missing Number (Ứng dụng XOR cực hay)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1083"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "3-12",
+  "title": "Cây phân đoạn (Segment Tree) cơ bản (mảng 4*N, cập nhật điểm, gộp struct Node)",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Segment Tree giống như sơ đồ tổ chức của một công ty: Giám đốc (nút gốc) nắm doanh thu của toàn công ty [1..N], hai Phó giám đốc nắm nửa trái [1..Mid] và nửa phải [Mid+1..N], cứ chia đôi dần xuống tận từng nhân viên (nút lá). Khi cần báo cáo doanh thu từ phòng 3 đến phòng 10, Giám đốc chỉ cần hỏi đúng vài trưởng phòng phụ trách gọn các đoạn đó rồi gộp lại.",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Cây phân đoạn (Segment Tree / Interval Tree - IT)** là cấu trúc dữ liệu vạn năng nhất trong lập trình thi đấu. Nếu Fenwick Tree (BIT) chỉ làm được phép cộng/trừ/XOR, thì Segment Tree xử lý được **mọi phép toán có tính kết hợp**: Tổng, Min, Max, ƯCLN (GCD), Tích modulo, và đặc biệt là các bài toán phức tạp yêu cầu **gộp `struct Node`** (như tìm đoạn con có tổng lớn nhất trên đoạn `[L, R]` — bài toán GSS kinh điển).\n\nBạn dùng Segment Tree khi bài toán cho mảng $N \\le 2 \\cdot 10^5$ và $Q \\le 2 \\cdot 10^5$ truy vấn xen kẽ giữa **Cập nhật điểm** và **Truy vấn trên đoạn `[L, R]`**.\n\n### 2. Cú pháp / Cơ chế hoạt động\nSegment Tree là một cây nhị phân lưu trên mảng 1 chiều kích thước **`4 * MAXN`** (nút gốc có chỉ số `id = 1`, con trái là `2 * id`, con phải là `2 * id + 1`). Nút `id` quản lý đoạn `[l, r]` với điểm giữa `mid = (l + r) / 2`.\n- **Xây dựng cây `build(id, l, r)` — $O(N)$:**\n  - Nếu `l == r` (nút lá): `st[id] = Node(a[l])`.\n  - Ngược lại: đệ quy xây con trái `[l, mid]` và con phải `[mid + 1, r]`, sau đó gộp kết quả: `st[id] = merge(st[2 * id], st[2 * id + 1])`.\n- **Cập nhật điểm `update(id, l, r, pos, val)` — $O(\\log N)$:**\n  - Nếu `l == r`: cập nhật nút lá `st[id] = Node(val)` rồi thoát.\n  - Nếu `pos <= mid`: đi sang con trái; ngược lại đi sang con phải.\n  - Khi đệ quy quay về: cập nhật lại nút cha `st[id] = merge(st[2 * id], st[2 * id + 1])`.\n- **Truy vấn đoạn `query(id, l, r, u, v)` — $O(\\log N)$:**\n  - **Trường hợp 1 (Không giao nhau):** Nếu `v < l || r < u` $\\rightarrow$ trả về **phần tử trung hòa** (VD: `0` với tổng, `+INF` với Min, `-INF` với Max).\n  - **Trường hợp 2 (Nằm gọn bên trong):** Nếu `u <= l && r <= v` $\\rightarrow$ trả về ngay `st[id]`.\n  - **Trường hợp 3 (Giao một phần):** Gọi đệ quy cả 2 con và trả về `merge(query(trái), query(phải))`.\n- **Độ phức tạp:** Xây cây $O(N)$, mỗi thao tác `update`/`query` tốn $O(\\log N)$. Bộ nhớ: $O(4N)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy kích thước mảng `2 * N` gây RTE:** Dù cây phân đoạn chỉ có khoảng $2N$ nút, nhưng khi lưu bằng chỉ số `2 * id` và `2 * id + 1`, chỉ số lớn nhất của nút lá có thể lên tới gần **`4 * N`** (khi $N$ không phải lũy thừa của 2). **Quy tắc vàng:** Luôn khai báo `st[4 * MAXN]`!\n- **Bẫy trả về sai phần tử trung hòa:** Khi tìm Max trên mảng có **số âm** ($a_i \\in [-10^9, 10^9]$), nếu trường hợp không giao nhau bạn trả về `0` thì đáp án sẽ bị sai (WA) khi cả đoạn `[u, v]` toàn số âm! Bắt buộc trả về `-1e18` cho Max và `+1e18` cho Min.\n- **Bẫy gộp `struct Node` quên cập nhật đủ trường:** Khi viết hàm `merge(Node L, Node R)`, hãy viết thật tường minh và kiểm tra kỹ xem phần tử trung hòa (Dummy Node) có làm hỏng công thức `merge` không (hoặc chỉ gọi `merge` khi cả 2 nhánh đều giao với `[u, v]`).",
+  "mermaidCode": "flowchart TD\n    A[Segment Tree co ban] --> B[Khai bao mang 4 lan MAXN]\n    A --> C[build id l r trong O N]\n    A --> D[update diem O log N]\n    A --> E[query doan u v O log N]\n    E --> F[\"Khong giao nhau: tra ve trung hoa\"]\n    E --> G[\"Nam gon trong u v: tra ve st id\"]\n    E --> H[\"Giao mot phan: merge 2 con\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nconst long long INF = 1e18;\n\n// Vi du dung struct Node luu dong thoi ca Min va Tong\nstruct Node {\n    long long sum, mn;\n};\n\nNode st[4 * MAXN]; // Bat buoc khai bao 4 * MAXN\nlong long a[MAXN];\n\n// Ham gop 2 nut con thanh nut cha\nNode mergeNode(const Node &L, const Node &R) {\n    return {L.sum + R.sum, min(L.mn, R.mn)};\n}\n\n// Xay dung cay O(N)\nvoid build(int id, int l, int r) {\n    if (l == r) {\n        st[id] = {a[l], a[l]};\n        return;\n    }\n    int mid = (l + r) / 2;\n    build(2 * id, l, mid);\n    build(2 * id + 1, mid + 1, r);\n    st[id] = mergeNode(st[2 * id], st[2 * id + 1]);\n}\n\n// Cap nhat diem a[pos] = val: O(log N)\nvoid update(int id, int l, int r, int pos, long long val) {\n    if (l == r) {\n        st[id] = {val, val};\n        return;\n    }\n    int mid = (l + r) / 2;\n    if (pos <= mid) update(2 * id, l, mid, pos, val);\n    else update(2 * id + 1, mid + 1, r, pos, val);\n    st[id] = mergeNode(st[2 * id], st[2 * id + 1]);\n}\n\n// Truy van doan [u, v]: O(log N)\nNode query(int id, int l, int r, int u, int v) {\n    if (v < l || r < u) return {0, INF}; // Phan tu trung hoa\n    if (u <= l && r <= v) return st[id]; // Nam gon trong [u, v]\n    int mid = (l + r) / 2;\n    return mergeNode(query(2 * id, l, mid, u, v),\n                     query(2 * id + 1, mid + 1, r, u, v));\n}\n\nint main() {\n    int n = 4;\n    a[1] = 5; a[2] = 2; a[3] = 8; a[4] = 3;\n    build(1, 1, n);\n    Node res = query(1, 1, n, 2, 4);\n    cout << \"Tong = \" << res.sum << \", Min = \" << res.mn << '\\n'; // 13, 2\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "build(1, 1, 4)",
+        "variables": "st[1]={18,2}, st[2]={7,2}, st[3]={11,3}",
+        "note": "Xây xong toàn bộ cây từ lá lên gốc: [1..2] có sum=7, mn=2; [3..4] có sum=11, mn=3."
+      },
+      {
+        "step": "query(1, 1, 4, 2, 4)",
+        "variables": "mid = 2 -> gọi nhánh trái [1..2] và phải [3..4]",
+        "note": "Đoạn [1..4] giao một phần với [2..4], tách làm 2 nhánh."
+      },
+      {
+        "step": "Nhánh trái [1..2]",
+        "variables": "[1..1] ngoài [2..4] -> {0, INF}; [2..2] trong [2..4] -> {2, 2}",
+        "note": "Gộp lại nhánh trái trả về {2, 2}."
+      },
+      {
+        "step": "Nhánh phải [3..4] & Gộp",
+        "variables": "[3..4] nằm gọn trong [2..4] -> trả về st[3] = {11, 3}",
+        "note": "Gộp {2, 2} và {11, 3} -> kết quả cuối cùng {13, 2}."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Tra loi Q truy van Min doan [u, v] bang vong for: O(Q * N)\nwhile (q--) {\n    int type, x, y;\n    cin >> type >> x >> y;\n    if (type == 1) a[x] = y;\n    else {\n        long long mn = 1e18;\n        for (int i = x; i <= y; i++) mn = min(mn, a[i]);\n        cout << mn << '\\n';\n    }\n}",
+    "optimalCode": "// Dung Segment Tree: O(Q log N)\nwhile (q--) {\n    int type, x, y;\n    cin >> type >> x >> y;\n    if (type == 1) update(1, 1, n, x, y);\n    else cout << query(1, 1, n, x, y).mn << '\\n';\n}",
+    "explanation": "Với $N = 2 \\cdot 10^5, Q = 2 \\cdot 10^5$: Code trâu tốn $O(Q \\cdot N) = 4 \\cdot 10^{10}$ phép tính (TLE tuyệt đối). Segment Tree tốn $O(Q \\log N) \\approx 3.6 \\cdot 10^6$ phép tính (chạy ~0.15 giây -> AC)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho mảng $N \\le 2 \\cdot 10^5$ số nguyên và $Q \\le 2 \\cdot 10^5$ truy vấn: `1 k u` (gán $a_k = u$) và `2 l r` (tìm giá trị nhỏ nhất trên đoạn $[l, r]$).\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `MAXSUB.INP` / `MAXSUB.OUT`):** Cho mảng $N \\le 10^5$ số nguyên ($|a_i| \\le 10^9$) và $Q \\le 10^5$ truy vấn:\n- `1 k u`: Gán $a_k = u$.\n- `2 l r`: Tìm **tổng đoạn con liên tiếp lớn nhất** (có thể chọn đoạn rỗng có tổng bằng 0) nằm hoàn toàn trong $[l, r]$.\n- Input mẫu (`MAXSUB.INP`):\n`5 2`\n`1 -2 3 4 -1`\n`2 1 5`\n`1 3 -5`\n- Output mẫu (`MAXSUB.OUT`): `7` (đoạn `[3..4]` có tổng `3 + 4 = 7`).",
+    "analysis": "- **Ví dụ 1:** Dùng trực tiếp Segment Tree lưu `min` như phần Code minh họa.\n- **Ví dụ 2 (Gộp `struct Node` kinh điển):** Mỗi nút quản lý đoạn `[l, r]` lưu 4 thông tin kiểu `long long`: `sum` (tổng cả đoạn), `pref` (tổng tiền tố lớn nhất), `suff` (tổng hậu tố lớn nhất), `best` (tổng đoạn con liên tiếp lớn nhất).\n  - Khi gộp nút trái `L` và nút phải `R`:\n    - `res.sum = L.sum + R.sum`\n    - `res.pref = max(L.pref, L.sum + R.pref)`\n    - `res.suff = max(R.suff, R.sum + L.suff)`\n    - `res.best = max({L.best, R.best, L.suff + R.pref})`\n  - Độ phức tạp: $O((N + Q) \\log N)$, dùng `long long` chống tràn.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nstruct Node {\n    long long sum, pref, suff, best;\n};\n\nNode st[4 * MAXN];\nlong long a[MAXN];\n\nNode makeNode(long long val) {\n    long long pos = max(0LL, val);\n    return {val, pos, pos, pos};\n}\n\nNode mergeNode(const Node &L, const Node &R) {\n    Node res;\n    res.sum = L.sum + R.sum;\n    res.pref = max(L.pref, L.sum + R.pref);\n    res.suff = max(R.suff, R.sum + L.suff);\n    res.best = max({L.best, R.best, L.suff + R.pref});\n    return res;\n}\n\nvoid build(int id, int l, int r) {\n    if (l == r) { st[id] = makeNode(a[l]); return; }\n    int mid = (l + r) / 2;\n    build(2 * id, l, mid);\n    build(2 * id + 1, mid + 1, r);\n    st[id] = mergeNode(st[2 * id], st[2 * id + 1]);\n}\n\nvoid update(int id, int l, int r, int pos, long long val) {\n    if (l == r) { st[id] = makeNode(val); return; }\n    int mid = (l + r) / 2;\n    if (pos <= mid) update(2 * id, l, mid, pos, val);\n    else update(2 * id + 1, mid + 1, r, pos, val);\n    st[id] = mergeNode(st[2 * id], st[2 * id + 1]);\n}\n\nNode query(int id, int l, int r, int u, int v) {\n    if (v < l || r < u) return {0, 0, 0, 0};\n    if (u <= l && r <= v) return st[id];\n    int mid = (l + r) / 2;\n    return mergeNode(query(2 * id, l, mid, u, v),\n                     query(2 * id + 1, mid + 1, r, u, v));\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"MAXSUB.INP\", \"r\", stdin);\n    freopen(\"MAXSUB.OUT\", \"w\", stdout);\n\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    build(1, 1, n);\n    while (q--) {\n        int type; cin >> type;\n        if (type == 1) {\n            int k; long long u; cin >> k >> u;\n            update(1, 1, n, k, u);\n        } else {\n            int l, r; cin >> l >> r;\n            cout << query(1, 1, n, l, r).best << '\\n';\n        }\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Tại sao mảng lưu Segment Tree cho dãy $N$ phần tử luôn phải khai báo kích thước tối thiểu `4 * N` thay vì `2 * N`?",
+      "options": [
+        "A. Để chạy nhanh hơn gấp đôi",
+        "B. Vì khi N không phải lũy thừa của 2, chỉ số 2*id + 1 ở tầng lá cuối có thể vượt quá 2*N và lên tới gần 4*N",
+        "C. Vì Segment Tree có đúng 4*N nút",
+        "D. Để tránh tràn số long long"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cây nhị phân đầy đủ chứa $N$ lá có chiều cao $\\lceil \\log_2 N \\rceil + 1$, số lượng chỉ số tối đa khi đánh số `2*id`, `2*id+1` là $2^{\\lceil \\log_2 N \\rceil + 1} < 4N$. Khai báo `2*N` sẽ bị tràn mảng (RTE)."
+    },
+    {
+      "question": "Trong Segment Tree tìm **Max** trên đoạn `[u, v]` của mảng có chứa số âm, nếu viết `if (v < l || r < u) return 0;` thì điều gì xảy ra?",
+      "options": [
+        "A. Chạy đúng hoàn toàn",
+        "B. Bị WA khi mọi phần tử trong đoạn [u, v] đều âm vì 0 lớn hơn mọi số âm",
+        "C. Bị TLE",
+        "D. Bị RTE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Phần tử trung hòa của phép Max phải là âm vô cực (`-1e18` hoặc `-LLONG_MAX`). Trả về `0` sẽ làm `max(0, số_âm) = 0`, gây sai kết quả (WA)."
+    },
+    {
+      "question": "Trong hàm `update(id, l, r, pos, val)` của Segment Tree, nếu bạn quên dòng `st[id] = mergeNode(st[2 * id], st[2 * id + 1]);` ở cuối hàm thì điều gì xảy ra?",
+      "options": [
+        "A. Chỉ có nút lá được cập nhật, các nút cha vẫn giữ giá trị cũ nên mọi truy vấn đoạn đều sai",
+        "B. Chương trình bị lặp vô tận",
+        "C. Không ảnh hưởng gì",
+        "D. Bị lỗi biên dịch"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sau khi đệ quy cập nhật xong nút con, bắt buộc phải gộp lại để cập nhật thông tin mới lên nút cha `st[id]`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Dynamic Range Minimum Queries (Segment Tree cơ bản)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1649"
+    },
+    {
+      "title": "Subarray Sum Queries (Gộp struct Node)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1190"
+    },
+    {
+      "title": "GSS - Đoạn con có tổng lớn nhất",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/gss"
+    }
+  ]
+}

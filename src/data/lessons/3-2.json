@@ -1,0 +1,101 @@
+{
+  "id": "3-2",
+  "title": "Quy hoạch động cơ bản: QHĐ 1D, QHĐ trên lưới (Grid DP) & Top-down / Bottom-up",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Quy hoạch động (Dynamic Programming) giống như việc bạn giải một phép tính dài: thay vì cứ mỗi lần cần biết '1+1+1+1+1 bằng mấy' bạn lại ngồi đếm lại từ đầu, bạn ghi ngay kết quả '5' vào một cuốn sổ nháp (bảng phương án DP). Lần sau cần tính thêm '+1', bạn chỉ việc mở sổ lấy số 5 cộng thêm 1 thành 6 trong nháy mắt!",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Quy hoạch động (Dynamic Programming - DP)** là chuyên đề quan trọng bậc nhất, chiếm tới 40–50% số bài trong mọi đề thi HSG cấp Tỉnh và Quốc gia (VOI). Bản chất của DP là **chia bài toán lớn thành các bài toán con gối nhau (Overlapping Subproblems)**, giải mỗi bài toán con **đúng 1 lần duy nhất**, lưu kết quả vào bảng nhớ `dp[]` để tái sử dụng.\n\nMột bài toán giải được bằng DP khi thỏa mãn 2 tính chất:\n1. **Cấu trúc con tối ưu:** Đáp án tối ưu của bài toán lớn được ghép trực tiếp từ đáp án tối ưu của các bài toán con nhỏ hơn.\n2. **Bài toán con gối nhau:** Nhiều nhánh tính toán cùng gọi đi gọi lại một trạng thái giống nhau.\n\n### 2. Cú pháp / Cơ chế hoạt động\nĐể giải mọi bài toán DP, hãy luôn tuân thủ **Quy trình 4 bước vàng**:\n1. **Định nghĩa trạng thái (State):** `dp[i]` (hoặc `dp[i][j]`) mang ý nghĩa gì? (VD: `dp[i]` là chi phí nhỏ nhất để nhảy từ bậc 1 đến bậc `i`; `dp[i][j]` là số cách đi từ ô `(1, 1)` đến ô `(i, j)`).\n2. **Bài toán cơ sở (Base Case):** Giá trị khởi tạo ở những trạng thái đầu tiên (VD: `dp[1] = 0`, `dp[1][1] = 1`).\n3. **Công thức truy hồi (Transition):** Cách tính trạng thái hiện tại từ các trạng thái nhỏ hơn:\n   - **QHĐ 1D (Bài toán Ếch nhảy 1 hoặc 2 bước):** $dp[i] = \\min(dp[i-1] + |h_i - h_{i-1}|, \\; dp[i-2] + |h_i - h_{i-2}|)$.\n   - **QHĐ trên lưới (Grid DP - chỉ đi xuống hoặc sang phải):** $dp[i][j] = (dp[i-1][j] + dp[i][j-1]) \\bmod (10^9 + 7)$.\n4. **Đáp án cuối cùng:** Thường nằm ở `dp[n]` hoặc `dp[n][m]` (hoặc `max/min` của toàn bộ hàng cuối).\n\n**Hai cách cài đặt DP:**\n- **Bottom-up (Vòng lặp từ dưới lên):** Tính dần từ bài toán nhỏ nhất lên bài toán lớn bằng vòng `for`. **Ưu điểm:** Chạy cực nhanh, không lo tràn Stack, dễ tối ưu bộ nhớ (Rolling Array). **Khuyên dùng 90% trong phòng thi.**\n- **Top-down (Đệ quy có nhớ - Memoization):** Viết hàm đệ quy từ bài toán lớn, dùng mảng `memo[]` lưu lại kết quả đã tính. **Ưu điểm:** Dễ nghĩ với các bài toán trạng thái phức tạp (Digit DP, Game DP), không cần lo thứ tự vòng `for`.\n\n**Độ phức tạp:** Bằng `(Số lượng trạng thái) x (Chi phí chuyển mỗi trạng thái)`. QHĐ 1D thường là $O(N)$, Grid DP trên lưới $N \\times M$ là $O(N \\cdot M)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Khởi tạo sai cho bài toán Min/Max:** Nếu tìm Min, phải khởi tạo mảng `dp` bằng `INF = 1e18` (đừng để bằng `0` vì `min(0, x)` sẽ luôn ra `0`!). Nếu tìm Max trên mảng có số âm, phải khởi tạo bằng `-1e18`.\n- **Bẫy 2 — Quên lấy Modulo hoặc tràn số `long long`:** Các bài đếm số cách đi trên lưới (Grid DP) có kết quả tăng theo hàm mũ cực nhanh, vượt cả `long long`. Luôn cộng và lấy dư `(dp[i-1][j] + dp[i][j-1]) % MOD` tại mỗi ô.\n- **Bẫy 3 — Tràn bộ nhớ (MLE) ở Grid DP:** Nếu $N, M = 5000$, mảng `long long dp[5005][5005]` tốn $25 \\cdot 10^6 \\times 8 \\approx 200\\text{ MB}$ (rất sát ngưỡng 256MB). Nếu chỉ cần hàng `i-1` để tính hàng `i`, hãy dùng kỹ thuật **mảng cuộn (Rolling Array)** 2 hàng `dp[2][5005]` để giảm bộ nhớ xuống còn chưa đầy 1 MB!\n- **Bẫy 4 — Ô xuất phát `(1, 1)` bị chặn vật cản:** Trong Grid DP có vật cản `#`, nếu ô `(1, 1)` là `#` thì `dp[1][1] = 0` chứ không phải `1`!",
+  "mermaidCode": "flowchart TD\n    A[Tiếp cận bài toán Quy hoạch động] --> B[\"Bước 1: Định nghĩa trạng thái dp\"]\n    B --> C[\"Bước 2: Xác định Base Case\"]\n    C --> D[\"Bước 3: Tìm công thức truy hồi\"]\n    D --> E{Chọn cách cài đặt}\n    E -->|Nhanh, không tràn Stack| F[Bottom-up bằng vòng for]\n    E -->|Trạng thái phức tạp| G[Top-down Đệ quy có nhớ]\n    F --> H[\"Kiểm tra bẫy: INF, MOD, MLE mảng cuộn\"]\n    G --> H",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst long long INF = 1e18;\nlong long h[MAXN], dp[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Bài toán Frog 1 (AtCoder DP): Nhảy 1 hoặc 2 bước từ 1 đến N sao cho tổng |h_i - h_j| min\n    int n = 4;\n    long long sample[] = {0, 10, 30, 40, 20}; // 1-based\n    for (int i = 1; i <= n; i++) h[i] = sample[i];\n\n    // Base Case: Đứng sẵn ở bậc 1 tốn chi phí 0\n    dp[1] = 0;\n    dp[2] = abs(h[2] - h[1]); // Từ 1 chỉ có 1 cách nhảy tới 2\n\n    // Bottom-up: Tính dần từ bậc 3 đến bậc n\n    for (int i = 3; i <= n; i++) {\n        long long from1 = dp[i - 1] + abs(h[i] - h[i - 1]); // Nhảy 1 bước từ i-1\n        long long from2 = dp[i - 2] + abs(h[i] - h[i - 2]); // Nhảy 2 bước từ i-2\n        dp[i] = min(from1, from2);\n    }\n\n    cout << \"Chi phi nho nhat: \" << dp[n] << '\\n'; // Output: 30 (1 -> 2 -> 4)\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Base Case (i = 1)",
+        "variables": "dp[1] = 0",
+        "note": "Ếch bắt đầu tại bậc 1 nên chi phí bằng 0."
+      },
+      {
+        "step": "Base Case (i = 2)",
+        "variables": "dp[2] = |30 - 10| = 20",
+        "note": "Chỉ có duy nhất 1 cách nhảy từ bậc 1 sang bậc 2."
+      },
+      {
+        "step": "i = 3 (h[3] = 40)",
+        "variables": "from1 = 20 + |40-30| = 30; from2 = 0 + |40-10| = 30 -> dp[3] = 30",
+        "note": "Cả hai cách (1->2->3 và 1->3) đều tốn chi phí 30."
+      },
+      {
+        "step": "i = 4 (h[4] = 20)",
+        "variables": "from1 = 30 + |20-40| = 50; from2 = 20 + |20-30| = 30 -> dp[4] = 30",
+        "note": "Chọn nhảy từ bậc 2 sang bậc 4 để đạt chi phí nhỏ nhất là 30."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Đệ quy thuần không nhớ (Bài toán Frog 1): O(2^N)\nlong long solve(int i) {\n    if (i == 1) return 0;\n    if (i == 2) return abs(h[2] - h[1]);\n    // Tính đi tính lại các bài toán con hàng triệu lần!\n    return min(solve(i - 1) + abs(h[i] - h[i - 1]),\n               solve(i - 2) + abs(h[i] - h[i - 2]));\n}\n// Với N = 100 => 2^100 phép tính (TLE ngay lập tức)",
+    "optimalCode": "// Quy hoạch động Bottom-up: O(N)\ndp[1] = 0;\ndp[2] = abs(h[2] - h[1]);\nfor (int i = 3; i <= n; i++) {\n    dp[i] = min(dp[i - 1] + abs(h[i] - h[i - 1]),\n                dp[i - 2] + abs(h[i] - h[i - 2]));\n}\n// Với N = 10^5 => chỉ 10^5 phép tính (AC trong 0.005s)",
+    "explanation": "Đệ quy thuần tách mỗi trạng thái thành 2 lời gọi đệ quy con nên cây đệ quy phình to theo hàm mũ $O(2^N)$ (chỉ $N = 40$ đã TLE). Quy hoạch động lưu kết quả mỗi bậc `dp[i]` đúng 1 lần, hạ độ phức tạp xuống tuyến tính $O(N)$, chạy mượt ngay cả khi $N = 10^5$."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (QHĐ 1D cơ bản):** Cho $N$ bậc thang ($N \\le 10^5$). Mỗi bước bạn có thể bước lên 1, 2 hoặc 3 bậc. Đếm số cách đi từ bậc 0 lên bậc $N$ chia dư cho $10^9 + 7$.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `GRIDPATH.INP` / `GRIDPATH.OUT`):** Cho bảng lưới $N \\times M$ ($1 \\le N, M \\le 1000$). Mỗi ô là `.` (đi được) hoặc `*` (vật cản không đi được). Một robot xuất phát ở ô $(1, 1)$ và muốn đi tới ô $(N, M)$, mỗi bước chỉ được đi **xuống dưới** hoặc **sang phải**. Đếm số đường đi hợp lệ chia dư cho $10^9 + 7$.\n- **Input mẫu (`GRIDPATH.INP`):**\n```\n3 3\n...\n.*.\n...\n```\n- **Output mẫu (`GRIDPATH.OUT`):** `2`.",
+    "analysis": "- **Ví dụ 1:** `dp[0] = 1`, với $i \\ge 1$: `dp[i] = (dp[i-1] + dp[i-2] + dp[i-3]) % MOD` (chú ý kiểm tra $i-2 \\ge 0, i-3 \\ge 0$).\n- **Ví dụ 2 (Grid DP):**\n  1. Định nghĩa `dp[i][j]` là số cách đi từ $(1, 1)$ đến $(i, j)$.\n  2. **Bẫy vật cản ở ô đầu:** Nếu `grid[1][1] == '*'` thì đáp án là `0` ngay lập tức (hoặc gán `dp[1][1] = 0`). Nếu là `.` thì `dp[1][1] = 1`.\n  3. Với mỗi ô `(i, j)`: nếu là `*` thì `dp[i][j] = 0`. Ngược lại, `dp[i][j] = (dp[i-1][j] + dp[i][j-1]) % MOD` (nhờ dùng 1-based nên hàng 0 và cột 0 tự động bằng 0, không cần `if` kiểm tra biên!).\n  4. Dùng `int dp[1005][1005]` (tốn 4 MB RAM) vì tổng 2 số $< 10^9 + 7$ vẫn nằm gọn trong `int` ($< 2 \\cdot 10^9 + 14$), hoặc dùng `long long` (8 MB) cho an toàn tuyệt đối.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 1005;\nconst int MOD = 1e9 + 7;\nchar grid[MAXN][MAXN];\nlong long dp[MAXN][MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"GRIDPATH.INP\", \"r\")) {\n        freopen(\"GRIDPATH.INP\", \"r\", stdin);\n        freopen(\"GRIDPATH.OUT\", \"w\", stdout);\n    }\n\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            cin >> grid[i][j];\n        }\n    }\n\n    if (grid[1][1] == '.') dp[1][1] = 1;\n\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            if (i == 1 && j == 1) continue;\n            if (grid[i][j] == '*') {\n                dp[i][j] = 0;\n            } else {\n                dp[i][j] = (dp[i - 1][j] + dp[i][j - 1]) % MOD;\n            }\n        }\n    }\n\n    cout << dp[n][m] << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong bài toán Grid DP đếm đường đi trên lưới có vật cản `*`, nếu ô xuất phát `(1, 1)` chính là vật cản `*` mà học sinh vẫn khởi tạo cứng `dp[1][1] = 1;` thì kết quả sẽ như thế nào?",
+      "options": [
+        "A. Vẫn đúng vì vòng for sẽ sửa lại",
+        "B. Bị WA (sai kết quả) vì chương trình vẫn đếm đường đi bắt đầu từ ô bị chặn",
+        "C. Bị TLE",
+        "D. Bị Runtime Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu ô `(1, 1)` bị chặn thì không thể có bất kỳ đường đi nào xuất phát từ đó, bắt buộc phải kiểm tra `if (grid[1][1] == '.') dp[1][1] = 1;`."
+    },
+    {
+      "question": "Khi cài đặt Quy hoạch động theo kiểu Top-down (Đệ quy có nhớ) với $N = 10^5$, rủi ro lớn nhất trên máy chấm Themis là gì?",
+      "options": [
+        "A. Độ phức tạp thuật toán tăng lên $O(N^2)$",
+        "B. Tràn bộ nhớ Stack (Stack Overflow / RTE) do độ sâu đệ quy lên tới $10^5$ tầng",
+        "C. Không dùng được với phép chia dư Modulo",
+        "D. Không thể tính được bài toán tìm Min"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đệ quy sâu $10^5$ tầng dễ làm tràn ngăn xếp (Stack) trên các hệ thống chấm có giới hạn Stack nhỏ. Do đó với DP cơ bản, Bottom-up bằng vòng `for` luôn an toàn và nhanh hơn."
+    },
+    {
+      "question": "Bài toán Grid DP tìm đường đi có tổng giá trị **LỚN NHẤT** từ `(1, 1)` đến `(N, M)` trên bảng có chứa **cả số âm và số dương**. Ta nên khởi tạo các ô ngoài biên (hàng 0 và cột 0) bằng giá trị nào?",
+      "options": [
+        "A. Bằng 0",
+        "B. Bằng -1e18 (âm vô cực)",
+        "C. Bằng 1e18 (dương vô cực)",
+        "D. Bằng 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu để hàng 0 và cột 0 bằng `0`, khi đường đi hợp lệ có tổng âm (VD: `-5`), hàm `max(dp[i-1][j], dp[i][j-1])` sẽ chọn nhầm số `0` từ ngoài biên! Phải khởi tạo bằng `-1e18`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Frog 1 (AtCoder Educational DP Contest - Kinh điển)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/atcoder_dp_a"
+    },
+    {
+      "title": "Dice Combinations (QHĐ 1D cơ bản)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1633"
+    },
+    {
+      "title": "Grid Paths (QHĐ trên lưới có vật cản)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1638"
+    },
+    {
+      "title": "Chuyên đề Quy hoạch động cơ bản",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/17"
+    }
+  ]
+}

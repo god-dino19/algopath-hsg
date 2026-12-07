@@ -1,0 +1,101 @@
+{
+  "id": "3-4",
+  "title": "Biểu diễn Đồ thị & Duyệt DFS, BFS (BFS lưới, BFS đa nguồn, 0-1 BFS bằng deque)",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "DFS giống như cách bạn đi thám hiểm một mê cung bằng cách cứ đi thẳng một mạch vào sâu nhất có thể, gặp ngõ cụt mới quay lui lại ngã rẽ trước đó. Còn BFS giống như một giọt nước rơi xuống mặt hồ: sóng nước loang đều ra mọi hướng theo từng vòng tròn đồng tâm, nên bất kỳ điểm nào sóng chạm tới đầu tiên chắc chắn có đường đi ngắn nhất!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nĐồ thị $G = (V, E)$ gồm tập đỉnh $V$ và tập cạnh $E$ dùng để mô hình hóa mạng lưới giao thông, bạn bè, mê cung, trạng thái trò chơi...\n- **Biểu diễn đồ thị:** Trong thi HSG, luôn ưu tiên **Danh sách kề** `vector<int> adj[MAXN]` (tốn $O(V + E)$ bộ nhớ) thay vì Ma trận kề `a[V][V]` (tốn $O(V^2)$ bộ nhớ, bị MLE ngay khi $V > 5000$).\n- **DFS (Depth-First Search - Duyệt chiều sâu):** Cài đặt bằng đệ quy (hoặc Stack). Dùng để kiểm tra liên thông, tìm chu trình, duyệt cây, tìm thành phần liên thông mạnh.\n- **BFS (Breadth-First Search - Duyệt chiều rộng):** Cài đặt bằng hàng đợi `queue`. Dùng để tìm **đường đi ngắn nhất trên đồ thị không trọng số** (hoặc trọng số mọi cạnh đều bằng 1).\n- **3 biến thể BFS cực hay thi HSG:**\n  1. **BFS trên lưới 2D:** Mỗi ô `(x, y)` là 1 đỉnh, dùng mảng hướng `dx[], dy[]` loang sang 4 ô kề cạnh.\n  2. **BFS đa nguồn (Multi-source BFS):** Tìm khoảng cách ngắn nhất từ **nhiều điểm xuất phát cùng lúc** (ví dụ: nhiều đám cháy lan ra cùng lúc) $\\rightarrow$ chỉ cần đẩy **tất cả các đỉnh nguồn** vào `queue` ngay từ đầu với `dist = 0`!\n  3. **0-1 BFS (dùng `deque`):** Tìm đường đi ngắn nhất khi trọng số cạnh chỉ gồm **0 hoặc 1** trong $O(V + E)$ (nhanh hơn Dijkstra): nếu đi qua cạnh trọng số `0` thì đẩy vào **đầu** `dq.push_front(v)`, nếu trọng số `1` thì đẩy vào **cuối** `dq.push_back(v)`.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **DFS cơ bản:**\n  ```cpp\n  void dfs(int u) {\n      visited[u] = true;\n      for (int v : adj[u]) {\n          if (!visited[v]) dfs(v);\n      }\n  }\n  ```\n- **BFS cơ bản:**\n  ```cpp\n  queue<int> q;\n  q.push(start); dist[start] = 0;\n  while (!q.empty()) {\n      int u = q.front(); q.pop();\n      for (int v : adj[u]) {\n          if (dist[v] == -1) {\n              dist[v] = dist[u] + 1;\n              q.push(v);\n          }\n      }\n  }\n  ```\n- **Độ phức tạp:** Cả DFS, BFS, BFS đa nguồn và 0-1 BFS đều có độ phức tạp thời gian **$O(V + E)$** và bộ nhớ **$O(V + E)$** (vì mỗi đỉnh và mỗi cạnh được xét tối đa một số hằng lần).\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy đánh dấu `visited` sai thời điểm trong BFS gây MLE/TLE:** Trong BFS, bạn **BẮT BUỘC phải đánh dấu `visited[v] = true` (hoặc gán `dist[v]`) NGAY LÚC đẩy `v` vào `queue`**, tuyệt đối không đợi lúc `pop` ra khỏi `queue` mới đánh dấu! Nếu đợi lúc `pop`, một đỉnh có thể bị đẩy vào `queue` hàng trăm nghìn lần gây tràn bộ nhớ và TLE.\n2. **Bẫy tràn Stack khi dùng DFS đệ quy:** Nếu đồ thị là một đường thẳng dài $V = 2 \\cdot 10^5$ đỉnh, DFS đệ quy sâu $2 \\cdot 10^5$ tầng có thể gây **Stack Overflow (RE)** trên máy chấm Windows giới hạn Stack 8MB. Nếu thấy $V$ lớn và có thể chuyển sang BFS (dùng `queue` trên Heap), hãy ưu tiên BFS!\n3. **Bẫy đồ thị vô hướng quên thêm cạnh 2 chiều:** Với đồ thị vô hướng, khi đọc cạnh `(u, v)` phải viết đủ cả `adj[u].push_back(v);` và `adj[v].push_back(u);`.\n4. **Bẫy đa cạnh và khuyên (Self-loop):** Đồ thị đề bài có thể có cạnh nối từ `u` đến chính `u` hoặc nhiều cạnh song song giữa `u` và `v`. Code DFS/BFS với mảng `visited` hoặc `dist` xử lý tự động tốt cả 2 trường hợp này.",
+  "mermaidCode": "flowchart TD\n    A[Duyệt Đồ thị O V+E] --> B[Biểu diễn bằng Danh sách kề]\n    A --> C[DFS Duyệt chiều sâu]\n    A --> D[BFS Duyệt chiều rộng]\n    C --> C1[Dùng đệ quy hoặc Stack]\n    C --> C2[Cẩn thận tràn Stack khi V lớn]\n    D --> D1[BFS cơ bản và BFS lưới 2D]\n    D --> D2[\"BFS đa nguồn: push tất cả nguồn vào queue\"]\n    D --> D3[\"0-1 BFS: Dùng deque push_front 0 và push_back 1\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 1005;\nint n, m;\nchar grid[MAXN][MAXN];\nint dist[MAXN][MAXN];\nint dx[4] = {-1, 1, 0, 0};\nint dy[4] = {0, 0, -1, 1};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Minh họa BFS trên lưới 3x3 tìm đường đi ngắn nhất từ (1,1) đến (3,3)\n    n = 3; m = 3;\n    string sample[4] = {\"\", \"...\", \".#.\", \"...\"};\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) {\n            grid[i][j] = sample[i][j - 1];\n            dist[i][j] = -1; // -1 nghĩa là chưa thăm\n        }\n\n    queue<pair<int, int>> q;\n    q.push({1, 1});\n    dist[1][1] = 0; // Đánh dấu ngay khi push!\n\n    while (!q.empty()) {\n        auto [x, y] = q.front(); q.pop();\n        for (int k = 0; k < 4; k++) {\n            int nx = x + dx[k], ny = y + dy[k];\n            // Kiểm tra trong bảng, không phải tường '#' và chưa thăm\n            if (nx >= 1 && nx <= n && ny >= 1 && ny <= m && grid[nx][ny] != '#' && dist[nx][ny] == -1) {\n                dist[nx][ny] = dist[x][y] + 1;\n                q.push({nx, ny});\n            }\n        }\n    }\n    cout << \"Khoang cach ngan nhat den (3,3): \" << dist[3][3] << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo",
+        "variables": "q = [(1,1)], dist[1][1] = 0",
+        "note": "Đẩy ô xuất phát (1,1) vào hàng đợi với khoảng cách 0."
+      },
+      {
+        "step": "Pop (1,1)",
+        "variables": "q = [(2,1), (1,2)], dist[2][1] = 1, dist[1][2] = 1",
+        "note": "Loang sang 2 ô hợp lệ kề (1,1), gán dist = 1."
+      },
+      {
+        "step": "Pop (2,1) & (1,2)",
+        "variables": "q = [(3,1), (1,3)], dist[3][1] = 2, dist[1][3] = 2",
+        "note": "Ô (2,2) là tường '#' nên bị bỏ qua. Loang tiếp sang (3,1) và (1,3)."
+      },
+      {
+        "step": "Pop (3,1) .. (3,2)",
+        "variables": "dist[3][2] = 3, dist[2][3] = 3 -> dist[3][3] = 4",
+        "note": "Chạm tới đích (3,3) lần đầu tiên với khoảng cách ngắn nhất là 4."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Dùng DFS quay lui thử mọi đường đi trên lưới để tìm đường ngắn nhất\n// Độ phức tạp: O(4^(N*M)) -> Bị TLE ngay cả với lưới 10x10!\nvoid dfs(int x, int y, int step) {\n    if (x == n && y == m) { ans = min(ans, step); return; }\n    visited[x][y] = true;\n    for (int k = 0; k < 4; k++) { /* thử đi 4 hướng */ }\n    visited[x][y] = false;\n}",
+    "optimalCode": "// Dùng BFS trên lưới: Mỗi ô thăm đúng 1 lần\n// Độ phức tạp: O(N * M) -> Chạy mượt lưới 1000x1000 trong 0.05s\nwhile (!q.empty()) {\n    auto [x, y] = q.front(); q.pop();\n    for (int k = 0; k < 4; k++) {\n        int nx = x + dx[k], ny = y + dy[k];\n        if (valid(nx, ny) && dist[nx][ny] == -1) {\n            dist[nx][ny] = dist[x][y] + 1;\n            q.push({nx, ny});\n        }\n    }\n}",
+    "explanation": "Với mê cung $1000 \\times 1000$ ($10^6$ ô):\n- **DFS quay lui:** Số đường đi có thể lên tới hàm mũ $4^{N \\cdot M}$, chắc chắn **TLE**.\n- **BFS:** Mỗi ô chỉ vào `queue` tối đa 1 lần và xét 4 hướng, tổng cộng chỉ $4 \\cdot 10^6$ phép tính, chạy xong trong **~0.05 giây** (AC)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản - Đếm số phòng trên lưới):**\nCho bản đồ lưới $N \\times M$ ($N, M \\le 1000$) gồm tường `#` và sàn nhà `.`. Hãy đếm số lượng phòng (các vùng sàn `.` liên thông theo 4 hướng).\n\n---\n\n**Ví dụ 2 (Mức đề HSG thật - 0-1 BFS, File `ZEROONE.INP` / `ZEROONE.OUT`):**\nCho đồ thị có hướng gồm $N$ đỉnh ($1 \\le N \\le 2 \\cdot 10^5$) và $M$ cạnh ($1 \\le M \\le 2 \\cdot 10^5$). Mỗi cạnh nối từ $u$ đến $v$ có trọng số $w \\in \\{0, 1\\}$. Hãy tìm đường đi ngắn nhất từ đỉnh $1$ đến đỉnh $N$ (nếu không đi được in `-1`).\n\n**Input (`ZEROONE.INP`):**\n```\n4 4\n1 2 1\n2 3 0\n1 3 1\n3 4 0\n```\n**Output (`ZEROONE.OUT`):**\n```\n1\n```",
+    "analysis": "**Phân tích Ví dụ 1:**\nDuyệt qua mọi ô `(i, j)`. Nếu ô đó là `.` và chưa thăm, tăng `rooms++` rồi gọi BFS/DFS loang đánh dấu toàn bộ các ô `.` chung phòng với nó.\n\n**Phân tích Ví dụ 2 (0-1 BFS bằng `deque`):**\n1. Trọng số cạnh chỉ là `0` hoặc `1`. Thay vì dùng Dijkstra tốn $O((N+M)\\log N)$, ta dùng **0-1 BFS** với `deque<int>` chạy trong $O(N + M)$.\n2. Khởi tạo `dist[1..N] = INF`, `dist[1] = 0`, `dq.push_front(1)`.\n3. Khi rút `u` từ đầu `dq`, duyệt các cạnh `(u, v, w)`: nếu `dist[u] + w < dist[v]` thì cập nhật `dist[v] = dist[u] + w`; nếu `w == 0` thì `dq.push_front(v)`, nếu `w == 1` thì `dq.push_back(v)`.\n4. Dùng `long long` cho `dist[]` và `INF = 1e18` theo chuẩn phòng thi an toàn.",
+    "solutionCode": "// === CODE LỜI GIẢI VÍ DỤ 2 (ZEROONE.INP / ZEROONE.OUT) ===\n#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nconst long long INF = 1e18;\n\nvector<pair<int, int>> adj[MAXN]; // {đỉnh kề, trọng số 0 hoặc 1}\nlong long dist[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"ZEROONE.INP\", \"r\")) {\n        freopen(\"ZEROONE.INP\", \"r\", stdin);\n        freopen(\"ZEROONE.OUT\", \"w\", stdout);\n    }\n\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    for (int i = 1; i <= m; i++) {\n        int u, v, w;\n        cin >> u >> v >> w;\n        adj[u].push_back({v, w});\n    }\n\n    fill(dist + 1, dist + n + 1, INF);\n    deque<int> dq;\n    dist[1] = 0;\n    dq.push_front(1);\n\n    while (!dq.empty()) {\n        int u = dq.front(); dq.pop_front();\n        for (auto [v, w] : adj[u]) {\n            if (dist[u] + w < dist[v]) {\n                dist[v] = dist[u] + w;\n                if (w == 0) dq.push_front(v); // Ưu tiên xử lý cạnh 0 trước\n                else dq.push_back(v);         // Cạnh 1 đẩy ra sau\n            }\n        }\n    }\n\n    cout << (dist[n] == INF ? -1 : dist[n]) << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong thuật toán BFS, nếu bạn quên đánh dấu `visited[v] = true` lúc `q.push(v)` mà đợi lúc `int u = q.front(); q.pop();` mới gán `visited[u] = true` thì hậu quả là gì?",
+      "options": [
+        "A. Không sao cả, vẫn chạy đúng và nhanh như nhau",
+        "B. Một đỉnh có thể bị đẩy vào hàng đợi rất nhiều lần gây TLE và MLE",
+        "C. Chương trình báo lỗi biên dịch",
+        "D. Đường đi ngắn nhất bị tính sai thành đường đi dài nhất"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trước khi đỉnh `v` được lấy ra khỏi `queue`, nhiều đỉnh khác kề với `v` sẽ thấy `visited[v] == false` và tiếp tục đẩy `v` vào `queue`, gây bùng nổ kích thước hàng đợi (MLE/TLE)."
+    },
+    {
+      "question": "Để giải bài toán BFS đa nguồn (tìm khoảng cách ngắn nhất từ $K$ trạm cứu hỏa đến mọi ngôi nhà trên lưới $N \\times M$), cách làm nào đạt độ phức tạp $O(N \\cdot M)$?",
+      "options": [
+        "A. Chạy BFS $K$ lần riêng biệt từ từng trạm cứu hỏa rồi lấy min",
+        "B. Đẩy tất cả $K$ trạm cứu hỏa vào cùng một `queue` với `dist = 0` ngay từ đầu rồi chạy BFS đúng 1 lần",
+        "C. Dùng thuật toán Floyd-Warshall",
+        "D. Chạy DFS từ từng ngôi nhà"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đẩy tất cả $K$ nguồn vào `queue` ngay từ đầu giúp sóng BFS loang đồng thời từ mọi trạm cứu hỏa trong đúng 1 lượt duyệt $O(N \\cdot M)$."
+    },
+    {
+      "question": "Trong 0-1 BFS dùng `deque`, khi đi qua một cạnh có trọng số `w = 0`, ta phải đẩy đỉnh `v` vào đâu của `deque`?",
+      "options": [
+        "A. Đẩy vào cuối `dq.push_back(v)`",
+        "B. Đẩy vào đầu `dq.push_front(v)`",
+        "C. Đẩy vào giữa `deque`",
+        "D. Không cần đẩy vào `deque`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cạnh trọng số 0 không làm tăng khoảng cách nên phải đẩy vào đầu `dq.push_front(v)` để duy trì tính chất đơn điệu tăng dần của `dist` trong hàng đợi."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Counting Rooms (BFS/DFS trên lưới)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1192"
+    },
+    {
+      "title": "Labyrinth (BFS lưới có truy vết đường đi)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1193"
+    },
+    {
+      "title": "Monsters (BFS đa nguồn kinh điển)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1194"
+    },
+    {
+      "title": "Chuyên đề BFS / DFS cơ bản",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/23"
+    }
+  ]
+}

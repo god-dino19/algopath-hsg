@@ -1,0 +1,101 @@
+{
+  "id": "0-6",
+  "title": "Vòng lặp (for, while, do-while, break/continue) & Vòng lặp lồng nhau",
+  "stage": "Chặng 0: C++ Từ số 0",
+  "visualizerType": null,
+  "analogy": "Vòng lặp giống như việc bạn chạy 10 vòng quanh sân thể dục: thay vì viết ra giấy 10 lần câu 'Chạy thêm 1 vòng', thầy giáo chỉ cần ra lệnh 'Lặp lại việc chạy cho đến khi đủ 10 vòng'. Còn vòng lặp lồng nhau giống như đồng hồ kim: kim phút phải quay trọn 60 bước thì kim giờ mới nhích lên 1 nấc.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nMáy tính có thể thực hiện khoảng $10^8$ phép tính cơ bản trong 1 giây, và **vòng lặp** chính là công cụ khai thác sức mạnh đó để xử lý hàng trăm nghìn dữ liệu tự động.\n- Dùng **`for`** khi bạn **biết trước số lần lặp** (duyệt từ $1$ đến $N$, duyệt qua mảng, duyệt các ước số).\n- Dùng **`while`** khi **không biết trước số lần lặp**, chỉ biết điều kiện dừng (tách từng chữ số của một số nguyên cho đến khi `n == 0`, chia liên tiếp cho 2, hoặc đọc dữ liệu đến hết file `while (cin >> x)`).\n- Dùng **`do - while`** khi cần thực hiện khối lệnh **ít nhất 1 lần** rồi mới kiểm tra điều kiện lặp (ít dùng hơn trong thi HSG, chủ yếu dùng khi kiểm tra dữ liệu hoặc tách chữ số cả trường hợp `n = 0`).\n- Dùng **vòng lặp lồng nhau** (vòng `for` nằm trong vòng `for`) khi cần vẽ hình chữ nhật/tam giác, duyệt ma trận 2 chiều, hoặc xét mọi cặp chỉ số $(i, j)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Vòng lặp `for`:**\n```cpp\nfor (khoi_tao; dieu_kien; buoc_nhay) {\n    // Thân vòng lặp\n}\n```\nThứ tự chạy: `khoi_tao` (1 lần duy nhất) $\\rightarrow$ kiểm tra `dieu_kien` $\\rightarrow$ chạy thân vòng lặp $\\rightarrow$ thực hiện `buoc_nhay` $\\rightarrow$ quay lại kiểm tra `dieu_kien`.\n\n**b) Lệnh điều khiển luồng `break` và `continue`:**\n- **`break;`:** Thoát **ngay lập tức** khỏi vòng lặp gần nhất chứa nó (dùng khi đã tìm thấy đáp án cần tìm và không muốn chạy thừa).\n- **`continue;`:** Bỏ qua các dòng code còn lại của **lượt lặp hiện tại**, nhảy thẳng sang bước nhảy để bắt đầu lượt lặp tiếp theo.\n\n**c) Độ phức tạp thời gian & bộ nhớ:**\n- Một vòng `for` chạy từ $1$ đến $N$ có độ phức tạp thời gian $O(N)$.\n- Hai vòng `for` lồng nhau mỗi vòng chạy $N$ lần có độ phức tạp $O(N^2)$.\n- Bộ nhớ phụ của bản thân vòng lặp là $O(1)$ (chỉ tốn vài biến đếm `i, j`).\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy TLE (Time Limit Exceeded) khi dùng vòng lặp lồng nhau:** Trong 1 giây, máy chấm Themis chạy được tối đa khoảng $10^8$ phép tính. Nếu $N = 10^5$ mà bạn viết 2 vòng `for` lồng nhau thì số phép tính là $N^2 = 10^{10}$ (mất ~100 giây) $\\rightarrow$ chắc chắn bị **TLE (0 điểm)**.\n2. **Bẫy vòng lặp vô tận (Infinite Loop):** Xảy ra khi bạn quên cập nhật biến điều kiện trong `while` (ví dụ quên `n /= 10;`), hoặc viết sai bước nhảy `for (int i = 10; i >= 1; i++)` khiến `i` tăng mãi không dừng.\n3. **Bẫy biến `sum` bị tràn `int`:** Khi tính tổng các số từ $1$ đến $N$ với $N = 10^5$, tổng là $\\frac{N(N+1)}{2} \\approx 5 \\cdot 10^9 > 2 \\cdot 10^9$. Phải khai báo `long long sum = 0;` ngay từ đầu.\n4. **Bẫy không khởi tạo biến tích lũy:** Biến `sum` phải gán `= 0`, biến tích `prod` phải gán `= 1` trước khi vào vòng lặp. Nếu khai báo `long long sum;` trong `main()` mà không gán 0, nó sẽ chứa giá trị rác dẫn tới sai hoàn toàn.\n5. **Bẫy `break` trong vòng lặp lồng nhau:** Lệnh `break;` chỉ thoát khỏi vòng `for` bên trong chứ **không** thoát khỏi vòng `for` bên ngoài. Nếu muốn thoát cả 2 vòng, hãy dùng thêm 1 biến cờ `bool found = false;`.",
+  "mermaidCode": "flowchart TD\n    A[Chọn loại vòng lặp] --> B{Biết trước số lần lặp không}\n    B -->|Có| C[Dùng vòng lặp for]\n    B -->|Không| D{Cần chạy ít nhất 1 lần không}\n    D -->|Không| E[Dùng vòng lặp while]\n    D -->|Có| F[Dùng vòng lặp do while]\n    C --> G[Điều khiển bằng break hoặc continue]\n    E --> G\n    G --> H[Cẩn thận TLE khi lồng 2 vòng for]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    // 1. Dùng while để tính tổng các chữ số của n\n    int n = 2026;\n    int tongChuSo = 0;\n    while (n > 0) {\n        tongChuSo += n % 10; // Lấy chữ số hàng đơn vị cộng vào tổng\n        n /= 10;             // Xóa bỏ chữ số hàng đơn vị\n    }\n    cout << \"Tong chu so: \" << tongChuSo << '\\n';\n\n    // 2. Dùng for + continue tính tổng các số lẻ từ 1 đến 6\n    int tongLe = 0;\n    for (int i = 1; i <= 6; i++) {\n        if (i % 2 == 0) continue; // Bỏ qua số chẵn, nhảy sang i tiếp theo\n        tongLe += i;\n    }\n    cout << \"Tong so le: \" << tongLe << '\\n';\n\n    // 3. Vòng lặp lồng nhau in tam giác sao cao 3 dòng\n    for (int row = 1; row <= 3; row++) {\n        for (int col = 1; col <= row; col++) {\n            cout << \"*\";\n        }\n        cout << '\\n'; // Hết 1 dòng thì xuống dòng\n    }\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Lượt 1 (while)",
+        "variables": "n = 2026, tongChuSo = 0 -> 6",
+        "note": "Lấy 2026 % 10 = 6 cộng vào tổng, sau đó n = 2026 / 10 = 202."
+      },
+      {
+        "step": "Lượt 2 (while)",
+        "variables": "n = 202, tongChuSo = 6 -> 8",
+        "note": "Lấy 202 % 10 = 2 cộng vào tổng, sau đó n = 20."
+      },
+      {
+        "step": "Lượt 3 (while)",
+        "variables": "n = 20, tongChuSo = 8 -> 8",
+        "note": "Lấy 20 % 10 = 0 cộng vào tổng, sau đó n = 2."
+      },
+      {
+        "step": "Lượt 4 (while)",
+        "variables": "n = 2 -> 0, tongChuSo = 8 -> 10",
+        "note": "Lấy 2 % 10 = 2 cộng vào tổng (10), n = 0 -> Điều kiện n > 0 sai, thoát vòng while."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": null,
+    "optimalCode": null,
+    "explanation": null
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản - Đếm ước số):**\nNhập số nguyên dương $N$ ($1 \\le N \\le 10^6$). Hãy dùng vòng lặp đếm xem $N$ có bao nhiêu ước nguyên dương.\n\n---\n\n**Ví dụ 2 (Mức đề HSG - Đọc/Ghi file & Bẫy `long long`):**\nCho số nguyên dương $N$ ($1 \\le N \\le 10^{18}$) đọc từ file `CHUSO.INP`. Hãy tìm:\n1. Số lượng chữ số của $N$.\n2. Chữ số lớn nhất xuất hiện trong $N$.\nGhi 2 kết quả trên 1 dòng cách nhau bởi dấu cách vào file `CHUSO.OUT`.\n\n**Input (`CHUSO.INP`):** `9048215000000001`\n**Output (`CHUSO.OUT`):** `16 9`",
+    "analysis": "**Phân tích Ví dụ 1:**\nDuyệt `i` từ $1$ đến $N$, nếu `N % i == 0` thì tăng biến đếm. (Ở Chặng 1 bạn sẽ học tối ưu duyệt chỉ đến $\\sqrt{N}$ để chạy được với $N = 10^{12}$).\n\n**Phân tích Ví dụ 2:**\n1. Vì $N \\le 10^{18}$ nên bắt buộc khai báo `long long n;`.\n2. Dùng vòng lặp `while (n > 0)` tách từng chữ số `d = n % 10`. Mỗi lượt tăng biến `dem` thêm 1 và cập nhật `maxDigit = max(maxDigit, d)`, sau đó giảm `n /= 10`.\n3. Số bước lặp tối đa chỉ bằng số chữ số của $N$ (tối đa 19 bước với `long long`), độ phức tạp $O(\\log_{10} N)$, chạy tức thì trong chưa đầy 1 mili-giây.",
+    "solutionCode": "// === CODE LỜI GIẢI VÍ DỤ 2 (CHUSO.INP / CHUSO.OUT) ===\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"CHUSO.INP\", \"r\")) {\n        freopen(\"CHUSO.INP\", \"r\", stdin);\n        freopen(\"CHUSO.OUT\", \"w\", stdout);\n    }\n\n    long long n;\n    if (!(cin >> n)) return 0;\n\n    int dem = 0;\n    int maxDigit = 0;\n\n    // Xử lý an toàn ngay cả khi đề có test biên n = 0\n    if (n == 0) {\n        cout << \"1 0\\n\";\n        return 0;\n    }\n\n    while (n > 0) {\n        int d = n % 10;               // Lấy chữ số cuối\n        dem++;                        // Tăng số lượng chữ số\n        if (d > maxDigit) maxDigit = d; // Cập nhật chữ số lớn nhất\n        n /= 10;                      // Bỏ chữ số cuối\n    }\n\n    cout << dem << \" \" << maxDigit << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Đoạn code sau sẽ in ra kết quả gì?\n```cpp\nint s = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i == 3) break;\n    s += i;\n}\ncout << s;\n```",
+      "options": [
+        "A. 3",
+        "B. 6",
+        "C. 12",
+        "D. 15"
+      ],
+      "correctIndex": 0,
+      "explanation": "Khi `i = 1`, `s = 1`. Khi `i = 2`, `s = 3`. Khi `i = 3`, gặp `break;` nên vòng lặp dừng hẳn ngay lập tức (không cộng 3, 4, 5). Kết quả là `3`."
+    },
+    {
+      "question": "Điều gì xảy ra khi chạy đoạn code sau?\n```cpp\nint i = 1;\nwhile (i <= 5) {\n    if (i == 3) continue;\n    cout << i << \" \";\n    i++;\n}\n```",
+      "options": [
+        "A. In ra: 1 2 4 5",
+        "B. In ra: 1 2 3 4 5",
+        "C. Bị lặp vô tận (TLE) khi i = 3",
+        "D. Báo lỗi biên dịch"
+      ],
+      "correctIndex": 2,
+      "explanation": "Khi `i = 3`, lệnh `continue;` nhảy thẳng lên đầu vòng `while` và bỏ qua dòng `i++` ở bên dưới. Vì thế `i` mãi mãi bằng 3, gây vòng lặp vô tận (TLE)."
+    },
+    {
+      "question": "Đoạn code `for (int i = 1; i <= 10; i++); cout << \"Hi\";` in ra bao nhiêu chữ `Hi`?",
+      "options": [
+        "A. 10 chữ Hi",
+        "B. 11 chữ Hi",
+        "C. 1 chữ Hi",
+        "D. 0 chữ Hi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Có dấu chấm phẩy `;` ngay sau `for (...)`, nên vòng `for` chạy 10 lần một câu lệnh rỗng. Sau khi vòng `for` kết thúc, lệnh `cout << \"Hi\";` chỉ chạy đúng 1 lần."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "VL01 - In ra các số từ a đến b",
+      "platform": "Luyện Code (LCOJ)",
+      "url": "https://luyencode.net/problem/vl01"
+    },
+    {
+      "title": "VL05 - Tính giá trị biểu thức vòng lặp",
+      "platform": "Luyện Code (LCOJ)",
+      "url": "https://luyencode.net/problem/vl05"
+    },
+    {
+      "title": "VL12 - Liệt kê các ước số",
+      "platform": "Luyện Code (LCOJ)",
+      "url": "https://luyencode.net/problem/vl12"
+    },
+    {
+      "title": "Weird Algorithm (Thực hành vòng lặp while & long long)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1068"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "3-9",
+  "title": "Xử lý xâu trung cấp: Băm xâu hai Modulo (Double Rolling Hash) chống đụng độ",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Băm xâu (String Hashing) giống như việc cấp cho mỗi đoạn văn bản một 'dấu vân tay' bằng con số duy nhất. Thay vì ngồi so sánh từng chữ cái của hai đoạn văn dài 100.000 ký tự, bạn chỉ cần liếc nhìn xem hai dấu vân tay có khớp nhau không trong 1 tích tắc — và dùng 2 dấu vân tay độc lập (Double Hash) để chắc chắn 99.9999999% không bao giờ bị trùng nhầm!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nSo sánh hai xâu con $S[l_1..r_1]$ và $S[l_2..r_2]$ theo cách thông thường mất $O(N)$. Nếu cần thực hiện $Q = 10^5$ lần so sánh, tổng độ phức tạp là $O(Q \\cdot N) = 10^{10}$ (TLE). **Băm xâu (Rolling Hash / Polynomial Hashing)** biến đổi mỗi xâu thành một số nguyên ở hệ cơ số `BASE` dưới phép chia dư cho số nguyên tố lớn `MOD`, cho phép:\n- Lấy mã băm của **bất kỳ xâu con $S[l..r]$ nào trong $O(1)$** (sau bước tiền xử lý $O(N)$).\n- So sánh hai xâu con bằng nhau hay không trong $O(1)$.\n- Kết hợp với **Chặt nhị phân** để tìm xâu con đối xứng dài nhất, tìm LCP (tiền tố chung dài nhất) của 2 hậu tố, đếm số xâu con phân biệt, hoặc tìm xâu con chung dài nhất của 2 xâu.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Công thức Băm đa thức (1-based):**\nChọn cơ số `BASE` (thường chọn số nguyên tố $> 26$ như `311` hoặc `313`) và số nguyên tố lớn `MOD` (như `1e9 + 7` hoặc `1e9 + 9`).\n- Mảng lũy thừa: `powB[0] = 1`, `powB[i] = powB[i-1] * BASE % MOD`.\n- Mảng băm tiền tố: `H[0] = 0`, `H[i] = (H[i-1] * BASE + s[i]) % MOD`.\n- **Công thức lấy mã băm đoạn $[l, r]$ trong $O(1)$:**\n  $$\\text{getHash}(l, r) = (H[r] - H[l-1] \\cdot \\text{powB}[r - l + 1] \\bmod \\text{MOD} + \\text{MOD}) \\bmod \\text{MOD}$$\n\n**Tại sao BẮT BUỘC dùng Double Hash (Hai Modulo)?**\nTheo **Nghịch lý ngày sinh (Birthday Paradox)**, nếu chỉ dùng 1 modulo $M = 10^9 + 7$, chỉ cần so sánh khoảng $\\sqrt{M} \\approx 3 \\cdot 10^4$ xâu con là xác suất xảy ra **đụng độ (Collision — 2 xâu khác nhau nhưng cùng mã Hash)** đã lên tới 50%, dẫn đến WA oan uổng! Khi dùng **Double Hash** với 2 modulo nguyên tố độc lập ($M_1 = 10^9 + 7$, $M_2 = 10^9 + 9$), không gian mã băm mở rộng lên $M_1 \\times M_2 \\approx 10^{18}$, triệt tiêu hoàn toàn nguy cơ đụng độ trên mọi bộ test HSG.\n- **Độ phức tạp:** Tiền xử lý $O(N)$, lấy mã hash đoạn $[l, r]$ tốn $O(1)$, bộ nhớ $O(N)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Để ký tự có giá trị 0:** Nếu mã hóa `'a' -> 0`, thì xâu `\"a\"`, `\"aa\"`, `\"aaa\"` đều có mã hash bằng `0`! Quy tắc vàng: Luôn cộng thêm 1 (`s[i] - 'a' + 1`) hoặc dùng thẳng mã ASCII `s[i]` (luôn $\\ge 32$) kết hợp `BASE = 311`.\n- **Bẫy 2 — Bị số âm khi trừ `H[r] - H[l-1] * powB[...]`:** Trong C++, phép trừ dưới modulo rất dễ ra số âm. Luôn viết: `(H[r] - H[l - 1] * powB[r - l + 1] % MOD + MOD) % MOD` (hoặc `+ MOD * MOD` rồi `% MOD`).\n- **Bẫy 3 — Không dùng `unsigned long long` (tràn tự nhiên $2^{64}$) trong các kỳ thi có test Anti-Hash:** Với `MOD = 2^64`, người ra đề có thể tạo ra xâu Thue-Morse gây đụng độ 100% bất kể bạn chọn `BASE` là số lẻ nào. Double Hash với 2 modulo nguyên tố lớn an toàn hơn rất nhiều.\n- **Bẫy 4 — Quên đánh số 1-based cho xâu:** Nếu xâu $S$ đang là 0-based, hãy thêm `s = \" \" + s;` ngay sau khi nhập để dùng công thức `H[l - 1]` mượt mà không bị truy cập `H[-1]`.",
+  "mermaidCode": "flowchart TD\n    A[Xâu S độ dài N - 1-based] --> B[Chọn BASE = 311 và 2 Modulo nguyên tố]\n    B --> C[Tiền xử lý mảng powB trong O N]\n    B --> D[Tiền xử lý mảng băm H1 và H2 trong O N]\n    C --> E[Hàm getHash l r trả về pair h1 h2 trong O 1]\n    D --> E\n    E --> F[\"Ứng dụng 1: So khớp xâu O N + M\"]\n    E --> G[\"Ứng dụng 2: Đếm xâu con phân biệt\"]\n    E --> H[\"Ứng dụng 3: Chặt nhị phân tìm xâu đối xứng\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst long long BASE = 311;\nconst long long MOD1 = 1e9 + 7, MOD2 = 1e9 + 9;\n\nlong long pow1[MAXN], pow2[MAXN];\nlong long h1[MAXN], h2[MAXN];\n\n// Lấy cặp mã Hash của đoạn [l, r] trong O(1)\npair<long long, long long> getHash(int l, int r) {\n    long long res1 = (h1[r] - h1[l - 1] * pow1[r - l + 1] % MOD1 + MOD1) % MOD1;\n    long long res2 = (h2[r] - h2[l - 1] * pow2[r - l + 1] % MOD2 + MOD2) % MOD2;\n    return {res1, res2};\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string s = \"abacaba\";\n    int n = s.size();\n    s = \" \" + s; // Chuyển sang 1-based\n\n    pow1[0] = pow2[0] = 1;\n    for (int i = 1; i <= n; i++) {\n        pow1[i] = (pow1[i - 1] * BASE) % MOD1;\n        pow2[i] = (pow2[i - 1] * BASE) % MOD2;\n        h1[i] = (h1[i - 1] * BASE + s[i]) % MOD1;\n        h2[i] = (h2[i - 1] * BASE + s[i]) % MOD2;\n    }\n\n    // So sánh xâu con [1..3] (\"aba\") và [5..7] (\"aba\") trong O(1)\n    if (getHash(1, 3) == getHash(5, 7)) cout << \"Hai xau con BANG NHAU!\\n\";\n    else cout << \"KHAC NHAU!\\n\";\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Chuẩn bị (BASE=10 minh họa)",
+        "variables": "s = \" aba\", quy ước a=1, b=2",
+        "note": "Dùng BASE=10 cho dễ nhẩm bằng tay."
+      },
+      {
+        "step": "i = 1 (s[1]='a'=1)",
+        "variables": "pow[1] = 10, H[1] = 0*10 + 1 = 1",
+        "note": "Mã hash của \"a\" là 1."
+      },
+      {
+        "step": "i = 2 (s[2]='b'=2)",
+        "variables": "pow[2] = 100, H[2] = 1*10 + 2 = 12",
+        "note": "Mã hash của \"ab\" là 12."
+      },
+      {
+        "step": "i = 3 (s[3]='a'=1)",
+        "variables": "pow[3] = 1000, H[3] = 12*10 + 1 = 121",
+        "note": "Mã hash của \"aba\" là 121. Lấy đoạn [2..3] (\"ba\"): H[3] - H[1]*pow[2] = 121 - 1*100 = 21 (chính xác!)."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code Trâu: Tìm số lần xuất hiện của xâu P trong xâu T\n// Độ phức tạp: O(N * M)\nint cnt = 0;\nfor (int i = 0; i + m <= n; i++) {\n    if (T.substr(i, m) == P) cnt++;\n}",
+    "optimalCode": "// Code Tối ưu: Double Rolling Hash so sánh mỗi vị trí trong O(1)\n// Độ phức tạp: O(N + M)\nint cnt = 0;\nfor (int i = 1; i + m - 1 <= n; i++) {\n    if (getHashT(i, i + m - 1) == hashP) cnt++;\n}",
+    "explanation": "Với xâu $T$ dài $N = 10^6$ và xâu $P$ dài $M = 5 \\cdot 10^5$ toàn chữ `'a'`:\n- **Code Trâu:** Mỗi vị trí `i` phải so sánh $M$ ký tự $\\rightarrow$ Tổng $5 \\cdot 10^{11}$ phép tính $\\rightarrow$ Chắc chắn **TLE**.\n- **Code Tối ưu:** Tiền xử lý mất $O(N + M)$, mỗi vị trí `i` chỉ so sánh 2 cặp số `pair<long long, long long>` trong $O(1)$ $\\rightarrow$ Chạy **0.05 giây** (AC)."
+  },
+  "sampleProblem": {
+    "statement": "### Ví dụ 1 (Cơ bản): Tìm kiếm xâu mẫu (String Matching)\nCho xâu văn bản $T$ và xâu mẫu $P$ ($|T|, |P| \\le 10^6$). Đếm số lần xâu $P$ xuất hiện như một xâu con liên tiếp trong $T$.\n\n### Ví dụ 2 (Mức đề HSG thật - File `SUBSTR.INP` / `SUBSTR.OUT`):\nCho xâu $S$ độ dài $N$ ($1 \\le N \\le 10^6$) chỉ gồm các chữ cái thường và $Q$ truy vấn ($1 \\le Q \\le 10^5$). Mỗi truy vấn gồm 2 chỉ số $l, r$ ($1 \\le l \\le r \\le N$), hãy kiểm tra xem xâu con $S[l..r]$ có phải là **xâu đối xứng (Palindrome)** hay không (in `YES` hoặc `NO`).\n- **Input (`SUBSTR.INP`):** Dòng 1 là xâu $S$. Dòng 2 là $Q$. $Q$ dòng tiếp theo chứa $l, r$.\n- **Output (`SUBSTR.OUT`):** $Q$ dòng chứa `YES` hoặc `NO`.",
+    "analysis": "- **Phân tích Ví dụ 2:**\n  1. Một xâu con $S[l..r]$ là đối xứng khi và chỉ khi đọc xuôi từ $l$ đến $r$ giống hệt đọc ngược từ $r$ về $l$.\n  2. Ta tạo xâu đảo ngược $R$ của $S$. Đoạn $S[l..r]$ đọc ngược chính là đoạn $R[n - r + 1 .. n - l + 1]$ trên xâu $R$.\n  3. Xây dựng Double Rolling Hash cho cả $S$ và $R$ trong $O(N)$. Với mỗi truy vấn $(l, r)$, chỉ cần so sánh `getHashS(l, r) == getHashR(n - r + 1, n - l + 1)` trong $O(1)$!",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 1000005;\nconst long long BASE = 311, MOD1 = 1e9 + 7, MOD2 = 1e9 + 9;\nlong long p1[MAXN], p2[MAXN];\nlong long hs1[MAXN], hs2[MAXN], hr1[MAXN], hr2[MAXN];\n\npair<long long, long long> getHash(long long h1[], long long h2[], int l, int r) {\n    long long v1 = (h1[r] - h1[l - 1] * p1[r - l + 1] % MOD1 + MOD1) % MOD1;\n    long long v2 = (h2[r] - h2[l - 1] * p2[r - l + 1] % MOD2 + MOD2) % MOD2;\n    return {v1, v2};\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"SUBSTR.INP\", \"r\")) {\n        freopen(\"SUBSTR.INP\", \"r\", stdin);\n        freopen(\"SUBSTR.OUT\", \"w\", stdout);\n    }\n\n    string s;\n    if (!(cin >> s)) return 0;\n    int n = s.size();\n    string r = s;\n    reverse(r.begin(), r.end());\n    s = \" \" + s;\n    r = \" \" + r;\n\n    p1[0] = p2[0] = 1;\n    for (int i = 1; i <= n; i++) {\n        p1[i] = p1[i - 1] * BASE % MOD1;\n        p2[i] = p2[i - 1] * BASE % MOD2;\n        hs1[i] = (hs1[i - 1] * BASE + s[i]) % MOD1;\n        hs2[i] = (hs2[i - 1] * BASE + s[i]) % MOD2;\n        hr1[i] = (hr1[i - 1] * BASE + r[i]) % MOD1;\n        hr2[i] = (hr2[i - 1] * BASE + r[i]) % MOD2;\n    }\n\n    int q;\n    cin >> q;\n    while (q--) {\n        int l, rr;\n        cin >> l >> rr;\n        if (getHash(hs1, hs2, l, rr) == getHash(hr1, hr2, n - rr + 1, n - l + 1))\n            cout << \"YES\\n\";\n        else\n            cout << \"NO\\n\";\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Tại sao trong thi HSG Quốc gia/Tỉnh, các cao thủ luôn dùng Double Hash (2 Modulo) thay vì Single Hash (1 Modulo $10^9 + 7$)?",
+      "options": [
+        "A. Để code chạy nhanh gấp đôi",
+        "B. Để giảm xác suất đụng độ (2 xâu khác nhau có cùng mã Hash) do Nghịch lý ngày sinh xuống gần như bằng 0",
+        "C. Vì 1 Modulo không chứa đủ xâu dài $10^5$",
+        "D. Để tiết kiệm bộ nhớ RAM"
+      ],
+      "correctIndex": 1,
+      "explanation": "Với 1 Modulo $10^9+7$, chỉ cần so sánh vài chục nghìn xâu con là dễ xảy ra đụng độ (WA). Dùng 2 Modulo độc lập nâng không gian băm lên $10^{18}$, đảm bảo an toàn tuyệt đối."
+    },
+    {
+      "question": "Nếu bạn mã hóa chữ cái `'a'` thành số `0`, `'b'` thành `1`, ... trong Rolling Hash, lỗi nghiêm trọng nào sẽ xảy ra?",
+      "options": [
+        "A. Lỗi chia cho 0",
+        "B. Các xâu `\"a\"`, `\"aa\"`, `\"aaa\"` đều có cùng mã Hash bằng `0`",
+        "C. Bị tràn số `long long`",
+        "D. Không có lỗi gì"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu `'a' = 0`, mọi xâu chỉ gồm chữ `'a'` (hoặc thêm chữ `'a'` ở đầu xâu như `\"ab\"` và `\"aab\"`) đều có cùng mã hash! Luôn dùng `s[i] - 'a' + 1` hoặc dùng trực tiếp mã ASCII `s[i]`."
+    },
+    {
+      "question": "Trong công thức `getHash(l, r) = (H[r] - H[l-1] * powB[r - l + 1] % MOD + MOD) % MOD`, tại sao phải cộng thêm `+ MOD` trước khi `% MOD` lần cuối?",
+      "options": [
+        "A. Để tăng độ dài xâu",
+        "B. Vì hiệu `H[r] - H[l-1] * powB[...] % MOD` có thể ra số âm trong C++",
+        "C. Để tránh tràn `int`",
+        "D. Không cần thiết, bỏ đi vẫn đúng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Phép `%` với số âm trong C++ trả về số âm, khiến mã hash của cùng 1 xâu bị lệch nhau giữa 2 vị trí. Cộng thêm `+ MOD` đảm bảo kết quả luôn nằm trong $[0, \\text{MOD}-1]$."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "String Matching (So khớp xâu bằng Hash)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1753"
+    },
+    {
+      "title": "SUBSTR - Tìm xâu con",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/substr"
+    },
+    {
+      "title": "PALINY - Xâu đối xứng dài nhất",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/paliny"
+    },
+    {
+      "title": "Chuyên đề Băm xâu (String Hashing)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/35"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "1-8",
+  "title": "Tư duy Vét cạn (Brute Force), mô phỏng đề bài & Tối ưu giảm bậc vòng lặp",
+  "stage": "Chặng 1: Cấp Trường",
+  "visualizerType": null,
+  "analogy": "Vét cạn (Brute Force) giống như việc bạn quên mật khẩu chiếc khóa số 3 vòng nên thử lần lượt từ 000, 001 đến 999. Cách này đảm bảo 100% mở được khóa nhưng chậm; còn 'giảm bậc vòng lặp' giống như khi bạn nhớ ra tổng 3 chữ số bằng 10 — bạn chỉ cần thử 2 vòng đầu, vòng thứ 3 tự tính ra luôn mà không cần xoay thử nữa!",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Vét cạn (Brute Force)** là kỹ thuật duyệt qua **tất cả các trường hợp có thể xảy ra** để tìm đáp án đúng nhất. Dù nghe có vẻ đơn giản, đây lại là kỹ năng sống còn trong phòng thi HSG vì 3 lý do:\n1. Với các bài có giới hạn nhỏ ($N \\le 1000$ hoặc Subtask 1, 2 của đề thi Tỉnh/Quốc gia), vét cạn giúp bạn **ăn chắc 30–50% số điểm** chỉ trong 5 phút.\n2. Viết được code vét cạn giúp bạn hiểu sâu bản chất đề bài và dùng làm công cụ **sinh test đối chiếu (Stress Testing)** cho code tối ưu sau này.\n3. Nhiều bài toán tối ưu thực chất xuất phát từ việc viết vòng lặp vét cạn trước, rồi tìm cách **giảm bậc vòng lặp** (từ $O(N^3) \\rightarrow O(N^2) \\rightarrow O(N)$).\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Mô phỏng trực tiếp (Simulation):** Đề bài mô tả quy trình gì (robot di chuyển, trò chơi theo lượt, xếp hàng...) thì ta dùng biến, mảng, vòng `while`/`for` làm y hệt từng bước.\n- **Kỹ thuật giảm bậc vòng lặp kinh điển:**\n  - *Giảm từ $O(N^3)$ xuống $O(N^2)$ bằng phương trình ràng buộc:* Ví dụ đếm bộ ba $(x, y, z)$ sao cho $x + y + z = S$. Thay vì 3 vòng `for` cho $x, y, z$, ta chỉ cần 2 vòng `for` cho $x, y$, rồi tính thẳng $z = S - x - y$ và kiểm tra $z$ có hợp lệ không.\n  - *Giảm từ $O(N^2)$ xuống $O(N)$ bằng biến ghi nhớ (Prefix Max/Min) hoặc mảng đánh dấu:* Ví dụ tìm $a_j - a_i$ lớn nhất với $i < j$. Thay vì duyệt mọi cặp $(i, j)$, khi duyệt đến $j$, ta chỉ cần giữ sẵn `minVal = min(a[1..j-1])` và cập nhật đáp án bằng `a[j] - minVal` trong $O(1)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy vòng lặp không chặt biên:** Khi vét cạn bộ $(i, j, k)$ với điều kiện $1 \\le i < j < k \\le N$, hãy luôn cho `j` bắt đầu từ `i + 1` và `k` bắt đầu từ `j + 1` để tránh đếm trùng lặp và giảm số phép tính đi 6 lần.\n- **Bẫy khởi tạo giá trị cực trị (`ans`):** Khi tìm giá trị lớn nhất của biểu thức có thể **âm** (ví dụ $a_j - a_i$ trong mảng giảm dần), tuyệt đối KHÔNG khởi tạo `ans = 0`! Hãy khởi tạo `ans = -1e18` (hoặc `-LLONG_MAX`). Tương tự, tìm min thì khởi tạo `ans = 1e18`.\n- **Bẫy mô phỏng lặp vô hạn:** Với bài mô phỏng dùng `while`, luôn kiểm tra xem trạng thái có chắc chắn tiến về điều kiện dừng không, và chú ý nếu số bước mô phỏng lên tới $10^9$ thì phải tìm quy luật chu kỳ hoặc dùng phép chia dư `%` thay vì chạy từng bước.",
+  "mermaidCode": "flowchart TD\n    A[Doc de bai HSG] --> B[Xac dinh khong gian trang thai]\n    B --> C[Viet y tuong Vet can / Mo phong]\n    C --> D{Kiem tra Big-O voi gioi han N}\n    D -->|Du nhanh <= 10^8| E[Code thang an diem AC]\n    D -->|Bi TLE| F[Tim cach giam bac vong lap]\n    F --> G[Dung phuong trinh rang buoc]\n    F --> H[Luu bien Min/Max hoac mang danh dau]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    // Bai toan: Tim hieu a[j] - a[i] lon nhat voi i < j\n    vector<long long> a = {7, 2, 9, 1, 6};\n    int n = a.size();\n\n    long long minSoFar = a[0];    // Luu gia tri nho nhat truoc chi so j\n    long long maxDiff = -1e18;    // Khoi tao cuc nho de tranh bay ket qua am\n\n    for (int j = 1; j < n; j++) {\n        maxDiff = max(maxDiff, a[j] - minSoFar); // Cap nhat dap an O(1)\n        minSoFar = min(minSoFar, a[j]);          // Cap nhat min cho cac buoc sau\n    }\n    cout << \"Hieu lon nhat: \" << maxDiff << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo",
+        "variables": "minSoFar = 7, maxDiff = -1e18",
+        "note": "Bắt đầu với phần tử đầu tiên a[0] = 7."
+      },
+      {
+        "step": "j = 1 (a[1]=2)",
+        "variables": "maxDiff = -5, minSoFar = 2",
+        "note": "a[1] - 7 = -5 (cập nhật maxDiff = -5). Cập nhật minSoFar = 2."
+      },
+      {
+        "step": "j = 2 (a[2]=9)",
+        "variables": "maxDiff = 7, minSoFar = 2",
+        "note": "a[2] - 2 = 7 > -5 -> maxDiff = 7. minSoFar giữ nguyên là 2."
+      },
+      {
+        "step": "j = 3 (a[3]=1)",
+        "variables": "maxDiff = 7, minSoFar = 1",
+        "note": "a[3] - 2 = -1 < 7 -> giữ maxDiff = 7. Cập nhật minSoFar = 1."
+      },
+      {
+        "step": "j = 4 (a[4]=6)",
+        "variables": "maxDiff = 7, minSoFar = 1",
+        "note": "a[4] - 1 = 5 < 7 -> kết quả cuối cùng là 7."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Vet can 2 vong for: O(N^2)\nlong long ans = -1e18;\nfor (int i = 0; i < n; i++) {\n    for (int j = i + 1; j < n; j++) {\n        ans = max(ans, a[j] - a[i]);\n    }\n}",
+    "optimalCode": "// Giam bac vong lap bang bien minSoFar: O(N)\nlong long minSoFar = a[0], ans = -1e18;\nfor (int j = 1; j < n; j++) {\n    ans = max(ans, a[j] - minSoFar);\n    minSoFar = min(minSoFar, a[j]);\n}",
+    "explanation": "Với $N = 10^5$, vét cạn 2 vòng `for` tốn $N(N-1)/2 \\approx 5 \\cdot 10^9$ phép tính (TLE). Nhờ nhận xét ta chỉ cần biết phần tử nhỏ nhất đứng trước `j`, ta bỏ hẳn vòng `for` bên trong, hạ xuống $O(N) = 10^5$ phép tính (AC trong 0.01 giây)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Đếm số bộ ba số nguyên dương $(x, y, z)$ thỏa mãn $x + y + z = N$ ($N \\le 3000$).\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `CAPSO.INP` / `CAPSO.OUT`):** Cho mảng $N \\le 10^5$ số nguyên dương $a_i$ ($1 \\le a_i \\le 10^6$) và số nguyên dương $K \\le 2 \\cdot 10^6$. Đếm số cặp chỉ số $(i, j)$ với $1 \\le i < j \\le N$ sao cho $a_i + a_j = K$.\n- Input mẫu (`CAPSO.INP`):\n`5 6`\n`1 5 3 3 5`\n- Output mẫu (`CAPSO.OUT`): `3` (các cặp `(1,5)`, `(1,5)` và `(3,3)`).",
+    "analysis": "- **Ví dụ 1:** Nếu vét 3 vòng `for` sẽ là $O(N^3) = 2.7 \\cdot 10^{10}$ (TLE). Ta giảm bậc bằng cách chỉ duyệt $x$ từ $1$ đến $N-2$, duyệt $y$ từ $1$ đến $N-x-1$, khi đó $z = N - x - y$ tự động nguyên dương $\\rightarrow O(N^2) \\approx 4.5 \\cdot 10^6$ (AC).\n- **Ví dụ 2:** Thay vì 2 vòng `for` ($O(N^2)$ bị TLE khi $N = 10^5$), ta dùng mảng đánh dấu `cnt[val]` lưu số lần xuất hiện của giá trị `val` trong các phần tử **đứng trước** `i`. Khi xét `a[i]`, ta cần tìm số lượng số đứng trước có giá trị bằng `need = K - a[i]`. Cộng `cnt[need]` vào đáp án rồi mới tăng `cnt[a[i]]++`. **Bẫy `long long`:** Số cặp tối đa là $N(N-1)/2 \\approx 5 \\cdot 10^9$, vượt `int` nên đáp án bắt buộc là `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint cnt[2000005]; // Mang danh dau tan suat khai bao toan cuc\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"CAPSO.INP\", \"r\", stdin);\n    freopen(\"CAPSO.OUT\", \"w\", stdout);\n\n    int n, k;\n    if (!(cin >> n >> k)) return 0;\n    long long ans = 0; // Dung long long vi so cap toi da ~ 5 * 10^9\n\n    for (int i = 1; i <= n; i++) {\n        int x;\n        cin >> x;\n        int need = k - x;\n        if (need >= 0 && need <= 2000000) {\n            ans += cnt[need]; // Cong so luong phan tu dung truoc bang K - x\n        }\n        cnt[x]++; // Danh dau x da xuat hien\n    }\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong bài toán tìm hiệu lớn nhất $a_j - a_i$ ($i < j$), với mảng `a = {10, 8, 5, 1}`, nếu bạn khởi tạo `long long ans = 0;` thì chương trình sẽ in ra kết quả gì?",
+      "options": [
+        "A. In ra -2 (đúng)",
+        "B. In ra 0 (sai vì mọi hiệu đều âm)",
+        "C. In ra 9 (sai)",
+        "D. Bị lỗi tràn số"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vì mảng giảm dần nên mọi hiệu $a_j - a_i$ đều âm (lớn nhất là $8 - 10 = -2$). Khởi tạo `ans = 0` lớn hơn mọi hiệu nên `max(0, -2)` vẫn giữ nguyên `0`, dẫn đến WA."
+    },
+    {
+      "question": "Khi đếm số cặp $(i, j)$ với $i < j$ thỏa mãn $a_i + a_j = K$ bằng mảng đánh dấu `cnt`, điều gì xảy ra nếu bạn tăng `cnt[x]++` TRƯỚC khi cộng `ans += cnt[K - x]`?",
+      "options": [
+        "A. Không ảnh hưởng gì",
+        "B. Chương trình chạy nhanh hơn",
+        "C. Bị đếm sai trường hợp x + x = K (tự ghép phần tử với chính nó)",
+        "D. Bị tràn mảng cnt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nếu $K = 6$ và `x = 3`, tăng `cnt[3]++` trước rồi mới lấy `cnt[6 - 3]` sẽ tự đếm luôn chính phần tử `x` đó (ghép $i = j$), vi phạm điều kiện $i < j$."
+    },
+    {
+      "question": "Bài toán đếm số bộ ba $(a, b, c)$ nguyên dương thỏa $a + b + c = N$ với $N = 2000$. Cách nào sau đây chạy nhanh nhất và không bị TLE?",
+      "options": [
+        "A. Dùng 3 vòng for lồng nhau duyệt a, b, c từ 1 đến N",
+        "B. Dùng 2 vòng for duyệt a, b rồi tính c = N - a - b và kiểm tra c >= 1",
+        "C. Dùng 3 vòng for nhưng thêm lệnh break khi a + b + c > N",
+        "D. Cả A và C đều chạy dưới 0.1 giây"
+      ],
+      "correctIndex": 1,
+      "explanation": "Với $N = 2000$, 3 vòng `for` tốn $O(N^3) = 8 \\cdot 10^9$ phép tính (TLE). Giảm bậc vòng lặp bằng $c = N - a - b$ đưa độ phức tạp xuống $O(N^2) = 4 \\cdot 10^6$ phép tính, chạy chưa tới 0.02 giây."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Weird Algorithm (Mô phỏng quy trình)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1068"
+    },
+    {
+      "title": "Đếm cặp số có tổng bằng K",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/63"
+    },
+    {
+      "title": "Hiệu lớn nhất (Giảm bậc vòng lặp)",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/vt16"
+    }
+  ]
+}

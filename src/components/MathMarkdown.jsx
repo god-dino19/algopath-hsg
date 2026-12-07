@@ -1,0 +1,110 @@
+import ReactMarkdown from 'react-markdown';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+
+/**
+ * Renders Markdown + LaTeX ($...$ and $$...$$) using react-markdown, remark-math, and rehype-katex.
+ * Pass `inline` for compact single-line contexts (e.g. quiz options or headings).
+ */
+export default function MathMarkdown({ content, className = '', inline = false }) {
+  if (!content || typeof content !== 'string') return null;
+
+  const components = {
+    h1: ({ children }) => (
+      <h1 className="mt-5 mb-2.5 text-xl font-extrabold tracking-tight text-slate-900">
+        {children}
+      </h1>
+    ),
+    h2: ({ children }) => (
+      <h2 className="mt-4 mb-2 text-lg font-bold tracking-tight text-slate-900">
+        {children}
+      </h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className="mt-4 mb-1.5 text-base font-bold text-slate-900">
+        {children}
+      </h3>
+    ),
+    h4: ({ children }) => (
+      <h4 className="mt-3 mb-1 text-sm font-bold text-slate-800">
+        {children}
+      </h4>
+    ),
+    p: ({ children }) =>
+      inline ? (
+        <span>{children}</span>
+      ) : (
+        <p className="leading-relaxed text-slate-700 [&:not(:last-child)]:mb-3">
+          {children}
+        </p>
+      ),
+    strong: ({ children }) => (
+      <strong className="font-semibold text-slate-900">{children}</strong>
+    ),
+    em: ({ children }) => <em className="italic text-slate-800">{children}</em>,
+    ul: ({ children }) => (
+      <ul className="my-2.5 list-disc space-y-1.5 pl-5 text-slate-700">
+        {children}
+      </ul>
+    ),
+    ol: ({ children }) => (
+      <ol className="my-2.5 list-decimal space-y-1.5 pl-5 text-slate-700">
+        {children}
+      </ol>
+    ),
+    li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+    blockquote: ({ children }) => (
+      <blockquote className="my-3 rounded-r-xl border-l-4 border-blue-500 bg-blue-50/70 px-4 py-2.5 text-sm text-slate-700">
+        {children}
+      </blockquote>
+    ),
+    pre: ({ children }) => (
+      <pre className="my-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100 sm:text-[13px] [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
+        {children}
+      </pre>
+    ),
+    code: ({ className: codeClassName, children, ...props }) => {
+      const isBlock = Boolean(codeClassName && codeClassName.includes('language-'));
+      if (isBlock) {
+        return (
+          <code className={`font-mono ${codeClassName}`} {...props}>
+            {children}
+          </code>
+        );
+      }
+      return (
+        <code
+          className="rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[0.88em] text-blue-700"
+          {...props}
+        >
+          {children}
+        </code>
+      );
+    },
+    a: ({ href, children }) => (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-blue-600 underline decoration-blue-300 underline-offset-2 hover:text-blue-700"
+      >
+        {children}
+      </a>
+    ),
+    hr: () => <hr className="my-4 border-slate-200" />,
+  };
+
+  const Wrapper = inline ? 'span' : 'div';
+
+  return (
+    <Wrapper className={`math-markdown text-[15px] leading-relaxed ${className}`}>
+      <ReactMarkdown
+        remarkPlugins={[remarkMath]}
+        rehypePlugins={[rehypeKatex]}
+        components={components}
+      >
+        {content}
+      </ReactMarkdown>
+    </Wrapper>
+  );
+}

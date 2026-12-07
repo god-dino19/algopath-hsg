@@ -1,0 +1,101 @@
+{
+  "id": "4-6",
+  "title": "Đồ thị nâng cao: Tìm Khớp, Cầu & Thành phần liên thông mạnh (Tarjan SCC nén DAG)",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Trên bản đồ giao thông, Cầu là cây cầu độc đạo mà nếu bị sập sẽ chia cắt thành phố làm 2 nửa không thể đi sang nhau; Khớp là ngã tư huyết mạch tương tự. Còn Thành phần liên thông mạnh (SCC) giống như một khu phố có đường một chiều nhưng bạn có thể đi vòng từ bất kỳ nhà nào đến bất kỳ nhà nào khác — khi gom cả khu phố đó thành 1 'siêu đỉnh', bản đồ toàn thành phố sẽ biến thành một đồ thị không chu trình (DAG) cực dễ xử lý!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nThuật toán **Tarjan** (dựa trên cây duyệt DFS với hai mảng `num[]` và `low[]`) là vũ khí tối thượng giải quyết 2 lớp bài toán đồ thị cực kỳ phổ biến trong đề thi VOI:\n1. **Tìm Khớp (Articulation Point) và Cầu (Bridge) trên đồ thị vô hướng:**\n   - **Cầu:** Cạnh mà nếu xóa nó đi, số thành phần liên thông của đồ thị tăng lên.\n   - **Khớp:** Đỉnh mà nếu xóa nó (cùng các cạnh kề nó) đi, số thành phần liên thông tăng lên.\n   - *Ứng dụng:* Kiểm tra độ tin cậy mạng, tìm cạnh bắt buộc phải đi qua, xây dựng cây Block-Cut Tree.\n2. **Tìm Thành phần liên thông mạnh (SCC) trên đồ thị có hướng & Nén thành DAG:**\n   - Một **SCC** là tập hợp tối đa các đỉnh sao cho từ bất kỳ đỉnh $u$ nào cũng đi tới được $v$ và ngược lại.\n   - *Ứng dụng cực mạnh:* Khi co mỗi SCC thành 1 đỉnh duy nhất, đồ thị có hướng ban đầu (có thể chứa chu trình chằng chịt) sẽ biến thành một **Đồ thị có hướng không chu trình (DAG)**. Trên DAG, ta dễ dàng chạy **QHĐ trên DAG** hoặc **Topo Sort** để tìm đường đi có tổng trọng số lớn nhất!\n\n### 2. Cú pháp / Cơ chế hoạt động\nTa duy trì biến đếm thời gian `timer` và hai mảng:\n- `num[u]`: Thời điểm (thứ tự) đỉnh `u` được thăm lần đầu trong DFS.\n- `low[u]`: Giá trị `num` nhỏ nhất có thể đi tới được từ cây con gốc `u` (thông qua các cạnh cây DFS và tối đa 1 cạnh ngược).\n\n**a) Điều kiện Cầu và Khớp (Đồ thị vô hướng):**\nKhi duyệt từ `u` sang đỉnh con `v` chưa thăm (`num[v] == 0`), sau khi gọi `dfs(v)` xong ta cập nhật `low[u] = min(low[u], low[v])`:\n- **Cạnh `(u, v)` là Cầu** $\\iff$ `low[v] > num[u]` (tức là từ cây con `v` không có đường vòng nào quay ngược lên `u` hoặc tổ tiên của `u`).\n- **Đỉnh `u` là Khớp** $\\iff$:\n  + Nếu `u` là gốc DFS (`p == -1`): `u` phải có ít nhất **2 con trực tiếp** trên cây DFS (`children >= 2`).\n  + Nếu `u` không phải gốc: tồn tại ít nhất 1 con `v` sao cho `low[v] >= num[u]`.\n\n**b) Thuật toán Tarjan tìm SCC (Đồ thị có hướng):**\n- Khi vào `u`, đẩy `u` vào `stack st`, đánh dấu `inStack[u] = true`.\n- Duyệt `v` kề `u`: nếu `v` chưa thăm thì `dfs(v)` và `low[u] = min(low[u], low[v])`; nếu `v` đã thăm và **đang nằm trong stack** (`inStack[v] == true`) thì `low[u] = min(low[u], num[v])`.\n- Sau khi duyệt xong mọi `v` kề `u`, nếu **`low[u] == num[u]`**, thì `u` chính là **chốt (gốc)** của một SCC! Ta liên tục `pop` các đỉnh khỏi `st` cho đến khi gặp `u`, gán chúng cùng một mã `sccId[x] = sccCount` và đặt `inStack[x] = false`.\n\n**Độ phức tạp:** Cả hai thuật toán đều chỉ chạy đúng 1 lần DFS: Thời gian **$O(V + E)$**, Bộ nhớ **$O(V + E)$**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Cạnh song song (Đa cạnh) khi tìm Cầu:** Nếu giữa `u` và `v` có 2 cạnh song song, thì cả 2 cạnh đó đều **KHÔNG phải cầu**! Nếu chỉ truyền đỉnh cha `p` vào `dfs(u, p)` rồi viết `if (v == p) continue;`, ta sẽ bỏ qua luôn cạnh song song thứ hai và báo nhầm là cầu! **Cách sửa chuẩn VOI:** Truyền **chỉ số cạnh cha `pe`** (`dfs(u, pe)`) thay vì đỉnh cha `p`.\n- **Bẫy 2 — Quên kiểm tra `inStack[v]` trong Tarjan SCC:** Trên đồ thị có hướng, nếu `v` đã thuộc một SCC khác đã kết thúc trước đó (cạnh chéo - cross edge), ta **TUYỆT ĐỐI KHÔNG** được cập nhật `low[u] = min(low[u], num[v])`! Phải có `if (inStack[v])`.\n- **Bẫy 3 — Đếm trùng Khớp:** Một đỉnh `u` có thể có nhiều con `v` thỏa `low[v] >= num[u]`. Đừng tăng biến đếm `jointCount++` trực tiếp trong vòng `for`, mà hãy đánh dấu `isJoint[u] = true;` rồi cuối chương trình mới đếm.",
+  "mermaidCode": "flowchart TD\n    A[Thuật toán Tarjan DFS O V + E] --> B[Duy trì 2 mảng num u và low u]\n    B --> C[Đồ thị Vô hướng]\n    B --> D[Đồ thị Có hướng]\n    C --> C1[\"Cầu: low v > num u\"]\n    C --> C2[\"Khớp: gốc >= 2 con hoặc low v >= num u\"]\n    C --> C3[\"Bẫy đa cạnh: truyền chỉ số cạnh cha\"]\n    D --> D1[Dùng Stack và mảng inStack]\n    D --> D2[Chốt SCC khi low u == num u]\n    D --> D3[Nén mỗi SCC thành 1 đỉnh tạo DAG]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> adj[MAXN];\nint num[MAXN], low[MAXN], sccId[MAXN];\nbool inStack[MAXN];\nstack<int> st;\nint timer = 0, sccCount = 0;\n\n// Thuật toán Tarjan tìm Thành phần liên thông mạnh (SCC)\nvoid dfsTarjan(int u) {\n    num[u] = low[u] = ++timer;\n    st.push(u);\n    inStack[u] = true;\n\n    for (int v : adj[u]) {\n        if (!num[v]) {\n            dfsTarjan(v);\n            low[u] = min(low[u], low[v]);\n        } else if (inStack[v]) { // Chỉ cập nhật nếu v còn trong stack\n            low[u] = min(low[u], num[v]);\n        }\n    }\n\n    // Nếu u là gốc của một SCC\n    if (low[u] == num[u]) {\n        sccCount++;\n        while (true) {\n            int x = st.top(); st.pop();\n            inStack[x] = false;\n            sccId[x] = sccCount;\n            if (x == u) break;\n        }\n    }\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 4;\n    // Chu trình 1->2->3->1 và cạnh 3->4\n    adj[1].push_back(2); adj[2].push_back(3);\n    adj[3].push_back(1); adj[3].push_back(4);\n\n    for (int i = 1; i <= n; i++)\n        if (!num[i]) dfsTarjan(i);\n\n    cout << \"So SCC: \" << sccCount << '\\n';\n    for (int i = 1; i <= n; i++) cout << \"Dinh \" << i << \" thuoc SCC \" << sccId[i] << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Vào 1 -> 2 -> 3",
+        "variables": "num=[1,2,3,0], low=[1,2,3,0], st=[1,2,3]",
+        "note": "DFS đi sâu từ 1 qua 2 tới 3."
+      },
+      {
+        "step": "Từ 3 xét cạnh 3->1",
+        "variables": "1 đang inStack -> low[3] = min(3, num[1]) = 1",
+        "note": "Phát hiện cạnh ngược quay về 1."
+      },
+      {
+        "step": "Từ 3 sang 4",
+        "variables": "num[4]=low[4]=4, st=[1,2,3,4] -> low[4]==num[4]",
+        "note": "Đỉnh 4 không có cạnh ra, chốt SCC #1 = {4}, pop 4 khỏi stack."
+      },
+      {
+        "step": "Quay lui 3 -> 2 -> 1",
+        "variables": "low[2]=1, low[1]=1 == num[1]",
+        "note": "Tại 1, low[1]==num[1] -> chốt SCC #2 = {3, 2, 1}, pop sạch stack."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code trâu tìm Cầu: Thử xóa từng cạnh i rồi chạy DFS đếm TPLT -> O(E * (V + E))\nint bridges = 0;\nfor (int i = 1; i <= m; i++) {\n    // Đánh dấu bỏ cạnh i, chạy DFS kiểm tra xem u và v còn liên thông không\n}",
+    "optimalCode": "// Code tối ưu: Tarjan chạy đúng 1 lần DFS -> O(V + E)\nfor (int i = 1; i <= n; i++)\n    if (!num[i]) dfsBridge(i, -1);",
+    "explanation": "Với V = 10^5 và E = 2 * 10^5, code trâu xóa từng cạnh rồi DFS lại tốn E * (V + E) = 6 * 10^10 phép tính (chắc chắn TLE). Thuật toán Tarjan chỉ duyệt mỗi đỉnh và mỗi cạnh đúng 1 lần, tốn ~3 * 10^5 phép tính, chạy trong 0.03 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho đồ thị vô hướng $N$ đỉnh, $M$ cạnh ($N, M \\le 10^5$). Đếm số lượng Khớp và Cầu của đồ thị.\n\n**Ví dụ 2 (Mức đề VOI - Nén SCC thành DAG - File `COINCOL.INP` / `COINCOL.OUT`):** Một trò chơi có $N$ phòng ($N \\le 10^5$) và $M$ đường hầm một chiều ($M \\le 2 \\cdot 10^5$). Phòng $i$ có $k_i$ đồng xu ($k_i \\le 10^9$). Bạn được chọn phòng xuất phát bất kỳ và đi qua các đường hầm (có thể đi qua một phòng nhiều lần, nhưng chỉ nhặt xu ở mỗi phòng tối đa 1 lần). Tìm tổng số xu lớn nhất có thể nhặt được.\n- **Input mẫu:**\n```\n4 4\n4 5 2 7\n1 2\n2 1\n1 3\n2 4\n```\n- **Output mẫu:**\n```\n16\n```",
+    "analysis": "- **Ví dụ 1:** Chạy Tarjan trên đồ thị vô hướng, lưu ý truyền chỉ số cạnh cha để tránh bẫy đa cạnh.\n- **Ví dụ 2:**\n  1. Nhận xét: Nếu hai phòng nằm trong cùng một **SCC**, bạn có thể đi vòng qua lại giữa chúng để nhặt **toàn bộ xu** của cả SCC đó!\n  2. Dùng Tarjan tìm tất cả các SCC, tính tổng xu `sccCoins[c]` của từng SCC `c` (dùng `long long` vì tổng xu lên tới $10^5 \\cdot 10^9 = 10^{14}$).\n  3. Xây dựng đồ thị nén (DAG): với mỗi cạnh $(u, v)$ ban đầu mà `sccId[u] != sccId[v]`, thêm cạnh có hướng từ `sccId[u]` đến `sccId[v]`.\n  4. Trên DAG, dùng QHĐ `dp[c] = sccCoins[c] + max(dp[nextC])` (tính bằng đệ quy có nhớ hoặc duyệt theo thứ tự Topo). Đáp án là `max(dp[c])`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> adj[MAXN], dag[MAXN];\nlong long coins[MAXN], sccCoins[MAXN], dp[MAXN];\nint num[MAXN], low[MAXN], sccId[MAXN];\nbool inStack[MAXN];\nstack<int> st;\nint timer = 0, sccCount = 0;\n\nvoid dfsTarjan(int u) {\n    num[u] = low[u] = ++timer;\n    st.push(u);\n    inStack[u] = true;\n    for (int v : adj[u]) {\n        if (!num[v]) {\n            dfsTarjan(v);\n            low[u] = min(low[u], low[v]);\n        } else if (inStack[v]) {\n            low[u] = min(low[u], num[v]);\n        }\n    }\n    if (low[u] == num[u]) {\n        sccCount++;\n        while (true) {\n            int x = st.top(); st.pop();\n            inStack[x] = false;\n            sccId[x] = sccCount;\n            sccCoins[sccCount] += coins[x];\n            if (x == u) break;\n        }\n    }\n}\n\nlong long solveDAG(int c) {\n    if (dp[c] != -1) return dp[c];\n    long long bestNext = 0;\n    for (int nxt : dag[c]) {\n        bestNext = max(bestNext, solveDAG(nxt));\n    }\n    return dp[c] = sccCoins[c] + bestNext;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"COINCOL.INP\", \"r\")) {\n        freopen(\"COINCOL.INP\", \"r\", stdin);\n        freopen(\"COINCOL.OUT\", \"w\", stdout);\n    }\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++) cin >> coins[i];\n    for (int i = 1; i <= m; i++) {\n        int u, v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n\n    for (int i = 1; i <= n; i++)\n        if (!num[i]) dfsTarjan(i);\n\n    // Xây dựng đồ thị nén DAG\n    for (int u = 1; u <= n; u++) {\n        for (int v : adj[u]) {\n            if (sccId[u] != sccId[v]) {\n                dag[sccId[u]].push_back(sccId[v]);\n            }\n        }\n    }\n\n    memset(dp, -1, sizeof(dp));\n    long long ans = 0;\n    for (int c = 1; c <= sccCount; c++) {\n        ans = max(ans, solveDAG(c));\n    }\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trên đồ thị vô hướng có thể chứa đa cạnh (nhiều cạnh nối cùng 2 đỉnh u, v), cách cài đặt nào giúp thuật toán Tarjan tìm Cầu KHÔNG bị sai?",
+      "options": [
+        "A. Truyền đỉnh cha `p` vào hàm `dfs(u, p)` và bỏ qua mọi `v == p`",
+        "B. Truyền chỉ số cạnh cha `pe` vào hàm `dfs(u, pe)` và chỉ bỏ qua đúng cạnh có chỉ số `pe`",
+        "C. Dùng `low[v] >= num[u]` thay vì `low[v] > num[u]`",
+        "D. Không cần xử lý gì thêm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu có 2 cạnh nối `u` và `v`, cạnh thứ hai chính là đường vòng giúp `v` quay về `u`. Truyền chỉ số cạnh cha `pe` giúp ta vẫn xét cạnh thứ hai để cập nhật `low[v] = min(low[v], num[u])`, từ đó kết luận chính xác nó không phải cầu."
+    },
+    {
+      "question": "Trong thuật toán Tarjan tìm SCC trên đồ thị có hướng, nếu ta quên mảng `inStack[]` và viết `else low[u] = min(low[u], num[v]);` cho mọi đỉnh `v` đã thăm, điều gì sẽ xảy ra?",
+      "options": [
+        "A. Vẫn đúng 100%",
+        "B. Bị sai (WA) vì có thể gộp nhầm cạnh chéo nối sang một SCC đã đóng trước đó",
+        "C. Bị TLE",
+        "D. Bị lỗi tràn stack"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu `v` thuộc một SCC đã chốt xong từ trước (`inStack[v] == false`), không có đường từ `v` về `u`. Cập nhật `low[u]` theo `num[v]` sẽ làm `low[u]` nhỏ giả tạo, khiến `u` không thể chốt SCC của riêng mình."
+    },
+    {
+      "question": "Điều kiện để một đỉnh `u` là **gốc của cây DFS** trở thành **Khớp** là gì?",
+      "options": [
+        "A. Có ít nhất 1 cạnh kề",
+        "B. Có ít nhất 2 con trực tiếp trên cây DFS",
+        "C. Có `low[u] == num[u]`",
+        "D. Mọi gốc DFS đều là Khớp"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu gốc DFS chỉ có 1 con trực tiếp, khi xóa gốc đi thì toàn bộ cây con đó vẫn liên thông với nhau. Gốc chỉ là Khớp khi nó có từ 2 nhánh con DFS độc lập trở lên."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Coin Collector (Tarjan SCC + QHĐ trên DAG)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1686"
+    },
+    {
+      "title": "GRAPH_ - Tìm khớp và cầu cơ bản",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/graph_"
+    },
+    {
+      "title": "TJALG - Tìm thành phần liên thông mạnh",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/tjalg"
+    },
+    {
+      "title": "Chuyên đề Khớp, Cầu & SCC",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/36"
+    }
+  ]
+}

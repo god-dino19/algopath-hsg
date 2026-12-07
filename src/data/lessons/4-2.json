@@ -1,0 +1,106 @@
+{
+  "id": "4-2",
+  "title": "Trải phẳng cây (Euler Tour tin/tout) & Truy vấn cây con bằng BIT/Segment Tree",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Trải phẳng cây bằng Euler Tour giống như bạn dùng một chiếc máy ảnh quay phim chuyến đi bộ thăm từng phòng trong một tòa nhà phân nhánh: bạn ghi lại đúng phút bước vào cửa phòng (`tin`) và phút bước ra khỏi cửa (`tout`). Mọi căn phòng con nằm sâu bên trong nhánh đó chắc chắn đều được ghi hình nằm gọn trong khoảng thời gian từ `tin` đến `tout`!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nBIT (Fenwick Tree) và Segment Tree cực kỳ mạnh nhưng chúng chỉ hoạt động trên **mảng 1 chiều** (đoạn liên tiếp $[L, R]$). Vậy khi đề thi VOI cho một **cái cây** gồm $N \\le 2 \\cdot 10^5$ đỉnh và $Q \\le 2 \\cdot 10^5$ truy vấn dạng:\n1. Thay đổi giá trị của đỉnh $u$ (hoặc cộng thêm $X$ vào **toàn bộ cây con gốc $u$**).\n2. Tính tổng (hoặc tìm Max/Min) giá trị của **toàn bộ cây con gốc $u$**.\n3. Kiểm tra nhanh trong $O(1)$ xem đỉnh $u$ có phải là **tổ tiên** của đỉnh $v$ hay không.\n\n**Euler Tour (Trải phẳng cây)** chính là cây cầu thần kỳ biến mọi **cây con gốc $u$** thành đúng một **đoạn liên tiếp `[tin[u], tout[u]]`** trên mảng 1 chiều! Nhờ đó, toàn bộ các truy vấn trên cây con lập tức trở thành truy vấn đoạn kinh điển giải ngon ơ bằng BIT hoặc Segment Tree.\n\n### 2. Cú pháp / Cơ chế hoạt động\nTa duy trì một biến đếm thời gian toàn cục `timer = 0` và hai mảng `tin[u]`, `tout[u]` (mỗi đỉnh được đánh số 1 lần khi DFS đi vào):\n```cpp\nvoid dfs(int u, int p) {\n    tin[u] = ++timer; // Thời điểm bắt đầu thăm cây con gốc u\n    for (int v : adj[u]) {\n        if (v != p) dfs(v, u);\n    }\n    tout[u] = timer;  // Thời điểm kết thúc thăm toàn bộ cây con gốc u\n}\n```\n**Ba tính chất vàng của cặp `(tin[u], tout[u])`:**\n1. **Ánh xạ cây con thành đoạn liên tiếp:** Mọi đỉnh $v$ nằm trong cây con gốc $u$ đều có `tin[u] <= tin[v] <= tout[u]`. Kích thước cây con gốc $u$ chính là `tout[u] - tin[u] + 1`.\n2. **Kiểm tra quan hệ tổ tiên trong $O(1)$:** Đỉnh $u$ là tổ tiên của đỉnh $v$ khi và chỉ khi `tin[u] <= tin[v] && tout[v] <= tout[u]`.\n3. **Kết hợp với BIT / Segment Tree:**\n   - Cập nhật điểm đỉnh $u$ $\\implies$ cập nhật tại vị trí `tin[u]` trên BIT/SegTree trong $O(\\log N)$.\n   - Truy vấn tổng cây con gốc $u$ $\\implies$ tính tổng đoạn `[tin[u], tout[u]]` trên BIT/SegTree trong $O(\\log N)$.\n   - **Kỹ thuật Path Queries (Truy vấn đường đi từ gốc đến $u$):** Nếu cần cập nhật đỉnh $u$ (thêm $\\Delta$) và hỏi tổng đường đi từ gốc $1$ đến $v$: thay vì gán điểm, ta nhận thấy việc tăng giá trị đỉnh $u$ lên $\\Delta$ sẽ làm tăng tổng đường đi từ gốc tới **mọi đỉnh nằm trong cây con gốc $u$** lên $\\Delta$! Vậy ta dùng BIT mảng hiệu: `add(tin[u], +delta)` và `add(tout[u] + 1, -delta)`, rồi hỏi tổng đường đi tới $v$ chỉ bằng `query(tin[v])`!\n\n**Độ phức tạp:** Tiền xử lý Euler Tour $O(N)$. Mỗi truy vấn cập nhật/tính tổng cây con tốn $O(\\log N)$. Bộ nhớ $O(N)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Cập nhật nhầm chỉ số `u` thay vì `tin[u]`:** Đây là lỗi sai phổ biến nhất! Trên BIT/Segment Tree, vị trí của đỉnh `u` KHÔNG PHẢI là `u`, mà là **`tin[u]`**. Ví dụ khi khởi tạo mảng ban đầu cho BIT, phải viết `bit.add(tin[i], a[i])`, tuyệt đối không viết `bit.add(i, a[i])`.\n- **Bẫy 2 — Phân biệt 2 kiểu Euler Tour:**\n  - *Kiểu 1 (dùng ở trên):* Chỉ tăng `timer` khi **đi vào** (`tin[u] = ++timer`, `tout[u] = timer`). Độ dài mảng phẳng đúng bằng $N$, cực kỳ gọn để làm truy vấn cây con.\n  - *Kiểu 2:* Tăng `timer` cả khi **đi vào và đi ra** (`tin[u] = ++timer`, `tout[u] = ++timer`). Độ dài mảng phẳng là $2N$, dùng cho bài toán **Truy vấn đường đi** (gán `+a[u]` tại `tin[u]` và `-a[u]` tại `tout[u]`). Nhớ đừng trộn lẫn 2 kiểu làm sai kích thước mảng BIT (`N` vs `2*N`)!\n- **Bẫy 3 — Lỗi cập nhật giá trị mới `val` thay vì hiệu `val - a[u]` trên BIT:** Khi đề bài yêu cầu *\"Đổi giá trị đỉnh $u$ thành $x$\"*, trên BIT bạn phải cộng thêm lượng chênh lệch `x - a[u]` rồi mới cập nhật `a[u] = x`.",
+  "mermaidCode": "flowchart TD\n    A[Bài toán Truy vấn Cây con hoặc Đường đi] --> B[Chạy DFS tạo Euler Tour tin và tout]\n    B --> C[Cây con gốc u trở thành đoạn tin u đến tout u]\n    C --> D{Loại truy vấn}\n    D -->|Đổi đỉnh u và hỏi tổng cây con u| E[\"BIT thường: update tin u, query đoạn\"]\n    D -->|Cộng cây con u và hỏi tổng cây con u| F[Segment Tree + Lazy Propagation]\n    D -->|Đổi đỉnh u và hỏi đường đi từ gốc đến v| G[\"BIT mảng hiệu: +d tại tin u và -d tại tout u + 1\"]\n    E --> H[Nhớ luôn ánh xạ đỉnh u qua tin u]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nvector<int> adj[MAXN];\nint tin[MAXN], tout[MAXN], timer = 0;\nlong long a[MAXN], bit[MAXN];\nint n;\n\n// Bước 1: Trải phẳng cây bằng DFS Euler Tour\nvoid dfs(int u, int p) {\n    tin[u] = ++timer; // Ghi nhận thời điểm vào\n    for (int v : adj[u]) {\n        if (v != p) dfs(v, u);\n    }\n    tout[u] = timer;  // Ghi nhận thời điểm ra\n}\n\n// Bước 2: Các hàm BIT cơ bản trong O(log N)\nvoid add(int idx, long long val) {\n    for (; idx <= n; idx += idx & -idx) bit[idx] += val;\n}\nlong long getSum(int idx) {\n    long long res = 0;\n    for (; idx > 0; idx -= idx & -idx) res += bit[idx];\n    return res;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Cây 5 đỉnh: 1-2, 1-3, 2-4, 2-5 | giá trị: [4, 2, 5, 2, 1]\n    n = 5;\n    long long vals[] = {0, 4, 2, 5, 2, 1};\n    for (int i = 1; i <= n; ++i) a[i] = vals[i];\n    vector<pair<int,int>> e = {{1,2},{1,3},{2,4},{2,5}};\n    for (auto [u, v] : e) { adj[u].push_back(v); adj[v].push_back(u); }\n\n    dfs(1, 0);\n    for (int i = 1; i <= n; ++i) add(tin[i], a[i]); // QUAN TRỌNG: truyền tin[i]\n\n    // Hỏi tổng cây con gốc 2 (gồm đỉnh 2, 4, 5 -> 2 + 2 + 1 = 5)\n    cout << getSum(tout[2]) - getSum(tin[2] - 1) << '\\n';\n    // Đổi giá trị đỉnh 4 thành 10 (tăng thêm 10 - 2 = 8)\n    add(tin[4], 10 - a[4]); a[4] = 10;\n    cout << getSum(tout[2]) - getSum(tin[2] - 1) << '\\n'; // Output: 13\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "DFS Euler Tour",
+        "variables": "tin=[1:1, 2:2, 4:3, 5:4, 3:5] | tout=[1:5, 2:4, 4:3, 5:4, 3:5]",
+        "note": "Cây con gốc 2 tương ứng đúng đoạn liên tiếp [2, 4] trên mảng phẳng."
+      },
+      {
+        "step": "Nạp BIT ban đầu",
+        "variables": "Mảng phẳng theo tin: [pos1:4, pos2:2, pos3:2, pos4:1, pos5:5]",
+        "note": "Mỗi đỉnh i được đặt vào vị trí tin[i] chứ không phải i."
+      },
+      {
+        "step": "Truy vấn cây con 2",
+        "variables": "getSum(4) - getSum(1) = (4+2+2+1) - 4 = 5",
+        "note": "Tổng cây con gốc 2 ban đầu bằng 5."
+      },
+      {
+        "step": "Cập nhật đỉnh 4 -> 10",
+        "variables": "add(tin[4]=3, 10 - 2 = +8) | a[4] = 10",
+        "note": "Cộng hiệu +8 vào vị trí 3 trên BIT."
+      },
+      {
+        "step": "Truy vấn lại cây con 2",
+        "variables": "getSum(4) - getSum(1) = 17 - 4 = 13",
+        "note": "Tổng mới chính xác là 2 + 10 + 1 = 13."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Mỗi lần hỏi tổng cây con u lại chạy 1 lần DFS từ u: O(N) mỗi truy vấn\nlong long dfsSum(int u, int p) {\n    long long s = a[u];\n    for (int v : adj[u]) if (v != p) s += dfsSum(v, u);\n    return s;\n}\n// Với N = 2*10^5, Q = 2*10^5 => O(Q * N) = 4*10^10 (TLE)",
+    "optimalCode": "// Trải phẳng 1 lần O(N), mỗi truy vấn hỏi/cập nhật chỉ tốn O(log N) trên BIT\nlong long querySubtree(int u) {\n    return getSum(tout[u]) - getSum(tin[u] - 1);\n}\n// Tổng độ phức tạp: O((N + Q) log N) ~ 7*10^6 phép tính (AC)",
+    "explanation": "Code trâu duyệt lại toàn bộ cây con gốc u sau mỗi truy vấn nên trên cây sâu N = 2 * 10^5 với Q = 2 * 10^5 truy vấn sẽ tốn 4 * 10^10 phép tính (chắc chắn TLE). Euler Tour + BIT biến mỗi truy vấn cây con thành đúng 2 lần gọi hàm getSum O(log N), chạy xong trong chưa đầy 0.1 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho cây $N$ đỉnh ($N \\le 2 \\cdot 10^5$), mỗi đỉnh có giá trị $a_i \\le 10^9$ và $Q$ truy vấn ($Q \\le 2 \\cdot 10^5$): loại 1 đổi giá trị đỉnh $s$ thành $x$; loại 2 tính tổng giá trị trong cây con gốc $s$.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `PATHSUM.INP` / `PATHSUM.OUT`):** Cho cây $N$ đỉnh gốc 1 ($N \\le 2 \\cdot 10^5$), đỉnh $i$ có giá trị ban đầu $a_i$ ($|a_i| \\le 10^9$). Xử lý $Q$ truy vấn ($Q \\le 2 \\cdot 10^5$):\n- `1 s x`: Đổi giá trị của đỉnh $s$ thành $x$.\n- `2 s`: Tính tổng giá trị của tất cả các đỉnh trên **đường đi từ gốc 1 đến đỉnh $s$**.\n- **Input mẫu:**\n```\n5 3\n4 2 5 2 1\n1 2\n1 3\n3 4\n3 5\n2 4\n1 3 10\n2 4\n```\n- **Output mẫu:**\n```\n11\n16\n```",
+    "analysis": "- **Ví dụ 1:** Áp dụng trực tiếp Euler Tour + BIT điểm/đoạn như Code minh họa.\n- **Ví dụ 2 (Path Queries bằng Euler Tour + BIT mảng hiệu):**\n  1. Nhận xét cốt lõi: Giá trị của đỉnh $u$ sẽ đóng góp vào đường đi từ gốc $1$ đến đỉnh $v$ **khi và chỉ khi $v$ nằm trong cây con gốc $u$** (tức `tin[v]` thuộc đoạn `[tin[u], tout[u]]`).\n  2. Do đó, khi thay đổi đỉnh $u$ một lượng $\\Delta = x - a[u]$, ta chỉ cần **cộng thêm $\\Delta$ vào cả đoạn `[tin[u], tout[u]]`** bằng kỹ thuật Mảng hiệu trên BIT: `add(tin[u], delta)` và `add(tout[u] + 1, -delta)`.\n  3. Khi hỏi tổng đường đi từ gốc 1 đến đỉnh $s$, ta chỉ cần gọi đúng 1 lệnh `getSum(tin[s])`! Toàn bộ giá trị và BIT phải dùng `long long` vì tổng đường đi lên tới $2 \\cdot 10^{14}$.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nvector<int> adj[MAXN];\nint tin[MAXN], tout[MAXN], timer = 0, n, q;\nlong long a[MAXN], bit[MAXN];\n\nvoid dfs(int u, int p) {\n    tin[u] = ++timer;\n    for (int v : adj[u]) {\n        if (v != p) dfs(v, u);\n    }\n    tout[u] = timer;\n}\n\nvoid add(int idx, long long val) {\n    for (; idx <= n; idx += idx & -idx) bit[idx] += val;\n}\n\nlong long getSum(int idx) {\n    long long res = 0;\n    for (; idx > 0; idx -= idx & -idx) res += bit[idx];\n    return res;\n}\n\n// Cộng val vào toàn bộ cây con gốc u (tương đương cập nhật đường đi)\nvoid updateSubtree(int u, long long val) {\n    add(tin[u], val);\n    if (tout[u] + 1 <= n) add(tout[u] + 1, -val);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"PATHSUM.INP\", \"r\")) {\n        freopen(\"PATHSUM.INP\", \"r\", stdin);\n        freopen(\"PATHSUM.OUT\", \"w\", stdout);\n    }\n\n    if (!(cin >> n >> q)) return 0;\n    for (int i = 1; i <= n; ++i) cin >> a[i];\n    for (int i = 1; i < n; ++i) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    dfs(1, 0);\n    for (int i = 1; i <= n; ++i) updateSubtree(i, a[i]);\n\n    while (q--) {\n        int type, s;\n        cin >> type >> s;\n        if (type == 1) {\n            long long x;\n            cin >> x;\n            updateSubtree(s, x - a[s]);\n            a[s] = x;\n        } else {\n            cout << getSum(tin[s]) << '\\n';\n        }\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Sau khi chạy Euler Tour kiểu 1 (`tin[u] = ++timer` khi vào, `tout[u] = timer` khi ra), điều kiện nào kiểm tra chính xác đỉnh `u` là TỔ TIÊN của đỉnh `v` trong $O(1)$?",
+      "options": [
+        "A. `tin[u] < tin[v]`",
+        "B. `tin[u] <= tin[v] && tout[v] <= tout[u]`",
+        "C. `tin[u] <= tout[v] && tin[v] <= tout[u]`",
+        "D. `tout[u] <= tout[v]`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đỉnh `u` là tổ tiên của `v` khi và chỉ khi toàn bộ khoảng thời gian thăm cây con `v` (`[tin[v], tout[v]]`) nằm gọn bên trong khoảng thời gian thăm cây con `u` (`[tin[u], tout[u]]`)."
+    },
+    {
+      "question": "Trong bài toán Subtree Queries dùng Euler Tour + BIT, bạn muốn cập nhật giá trị của đỉnh `u` tăng thêm `delta`. Lệnh nào dưới đây là ĐÚNG?",
+      "options": [
+        "A. `add(u, delta);`",
+        "B. `add(tin[u], delta);`",
+        "C. `add(tout[u], delta);`",
+        "D. `add(tin[u], delta); add(tout[u] + 1, -delta);`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trên mảng trải phẳng, đỉnh `u` nằm tại đúng chỉ số `tin[u]`. Phương án A sai vì chưa ánh xạ qua `tin[u]`, còn phương án D dùng cho cập nhật cả đoạn (Path Queries), không phải Subtree Queries."
+    },
+    {
+      "question": "Nếu bài toán yêu cầu CỘNG thêm giá trị `X` vào toàn bộ cây con gốc `u` VÀ hỏi tổng toàn bộ cây con gốc `v` xen kẽ nhau, ta nên kết hợp Euler Tour với cấu trúc dữ liệu nào?",
+      "options": [
+        "A. Mảng cộng dồn tĩnh (Prefix Sum)",
+        "B. Mảng hiệu tĩnh (Difference Array)",
+        "C. Segment Tree có Cập nhật lười (Lazy Propagation)",
+        "D. Bảng thưa (Sparse Table)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Khi trải phẳng, bài toán trở thành cập nhật cộng trên đoạn `[tin[u], tout[u]]` và hỏi tổng trên đoạn `[tin[v], tout[v]]` xen kẽ nhau, do đó cần Segment Tree + Lazy Propagation (hoặc 2 cây BIT)."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Subtree Queries (Euler Tour + BIT)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1137"
+    },
+    {
+      "title": "Path Queries (Euler Tour + BIT mảng hiệu)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1138"
+    },
+    {
+      "title": "Distinct Colors (Euler Tour + Offline BIT / Small-to-Large)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1139"
+    },
+    {
+      "title": "Chuyên đề Euler Tour trên cây",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/44"
+    }
+  ]
+}

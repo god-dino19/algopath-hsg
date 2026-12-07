@@ -1,0 +1,101 @@
+{
+  "id": "4-10",
+  "title": "Toán nâng cao: Nguyên lý Bao hàm – Loại trừ (PIE), Nhân ma trận & Cơ sở XOR",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Bao hàm – Loại trừ giống như việc đếm số người biết tiếng Anh hoặc tiếng Pháp: cộng hai nhóm lại rồi trừ đi những người biết cả hai để không đếm đúp. Nhân ma trận giống như cỗ máy thời gian nhảy cóc $10^{18}$ bước Fibonacci chỉ trong 60 nhát nhân. Còn Cơ sở XOR giống như bộ 3 màu cơ bản (Đỏ, Lục, Lam) mà chỉ cần pha trộn chúng là tạo ra được mọi màu sắc (mọi tổng XOR) của cả một tập hợp khổng lồ.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nĐây là 3 chuyên đề Toán rời rạc & Đại số tuyến tính xuất hiện với tần suất cực cao trong đề thi HSG Quốc gia (VOI):\n1. **Nguyên lý Bao hàm – Loại trừ (PIE - Principle of Inclusion-Exclusion):** Dùng khi cần đếm số phần tử thỏa mãn **ít nhất một** trong $K$ điều kiện (hoặc không thỏa mãn điều kiện nào — phần bù), với $K$ nhỏ ($K \\le 20$). Ví dụ: đếm số nguyên trong $[1, N]$ chia hết cho ít nhất 1 trong $K$ số nguyên tố, hoặc đếm số nguyên tố cùng nhau với $M$.\n2. **Nhân ma trận (Matrix Exponentiation):** Dùng để giải các hệ thức truy hồi tuyến tính (như $F_n = a F_{n-1} + b F_{n-2}$, hoặc đếm số đường đi độ dài $K$ trên đồ thị) khi $N$ cực lớn (**$N \\le 10^{18}$**) mà Quy hoạch động $O(N)$ chắc chắn TLE.\n3. **Cơ sở tuyến tính XOR (XOR Basis / Gaussian Elimination trên $\\mathbb{Z}_2$):** Cho mảng $N \\le 10^5$ số nguyên ($A_i < 2^{60}$). Cần tìm **tổng XOR lớn nhất** của một tập con bất kỳ, kiểm tra xem giá trị $X$ có thể tạo thành từ XOR của một tập con hay không, hoặc đếm số tổng XOR phân biệt.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Nguyên lý Bao hàm – Loại trừ (PIE):**\n$$\\left|\\bigcup_{i=1}^{K} A_i\\right| = \\sum_{i} |A_i| - \\sum_{i < j} |A_i \\cap A_j| + \\sum_{i < j < k} |A_i \\cap A_j \\cap A_k| - \\dots + (-1)^{K-1} |A_1 \\cap \\dots \\cap A_K|$$\n- Cài đặt: Dùng Bitmask duyệt mọi tập con khác rỗng `mask` từ `1` đến `(1 << K) - 1`. Nếu số bit 1 (`__builtin_popcount(mask)`) lẻ thì **cộng**, chẵn thì **trừ**. Độ phức tạp: **$O(2^K \\cdot K)$**.\n\n**b) Nhân ma trận (Matrix Exponentiation):**\n- Nhân hai ma trận kích thước $D \\times D$ tốn $O(D^3)$. Kết hợp lũy thừa nhị phân (Binary Exponentiation) để tính $M^N \\pmod{\\text{MOD}}$ trong **$O(D^3 \\log N)$**.\n- Ví dụ Fibonacci: $\\begin{pmatrix} 1 & 1 \\\\ 1 & 0 \\end{pmatrix}^n \\begin{pmatrix} F_1 \\\\ F_0 \\end{pmatrix} = \\begin{pmatrix} F_{n+1} \\\\ F_n \\end{pmatrix}$. Với $D = 2, N = 10^{18}$, chỉ tốn $2^3 \\times 60 = 480$ phép tính!\n\n**c) Cơ sở tuyến tính XOR (XOR Basis):**\n- Khai báo mảng `basis[60]` khởi tạo bằng 0, trong đó `basis[b]` lưu một số đại diện có bit cao nhất (MSB) là bit thứ `b`.\n- **Hàm chèn `insertVector(long long x)`:** Duyệt `b` từ `59` về `0`. Nếu bit `b` của `x` bằng 1 (`(x >> b) & 1`): nếu `basis[b] == 0` thì gán `basis[b] = x` và dừng; ngược lại gán `x ^= basis[b]` để khử bit `b`.\n- **Tìm tổng XOR lớn nhất:** Khởi tạo `ans = 0`. Duyệt `b` từ `59` về `0`, nếu `(ans ^ basis[b]) > ans` thì `ans ^= basis[b]`.\n- **Độ phức tạp:** $O(N \\cdot B)$ với $B = 60$ (số bit), bộ nhớ $O(B)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tràn số LCM trong PIE:** Khi tính bội chung nhỏ nhất `lcm` của các số trong một tập con `mask`, `lcm` có thể vượt quá $10^{18}$ (tràn `long long`) ngay cả khi $N = 10^{18}$! Phải kiểm tra tràn trước khi nhân: `if (lcm > N / (a[i] / g)) { overflow = true; break; }`.\n- **Bẫy Modulo trong Nhân ma trận:** Trong vòng lặp nhân 3 tầng `c[i][j] = (c[i][j] + a[i][k] * b[k][j]) % MOD`, nếu `MOD = 10^9 + 7`, phép nhân `a * b` lên tới $10^{18}$ nên bắt buộc dùng `long long`. Đặc biệt chú ý khi `N = 0`, ma trận mũ 0 là **Ma trận đơn vị** (đường chéo chính bằng 1).\n- **Bẫy dịch bit trong XOR Basis:** Khi thao tác với số 64-bit, luôn viết `(x >> b) & 1` hoặc `1LL << b`, tuyệt đối không viết `1 << b` (gây tràn `int` khi $b \\ge 31$).",
+  "mermaidCode": "flowchart TD\n    A[Toan Nang Cao VOI] --> B[Bao ham Loai tru PIE]\n    A --> C[Nhan Ma Tran]\n    A --> D[Co so Tuyen tinh XOR]\n    B --> B1[Duyet Bitmask 2^K]\n    B --> B2[Bit le cong, bit chan tru]\n    C --> C1[Truy hoi tuyen tinh N toi 10^18]\n    C --> C2[Luy thua nhi phan O D^3 log N]\n    D --> D1[Mang basis 60 phan tu]\n    D --> D2[Tim Max XOR trong O N nhan 60]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Cài đặt Cơ sở tuyến tính XOR (XOR Basis) tìm tổng XOR lớn nhất\nstruct XORBasis {\n    long long basis[60];\n    int sz = 0;\n\n    XORBasis() { memset(basis, 0, sizeof(basis)); }\n\n    // Chèn một số x vào cơ sở trong O(60)\n    void insert(long long x) {\n        for (int b = 59; b >= 0; --b) {\n            if (!((x >> b) & 1)) continue; // Bỏ qua nếu bit b bằng 0\n            if (!basis[b]) {\n                basis[b] = x; // Tìm thấy vector độc lập mới\n                sz++;\n                return;\n            }\n            x ^= basis[b]; // Khử bit b bằng vector đã có\n        }\n    }\n\n    // Tìm tổng XOR lớn nhất có thể tạo ra từ tập con\n    long long getMaxXOR() {\n        long long ans = 0;\n        for (int b = 59; b >= 0; --b) {\n            if ((ans ^ basis[b]) > ans) {\n                ans ^= basis[b];\n            }\n        }\n        return ans;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    XORBasis xb;\n    vector<long long> a = {3, 5, 6}; // Nhị phân: 011, 101, 110\n    for (long long x : a) xb.insert(x);\n    cout << \"Tong XOR lon nhat: \" << xb.getMaxXOR() << '\\n'; // Output: 6 (3 ^ 5 = 6)\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Chèn x = 3 (011)",
+        "variables": "basis[1] = 3 (011), sz = 1",
+        "note": "Bit cao nhất của 3 là bit 1, basis[1] đang trống nên lưu 3."
+      },
+      {
+        "step": "Chèn x = 5 (101)",
+        "variables": "basis[2] = 5 (101), basis[1] = 3 (011), sz = 2",
+        "note": "Bit cao nhất của 5 là bit 2, basis[2] trống nên lưu 5."
+      },
+      {
+        "step": "Chèn x = 6 (110)",
+        "variables": "x^=basis[2] -> 3 (011); x^=basis[1] -> 0",
+        "note": "6 = 5 ^ 3 nên phụ thuộc tuyến tính, bị khử về 0 và không thêm vào basis."
+      },
+      {
+        "step": "Gọi getMaxXOR()",
+        "variables": "b=2: ans=5 (101) | b=1: 5^3=6 > 5 -> ans=6",
+        "note": "Duyệt từ bit cao xuống thấp, đạt giá trị cực đại là 6."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Tính số Fibonacci thứ N (mod 10^9 + 7) bằng vòng lặp O(N)\nlong long a = 0, b = 1;\nfor (long long i = 2; i <= n; ++i) {\n    long long c = (a + b) % MOD;\n    a = b; b = c;\n}\n// Với N = 10^18 => Tốn 10^18 phép tính (TLE hàng trăm năm!)",
+    "optimalCode": "// Dùng Nhân ma trận kết hợp Lũy thừa nhị phân O(2^3 * log N)\n// M = {{1, 1}, {1, 0}}, tính M^N trong ~60 bước nhân ma trận 2x2\nMatrix res = power(M, n);\ncout << res.a[0][1] << '\\n';\n// Với N = 10^18 => Chỉ tốn ~480 phép tính (AC trong 0.001s)",
+    "explanation": "Với giới hạn N = 10^18, mọi thuật toán O(N) hay O(sqrt(N)) đều bất khả thi. Nhân ma trận nén toàn bộ quá trình chuyển trạng thái vào một ma trận D x D và nhảy cóc theo lũy thừa của 2, chỉ mất O(D^3 log N)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho $N \\le 10^{18}$. Tính số Fibonacci thứ $N$ chia dư cho $10^9 + 7$ (với $F_0 = 0, F_1 = 1$).\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `PRIMEPIE.INP` / `PRIMEPIE.OUT`):** Cho số nguyên dương $N \\le 10^{18}$ và $K$ số nguyên tố phân biệt $p_1, p_2, \\dots, p_K$ ($K \\le 20, p_i \\le 10^{18}$). Hãy đếm xem trong đoạn $[1, N]$ có bao nhiêu số nguyên dương **chia hết cho ít nhất một** trong $K$ số nguyên tố đã cho.\n- Input mẫu (`PRIMEPIE.INP`):\n```\n20 2\n2 3\n```\n- Output mẫu (`PRIMEPIE.OUT`): `13` (gồm: 2, 3, 4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20).",
+    "analysis": "- **Ví dụ 1:** Dùng Nhân ma trận $2 \\times 2$ tính $M^N \\pmod{10^9+7}$ trong $O(\\log N)$.\n- **Ví dụ 2:**\n  1. Dùng **Nguyên lý Bao hàm – Loại trừ (PIE)** duyệt mọi tập con khác rỗng `mask` từ `1` đến `(1 << K) - 1`.\n  2. Với mỗi `mask`, tích các số nguyên tố trong `mask` là `prod`. Số lượng bội của `prod` trong $[1, N]$ là `N / prod`.\n  3. **Bẫy tràn số `long long`:** Vì $p_i \\le 10^{18}$, tích `prod * p[i]` có thể tràn `long long` ngay lập tức! Ta phải kiểm tra `if (prod > N / p[i])` trước khi nhân; nếu vượt quá $N$ thì `N / prod == 0` nên dừng luôn nhánh `mask` đó.\n  4. Nếu số bit 1 của `mask` lẻ thì cộng `N / prod`, chẵn thì trừ `N / prod`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Lời giải Ví dụ 2 (PIE chống tràn số chuẩn Themis)\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"PRIMEPIE.INP\", \"r\")) {\n        freopen(\"PRIMEPIE.INP\", \"r\", stdin);\n        freopen(\"PRIMEPIE.OUT\", \"w\", stdout);\n    }\n\n    long long n;\n    int k;\n    if (!(cin >> n >> k)) return 0;\n    vector<long long> p(k);\n    for (int i = 0; i < k; ++i) cin >> p[i];\n\n    long long ans = 0;\n    for (int mask = 1; mask < (1 << k); ++mask) {\n        long long prod = 1;\n        bool overflow = false;\n        int bits = 0;\n\n        for (int i = 0; i < k; ++i) {\n            if ((mask >> i) & 1) {\n                bits++;\n                // Kiểm tra tràn số trước khi nhân prod * p[i]\n                if (prod > n / p[i]) {\n                    overflow = true;\n                    break;\n                }\n                prod *= p[i];\n            }\n        }\n        if (overflow) continue;\n\n        if (bits % 2 == 1) ans += n / prod;\n        else ans -= n / prod;\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong Nguyên lý Bao hàm – Loại trừ (PIE), khi tính số lượng phần tử chia hết cho tích các số nguyên tố trong tập con `mask` (với $N \\le 10^{18}$), cách kiểm tra tràn số nào sau đây AN TOÀN tuyệt đối?",
+      "options": [
+        "A. `if (prod * p[i] > n) break;`",
+        "B. `if (prod > n / p[i]) break;`",
+        "C. `if (prod + p[i] > n) break;`",
+        "D. Không cần kiểm tra vì `long long` chứa được hết"
+      ],
+      "correctIndex": 1,
+      "explanation": "Phép `prod * p[i]` có thể bị tràn số `long long` thành số âm trước khi so sánh với `n`. Chuyển sang phép chia `prod > n / p[i]` đảm bảo không bao giờ xảy ra tràn số."
+    },
+    {
+      "question": "Cho một mảng gồm $N = 10^5$ số nguyên không âm nhỏ hơn $2^{30}$. Kích thước tối đa của Cơ sở tuyến tính XOR (`sz`) là bao nhiêu?",
+      "options": [
+        "A. 100000",
+        "B. 30",
+        "C. 60",
+        "D. $2^{30}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mỗi vector trong cơ sở XOR đại diện cho một vị trí bit cao nhất (MSB) phân biệt. Vì các số nhỏ hơn $2^{30}$ chỉ có tối đa 30 bit (từ 0 đến 29), kích thước cơ sở không bao giờ vượt quá 30."
+    },
+    {
+      "question": "Khi dùng Nhân ma trận để tính $M^K \\pmod{10^9 + 7}$ cho ma trận vuông kích thước $D \\times D$, giá trị khởi tạo ban đầu của ma trận kết quả `res` là gì?",
+      "options": [
+        "A. Ma trận toàn số 0",
+        "B. Ma trận toàn số 1",
+        "C. Ma trận đơn vị (đường chéo chính bằng 1, các ô còn lại bằng 0)",
+        "D. Bằng chính ma trận M"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trong phép nhân ma trận, ma trận đơn vị $I$ đóng vai trò giống số 1 trong phép nhân số học ($I \\times M = M$), và đảm bảo kết quả đúng ngay cả khi số mũ $K = 0$."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Prime Multiples (Bao hàm - Loại trừ PIE)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/2185"
+    },
+    {
+      "title": "Fibonacci Numbers (Nhân ma trận)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1722"
+    },
+    {
+      "title": "Graph Paths I (Ứng dụng Nhân ma trận trên đồ thị)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1723"
+    },
+    {
+      "title": "Cơ sở tuyến tính XOR (Maximum XOR Subset)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/295"
+    }
+  ]
+}

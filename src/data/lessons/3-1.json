@@ -1,0 +1,106 @@
+{
+  "id": "3-1",
+  "title": "Ngăn xếp đơn điệu (Monotonic Stack - Histogram) & Hàng đợi đơn điệu (Monotonic Deque)",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Ngăn xếp đơn điệu giống như một hàng người đứng nhìn về phía trước: nếu có một người cao lớn đứng ngay trước mặt bạn, thì mọi người thấp bé hơn đứng đằng sau anh ta sẽ bị che khuất hoàn toàn và không bao giờ nhìn thấy được nữa — ta loại bỏ họ ngay lập tức. Còn Hàng đợi đơn điệu giống như một cửa sổ trượt có bảo vệ ở hai đầu: đầu vào đuổi những kẻ yếu hơn ra, đầu ra đuổi những kẻ đã hết hạn khỏi cửa sổ.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nBước sang Chặng 3 (Cấp Tỉnh / Thành phố), bạn sẽ gặp hai cấu trúc dữ liệu tuyến tính $O(N)$ cực kỳ sắc bén dùng để giải quyết các bài toán tìm cực trị gần nhất và tối ưu hóa cửa sổ trượt:\n\n1. **Ngăn xếp đơn điệu (Monotonic Stack):** Là một `stack` mà các phần tử bên trong luôn duy trì thứ tự **tăng dần** hoặc **giảm dần** nghiêm ngặt.\n   - **Khi nào dùng:** Tìm **phần tử gần nhất bên trái (hoặc bên phải) nhỏ hơn / lớn hơn `a[i]`** cho mọi $i$ từ $1$ đến $N$. Ứng dụng kinh điển nhất là bài toán **Hình chữ nhật lớn nhất trong biểu đồ cột (Largest Rectangle in Histogram)** và tính tổng Min/Max của mọi đoạn con trong $O(N)$.\n2. **Hàng đợi đơn điệu (Monotonic Deque):** Là một hàng đợi hai đầu `deque` vừa duy trì tính đơn điệu, vừa cho phép xóa các phần tử đã trượt ra khỏi cửa sổ ở đầu `front`.\n   - **Khi nào dùng:** Bài toán **Sliding Window Minimum / Maximum** — tìm giá trị nhỏ nhất (hoặc lớn nhất) trên mọi đoạn con liên tiếp có độ dài $K$ trong **$O(N)$** (nhanh hơn `multiset` $O(N \\log N)$ rất nhiều và sau này dùng để tối ưu Quy hoạch động ở Chặng 4).\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Ngăn xếp đơn điệu — Tìm `L[i]` (vị trí gần nhất bên trái có `a[L[i]] < a[i]`):**\n- Duyệt $i$ từ $1$ đến $N$. Trong `stack<int> st` lưu **chỉ số** các phần tử sao cho giá trị `a[st]` tăng dần từ đáy lên đỉnh.\n- Khi xét `a[i]`: `while (!st.empty() && a[st.top()] >= a[i]) st.pop();` (loại bỏ mọi phần tử $\\ge a[i]$ vì chúng không thể là phần tử nhỏ hơn gần nhất cho `i` hay bất kỳ phần tử nào sau `i`).\n- Sau vòng `while`: nếu `st` rỗng thì `L[i] = 0`, ngược lại `L[i] = st.top()`.\n- Cuối cùng đẩy `i` vào stack: `st.push(i);`.\n- **Tương tự** duyệt ngược từ $N$ về $1$ để tìm `R[i]` (vị trí gần nhất bên phải có `a[R[i]] < a[i]`). Khi đó hình chữ nhật có chiều cao `a[i]` sẽ trải rộng tối đa từ `L[i] + 1` đến `R[i] - 1`, diện tích là `a[i] * (R[i] - L[i] - 1)`.\n\n**b) Hàng đợi đơn điệu — Tìm Min trên mọi cửa sổ độ dài $K$:**\n- Dùng `deque<int> dq` lưu **chỉ số** sao cho `a[dq]` tăng dần từ `front` đến `back`.\n- Khi xét `i` từ $1$ đến $N$:\n  1. Loại bỏ phần tử ở cuối `back` nếu $\\ge a[i]$: `while (!dq.empty() && a[dq.back()] >= a[i]) dq.pop_back();`\n  2. Đẩy `i` vào cuối: `dq.push_back(i);`\n  3. Loại bỏ phần tử ở đầu `front` nếu đã trôi ra ngoài cửa sổ $[i - K + 1, i]$: `if (dq.front() <= i - K) dq.pop_front();`\n  4. Nếu $i \\ge K$, giá trị nhỏ nhất của đoạn $[i - K + 1, i]$ chính là **`a[dq.front()]`**.\n\n**c) Độ phức tạp:** Mỗi phần tử chỉ được đưa vào (`push`) đúng 1 lần và lấy ra (`pop`) tối đa 1 lần $\\implies$ Thời gian **$O(N)$**, bộ nhớ **$O(N)$**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Lưu giá trị thay vì lưu chỉ số:** Trong cả Monotonic Stack và Monotonic Deque, **LUÔN LUÔN lưu chỉ số `i`** vào `stack`/`deque` chứ không lưu giá trị `a[i]`. Lưu chỉ số giúp bạn vừa truy cập được giá trị `a[i]`, vừa tính được độ rộng đoạn `R[i] - L[i] - 1` và kiểm tra hết hạn cửa sổ `dq.front() <= i - K`.\n- **Bẫy 2 — Quên kiểm tra `!st.empty()` trước khi gọi `st.top()`:** Gọi `.top()`, `.front()`, `.back()` trên stack/deque rỗng sẽ gây **Runtime Error (Segmentation Fault)** ngay lập tức.\n- **Bẫy 3 — Tràn số diện tích trong bài Histogram:** Với $N = 10^5$ và chiều cao $H_i = 10^9$, diện tích hình chữ nhật `1LL * h[i] * (R[i] - L[i] - 1)` có thể lên tới $10^{14}$, bắt buộc dùng `long long`.\n- **Bẫy 4 — Quên xóa `stack` khi chuyển từ tính `L[]` sang tính `R[]`:** Phải `while (!st.empty()) st.pop();` trước khi duyệt ngược tìm `R[]`.",
+  "mermaidCode": "flowchart TD\n    A[Bài toán cực trị tuyến tính O N] --> B{Yêu cầu bài toán là gì}\n    B -->|Tìm phần tử gần nhất nhỏ hơn hoặc lớn hơn| C[Dùng Monotonic Stack]\n    B -->|Tìm Min Max trên cửa sổ trượt độ dài K| D[Dùng Monotonic Deque]\n    C --> C1[Lưu chỉ số i vào stack]\n    C1 --> C2[Pop các phần tử vi phạm tính đơn điệu]\n    C2 --> C3[\"Ứng dụng: Histogram diện tích lớn nhất\"]\n    D --> D1[Pop back các phần tử kém hơn a_i]\n    D1 --> D2[Pop front nếu chỉ số <= i - K]\n    D2 --> D3[Đáp án cửa sổ là a của dq.front]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Minh họa Monotonic Deque: Tìm Min trên mọi cửa sổ độ dài K = 3\n    int n = 6, k = 3;\n    int a[7] = {0, 4, 2, 5, 1, 6, 3}; // 1-based\n    deque<int> dq; // Lưu chỉ số sao cho a[dq] tăng dần\n\n    for (int i = 1; i <= n; i++) {\n        // 1. Đuổi các phần tử ở cuối >= a[i] vì a[i] vừa nhỏ hơn vừa mới hơn\n        while (!dq.empty() && a[dq.back()] >= a[i]) dq.pop_back();\n        // 2. Thêm chỉ số i vào cuối\n        dq.push_back(i);\n        // 3. Đuổi phần tử ở đầu nếu đã rơi ra khỏi cửa sổ [i - k + 1, i]\n        if (dq.front() <= i - k) dq.pop_front();\n        // 4. Khi đủ kích thước cửa sổ K thì in ra Min là a[dq.front()]\n        if (i >= k) cout << a[dq.front()] << \" \"; // Output: 2 1 1 1\n    }\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "i = 1 (a[1] = 4)",
+        "variables": "dq = [1] (giá trị: 4)",
+        "note": "Chưa đủ k = 3 phần tử nên chưa in."
+      },
+      {
+        "step": "i = 2 (a[2] = 2)",
+        "variables": "Pop 1 vì 4 >= 2 -> dq = [2] (giá trị: 2)",
+        "note": "Số 2 nhỏ hơn 4 và nằm sau 4 nên số 4 bị loại vĩnh viễn."
+      },
+      {
+        "step": "i = 3 (a[3] = 5)",
+        "variables": "dq = [2, 3] (giá trị: 2, 5)",
+        "note": "Đủ k = 3, cửa sổ [1..3] có Min = a[dq.front()] = a[2] = 2."
+      },
+      {
+        "step": "i = 4 (a[4] = 1)",
+        "variables": "Pop 3, Pop 2 -> dq = [4] (giá trị: 1)",
+        "note": "Số 1 nhỏ hơn tất cả, dọn sạch deque. Cửa sổ [2..4] có Min = 1."
+      },
+      {
+        "step": "i = 5, 6",
+        "variables": "i=5: dq=[4,5] -> Min=1; i=6: Pop 5, dq=[4,6] -> Min=1",
+        "note": "Chỉ số 4 vẫn nằm trong [4..6] nên Min vẫn là a[4] = 1."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Tìm hình chữ nhật lớn nhất trong Histogram bằng cách mở rộng 2 bên: O(N^2)\nlong long maxArea = 0;\nfor (int i = 1; i <= n; i++) {\n    int l = i, r = i;\n    while (l > 1 && h[l - 1] >= h[i]) l--;\n    while (r < n && h[r + 1] >= h[i]) r++;\n    maxArea = max(maxArea, 1LL * h[i] * (r - l + 1));\n}\n// Với N = 10^5 => N^2 = 10^10 phép tính (TLE)",
+    "optimalCode": "// Dùng Monotonic Stack tìm L[i], R[i] trong O(N)\nstack<int> st;\nfor (int i = 1; i <= n; i++) {\n    while (!st.empty() && h[st.top()] >= h[i]) st.pop();\n    L[i] = st.empty() ? 0 : st.top();\n    st.push(i);\n}\nwhile (!st.empty()) st.pop();\nfor (int i = n; i >= 1; i--) {\n    while (!st.empty() && h[st.top()] >= h[i]) st.pop();\n    R[i] = st.empty() ? n + 1 : st.top();\n    st.push(i);\n}\nlong long maxArea = 0;\nfor (int i = 1; i <= n; i++)\n    maxArea = max(maxArea, 1LL * h[i] * (R[i] - L[i] - 1));\n// Độ phức tạp: O(N) => ~4*10^5 phép tính (AC)",
+    "explanation": "Với $N = 10^5$ cột có chiều cao bằng nhau, code trâu phải lặp mở rộng về 2 phía mất $N^2 = 10^{10}$ phép tính (TLE). Monotonic Stack chỉ đẩy và lấy mỗi cột ra khỏi ngăn xếp tối đa 1 lần, tổng cộng chỉ mất $O(N)$ (~0.02 giây -> AC)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho mảng $N$ số nguyên ($N \\le 2 \\cdot 10^5$). Với mỗi vị trí $i$, tìm vị trí $j < i$ gần nhất sao cho $a_j < a_i$ (nếu không có in `0`).\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `HISTOGRAM.INP` / `HISTOGRAM.OUT`):** Cho một biểu đồ gồm $N$ cột chữ nhật liền kề nhau ($1 \\le N \\le 2 \\cdot 10^5$), mỗi cột có chiều rộng $1$ và chiều cao $h_i$ ($0 \\le h_i \\le 10^9$). Hãy tìm diện tích hình chữ nhật lớn nhất có thể cắt ra nằm hoàn toàn bên trong biểu đồ.\n- **Input mẫu (`HISTOGRAM.INP`):**\n```\n6\n2 1 5 6 2 3\n```\n- **Output mẫu (`HISTOGRAM.OUT`):** `10` (cắt từ cột 3 và cột 4 với chiều cao 5, rộng 2 -> $5 \\times 2 = 10$).",
+    "analysis": "- **Ví dụ 1:** Bài toán gốc của Monotonic Stack, duyệt từ $1$ đến $N$ tìm `L[i]`.\n- **Ví dụ 2:** Hình chữ nhật lớn nhất chắc chắn có chiều cao bằng chiều cao $h_i$ của một cột nào đó. Với mỗi cột $i$, ta dùng Monotonic Stack tìm `L[i]` (cột gần nhất bên trái thấp hơn $h_i$) và `R[i]` (cột gần nhất bên phải thấp hơn $h_i$). Độ rộng tối đa của hình chữ nhật cao $h_i$ là `R[i] - L[i] - 1`. Lấy max của `1LL * h[i] * (R[i] - L[i] - 1)` qua mọi $i$. **Bẫy `long long`:** Diện tích tối đa lên tới $2 \\cdot 10^{14}$, bắt buộc ép kiểu `1LL` và dùng `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nlong long h[MAXN];\nint L[MAXN], R[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"HISTOGRAM.INP\", \"r\")) {\n        freopen(\"HISTOGRAM.INP\", \"r\", stdin);\n        freopen(\"HISTOGRAM.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    if (!(cin >> n)) return 0;\n    for (int i = 1; i <= n; i++) cin >> h[i];\n\n    stack<int> st;\n    // Tìm cột gần nhất bên trái thấp hơn h[i]\n    for (int i = 1; i <= n; i++) {\n        while (!st.empty() && h[st.top()] >= h[i]) st.pop();\n        L[i] = st.empty() ? 0 : st.top();\n        st.push(i);\n    }\n\n    while (!st.empty()) st.pop(); // Xóa sạch stack trước khi duyệt ngược\n\n    // Tìm cột gần nhất bên phải thấp hơn h[i]\n    for (int i = n; i >= 1; i--) {\n        while (!st.empty() && h[st.top()] >= h[i]) st.pop();\n        R[i] = st.empty() ? n + 1 : st.top();\n        st.push(i);\n    }\n\n    long long ans = 0;\n    for (int i = 1; i <= n; i++) {\n        long long width = R[i] - L[i] - 1;\n        ans = max(ans, h[i] * width);\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Tại sao thuật toán Monotonic Stack có vòng lặp `while` nằm bên trong vòng `for (i = 1..n)` nhưng độ phức tạp tổng thể vẫn là $O(N)$?",
+      "options": [
+        "A. Vì vòng while chỉ chạy tối đa 2 lần ở mỗi bước",
+        "B. Vì mỗi phần tử trong mảng chỉ được push vào stack đúng 1 lần và pop ra tối đa 1 lần trong toàn bộ chương trình",
+        "C. Vì stack chỉ chứa tối đa log(N) phần tử",
+        "D. Vì các phần tử đã được sắp xếp trước"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tổng số lần thực hiện lệnh `pop()` trong cả chương trình không thể vượt quá tổng số lần `push()` (là $N$), do đó độ phức tạp khấu hao (amortized) là $O(N)$."
+    },
+    {
+      "question": "Trong bài toán Sliding Window Minimum (tìm Min trên đoạn dài $K$) dùng Monotonic Deque, tại sao ta phải lưu **chỉ số `i`** vào `deque` thay vì lưu trực tiếp giá trị `a[i]`?",
+      "options": [
+        "A. Vì chỉ số tốn ít bộ nhớ hơn giá trị",
+        "B. Vì cần kiểm tra xem phần tử ở đầu `dq.front()` đã trượt ra khỏi cửa sổ `[i - K + 1, i]` hay chưa",
+        "C. Vì `deque` không lưu được số âm",
+        "D. Vì lưu giá trị sẽ bị TLE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu chỉ lưu giá trị `a[i]`, ta không thể biết phần tử nhỏ nhất ở `dq.front()` nằm ở vị trí nào trong mảng để xóa nó khi cửa sổ trượt qua."
+    },
+    {
+      "question": "Trong bài Histogram, khi tìm `R[i]` (vị trí gần nhất bên phải có `h[R[i]] < h[i]`), nếu stack bị rỗng sau vòng `while` thì ta phải gán `R[i]` bằng bao nhiêu?",
+      "options": [
+        "A. 0",
+        "B. n",
+        "C. n + 1",
+        "D. -1"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nếu không có cột nào bên phải thấp hơn `h[i]`, hình chữ nhật có thể mở rộng đến tận cột cuối cùng `n`. Để công thức độ rộng `R[i] - L[i] - 1` luôn đúng, ta phải gán biên phải `R[i] = n + 1`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Nearest Smaller Values (Monotonic Stack cơ bản)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1645"
+    },
+    {
+      "title": "Advertisement (Bài toán Histogram kinh điển)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1142"
+    },
+    {
+      "title": "KAGAIN / KPLANK (Ứng dụng Monotonic Stack)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/kagain"
+    },
+    {
+      "title": "MINK - Tìm Min trên đoạn độ dài K (Monotonic Deque)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/mink"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "2-9",
+  "title": "Đệ quy, Quay lui (Backtracking), Nhánh cận & Duyệt Bitmask O(2^N) vét Subtask",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": null,
+  "analogy": "Quay lui (Backtracking) giống như cách bạn đi tìm lối ra trong một mê cung: cứ đi thử từng ngã rẽ, nếu đụng tường cụt thì lùi lại ngã tư trước đó để thử hướng khác. Còn Nhánh cận giống như việc bạn nhìn thấy biển báo 'đường này xa hơn kỷ lục hiện tại' nên quay đầu ngay lập tức không thèm đi tiếp cho tốn sức.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong các kỳ thi Học sinh giỏi Tin học (từ cấp Quận/Huyện đến Quốc gia VOI), không phải lúc nào bạn cũng nghĩ ra ngay thuật toán tối ưu $O(N)$ hay $O(N \\log N)$. Khi đó, **Quay lui (Backtracking)** và **Duyệt Bitmask** là hai vũ khí sống còn giúp bạn giải quyết hoàn toàn các bài toán liệt kê cấu hình (sinh nhị phân, sinh hoán vị, bài toán xếp hậu, Sudoku) và đặc biệt là **vét trọn Subtask 1 ($N \\le 20$)** để ăn chắc 20–40% số điểm trong phòng thi.\n\n- **Đệ quy (Recursion):** Là kỹ thuật một hàm tự gọi lại chính nó để giải bài toán con có kích thước nhỏ hơn, cho đến khi chạm **điều kiện dừng (Base Case)**.\n- **Quay lui (Backtracking):** Là thuật toán thử-sai có hệ thống bằng đệ quy. Tại mỗi bước $i$, ta thử gán mọi giá trị hợp lệ cho thành phần thứ $i$, gọi đệ quy sang bước $i + 1$, và sau khi thử xong phải **hoàn tác trạng thái (undo)** để thử phương án khác.\n- **Nhánh cận (Branch and Bound):** Là phiên bản nâng cấp của Quay lui cho bài toán tối ưu (tìm Min/Max). Trước khi đi sâu vào một nhánh, ta đánh giá cận (ước lượng tốt nhất có thể đạt được của nhánh đó); nếu không thể tốt hơn kỷ lục `best` hiện tại thì **cắt tỉa (prune)** ngay lập tức.\n- **Duyệt Bitmask ($O(2^N)$):** Thay vì viết hàm đệ quy sinh tập con (tốn chi phí gọi hàm), ta dùng một số nguyên `mask` từ $0$ đến $2^N - 1$. Bit thứ $i$ của `mask` bằng `1` nghĩa là chọn phần tử thứ $i$, bằng `0` là không chọn.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Khuôn mẫu Quay lui chuẩn (Sinh hoán vị / Tập con):**\n```cpp\nvoid Try(int i) {\n    if (i > n) { // Điều kiện dừng\n        xulyKetQua();\n        return;\n    }\n    for (int v : cacGiaTriHopLe) {\n        // 1. Ghi nhận trạng thái (đánh dấu đã dùng)\n        // 2. Gọi đệ quy Try(i + 1)\n        // 3. Hoàn tác trạng thái (bỏ đánh dấu) để thử v tiếp theo\n    }\n}\n```\n**b) Khuôn mẫu Duyệt Bitmask (Duyệt mọi tập con của $N$ phần tử, chỉ số $0..N-1$):**\n```cpp\nfor (int mask = 0; mask < (1 << n); mask++) {\n    long long sum = 0;\n    for (int i = 0; i < n; i++) {\n        if ((mask >> i) & 1) sum += a[i]; // Kiểm tra bit thứ i có bật không\n    }\n}\n```\n**c) Độ phức tạp thời gian & bộ nhớ:**\n- Sinh tập con / Bitmask: Thời gian $O(2^N \\cdot N)$ (hoặc $O(2^N)$ nếu dùng đệ quy truyền tổng), bộ nhớ $O(N)$ cho ngăn xếp đệ quy. Chạy tốt với **$N \\le 20$** ($2^{20} \\approx 10^6$).\n- Sinh hoán vị: Thời gian $O(N! \\cdot N)$, chạy tốt với **$N \\le 10$** ($10! \\approx 3.6 \\cdot 10^6$).\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Quên điều kiện dừng hoặc quên hoàn tác (Undo):** Thiếu `return;` ở điều kiện dừng sẽ gây tràn bộ nhớ ngăn xếp (**Stack Overflow / RTE**). Quên bỏ đánh dấu `used[v] = false;` sau khi gọi `Try(i + 1)` sẽ khiến chương trình chỉ tìm ra đúng 1 cấu hình đầu tiên rồi dừng.\n- **Bẫy 2 — Tràn số khi dịch bit `1 << n`:** Nếu $N$ có thể lên tới 31 hoặc lớn hơn (dù chỉ duyệt khi $N \\le 20$), hãy cẩn thận không viết `1 << n` nếu $n \\ge 31$. Với $N \\le 20$, `1 << n` an toàn trong `int`, nhưng tổng giá trị `sum` của các phần tử vẫn phải khai báo `long long` nếu $A_i \\le 10^9$.\n- **Bẫy 3 — Không biết cách cắt nhánh khi $N = 25..30$:** Trong bài toán tối ưu (như Cái túi $N = 25$ hoặc Người du lịch TSP), nếu không sắp xếp dữ liệu giảm dần và thêm điều kiện cắt nhánh (VD: `if (curWeight > W) return;` hoặc `if (curVal + maxRemain <= best) return;`), code Quay lui sẽ bị TLE. Cắt nhánh sớm giúp tốc độ tăng hàng trăm lần.",
+  "mermaidCode": "flowchart TD\n    A[Bài toán vét cạn Subtask N nhỏ] --> B{Cần liệt kê loại cấu hình nào}\n    B -->|Tập con N <= 20| C[Dùng Duyệt Bitmask 0 đến 2^N - 1]\n    B -->|Hoán vị N <= 10 hoặc ràng buộc phức tạp| D[Dùng Quay lui Backtracking]\n    D --> E[Kiểm tra điều kiện dừng Base Case]\n    D --> F[Thử từng giá trị và đánh dấu]\n    F --> G[Gọi đệ quy bước tiếp theo]\n    G --> H[Hoàn tác trạng thái Undo]\n    D --> I[\"Bài toán Min Max: Thêm Nhánh cận cắt tỉa\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint n = 3;\nint a[10] = {0, 10, 20, 30}; // Mảng 1-based\nint x[10];                   // Lưu cấu hình hiện tại (0 hoặc 1)\n\n// Quay lui sinh mọi dãy nhị phân độ dài n\nvoid Try(int i, int curSum) {\n    if (i > n) { // Điều kiện dừng khi đã chọn xong cả n phần tử\n        cout << \"Tong = \" << curSum << \" (chon: \";\n        for (int k = 1; k <= n; k++) if (x[k]) cout << a[k] << \" \";\n        cout << \")\\n\";\n        return;\n    }\n    // Nhánh 1: Không chọn a[i]\n    x[i] = 0;\n    Try(i + 1, curSum);\n    \n    // Nhánh 2: Chọn a[i]\n    x[i] = 1;\n    Try(i + 1, curSum + a[i]);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    Try(1, 0); // Bắt đầu từ phần tử đầu tiên với tổng 0\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Try(1, 0)",
+        "variables": "i = 1, curSum = 0, x[1] = 0",
+        "note": "Thử nhánh không chọn a[1] = 10, gọi tiếp Try(2, 0)."
+      },
+      {
+        "step": "Try(2, 0) -> Try(3, 0)",
+        "variables": "x = [0, 0, 0], curSum = 0",
+        "note": "Đi sâu hết nhánh 0, chạm i = 4 > 3 -> In cấu hình rỗng (Tong = 0)."
+      },
+      {
+        "step": "Quay lui về Try(3, 0)",
+        "variables": "x[3] = 1, curSum = 30",
+        "note": "Thử nhánh chọn a[3] = 30 -> Chạm i = 4 -> In Tong = 30 (chon: 30)."
+      },
+      {
+        "step": "Quay lui về Try(1, 0)",
+        "variables": "x[1] = 1, curSum = 10",
+        "note": "Sau khi duyệt xong toàn bộ nhánh x[1]=0, chuyển sang thử x[1]=1 và lặp lại."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Quay lui thuần không nhánh cận cho bài toán tìm tổng tập con gần S nhất (<= S)\nvoid Try(int i, long long sum) {\n    if (i > n) {\n        if (sum <= S) best = max(best, sum);\n        return;\n    }\n    Try(i + 1, sum);\n    Try(i + 1, sum + a[i]); // Vẫn gọi đệ quy ngay cả khi sum + a[i] > S!\n}",
+    "optimalCode": "// Nhánh cận: Cắt nhánh ngay khi vượt S hoặc không thể vượt qua best\nvoid Try(int i, long long sum) {\n    if (sum > S) return; // Cắt nhánh 1: Đã vượt quá giới hạn S\n    if (sum + suffixSum[i] <= best) return; // Cắt nhánh 2: Cộng hết phần còn lại vẫn thua best\n    if (i > n) {\n        best = max(best, sum);\n        return;\n    }\n    Try(i + 1, sum + a[i]); // Ưu tiên thử chọn trước để nâng kỷ lục best lên sớm\n    Try(i + 1, sum);\n}",
+    "explanation": "Với $N = 28$, quay lui thuần bắt buộc duyệt đủ $2^{28} \\approx 2.68 \\cdot 10^8$ trạng thái (dễ bị TLE trong 1 giây). Khi thêm 2 điều kiện Nhánh cận (`sum > S` và `sum + suffixSum[i] <= best`) kết hợp sắp xếp mảng giảm dần, số nhánh thực tế phải duyệt giảm xuống chỉ còn vài trăm nghìn, chạy xong trong dưới 0.05 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho số nguyên dương $N$ ($N \\le 8$). In ra tất cả các hoán vị của các số từ $1$ đến $N$ theo thứ tự từ điển.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `APPLE.INP` / `APPLE.OUT`):** Có $N$ quả táo ($1 \\le N \\le 20$), quả thứ $i$ có trọng lượng $p_i$ ($1 \\le p_i \\le 10^9$). Hãy chia $N$ quả táo thành 2 nhóm sao cho độ chênh lệch tổng trọng lượng giữa 2 nhóm là **nhỏ nhất có thể**. Ghi độ chênh lệch nhỏ nhất đó ra file `APPLE.OUT`.\n- **Input mẫu (`APPLE.INP`):**\n```\n5\n3 2 7 4 1\n```\n- **Output mẫu (`APPLE.OUT`):** `1` (Nhóm 1: 2+3+4=9, Nhóm 2: 1+7=8, hiệu = 1).",
+    "analysis": "- **Ví dụ 1:** Dùng Quay lui `Try(i)` với mảng `used[1..n]` đánh dấu số đã chọn, hoặc dùng hàm STL `next_permutation`.\n- **Ví dụ 2:** Vì $N \\le 20$, ta có thể duyệt mọi tập con bằng **Bitmask** ($0$ đến $2^N - 1$) để chọn các quả táo cho Nhóm 1. Tổng trọng lượng toàn bộ là `totalSum`. Nếu Nhóm 1 có tổng `sum1`, thì Nhóm 2 có tổng `totalSum - sum1`, độ chênh lệch là `abs(totalSum - 2 * sum1)`.\n- **Bẫy `long long`:** $N = 20, p_i = 10^9 \\implies$ `totalSum` có thể lên tới $2 \\cdot 10^{10}$, tràn kiểu `int`! Mọi biến tổng và đáp án `ans` bắt buộc khai báo `long long`, khởi tạo `ans = 1e18`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"APPLE.INP\", \"r\")) {\n        freopen(\"APPLE.INP\", \"r\", stdin);\n        freopen(\"APPLE.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<long long> p(n);\n    long long totalSum = 0;\n    for (int i = 0; i < n; i++) {\n        cin >> p[i];\n        totalSum += p[i];\n    }\n\n    long long ans = 1e18;\n    // Duyệt Bitmask từ 0 đến (2^n - 1)\n    for (int mask = 0; mask < (1 << n); mask++) {\n        long long sum1 = 0;\n        for (int i = 0; i < n; i++) {\n            if ((mask >> i) & 1) sum1 += p[i];\n        }\n        long long diff = abs(totalSum - 2 * sum1);\n        if (diff < ans) ans = diff;\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Với giới hạn thời gian 1 giây trên Themis, thuật toán Duyệt Bitmask độ phức tạp $O(2^N \\cdot N)$ chạy an toàn với $N$ tối đa khoảng bao nhiêu?",
+      "options": [
+        "A. N <= 10",
+        "B. N <= 20",
+        "C. N <= 30",
+        "D. N <= 50"
+      ],
+      "correctIndex": 1,
+      "explanation": "Với $N = 20$, $2^{20} \\cdot 20 \\approx 2 \\cdot 10^7$ phép tính, chạy tốt trong 1 giây. Nếu $N = 30$, $2^{30} \\approx 10^9$ sẽ chắc chắn bị TLE."
+    },
+    {
+      "question": "Trong vòng lặp Bitmask, biểu thức nào dùng để kiểm tra bit thứ `i` (0-based) của số nguyên `mask` có đang bằng `1` hay không?",
+      "options": [
+        "A. (mask >> i) & 1",
+        "B. (mask << i) & 1",
+        "C. mask & i",
+        "D. mask | (1 << i)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dịch phải `mask` đi `i` bit (`mask >> i`) sẽ đưa bit thứ `i` về vị trí bit số 0, sau đó AND với `1` (`& 1`) sẽ trả về `1` nếu bit đó bật và `0` nếu bit đó tắt."
+    },
+    {
+      "question": "Trong hàm quay lui sinh hoán vị, nếu học sinh quên viết dòng `used[v] = false;` sau lời gọi đệ quy `Try(i + 1);` thì chương trình sẽ bị gì?",
+      "options": [
+        "A. Bị tràn bộ nhớ Stack (RTE)",
+        "B. Bị lặp vô tận (TLE)",
+        "C. Chỉ in ra đúng 1 hoán vị đầu tiên (1 2 ... n) rồi kết thúc",
+        "D. In ra thừa nhiều hoán vị trùng nhau"
+      ],
+      "correctIndex": 2,
+      "explanation": "Khi hoàn thành hoán vị đầu tiên `1 2 ... n`, tất cả các phần tử `used[1..n]` đều đang là `true`. Vì không hoàn tác về `false`, khi quay lui về các bước trước, không còn giá trị nào có `used[v] == false` để thử nữa nên chương trình dừng luôn."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Apple Division (Duyệt Bitmask / Quay lui kinh điển)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1623"
+    },
+    {
+      "title": "Chessboard and Queens (Bài toán 8 quân hậu)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1624"
+    },
+    {
+      "title": "Chuyên đề Quay lui (Backtracking)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/7"
+    },
+    {
+      "title": "Sinh hoán vị cơ bản",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/lietke"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "3-11",
+  "title": "Cây chỉ số nhị phân (Fenwick Tree / BIT), bẫy chỉ số 0 & Đếm nghịch thế",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Cây chỉ số nhị phân (BIT) giống như hệ thống sổ sách kế toán theo tầng: thay vì mỗi khi có 1 hóa đơn mới bạn phải sửa lại toàn bộ báo cáo từ đầu năm đến cuối năm, bạn chỉ cần cập nhật đúng vài cuốn sổ tổng hợp cấp ngày, tuần, tháng có chứa hóa đơn đó. Khi cần tổng doanh thu từ đầu năm, bạn chỉ cần cộng tối đa vài cuốn sổ là ra ngay!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nỞ Chặng 2, **Mảng cộng dồn (Prefix Sum)** giúp tính tổng đoạn $[L, R]$ trong $O(1)$, nhưng lại bất lực nếu mảng bị **cập nhật giá trị liên tục** xen kẽ với truy vấn (mỗi lần cập nhật phải xây lại mảng cộng dồn mất $O(N)$). **Cây chỉ số nhị phân (Fenwick Tree / Binary Indexed Tree - BIT)** sinh ra để giải quyết bài toán **Cập nhật điểm (Point Update)** và **Truy vấn tổng tiền tố / tổng đoạn (Range Sum Query)** trong cùng độ phức tạp **$O(\\log N)$**.\n\nSo với Segment Tree, BIT có ưu điểm cực lớn: **code siêu ngắn (chỉ khoảng 10 dòng)**, **hệ số hằng số cực nhỏ (chạy nhanh gấp 2-3 lần Segment Tree)** và **chỉ tốn đúng $1 \\times N$ bộ nhớ**. Một ứng dụng kinh điển bậc nhất của BIT trong đề thi HSG cấp Tỉnh/Thành phố là **Đếm số cặp nghịch thế (Inversion Count)**: đếm số cặp $(i, j)$ với $i < j$ và $a_i > a_j$ trong $O(N \\log N)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\nBIT hoạt động dựa trên biểu diễn nhị phân của chỉ số `idx` (bắt buộc **1-based** từ `1` đến `N`). Phép toán cốt lõi là **`idx & -idx`** (tìm bit `1` ngoài cùng bên phải — LSB của `idx`).\n- Mỗi nút `bit[idx]` lưu tổng của đúng `idx & -idx` phần tử kết thúc tại `idx`, tức là đoạn `[idx - (idx & -idx) + 1 .. idx]`.\n- **Cập nhật điểm `update(idx, val)` (cộng thêm `val` vào vị trí `idx`):** Ta cần cập nhật mọi nút quản lý vị trí `idx` bằng cách nhảy lên các nút cha: `for (; idx <= n; idx += idx & -idx) bit[idx] += val;`.\n- **Truy vấn tổng tiền tố `query(idx)` (tính tổng từ `1` đến `idx`):** Ta cộng dồn và nhảy lùi về trước bằng cách tắt dần bit `1` cuối cùng: `for (; idx > 0; idx -= idx & -idx) sum += bit[idx];`.\n- **Tổng đoạn `[L, R]`:** `query(R) - query(L - 1)`.\n- **Độ phức tạp:** Thời gian $O(\\log N)$ cho cả `update` và `query`. Bộ nhớ $O(N)$.\n\n**Ứng dụng Đếm nghịch thế:**\n- Nếu $a_i \\le 10^9$ hoặc có số âm, ta **Nén tọa độ (Coordinate Compression)** đưa các giá trị về đoạn $[1, N]$.\n- Duyệt $i$ từ $N$ về $1$ (hoặc từ $1$ đến $N$). Khi duyệt từ $N$ về $1$: số lượng phần tử đứng sau $i$ mà nhỏ hơn $a_i$ chính là `query(a[i] - 1)`. Cộng vào đáp án rồi gọi `update(a[i], 1)` để đánh dấu $a_i$ đã xuất hiện.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tử thần chỉ số 0 (`idx == 0`):** Nếu bạn vô tình gọi `update(0, val)`, phép `0 & -0` bằng `0`, dẫn đến `idx += 0` không bao giờ tăng và gây **vòng lặp vô tận (TLE)**! Quy tắc vàng: BIT **luôn luôn dùng chỉ số 1-based** (`1..N`). Nếu dữ liệu có giá trị `0` (như bài đếm tần suất), hãy cộng thêm `1` (hoặc nén tọa độ về `1..N`) trước khi đưa vào BIT.\n- **Bẫy tràn số `long long`:** Mảng `bit[]` và giá trị trả về của `query()` bắt buộc phải là `long long` nếu tổng vượt quá $2 \\cdot 10^9$. Đặc biệt trong bài đếm nghịch thế với $N = 2 \\cdot 10^5$, số cặp nghịch thế tối đa là $\\frac{N(N-1)}{2} \\approx 2 \\cdot 10^{10}$, chắc chắn tràn `int`!\n- **Bẫy giới hạn của BIT:** BIT chỉ dùng tốt cho các phép toán **có nghịch đảo** (như Cộng/Trừ, XOR). Không dùng BIT trực tiếp để tính `Min`/`Max` trên đoạn `[L, R]` bất kỳ (vì không thể lấy `Max(1, R) - Max(1, L-1)`). Khi cần `Min`/`Max` đoạn, hãy dùng Segment Tree (bài 3-12).",
+  "mermaidCode": "mindmap\n  root((Fenwick Tree BIT))\n    Co che bit\n      Phep toan idx and tru idx\n      Bat buoc chi so 1 based\n      Bay chi so 0 gay lap vo tan\n    Thao tac co ban\n      update cong them val O log N\n      query tong tien to O log N\n      Tong doan L R la query R tru query L tru 1\n    Uu nhuoc diem\n      Code ngan chi 10 dong\n      Bo nho chi 1 lan N\n      Khong tinh duoc Min Max doan bat ky\n    Ung dung kinh dien\n      Dem cap nghich the\n      Ket hop Nen toa do khi a_i den 10^9",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nlong long bit[MAXN]; // Mang BIT luu tong (dung long long chong tran)\nint n;\n\n// Cong them val vao vi tri idx: O(log N)\nvoid update(int idx, long long val) {\n    for (; idx <= n; idx += idx & -idx) {\n        bit[idx] += val;\n    }\n}\n\n// Tinh tong tien to tu 1 den idx: O(log N)\nlong long query(int idx) {\n    long long sum = 0;\n    for (; idx > 0; idx -= idx & -idx) {\n        sum += bit[idx];\n    }\n    return sum;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    n = 6;\n    int a[7] = {0, 3, 2, 5, 1, 4, 6}; // Mang 1-based\n    for (int i = 1; i <= n; i++) update(i, a[i]);\n\n    cout << \"Tong [2..5] = \" << query(5) - query(1) << '\\n'; // 2+5+1+4 = 12\n    update(3, 10); // Tang a[3] them 10 (tu 5 thanh 15)\n    cout << \"Tong [2..5] sau cap nhat = \" << query(5) - query(1) << '\\n'; // 22\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "update(3, 10)",
+        "variables": "idx = 3 (011), idx & -idx = 1",
+        "note": "Cộng 10 vào bit[3]. Nhảy tiếp: idx = 3 + 1 = 4."
+      },
+      {
+        "step": "Bước nhảy 2",
+        "variables": "idx = 4 (100), idx & -idx = 4",
+        "note": "Cộng 10 vào bit[4]. Nhảy tiếp: idx = 4 + 4 = 8 > n (6) -> Dừng."
+      },
+      {
+        "step": "query(5)",
+        "variables": "idx = 5 (101), sum = 0",
+        "note": "Cộng bit[5] (chứa a[5]=4) vào sum. Nhảy lùi: idx = 5 - 1 = 4."
+      },
+      {
+        "step": "Bước lùi 2",
+        "variables": "idx = 4 (100), sum = 4 + bit[4]",
+        "note": "Cộng bit[4] (chứa a[1..4]=21) -> sum = 25. Nhảy lùi: idx = 4 - 4 = 0 -> Dừng."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Dem nghich the bang 2 vong for: O(N^2)\nlong long inv = 0;\nfor (int i = 1; i <= n; i++) {\n    for (int j = i + 1; j <= n; j++) {\n        if (a[i] > a[j]) inv++;\n    }\n}",
+    "optimalCode": "// Dem nghich the bang BIT + Nen toa do: O(N log N)\nlong long inv = 0;\nfor (int i = n; i >= 1; i--) {\n    inv += query(a[i] - 1); // Dem so luong phan tu dung sau nho hon a[i]\n    update(a[i], 1);        // Danh dau a[i] da xuat hien\n}",
+    "explanation": "Với $N = 2 \\cdot 10^5$, code trâu $O(N^2)$ cần $2 \\cdot 10^{10}$ phép so sánh (mất ~200 giây -> chắc chắn TLE). Dùng BIT kết hợp nén tọa độ chỉ tốn $N \\log_2 N \\approx 3.6 \\cdot 10^6$ phép tính (chạy mất ~0.04 giây -> AC)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho mảng $N \\le 2 \\cdot 10^5$ số nguyên và $Q \\le 2 \\cdot 10^5$ truy vấn gồm 2 loại: `1 k u` (gán $a_k = u$) và `2 l r` (tính tổng đoạn $[l, r]$).\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `INVERSION.INP` / `INVERSION.OUT`):** Cho dãy $N \\le 2 \\cdot 10^5$ số nguyên $a_1, a_2, \\dots, a_N$ ($|a_i| \\le 10^9$). Hãy đếm số cặp nghịch thế $(i, j)$ thỏa mãn $1 \\le i < j \\le N$ và $a_i > a_j$.\n- Input mẫu (`INVERSION.INP`):\n`5`\n`100 -5 20 100 -5`\n- Output mẫu (`INVERSION.OUT`): `5`",
+    "analysis": "- **Ví dụ 1:** Khi gán $a_k = u$, độ chênh lệch là `delta = u - a[k]`. Ta gọi `update(k, delta)` và cập nhật `a[k] = u`. Truy vấn loại 2 in `query(r) - query(l - 1)`.\n- **Ví dụ 2:** Vì $|a_i| \\le 10^9$ (có cả số âm), không thể dùng trực tiếp $a_i$ làm chỉ số BIT. Ta **nén tọa độ** mảng $a$ về các số nguyên từ $1$ đến $N$ (dùng `vector` phụ `vals`, `sort`, `unique`, rồi `lower_bound`). Sau đó duyệt $i$ từ $N$ về $1$: cộng `query(a[i] - 1)` vào biến `long long ans`, rồi `update(a[i], 1)`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nint n, a[MAXN];\nlong long bit[MAXN];\n\nvoid update(int idx, int val) {\n    for (; idx <= n; idx += idx & -idx) bit[idx] += val;\n}\n\nlong long query(int idx) {\n    long long sum = 0;\n    for (; idx > 0; idx -= idx & -idx) sum += bit[idx];\n    return sum;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"INVERSION.INP\", \"r\", stdin);\n    freopen(\"INVERSION.OUT\", \"w\", stdout);\n\n    if (!(cin >> n)) return 0;\n    vector<int> vals(n);\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n        vals[i - 1] = a[i];\n    }\n\n    // Nen toa do ve [1..n]\n    sort(vals.begin(), vals.end());\n    vals.erase(unique(vals.begin(), vals.end()), vals.end());\n    for (int i = 1; i <= n; i++) {\n        a[i] = lower_bound(vals.begin(), vals.end(), a[i]) - vals.begin() + 1;\n    }\n\n    long long ans = 0; // Bat buoc dung long long vi toi da ~2*10^10\n    for (int i = n; i >= 1; i--) {\n        ans += query(a[i] - 1);\n        update(a[i], 1);\n    }\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Điều gì xảy ra nếu bạn vô tình gọi hàm `update(0, 5)` trong Fenwick Tree (BIT)?",
+      "options": [
+        "A. Cập nhật thành công vị trí 0",
+        "B. Không làm gì cả và thoát hàm ngay",
+        "C. Vòng lặp vô tận (TLE) vì `0 & -0` bằng 0 nên `idx` không bao giờ tăng",
+        "D. Báo lỗi biên dịch"
+      ],
+      "correctIndex": 2,
+      "explanation": "Với `idx = 0`, `idx += (idx & -idx)` trở thành `0 += 0`, khiến điều kiện `idx <= n` luôn đúng và chương trình treo cứng đến khi hết giờ (TLE)."
+    },
+    {
+      "question": "Trong bài toán cho mảng $N$ phần tử có cập nhật điểm và truy vấn **giá trị lớn nhất (Max)** trên đoạn $[L, R]$ bất kỳ, có nên dùng Fenwick Tree (BIT) cơ bản không?",
+      "options": [
+        "A. Có, chỉ cần lấy max(query(R), query(L - 1))",
+        "B. Có, chỉ cần lấy query(R) - query(L - 1)",
+        "C. Không, vì phép Max không có phép toán nghịch đảo để trừ bỏ đoạn [1..L-1]",
+        "D. Có, nhưng phải dùng chỉ số 0-based"
+      ],
+      "correctIndex": 2,
+      "explanation": "BIT dựa trên tính chất trừ tiền tố `f(1, R) - f(1, L-1)`. Phép Max/Min không có phép nghịch đảo nên không thể dùng BIT cơ bản cho truy vấn đoạn `[L, R]` bất kỳ; phải dùng Segment Tree."
+    },
+    {
+      "question": "Khi đếm nghịch thế trên mảng có $N = 10^5$ phần tử giảm dần hoàn toàn (`100000, 99999, ..., 1`), biến đếm kết quả `ans` nếu khai báo kiểu `int` sẽ bị lỗi gì?",
+      "options": [
+        "A. Không có lỗi, chạy đúng",
+        "B. Bị tràn số `int` (WA) vì kết quả là $N(N-1)/2 \\approx 5 \\cdot 10^9 > 2.14 \\cdot 10^9$",
+        "C. Bị TLE",
+        "D. Bị MLE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Số cặp nghịch thế tối đa là $\\frac{10^5 \\times 99999}{2} = 4.999.950.000$, vượt quá giới hạn kiểu `int` ($2.14 \\cdot 10^9$), bắt buộc phải dùng `long long`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Dynamic Range Sum Queries (BIT cơ bản)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1648"
+    },
+    {
+      "title": "NKINV - Số nghịch thế (BIT)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/nkinv"
+    },
+    {
+      "title": "Cây chỉ số nhị phân (Fenwick Tree)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/201"
+    }
+  ]
+}

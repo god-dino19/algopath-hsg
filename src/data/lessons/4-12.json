@@ -1,0 +1,101 @@
+{
+  "id": "4-12",
+  "title": "Chuyên đề mở rộng VOI: Hình học 2D (Sweep Line, Bao lồi), Trò chơi Nim & Persistent IT",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Bao lồi (Convex Hull) giống như việc bạn kéo căng một sợi dây chun bọc quanh tất cả các chiếc đinh đóng trên bảng gỗ. Đường quét (Sweep Line) giống như chiếc cần gạt nước ô tô quét từ trái sang phải, chỉ cần quan tâm khi cần gạt chạm vào một sự kiện mới. Còn Persistent Segment Tree giống như tính năng lịch sử chỉnh sửa của Google Docs: mỗi lần sửa chỉ lưu thêm đúng 1 nhánh nhỏ thay đổi mà vẫn xem lại được mọi phiên bản cũ.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nĐây là 3 chuyên đề mở rộng giúp bạn chinh phục những bài toán khó nhất (Bài 3, Bài 4) trong đề thi VOI và các kỳ thi lập trình quốc tế:\n1. **Hình học tính toán 2D (Computational Geometry):** Xử lý tọa độ điểm, đoạn thẳng, đa giác mà **không bị sai số số thực** nhờ dùng hoàn toàn số nguyên (`long long`) và **Tích có hướng (Cross Product)**. Hai bài toán lõi là tìm **Bao lồi (Convex Hull)** và kỹ thuật **Đường quét (Sweep Line)** (tính diện tích hợp các hình chữ nhật).\n2. **Lý thuyết trò chơi (Game Theory — Nim & Sprague-Grundy):** Xác định người đi trước hay đi sau thắng trong các trò chơi đối kháng hoàn hảo (Impartial Games). Định lý **Bouton (Nim)** và định lý **Sprague-Grundy** giúp quy mọi trò chơi phức tạp về phép toán XOR.\n3. **Cây phân đoạn bền vững (Persistent Segment Tree):** Lưu lại toàn bộ các phiên bản lịch sử của Segment Tree sau mỗi lần cập nhật điểm, giúp trả lời các truy vấn như \"tìm phần tử nhỏ thứ $K$ trong đoạn $[L, R]$\" trong **$O(\\log N)$**.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Hình học 2D — Tích có hướng & Bao lồi (Monotone Chain):**\n- Với hai vector $\\vec{u} = (x_1, y_1)$ và $\\vec{v} = (x_2, y_2)$, tích có hướng là: $\\vec{u} \\times \\vec{v} = x_1 y_2 - x_2 y_1$.\n  - Nếu $> 0$: rẽ trái (ngược chiều kim đồng hồ — CCW).\n  - Nếu $< 0$: rẽ phải (cùng chiều kim đồng hồ — CW).\n  - Nếu $= 0$: 3 điểm thẳng hàng.\n- **Thuật toán Monotone Chain tìm Bao lồi — $O(N \\log N)$:** Sắp xếp các điểm tăng dần theo `(x, y)`. Xây dựng bao dưới và bao trên bằng Stack: mỗi khi thêm điểm mới `p`, nếu 2 điểm cuối cùng trên Stack tạo với `p` một góc rẽ phải (`cross <= 0`) thì pop điểm cuối ra.\n- **Sweep Line:** Đưa các cạnh trái (`+1`) và cạnh phải (`-1`) của các hình chữ nhật thành các sự kiện sắp xếp theo hoành độ `x`, sau đó quét từ trái sang phải kết hợp Segment Tree quản lý độ dài bị phủ trên trục `y` trong $O(N \\log N)$.\n\n**b) Trò chơi Nim & Định lý Sprague-Grundy:**\n- **Trò chơi Nim:** Có $N$ đống sỏi kích thước $a_1, a_2, \\dots, a_N$. Mỗi lượt bốc tùy ý $\\ge 1$ viên ở 1 đống. Người đi trước thắng khi và chỉ khi **Nim-sum khác 0**:\n$$a_1 \\oplus a_2 \\oplus \\dots \\oplus a_N \\neq 0$$\n- **Định lý Sprague-Grundy:** Mọi trạng thái $u$ của một trò chơi độc lập đều có một giá trị Grundy $G(u) = \\text{mex}\\{G(v) \\mid u \\to v\\}$ (với $\\text{mex}$ là số nguyên không âm nhỏ nhất không xuất hiện trong tập). Tổng của nhiều trò chơi độc lập có giá trị Grundy bằng **XOR** các giá trị Grundy thành phần.\n\n**c) Persistent Segment Tree:**\n- Khi cập nhật 1 điểm trên Segment Tree độ sâu $\\log_2 N$, chỉ có đúng $\\log_2 N$ nút trên đường đi từ gốc xuống lá bị thay đổi. Ta chỉ cấp phát mới $\\log_2 N$ nút đó và trỏ nhánh còn lại sang phiên bản cũ.\n- **Độ phức tạp:** Thời gian $O(\\log N)$ mỗi truy vấn/cập nhật, bộ nhớ **$O((N + Q) \\log N)$**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy sai số số thực `double` trong Hình học:** Tuyệt đối tránh dùng `double` để kiểm tra thẳng hàng hay giao điểm nếu tọa độ là số nguyên! Dùng `long long` cho tích có hướng `cross(A, B, C) = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x)`. Nếu tọa độ lên tới $10^9$, tích có hướng lên tới $4 \\cdot 10^{18}$ (gần sát giới hạn `long long`), hãy dùng `__int128_t` khi cần so sánh.\n- **Bẫy điểm trùng nhau / thẳng hàng trong Bao lồi:** Nếu đề bài yêu cầu giữ cả các điểm nằm trên cạnh bao lồi thì dùng điều kiện `cross < 0` để pop; nếu chỉ lấy các đỉnh góc thì dùng `cross <= 0`.\n- **Bẫy MLE trong Persistent Segment Tree:** Không được dùng con trỏ `new Node()` quá nhiều gây phân mảnh bộ nhớ; hãy cấp phát sẵn một mảng tĩnh `Node tree[MAXN * 25];` (~20-25 lần $N$) và tăng chỉ số `++nodeCnt` để chạy nhanh và tránh MLE.",
+  "mermaidCode": "flowchart TD\n    A[Chuyen De Mo Rong VOI] --> B[Hinh Hoc 2D]\n    A --> C[Ly Thuyet Tro Choi]\n    A --> D[Persistent Segment Tree]\n    B --> B1[Tich co huong Cross Product]\n    B --> B2[Bao loi Monotone Chain O N log N]\n    B --> B3[Duong quet Sweep Line]\n    C --> C1[Nim-sum khac 0 -> Nguoi 1 thang]\n    C --> C2[Sprague-Grundy dung ham MEX]\n    D --> D1[Tao moi log N nut moi phien ban]\n    D --> D2[Tim phan tu nho thu K doan L R]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Thuật toán Monotone Chain tìm Bao lồi (Convex Hull) trong O(N log N)\nstruct Point {\n    long long x, y;\n    bool operator<(const Point &o) const {\n        return x != o.x ? x < o.x : y < o.y;\n    }\n};\n\n// Tích có hướng của vector AB và AC (>0: rẽ trái, <0: rẽ phải, =0: thẳng hàng)\nlong long cross(const Point &A, const Point &B, const Point &C) {\n    return (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x);\n}\n\nvector<Point> convexHull(vector<Point> pts) {\n    int n = pts.size();\n    if (n <= 2) return pts;\n    sort(pts.begin(), pts.end());\n\n    vector<Point> hull;\n    // 1. Xây dựng bao dưới (Lower Hull)\n    for (int i = 0; i < n; ++i) {\n        while (hull.size() >= 2 && cross(hull[hull.size() - 2], hull.back(), pts[i]) <= 0)\n            hull.pop_back();\n        hull.push_back(pts[i]);\n    }\n    // 2. Xây dựng bao trên (Upper Hull)\n    int lowerSize = hull.size();\n    for (int i = n - 2; i >= 0; --i) {\n        while ((int)hull.size() > lowerSize && cross(hull[hull.size() - 2], hull.back(), pts[i]) <= 0)\n            hull.pop_back();\n        hull.push_back(pts[i]);\n    }\n    hull.pop_back(); // Bỏ điểm đầu bị lặp lại ở cuối\n    return hull;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<Point> pts = {{0, 0}, {2, 0}, {1, 1}, {2, 2}, {0, 2}};\n    vector<Point> h = convexHull(pts);\n    cout << \"So dinh bao loi: \" << h.size() << '\\n'; // Output: 4 (loại điểm (1, 1) ở trong)\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Sắp xếp điểm",
+        "variables": "(0,0), (0,2), (1,1), (2,0), (2,2)",
+        "note": "Sắp xếp tăng dần theo x, nếu bằng x thì theo y."
+      },
+      {
+        "step": "Bao dưới: thêm (0,0), (0,2), (1,1)",
+        "variables": "cross((0,0),(0,2),(1,1)) = -2 <= 0 -> pop (0,2)",
+        "note": "Rẽ phải nên loại (0,2), hull còn [(0,0), (1,1)]."
+      },
+      {
+        "step": "Bao dưới: thêm (2,0), (2,2)",
+        "variables": "pop (1,1) -> hull = [(0,0), (2,0), (2,2)]",
+        "note": "Hoàn tất bao dưới gồm 3 điểm."
+      },
+      {
+        "step": "Bao trên: duyệt ngược",
+        "variables": "Thêm (0,2), (0,0) rồi pop (0,0) -> hull có 4 đỉnh",
+        "note": "Kết quả 4 đỉnh góc: (0,0), (2,0), (2,2), (0,2)."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Tìm phần tử nhỏ thứ K trong đoạn [L, R] cho Q truy vấn\nwhile (q--) {\n    int l, r, k; cin >> l >> r >> k;\n    vector<int> tmp(a + l, a + r + 1);\n    sort(tmp.begin(), tmp.end());\n    cout << tmp[k - 1] << '\\n';\n}\n// Độ phức tạp: O(Q * N log N). Với N = Q = 10^5 => TLE!",
+    "optimalCode": "// Dùng Persistent Segment Tree lưu N phiên bản tiền tố [1..i]\n// Mỗi truy vấn (L, R, K) đi xuống đồng thời trên root[R] và root[L-1]\n// Tính số phần tử nhánh trái = tree[L_R].cnt - tree[L_L].cnt\nint ans = queryKth(root[l - 1], root[r], 1, maxVal, k);\n// Độ phức tạp: O((N + Q) log N). Với N = Q = 10^5 => AC trong ~0.15s!",
+    "explanation": "Code trâu sao chép và sắp xếp lại đoạn [L, R] cho mỗi truy vấn tốn tới 10^11 phép tính. Persistent Segment Tree cho phép lấy hiệu hai cây phiên bản R và L-1 để chặt nhị phân trực tiếp trên cây giá trị chỉ trong O(log N) mỗi truy vấn."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản — Trò chơi Nim):** Có $T$ bộ test. Mỗi test cho $N$ đống sỏi ($N \\le 10^5, a_i \\le 10^9$). Hai người chơi luân phiên bốc ít nhất 1 viên từ 1 đống. Ai không bốc được nữa là thua. In `first` nếu người đi trước thắng, ngược lại `second`.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `HULLAREA.INP` / `HULLAREA.OUT`):** Cho $N$ điểm nguyên trên mặt phẳng tọa độ ($3 \\le N \\le 10^5$, $|x_i|, |y_i| \\le 10^9$). Hãy tìm **2 lần diện tích** của Bao lồi chứa tất cả $N$ điểm đó (in ra số nguyên để tránh sai số thập phân).\n- Input mẫu (`HULLAREA.INP`):\n```\n5\n0 0\n2 0\n1 1\n2 2\n0 2\n```\n- Output mẫu (`HULLAREA.OUT`): `8` (diện tích hình vuông cạnh 2 là 4, gấp đôi là 8).",
+    "analysis": "- **Ví dụ 1:** Tính `xorSum = a[1] ^ a[2] ^ ... ^ a[n]`. Nếu `xorSum != 0` in `first`, ngược lại in `second`.\n- **Ví dụ 2:**\n  1. Dùng thuật toán **Monotone Chain** tìm các đỉnh của Bao lồi `h[0..m-1]` theo thứ tự ngược chiều kim đồng hồ trong $O(N \\log N)$.\n  2. Áp dụng công thức **Shoelace (Dây giày)** tính 2 lần diện tích đa giác lồi:\n     $$2S = \\left|\\sum_{i=0}^{m-1} (x_i y_{(i+1)\\%m} - x_{(i+1)\\%m} y_i)\\right|$$\n  3. **Bẫy `long long`:** Tọa độ lên tới $10^9$, tích $x_i y_j$ lên tới $10^{18}$ nên mọi phép tính bắt buộc dùng `long long` (hoặc `__int128_t` nếu tổng vượt $9 \\cdot 10^{18}$).",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Lời giải Ví dụ 2 (Diện tích Bao lồi chuẩn Themis)\nstruct Point {\n    long long x, y;\n    bool operator<(const Point &o) const {\n        return x != o.x ? x < o.x : y < o.y;\n    }\n};\n\nlong long cross(const Point &A, const Point &B, const Point &C) {\n    return (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"HULLAREA.INP\", \"r\")) {\n        freopen(\"HULLAREA.INP\", \"r\", stdin);\n        freopen(\"HULLAREA.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<Point> pts(n);\n    for (int i = 0; i < n; ++i) cin >> pts[i].x >> pts[i].y;\n\n    sort(pts.begin(), pts.end());\n    vector<Point> hull;\n    for (int i = 0; i < n; ++i) {\n        while (hull.size() >= 2 && cross(hull[hull.size() - 2], hull.back(), pts[i]) <= 0)\n            hull.pop_back();\n        hull.push_back(pts[i]);\n    }\n    int lowerSize = hull.size();\n    for (int i = n - 2; i >= 0; --i) {\n        while ((int)hull.size() > lowerSize && cross(hull[hull.size() - 2], hull.back(), pts[i]) <= 0)\n            hull.pop_back();\n        hull.push_back(pts[i]);\n    }\n    if (hull.size() > 1) hull.pop_back();\n\n    // Công thức Shoelace tính 2 lần diện tích bằng số nguyên\n    long long area2 = 0;\n    int m = hull.size();\n    for (int i = 0; i < m; ++i) {\n        int j = (i + 1) % m;\n        area2 += hull[i].x * hull[j].y - hull[j].x * hull[i].y;\n    }\n    cout << abs(area2) << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong trò chơi Nim có 3 đống sỏi kích thước `[3, 5, 6]`. Nếu cả hai người chơi tối ưu, ai là người chiến thắng?",
+      "options": [
+        "A. Người đi trước (First)",
+        "B. Người đi sau (Second)",
+        "C. Hòa nhau",
+        "D. Không xác định được"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tính Nim-sum: `3 ^ 5 ^ 6 = (011) ^ (101) ^ (110) = 000 = 0`. Vì Nim-sum bằng 0 nên đây là trạng thái thua cho người đi trước; người đi sau chắc chắn thắng."
+    },
+    {
+      "question": "Trong Hình học 2D, khi cần kiểm tra 3 điểm nguyên `A, B, C` có rẽ trái hay không, tại sao ta nên dùng Tích có hướng (`cross`) bằng `long long` thay vì tính góc bằng `atan2` (`double`)?",
+      "options": [
+        "A. Vì `atan2` không có trong C++",
+        "B. Vì `double` bị sai số dấu phẩy động dẫn đến WA ở các bộ test có 3 điểm gần thẳng hàng, còn `long long` chính xác 100%",
+        "C. Vì `double` tốn nhiều RAM hơn",
+        "D. Vì `cross` tính được diện tích hình tròn"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tích có hướng chỉ dùng phép cộng, trừ, nhân số nguyên nên chính xác tuyệt đối, không bao giờ gặp lỗi sai số `1e-9` của số thực."
+    },
+    {
+      "question": "Với Persistent Segment Tree quản lý mảng kích thước $N = 10^5$ và $Q = 10^5$ lần cập nhật điểm, tổng số nút tối đa được tạo ra là khoảng bao nhiêu?",
+      "options": [
+        "A. $4 \\times 10^5$ nút",
+        "B. Khoảng $2 \\times 10^6$ đến $2.5 \\times 10^6$ nút ($O((N + Q) \\log N)$)",
+        "C. $10^{10}$ nút",
+        "D. $10^5$ nút"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cây gốc ban đầu tốn $2N$ nút, mỗi lần cập nhật điểm tạo thêm tối đa $\\lceil \\log_2 N \\rceil + 1 \\approx 18$ nút mới. Tổng cộng khoảng $2 \\cdot 10^5 + 1.8 \\cdot 10^6 \\approx 2 \\cdot 10^6$ nút, rất vừa vặn trong giới hạn bộ nhớ."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Convex Hull (Bao lồi Monotone Chain)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/2195"
+    },
+    {
+      "title": "Area of Rectangles (Sweep Line + Segment Tree)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1741"
+    },
+    {
+      "title": "Nim Game I (Lý thuyết trò chơi Nim)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1730"
+    },
+    {
+      "title": "MKTHNUM - K-th Number (Persistent Segment Tree)",
+      "platform": "SPOJ",
+      "url": "https://www.spoj.com/problems/MKTHNUM/"
+    }
+  ]
+}

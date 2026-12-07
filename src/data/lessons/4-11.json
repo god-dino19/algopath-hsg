@@ -1,0 +1,101 @@
+{
+  "id": "4-11",
+  "title": "Kỹ thuật VOI: Chia căn (Sqrt Decomposition), Thuật toán Mo, Gộp nhỏ sang lớn & HLD",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Chia căn giống như việc gom 100.000 cuốn sách thành 316 thùng, mỗi thùng ghi sẵn tổng số trang ở ngoài vỏ để khi cần tính tổng cả kệ chỉ việc cộng số ghi trên vỏ thùng. Gộp nhỏ sang lớn giống như đổ cốc nước nhỏ vào xô nước lớn thay vì đổ ngược lại để đỡ tốn công. Còn HLD giống như chia mạng lưới đường quê thành các tuyến đường cao tốc (chuỗi nặng) giúp đi từ điểm A đến B trên cây chỉ phải đổi tuyến tối đa $\\log N$ lần.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nĐây là 4 kỹ thuật xử lý truy vấn siêu mạnh đặc trưng của kỳ thi VOI khi các cấu trúc cơ bản như BIT hay Segment Tree đơn thuần không đủ sức:\n1. **Chia căn (Sqrt Decomposition):** Chia mảng $N$ phần tử thành $\\sqrt{N}$ khối, mỗi khối cỡ $B = \\sqrt{N}$. Cập nhật trong $O(1)$ hoặc $O(\\sqrt{N})$, truy vấn trong $O(\\sqrt{N})$. Rất dễ cài đặt cho các bài toán không gộp được trên Segment Tree.\n2. **Thuật toán Mo (Mo's Algorithm):** Xử lý $Q$ truy vấn đoạn $[L, R]$ **Offline** (không có cập nhật) trên mảng tĩnh trong **$O((N + Q)\\sqrt{N})$** khi có thể thêm/xóa 1 phần tử ở hai đầu đoạn trong $O(1)$ (ví dụ: đếm số giá trị phân biệt trong đoạn $[L, R]$).\n3. **Gộp nhỏ sang lớn (Small-to-Large Merging / DSU on Tree):** Khi cần gom thông tin (như `set` màu sắc, `map` tần suất) từ các cây con lên đỉnh cha trên cây. Nếu luôn đổ tập nhỏ vào tập lớn, mỗi phần tử chỉ bị di chuyển tối đa $\\log_2 N$ lần $\\implies$ Tổng độ phức tạp **$O(N \\log N)$** (hoặc $O(N \\log^2 N)$ với `set`/`map`).\n4. **Phân tách chuỗi nặng – nhẹ (Heavy-Light Decomposition - HLD):** Trải phẳng cây sao cho mọi đường đi giữa 2 đỉnh $(u, v)$ bất kỳ bị cắt thành tối đa **$O(\\log N)$ đoạn liên tiếp** trên mảng, từ đó dùng Segment Tree cập nhật và truy vấn đường đi trên cây trong **$O(\\log^2 N)$**.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Thuật toán Mo — $O((N + Q)\\sqrt{N})$:**\n- Chia các truy vấn thành các nhóm theo chỉ số khối của đầu trái `L / B` (với $B \\approx \\sqrt{N} \\approx 320$).\n- Sắp xếp truy vấn: ưu tiên `L / B` tăng dần; nếu cùng khối thì sắp xếp `R` tăng dần (tối ưu hơn nữa là **Sắp xếp Zig-Zag**: khối chẵn `R` tăng dần, khối lẻ `R` giảm dần để giảm nửa số bước di chuyển con trỏ).\n- Duy trì đoạn hiện tại `[curL, curR]` và dịch chuyển từng bước bằng 4 vòng `while` gọi hàm `add(pos)` và `remove(pos)`.\n\n**b) Gộp nhỏ sang lớn (Small-to-Large):**\n- Với mỗi đỉnh `u`, duy trì một `set<int> s[u]` (hoặc `map`). Khi duyệt con `v` của `u`:\n  `if (s[u].size() < s[v].size()) swap(s[u], s[v]);` (Hàm `std::swap` hai `set` chạy trong **$O(1)$** vì chỉ đổi con trỏ!).\n  Sau đó duyệt từng phần tử `x` trong `s[v]` và chèn vào `s[u]`.\n\n**c) Heavy-Light Decomposition (HLD):**\n- **DFS 1:** Tính kích thước cây con `sz[u]`, cha `par[u]`, độ sâu `dep[u]`, và chọn con nặng `heavy[u]` là con có `sz[v]` lớn nhất.\n- **DFS 2:** Gán đầu chuỗi `head[u]` và vị trí trên mảng phẳng `pos[u]`. Luôn đi vào `heavy[u]` trước để các đỉnh cùng chuỗi nặng nằm **liên tiếp nhau** trên mảng `pos[]`.\n- **Truy vấn đường đi $(u, v)$:** Trong khi `head[u] != head[v]`, chọn đỉnh có `dep[head]` sâu hơn (giả sử `u`), truy vấn đoạn `[pos[head[u]], pos[u]]` trên Segment Tree, rồi nhảy lên `u = par[head[u]]`. Cuối cùng khi cùng chuỗi, truy vấn đoạn `[pos[u], pos[v]]`.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy thứ tự 4 vòng `while` trong Thuật toán Mo:** Luôn viết 2 vòng **mở rộng đoạn** (`curL > L`, `curR < R`) TRƯỚC 2 vòng **thu hẹp đoạn** (`curL < L`, `curR > R`). Nếu thu hẹp trước khi mở rộng, có thể xảy ra tình huống `curL > curR` làm xóa phần tử chưa từng tồn tại (tần suất bị âm $\\implies$ WA/RTE).\n- **Bẫy quên `swap` trong Small-to-Large:** Nếu quên dòng `if (s[u].size() < s[v].size()) swap(s[u], s[v]);`, thuật toán sẽ suy biến thành **$O(N^2)$** trên cây hình đường thẳng (bị TLE ngay lập tức).\n- **Bẫy tràn bộ nhớ / thời gian của Mo:** Với $N, Q = 2 \\cdot 10^5$, không được dùng `map` hay `unordered_map` bên trong hàm `add`/`remove` của Mo vì $O(N\\sqrt{N} \\log N)$ sẽ TLE! Bắt buộc phải nén tọa độ trước rồi dùng mảng tĩnh `cnt[]` để `add`/`remove` chạy đúng $O(1)$.",
+  "mermaidCode": "mindmap\n  root((Ky Thuat VOI))\n    Chia can Sqrt\n      Chia khoi co can N\n      Truy van O can N\n    Thuat toan Mo\n      Truy van Offline L R\n      Sap xep Zig-Zag theo L/B va R\n      Mo rong truoc thu hep sau\n    Small-to-Large\n      Do tap nho vao tap lon\n      std swap set trong O 1\n      Tong thoi gian O N log^2 N\n    HLD tren cay\n      Chon con nang heavy u\n      Moi duong di cat thanh log N doan\n      Ket hop Segment Tree O log^2 N",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Minh họa Thuật toán Mo: Đếm số giá trị phân biệt trong đoạn [L, R]\nconst int MAXN = 200005;\nconst int BLOCK = 450; // ~ sqrt(200000)\n\nstruct Query {\n    int l, r, id;\n    bool operator<(const Query &o) const {\n        int b1 = l / BLOCK, b2 = o.l / BLOCK;\n        if (b1 != b2) return b1 < b2;\n        // Sắp xếp Zig-Zag giúp tăng tốc gần gấp đôi\n        return (b1 & 1) ? (r < o.r) : (r > o.r);\n    }\n};\n\nint a[MAXN], cnt[MAXN], ans[MAXN];\nint distinctCnt = 0;\n\nvoid add(int idx) {\n    if (cnt[a[idx]] == 0) distinctCnt++;\n    cnt[a[idx]]++;\n}\n\nvoid remove(int idx) {\n    cnt[a[idx]]--;\n    if (cnt[a[idx]] == 0) distinctCnt--;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 5, q = 2;\n    int sample[] = {0, 1, 2, 1, 3, 2};\n    for (int i = 1; i <= n; ++i) a[i] = sample[i];\n\n    vector<Query> qs = {{1, 3, 0}, {2, 5, 1}};\n    sort(qs.begin(), qs.end());\n\n    int curL = 1, curR = 0;\n    for (auto &qr : qs) {\n        // Luôn MỞ RỘNG trước, THU HẸP sau\n        while (curL > qr.l) add(--curL);\n        while (curR < qr.r) add(++curR);\n        while (curL < qr.l) remove(curL++);\n        while (curR > qr.r) remove(curR--);\n        ans[qr.id] = distinctCnt;\n    }\n\n    for (int i = 0; i < q; ++i) cout << ans[i] << '\\n'; // Output: 2 và 3\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo",
+        "variables": "curL = 1, curR = 0, distinctCnt = 0",
+        "note": "Đoạn hiện tại đang rỗng."
+      },
+      {
+        "step": "Truy vấn [1, 3]",
+        "variables": "add(1), add(2), add(3) -> cnt[1]=2, cnt[2]=1, distinctCnt=2",
+        "note": "Đoạn [1, 3] gồm {1, 2, 1} có 2 giá trị phân biệt."
+      },
+      {
+        "step": "Chuyển sang [2, 5] (Mở rộng)",
+        "variables": "add(4) [val=3], add(5) [val=2] -> distinctCnt = 3",
+        "note": "Mở rộng curR từ 3 lên 5 trước khi thu hẹp curL."
+      },
+      {
+        "step": "Chuyển sang [2, 5] (Thu hẹp)",
+        "variables": "remove(1) [val=1] -> cnt[1] giảm từ 2 về 1, distinctCnt vẫn = 3",
+        "note": "Đoạn [2, 5] gồm {2, 1, 3, 2} có 3 giá trị phân biệt."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Đếm số màu phân biệt trong cây con của mỗi đỉnh u bằng DFS lại từ đầu\nvoid dfsBrute(int u, set<int> &st) {\n    st.insert(color[u]);\n    for (int v : adj[u]) dfsBrute(v, st);\n}\n// Lặp cho mọi u = 1..N => O(N^2 log N). Với N = 2*10^5 => TLE!",
+    "optimalCode": "// Dùng Small-to-Large Merging: luôn đổ set nhỏ vào set lớn\nvoid dfs(int u, int p) {\n    s[u].insert(color[u]);\n    for (int v : adj[u]) if (v != p) {\n        dfs(v, u);\n        if (s[u].size() < s[v].size()) swap(s[u], s[v]);\n        for (int x : s[v]) s[u].insert(x);\n    }\n    ans[u] = s[u].size();\n}\n// Độ phức tạp: O(N log^2 N). Với N = 2*10^5 => AC trong ~0.3s!",
+    "explanation": "Code trâu duyệt lại toàn bộ cây con cho từng đỉnh tốn O(N^2 log N) trên cây hình đường thẳng. Nhờ lệnh swap O(1) của Small-to-Large, mỗi phần tử chỉ bị chèn vào set lớn hơn tối đa log2(N) lần, giảm độ phức tạp xuống O(N log^2 N)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho mảng $N \\le 10^5$ phần tử và $Q \\le 10^5$ truy vấn $[L, R]$. Đếm số giá trị phân biệt trong mỗi đoạn $[L, R]$.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `DISTINCTREE.INP` / `DISTINCTREE.OUT`):** Cho một cây $N$ đỉnh ($N \\le 2 \\cdot 10^5$) có gốc tại đỉnh 1. Mỗi đỉnh $u$ được tô một màu $c_u$ ($1 \\le c_u \\le 10^9$). Với **mỗi đỉnh $u$** từ $1$ đến $N$, hãy tính số lượng **màu phân biệt** xuất hiện trong cây con gốc $u$.\n- Input mẫu (`DISTINCTREE.INP`):\n```\n5\n2 3 2 2 1\n1 2\n1 3\n3 4\n3 5\n```\n- Output mẫu (`DISTINCTREE.OUT`): `3 1 2 1 1`",
+    "analysis": "- **Ví dụ 1:** Nén tọa độ mảng `a[]` về $[1, N]$, sau đó áp dụng trực tiếp **Thuật toán Mo** như phần Code minh họa.\n- **Ví dụ 2:**\n  1. Dùng kỹ thuật **Gộp nhỏ sang lớn (Small-to-Large Merging)**.\n  2. Khai báo `set<int> s[MAXN]` (mỗi đỉnh lưu tập các màu trong cây con của nó). Vì $c_u \\le 10^9$, `set<int>` xử lý trực tiếp không cần nén tọa độ.\n  3. Khi DFS từ con `v` trở về cha `u`, so sánh kích thước: nếu `s[u].size() < s[v].size()` thì `swap(s[u], s[v])`, rồi chuyển hết phần tử từ `s[v]` sang `s[u]` và gọi `s[v].clear()` để giải phóng RAM tránh MLE.\n  4. Đáp án tại đỉnh `u` là `ans[u] = s[u].size()`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Lời giải Ví dụ 2 (Small-to-Large Merging chuẩn Themis)\nconst int MAXN = 200005;\nvector<int> adj[MAXN];\nset<int> s[MAXN];\nint color[MAXN], ans[MAXN];\n\nvoid dfs(int u, int p) {\n    s[u].insert(color[u]);\n    for (int v : adj[u]) {\n        if (v == p) continue;\n        dfs(v, u);\n        // Luôn gộp tập nhỏ vào tập lớn\n        if (s[u].size() < s[v].size()) swap(s[u], s[v]);\n        for (int c : s[v]) s[u].insert(c);\n        s[v].clear(); // Giải phóng bộ nhớ sớm tránh MLE\n    }\n    ans[u] = s[u].size();\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"DISTINCTREE.INP\", \"r\")) {\n        freopen(\"DISTINCTREE.INP\", \"r\", stdin);\n        freopen(\"DISTINCTREE.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    if (!(cin >> n)) return 0;\n    for (int i = 1; i <= n; ++i) cin >> color[i];\n    for (int i = 1; i < n; ++i) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    dfs(1, 0);\n    for (int i = 1; i <= n; ++i) {\n        cout << ans[i] << (i == n ? '\\n' : ' ');\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong thuật toán Mo, tại sao ta nên viết 2 vòng lặp `while` mở rộng đoạn (`add`) TRƯỚC 2 vòng lặp thu hẹp đoạn (`remove`)?",
+      "options": [
+        "A. Để code chạy nhanh hơn 2 lần",
+        "B. Để tránh trường hợp `curL > curR` khiến hàm `remove` xóa phần tử chưa tồn tại làm tần suất bị âm",
+        "C. Vì trình biên dịch C++ yêu cầu như vậy",
+        "D. Không quan trọng, viết thứ tự nào cũng đúng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu thu hẹp trước khi mở rộng (ví dụ đoạn hiện tại là `[1, 2]` cần chuyển sang `[5, 6]`), `curL` sẽ tăng lên 5 vượt qua `curR = 2`, gọi `remove` trên các vị trí 3, 4 chưa từng được `add`, làm sai lệch mảng tần suất."
+    },
+    {
+      "question": "Trong kỹ thuật Gộp nhỏ sang lớn (Small-to-Large), lệnh `swap(s[u], s[v])` giữa hai `std::set` có độ phức tạp là bao nhiêu?",
+      "options": [
+        "A. $O(N)$",
+        "B. $O(N \\log N)$",
+        "C. $O(1)$",
+        "D. $O(\\log N)$"
+      ],
+      "correctIndex": 2,
+      "explanation": "`std::swap` hai container STL (`set`, `map`, `vector`) chỉ hoán đổi con trỏ gốc bên trong bộ nhớ chứ không copy phần tử, nên chạy tức thì trong $O(1)$."
+    },
+    {
+      "question": "Trong Heavy-Light Decomposition (HLD) trên cây $N$ đỉnh, một đường đi bất kỳ giữa 2 đỉnh $(u, v)$ đi qua tối đa bao nhiêu chuỗi nặng (Heavy Chains)?",
+      "options": [
+        "A. $O(N)$",
+        "B. $O(\\sqrt{N})$",
+        "C. $O(\\log N)$",
+        "D. Tối đa 2 chuỗi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mỗi khi nhảy từ một chuỗi nặng sang một cạnh nhẹ lên cha, kích thước cây con tăng lên ít nhất gấp đôi. Do đó số lần đổi chuỗi tối đa là $\\log_2 N$."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Distinct Colors (Small-to-Large Merging)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1139"
+    },
+    {
+      "title": "Path Queries II (Heavy-Light Decomposition - HLD)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/2134"
+    },
+    {
+      "title": "DQUERY - Đếm số phần tử phân biệt (Thuật toán Mo)",
+      "platform": "VNOJ / SPOJ",
+      "url": "https://oj.vnoi.info/problem/dquery"
+    },
+    {
+      "title": "QTREE - Truy vấn trên cây (HLD kinh điển)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/qtree"
+    }
+  ]
+}

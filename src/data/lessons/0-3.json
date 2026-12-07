@@ -1,0 +1,96 @@
+{
+  "id": "0-3",
+  "title": "Nhập xuất chuẩn (cin/cout), Fast I/O, setprecision & Đọc/ghi file .INP/.OUT",
+  "stage": "Chặng 0: C++ Từ số 0",
+  "visualizerType": null,
+  "analogy": "Mặc định `cin` và `cout` giống như nhân viên giao hàng cẩn thận nhưng hơi chậm chạp vì phải liên tục gọi điện xác nhận với nhau sau mỗi đơn hàng. Khi bạn thêm 2 dòng Fast I/O, bạn cắt bỏ thủ tục gọi điện rườm rà đó, biến họ thành shipper siêu tốc có thể vận chuyển hàng triệu dữ liệu chỉ trong nháy mắt.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nMột chương trình không thể chỉ tính trên các số viết sẵn mà phải nhận dữ liệu đầu vào (**Input**) từ bàn phím hoặc file, xử lý, rồi xuất kết quả (**Output**). Trong các kỳ thi HSG tại Việt Nam (chấm bằng phần mềm Themis), 99% đề thi yêu cầu đọc dữ liệu từ file `.INP` và ghi kết quả ra file `.OUT`, đồng thời lượng dữ liệu có thể lên tới $10^5 - 10^6$ số nên kỹ thuật tăng tốc nhập xuất (**Fast I/O**) là bắt buộc.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Nhập xuất cơ bản (`cin`, `cout`):**\n- Dùng `cin >> a >> b;` để đọc liên tiếp nhiều biến cách nhau bởi dấu cách hoặc dấu xuống dòng. `cin` tự động bỏ qua mọi khoảng trắng thừa.\n\n**b) Tăng tốc nhập xuất (Fast I/O):**\nĐặt đúng 2 dòng sau ở ngay đầu hàm `main()`:\n```cpp\nios_base::sync_with_stdio(false);\ncin.tie(nullptr);\n```\n- Dòng 1: Ngắt đồng bộ giữa luồng C++ (`cin/cout`) và luồng C (`scanf/printf`).\n- Dòng 2: Ngắt ràng buộc giữa `cin` và `cout` (không tự động xả `cout` mỗi khi gọi `cin`).\n- **Hiệu quả:** Giúp `cin/cout` chạy nhanh ngang ngửa `scanf/printf`, đọc $10^6$ số chỉ mất khoảng 0.1 giây.\n\n**c) Định dạng số thập phân (`fixed << setprecision(k)`):**\nKhi đề yêu cầu in số thực lấy đúng $k$ chữ số sau dấu phẩy (ví dụ $k = 2$): `cout << fixed << setprecision(2) << x << '\\n';`. Nếu thiếu chữ `fixed`, `setprecision(2)` sẽ chỉ lấy tổng cộng 2 chữ số có nghĩa (ví dụ `123.45` bị in thành `1.2e+02`!).\n\n**d) Đọc/Ghi file `.INP` / `.OUT` chuẩn Themis:**\n```cpp\nfreopen(\"TENBAI.INP\", \"r\", stdin);\nfreopen(\"TENBAI.OUT\", \"w\", stdout);\n```\nSau 2 dòng này, toàn bộ lệnh `cin` sẽ tự động đọc từ file `TENBAI.INP` và `cout` sẽ tự động ghi vào file `TENBAI.OUT`.\n\n**Độ phức tạp:** Đọc/ghi $N$ số tốn thời gian $O(N)$ và bộ nhớ $O(1)$ cho luồng đệm.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy trộn `cin` và `scanf`:** Khi đã bật `sync_with_stdio(false)`, tuyệt đối **KHÔNG** dùng lẫn lộn `cin/cout` với `scanf/printf` trong cùng một chương trình vì thứ tự dữ liệu sẽ bị xáo trộn lung tung.\n- **Bẫy sai tên file `.INP`/`.OUT`:** Đề yêu cầu `BAI1.INP` mà bạn gõ nhầm thành `BAI1.INP.txt` hoặc `BAI1.inp` (trên máy chấm Linux phân biệt hoa/thường) sẽ bị **0 điểm toàn bài**. Luôn kiểm tra kỹ từng ký tự tên file trước khi nộp.\n- **Quên xóa `freopen` khi nộp Online Judge:** Trên các trang web như CSES, VNOJ, Luyện Code, hệ thống đọc từ bàn phím chuẩn (stdin/stdout), nếu để nguyên `freopen` sẽ bị lỗi không có output (WA/RE). Mẹo: bọc `freopen` trong câu lệnh kiểm tra tồn tại file hoặc comment lại trước khi nộp web.",
+  "mermaidCode": "flowchart TD\n    A[Bat dau ham main] --> B[\"Bat Fast I/O: sync_with_stdio va cin.tie\"]\n    B --> C{Thi phong Themis hay Online Judge}\n    C -->|Themis| D[Them 2 dong freopen INP va OUT]\n    C -->|Online Judge| E[Doc ghi truc tiep ban phim]\n    D --> F[Doc du lieu bang cin]\n    E --> F\n    F --> G[Xu ly thuat toan]\n    G --> H{Co can in so thap phan khong}\n    H -->|Co| I[Dung fixed va setprecision k]\n    H -->|Khong| J[In bang cout kem ky tu xuong dong]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    // 2 dong Fast I/O bat buoc co trong moi bai thi\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    double diemToan, diemTin;\n    cin >> diemToan >> diemTin; // Doc 2 so thuc\n    \n    double diemTB = (diemToan + diemTin) / 2.0;\n    \n    // In ra dung 2 chu so sau dau phay\n    cout << fixed << setprecision(2) << diemTB << '\\n';\n    \n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Dòng 6-7",
+        "variables": "Fast I/O = ON",
+        "note": "Ngắt đồng bộ luồng C/C++, tăng tốc độ đọc ghi lên tối đa."
+      },
+      {
+        "step": "Dòng 10",
+        "variables": "diemToan = 8.5, diemTin = 9.25",
+        "note": "Giả sử nhập 8.5 và 9.25 từ bàn phím."
+      },
+      {
+        "step": "Dòng 12",
+        "variables": "diemTB = 8.875",
+        "note": "Tính trung bình cộng (8.5 + 9.25) / 2.0 = 8.875."
+      },
+      {
+        "step": "Dòng 15",
+        "variables": "Output: 8.88",
+        "note": "Làm tròn đến 2 chữ số thập phân nhờ fixed << setprecision(2)."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": null,
+    "optimalCode": null,
+    "explanation": null
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):**\nNhập vào bán kính $R$ (số thực) của một hình tròn. Tính chu vi và diện tích hình tròn với $\\pi = 3.14159265$, in ra làm tròn đúng 3 chữ số thập phân.\n\n**Ví dụ 2 (Chuẩn đề thi HSG - Đọc/Ghi file & Bẫy số lớn):**\nĐọc từ file `TRUNGBINH.INP` hai số nguyên dương $A, B$ ($1 \\le A, B \\le 10^{15}$). Ghi vào file `TRUNGBINH.OUT` hai dòng:\n- Dòng 1: Tổng $A + B$.\n- Dòng 2: Trung bình cộng $\\frac{A + B}{2}$ làm tròn đúng 1 chữ số thập phân.\n\n**Input mẫu (`TRUNGBINH.INP`):**\n```\n1000000000001 2000000000000\n```\n**Output mẫu (`TRUNGBINH.OUT`):**\n```\n3000000000001\n1500000000000.5\n```",
+    "analysis": "- **Ví dụ 1:** Dùng `double r;`, tính `2 * PI * r` và `PI * r * r`, in kèm `fixed << setprecision(3)`.\n- **Ví dụ 2 (Bẫy kép):** \n  1. $A, B \\le 10^{15}$ nên bắt buộc dùng `long long` để không tràn số.\n  2. Khi chia 2 để lấy số thập phân, phải chia cho `2.0` (hoặc ép kiểu `(double)(a + b) / 2`). Nếu viết `(a + b) / 2`, C++ sẽ thực hiện **chia lấy nguyên** và làm mất phần `.5`! Ngoài ra, vì $10^{15}$ có 16 chữ số, dùng `long double` sẽ giữ độ chính xác tốt hơn `double`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    // Doc ghi file chuan phong thi Themis\n    freopen(\"TRUNGBINH.INP\", \"r\", stdin);\n    freopen(\"TRUNGBINH.OUT\", \"w\", stdout);\n    \n    long long a, b;\n    cin >> a >> b;\n    \n    long long tong = a + b;\n    // Dung long double de giu do chinh xac cao cho so 10^15\n    long double tb = (long double)tong / 2.0;\n    \n    cout << tong << '\\n';\n    cout << fixed << setprecision(1) << tb << '\\n';\n    \n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Cho `double x = 123.4567;`. Nếu viết `cout << setprecision(2) << x;` (QUÊN từ khóa `fixed`), màn hình sẽ in ra gì?",
+      "options": [
+        "A. 123.46",
+        "B. 123.45",
+        "C. 1.2e+02 (dạng ký hiệu khoa học 2 chữ số có nghĩa)",
+        "D. Báo lỗi biên dịch"
+      ],
+      "correctIndex": 2,
+      "explanation": "Không có `fixed`, `setprecision(2)` chỉ giữ lại đúng 2 chữ số có nghĩa cho toàn bộ số, khiến số lớn hơn 99 bị chuyển sang dạng mũ khoa học `1.2e+02`."
+    },
+    {
+      "question": "Học sinh A viết `freopen(\"BAI1.INP\", \"w\", stdin);` ở đầu hàm `main()`. Chương trình sẽ gặp lỗi gì?",
+      "options": [
+        "A. Chạy bình thường không sao cả",
+        "B. Không đọc được dữ liệu (vì chế độ \"w\" là để ghi file, đọc file phải dùng \"r\")",
+        "C. Bị tràn bộ nhớ MLE",
+        "D. Bị lỗi biên dịch Compile Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tham số thứ hai của `freopen` quy định chế độ: `\"r\"` (read) để đọc từ `stdin`, `\"w\"` (write) để ghi ra `stdout`. Dùng nhầm `\"w\"` cho `stdin` sẽ xóa trắng file input hoặc khiến `cin` không đọc được gì."
+    },
+    {
+      "question": "Khi đã viết `ios_base::sync_with_stdio(false); cin.tie(nullptr);`, điều nào sau đây TUYỆT ĐỐI KHÔNG NÊN LÀM?",
+      "options": [
+        "A. Dùng `freopen` để đọc file",
+        "B. Dùng `'\\n'` để xuống dòng",
+        "C. Dùng trộn lẫn `scanf`/`printf` chung với `cin`/`cout`",
+        "D. Khai báo biến kiểu `long long`"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vì đã ngắt đồng bộ giữa luồng I/O của C và C++, việc trộn lẫn `scanf/printf` với `cin/cout` sẽ làm thứ tự đọc/in bị loạn xạ."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "CB04 - Tính tổng, hiệu, tích, thương của 2 số",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/cb04"
+    },
+    {
+      "title": "CB07 - Tính chu vi, diện tích hình tròn",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/cb07"
+    },
+    {
+      "title": "Bài 3: Hình chữ nhật",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/3"
+    }
+  ]
+}

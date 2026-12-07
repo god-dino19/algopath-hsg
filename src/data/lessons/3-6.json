@@ -1,0 +1,101 @@
+{
+  "id": "3-6",
+  "title": "Đường đi ngắn nhất: Dijkstra (Min-Heap), Floyd-Warshall & Bellman-Ford (chu trình âm)",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Thuật toán Dijkstra giống như Google Maps: từ điểm xuất phát, nó luôn mở rộng từ giao lộ gần nhất hiện tại để chốt chắc chắn đường đi ngắn nhất tới đó. Còn Floyd-Warshall giống như việc lập một bảng cước xe buýt giữa MỌI cặp bến xe bằng cách thử đi trung chuyển qua từng bến trung gian k.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nKhi các cạnh của đồ thị có **trọng số (độ dài / chi phí)** khác nhau, BFS không còn tìm được đường đi ngắn nhất nữa. Bạn cần chọn đúng 1 trong 3 thuật toán kinh điển sau tùy vào giới hạn đề bài:\n- **Dijkstra (dùng Min-Heap `priority_queue`):** Dùng khi **mọi trọng số cạnh đều KHÔNG ÂM ($w \\ge 0$)** và đồ thị lớn ($V, E \\le 2 \\cdot 10^5$). Tìm đường đi ngắn nhất từ 1 đỉnh nguồn đến mọi đỉnh khác.\n- **Floyd-Warshall:** Dùng khi đồ thị **nhỏ ($V \\le 500$)** và đề yêu cầu tìm đường đi ngắn nhất giữa **MỌI cặp đỉnh $(u, v)$** (chấp nhận cả trọng số âm miễn không có chu trình âm).\n- **Bellman-Ford:** Dùng khi đồ thị **có cạnh trọng số ÂM** ($V \\cdot E \\le 10^7$) hoặc đề yêu cầu **phát hiện chu trình âm** (chu trình có tổng trọng số $< 0$ khiến đường đi ngắn nhất giảm xuống $-\\infty$).\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Dijkstra với Min-Heap — $O((V + E) \\log V)$:**\nKhởi tạo `dist[1..V] = INF`, `dist[S] = 0`. Đẩy `{0, S}` vào `priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;`.\nTrong khi `!pq.empty()`:\n1. Lấy `{d, u} = pq.top(); pq.pop();`.\n2. **Dòng code sinh tử:** `if (d > dist[u]) continue;` (bỏ qua trạng thái cũ đã bị tối ưu trước đó).\n3. Duyệt mọi cạnh `(u, v, w)`: nếu `dist[u] + w < dist[v]` thì cập nhật `dist[v] = dist[u] + w;` và `pq.push({dist[v], v});`.\n\n**b) Floyd-Warshall — $O(V^3)$ thời gian, $O(V^2)$ bộ nhớ:**\nChỉ gồm đúng 3 vòng lặp lồng nhau với **đỉnh trung gian `k` BẮT BUỘC nằm ở vòng ngoài cùng**:\n```cpp\nfor (int k = 1; k <= n; k++)\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= n; j++)\n            dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);\n```\n\n**c) Bellman-Ford — $O(V \\cdot E)$ thời gian, $O(V + E)$ bộ nhớ:**\nLặp `N - 1` lần: duyệt qua toàn bộ `M` cạnh `(u, v, w)`, nếu `dist[u] != INF && dist[u] + w < dist[v]` thì cập nhật `dist[v] = dist[u] + w`. Nếu chạy thêm **lần thứ `N`** mà vẫn còn cạnh tối ưu được nữa $\\rightarrow$ **Đồ thị có chu trình âm**!\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy 0 điểm quên `if (d > dist[u]) continue;` trong Dijkstra:** Nếu thiếu dòng này, trên các đồ thị dày đặc, một đỉnh bị đẩy nhiều lần vào Heap sẽ khiến vòng `for` duyệt danh sách kề chạy lặp lại rất nhiều lần, làm độ phức tạp suy biến thành $O(V \\cdot E)$ và nhận **TLE** ngay lập tức!\n2. **Bẫy đặt sai thứ tự vòng lặp Floyd-Warshall:** Nếu viết `for i -> for j -> for k`, kết quả sẽ bị **WA** vì các đường đi trung gian chưa được tính xong.\n3. **Bẫy tràn số `INF + INF`:** Nếu đặt `INF = LLONG_MAX` ($9.22 \\cdot 10^{18}$), thì phép cộng `dist[i][k] + dist[k][j]` trong Floyd sẽ bị tràn sang số âm! Quy tắc vàng: Luôn đặt **`const long long INF = 1e18;`** (vì $10^{18} + 10^{18} = 2 \\cdot 10^{18} < 9.22 \\cdot 10^{18}$, an toàn tuyệt đối).\n4. **Bẫy đa cạnh khi khởi tạo ma trận Floyd:** Nếu giữa `u` và `v` có 2 cạnh trọng số `10` và `5`, không được gán `dist[u][v] = w;` mà phải viết `dist[u][v] = min(dist[u][v], w);` (và nhớ `dist[i][i] = 0`).",
+  "mermaidCode": "flowchart TD\n    A[Bài toán Đường đi ngắn nhất có trọng số] --> B{Có cạnh trọng số âm không}\n    B -->|Có| C[Dùng Bellman-Ford O V*E]\n    C --> C1[Lặp N-1 lần và kiểm tra lần N tìm chu trình âm]\n    B -->|Không| D{Hỏi mọi cặp đỉnh và V nhỏ hơn 500?}\n    D -->|Có| E[Dùng Floyd-Warshall O V^3]\n    E --> E1[Vòng k trung gian đặt ngoài cùng]\n    D -->|Không| F[Dùng Dijkstra Min-Heap O V+E log V]\n    F --> F1[Bắt buộc có if d > dist u continue]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst long long INF = 1e18; // Tránh tràn khi cộng INF + INF\n\nvector<pair<int, long long>> adj[MAXN];\nlong long dist[MAXN];\n\nvoid dijkstra(int start, int n) {\n    fill(dist + 1, dist + n + 1, INF);\n    // Min-Heap lưu {khoảng cách, đỉnh}\n    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;\n\n    dist[start] = 0;\n    pq.push({0, start});\n\n    while (!pq.empty()) {\n        auto [d, u] = pq.top(); pq.pop();\n        // DÒNG SINH TỬ: Bỏ qua nếu đây là khoảng cách cũ lớn hơn dist[u]\n        if (d > dist[u]) continue;\n\n        for (auto [v, w] : adj[u]) {\n            if (dist[u] + w < dist[v]) {\n                dist[v] = dist[u] + w;\n                pq.push({dist[v], v});\n            }\n        }\n    }\n}\n\nint main() {\n    int n = 4;\n    adj[1].push_back({2, 4}); adj[1].push_back({3, 1});\n    adj[3].push_back({2, 2}); adj[2].push_back({4, 1});\n    adj[3].push_back({4, 5});\n\n    dijkstra(1, n);\n    cout << \"Ngan nhat tu 1 den 4: \" << dist[4] << '\\n'; // 1->3->2->4 = 4\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo",
+        "variables": "dist = [0, 0, INF, INF, INF], pq = [(0,1)]",
+        "note": "Bắt đầu từ đỉnh 1 với khoảng cách 0."
+      },
+      {
+        "step": "Pop (0, 1)",
+        "variables": "dist[2]=4, dist[3]=1 | pq = [(1,3), (4,2)]",
+        "note": "Cập nhật 2 đỉnh kề của 1 là 2 (4) và 3 (1)."
+      },
+      {
+        "step": "Pop (1, 3)",
+        "variables": "dist[2]=3, dist[4]=6 | pq = [(3,2), (4,2), (6,4)]",
+        "note": "Qua 3 đến 2 chỉ mất 1+2=3 < 4 -> đẩy (3,2) vào Heap."
+      },
+      {
+        "step": "Pop (3, 2) & (4, 2)",
+        "variables": "Pop (3,2): dist[4]=4 | Pop (4,2): 4 > dist[2]=3 -> continue!",
+        "note": "Cập nhật dist[4]=4. Trạng thái cũ (4,2) bị loại bỏ ngay nhờ dòng if."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Dijkstra bản cũ không dùng Heap: Mỗi bước duyệt O(V) tìm đỉnh u có dist nhỏ nhất\n// Độ phức tạp: O(V^2 + E) -> Bị TLE khi V = 10^5\nfor (int i = 1; i <= n; i++) {\n    int u = -1;\n    for (int j = 1; j <= n; j++)\n        if (!used[j] && (u == -1 || dist[j] < dist[u])) u = j;\n    used[u] = true;\n    // Cập nhật các đỉnh kề u...\n}",
+    "optimalCode": "// Dijkstra tối ưu bằng Min-Heap priority_queue\n// Độ phức tạp: O((V + E) log V) -> Chạy mượt V = 10^5, E = 2*10^5 trong 0.1s\nwhile (!pq.empty()) {\n    auto [d, u] = pq.top(); pq.pop();\n    if (d > dist[u]) continue;\n    for (auto [v, w] : adj[u])\n        if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; pq.push({dist[v], v}); }\n}",
+    "explanation": "Với đồ thị thưa $V = 10^5, E = 2 \\cdot 10^5$:\n- **Dijkstra không Heap $O(V^2)$:** Tốn $10^{10}$ phép so sánh $\\rightarrow$ chắc chắn **TLE**.\n- **Dijkstra Min-Heap $O((V+E)\\log V)$:** Tốn khoảng $3 \\cdot 10^5 \\times 17 \\approx 5 \\cdot 10^6$ phép tính $\\rightarrow$ chạy xong trong **~0.08 giây** (AC)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản - Floyd-Warshall):**\nCho $N$ thành phố ($N \\le 500$), $M$ con đường hai chiều có độ dài $w_i$ ($w_i \\le 10^9$) và $Q$ truy vấn ($Q \\le 10^5$). Mỗi truy vấn cho 2 thành phố $u, v$, in ra khoảng cách ngắn nhất giữa chúng (hoặc `-1` nếu không đi được).\n\n---\n\n**Ví dụ 2 (Mức đề HSG thật - Dijkstra có bẫy `long long`, File `SHORTEST.INP` / `SHORTEST.OUT`):**\nCho đồ thị có hướng gồm $N$ đỉnh ($1 \\le N \\le 10^5$) và $M$ cạnh ($1 \\le M \\le 2 \\cdot 10^5$). Cạnh thứ $i$ nối từ $u_i$ đến $v_i$ có độ dài $w_i$ ($1 \\le w_i \\le 10^9$). Hãy tìm độ dài đường đi ngắn nhất từ đỉnh $1$ đến **tất cả** các đỉnh $1, 2, \\dots, N$. Ghi $N$ số trên một dòng vào file `SHORTEST.OUT`.\n\n**Input (`SHORTEST.INP`):**\n```\n3 4\n1 2 6\n1 3 2\n3 2 3\n1 3 4\n```\n**Output (`SHORTEST.OUT`):**\n```\n0 5 2\n```",
+    "analysis": "**Phân tích Ví dụ 1:**\nVì $N \\le 500$ và $Q \\le 10^5$, chạy Floyd-Warshall 1 lần trong $O(N^3) = 1.25 \\cdot 10^8$ rồi trả lời mỗi truy vấn trong $O(1)$. Chú ý khởi tạo `dist[u][v] = min(dist[u][v], w)` vì có thể có đa cạnh.\n\n**Phân tích Ví dụ 2:**\n1. Trọng số cạnh dương $w_i \\le 10^9$, $N \\le 10^5$ $\\rightarrow$ Dùng Dijkstra với Min-Heap.\n2. **Bẫy `long long`:** Đường đi ngắn nhất có thể qua $10^5$ cạnh, tổng độ dài lên tới $10^5 \\times 10^9 = 10^{14}$ (tràn `int`). Bắt buộc khai báo `dist[]` và phần tử đầu của `pair` trong `priority_queue` là `long long`, cùng `INF = 1e18`.\n3. Lưu ý đề có thể có đa cạnh (như cặp `1 -> 3` có trọng số 2 và 4), Dijkstra với danh sách kề xử lý tự động chính xác mà không cần lọc trước.",
+    "solutionCode": "// === CODE LỜI GIẢI VÍ DỤ 2 (SHORTEST.INP / SHORTEST.OUT) ===\n#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst long long INF = 1e18;\n\nvector<pair<int, long long>> adj[MAXN];\nlong long dist[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"SHORTEST.INP\", \"r\")) {\n        freopen(\"SHORTEST.INP\", \"r\", stdin);\n        freopen(\"SHORTEST.OUT\", \"w\", stdout);\n    }\n\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    for (int i = 1; i <= m; i++) {\n        int u, v;\n        long long w;\n        cin >> u >> v >> w;\n        adj[u].push_back({v, w});\n    }\n\n    fill(dist + 1, dist + n + 1, INF);\n    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;\n    dist[1] = 0;\n    pq.push({0, 1});\n\n    while (!pq.empty()) {\n        auto [d, u] = pq.top(); pq.pop();\n        if (d > dist[u]) continue;\n        for (auto [v, w] : adj[u]) {\n            if (dist[u] + w < dist[v]) {\n                dist[v] = dist[u] + w;\n                pq.push({dist[v], v});\n            }\n        }\n    }\n\n    for (int i = 1; i <= n; i++) {\n        cout << dist[i] << (i == n ? '\\n' : ' ');\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Tại sao thuật toán Dijkstra KHÔNG ĐƯỢC dùng khi đồ thị có cạnh trọng số âm?",
+      "options": [
+        "A. Vì `priority_queue` không lưu được số âm",
+        "B. Vì Dijkstra giả định rằng khi một đỉnh `u` được rút ra khỏi Min-Heap, khoảng cách `dist[u]` đã là tối ưu nhất và không thể giảm thêm nữa — điều này bị phá vỡ khi có cạnh âm",
+        "C. Vì trọng số âm gây lỗi chia cho 0",
+        "D. Vì Dijkstra chỉ chạy được trên đồ thị vô hướng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Với cạnh âm, một đường đi dài hơn đi qua đỉnh khác có thể gặp cạnh âm để quay lại làm giảm `dist[u]`, khiến giả định tham lam của Dijkstra bị sai (hoặc lặp vô tận nếu có chu trình âm)."
+    },
+    {
+      "question": "Trong 3 vòng lặp của thuật toán Floyd-Warshall, thứ tự vòng lặp nào sau đây là ĐÚNG?",
+      "options": [
+        "A. for i -> for j -> for k",
+        "B. for k -> for i -> for j",
+        "C. for i -> for k -> for j",
+        "D. Thứ tự nào cũng cho kết quả giống nhau"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bản chất QHĐ của Floyd-Warshall là tính đường đi ngắn nhất chỉ dùng các đỉnh trung gian trong tập `{1..k}`, nên biến `k` bắt buộc phải nằm ở vòng lặp ngoài cùng."
+    },
+    {
+      "question": "Trong thuật toán Dijkstra dùng Min-Heap, dòng lệnh `if (d > dist[u]) continue;` có tác dụng gì?",
+      "options": [
+        "A. Ngăn không cho đường đi đi qua cạnh âm",
+        "B. Bỏ qua các bản sao cũ của đỉnh `u` trong Heap đã bị thay thế bởi đường đi ngắn hơn, tránh bị TLE",
+        "C. Kiểm tra xem đồ thị có liên thông không",
+        "D. Không có tác dụng gì, có thể xóa bỏ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vì `priority_queue` không hỗ trợ cập nhật trực tiếp giá trị phần tử bên trong, ta phải đẩy bản sao mới `{dist[v], v}` vào Heap. Dòng `if (d > dist[u]) continue;` giúp bỏ qua ngay các bản sao cũ để giữ độ phức tạp $O((V+E)\\log V)$."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Shortest Routes I (Dijkstra chuẩn)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1671"
+    },
+    {
+      "title": "Shortest Routes II (Floyd-Warshall chuẩn)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1672"
+    },
+    {
+      "title": "Cycle Finding (Bellman-Ford tìm chu trình âm)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1197"
+    },
+    {
+      "title": "Chuyên đề Đường đi ngắn nhất",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/26"
+    }
+  ]
+}

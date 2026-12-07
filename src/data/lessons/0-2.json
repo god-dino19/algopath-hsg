@@ -1,0 +1,96 @@
+{
+  "id": "0-2",
+  "title": "Biến, Kiểu dữ liệu (int, long long, double, char) & Bẫy tràn số cục bộ",
+  "stage": "Chặng 0: C++ Từ số 0",
+  "visualizerType": null,
+  "analogy": "Hãy tưởng tượng bộ nhớ RAM của máy tính là một dãy tủ đựng đồ. Mỗi 'biến' là một ngăn tủ có dán nhãn tên, còn 'kiểu dữ liệu' quyết định kích thước ngăn tủ đó to hay nhỏ: đựng số nhỏ thì dùng hộp cỡ vừa (int), đựng số khổng lồ thì phải dùng thùng container (long long), nếu cố nhét đồ quá to vào hộp nhỏ thì hộp sẽ vỡ tung (tràn số).",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong lập trình, **biến (Variable)** dùng để lưu trữ dữ liệu (điểm số, tọa độ, số lượng phần tử...) để chương trình tính toán và thay đổi giá trị trong quá trình chạy. C++ là ngôn ngữ định kiểu tĩnh, nghĩa là trước khi dùng một biến, bạn bắt buộc phải khai báo nó thuộc **kiểu dữ liệu** nào để máy tính cấp phát đúng số byte bộ nhớ cần thiết.\n\n### 2. Cú pháp / Cơ chế hoạt động\nCú pháp khai báo: `<kiểu_dữ_liệu> <tên_biến> = <giá_trị_ban_đầu>;`\n\n**5 kiểu dữ liệu cốt lõi bắt buộc thuộc lòng trong thi HSG:**\n1. **`int` (4 bytes):** Lưu số nguyên trong khoảng $-2.14 \\cdot 10^9$ đến $+2.14 \\cdot 10^9$ (chính xác là $-2^{31}$ đến $2^{31}-1$). Dùng khi đề cho dữ liệu $\\le 10^9$ và phép tính không vượt quá $2 \\cdot 10^9$.\n2. **`long long` (8 bytes):** Lưu số nguyên siêu lớn từ $-9.22 \\cdot 10^{18}$ đến $+9.22 \\cdot 10^{18}$ ($-2^{63}$ đến $2^{63}-1$). Dùng khi kết quả có thể vượt $2 \\cdot 10^9$ (ví dụ tính tổng $10^5$ số cỡ $10^9$, hoặc nhân hai số $10^9$).\n3. **`double` (8 bytes):** Lưu số thực có phần thập phân (độ chính xác khoảng 15 chữ số có nghĩa). Trong thi đấu luôn ưu tiên `double` hoặc `long double`, hạn chế dùng `float` vì sai số lớn.\n4. **`char` (1 byte):** Lưu đúng 1 ký tự đơn đặt trong dấu nháy đơn, ví dụ `'A'`, `'5'`, `'#'`. Bản chất `char` được lưu dưới dạng mã số nguyên trong bảng mã **ASCII** (`'0'` = 48, `'A'` = 65, `'a'` = 97).\n5. **`bool` (1 byte):** Chỉ lưu 2 trạng thái đúng/sai (`true` = 1, `false` = 0).\n\n**Độ phức tạp:** Truy cập, gán hoặc tính toán trên các kiểu dữ liệu cơ bản đều tốn thời gian $O(1)$ và bộ nhớ cố định từ 1 đến 8 bytes.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tràn số cục bộ (Integer Overflow) — Lỗi 0 điểm kinh điển nhất:** Giả sử bạn khai báo `int a = 100000, b = 100000;` rồi viết `long long c = a * b;`. Bạn nghĩ `c` là `long long` nên sẽ chứa được $10^{10}$? **SAI HOÀN TOÀN!** Máy tính sẽ tính vế phải `a * b` trước. Vì cả `a` và `b` đều là `int`, tích của chúng được tính tạm trong vùng nhớ `int` và bị **tràn ra số âm** trước khi kịp gán vào `c`!\n- **Cách khắc phục triệt để:** Ép kiểu tường minh `long long c = (long long)a * b;` hoặc `1LL * a * b;` (nhân với hằng số `1LL` ở đầu biểu thức để kéo toàn bộ phép tính lên 64-bit). Trong phòng thi, nếu bộ nhớ cho phép, nhiều cao thủ khai báo luôn `long long` cho các biến đếm và tổng.\n- **Bẫy biến cục bộ chưa khởi tạo:** Khai báo `int sum;` bên trong hàm `main()` mà không viết `= 0` sẽ khiến `sum` chứa một **giá trị rác ngẫu nhiên** trong RAM, dẫn đến kết quả chạy đúng trên máy mình nhưng sai trên Themis.",
+  "mermaidCode": "mindmap\n  root((Kieu du lieu C++))\n    So nguyen\n      int 4 bytes den 2e9\n      long long 8 bytes den 9e18\n    So thuc\n      double 8 bytes chinh xac cao\n      long double 16 bytes sieu chinh xac\n    Ky tu va Logic\n      char 1 byte ma ASCII\n      bool 1 byte true hoac false\n    Bay phong thi\n      Tran so cuc bo khi nhan int\n      Bien cuc bo chua khoi tao chua gia tri rac",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 1000000;      // 10^6 nam gon trong kieu int\n    int b = 1000000;      // 10^6 nam gon trong kieu int\n    \n    // SAI: a * b bi tran int truoc khi gan vao tichSai\n    long long tichSai = a * b;\n    \n    // DUNG: nhan voi 1LL o dau de ep kieu sang long long\n    long long tichDung = 1LL * a * b;\n    \n    char kyTu = 'A';      // Luu 1 ky tu don\n    int maAscii = kyTu;   // Chuyen ky tu 'A' sang ma ASCII (65)\n    \n    cout << \"Tich sai: \" << tichSai << '\\n';\n    cout << \"Tich dung: \" << tichDung << '\\n';\n    cout << \"Ma ASCII cua A: \" << maAscii << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Dòng 5-6",
+        "variables": "a = 1000000, b = 1000000",
+        "note": "Khởi tạo 2 biến kiểu int, mỗi biến chiếm 4 bytes."
+      },
+      {
+        "step": "Dòng 9",
+        "variables": "tichSai = -727379968",
+        "note": "10^6 * 10^6 = 10^12 vượt quá 2.14*10^9 của int, bị tràn thành số âm."
+      },
+      {
+        "step": "Dòng 12",
+        "variables": "tichDung = 1000000000000",
+        "note": "1LL ép a thành long long, kết quả 10^12 được lưu chính xác."
+      },
+      {
+        "step": "Dòng 14-15",
+        "variables": "kyTu = 'A', maAscii = 65",
+        "note": "Ký tự 'A' có mã số thứ tự là 65 trong bảng mã ASCII."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": null,
+    "optimalCode": null,
+    "explanation": null
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):**\nCho chiều dài $a = 5$, chiều rộng $b = 8$ của một hình chữ nhật. Tính và in ra chu vi và diện tích.\n\n**Ví dụ 2 (Chuẩn đề thi HSG - Bẫy tràn số & Đọc/Ghi file):**\nCho 3 số nguyên dương $N, A, B$ ($1 \\le N, A, B \\le 10^9$) đọc từ file `HCN.INP`. Một mảnh đất gồm $N$ khu vực, mỗi khu vực là hình chữ nhật kích thước $A \\times B$. Hãy tính tổng diện tích của cả $N$ khu vực và ghi vào file `HCN.OUT`. Biết kết quả đảm bảo không vượt quá $10^{18}$.\n\n**Input mẫu (`HCN.INP`):**\n```\n10 1000000 1000000\n```\n**Output mẫu (`HCN.OUT`):**\n```\n10000000000000\n```",
+    "analysis": "- **Ví dụ 1:** Chu vi là `(a + b) * 2 = 26`, diện tích là `a * b = 40`. Số nhỏ nên dùng `int` thoải mái.\n- **Ví dụ 2:** Đề cho $N, A, B \\le 10^9$ và kết quả tối đa $10^{18}$. Nếu khai báo `int n, a, b;` rồi tính `n * a * b` sẽ bị tràn số ngay lập tức. Giải pháp an toàn nhất là khai báo trực tiếp `long long n, a, b;` ngay từ đầu, kết hợp `freopen` để đọc từ `HCN.INP` và ghi ra `HCN.OUT`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    // Doc ghi file chuan Themis cho Vi du 2\n    freopen(\"HCN.INP\", \"r\", stdin);\n    freopen(\"HCN.OUT\", \"w\", stdout);\n    \n    // Khai bao long long ngay tu dau de tranh tran so cuc bo\n    long long n, a, b;\n    cin >> n >> a >> b;\n    \n    long long tongDienTich = n * a * b;\n    cout << tongDienTich << '\\n';\n    \n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Cho `int a = 2000000000, b = 2000000000;`. Câu lệnh nào dưới đây tính ĐÚNG tổng $a + b = 4 \\cdot 10^9$?",
+      "options": [
+        "A. `long long s = a + b;`",
+        "B. `int s = (long long)a + b;`",
+        "C. `long long s = (long long)a + b;`",
+        "D. `double s = a + b;`"
+      ],
+      "correctIndex": 2,
+      "explanation": "Đáp án A và D bị tràn số ở phép cộng `a + b` (vì cả 2 đều là `int`) trước khi gán. Đáp án B tính đúng ở vế phải nhưng lại nhét vào biến `int s` nên vẫn tràn. Chỉ đáp án C vừa ép kiểu vế phải lên `long long`, vừa lưu vào biến `long long`."
+    },
+    {
+      "question": "Kiểu dữ liệu `long long` trong C++ lưu được giá trị nguyên dương lớn nhất xấp xỉ bao nhiêu?",
+      "options": [
+        "A. $2 \\cdot 10^9$",
+        "B. $4 \\cdot 10^9$",
+        "C. $9 \\cdot 10^{18}$",
+        "D. $10^{30}$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kiểu `long long` chiếm 8 bytes (64 bit có dấu), có giá trị lớn nhất là $2^{63} - 1 \\approx 9.22 \\cdot 10^{18}$."
+    },
+    {
+      "question": "Trong bảng mã ASCII, nếu `char c = 'a';` thì biểu thức `c - 32` (khi ép về kiểu `char`) sẽ ra ký tự nào?",
+      "options": [
+        "A. `'A'`",
+        "B. `'b'`",
+        "C. `'0'`",
+        "D. Lỗi biên dịch vì không được trừ ký tự với số"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ký tự `'a'` có mã ASCII là 97, ký tự `'A'` có mã là 65. Hiệu giữa chữ thường và chữ hoa luôn bằng 32, nên `'a' - 32` chính là `'A'`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "CB02 - Tính tổng 2 số nguyên",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/cb02"
+    },
+    {
+      "title": "CB03 - Tính tổng 3 số nguyên",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/cb03"
+    },
+    {
+      "title": "Bài 2: Tổng hai số",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/2"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "3-13",
+  "title": "Cây phân đoạn kết hợp Cập nhật lười (Lazy Propagation) xử lý cập nhật đoạn",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Cập nhật lười (Lazy Propagation) giống như cách sếp thưởng 1 triệu cho toàn bộ nhân viên phòng Kinh doanh: thay vì sếp phải tự đi gõ cửa từng người trong 100 nhân viên, sếp chỉ cần đưa 1 tờ giấy ghi chú '+1 triệu cho cả phòng' cho Trưởng phòng giữ hộ. Chừng nào có ai hỏi lương của một nhân viên cụ thể, Trưởng phòng mới đẩy tờ giấy đó xuống cấp dưới.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nSegment Tree cơ bản ở bài 3-12 chỉ xử lý được **Cập nhật điểm** trong $O(\\log N)$. Nếu đề bài yêu cầu **Cập nhật cả đoạn `[u, v]`** (ví dụ: cộng thêm `val` vào mọi phần tử từ `u` đến `v`, hoặc gán mọi phần tử trong `[u, v]` bằng `val`) xen kẽ với truy vấn đoạn, việc gọi cập nhật từng điểm sẽ tốn $O(N \\log N)$ mỗi truy vấn $\\rightarrow$ tổng $O(Q \\cdot N \\log N)$ chắc chắn bị TLE.\n\n**Cập nhật lười (Lazy Propagation)** giải quyết triệt để vấn đề này, đưa **cả cập nhật đoạn lẫn truy vấn đoạn** về đúng **$O(\\log N)$**.\n\n### 2. Cú pháp / Cơ chế hoạt động\nTa tạo thêm một mảng `lazy[4 * MAXN]` lưu lượng thay đổi **chưa được đẩy xuống 2 nút con** của nút `id`.\n- **Hàm `push(id, l, r)` (Đẩy giá trị lười xuống 2 con):**\n  - Nếu `lazy[id] == 0` (không có gì cần đẩy) thì thoát ngay.\n  - Tính `mid = (l + r) / 2`. Cập nhật trực tiếp cho con trái `2 * id` (độ dài `mid - l + 1`) và con phải `2 * id + 1` (độ dài `r - mid`):\n    - Nếu cây lưu **Tổng**: `st[2*id] += lazy[id] * (mid - l + 1);` và `st[2*id+1] += lazy[id] * (r - mid);`.\n    - Nếu cây lưu **Min/Max**: `st[2*id] += lazy[id];` và `st[2*id+1] += lazy[id];` (vì cộng cùng một số vào cả đoạn thì Min/Max cũng chỉ tăng đúng số đó).\n  - Dồn `lazy` xuống 2 con: `lazy[2*id] += lazy[id]; lazy[2*id+1] += lazy[id];`.\n  - **Xóa sạch `lazy[id] = 0`** (cực kỳ quan trọng!).\n- **Hàm `update(id, l, r, u, v, val)` — $O(\\log N)$:**\n  - Nếu không giao nhau (`v < l || r < u`): thoát.\n  - Nếu nằm gọn trong `[u, v]` (`u <= l && r <= v`): cập nhật ngay `st[id]` và cộng `lazy[id] += val`, rồi **dừng luôn** (không đi xuống con nữa!).\n  - Nếu giao một phần: gọi **`push(id, l, r)`**, đệ quy cập nhật 2 con, rồi gộp lại `st[id] = st[2*id] + st[2*id+1]`.\n- **Hàm `query(id, l, r, u, v)` — $O(\\log N)$:**\n  - Giống hệt Segment Tree cơ bản, chỉ thêm đúng 1 dòng **`push(id, l, r)`** ngay trước khi đệ quy xuống 2 con.\n- **Độ phức tạp:** Thời gian $O(\\log N)$ cho mọi truy vấn. Bộ nhớ: $O(8N)$ (gồm `st` và `lazy`).\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Quên gọi `push(id, l, r)` trong hàm `query`:** Nhiều bạn chỉ nhớ gọi `push` trong `update` mà quên gọi trong `query`, dẫn đến khi truy vấn đi xuống sâu hơn sẽ đọc phải giá trị cũ chưa được cộng dồn (WA).\n- **Bẫy 2 — Quên reset `lazy[id] = 0` sau khi đẩy:** Nếu không đặt lại `lazy[id] = 0`, lần sau `push` lại sẽ cộng dồn giá trị cũ thêm nhiều lần nữa, làm kết quả phình to sai hoàn toàn.\n- **Bẫy 3 — Tràn số khi nhân `lazy[id] * (r - l + 1)`:** Với `val` lên tới $10^9$ và độ dài đoạn $10^5$, tích `val * len` lên tới $10^{14}$. Bắt buộc cả `st[]`, `lazy[]` và tham số `val` phải là `long long`.\n- **Bẫy 4 — Phân biệt Cập nhật Cộng (`+=`) vs Cập nhật Gán (`=`):** Với thao tác gán cả đoạn bằng `val`, giá trị `val` có thể bằng `0`, nên không được dùng `lazy[id] == 0` để kiểm tra \"chưa có lazy\". Hãy dùng thêm mảng `bool hasLazy[4 * MAXN]` hoặc quy ước `lazy[id] = -1` (nếu `val >= 0`).",
+  "mermaidCode": "flowchart TD\n    A[Lazy Propagation] --> B[Them mang lazy 4 lan MAXN]\n    B --> C[update doan u v]\n    C --> D[\"Nam gon trong u v: cap nhat st va lazy roi dung\"]\n    C --> E[\"Giao mot phan: goi push truoc khi de quy\"]\n    B --> F[query doan u v]\n    F --> G[Goi push truoc khi di xuong 2 con]\n    E --> H[\"Trong push: day xuong 2 con va reset lazy id bang 0\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nlong long st[4 * MAXN], lazy[4 * MAXN]; // Luu tong va gia tri luoi\n\n// Ham day lazy tu nut id xuong 2 nut con\nvoid push(int id, int l, int r) {\n    if (lazy[id] == 0) return;\n    int mid = (l + r) / 2;\n    long long val = lazy[id];\n    // Cap nhat con trai [l..mid]\n    st[2 * id] += val * (mid - l + 1);\n    lazy[2 * id] += val;\n    // Cap nhat con phai [mid+1..r]\n    st[2 * id + 1] += val * (r - mid);\n    lazy[2 * id + 1] += val;\n    // Xoa lazy o nut cha\n    lazy[id] = 0;\n}\n\n// Cong val vao moi phan tu trong doan [u, v]: O(log N)\nvoid update(int id, int l, int r, int u, int v, long long val) {\n    if (v < l || r < u) return;\n    if (u <= l && r <= v) {\n        st[id] += val * (r - l + 1);\n        lazy[id] += val;\n        return;\n    }\n    push(id, l, r); // Bat buoc day lazy truoc khi xuong con\n    int mid = (l + r) / 2;\n    update(2 * id, l, mid, u, v, val);\n    update(2 * id + 1, mid + 1, r, u, v, val);\n    st[id] = st[2 * id] + st[2 * id + 1];\n}\n\n// Tinh tong doan [u, v]: O(log N)\nlong long query(int id, int l, int r, int u, int v) {\n    if (v < l || r < u) return 0;\n    if (u <= l && r <= v) return st[id];\n    push(id, l, r); // Bat buoc day lazy truoc khi xuong con\n    int mid = (l + r) / 2;\n    return query(2 * id, l, mid, u, v) + query(2 * id + 1, mid + 1, r, u, v);\n}\n\nint main() {\n    int n = 4;\n    update(1, 1, n, 1, 4, 5); // Ca 4 phan tu thanh 5\n    update(1, 1, n, 2, 3, 10); // Doan [2..3] thanh 15\n    cout << \"Tong [1..3] = \" << query(1, 1, n, 1, 3) << '\\n'; // 5 + 15 + 15 = 35\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "update(1..4, +5)",
+        "variables": "st[1] = 20, lazy[1] = 5",
+        "note": "Đoạn [1..4] nằm gọn -> cập nhật ngay nút gốc và dừng, chưa đụng vào con."
+      },
+      {
+        "step": "update(2..3, +10)",
+        "variables": "push(1) -> st[2]=10, lazy[2]=5; st[3]=10, lazy[3]=5; lazy[1]=0",
+        "note": "Giao một phần nên đẩy +5 xuống 2 con rồi mới đi tiếp."
+      },
+      {
+        "step": "Cập nhật [2..2] & [3..3]",
+        "variables": "st[5] += 10 -> st[2]=20; st[6] += 10 -> st[3]=20; st[1]=40",
+        "note": "Hoàn tất cộng 10 vào đoạn [2..3], tổng cả cây st[1] = 40."
+      },
+      {
+        "step": "query(1..3)",
+        "variables": "Nhánh trái [1..2] trả về 20, nhánh phải [3..3] trả về 15",
+        "note": "Tổng kết quả là 20 + 15 = 35."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Cap nhat doan [u, v] bang vong for: O(Q * N)\nwhile (q--) {\n    int type, u, v; cin >> type >> u >> v;\n    if (type == 1) {\n        long long val; cin >> val;\n        for (int i = u; i <= v; i++) a[i] += val;\n    } else {\n        long long s = 0;\n        for (int i = u; i <= v; i++) s += a[i];\n        cout << s << '\\n';\n    }\n}",
+    "optimalCode": "// Cap nhat doan va truy van doan bang Lazy Propagation: O(Q log N)\nwhile (q--) {\n    int type, u, v; cin >> type >> u >> v;\n    if (type == 1) {\n        long long val; cin >> val;\n        update(1, 1, n, u, v, val);\n    } else {\n        cout << query(1, 1, n, u, v) << '\\n';\n    }\n}",
+    "explanation": "Với $N = 10^5, Q = 10^5$, code trâu mất $O(Q \\cdot N) = 10^{10}$ phép tính (TLE). Lazy Propagation chỉ tốn $O(Q \\log N) \\approx 1.7 \\cdot 10^6$ phép tính (AC trong ~0.15 giây)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho mảng $N \\le 2 \\cdot 10^5$ ban đầu toàn 0 và $Q \\le 2 \\cdot 10^5$ truy vấn: `1 l r val` (cộng `val` vào đoạn `[l, r]`) và `2 l r` (tính tổng đoạn `[l, r]`).\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `LAZYMAX.INP` / `LAZYMAX.OUT`):** Cho mảng $N \\le 10^5$ số nguyên ($|a_i| \\le 10^9$) và $Q \\le 10^5$ truy vấn:\n- `1 l r val`: Cộng thêm `val` ($|val| \\le 10^9$) vào mọi phần tử trong đoạn `[l, r]`.\n- `2 l r`: Tìm **giá trị lớn nhất (Max)** trong đoạn `[l, r]`.\n- Input mẫu (`LAZYMAX.INP`):\n`5 3`\n`1 3 2 5 4`\n`1 2 4 10`\n`2 1 3`\n`2 3 5`\n- Output mẫu (`LAZYMAX.OUT`):\n`13`\n`15`",
+    "analysis": "- **Ví dụ 1:** Dùng trực tiếp Lazy Propagation cho tổng như phần Code minh họa.\n- **Ví dụ 2:** Tương tự nhưng thay phép cộng bằng `max`. Lưu ý quan trọng: khi cộng thêm `val` vào cả đoạn `[l, r]`, giá trị lớn nhất của đoạn đó chỉ tăng thêm đúng `val` (KHÔNG nhân với `r - l + 1`!). Phần tử trung hòa của `query` là `-1e18` để không bị sai khi mảng có số âm.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst long long NEG_INF = -1e18;\nlong long a[MAXN], st[4 * MAXN], lazy[4 * MAXN];\n\nvoid build(int id, int l, int r) {\n    if (l == r) { st[id] = a[l]; return; }\n    int mid = (l + r) / 2;\n    build(2 * id, l, mid);\n    build(2 * id + 1, mid + 1, r);\n    st[id] = max(st[2 * id], st[2 * id + 1]);\n}\n\nvoid push(int id) {\n    if (lazy[id] == 0) return;\n    long long val = lazy[id];\n    st[2 * id] += val; lazy[2 * id] += val;\n    st[2 * id + 1] += val; lazy[2 * id + 1] += val;\n    lazy[id] = 0;\n}\n\nvoid update(int id, int l, int r, int u, int v, long long val) {\n    if (v < l || r < u) return;\n    if (u <= l && r <= v) {\n        st[id] += val;\n        lazy[id] += val;\n        return;\n    }\n    push(id);\n    int mid = (l + r) / 2;\n    update(2 * id, l, mid, u, v, val);\n    update(2 * id + 1, mid + 1, r, u, v, val);\n    st[id] = max(st[2 * id], st[2 * id + 1]);\n}\n\nlong long query(int id, int l, int r, int u, int v) {\n    if (v < l || r < u) return NEG_INF;\n    if (u <= l && r <= v) return st[id];\n    push(id);\n    int mid = (l + r) / 2;\n    return max(query(2 * id, l, mid, u, v), query(2 * id + 1, mid + 1, r, u, v));\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"LAZYMAX.INP\", \"r\", stdin);\n    freopen(\"LAZYMAX.OUT\", \"w\", stdout);\n\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    build(1, 1, n);\n    while (q--) {\n        int type, l, r; cin >> type >> l >> r;\n        if (type == 1) {\n            long long val; cin >> val;\n            update(1, 1, n, l, r, val);\n        } else {\n            cout << query(1, 1, n, l, r) << '\\n';\n        }\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong Segment Tree + Lazy Propagation tính **Max** đoạn `[u, v]` với thao tác cộng `val` vào đoạn, dòng cập nhật khi `u <= l && r <= v` nào sau đây là ĐÚNG?",
+      "options": [
+        "A. st[id] += val * (r - l + 1); lazy[id] += val;",
+        "B. st[id] += val; lazy[id] += val;",
+        "C. st[id] = val; lazy[id] = val;",
+        "D. st[id] += val; lazy[id] = 0;"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khi cộng cùng một giá trị `val` vào tất cả phần tử trong đoạn `[l, r]`, giá trị lớn nhất của đoạn đó chỉ tăng thêm đúng `val` (chỉ có bài toán tính Tổng mới nhân với độ dài `r - l + 1`)."
+    },
+    {
+      "question": "Nếu trong hàm `push(id)` bạn quên dòng `lazy[id] = 0;`, lỗi gì sẽ xảy ra?",
+      "options": [
+        "A. Chương trình chạy chậm hơn một chút nhưng vẫn đúng",
+        "B. Bị WA vì mỗi lần đi qua nút `id`, giá trị `lazy[id]` cũ lại bị đẩy cộng thêm một lần nữa xuống 2 con",
+        "C. Bị lỗi biên dịch",
+        "D. Bị tràn bộ nhớ MLE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Quên xóa `lazy[id] = 0` khiến thông tin cập nhật cũ bị đẩy lặp đi lặp lại nhiều lần xuống các nút con, làm sai lệch hoàn toàn kết quả."
+    },
+    {
+      "question": "Với bài toán **gán** cả đoạn `[u, v]` bằng giá trị `val` (có thể `val = 0`), tại sao kiểm tra `if (lazy[id] == 0) return;` trong hàm `push` lại bị SAI?",
+      "options": [
+        "A. Vì `val` có thể bằng 0, khi đó chương trình nhầm tưởng là không có thao tác gán nào cần đẩy xuống",
+        "B. Vì không thể gán số 0 cho mảng",
+        "C. Vì phép gán không dùng được Lazy Propagation",
+        "D. Vì `lazy[id]` luôn dương"
+      ],
+      "correctIndex": 0,
+      "explanation": "Khi đề cho phép gán cả đoạn bằng `0`, giá trị `0` là một lệnh gán thật sự chứ không phải trạng thái rỗng. Cần dùng thêm mảng `bool hasLazy[4 * MAXN]` để đánh dấu."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "ITLAZY - Cập nhật đoạn, tìm Max (VNOJ)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/segtree_itlazy"
+    },
+    {
+      "title": "Range Updates and Sums (Lazy Cộng & Gán)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1735"
+    },
+    {
+      "title": "Cập nhật lười cơ bản",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/205"
+    }
+  ]
+}

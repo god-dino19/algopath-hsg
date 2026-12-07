@@ -1,0 +1,101 @@
+{
+  "id": "1-4",
+  "title": "Xâu ký tự std::string (getline + cin.ignore(), ASCII, đối xứng, chuyển đổi số)",
+  "stage": "Chặng 1: Cấp Trường",
+  "visualizerType": null,
+  "analogy": "Xâu ký tự std::string giống như một đoàn tàu hỏa mà mỗi toa chở đúng 1 chữ cái (char). Mỗi chữ cái lại mang một 'số căn cước' riêng trong bảng mã ASCII, giúp bạn dễ dàng biến chữ thường thành chữ hoa hay biến ký tự '5' thành số 5 chỉ bằng một phép cộng trừ đơn giản.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong C++, `std::string` là kiểu dữ liệu chuyên dùng để lưu trữ và xử lý văn bản (tên người, mật khẩu, chuỗi số siêu lớn lên tới $10^5$ chữ số mà `long long` không chứa nổi). Khác với mảng ký tự `char[]` kiểu C cũ dễ lỗi, `std::string` tự động co giãn kích thước, hỗ trợ cộng xâu (`+`), so sánh trực tiếp (`==`, `<`, `>`) và có sẵn hàng loạt hàm xử lý cực mạnh.\n\nLưu ý quan trọng: Khác với mảng số ta thường dùng 1-based, **`std::string` mặc định đánh chỉ số 0-based** từ `0` đến `s.size() - 1` (tuy nhiên bạn vẫn có thể thêm 1 dấu cách ở đầu `s = \" \" + s;` nếu muốn dùng 1-based).\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Nhập xâu có dấu cách (`getline`) & Bẫy `cin.ignore()`:**\n  - `cin >> s;` chỉ đọc đến dấu cách hoặc xuống dòng đầu tiên.\n  - `getline(cin, s);` đọc trọn vẹn cả một dòng (bao gồm cả dấu cách).\n  - **Kinh điển:** Nếu trước `getline` bạn có dùng `cin >> n;`, ký tự xuống dòng `'\\n'` vẫn còn kẹt lại trong bộ đệm nhập. `getline` sẽ đọc ngay ký tự `'\\n'` đó và trả về xâu rỗng! Cách khắc phục: Gọi `cin.ignore();` (hoặc `getline(cin >> ws, s);`) ngay trước `getline`.\n- **Bảng mã ASCII cốt lõi cần thuộc lòng:**\n  - Ký tự chữ số `'0'` đến `'9'`: Mã ASCII từ `48` đến `57`. Chuyển ký tự số sang số nguyên: `int d = c - '0';`.\n  - Ký tự chữ hoa `'A'` đến `'Z'`: Mã ASCII từ `65` đến `90`.\n  - Ký tự chữ thường `'a'` đến `'z'`: Mã ASCII từ `97` đến `122` (cách chữ hoa đúng `32` đơn vị).\n  - Đổi thường $\\leftrightarrow$ hoa: `tolower(c)`, `toupper(c)` hoặc `c - 32` / `c + 32`.\n- **Các hàm thông dụng & Độ phức tạp:**\n  - `s.size()` / `s.length()`: Lấy độ dài xâu — $O(1)$.\n  - `s.push_back(c)` hoặc `s += c`: Thêm 1 ký tự vào cuối — $O(1)$.\n  - `s.substr(pos, len)`: Cắt xâu con từ vị trí `pos` độ dài `len` — $O(\\text{len})$.\n  - `stoi(s)` / `stoll(s)`: Chuyển xâu sang `int` / `long long`. `to_string(x)`: Chuyển số sang xâu.\n  - **Kiểm tra xâu đối xứng (Palindrome):** So sánh từng cặp `s[i]` với `s[n - 1 - i]` với `i` chạy từ `0` đến `n/2 - 1` — $O(N)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy TLE khi nối xâu `s = s + c;`:**\n   Trong vòng lặp $N = 10^5$ lần, lệnh `s = s + c;` sẽ **tạo bản sao toàn bộ xâu `s`** rồi mới nối thêm `c` $\\rightarrow$ Độ phức tạp bị vọt lên **$O(N^2)$ gây TLE**! Luôn dùng `s += c;` hoặc `s.push_back(c);` (chỉ tốn $O(1)$).\n2. **Bẫy ký tự `'\\r'` (Carriage Return) khi chấm file Windows trên Linux:**\n   File `.INP` tạo trên Windows thường kết thúc dòng bằng `\\r\\n`. Khi đọc bằng `getline(cin, s)` trên máy chấm Linux, ký tự `'\\r'` có thể dính ở cuối xâu `s` làm sai độ dài và sai kiểm tra đối xứng! Quy tắc vàng: Sau `getline`, luôn thêm dòng: `if (!s.empty() && s.back() == '\\r') s.pop_back();`.\n3. **Bẫy `s.size() - 1` bị tràn số không dấu (Unsigned Underflow):**\n   Hàm `s.size()` trả về kiểu số nguyên không dấu `size_t`. Nếu xâu `s` rỗng (`s.size() == 0`), biểu thức `s.size() - 1` KHÔNG bằng `-1` mà biến thành số dương khổng lồ $1.8 \\times 10^{19}$, khiến vòng lặp `for (int i = 0; i < s.size() - 1; i++)` chạy vô tận và sập chương trình! Luôn ép kiểu: `int n = s.size();` rồi mới dùng `n - 1`.\n4. **Bẫy `stoll(s)` với số lớn hơn 18 chữ số:**\n   Nếu đề cho số nguyên có tới $10^5$ chữ số, tuyệt đối không gọi `stoll(s)` (sẽ bị lỗi Runtime Error `std::out_of_range`), mà phải xử lý trực tiếp trên từng ký tự của `string`.",
+  "mermaidCode": "flowchart TD\n    A[\"Xâu ký tự std::string\"] --> B[Nhập xuất an toàn]\n    B --> B1[cin đọc 1 từ không dấu cách]\n    B --> B2[getline đọc cả dòng kèm cin.ignore]\n    B --> B3[Xóa ký tự \\r cuối dòng nếu có]\n    A --> C[Mã ASCII & Chuyển đổi]\n    C --> C1[\"Ký tự số sang int: c - '0'\"]\n    C --> C2[\"Chữ hoa thường: tolower toupper\"]\n    C --> C3[\"Số <-> Xâu: stoll và to_string\"]\n    A --> D[Tối ưu & Bẫy Themis]\n    D --> D1[Dùng s += c thay vì s = s + c]\n    D --> D2[Ép int n = s.size tránh tràn âm]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string s = \"RaceCar\";\n    int n = s.size(); // Ép sang int để tránh lỗi unsigned\n\n    // 1. Đưa toàn bộ về chữ thường\n    for (int i = 0; i < n; i++) {\n        s[i] = tolower(s[i]);\n    }\n\n    // 2. Kiểm tra xâu đối xứng (Palindrome)\n    bool isPalin = true;\n    for (int i = 0; i < n / 2; i++) {\n        if (s[i] != s[n - 1 - i]) {\n            isPalin = false;\n            break; // Phát hiện khác nhau thì dừng ngay\n        }\n    }\n\n    if (isPalin) cout << s << \" la xau doi xung\\n\";\n    else cout << s << \" khong doi xung\\n\";\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Chuẩn hóa",
+        "variables": "s = \"racecar\", n = 7",
+        "note": "Chuyển 'R' và 'C' thành chữ thường 'r' và 'c'."
+      },
+      {
+        "step": "i = 0",
+        "variables": "s[0]='r', s[6]='r'",
+        "note": "Bằng nhau, giữ nguyên isPalin = true."
+      },
+      {
+        "step": "i = 1",
+        "variables": "s[1]='a', s[5]='a'",
+        "note": "Bằng nhau, tiếp tục kiểm tra."
+      },
+      {
+        "step": "i = 2",
+        "variables": "s[2]='c', s[4]='c'",
+        "note": "Bằng nhau. Kết thúc vòng lặp (i < 3), in ra \"racecar la xau doi xung\"."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code Trâu: Nối xâu bằng toán tử '+' tạo bản sao mới mỗi lần lặp\n// Độ phức tạp: O(N^2)\nstring res = \"\";\nfor (int i = 0; i < n; i++) {\n    if (isdigit(s[i])) {\n        res = res + s[i]; // RẤT CHẬM: Copy lại toàn bộ res mỗi bước!\n    }\n}",
+    "optimalCode": "// Code Tối ưu: Nối trực tiếp vào cuối xâu bằng '+=' hoặc push_back()\n// Độ phức tạp: O(N)\nstring res = \"\";\nfor (int i = 0; i < n; i++) {\n    if (isdigit(s[i])) {\n        res.push_back(s[i]); // Hoặc res += s[i]; tốn O(1)\n    }\n}",
+    "explanation": "Với xâu độ dài $N = 10^5$ toàn chữ số:\n- **Code Trâu:** Phép `res = res + s[i]` ở bước $i$ phải sao chép lại $i$ ký tự cũ sang vùng nhớ mới. Tổng số thao tác là $1 + 2 + \\dots + N \\approx 5 \\cdot 10^9$ $\\rightarrow$ Chắc chắn **TLE**.\n- **Code Tối ưu:** `res.push_back(s[i])` (hoặc `res += s[i]`) ghi thẳng vào cuối vùng nhớ hiện tại, tổng độ phức tạp chỉ là $O(N) = 10^5$ phép tính $\\rightarrow$ Chạy **0.002 giây** (AC)."
+  },
+  "sampleProblem": {
+    "statement": "### Ví dụ 1 (Cơ bản): Đếm số từ trong câu\nCho một dòng văn bản có thể chứa nhiều dấu cách thừa ở đầu, cuối và giữa các từ. Hãy đếm xem có bao nhiêu từ trong dòng đó.\n\n### Ví dụ 2 (Mức đề HSG thật - File `TONGSO.INP` / `TONGSO.OUT`):\nCho một xâu mật mã $S$ độ dài tối đa $10^5$ ký tự gồm chữ cái và chữ số (có thể chứa dấu cách). Các chữ số đứng liên tiếp nhau tạo thành một số nguyên không âm (đảm bảo mỗi số tách ra có giá trị không vượt quá $10^{12}$). Hãy tính **tổng tất cả các số nguyên** xuất hiện trong xâu $S$.\n- **Input (`TONGSO.INP`):** Dòng 1 chứa số nguyên $T$ ($1 \\le T \\le 10$) là số bộ test. $T$ dòng tiếp theo, mỗi dòng chứa một xâu $S$.\n- **Output (`TONGSO.OUT`):** Gồm $T$ dòng, mỗi dòng in ra tổng các số nguyên tìm được trong xâu tương ứng.\n- **Ví dụ:** Input `abc12xy305z 4` $\\rightarrow$ Các số là `12`, `305`, `4` $\\rightarrow$ Output: `321`.",
+    "analysis": "- **Phân tích Ví dụ 2:**\n  1. Đọc `cin >> T;` sau đó đọc $T$ dòng bằng `getline`, nên bắt buộc phải có `cin.ignore();` ngay sau `cin >> T;`.\n  2. Duyệt từng ký tự của xâu `s`: Nếu gặp chữ số (`isdigit(c)`), ta tích lũy vào số hiện tại: `cur = cur * 10 + (c - '0');`. Nếu gặp ký tự không phải chữ số, cộng `cur` vào `totalSum` rồi reset `cur = 0`.\n  3. **Mẹo chống quên số cuối cùng:** Nối thêm 1 ký tự chữ cái (ví dụ `s += 'a';`) vào cuối xâu trước khi duyệt, nhờ đó nếu xâu kết thúc bằng chữ số thì số cuối cùng vẫn tự động được cộng vào `totalSum`.\n  4. Bẫy `long long`: Mỗi số lên tới $10^{12}$ nên cả `cur` và `totalSum` bắt buộc dùng `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"TONGSO.INP\", \"r\")) {\n        freopen(\"TONGSO.INP\", \"r\", stdin);\n        freopen(\"TONGSO.OUT\", \"w\", stdout);\n    }\n\n    int t;\n    cin >> t;\n    cin.ignore(); // Xóa ký tự '\\n' còn sót lại sau khi đọc t\n\n    while (t--) {\n        string s;\n        getline(cin, s);\n        if (!s.empty() && s.back() == '\\r') s.pop_back(); // Xử lý bẫy \\r\n\n        s += 'a'; // Thêm ký tự chốt để không bỏ sót số ở cuối xâu\n        long long totalSum = 0, cur = 0;\n\n        for (char c : s) {\n            if (c >= '0' && c <= '9') {\n                cur = cur * 10 + (c - '0');\n            } else {\n                totalSum += cur;\n                cur = 0;\n            }\n        }\n        cout << totalSum << '\\n';\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Đoạn code sau nhập số `n` rồi nhập tên đầy đủ `s`: `int n; string s; cin >> n; getline(cin, s);`. Khi nhập `5` rồi bấm Enter và gõ `Nguyen Van A`, biến `s` sẽ chứa gì?",
+      "options": [
+        "A. \"Nguyen Van A\"",
+        "B. \"Nguyen\"",
+        "C. Xâu rỗng \"\" (không có gì)",
+        "D. \"5\""
+      ],
+      "correctIndex": 2,
+      "explanation": "Lệnh `cin >> n;` chỉ lấy số 5 và bỏ lại dấu xuống dòng `'\\n'` trong bộ đệm. Lệnh `getline(cin, s);` đọc ngay dấu `'\\n'` đó và dừng lại, khiến `s` rỗng. Phải thêm `cin.ignore();` ở giữa."
+    },
+    {
+      "question": "Cho `string s = \"\";` (xâu rỗng). Vòng lặp `for (int i = 0; i < s.size() - 1; i++)` sẽ thực hiện bao nhiêu lần?",
+      "options": [
+        "A. 0 lần",
+        "B. 1 lần",
+        "C. Chạy gần như vô tận (khoảng $1.8 \\times 10^{19}$ lần) gây TLE/RTE",
+        "D. Báo lỗi biên dịch"
+      ],
+      "correctIndex": 2,
+      "explanation": "`s.size()` trả về kiểu số nguyên không dấu (`size_t`). Khi `s.size() == 0`, phép trừ `0 - 1` bị tràn vòng thành số dương cực lớn ($2^{64} - 1$). Luôn gán `int n = s.size();` rồi viết `i < n - 1`."
+    },
+    {
+      "question": "Để chuyển ký tự chữ số `char c = '7';` thành số nguyên `int x = 7;`, câu lệnh nào sau đây ĐÚNG?",
+      "options": [
+        "A. `int x = (int)c;`",
+        "B. `int x = c - '0';`",
+        "C. `int x = stoi(c);`",
+        "D. `int x = c + '0';`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ép kiểu `(int)'7'` sẽ ra mã ASCII là `55` chứ không phải `7`. Phải trừ đi mã ASCII của ký tự `'0'` (là 48): `'7' - '0' = 55 - 48 = 7`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "STR01 - Chuẩn hóa xâu ký tự",
+      "platform": "Luyện Code (LCOJ)",
+      "url": "https://luyencode.net/problem/str01"
+    },
+    {
+      "title": "Chuyên đề Xâu ký tự (String cơ bản)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/7"
+    },
+    {
+      "title": "Repetitions (Đoạn ký tự giống nhau dài nhất)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1069"
+    },
+    {
+      "title": "Palindrome Reorder (Sắp xếp thành xâu đối xứng)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1755"
+    }
+  ]
+}

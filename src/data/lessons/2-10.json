@@ -1,0 +1,101 @@
+{
+  "id": "2-10",
+  "title": "Chia để trị (Divide & Conquer), Nén tọa độ & Chia đôi tập (Meet in the Middle)",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": null,
+  "analogy": "Chia để trị giống như việc chia một cuốn sách dày 1000 trang cho 2 người cùng đọc, mỗi người lại chia đôi tiếp cho đến khi chỉ còn 1 trang. Nén tọa độ giống như việc thay số nhà khổng lồ '1000000000' thành thứ hạng 'nhà số 3' cho dễ quản lý, còn Meet in the Middle giống như 2 người đi từ 2 đầu đường hầm đào vào giữa để gặp nhau, giúp quãng đường đào giảm đi một nửa số mũ!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nBài học chốt hạ Chặng 2 này trang bị cho bạn 3 kỹ thuật tư duy đột phá thường xuyên xuất hiện trong đề thi HSG cấp Tỉnh và Quốc gia:\n\n1. **Chia để trị (Divide & Conquer):** Chia bài toán lớn thành các bài toán con độc lập có kích thước bằng một nửa (như Merge Sort, Lũy thừa nhị phân $a^b \\bmod M$, tìm cặp điểm gần nhất). Giải từng phần rồi gộp kết quả lại. Độ phức tạp thường giảm từ $O(N^2)$ xuống $O(N \\log N)$ hoặc từ $O(N)$ xuống $O(\\log N)$.\n2. **Nén tọa độ (Coordinate Compression):** Khi bài toán chỉ quan tâm đến **quan hệ lớn hơn/nhỏ hơn** giữa các giá trị (ví dụ cần dùng mảng đánh dấu `cnt[a[i]]` hoặc Fenwick Tree), nhưng giá trị $|a_i| \\le 10^9$ (hoặc $10^{18}$) quá lớn để làm chỉ số mảng. Nén tọa độ sẽ ánh xạ $N$ giá trị rời rạc đó về đúng tập chỉ số nhỏ gọn từ $1$ đến $N$ mà vẫn giữ nguyên thứ tự lớn nhỏ ban đầu!\n3. **Chia đôi tập (Meet in the Middle):** Khi gặp bài toán chọn tập con (như đếm số tập con có tổng bằng $X$) với **$N \\le 40$**. Duyệt trực tiếp tốn $O(2^{40}) \\approx 10^{12}$ (chắc chắn TLE). Ta chia mảng thành 2 nửa, mỗi nửa chỉ có $N/2 \\le 20$ phần tử! Duyệt toàn bộ tập con của nửa trái ($2^{20} \\approx 10^6$ tổng) và nửa phải ($2^{20}$ tổng), sau đó ghép 2 nửa lại bằng Tìm kiếm nhị phân (`lower_bound`/`upper_bound`) hoặc Hai con trỏ.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Nén tọa độ chuẩn 3 dòng C++ STL ($O(N \\log N)$):**\n```cpp\nvector<int> vals(a + 1, a + n + 1); // 1. Copy toàn bộ giá trị ra vector phụ\nsort(vals.begin(), vals.end());     // 2. Sắp xếp tăng dần\nvals.erase(unique(vals.begin(), vals.end()), vals.end()); // 3. Xóa phần tử trùng\n// Ánh xạ a[i] sang giá trị nén 1-based trong [1..vals.size()]:\nfor (int i = 1; i <= n; i++)\n    a[i] = lower_bound(vals.begin(), vals.end(), a[i]) - vals.begin() + 1;\n```\n**b) Chia đôi tập (Meet in the Middle):**\n- Nửa trái $L$ gồm $n_1 = N / 2$ phần tử $\\rightarrow$ sinh mảng `sumL` gồm $2^{n_1}$ tổng.\n- Nửa phải $R$ gồm $n_2 = N - n_1$ phần tử $\\rightarrow$ sinh mảng `sumR` gồm $2^{n_2}$ tổng.\n- Sắp xếp `sumR` tăng dần.\n- Với mỗi `s` trong `sumL`, tìm số lượng phần tử bằng `X - s` trong `sumR` bằng `upper_bound - lower_bound`.\n- **Độ phức tạp:** Thời gian $O(N \\cdot 2^{N/2})$, bộ nhớ $O(2^{N/2})$. Với $N = 40$, $2^{20} \\approx 10^6$, chạy mượt trong ~0.3 giây!\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Dùng `std::map` trong Meet in the Middle gây TLE/MLE:** Với $2^{20} \\approx 10^6$ phần tử, nếu bạn lưu tổng nửa trái vào `map<long long, int>` thay vì `vector<long long>` rồi `sort`, chi phí cấp phát nút cây Đỏ-Đen sẽ làm chương trình chậm gấp 5-10 lần và tốn ~64MB RAM, rất dễ bị TLE! Luôn dùng `vector<long long>` + `sort` + `lower_bound`.\n- **Bẫy 2 — Tràn số trong Lũy thừa nhị phân và Meet in the Middle:** Tổng của 20 số $10^9$ là $2 \\cdot 10^{10}$ (tràn `int`), và số cách chọn tập con có thể lên tới $2^{40} \\approx 10^{12}$ (tràn `int`). Cả mảng tổng và biến đáp án `ans` bắt buộc dùng `long long`.\n- **Bẫy 3 — Nén tọa độ quên nén cả giá trị truy vấn:** Nếu đề bài có thêm $Q$ truy vấn hỏi về giá trị $X$, bạn phải đẩy cả các giá trị $X$ của truy vấn vào vector `vals` trước khi `sort` và `unique` để đồng bộ hệ tọa độ.",
+  "mermaidCode": "mindmap\n  root((3 Kỹ thuật Đột phá))\n    Chia để trị\n      Chia đôi bài toán lớn\n      Merge Sort O N log N\n      Lũy thừa nhị phân O log B\n    Nén tọa độ\n      Chuyển 10^9 về 1..N\n      Dùng sort + unique + lower_bound\n      Giữ nguyên thứ tự lớn nhỏ\n    Meet in the Middle\n      Dành cho bài toán N <= 40\n      Chia 2 nửa mỗi nửa <= 20\n      Sinh 2^20 tổng bằng vector\n      Ghép bằng sort và Binary Search",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Minh họa Nén tọa độ từ số cỡ 10^9 về [1..N]\n    int n = 5;\n    int a[6] = {0, 1000000000, -500, 42, 1000000000, -500};\n\n    // Bước 1: Copy sang vector phụ\n    vector<int> vals(a + 1, a + n + 1);\n    // Bước 2: Sắp xếp tăng dần\n    sort(vals.begin(), vals.end());\n    // Bước 3: Xóa các giá trị trùng lặp\n    vals.erase(unique(vals.begin(), vals.end()), vals.end());\n\n    // Bước 4: Thay thế a[i] bằng thứ hạng (1-based)\n    for (int i = 1; i <= n; i++) {\n        a[i] = lower_bound(vals.begin(), vals.end(), a[i]) - vals.begin() + 1;\n        cout << a[i] << \" \"; // Output: 3 1 2 3 1\n    }\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Ban đầu",
+        "variables": "a = [10^9, -500, 42, 10^9, -500]",
+        "note": "Giá trị quá lớn và có số âm, không thể dùng làm chỉ số mảng."
+      },
+      {
+        "step": "sort(vals)",
+        "variables": "vals = [-500, -500, 42, 10^9, 10^9]",
+        "note": "Sắp xếp các giá trị tăng dần."
+      },
+      {
+        "step": "unique & erase",
+        "variables": "vals = [-500, 42, 10^9]",
+        "note": "Chỉ giữ lại 3 giá trị phân biệt: -500 (hạng 1), 42 (hạng 2), 10^9 (hạng 3)."
+      },
+      {
+        "step": "Ánh xạ bằng lower_bound",
+        "variables": "a = [3, 1, 2, 3, 1]",
+        "note": "Mảng mới chỉ gồm các số từ 1 đến 3 nhưng giữ nguyên 100% quan hệ lớn nhỏ."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Đếm số tập con có tổng bằng X bằng Bitmask thuần: O(2^N * N)\n// Với N = 40 => 2^40 = 1.09 * 10^12 (Chắc chắn TLE vĩnh viễn!)\nlong long ans = 0;\nfor (long long mask = 0; mask < (1LL << n); mask++) {\n    long long sum = 0;\n    for (int i = 0; i < n; i++) if ((mask >> i) & 1) sum += a[i];\n    if (sum == X) ans++;\n}",
+    "optimalCode": "// Meet in the Middle: Chia làm 2 nửa n1 = n/2 và n2 = n - n1\n// Sinh sumL (2^20) và sumR (2^20), sort sumR rồi chặt nhị phân\nsort(sumR.begin(), sumR.end());\nlong long ans = 0;\nfor (long long s : sumL) {\n    long long need = X - s;\n    ans += upper_bound(sumR.begin(), sumR.end(), need)\n         - lower_bound(sumR.begin(), sumR.end(), need);\n}\n// Độ phức tạp: O(N * 2^(N/2)) ~ 2 * 10^7 phép tính (AC trong 0.2s)",
+    "explanation": "Với $N = 40$, duyệt Bitmask thuần tốn $2^{40} \\approx 10^{12}$ phép tính (chạy mất hơn 3 giờ đồng hồ -> TLE). Kỹ thuật Meet in the Middle chia đôi số mũ thành $2^{20} + 2^{20} \\approx 2 \\cdot 10^6$, sau đó sắp xếp và chặt nhị phân chỉ tốn tổng cộng ~20 triệu phép tính, AC ngọt ngào trong 0.2 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản - Chia để trị):** Tính $A^B \\bmod (10^9 + 7)$ với $1 \\le A, B \\le 10^{18}$ trong $O(\\log B)$.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `MITM.INP` / `MITM.OUT`):** Cho mảng $N$ số nguyên dương ($1 \\le N \\le 40$, $A_i \\le 10^9$) và số nguyên dương $X$ ($X \\le 10^9$). Hãy đếm số lượng cách chọn một tập con các phần tử của mảng sao cho tổng các phần tử được chọn đúng bằng $X$.\n- **Input mẫu (`MITM.INP`):**\n```\n4 5\n1 2 3 2\n```\n- **Output mẫu (`MITM.OUT`):** `3` (gồm `{1,2,2}`, `{2,3}` đầu, `{3,2}` cuối).",
+    "analysis": "- **Ví dụ 1:** Dùng Lũy thừa nhị phân (Chia để trị): nếu $B$ chẵn thì $A^B = (A^{B/2})^2$, nếu $B$ lẻ thì $A^B = A \\cdot (A^{B/2})^2$. Nhớ lấy dư sau mỗi phép nhân bằng `long long`.\n- **Ví dụ 2:** Nhận diện ngay giới hạn kinh điển $N \\le 40$ của **Meet in the Middle**. Chia mảng thành 2 nửa: `0 .. n/2 - 1` và `n/2 .. n - 1`. Sinh tất cả các tổng của 2 nửa bằng đệ quy (có thể cắt nhánh ngay nếu `sum > X` vì $A_i > 0$). Sắp xếp `sumR` rồi với mỗi phần tử `s` của `sumL`, cộng số lần xuất hiện của `X - s` trong `sumR` bằng `upper_bound - lower_bound`. Nhớ dùng `long long` cho biến `ans` vì số cách có thể lên tới $2^{40}$.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint n;\nlong long X, a[45];\nvector<long long> sumL, sumR;\n\n// Sinh tất cả tổng tập con của đoạn [idx..endIdx]\nvoid gen(int idx, int endIdx, long long curSum, vector<long long> &res) {\n    if (curSum > X) return; // Cắt nhánh vì các số đều dương\n    if (idx > endIdx) {\n        res.push_back(curSum);\n        return;\n    }\n    gen(idx + 1, endIdx, curSum, res);\n    gen(idx + 1, endIdx, curSum + a[idx], res);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"MITM.INP\", \"r\")) {\n        freopen(\"MITM.INP\", \"r\", stdin);\n        freopen(\"MITM.OUT\", \"w\", stdout);\n    }\n\n    if (!(cin >> n >> X)) return 0;\n    for (int i = 0; i < n; i++) cin >> a[i];\n\n    int mid = n / 2;\n    gen(0, mid - 1, 0, sumL);\n    gen(mid, n - 1, 0, sumR);\n\n    sort(sumR.begin(), sumR.end());\n\n    long long ans = 0;\n    for (long long s : sumL) {\n        long long need = X - s;\n        ans += upper_bound(sumR.begin(), sumR.end(), need)\n             - lower_bound(sumR.begin(), sumR.end(), need);\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Dấu hiệu nhận biết kinh điển nhất trong đề thi HSG để nghĩ ngay đến kỹ thuật Chia đôi tập (Meet in the Middle) là gì?",
+      "options": [
+        "A. N <= 20 và giá trị A[i] <= 10^9",
+        "B. N <= 40 và bài toán yêu cầu chọn tập con (tổng bằng X, hoặc tổng <= S lớn nhất)",
+        "C. N <= 10^5 và có Q <= 10^5 truy vấn",
+        "D. N <= 1000 và bài toán cho ma trận 2 chiều"
+      ],
+      "correctIndex": 1,
+      "explanation": "$N \\le 40$ là giới hạn đặc trưng của Meet in the Middle vì $2^{40}$ bị TLE, nhưng chia đôi thành 2 nửa $N/2 = 20$ thì $2^{20} \\approx 10^6$ lại chạy cực mượt."
+    },
+    {
+      "question": "Trong kỹ thuật Nén tọa độ bằng `vector<int> vals`, nếu bạn gọi `unique(vals.begin(), vals.end())` mà QUÊN gọi `sort(vals.begin(), vals.end())` trước đó thì chuyện gì xảy ra?",
+      "options": [
+        "A. Hàm unique vẫn tự động sắp xếp và xóa trùng bình thường",
+        "B. Hàm unique chỉ xóa các phần tử trùng nhau ĐỨNG CẠNH NHAU, nên các số trùng nằm xa nhau vẫn bị giữ lại -> Sai hoàn toàn",
+        "C. Báo lỗi biên dịch (Compile Error)",
+        "D. Bị lỗi tràn bộ nhớ MLE"
+      ],
+      "correctIndex": 1,
+      "explanation": "`std::unique` chỉ loại bỏ các phần tử trùng lặp liên tiếp. Do đó bắt buộc phải `sort` trước để gom tất cả các phần tử bằng nhau đứng cạnh nhau."
+    },
+    {
+      "question": "Tại sao trong bài toán Meet in the Middle với $N = 40$, ta nên dùng `vector<long long>` + `sort` thay vì `map<long long, int>`?",
+      "options": [
+        "A. Vì `map` không lưu được kiểu `long long`",
+        "B. Vì `vector` có bộ nhớ liên tiếp và hằng số thời gian nhỏ hơn rất nhiều so với cây Đỏ-Đen của `map`, tránh bị TLE/MLE khi có $10^6$ phần tử",
+        "C. Vì `map` không đếm được các tổng trùng nhau",
+        "D. Vì `vector` chạy trong $O(1)$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Với $2^{20} \\approx 10^6$ phần tử, `map` tốn bộ nhớ gấp 4-5 lần và thời gian chèn/tra cứu chậm hơn rất nhiều so với `vector` + `sort` + `lower_bound`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Meet in the Middle (Bài kinh điển CSES)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1628"
+    },
+    {
+      "title": "Exponentiation (Chia để trị - Lũy thừa nhị phân)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1095"
+    },
+    {
+      "title": "Chuyên đề Chia đôi tập (Meet in the Middle)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/28"
+    },
+    {
+      "title": "Nén tọa độ cơ bản",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/nkinv"
+    }
+  ]
+}

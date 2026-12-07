@@ -1,0 +1,96 @@
+{
+  "id": "1-6",
+  "title": "Đánh giá độ phức tạp Big-O, quy tắc 10^8 phép tính/giây & Ước lượng RAM tránh TLE/MLE",
+  "stage": "Chặng 1: Cấp Trường",
+  "visualizerType": null,
+  "analogy": "Đánh giá Big-O giống như xem bản đồ trước khi đi phượt: nếu quãng đường dài 1000 km mà bạn định đi bộ (O(N^2)) thì chắc chắn trễ giờ (TLE). Bạn phải nhìn giới hạn đề bài (quãng đường) để chọn đúng phương tiện — xe máy (O(N log N)) hay máy bay (O(log N)) — trước khi bắt đầu gõ dòng code đầu tiên.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong thi HSG Tin học, viết ra một đoạn code chạy đúng kết quả mới chỉ đạt 50% yêu cầu; 50% còn lại là code phải chạy **đủ nhanh** (không bị **TLE - Time Limit Exceeded**) và tốn **đủ ít bộ nhớ** (không bị **MLE - Memory Limit Exceeded**). Đánh giá độ phức tạp **Big-O** giúp bạn ước lượng tốc độ thuật toán ngay trên giấy trước khi code, tránh mất 30 phút code xong một thuật toán chắc chắn bị TLE.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Quy tắc bỏ hằng số và bậc thấp:** Big-O chỉ giữ lại số hạng tăng nhanh nhất khi $N$ lớn. Ví dụ: $3N^2 + 5N + 100 \\rightarrow O(N^2)$.\n- **Quy tắc vàng $10^8$ phép tính/giây:** Máy chấm Themis hoặc các OJ hiện đại thực hiện được khoảng $10^8$ (100 triệu) phép toán cơ bản mỗi giây. Từ giới hạn $N$ của đề bài (với Time Limit = 1 giây), ta suy ngược ra độ phức tạp tối đa được phép dùng:\n  - $N \\le 20$: $O(2^N)$ hoặc $O(N!)$ (Quay lui, Bitmask).\n  - $N \\le 500$: $O(N^3)$ (3 vòng `for` lồng nhau).\n  - $N \\le 5000$: $O(N^2)$ (2 vòng `for` lồng nhau).\n  - $N \\le 10^5 \\sim 5 \\cdot 10^5$: $O(N \\log N)$ (Sort, Binary Search, STL).\n  - $N \\le 10^6 \\sim 10^7$: $O(N)$ (Duyệt tuyến tính, 2 con trỏ, Prefix Sum).\n  - $N \\le 10^{12}$: $O(\\sqrt{N})$ (Số học).\n  - $N \\le 10^{18}$: $O(\\log N)$ hoặc $O(1)$ (Công thức toán, Euclid, Chặt nhị phân).\n- **Ước lượng bộ nhớ RAM (tránh MLE):**\n  - `bool`, `char`: **1 byte**.\n  - `int`: **4 bytes**.\n  - `long long`, `double`: **8 bytes**.\n  - Quy đổi: $1\\text{ MB} \\approx 10^6\\text{ bytes}$. Vậy với giới hạn chuẩn **256 MB**, bạn chỉ khai báo được tối đa khoảng **$6 \\cdot 10^7$ phần tử `int`** hoặc **$3 \\cdot 10^7$ phần tử `long long`**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy hằng số ẩn (Constant Factor):** Một thuật toán $O(N)$ nhưng bên trong có nhiều phép chia dư `%` hoặc dùng `map`/`set` có thể chậm hơn nhiều so với $O(N)$ thuần cộng trừ. Luôn nhắm mục tiêu tổng số phép tính $\\le 5 \\cdot 10^7$ để an toàn tuyệt đối.\n- **Bẫy khai báo mảng lớn trong hàm `main()` (Stack Overflow):** Bộ nhớ Stack cục bộ trên Windows/Themis thường chỉ có 1–8 MB. Nếu bạn viết `int a[1000000];` bên trong `int main()`, chương trình sẽ chết ngay lập tức (Runtime Error / 0 điểm) dù đề cho 256 MB RAM! **Quy tắc vàng:** Mọi mảng lớn hơn $10^5$ phần tử BẮT BUỘC phải khai báo **toàn cục** (bên ngoài `int main()`).\n- **Bẫy mảng 2 chiều gây MLE:** Khai báo `long long dp[10000][10000];` tốn $10^8 \\times 8\\text{ bytes} = 800\\text{ MB}$, chắc chắn vượt quá giới hạn 256 MB và bị MLE ngay lập tức.",
+  "mermaidCode": "flowchart TD\n    A[Doc gioi han N cua de bai] --> B{N nho hon 5000?}\n    B -->|Co| C[Co the dung O N^2]\n    B -->|Khong| D{N den 10^5?}\n    D -->|Co| E[Bat buoc O N log N hoac O N]\n    D -->|Khong| F{N den 10^12?}\n    F -->|Co| G[Dung O can N]\n    F -->|Khong| H[Dung O log N hoac O 1]\n    E --> I[\"Kiem tra RAM: Mang lon khai bao toan cuc\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 1e6 + 5;\nlong long a[MAXN]; // Khai bao toan cuc: 10^6 * 8 bytes = 8 MB (An toan)\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 100000;\n    // Vong lap O(N): Khoang 10^5 phep tinh (~0.001 giay)\n    long long sum = 0;\n    for (int i = 1; i <= n; i++) {\n        a[i] = i;\n        sum += a[i];\n    }\n    cout << \"Tong O(N) = \" << sum << '\\n';\n\n    // Cong thuc O(1): Chi mat dung 1 phep tinh\n    long long sumO1 = 1LL * n * (n + 1) / 2;\n    cout << \"Tong O(1) = \" << sumO1 << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khai báo mảng",
+        "variables": "a[1000005] toàn cục",
+        "note": "Chiếm khoảng 8 MB RAM trên vùng nhớ tĩnh (Data Segment), không gây tràn Stack."
+      },
+      {
+        "step": "Vòng lặp O(N)",
+        "variables": "n = 100000, i chạy 1..n",
+        "note": "Thực hiện 10^5 lần cộng, tổng thời gian ~0.001s (nhỏ hơn nhiều mức 10^8/s)."
+      },
+      {
+        "step": "Công thức O(1)",
+        "variables": "1LL * n * (n + 1) / 2",
+        "note": "Ép kiểu 1LL để tránh tràn int. Thời gian chạy không đổi kể cả khi N = 10^9."
+      },
+      {
+        "step": "Kết thúc",
+        "variables": "sum = sumO1 = 5000050000",
+        "note": "Hai cách cho cùng kết quả nhưng cách O(1) chạy được với N = 10^9."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Tinh tong 1 + 2 + ... + N: O(N)\nlong long sumBrute(long long n) {\n    long long s = 0;\n    for (long long i = 1; i <= n; i++) s += i;\n    return s;\n}",
+    "optimalCode": "// Tinh tong 1 + 2 + ... + N: O(1)\nlong long sumOptimal(long long n) {\n    return n * (n + 1) / 2; // Chu y n <= 4*10^9 de khong tran long long\n}",
+    "explanation": "Nếu đề bài cho $T = 10^5$ truy vấn, mỗi truy vấn cho $N \\le 10^9$: Code trâu $O(T \\times N) = 10^{14}$ phép tính (chạy mất 10 ngày -> TLE). Code tối ưu $O(T \\times 1) = 10^5$ phép tính (chạy mất 0.01 giây -> AC)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho $N \\le 10^9$. Tính tổng các số chẵn từ $2$ đến $N$.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `TONGCHIA.INP` / `TONGCHIA.OUT`):** Cho $T \\le 10^5$ truy vấn. Mỗi truy vấn gồm hai số nguyên dương $N, K \\le 10^9$. Hãy đếm xem từ $1$ đến $N$ có bao nhiêu số chia hết cho $K$ và tính tổng của chúng.\n- Input mẫu (`TONGCHIA.INP`):\n`2`\n`10 3`\n`7 2`\n- Output mẫu (`TONGCHIA.OUT`):\n`3 18`\n`3 12`",
+    "analysis": "- **Ví dụ 1:** Vì $N \\le 10^9$, duyệt `for` từ $2$ đến $N$ sẽ mất $5 \\cdot 10^8$ bước (TLE). Số các số chẵn là $k = N / 2$, tổng là $2 + 4 + \\dots + 2k = k(k+1)$ tính trong $O(1)$.\n- **Ví dụ 2:** Với $T = 10^5, N = 10^9$, ta bắt buộc phải giải mỗi truy vấn trong $O(1)$ để tổng độ phức tạp là $O(T) = 10^5$.\n  - Số lượng bội của $K$ trong $[1, N]$ là $m = N / K$.\n  - Tổng các bội này là $K \\cdot (1 + 2 + \\dots + m) = K \\cdot \\frac{m(m+1)}{2}$.\n  - **Bẫy tràn số:** Vì $N \\le 10^9$, kết quả có thể lên tới $5 \\cdot 10^{17}$, nằm gọn trong `long long` nhưng `m * (m + 1) / 2` phải tính bằng `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"TONGCHIA.INP\", \"r\", stdin);\n    freopen(\"TONGCHIA.OUT\", \"w\", stdout);\n\n    int t;\n    if (!(cin >> t)) return 0;\n    while (t--) {\n        long long n, k;\n        cin >> n >> k;\n        long long m = n / k; // So luong boi cua k trong [1, n]\n        long long sum = k * (m * (m + 1) / 2); // Cong thuc O(1)\n        cout << m << ' ' << sum << '\\n';\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Đề bài cho $N = 10^5$ và giới hạn thời gian 1 giây. Thuật toán có độ phức tạp nào sau đây CHẮC CHẮN bị TLE?",
+      "options": [
+        "A. O(N)",
+        "B. O(N log N)",
+        "C. O(N * sqrt(N))",
+        "D. O(N^2)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Với $N = 10^5$, $O(N^2)$ tương đương $10^{10}$ phép tính, gấp 100 lần giới hạn $10^8$ phép tính/giây nên chắc chắn TLE. $O(N\\sqrt{N}) \\approx 3 \\cdot 10^7$ vẫn có thể qua được."
+    },
+    {
+      "question": "Giới hạn bộ nhớ của đề là 256 MB. Khai báo mảng toàn cục nào sau đây sẽ gây ra lỗi MLE (tràn bộ nhớ)?",
+      "options": [
+        "A. int a[10000000];",
+        "B. long long a[5000000];",
+        "C. long long a[10000][10000];",
+        "D. bool a[50000000];"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mảng `long long a[10000][10000]` có $10^8$ phần tử, mỗi phần tử 8 bytes $\\rightarrow$ tốn $800\\text{ MB} > 256\\text{ MB}$ nên bị MLE. Các đáp án A (40 MB), B (40 MB), D (50 MB) đều an toàn."
+    },
+    {
+      "question": "Tại sao khai báo `int a[2000000];` (chỉ tốn 8 MB) bên trong hàm `int main()` thường làm chương trình bị crash (0 điểm) trên máy chấm Themis Windows?",
+      "options": [
+        "A. Vì C++ không cho phép khai báo mảng trong hàm main",
+        "B. Vì vùng nhớ Stack cục bộ rất nhỏ, dễ bị Stack Overflow",
+        "C. Vì mảng cục bộ không tự gán bằng 0",
+        "D. Vì kiểu int không chứa được 2 triệu phần tử"
+      ],
+      "correctIndex": 1,
+      "explanation": "Biến khai báo trong hàm nằm trên vùng nhớ Stack (mặc định Windows chỉ cấp vài MB). Khai báo mảng 8 MB trong `main()` sẽ làm tràn Stack ngay khi vừa chạy. Hãy luôn khai báo mảng lớn ở toàn cục."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Missing Number (Tìm số còn thiếu O(N))",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1083"
+    },
+    {
+      "title": "Increasing Array (Duyệt tuyến tính O(N))",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1094"
+    },
+    {
+      "title": "Tổng từ 1 đến N (Tối ưu O(1))",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/sum1"
+    }
+  ]
+}

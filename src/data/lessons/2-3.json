@@ -1,0 +1,101 @@
+{
+  "id": "2-3",
+  "title": "STL cốt lõi: pair, tuple, set, multiset, map & bẫy unordered_map",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": null,
+  "analogy": "`pair` giống như một cặp vé xem phim luôn đi dính liền nhau (tên phim và giờ chiếu). `set` giống như một kệ sách tự động sắp xếp theo thứ tự bảng chữ cái và tự vứt bỏ các cuốn bị trùng, còn `map` giống như danh bạ điện thoại giúp tra cứu số điện thoại ngay lập tức bằng tên người.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nKhi làm bài thi HSG từ cấp Quận/Huyện trở lên, việc tự cài đặt cấu trúc dữ liệu tìm kiếm, chèn, xóa hay đếm tần suất cho số lớn ($A_i \\le 10^9$ hoặc $10^{18}$) là bất khả thi với mảng thường. Thư viện chuẩn **STL (Standard Template Library)** của C++ cung cấp sẵn các công cụ cực mạnh:\n- **`pair<T1, T2>` & `tuple<T1, T2, T3>`:** Gom 2 hoặc nhiều giá trị lại thành 1 đối tượng (ví dụ: tọa độ $(x, y)$, cặp `{giá_trị, chỉ_số}`). Hỗ trợ so sánh tự động theo thứ tự từ điển (`first` trước, bằng nhau mới xét `second`).\n- **`set<T>`:** Tập hợp các phần tử **phân biệt** và luôn được **tự động sắp xếp tăng dần**. Dùng khi cần thêm, xóa, kiểm tra tồn tại, tìm phần tử nhỏ nhất/lớn nhất hoặc tìm phần tử gần nhất $\\ge x$.\n- **`multiset<T>`:** Giống `set` nhưng **cho phép lưu nhiều phần tử trùng nhau**.\n- **`map<Key, Value>`:** Bảng ánh xạ từ khóa `Key` sang giá trị `Value`, tự động sắp xếp theo `Key`. Dùng thay cho mảng đếm tần suất khi giá trị lên tới $10^9, 10^{18}$, số âm, hoặc kiểu `string`.\n\n### 2. Cú pháp / Cơ chế hoạt động\nBên dưới `set`, `multiset`, `map` là **Cây Đỏ-Đen (Red-Black Tree)** tự cân bằng, nên mọi thao tác đều có độ phức tạp thời gian chuẩn là **$O(\\log N)$** và bộ nhớ **$O(N)$** (hệ số hằng số hơi lớn, khoảng 32-48 byte mỗi phần tử).\n- **Thao tác trên `set` / `multiset`:**\n  - `s.insert(x)`: Thêm phần tử $x$ — $O(\\log N)$.\n  - `s.erase(x)`: Xóa theo giá trị (xóa TẤT CẢ các phần tử bằng $x$ trong `multiset`).\n  - `s.erase(it)`: Xóa đúng 1 phần tử tại con trỏ iterator `it` — $O(1)$ amortized.\n  - `s.lower_bound(x)` / `s.upper_bound(x)`: Tìm iterator phần tử đầu tiên $\\ge x$ hoặc $> x$ — $O(\\log N)$.\n  - `*s.begin()` là phần tử nhỏ nhất, `*s.rbegin()` là phần tử lớn nhất.\n- **Thao tác trên `map`:**\n  - `mp[k]++`: Tăng giá trị tại khóa `k` (nếu `k` chưa tồn tại, nó tự tạo mới với giá trị 0 rồi tăng lên 1).\n  - `mp.count(k)` hoặc `mp.find(k) != mp.end()`: Kiểm tra khóa `k` có tồn tại không mà **không tạo thêm phần tử rác**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tử thần 1 — `multiset::erase(val)`:** Nếu `ms = {2, 2, 2, 5}` và bạn gọi `ms.erase(2)`, cả 3 số 2 sẽ bay màu! Để xóa đúng **1 số 2**, bắt buộc phải tìm iterator trước: `auto it = ms.find(2); if (it != ms.end()) ms.erase(it);`.\n- **Bẫy tử thần 2 — `lower_bound(s.begin(), s.end(), x)` bị TLE:** Với `set`/`map`, hàm `std::lower_bound` đứng độc lập không nhảy trực tiếp được nên nó chạy tuyến tính **$O(N)$**! Bắt buộc phải gọi hàm thành viên **`s.lower_bound(x)`** để đạt **$O(\\log N)$**.\n- **Bẫy tử thần 3 — `unordered_map` bị hack (Anti-hash):** `unordered_map` dùng bảng băm có độ phức tạp trung bình $O(1)$, nhưng trong trường hợp xấu nhất (hoặc bộ test cố tình sinh các số chia hết cho hằng số băm của GCC), nó suy biến thành **$O(N)$** cho mỗi thao tác, khiến tổng thời gian thành $O(N^2)$ (TLE). Khi $N \\le 2 \\cdot 10^5$, hãy ưu tiên dùng `map` ($O(N \\log N)$ an toàn tuyệt đối) hoặc nếu buộc phải dùng `unordered_map` thì phải viết thêm `custom_hash` dùng `splitmix64`.\n- **Bẫy tạo phần tử rác của `map`:** Đừng bao giờ viết `if (mp[x] > 0)` chỉ để kiểm tra `x` có trong `map` hay không, vì hành động truy cập `mp[x]` sẽ tự chèn `x` vào `map`, làm tăng kích thước và có thể gây TLE/MLE.",
+  "mermaidCode": "mindmap\n  root((STL Cốt Lõi))\n    pair và tuple\n      Gom nhiều giá trị\n      Tự so sánh từ điển\n    set và multiset\n      Cây Đỏ Đen O log N\n      Luôn sắp xếp tăng dần\n      Bẫy multiset erase val\n      Dùng s.lower_bound thay std\n    map\n      Ánh xạ Key sang Value\n      Đếm tần suất số 10^18 hoặc string\n      Tránh dùng mp x để kiểm tra tồn tại\n    unordered_map\n      Trung bình O 1\n      Bẫy Anti-hash suy biến O N^2",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // 1. Minh họa multiset và cách xóa đúng 1 phần tử\n    multiset<int> ms = {10, 20, 20, 30};\n    auto it = ms.find(20); // Tìm vị trí số 20 đầu tiên\n    if (it != ms.end()) {\n        ms.erase(it);      // CHỈ xóa 1 số 20 (còn lại: 10, 20, 30)\n    }\n\n    // 2. Dùng hàm thành viên lower_bound O(log N)\n    auto lb = ms.lower_bound(15); // Trỏ tới 20\n    if (lb != ms.end()) cout << \"Min >= 15: \" << *lb << '\\n';\n\n    // 3. Minh họa map đếm tần suất số lớn 10^18\n    map<long long, int> cnt;\n    cnt[1000000000000000000LL]++;\n    cnt[-500]++;\n    cnt[-500]++;\n    for (auto &[key, val] : cnt) {\n        cout << key << \" xuat hien \" << val << \" lan\\n\";\n    }\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo ms",
+        "variables": "ms = {10, 20, 20, 30}",
+        "note": "multiset lưu được hai số 20 và tự xếp tăng dần."
+      },
+      {
+        "step": "ms.find(20) & erase(it)",
+        "variables": "ms = {10, 20, 30}",
+        "note": "Xóa theo iterator nên chỉ mất 1 số 20, giữ nguyên số 20 còn lại."
+      },
+      {
+        "step": "ms.lower_bound(15)",
+        "variables": "*lb = 20",
+        "note": "Tìm phần tử nhỏ nhất >= 15 trong O(log N)."
+      },
+      {
+        "step": "Duyệt map cnt",
+        "variables": "(-500, 2) rồi (10^18, 1)",
+        "note": "map tự động sắp xếp khóa tăng dần từ -500 đến 10^18."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Đếm số cặp (i, j) có a[i] + a[j] == X bằng 2 vòng for\nlong long ans = 0;\nfor (int i = 1; i <= n; ++i)\n    for (int j = i + 1; j <= n; ++j)\n        if (a[i] + a[j] == X) ans++;\n// Độ phức tạp: O(N^2). Với N = 2*10^5 => 2*10^10 phép tính (TLE)",
+    "optimalCode": "// Dùng map lưu tần suất các số đã gặp trước đó\nmap<long long, int> cnt;\nlong long ans = 0;\nfor (int i = 1; i <= n; ++i) {\n    long long need = X - a[i];\n    if (cnt.count(need)) ans += cnt[need];\n    cnt[a[i]]++;\n}\n// Độ phức tạp: O(N log N). Với N = 2*10^5 => ~3.6*10^6 phép tính (AC)",
+    "explanation": "Code trâu duyệt mọi cặp (i, j) tốn O(N^2) = 2 * 10^10 phép tính khi N = 2 * 10^5 nên chắc chắn TLE. Dùng `map` giúp tra cứu số lượng phần tử `X - a[i]` đã xuất hiện trước đó trong O(log N), giảm tổng thời gian xuống O(N log N) và xử lý được cả số âm lẫn số tới 10^18."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho dãy $N$ số nguyên ($N \\le 2 \\cdot 10^5$, $|A_i| \\le 10^9$). Hãy đếm số lượng giá trị phân biệt trong dãy.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `TICKETS.INP` / `TICKETS.OUT`):** Có $N$ vé xem hòa nhạc với giá $h_1, h_2, \\dots, h_N$ và $M$ khách hàng ($N, M \\le 2 \\cdot 10^5$, $h_i, t_i \\le 10^9$). Khách hàng thứ $j$ sẵn sàng trả tối đa $t_j$ đồng và luôn muốn mua chiếc vé có giá **lớn nhất không vượt quá $t_j$**. Mỗi vé chỉ bán 1 lần. In ra giá vé mỗi khách mua được (hoặc `-1` nếu không có vé phù hợp).\n- Input mẫu:\n```\n5 3\n5 3 7 8 5\n4 8 3\n```\n- Output mẫu:\n```\n3\n8\n-1\n```",
+    "analysis": "- **Ví dụ 1:** Đưa toàn bộ $N$ số vào `set<int> s`, kết quả là `s.size()`.\n- **Ví dụ 2:** Do có nhiều vé trùng giá và cần tìm vé lớn nhất $\\le t_j$ rồi xóa đúng 1 vé đó, ta dùng `multiset<int> tickets`. Với mỗi khách $t$: gọi `auto it = tickets.upper_bound(t);` (tìm vé đầu tiên $> t$). Nếu `it == tickets.begin()`, không có vé nào $\\le t$ nên in `-1`. Ngược lại, lùi con trỏ `--it` để lấy vé lớn nhất $\\le t$, in `*it` và xóa đúng 1 vé bằng `tickets.erase(it)`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Lời giải Ví dụ 2 (Concert Tickets chuẩn Themis)\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"TICKETS.INP\", \"r\", stdin);\n    freopen(\"TICKETS.OUT\", \"w\", stdout);\n\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n\n    multiset<int> tickets;\n    for (int i = 0; i < n; ++i) {\n        int h;\n        cin >> h;\n        tickets.insert(h);\n    }\n\n    for (int i = 0; i < m; ++i) {\n        int t;\n        cin >> t;\n        auto it = tickets.upper_bound(t);\n        if (it == tickets.begin()) {\n            cout << -1 << '\\n';\n        } else {\n            --it;\n            cout << *it << '\\n';\n            tickets.erase(it); // Xóa đúng 1 vé theo iterator\n        }\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Cho `multiset<int> ms = {1, 5, 5, 5, 9};`. Sau khi chạy lệnh `ms.erase(5);`, kích thước `ms.size()` bằng bao nhiêu?",
+      "options": [
+        "A. 4",
+        "B. 2",
+        "C. 5",
+        "D. Báo lỗi biên dịch"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lệnh `ms.erase(val)` xóa toàn bộ các phần tử có giá trị bằng `val`. Cả 3 số 5 đều bị xóa, chỉ còn lại `{1, 9}` nên kích thước là 2."
+    },
+    {
+      "question": "Khi dùng `set<int> s` với $N = 10^5$ phần tử, tại sao `lower_bound(s.begin(), s.end(), x)` lại bị TLE còn `s.lower_bound(x)` thì AC?",
+      "options": [
+        "A. Vì `std::lower_bound` không hỗ trợ kiểu `int`",
+        "B. Vì iterator của `set` không truy cập ngẫu nhiên được, nên `std::lower_bound` phải duyệt tuyến tính O(N)",
+        "C. Vì `s.lower_bound(x)` chạy trong O(1)",
+        "D. Vì `std::lower_bound` làm thay đổi thứ tự các phần tử trong `set`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`set` là cây nhị phân nên iterator của nó là Bidirectional Iterator (chỉ đi từng bước `++`/`--`), không nhảy cóc được như mảng. Do đó `std::lower_bound` tốn O(N), còn hàm thành viên `s.lower_bound(x)` đi thẳng trên cây trong O(log N)."
+    },
+    {
+      "question": "Cho `map<int, int> mp;` đang rỗng. Sau khi chạy đoạn code `if (mp[10] == 0) cout << \"Khong co\";`, giá trị của `mp.size()` là bao nhiêu?",
+      "options": [
+        "A. 0",
+        "B. 1",
+        "C. 10",
+        "D. Lỗi Runtime Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Toán tử `mp[10]` sẽ tự động chèn khóa `10` với giá trị mặc định `0` vào `map` nếu nó chưa tồn tại. Do đó `mp.size()` tăng lên thành 1. Hãy dùng `mp.count(10)` để kiểm tra an toàn."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Distinct Numbers (set cơ bản)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1621"
+    },
+    {
+      "title": "Concert Tickets (multiset + upper_bound)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1091"
+    },
+    {
+      "title": "Sum of Two Values (map)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1640"
+    },
+    {
+      "title": "Đếm tần suất bằng Map",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/demtu"
+    }
+  ]
+}

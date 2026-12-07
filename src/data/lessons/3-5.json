@@ -1,0 +1,101 @@
+{
+  "id": "3-5",
+  "title": "Ứng dụng Đồ thị: Thành phần liên thông, Đồ thị hai phía, Chu trình & Topo Sort (Kahn/DFS)",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "Sắp xếp Tô-pô (Topo Sort) giống như thứ tự mặc quần áo buổi sáng: bạn bắt buộc phải đi tất trước khi đi giày, mặc áo trong trước khi khoác áo khoác. Nếu có một vòng tròn phụ thuộc vô lý kiểu 'phải đi giày mới được đi tất' thì đó chính là Chu trình — và lúc đó bạn không thể nào mặc đồ được!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTừ nền tảng DFS và BFS, ta giải quyết được 4 bài toán ứng dụng cực kỳ phổ biến trong đề thi HSG cấp Thành phố / Tỉnh:\n1. **Đếm Thành phần liên thông (Connected Components):** Đếm số nhóm đỉnh độc lập với nhau trên đồ thị vô hướng. Duyệt `u` từ `1` đến `N`, nếu `!visited[u]` thì tăng `cnt++` và chạy DFS/BFS đánh dấu cả thành phần.\n2. **Kiểm tra Đồ thị hai phía (Bipartite Graph):** Chia các đỉnh thành 2 nhóm (tô 2 màu `1` và `2`) sao cho không có 2 đỉnh nào cùng màu nối trực tiếp với nhau (ứng dụng chia đội, xếp lịch không xung đột).\n3. **Phát hiện Chu trình (Cycle Detection):** Kiểm tra xem đồ thị có vòng khép kín không.\n4. **Sắp xếp Tô-pô (Topological Sort):** Sắp xếp các đỉnh của **Đồ thị có hướng không chu trình (DAG)** thành một hàng ngang sao cho với mọi cạnh có hướng `u -> v`, đỉnh `u` luôn đứng trước `v` (ứng dụng: thứ tự học môn tiên quyết, QHĐ trên DAG).\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Kiểm tra Đồ thị hai phía (Tô 2 màu bằng BFS/DFS):**\nGán `color[start] = 1`. Khi xét cạnh `(u, v)`:\n- Nếu `color[v] == 0` (chưa tô): gán `color[v] = 3 - color[u]` (đổi màu 1 thành 2, 2 thành 1) rồi duyệt tiếp.\n- Nếu `color[v] == color[u]`: xung đột màu $\\rightarrow$ **KHÔNG phải đồ thị hai phía**!\n\n**b) Phát hiện Chu trình:**\n- **Đồ thị vô hướng:** Khi DFS từ `u` (có cha là `parent`) sang `v`: nếu `visited[v]` là `true` VÀ `v != parent` $\\rightarrow$ **Có chu trình**.\n- **Đồ thị có hướng (Dùng 3 trạng thái màu `state[u]`):**\n  - `0`: Chưa thăm.\n  - `1`: Đang thăm (đang nằm trên đường đi DFS hiện tại).\n  - `2`: Đã thăm xong hoàn toàn.\n  - Nếu từ `u` đi tới `v` mà `state[v] == 1` $\\rightarrow$ Gặp cạnh ngược (Back-edge) $\\rightarrow$ **Có chu trình**!\n\n**c) Sắp xếp Tô-pô bằng Thuật toán Kahn (BFS + Bậc vào `inDeg[]`):**\n1. Tính bậc vào `inDeg[v]` cho mọi đỉnh.\n2. Đẩy tất cả các đỉnh có `inDeg[u] == 0` vào `queue` (hoặc `priority_queue` Min-Heap nếu đề yêu cầu thứ tự từ điển nhỏ nhất).\n3. Lặp: lấy `u` ra, thêm vào `topoOrder`. Với mọi `v` kề `u`, giảm `inDeg[v]--`; nếu `inDeg[v] == 0` thì đẩy `v` vào `queue`.\n4. **Mẹo kiểm tra chu trình siêu gọn:** Sau khi chạy xong Kahn, nếu `topoOrder.size() < N` thì đồ thị **CHẮC CHẮN CÓ CHU TRÌNH**!\n- **Độ phức tạp:** Tất cả 4 thuật toán đều chạy trong **$O(V + E)$** thời gian và **$O(V + E)$** bộ nhớ.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy đồ thị không liên thông:** Rất nhiều học sinh chỉ gọi `bfs(1)` hoặc `dfs(1)` một lần duy nhất! Nếu đồ thị có nhiều thành phần liên thông (ví dụ đỉnh 1 cô lập, còn chu trình nằm ở thành phần đỉnh 5-6-7), bạn sẽ bị WA. **Quy tắc vàng:** Luôn bọc trong vòng `for (int i = 1; i <= n; i++) if (!visited[i]) ...`.\n2. **Bẫy dùng 2 trạng thái `visited` để tìm chu trình đồ thị CÓ HƯỚNG:** Trên đồ thị có hướng `1 -> 2`, `1 -> 3`, `2 -> 3`, đỉnh `3` được thăm 2 lần nhưng **KHÔNG có chu trình**. Bắt buộc phải dùng 3 trạng thái màu (`0, 1, 2`) hoặc thuật toán Kahn!\n3. **Bẫy quên đảo ngược kết quả khi Topo Sort bằng DFS:** Khi dùng DFS để sắp xếp Tô-pô, ta đẩy `u` vào `topo` ở **cuối hàm DFS** (lúc thoát khỏi `u`), sau đó bắt buộc phải gọi `reverse(topo.begin(), topo.end());` mới ra đúng thứ tự Tô-pô.",
+  "mermaidCode": "mindmap\n  root((Ứng dụng Đồ thị))\n    Liên thông\n      Duyệt for i từ 1 đến N\n      Đếm số lần gọi DFS BFS\n    Đồ thị hai phía\n      Tô 2 màu 1 và 2\n      Cùng màu kề nhau là Sai\n    Phát hiện Chu trình\n      Vô hướng: v đã thăm và v khác parent\n      Có hướng: 3 màu 0 1 2 gặp màu 1\n    Topo Sort\n      Thuật toán Kahn dùng inDeg và Queue\n      Nếu số đỉnh lấy ra nhỏ hơn N là có chu trình",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> adj[MAXN];\nint inDeg[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Minh họa Thuật toán Kahn (Topo Sort + Phát hiện chu trình)\n    int n = 4;\n    vector<pair<int, int>> edges = {{1, 2}, {1, 3}, {2, 4}, {3, 4}};\n    for (auto [u, v] : edges) {\n        adj[u].push_back(v);\n        inDeg[v]++; // Tăng bậc vào của đỉnh v\n    }\n\n    queue<int> q;\n    for (int i = 1; i <= n; i++) {\n        if (inDeg[i] == 0) q.push(i); // Đỉnh không có điều kiện tiên quyết\n    }\n\n    vector<int> topo;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        topo.push_back(u);\n        for (int v : adj[u]) {\n            inDeg[v]--; // Xóa cạnh u -> v\n            if (inDeg[v] == 0) q.push(v);\n        }\n    }\n\n    if ((int)topo.size() < n) cout << \"Co chu trinh!\\n\";\n    else {\n        cout << \"Thu tu Topo: \";\n        for (int x : topo) cout << x << ' ';\n        cout << '\\n';\n    }\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo inDeg",
+        "variables": "inDeg = [0, 0, 1, 1, 2], q = [1]",
+        "note": "Chỉ có đỉnh 1 có bậc vào bằng 0 -> đẩy 1 vào queue."
+      },
+      {
+        "step": "Pop u = 1",
+        "variables": "topo = [1], inDeg[2]=0, inDeg[3]=0 -> q = [2, 3]",
+        "note": "Giảm bậc vào của 2 và 3 xuống 0, đẩy cả hai vào queue."
+      },
+      {
+        "step": "Pop u = 2",
+        "variables": "topo = [1, 2], inDeg[4] = 2 -> 1, q = [3]",
+        "note": "inDeg[4] vẫn bằng 1 > 0 nên chưa đẩy 4 vào queue."
+      },
+      {
+        "step": "Pop u = 3 & 4",
+        "variables": "topo = [1, 2, 3, 4], q rỗng",
+        "note": "Pop 3 làm inDeg[4]=0 -> đẩy 4 -> Pop 4. Đủ 4 đỉnh nên là DAG hợp lệ."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Tìm thứ tự Topo bằng cách mỗi bước duyệt cả N đỉnh tìm đỉnh chưa chọn có inDeg == 0\n// Độ phức tạp: O(V^2 + E) -> Bị TLE khi V = 10^5\nfor (int step = 1; step <= n; step++) {\n    int u = -1;\n    for (int i = 1; i <= n; i++)\n        if (!used[i] && inDeg[i] == 0) { u = i; break; }\n    // Xóa cạnh từ u...\n}",
+    "optimalCode": "// Thuật toán Kahn dùng Queue duy trì các đỉnh inDeg == 0\n// Độ phức tạp: O(V + E) -> Chạy mượt V = 2*10^5 trong 0.05s\nwhile (!q.empty()) {\n    int u = q.front(); q.pop();\n    topo.push_back(u);\n    for (int v : adj[u]) if (--inDeg[v] == 0) q.push(v);\n}",
+    "explanation": "Với $V = 10^5, E = 2 \\cdot 10^5$:\n- **Code trâu $O(V^2)$:** Tốn $10^{10}$ phép kiểm tra tìm đỉnh có `inDeg == 0` $\\rightarrow$ **TLE**.\n- **Thuật toán Kahn $O(V + E)$:** Mỗi đỉnh vào `queue` tối đa 1 lần, mỗi cạnh giảm `inDeg` đúng 1 lần $\\rightarrow$ tổng chỉ $3 \\cdot 10^5$ thao tác (AC)."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản - Chia 2 đội không xung đột):**\nCó $N$ học sinh ($N \\le 10^5$) và $M$ cặp ghét nhau ($M \\le 2 \\cdot 10^5$). Hãy chia $N$ học sinh thành 2 đội (`1` và `2`) sao cho không có 2 người ghét nhau nào ở cùng đội. Nếu không thể, in `IMPOSSIBLE`.\n\n---\n\n**Ví dụ 2 (Mức đề HSG thật - Topo Sort + QHĐ trên DAG, File `DAGPATH.INP` / `DAGPATH.OUT`):**\nCho đồ thị có hướng không chu trình (DAG) gồm $N$ đỉnh ($1 \\le N \\le 2 \\cdot 10^5$) và $M$ cạnh ($1 \\le M \\le 2 \\cdot 10^5$). Mỗi đỉnh $i$ có một điểm thưởng $a_i$ ($1 \\le a_i \\le 10^9$). Hãy tìm **tổng điểm thưởng lớn nhất** của một đường đi bất kỳ trên đồ thị.\n\n**Input (`DAGPATH.INP`):**\n```\n4 4\n10 20 30 40\n1 2\n1 3\n2 4\n3 4\n```\n**Output (`DAGPATH.OUT`):**\n```\n80\n```",
+    "analysis": "**Phân tích Ví dụ 1:**\nChính là bài toán kiểm tra Đồ thị hai phía: duyệt `i` từ `1` đến `N`, nếu `color[i] == 0` thì chạy BFS tô 2 màu. Nếu gặp 2 đỉnh kề nhau cùng màu thì in `IMPOSSIBLE`.\n\n**Phân tích Ví dụ 2 (Kết hợp Kahn Topo Sort & QHĐ trên DAG):**\n1. Gọi `dp[u]` là tổng điểm thưởng lớn nhất của đường đi kết thúc tại đỉnh `u`. Khởi tạo `dp[u] = a[u]`.\n2. Khi duyệt theo thứ tự Tô-pô (dùng thuật toán Kahn), mỗi khi lấy đỉnh `u` ra, mọi đỉnh đi vào `u` đã được tính xong `dp`. Ta đẩy giá trị sang đỉnh kề `v`: `dp[v] = max(dp[v], dp[u] + a[v])`.\n3. **Bẫy `long long`:** Đường đi có thể đi qua $2 \\cdot 10^5$ đỉnh, mỗi đỉnh $10^9$ điểm $\\rightarrow$ tổng đạt $2 \\cdot 10^{14}$, bắt buộc dùng `long long` cho `a[]` và `dp[]`.",
+    "solutionCode": "// === CODE LỜI GIẢI VÍ DỤ 2 (DAGPATH.INP / DAGPATH.OUT) ===\n#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nvector<int> adj[MAXN];\nint inDeg[MAXN];\nlong long a[MAXN], dp[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"DAGPATH.INP\", \"r\")) {\n        freopen(\"DAGPATH.INP\", \"r\", stdin);\n        freopen(\"DAGPATH.OUT\", \"w\", stdout);\n    }\n\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n        dp[i] = a[i]; // Đường đi cơ sở chỉ gồm chính đỉnh i\n    }\n    for (int i = 1; i <= m; i++) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        inDeg[v]++;\n    }\n\n    queue<int> q;\n    for (int i = 1; i <= n; i++) {\n        if (inDeg[i] == 0) q.push(i);\n    }\n\n    long long ans = 0;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        ans = max(ans, dp[u]);\n        for (int v : adj[u]) {\n            dp[v] = max(dp[v], dp[u] + a[v]);\n            if (--inDeg[v] == 0) q.push(v);\n        }\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Tại sao trên đồ thị CÓ HƯỚNG, việc chỉ dùng mảng `bool visited[u]` (2 trạng thái) để kiểm tra chu trình lại bị SAI?",
+      "options": [
+        "A. Vì đồ thị có hướng không thể dùng DFS",
+        "B. Vì một đỉnh có thể được thăm lại từ một nhánh khác đã kết thúc mà không tạo thành chu trình (ví dụ: 1->2, 1->3, 2->3)",
+        "C. Vì mảng `bool` tốn quá nhiều bộ nhớ",
+        "D. Vì đồ thị có hướng luôn có chu trình"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trong đồ thị có hướng, chỉ khi gặp một đỉnh đang ở trạng thái ĐANG THĂM (màu 1, nằm trên ngăn xếp đệ quy hiện tại) mới là chu trình. Nếu gặp đỉnh đã thăm xong (màu 2) thì đó chỉ là cạnh chéo/cạnh xuôi."
+    },
+    {
+      "question": "Sau khi chạy thuật toán Kahn (Topo Sort) trên đồ thị có hướng $N$ đỉnh, ta thu được danh sách `topo` có kích thước `topo.size() < N`. Điều này khẳng định điều gì?",
+      "options": [
+        "A. Đồ thị không liên thông",
+        "B. Đồ thị có ít nhất một chu trình có hướng",
+        "C. Đồ thị là đồ thị hai phía",
+        "D. Code bị lỗi thiếu bộ nhớ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Các đỉnh nằm trên chu trình luôn có bậc vào `inDeg >= 1` nên không bao giờ được đẩy vào `queue`, dẫn đến `topo.size() < N`."
+    },
+    {
+      "question": "Nếu đề bài yêu cầu tìm **thứ tự Tô-pô có thứ tự từ điển nhỏ nhất**, ta chỉ cần thay cấu trúc dữ liệu `queue<int>` trong thuật toán Kahn bằng cấu trúc nào?",
+      "options": [
+        "A. stack<int>",
+        "B. priority_queue<int> (Max-Heap)",
+        "C. priority_queue<int, vector<int>, greater<int>> (Min-Heap)",
+        "D. deque<int>"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dùng Min-Heap đảm bảo tại mỗi bước, trong số tất cả các đỉnh có `inDeg == 0` có thể chọn được, ta luôn chọn đỉnh có chỉ số nhỏ nhất."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Building Teams (Đồ thị hai phía)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1668"
+    },
+    {
+      "title": "Round Trip II (Phát hiện chu trình có hướng)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1678"
+    },
+    {
+      "title": "Course Schedule (Sắp xếp Tô-pô chuẩn)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1679"
+    },
+    {
+      "title": "Chuyên đề Topo Sort & Ứng dụng Đồ thị",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/24"
+    }
+  ]
+}

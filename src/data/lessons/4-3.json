@@ -1,0 +1,101 @@
+{
+  "id": "4-3",
+  "title": "Quy hoạch động trên Cây (Tree DP, Rerooting DP, Knapsack on Tree)",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Quy hoạch động trên cây giống như báo cáo doanh thu của một tập đoàn đa cấp: mỗi chi nhánh con tự tính kết quả tối ưu của riêng mình rồi báo cáo lên cấp trên (`Tree DP`). Còn `Rerooting DP` (Chuyển gốc) giống như việc bạn chỉ cần tính sẵn báo cáo khi trụ sở chính đặt ở Hà Nội, sau đó dùng phép cộng trừ nhẹ nhàng để biết ngay doanh thu nếu dời trụ sở chính sang bất kỳ tỉnh thành nào khác mà không phải tính lại từ đầu!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nVì cây không có chu trình, nếu chọn một đỉnh bất kỳ làm gốc (thường là đỉnh 1), cây sẽ tự phân chia thành các **cây con (subtree)** độc lập nhau. Đây là môi trường lý tưởng cho **Quy hoạch động (Dynamic Programming)**. Trong kỳ thi VOI, QHĐ trên cây gồm 3 kỹ thuật cốt lõi:\n1. **Tree DP cơ bản (Bottom-up theo DFS):** Tính trạng thái `dp[u][...]` cho cây con gốc $u$ dựa trên kết quả đã tính xong của các con trực tiếp `v` của `u`. Ví dụ kinh điển: *Tập độc lập lớn nhất trên cây* (chọn các đỉnh không kề nhau có tổng trọng số lớn nhất), *Đường kính cây có trọng số âm*.\n2. **Rerooting DP (QHĐ Chuyển gốc):** Dùng khi đề bài yêu cầu tính một đại lượng **cho MỌI đỉnh $u$ đóng vai trò làm gốc** (ví dụ: *Với mỗi đỉnh $u$ từ $1$ đến $N$, tính tổng khoảng cách từ $u$ đến tất cả $N-1$ đỉnh còn lại*). Thay vì chạy $N$ lần DFS tốn $O(N^2)$, ta chỉ cần đúng **2 lần DFS** trong $O(N)$!\n3. **Knapsack on Tree (Cái túi trên cây):** Chọn đúng $K$ đỉnh trong cây (thường kèm ràng buộc cha-con) để tối ưu tổng giá trị. Nếu cài ngây thơ sẽ tốn $O(N \\cdot K^2)$, nhưng nếu chặn vòng lặp theo **kích thước thực tế `sz[u]`** của từng cây con, độ phức tạp giảm thần kỳ xuống còn **$O(N \\cdot K)$**!\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Mô hình Tree DP cơ bản (Tập độc lập lớn nhất):**\n- `dp[u][0]`: Tổng lớn nhất trong cây con gốc $u$ nếu **KHÔNG chọn** $u$.\n- `dp[u][1]`: Tổng lớn nhất trong cây con gốc $u$ nếu **CÓ chọn** $u$.\n- Công thức chuyển trạng thái khi xét con $v$ của $u$:\n  - `dp[u][0] += max(dp[v][0], dp[v][1])` (vì không chọn $u$ nên $v$ chọn hay không đều được).\n  - `dp[u][1] += dp[v][0]` (vì đã chọn $u$ nên bắt buộc không được chọn $v$).\n- Độ phức tạp: $O(N)$ thời gian, $O(N)$ bộ nhớ.\n\n**b) Mô hình Rerooting DP (Tổng khoảng cách từ mỗi đỉnh đến mọi đỉnh khác):**\n- **DFS 1 (Gốc tại 1):** Tính `sz[u]` (số đỉnh trong cây con $u$) và `sub[u]` (tổng khoảng cách từ $u$ đến các đỉnh **trong cây con $u$**): `sub[u] += sub[v] + sz[v]`.\n- **DFS 2 (Chuyển gốc từ cha $u$ sang con $v$):** Đặt `ans[1] = sub[1]`. Khi dịch gốc từ $u$ xuống con $v$ qua cạnh $(u, v)$:\n  - Có `sz[v]` đỉnh (trong cây con $v$) tiến **gần hơn** 1 bước ($-sz[v]$).\n  - Có `N - sz[v]` đỉnh (ngoài cây con $v$) lùi **xa hơn** 1 bước ($+(N - sz[v])$).\n  - Công thức chuyển gốc $O(1)$: **`ans[v] = ans[u] - sz[v] + (N - sz[v])`**.\n- Độ phức tạp: $O(N)$ thời gian, $O(N)$ bộ nhớ.\n\n**c) Knapsack on Tree tối ưu $O(N \\cdot K)$:**\nKhi gộp con $v$ vào cha $u$, ta tạo mảng tạm `tmp` và chỉ cho $i$ chạy đến `min(K, sz[u])` và $j$ chạy đến `min(K - i, sz[v])`, sau đó mới tăng `sz[u] += sz[v]`. Theo định lý gộp cặp trên cây, mỗi cặp đỉnh $(x, y)$ chỉ gặp nhau đúng 1 lần tại $\\text{LCA}(x, y)$ nên tổng số phép tính không vượt quá $O(N \\cdot K)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Khởi tạo sai giá trị cơ sở của `dp[u]`:** Trong bài Tập độc lập, nhớ khởi tạo `dp[u][1] = w[u]` và `dp[u][0] = 0` TRƯỚC khi duyệt các con `v`. Trong bài Knapsack on Tree, nhớ dùng mảng tạm `tmp` (không cập nhật đè trực tiếp lên `dp[u]` khi đang duyệt `i` tăng dần, vì sẽ làm 1 con $v$ bị chọn nhiều lần!).\n- **Bẫy 2 — Bẫy `long long` trong Rerooting DP:** Tổng khoảng cách từ 1 đỉnh trên cây đường thẳng dài $N = 2 \\cdot 10^5$ là $\\frac{N(N-1)}{2} \\approx 2 \\cdot 10^{10}$, chắc chắn tràn `int`! Luôn dùng `long long` cho `sub[]` và `ans[]`.\n- **Bẫy 3 — Bẫy chia Modulo trong Rerooting DP (nếu có phép nhân):** Khi chuyển gốc mà công thức cần gộp tích (ví dụ tính tích các con `dp[v]`), nếu một con có `dp[v] == 0` thì **không được dùng phép chia nghịch đảo modulo** để loại `v` ra! Thay vào đó hãy dựng mảng **Prefix Product** và **Suffix Product** trên danh sách con của `u` để loại `v` trong $O(1)$ mà không cần phép chia.",
+  "mermaidCode": "mindmap\n  root((Quy hoạch động trên Cây))\n    Tree DP cơ bản\n      Tính Bottom-up theo DFS\n      Tập độc lập lớn nhất\n      Đường kính cây có cạnh âm\n    Rerooting DP Chuyển gốc\n      Chạy đúng 2 lần DFS O N\n      DFS 1 tính trong cây con\n      DFS 2 đẩy thông tin từ cha xuống con\n      Dùng Prefix Suffix tránh chia cho 0\n    Knapsack on Tree\n      Gộp mảng DP con vào cha\n      Chặn biên theo sz u để đạt O N K\n      Dùng mảng tạm tmp chống ghi đè",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nvector<int> adj[MAXN];\nlong long w[MAXN];      // Trọng số của mỗi đỉnh\nlong long dp[MAXN][2];  // dp[u][0]: không chọn u | dp[u][1]: có chọn u\n\n// Tree DP tìm Tập độc lập có tổng trọng số lớn nhất trong O(N)\nvoid dfs(int u, int p) {\n    dp[u][0] = 0;\n    dp[u][1] = w[u]; // Khởi tạo trước khi duyệt các con\n    for (int v : adj[u]) {\n        if (v == p) continue;\n        dfs(v, u); // Giải bài toán con ở nhánh v trước\n        dp[u][0] += max(dp[v][0], dp[v][1]); // Không chọn u -> v tùy ý\n        dp[u][1] += dp[v][0];                // Chọn u -> cấm chọn v\n    }\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Cây 4 đỉnh: 1-2, 1-3, 2-4 | trọng số: [10, 20, 5, 15]\n    long long vals[] = {0, 10, 20, 5, 15};\n    for (int i = 1; i <= 4; ++i) w[i] = vals[i];\n    vector<pair<int,int>> e = {{1,2},{1,3},{2,4}};\n    for (auto [u, v] : e) { adj[u].push_back(v); adj[v].push_back(u); }\n\n    dfs(1, 0);\n    cout << \"Tong tap doc lap lon nhat: \" << max(dp[1][0], dp[1][1]) << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Lá 4 (w=15)",
+        "variables": "dp[4][0] = 0, dp[4][1] = 15",
+        "note": "Đỉnh lá không có con, giữ nguyên giá trị khởi tạo."
+      },
+      {
+        "step": "Đỉnh 2 (w=20, con 4)",
+        "variables": "dp[2][0] = max(0, 15) = 15 | dp[2][1] = 20 + 0 = 20",
+        "note": "Nếu chọn 2 thì không được chọn 4 (tổng 20); không chọn 2 thì lấy 4 (15)."
+      },
+      {
+        "step": "Lá 3 (w=5)",
+        "variables": "dp[3][0] = 0, dp[3][1] = 5",
+        "note": "Đỉnh lá 3 có tổng 5 nếu chọn."
+      },
+      {
+        "step": "Gốc 1 (w=10, con 2, 3)",
+        "variables": "dp[1][0] = max(15,20) + max(0,5) = 25 | dp[1][1] = 10 + 15 + 0 = 25",
+        "note": "Đáp án max(25, 25) = 25 (chọn đỉnh {2, 3} hoặc {1, 4})."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Rerooting trâu: Với mỗi đỉnh u từ 1..N, chạy 1 lần DFS tính tổng khoảng cách\nfor (int root = 1; root <= n; ++root) {\n    long long totalDist = 0;\n    dfsDist(root, 0, 0, totalDist); // Tốn O(N)\n    cout << totalDist << ' ';\n}\n// Độ phức tạp: O(N^2). Với N = 2*10^5 => 4*10^10 phép tính (TLE)",
+    "optimalCode": "// Rerooting DP tối ưu: Chỉ chạy đúng 2 lần DFS -> O(N)\ndfs1(1, 0); // Tính sz[u] và sub[u]\nans[1] = sub[1];\ndfs2(1, 0); // Chuyển gốc: ans[v] = ans[u] - sz[v] + (n - sz[v])\n// Độ phức tạp: O(N). Với N = 2*10^5 => 4*10^5 phép tính (AC)",
+    "explanation": "Tính tổng khoảng cách từ mỗi đỉnh đến mọi đỉnh khác bằng cách DFS lại từ đầu cho từng đỉnh mất O(N^2) = 4 * 10^10 phép tính (chắc chắn TLE). Kỹ thuật Rerooting DP tái sử dụng kết quả của cha để suy ra con trong O(1), chỉ cần 2 lượt DFS tổng cộng ~4 * 10^5 phép tính."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho cây $N$ đỉnh ($N \\le 2 \\cdot 10^5$), chọn tập hợp các cạnh không chung đỉnh (cặp ghép - Tree Matching) có số lượng cạnh lớn nhất.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `TREESUM.INP` / `TREESUM.OUT`):** Cho cây gồm $N$ đỉnh ($1 \\le N \\le 2 \\cdot 10^5$). Với **mỗi đỉnh $u$** từ $1$ đến $N$, hãy tính tổng khoảng cách (số cạnh) từ $u$ đến tất cả $N - 1$ đỉnh còn lại trong cây.\n- **Input mẫu:**\n```\n5\n1 2\n1 3\n3 4\n3 5\n```\n- **Output mẫu:**\n```\n6 9 5 8 8\n```",
+    "analysis": "- **Ví dụ 1:** Tree DP với `dp[u][0]` là số cặp ghép tối đa khi $u$ chưa ghép với con nào, `dp[u][1]` khi $u$ ghép với đúng 1 con $v$: `dp[u][1] = max(dp[u][0] - max(dp[v][0], dp[v][1]) + dp[v][0] + 1)`.\n- **Ví dụ 2 (Rerooting DP):**\n  1. **DFS 1 (Gốc 1):** Tính kích thước cây con `sz[u]` và tổng khoảng cách từ $u$ tới mọi đỉnh trong cây con $u$ là `sub[u] = sum(sub[v] + sz[v])`.\n  2. **DFS 2 (Chuyển gốc):** Khi đã biết `ans[u]`, chuyển sang con $v$ bằng công thức `ans[v] = ans[u] - sz[v] + (n - sz[v])`.\n  3. **Bẫy `long long`:** Kết quả tối đa là $\\frac{N(N-1)}{2} \\approx 2 \\cdot 10^{10}$, bắt buộc dùng `long long` cho `sub[]` và `ans[]`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 200005;\nvector<int> adj[MAXN];\nlong long sz[MAXN], sub[MAXN], ans[MAXN];\nint n;\n\n// Lượt DFS 1: Tính sz[u] và tổng khoảng cách trong cây con gốc u\nvoid dfs1(int u, int p) {\n    sz[u] = 1;\n    sub[u] = 0;\n    for (int v : adj[u]) {\n        if (v == p) continue;\n        dfs1(v, u);\n        sz[u] += sz[v];\n        sub[u] += sub[v] + sz[v];\n    }\n}\n\n// Lượt DFS 2: Chuyển gốc từ u sang từng con v trong O(1)\nvoid dfs2(int u, int p) {\n    for (int v : adj[u]) {\n        if (v == p) continue;\n        ans[v] = ans[u] - sz[v] + (n - sz[v]);\n        dfs2(v, u);\n    }\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"TREESUM.INP\", \"r\")) {\n        freopen(\"TREESUM.INP\", \"r\", stdin);\n        freopen(\"TREESUM.OUT\", \"w\", stdout);\n    }\n\n    if (!(cin >> n)) return 0;\n    for (int i = 1; i < n; ++i) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    dfs1(1, 0);\n    ans[1] = sub[1];\n    dfs2(1, 0);\n\n    for (int i = 1; i <= n; ++i) {\n        cout << ans[i] << (i == n ? '\\n' : ' ');\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong thuật toán Rerooting DP tính tổng khoảng cách từ mỗi đỉnh đến các đỉnh còn lại, nếu cạnh nối $(u, v)$ có trọng số $w$ (thay vì $1$), công thức chuyển gốc từ $u$ sang $v$ là gì?",
+      "options": [
+        "A. `ans[v] = ans[u] - sz[v] + (n - sz[v])`",
+        "B. `ans[v] = ans[u] + w * (n - 2 * sz[v])`",
+        "C. `ans[v] = ans[u] - w * (n - 2 * sz[v])`",
+        "D. `ans[v] = ans[u] + w * n`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Có `sz[v]` đỉnh gần hơn một đoạn $w$ (`- w * sz[v]`) và `n - sz[v]` đỉnh xa hơn một đoạn $w$ (`+ w * (n - sz[v])`). Gộp lại ta được `ans[v] = ans[u] + w * (n - 2 * sz[v])`."
+    },
+    {
+      "question": "Trong Knapsack on Tree (Cái túi trên cây chọn $K$ đỉnh), điều kiện cốt lõi nào giúp giảm độ phức tạp từ $O(N \\cdot K^2)$ xuống còn $O(N \\cdot K)$?",
+      "options": [
+        "A. Dùng `unordered_map` thay vì mảng 2 chiều",
+        "B. Chặn vòng lặp biến trạng thái của cha đến `min(K, sz[u])` và của con đến `min(K - i, sz[v])` trước khi cộng `sz[u] += sz[v]`",
+        "C. Sắp xếp danh sách kề theo thứ tự tăng dần",
+        "D. Dùng đệ quy có nhớ Top-down"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khi chặn biên vòng lặp theo đúng kích thước thực tế `sz[u]` và `sz[v]`, mỗi cặp đỉnh bất kỳ trong cây chỉ được nhân gộp với nhau đúng 1 lần tại LCA của chúng, giúp tổng số phép tính giảm về $O(N \\cdot K)$."
+    },
+    {
+      "question": "Trong bài toán Rerooting DP có phép tính TÍCH các giá trị con `dp[v]` theo modulo $10^9+7$, tại sao KHÔNG NÊN tính phần ngoài nhánh $v$ bằng cách lấy `totalProd * inv(dp[v])`?",
+      "options": [
+        "A. Vì tính nghịch đảo modulo quá chậm",
+        "B. Vì `dp[v]` có thể chia hết cho $10^9+7$ (bằng 0 theo modulo), không tồn tại nghịch đảo modulo và làm hỏng kết quả",
+        "C. Vì phép nhân bị tràn số",
+        "D. Vì không dùng được trên cây"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu có đúng 1 nhánh con có `dp[v] % MOD == 0`, toàn bộ `totalProd` bằng 0 và không thể chia cho 0 để khôi phục tích các nhánh còn lại. Giải pháp chuẩn là dùng mảng tích tiền tố (Prefix Product) và hậu tố (Suffix Product) của các con."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Tree Matching (Tree DP cơ bản)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1130"
+    },
+    {
+      "title": "Tree Distances II (Rerooting DP kinh điển)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1133"
+    },
+    {
+      "title": "Tree Distances I (Rerooting DP tìm khoảng cách xa nhất)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1132"
+    },
+    {
+      "title": "Independent Set (Tree DP đếm cách tô màu)",
+      "platform": "VNOJ / AtCoder DP",
+      "url": "https://oj.vnoi.info/problem/atcoder_dp_p"
+    }
+  ]
+}

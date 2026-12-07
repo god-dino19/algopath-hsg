@@ -1,0 +1,106 @@
+{
+  "id": "1-1",
+  "title": "Mảng 1 chiều tĩnh toàn cục, chỉ số 1-based & Thao tác min/max, chèn/xóa, xoay mảng",
+  "stage": "Chặng 1: Cấp Trường",
+  "visualizerType": null,
+  "analogy": "Mảng 1 chiều giống như một dãy tủ gửi đồ ở siêu thị được đánh số thứ tự liên tiếp từ 1 đến N. Thay vì phải nhớ hàng trăm tên biến riêng lẻ, bạn chỉ cần nhớ tên dãy tủ (a) và số ngăn (i) là mở ra lấy đồ ngay lập tức trong tích tắc.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong lập trình thi đấu, khi cần lưu trữ hàng trăm nghìn đến hàng triệu con số cùng kiểu dữ liệu (ví dụ: điểm số của $N = 10^5$ học sinh, chiều cao của $N$ cái cây), ta không thể khai báo từng biến `a1, a2, ..., a100000`. **Mảng 1 chiều (1D Array)** là một vùng nhớ liên tiếp trên RAM giúp gom tất cả các phần tử đó dưới một cái tên chung.\n\nTại sao đội tuyển HSG luôn dùng **mảng tĩnh khai báo toàn cục (Global Static Array)** và **chỉ số 1-based** (bắt đầu từ `1` đến `n` thay vì `0` đến `n-1`)?\n- **Khai báo toàn cục (bên ngoài `int main()`):** Mảng được cấp phát trên vùng nhớ Heap/Data segment có dung lượng lớn (lên tới vài trăm MB), đồng thời mọi phần tử mặc định được khởi tạo sẵn bằng `0`. Nếu khai báo mảng lớn bên trong `main()`, mảng nằm trên Stack (thường chỉ rộng 1-8 MB) sẽ gây lỗi tràn bộ nhớ Stack (Stack Overflow / Runtime Error).\n- **Chỉ số 1-based (`a[1]..a[n]`):** Khớp hoàn toàn với công thức toán học trong đề thi HSG (đề luôn đánh số phần tử từ $1$ đến $N$). Đặc biệt, khi học lên Mảng cộng dồn (`P[i] = P[i-1] + a[i]`) hay Quy hoạch động, ô `a[0] = 0` đóng vai trò biên an toàn tự nhiên, giúp bạn không bao giờ phải viết `if (i > 0)` gây rối code và dễ sai biên.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Khai báo chuẩn phòng thi:**\n  ```cpp\n  const int MAXN = 1e6 + 5; // Luôn cộng dư 5-10 phần tử để chống tràn biên\n  long long a[MAXN];        // Mảng toàn cục, tự động gán toàn số 0\n  ```\n- **Truy cập phần tử:** `a[i]` có độ phức tạp thời gian là $O(1)$ vì máy tính tính trực tiếp địa chỉ ô nhớ bằng công thức: `Địa chỉ(a[i]) = Địa chỉ(a[0]) + i * sizeof(kiểu_dữ_liệu)`.\n- **Các thao tác kinh điển & Độ phức tạp:**\n  1. **Tìm Min / Max:** Duyệt qua toàn bộ mảng 1 lần, cập nhật biến `mn`, `mx`. Độ phức tạp: $O(N)$.\n  2. **Chèn phần tử `x` vào vị trí `pos`:** Phải dịch toàn bộ các phần tử từ `n` về `pos` sang phải 1 bước (`a[i+1] = a[i]`), rồi gán `a[pos] = x`, tăng `n++`. Độ phức tạp: $O(N)$.\n  3. **Xóa phần tử tại vị trí `pos`:** Dịch toàn bộ các phần tử từ `pos+1` đến `n` sang trái 1 bước (`a[i-1] = a[i]`), giảm `n--`. Độ phức tạp: $O(N)$.\n  4. **Xoay mảng sang trái/phải $K$ bước:** Cách tối ưu nhất là dùng thuật toán **3 lần đảo ngược (Reversal Algorithm)** hoặc dùng phép chia lấy dư `(i + k) % n` với độ phức tạp chỉ $O(N)$, thay vì xoay từng bước mất $O(N \\times K)$.\n- **Độ phức tạp bộ nhớ:** Một mảng `int` cỡ $10^6$ phần tử tốn khoảng $4 \\text{ MB}$ RAM; mảng `long long` cỡ $10^6$ phần tử tốn khoảng $8 \\text{ MB}$ RAM.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy khởi tạo `mx = 0` khi tìm Max:** Nếu mảng toàn số âm (ví dụ `{-5, -2, -9}`), khởi tạo `mx = 0` sẽ in ra đáp án sai là `0`! Quy tắc vàng: Luôn khởi tạo `mx = a[1]; mn = a[1];` hoặc `mx = -1e18; mn = 1e18;`.\n2. **Bẫy `MAXN` quá nhỏ hoặc quá lớn:** Đề cho $N \\le 10^5$ mà khai báo `a[100000]` khi dùng 1-based thì truy cập `a[100000]` là **vượt biên mảng** (vì mảng cỡ `100000` chỉ có chỉ số từ `0` đến `99999`). Luôn khai báo `const int MAXN = 1e5 + 5;`. Ngược lại, không khai báo `a[1000000000]` ($10^9$) vì sẽ bị **MLE (Memory Limit Exceeded)** ngay lập tức (tốn ~4GB RAM).\n3. **Bẫy xoay mảng với $K > N$:** Đề thi HSG rất hay cho $N = 10^5$ nhưng số bước xoay $K = 10^9$. Nếu không rút gọn `k %= n;` trước khi xoay, code sẽ bị TLE hoặc truy cập chỉ số âm/vượt biên.\n4. **Bẫy gán mảng cục bộ:** Nếu bắt buộc phải dùng mảng nhỏ trong hàm, luôn nhớ nó chứa **giá trị rác** (số ngẫu nhiên trên RAM), phải khởi tạo `int b[10] = {0};`.",
+  "mermaidCode": "mindmap\n  root((Mảng 1 chiều C++))\n    Khai báo chuẩn\n      Toàn cục ngoài main\n      Hằng số MAXN dư 5 ô\n      Tự khởi tạo bằng 0\n    Chỉ số 1-based\n      Duyệt từ 1 đến N\n      Khớp công thức Toán\n      Ô 0 làm biên an toàn\n    Thao tác cơ bản\n      Tìm Min Max khởi tạo a[1]\n      Chèn dịch phải từ cuối\n      Xóa dịch trái từ pos\n    Xoay mảng K bước\n      Rút gọn K chia dư N\n      Đảo 3 đoạn O N\n    Bẫy phòng thi\n      Tràn Stack nếu khai cục bộ\n      Lỗi vượt biên Out of Bounds\n      MLE nếu mảng vượt 10^7",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 1e5 + 5; // Khai báo dư 5 phần tử chống tràn biên\nint a[MAXN];              // Mảng toàn cục, mặc định toàn số 0\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 5;\n    // Gán thử mảng 1-based: a[1..5] = {10, 20, 30, 40, 50}\n    for (int i = 1; i <= n; i++) a[i] = i * 10;\n\n    // 1. Tìm Min, Max an toàn (khởi tạo bằng phần tử đầu tiên)\n    int mn = a[1], mx = a[1];\n    for (int i = 2; i <= n; i++) {\n        if (a[i] < mn) mn = a[i]; // Cập nhật nhỏ nhất\n        if (a[i] > mx) mx = a[i]; // Cập nhật lớn nhất\n    }\n\n    // 2. Xóa phần tử tại vị trí pos = 2 (xóa số 20)\n    int pos = 2;\n    for (int i = pos; i < n; i++) {\n        a[i] = a[i + 1]; // Đẩy các phần tử phía sau lên trước\n    }\n    n--; // Giảm kích thước mảng đi 1\n\n    // In mảng sau khi xóa: 10 30 40 50\n    for (int i = 1; i <= n; i++) cout << a[i] << \" \";\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo",
+        "variables": "n = 5, a = [_, 10, 20, 30, 40, 50]",
+        "note": "Mảng 1-based lưu từ chỉ số 1 đến 5, ô a[0] bỏ trống (bằng 0)."
+      },
+      {
+        "step": "Tìm Min/Max",
+        "variables": "mn = 10, mx = 50",
+        "note": "Khởi tạo mn = mx = a[1] = 10, duyệt i từ 2 đến 5 cập nhật mx lên 50."
+      },
+      {
+        "step": "Xóa pos=2 (i=2)",
+        "variables": "a[2] = a[3] = 30",
+        "note": "Ghi đè phần tử 30 lên vị trí 2. Mảng tạm: [_, 10, 30, 30, 40, 50]."
+      },
+      {
+        "step": "Xóa pos=2 (i=3,4)",
+        "variables": "a[3] = 40, a[4] = 50, n = 4",
+        "note": "Tiếp tục dịch trái các phần tử còn lại và giảm n từ 5 xuống 4."
+      },
+      {
+        "step": "Kết quả",
+        "variables": "Output: 10 30 40 50",
+        "note": "Chỉ in từ 1 đến n (n=4), phần tử rác ở a[5] không còn được xét tới."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code Trâu: Xoay mảng sang phải K bước bằng cách xoay từng bước 1\n// Độ phức tạp: O(N * K)\nfor (int step = 1; step <= k; step++) {\n    int last = a[n]; // Lưu phần tử cuối\n    for (int i = n; i >= 2; i--) {\n        a[i] = a[i - 1]; // Dịch toàn bộ sang phải 1 ô\n    }\n    a[1] = last; // Đưa phần tử cuối lên đầu\n}",
+    "optimalCode": "// Code Tối ưu: Rút gọn K và dùng 3 lần đảo ngược mảng\n// Độ phức tạp: O(N)\nk %= n; // Nếu xoay N lần thì mảng về như cũ\nif (k > 0) {\n    // Đảo toàn bộ mảng [1..n]\n    reverse(a + 1, a + n + 1);\n    // Đảo k phần tử đầu [1..k]\n    reverse(a + 1, a + k + 1);\n    // Đảo n - k phần tử sau [k+1..n]\n    reverse(a + k + 1, a + n + 1);\n}",
+    "explanation": "Với giới hạn đề thi HSG $N = 10^5$ và $K = 10^9$:\n- **Code Trâu:** Thực hiện $N \\times K = 10^5 \\times 10^9 = 10^{14}$ phép tính. Máy chấm Themis chỉ chạy tối đa ~$10^8$ phép tính/giây nên chắc chắn bị **TLE (Quá thời gian)**.\n- **Code Tối ưu:** Dùng `k %= n` để triệt tiêu các vòng xoay thừa, sau đó dùng 3 lệnh `reverse()` chỉ tốn tổng cộng $2N = 2 \\times 10^5$ phép hoán đổi, chạy trong **0.002 giây** (AC tuyệt đối)."
+  },
+  "sampleProblem": {
+    "statement": "### Ví dụ 1 (Cơ bản): Tìm vị trí phần tử lớn thứ hai\nCho mảng gồm $N$ số nguyên ($2 \\le N \\le 10^5$). Hãy tìm giá trị lớn nhất và giá trị lớn thứ hai (có thể bằng giá trị lớn nhất nếu xuất hiện nhiều lần).\n\n### Ví dụ 2 (Mức đề HSG thật - File `XOAYMANG.INP` / `XOAYMANG.OUT`):\nCho dãy $N$ số nguyên $a_1, a_2, \\dots, a_N$ ($1 \\le N \\le 2 \\cdot 10^5$, $|a_i| \\le 10^{18}$) và số nguyên $K$ ($0 \\le K \\le 10^{18}$). Hãy xoay dãy sang **phải** đúng $K$ lần, sau đó in ra tổng của $M$ phần tử đầu tiên sau khi xoay ($1 \\le M \\le N$).\n- **Input (`XOAYMANG.INP`):** Dòng 1 chứa $N, K, M$. Dòng 2 chứa $N$ số nguyên $a_i$.\n- **Output (`XOAYMANG.OUT`):** Một số nguyên duy nhất là tổng cần tìm (chú ý tổng có thể vượt `int`, thậm chí cần kiểm tra giới hạn `long long`).\n- **Ví dụ:** Input `5 2 3` và `1 2 3 4 5` $\\rightarrow$ Sau xoay phải 2 bước thành `4 5 1 2 3` $\\rightarrow$ Tổng 3 số đầu: `4 + 5 + 1 = 10`.",
+    "analysis": "- **Phân tích Ví dụ 2:**\n  1. Vì $K \\le 10^{18}$ nên bắt buộc khai báo `long long k;` và rút gọn `k %= n;`.\n  2. Giá trị $|a_i|$ có thể lớn và tổng của $M$ phần tử dễ vượt $2 \\cdot 10^9$ (giới hạn `int`), nên mảng `a[]` và biến `sum` đều phải dùng kiểu `long long`.\n  3. Dùng mảng tĩnh toàn cục `long long a[200005];` với chỉ số 1-based.\n  4. Áp dụng kỹ thuật 3 lần `reverse` để xoay phải $K$ bước trong $O(N)$, sau đó cộng dồn `a[1]` đến `a[m]`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 2e5 + 5;\nlong long a[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Đọc ghi file chuẩn Themis\n    if (fopen(\"XOAYMANG.INP\", \"r\")) {\n        freopen(\"XOAYMANG.INP\", \"r\", stdin);\n        freopen(\"XOAYMANG.OUT\", \"w\", stdout);\n    }\n\n    int n, m;\n    long long k;\n    cin >> n >> k >> m;\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n    }\n\n    // Rút gọn K để tránh xoay thừa\n    k %= n;\n    if (k > 0) {\n        reverse(a + 1, a + n + 1);\n        reverse(a + 1, a + k + 1);\n        reverse(a + k + 1, a + n + 1);\n    }\n\n    // Tính tổng M phần tử đầu tiên\n    long long sum = 0;\n    for (int i = 1; i <= m; i++) {\n        sum += a[i];\n    }\n\n    cout << sum << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Đoạn code sau khai báo bên trong `int main()`: `int a[2000000];` sẽ có nguy cơ bị lỗi gì cao nhất trên máy chấm Themis?",
+      "options": [
+        "A. TLE (Quá thời gian)",
+        "B. Runtime Error (Tràn bộ nhớ Stack - Stack Overflow)",
+        "C. Compile Error (Lỗi cú pháp)",
+        "D. Không có lỗi gì, chạy bình thường"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mảng `int a[2000000]` tốn khoảng 8MB. Khai báo cục bộ trong `main()` sẽ đẩy mảng vào vùng nhớ Stack (thường bị giới hạn 1MB - 8MB trên Windows/Themis), gây sập chương trình (Runtime Error). Cách sửa: Đưa mảng ra khai báo toàn cục bên ngoài `main()`."
+    },
+    {
+      "question": "Cho mảng toàn số âm `a[1..3] = {-10, -5, -20}`. Học sinh viết: `int mx = 0; for (int i = 1; i <= 3; i++) if (a[i] > mx) mx = a[i]; cout << mx;`. Kết quả in ra là gì?",
+      "options": [
+        "A. -5",
+        "B. -20",
+        "C. 0",
+        "D. -10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vì mọi phần tử trong mảng đều nhỏ hơn 0 nên điều kiện `a[i] > mx` không bao giờ đúng. Chương trình in ra `0` (sai hoàn toàn). Luôn khởi tạo `mx = a[1];`."
+    },
+    {
+      "question": "Đề bài cho $N \\le 10^5$, học sinh dùng chỉ số 1-based (`1..n`) và khai báo toàn cục `int a[100000];`. Khi test có $N = 100000$, điều gì xảy ra ở câu lệnh `cin >> a[100000];`?",
+      "options": [
+        "A. Tự động mở rộng mảng thêm 1 ô",
+        "B. Truy cập vượt biên mảng (Out of Bounds), gây WA hoặc Runtime Error",
+        "C. Máy tính bỏ qua số cuối cùng",
+        "D. Báo lỗi Compile Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mảng `a[100000]` chỉ có các chỉ số hợp lệ từ `0` đến `99999`. Truy cập `a[100000]` là ghi đè lên vùng nhớ của biến khác nằm cạnh nó trên RAM. Luôn khai báo dư: `const int MAXN = 1e5 + 5;`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "VT01 - Tìm số lớn nhất trong mảng",
+      "platform": "Luyện Code (LCOJ)",
+      "url": "https://luyencode.net/problem/vt01"
+    },
+    {
+      "title": "Mảng 1 chiều cơ bản (Chuyên đề Array)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/5"
+    },
+    {
+      "title": "Increasing Array (Tăng dần mảng)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1094"
+    },
+    {
+      "title": "Missing Number (Tìm số còn thiếu)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1083"
+    }
+  ]
+}

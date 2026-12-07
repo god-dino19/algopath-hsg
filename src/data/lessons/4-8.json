@@ -1,0 +1,101 @@
+{
+  "id": "4-8",
+  "title": "Xâu nâng cao (Phần 1): Cây tiền tố Trie (Xâu & Nhị phân XOR), KMP & Z-function",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Cây Trie giống như mục lục từ điển theo từng chữ cái: tất cả các từ bắt đầu bằng 'CAT' đều đi chung một nhánh C -> A -> T trước khi rẽ nhánh. Còn KMP và Z-function giống như trí nhớ siêu phàm khi bạn dò tìm một từ khóa trong trang sách: hễ khớp sai ở giữa chừng, bạn biết ngay mình đã khớp được bao nhiêu phần đầu để nhảy cóc tới vị trí tiếp theo mà không bao giờ phải đọc lùi lại!",
+  "theory": "### 1. Bản chất & Khi nào dùng\nĐây là bộ ba cấu trúc dữ liệu và thuật toán xử lý xâu cốt lõi của mọi thí sinh thi VOI:\n1. **Cây tiền tố Trie (Prefix Tree):**\n   - **Trie Xâu:** Lưu tập hợp nhiều xâu ký tự, hỗ trợ thêm xâu, kiểm tra tồn tại, đếm số xâu có chung tiền tố trong $O(|S|)$.\n   - **Trie Nhị phân (Binary Trie):** Lưu biểu diễn nhị phân (30 hoặc 60 bit từ bit cao xuống bit thấp) của các số nguyên. Dùng để giải cực nhanh các bài toán **tìm cặp số có phép XOR lớn nhất / nhỏ nhất** hoặc đếm số cặp có $A_i \\oplus A_j \\le K$ trong $O(N \\log(\\max A))$.\n2. **Thuật toán KMP (Prefix Function `pi[]`):**\n   - `pi[i]` là độ dài lớn nhất của tiền tố thực sự của xâu `S[0..i]` mà cũng là hậu tố của `S[0..i]`.\n   - Dùng để tìm mọi vị trí xuất hiện của xâu mẫu $P$ trong văn bản $T$ trong $O(|T| + |P|)$, tìm chu kỳ ngắn nhất của xâu, và làm nền tảng cho **KMP Automaton**.\n3. **Hàm Z (Z-function `z[]`):**\n   - `z[i]` là độ dài tiền tố chung dài nhất (LCP) giữa toàn bộ xâu `S` và hậu tố bắt đầu từ vị trí `i` (`S[i..n-1]`).\n   - Công năng tương đương KMP nhưng tư duy trực quan hơn rất nhiều trong các bài toán so khớp tiền tố.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Binary Trie tìm `max(x ^ a[i])`:**\n- Mỗi nút trên cây có đúng 2 con `child[u][0]` và `child[u][1]`, kèm biến đếm `cnt[u]` (hỗ trợ cả thao tác xóa số!).\n- Khi chèn số `x`: duyệt bit `b` từ `30` về `0`, lấy `bit = (x >> b) & 1`, đi xuống nhánh `bit` (nếu chưa có thì tạo nút mới `++nodeCount`).\n- Khi truy vấn `maxXor(x)`: duyệt bit `b` từ `30` về `0`, ta **tham lam ưu tiên đi sang nhánh ngược lại `bit ^ 1`** (để kết quả XOR tại bit `b` bằng `1`). Nếu nhánh `bit ^ 1` tồn tại (và có `cnt > 0`), cộng `1 << b` vào đáp án và đi sang đó; ngược lại đành đi sang nhánh `bit`.\n\n**b) KMP (Hàm tiền tố `pi[]`):**\n```cpp\nfor (int i = 1; i < n; i++) {\n    int j = pi[i - 1];\n    while (j > 0 && s[i] != s[j]) j = pi[j - 1];\n    if (s[i] == s[j]) j++;\n    pi[i] = j;\n}\n```\n- **Độ phức tạp:** Dù có vòng `while`, giá trị `j` chỉ tăng tối đa $N$ lần nên tổng số lần giảm `j = pi[j - 1]` cũng không quá $N$ $\\implies$ **$O(N)$** thời gian, **$O(N)$** bộ nhớ.\n\n**c) Z-function (`z[]`):**\nDuy trì Z-box `[l, r]` là đoạn xa nhất bên phải đã biết khớp với tiền tố của `S`. Nếu `i <= r`, ta tận dụng ngay `z[i] = min(r - i + 1, z[i - l])`, sau đó mới so sánh mở rộng sang phải.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Tràn bộ nhớ (MLE) khi khai báo Trie Xâu:** Nếu tổng độ dài các xâu là $\\sum |S| = 10^6$ và bảng chữ cái có 26 ký tự, mảng `int child[1000005][26]` tốn $26 \\times 4 \\approx 104\\text{ MB}$ RAM (vẫn ổn với 256MB, nhưng nếu 52 ký tự hoa/thường sẽ tốn 208MB rất sát biên!). Đừng bao giờ dùng con trỏ `new Node()` cấp phát động vì vừa chậm vừa dễ MLE.\n- **Bẫy 2 — Thứ tự duyệt bit trong Binary Trie:** Bắt buộc duyệt từ **bit cao nhất xuống bit 0** (`for (int b = 30; b >= 0; b--)`) vì bit cao có giá trị lớn hơn tổng tất cả các bit thấp cộng lại ($2^k > 2^{k-1} + \\dots + 1$). Duyệt từ bit 0 lên là sai hoàn toàn!\n- **Bẫy 3 — Ký tự ngăn cách trong KMP / Z-function:** Khi ghép xâu mẫu $P$ và văn bản $T$ thành `P + '#' + T` để tìm $P$ trong $T$, phải đảm bảo ký tự `'#'` **không bao giờ xuất hiện** trong cả $P$ và $T$.",
+  "mermaidCode": "mindmap\n  root((Xâu Nâng cao Phần 1))\n    Cây Trie Xâu\n      Mảng tĩnh child u 26\n      Đếm tiền tố chung O S\n    Binary Trie XOR\n      Duyệt từ bit cao xuống 0\n      Tham lam chọn nhánh bit XOR 1\n      Hỗ trợ xóa bằng biến cnt\n    Thuật toán KMP\n      Mảng tiền tố pi trong O N\n      Tìm xâu mẫu P + # + T\n    Hàm Z-function\n      Duy trì Z-box l đến r\n      Tính LCP tiền tố trong O N",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Cài đặt KMP tìm mọi vị trí xuất hiện của P trong T trong O(|T| + |P|)\nvector<int> buildPi(const string &s) {\n    int n = s.size();\n    vector<int> pi(n, 0);\n    for (int i = 1; i < n; i++) {\n        int j = pi[i - 1]; // Độ dài tiền tố khớp ở vị trí trước\n        while (j > 0 && s[i] != s[j]) {\n            j = pi[j - 1]; // Nhảy lùi về tiền tố ngắn hơn\n        }\n        if (s[i] == s[j]) j++;\n        pi[i] = j;\n    }\n    return pi;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string T = \"ababcababa\", P = \"aba\";\n    string combined = P + \"#\" + T;\n    vector<int> pi = buildPi(combined);\n\n    int m = P.size();\n    cout << \"Cac vi tri xuat hien (0-based): \";\n    for (int i = m + 1; i < (int)combined.size(); i++) {\n        if (pi[i] == m) {\n            // Vị trí bắt đầu trong T là i - 2 * m\n            cout << i - 2 * m << \" \";\n        }\n    }\n    cout << '\\n'; // Output: 0 5 7\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Xây pi cho \"aba#\"",
+        "variables": "pi[0..3] = [0, 0, 1, 0]",
+        "note": "Tại i=2 ('a'), khớp với s[0]='a' nên pi[2]=1. Tại '#' thì pi[3]=0."
+      },
+      {
+        "step": "i = 4, 5, 6 (\"aba\")",
+        "variables": "pi[4]=1, pi[5]=2, pi[6]=3 == m",
+        "note": "Khớp trọn vẹn \"aba\" tại vị trí 6 - 6 = 0 trong T."
+      },
+      {
+        "step": "i = 7, 8 (\"bc\")",
+        "variables": "i=7 ('b'): j=pi[6]=3 -> lùi j=pi[2]=1 -> khớp 'b' -> pi[7]=2; i=8 ('c'): pi[8]=0",
+        "note": "KMP nhảy lùi cực nhanh mà không cần quay lại duyệt T."
+      },
+      {
+        "step": "i = 9..13 (\"ababa\")",
+        "variables": "pi[11]=3 (pos 5), pi[13]=3 (pos 7)",
+        "note": "Tìm thấy thêm 2 vị trí xuất hiện chồng lấn tại 5 và 7."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code trâu tìm cặp XOR lớn nhất: O(N^2) -> TLE khi N = 10^5\nint maxXor = 0;\nfor (int i = 1; i <= n; i++)\n    for (int j = i + 1; j <= n; j++)\n        maxXor = max(maxXor, a[i] ^ a[j]);",
+    "optimalCode": "// Code tối ưu: Binary Trie -> O(N * 30) chạy trong 0.05s\nint maxXor = 0;\nfor (int i = 1; i <= n; i++) {\n    if (i > 1) maxXor = max(maxXor, queryMaxXor(a[i]));\n    insertTrie(a[i]);\n}",
+    "explanation": "Với N = 10^5, duyệt mọi cặp (i, j) tốn N^2 / 2 = 5 * 10^9 phép tính (chắc chắn TLE). Dùng Binary Trie 30 bit chỉ tốn 10^5 * 30 = 3 * 10^6 phép tính, chạy mượt dưới 0.05 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (KMP cơ bản):** Cho văn bản $T$ và xâu mẫu $P$ ($|T|, |P| \\le 10^6$). Đếm số lần xuất hiện của $P$ trong $T$ (cho phép chồng lấn).\n\n**Ví dụ 2 (Mức đề VOI - Binary Trie XOR - File `MAXXOR.INP` / `MAXXOR.OUT`):** Cho mảng $A$ gồm $N$ số nguyên không âm ($N \\le 2 \\cdot 10^5, A_i < 2^{30}$). Tìm giá trị lớn nhất của phép XOR trên một **đoạn con liên tiếp** $[l, r]$ bất kỳ: $A_l \\oplus A_{l+1} \\oplus \\dots \\oplus A_r$.\n- **Input mẫu:**\n```\n4\n5 1 5 9\n```\n- **Output mẫu:**\n```\n13\n```",
+    "analysis": "- **Ví dụ 1:** Ghép `P + '#' + T` rồi chạy KMP như phần Code mẫu.\n- **Ví dụ 2:**\n  1. Dùng mảng cộng dồn XOR (Prefix XOR): `P[0] = 0`, `P[i] = P[i - 1] ^ A[i]`. Khi đó XOR của đoạn $[l, r]$ chính là **`P[r] ^ P[l - 1]`**!\n  2. Bài toán quy về tìm 2 phần tử `P[r]` và `P[l - 1]` sao cho `P[r] ^ P[l - 1]` lớn nhất.\n  3. Ta chèn `P[0] = 0` vào **Binary Trie** trước (rất quan trọng để xét cả các đoạn bắt đầu từ vị trí 1!). Sau đó duyệt $i$ từ $1$ đến $N$: truy vấn `queryMaxXor(P[i])` rồi chèn `P[i]` vào Trie.\n  4. **Bẫy bộ nhớ:** $N = 2 \\cdot 10^5$ số, mỗi số 30 bit $\\implies$ tối đa $2 \\cdot 10^5 \\times 30 = 6 \\cdot 10^6$ nút. Mảng `int child[6000005][2]` tốn $6 \\cdot 10^6 \\times 8 \\approx 48\\text{ MB}$ RAM (rất an toàn).",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXNODE = 6000005;\nint child[MAXNODE][2];\nint nodeCount = 0;\n\nvoid insertTrie(int x) {\n    int u = 0;\n    for (int b = 29; b >= 0; b--) {\n        int bit = (x >> b) & 1;\n        if (!child[u][bit]) child[u][bit] = ++nodeCount;\n        u = child[u][bit];\n    }\n}\n\nint queryMaxXor(int x) {\n    int u = 0, res = 0;\n    for (int b = 29; b >= 0; b--) {\n        int bit = (x >> b) & 1;\n        if (child[u][bit ^ 1]) { // Ưu tiên đi sang nhánh bit đối để được 1\n            res |= (1 << b);\n            u = child[u][bit ^ 1];\n        } else {\n            u = child[u][bit];\n        }\n    }\n    return res;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"MAXXOR.INP\", \"r\")) {\n        freopen(\"MAXXOR.INP\", \"r\", stdin);\n        freopen(\"MAXXOR.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    cin >> n;\n    insertTrie(0); // Chèn P[0] = 0 để tính các đoạn con bắt đầu từ 1\n\n    int prefXor = 0, ans = 0;\n    for (int i = 1; i <= n; i++) {\n        int x; cin >> x;\n        prefXor ^= x;\n        ans = max(ans, queryMaxXor(prefXor));\n        insertTrie(prefXor);\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong bài toán tìm đoạn con liên tiếp có XOR lớn nhất bằng Prefix XOR + Binary Trie, nếu bạn **quên** chèn giá trị `0` (`P[0] = 0`) vào Trie trước vòng lặp thì sẽ gặp lỗi gì?",
+      "options": [
+        "A. Bị lỗi Runtime Error",
+        "B. Bỏ sót tất cả các đoạn con bắt đầu từ chỉ số 1 (dạng [1..r])",
+        "C. Bị TLE",
+        "D. Không ảnh hưởng gì"
+      ],
+      "correctIndex": 1,
+      "explanation": "XOR của đoạn `[1..r]` là `P[r] ^ P[0] = P[r] ^ 0`. Nếu không chèn `0` vào Trie trước, chương trình chỉ ghép được các cặp `P[r] ^ P[l-1]` với `l >= 2`, dẫn đến WA."
+    },
+    {
+      "question": "Cho xâu `S = \"ababa\"` (độ dài 5). Mảng hàm tiền tố `pi[]` của KMP cho xâu này là gì?",
+      "options": [
+        "A. [0, 0, 1, 2, 3]",
+        "B. [0, 1, 2, 3, 4]",
+        "C. [0, 0, 1, 1, 2]",
+        "D. [5, 0, 3, 0, 1]"
+      ],
+      "correctIndex": 0,
+      "explanation": "`pi[0]=0`, `pi[1]=0`, `pi[2]=1` (\"a\"), `pi[3]=2` (\"ab\"), `pi[4]=3` (\"aba\"). Đáp án D là mảng Z-function, không phải KMP `pi[]`!"
+    },
+    {
+      "question": "Trong Binary Trie tìm cặp XOR lớn nhất cho các số lên tới $10^9$ (30 bit), kích thước tối đa của mảng `child[MAXNODE][2]` khi có $N = 10^5$ số là bao nhiêu?",
+      "options": [
+        "A. MAXNODE = 100,005",
+        "B. MAXNODE = 3,000,005 (khoảng N * 30)",
+        "C. MAXNODE = 10^9",
+        "D. MAXNODE = 60"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mỗi số thêm vào Trie có thể tạo ra tối đa 30 nút mới (mỗi bit 1 nút). Do đó với $N = 10^5$ số, cần khai báo `MAXNODE = 30 * N + 5 = 3,000,005` để tránh vượt biên mảng."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "String Matching (KMP / Z-function cơ bản)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1753"
+    },
+    {
+      "title": "Maximum Xor Subarray (Binary Trie kinh điển)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1655"
+    },
+    {
+      "title": "SUBSTR - Tìm xâu con bằng KMP",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/substr"
+    },
+    {
+      "title": "Chuyên đề Trie & KMP",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/48"
+    }
+  ]
+}

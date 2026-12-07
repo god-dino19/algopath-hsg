@@ -1,0 +1,96 @@
+{
+  "id": "1-3",
+  "title": "Mảng đánh dấu tần suất (Counting Array), đếm phân phối & Giới hạn bộ nhớ",
+  "stage": "Chặng 1: Cấp Trường",
+  "visualizerType": null,
+  "analogy": "Mảng đánh dấu tần suất giống như việc bầu lớp trưởng bằng cách đặt sẵn các thùng phiếu ghi tên từng ứng viên: cứ mỗi lá phiếu ghi tên ai, bạn bỏ ngay vào thùng của người đó (cnt[x]++). Cuối giờ chỉ cần nhìn số phiếu trong từng thùng là biết ngay ai thắng mà không phải ngồi đếm đi đếm lại từng cặp phiếu.",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Mảng đánh dấu tần suất (Counting Array / Frequency Array)** là kỹ thuật dùng **chính giá trị của phần tử `a[i]` làm chỉ số** của một mảng phụ `cnt[]`, trong đó `cnt[x]` lưu **số lần xuất hiện của giá trị `x`** trong dãy.\n\nĐây là kỹ thuật \"đánh đổi bộ nhớ lấy thời gian\" cực kỳ lợi hại ở Chặng 1 (Cấp Trường) và Chặng 2 (Cấp Cụm). Nó giúp hạ độ phức tạp từ $O(N^2)$ xuống $O(N)$ cho hàng loạt bài toán kinh điển:\n- Đếm số lần xuất hiện của từng phần tử, tìm phần tử xuất hiện nhiều nhất (Mode).\n- Đếm số lượng phần tử phân biệt trong mảng.\n- Đếm số cặp `(i, j)` có tổng bằng `S` (`a[i] + a[j] == S`) hoặc hiệu bằng `K`.\n- **Sắp xếp đếm phân phối (Counting Sort):** Sắp xếp mảng trong $O(N + \\text{MAX\\_VAL})$ mà không cần dùng `std::sort`.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Bước 1 (Khai báo toàn cục):** Chọn `MAXV` lớn hơn giá trị lớn nhất của `a[i]` trong đề bài.\n  ```cpp\n  const int MAXV = 1e6 + 5;\n  int cnt[MAXV]; // Toàn cục nên tự động bằng 0 hết\n  ```\n- **Bước 2 (Đếm tần suất):** Khi đọc mỗi phần tử `x`, chỉ cần tăng `cnt[x]++`.\n- **Bước 3 (Khai thác):**\n  - Muốn biết số `x` xuất hiện bao nhiêu lần? Lấy ngay `cnt[x]` trong $O(1)$!\n  - Muốn in ra dãy đã sắp xếp tăng dần (Counting Sort)? Duyệt `v` từ `0` đến `MAXV`, nếu `cnt[v] > 0` thì in ra số `v` đúng `cnt[v]` lần.\n- **Xử lý số âm bằng kỹ thuật Tịnh tiến (Offset):**\n  Nếu đề cho $|a_i| \\le 10^6$ (tức là $a_i \\in [-10^6, 10^6]$), ta không thể viết `cnt[-5]++`. Giải pháp: Cộng thêm hằng số `OFFSET = 1000000` vào mọi giá trị khi truy cập: `cnt[x + OFFSET]++`, và khai báo mảng cỡ `2 * OFFSET + 5`.\n- **Độ phức tạp:** Thời gian $O(N + V)$, Bộ nhớ $O(V)$ với $V$ là miền giá trị của dữ liệu.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy Giới hạn bộ nhớ (MLE) — Khi nào KHÔNG ĐƯỢC dùng mảng đánh dấu:**\n   Mảng `int` có kích thước tối đa an toàn khoảng $10^7$ phần tử (~40 MB RAM). Nếu đề bài cho $|a_i| \\le 10^9$ hoặc $10^{18}$, bạn **TUYỆT ĐỐI KHÔNG** được khai báo `int cnt[1000000005]` vì sẽ tốn ~4 GB RAM và bị **MLE / Compile Error** ngay lập tức! Lúc đó bắt buộc phải chuyển sang dùng `std::map` hoặc `std::sort` (sẽ học ở bài 1-7 và 2-3).\n2. **Bẫy nhiều bộ test (Multi-test) quên reset mảng `cnt[]`:**\n   Nếu đề có $T = 10^4$ bộ test, đừng dùng `memset(cnt, 0, sizeof(cnt))` trong vòng lặp `while (T--)` nếu `MAXV = 10^6` vì $T \\times \\text{MAXV} = 10^{10}$ sẽ gây **TLE**! Thay vào đó, cuối mỗi test chỉ cần duyệt lại đúng $N$ phần tử của test đó và gán `cnt[a[i]] = 0;` (tốn đúng $O(N)$).\n3. **Bẫy tràn số `long long` khi đếm cặp:**\n   Giả sử số `x` xuất hiện $k = 10^5$ lần. Số cặp `(i, j)` gồm 2 số `x` giống nhau là $\\frac{k(k-1)}{2} \\approx 5 \\cdot 10^9$, vượt quá giới hạn `int` ($2 \\cdot 10^9$). Luôn viết `1LL * cnt[x] * (cnt[x] - 1) / 2`.\n4. **Bẫy quên kiểm tra điều kiện biên khi tìm `S - a[i]`:**\n   Khi đếm cặp có tổng bằng `S`, giá trị `need = S - a[i]` có thể bị âm hoặc lớn hơn `MAXV`. Luôn kiểm tra `if (need >= 0 && need <= MAXV)` trước khi truy cập `cnt[need]`.",
+  "mermaidCode": "mindmap\n  root((Mảng đánh dấu cnt))\n    Ý tưởng cốt lõi\n      Dùng giá trị làm chỉ số\n      Đổi bộ nhớ lấy thời gian O N\n    Điều kiện áp dụng\n      Giá trị tối đa nhỏ hơn 10^7\n      Nếu 10^9 thì dùng sort hoặc map\n    Xử lý số âm\n      Kỹ thuật OFFSET\n      cnt của x cộng OFFSET\n    Ứng dụng kinh điển\n      Tìm tần suất lớn nhất\n      Sắp xếp Counting Sort\n      Đếm cặp tổng bằng S\n    Bẫy phòng thi\n      Quên reset trong Multi-test\n      Tràn int khi nhân cnt nhân cnt\n      Truy cập chỉ số âm need < 0",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXV = 1e6 + 5;\nint cnt[MAXV]; // Mảng đánh dấu toàn cục, mặc định toàn 0\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 6;\n    int a[7] = {0, 4, 2, 4, 1, 2, 4}; // Mảng 1-based\n    int maxVal = 0;\n\n    // Bước 1: Đếm tần suất từng phần tử\n    for (int i = 1; i <= n; i++) {\n        cnt[a[i]]++;\n        maxVal = max(maxVal, a[i]);\n    }\n\n    // Bước 2: Tìm giá trị xuất hiện nhiều nhất\n    int bestVal = 0, maxFreq = 0;\n    for (int v = 0; v <= maxVal; v++) {\n        if (cnt[v] > maxFreq) {\n            maxFreq = cnt[v];\n            bestVal = v;\n        }\n    }\n\n    cout << \"So xuat hien nhieu nhat: \" << bestVal << \" (\" << maxFreq << \" lan)\\n\";\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "i = 1 (a[1] = 4)",
+        "variables": "cnt[4] = 1, maxVal = 4",
+        "note": "Tăng số lần xuất hiện của 4 lên 1."
+      },
+      {
+        "step": "i = 2 (a[2] = 2)",
+        "variables": "cnt[2] = 1, cnt[4] = 1",
+        "note": "Tăng số lần xuất hiện của 2 lên 1."
+      },
+      {
+        "step": "i = 3,4,5,6",
+        "variables": "cnt[1]=1, cnt[2]=2, cnt[4]=3",
+        "note": "Hoàn tất đếm toàn bộ mảng trong đúng 1 vòng lặp O(N)."
+      },
+      {
+        "step": "Duyệt v = 0..4",
+        "variables": "bestVal = 4, maxFreq = 3",
+        "note": "So sánh cnt[v] lần lượt, chọn ra v = 4 có tần suất lớn nhất là 3."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code Trâu: Đếm số cặp (i, j) với i < j sao cho a[i] + a[j] == S\n// Độ phức tạp: O(N^2)\nlong long ans = 0;\nfor (int i = 1; i <= n; i++) {\n    for (int j = i + 1; j <= n; j++) {\n        if (a[i] + a[j] == S) ans++;\n    }\n}",
+    "optimalCode": "// Code Tối ưu: Vừa duyệt vừa đếm bằng mảng đánh dấu cnt[]\n// Độ phức tạp: O(N)\nlong long ans = 0;\nfor (int i = 1; i <= n; i++) {\n    int need = S - a[i]; // Giá trị cần ghép cặp với a[i]\n    if (need >= 0 && need <= MAXV) {\n        ans += cnt[need]; // Cộng số lượng số 'need' đã xuất hiện trước đó\n    }\n    cnt[a[i]]++; // Đánh dấu a[i] đã xuất hiện để ghép với các số sau\n}",
+    "explanation": "Với giới hạn $N = 10^5$ và $0 \\le a_i \\le 10^6$:\n- **Code Trâu:** Chạy 2 vòng lặp lồng nhau mất $\\frac{N(N-1)}{2} \\approx 5 \\cdot 10^9$ phép tính $\\rightarrow$ Chạy khoảng 50 giây, chắc chắn **TLE**.\n- **Code Tối ưu:** Mỗi phần tử `a[i]` chỉ tra cứu `cnt[S - a[i]]` trong $O(1)$ rồi cập nhật `cnt[a[i]]++`. Tổng cộng chỉ mất $10^5$ phép tính $\\rightarrow$ Chạy **0.005 giây** (AC) và tự động đảm bảo điều kiện `i < j` mà không bị đếm trùng!"
+  },
+  "sampleProblem": {
+    "statement": "### Ví dụ 1 (Cơ bản): Sắp xếp đếm phân phối\nCho mảng $N$ số nguyên không âm ($N \\le 10^6, 0 \\le a_i \\le 10^5$). Hãy in ra mảng theo thứ tự tăng dần.\n\n### Ví dụ 2 (Mức đề HSG thật - File `CAPSO.INP` / `CAPSO.OUT`):\nCho dãy $N$ số nguyên $a_1, a_2, \\dots, a_N$ ($1 \\le N \\le 2 \\cdot 10^5$, $-10^6 \\le a_i \\le 10^6$) và số nguyên $S$ ($|S| \\le 2 \\cdot 10^6$). Hãy đếm số lượng cặp chỉ số $(i, j)$ thỏa mãn $1 \\le i < j \\le N$ và $a_i + a_j = S$.\n- **Input (`CAPSO.INP`):** Dòng 1 chứa $N, S$. Dòng 2 chứa $N$ số nguyên $a_i$.\n- **Output (`CAPSO.OUT`):** Một số nguyên duy nhất là số cặp thỏa mãn.\n- **Ví dụ:** Input `5 0` và `-2 2 -2 0 2` $\\rightarrow$ Output: `4` (các cặp `(-2, 2)` ghép được $2 \\times 2 = 4$ cặp).",
+    "analysis": "- **Phân tích Ví dụ 2:**\n  1. Vì $a_i$ có thể âm xuống tới $-10^6$, ta dùng kỹ thuật tịnh tiến `OFFSET = 1000000`. Mọi giá trị `x` được lưu tại `cnt[x + OFFSET]`.\n  2. Kích thước mảng `cnt` cần chứa từ `-10^6` đến `10^6` $\\rightarrow$ khai báo `int cnt[2000005];` (~8 MB RAM, cực kỳ an toàn).\n  3. Khi xét `a[i]`, giá trị cần tìm là `need = S - a[i]`. Kiểm tra `if (need >= -1000000 && need <= 1000000)` rồi cộng `ans += cnt[need + OFFSET];`.\n  4. Số cặp tối đa có thể là $\\frac{N(N-1)}{2} \\approx 2 \\cdot 10^{10}$ $\\rightarrow$ Bẫy `long long` cho biến `ans`!",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int OFFSET = 1e6;\nconst int MAXV = 2e6 + 5;\nint cnt[MAXV];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"CAPSO.INP\", \"r\")) {\n        freopen(\"CAPSO.INP\", \"r\", stdin);\n        freopen(\"CAPSO.OUT\", \"w\", stdout);\n    }\n\n    int n, s;\n    cin >> n >> s;\n    long long ans = 0;\n\n    for (int i = 1; i <= n; i++) {\n        int x;\n        cin >> x;\n        int need = s - x;\n        // Kiểm tra giá trị cần tìm có nằm trong miền [-10^6, 10^6] không\n        if (need >= -OFFSET && need <= OFFSET) {\n            ans += cnt[need + OFFSET];\n        }\n        cnt[x + OFFSET]++;\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Đề bài cho $N = 10^5$ số nguyên với $1 \\le a_i \\le 10^9$. Có nên dùng mảng đánh dấu `int cnt[1000000005];` để đếm tần suất không?",
+      "options": [
+        "A. Nên dùng vì truy cập O(1) rất nhanh",
+        "B. Tuyệt đối không, vì mảng này tốn ~4 GB RAM sẽ bị MLE / Compile Error",
+        "C. Nên dùng nhưng đổi sang kiểu `short`",
+        "D. Chỉ dùng được nếu khai báo bên trong `main()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mảng đánh dấu chỉ dùng được khi miền giá trị tối đa $\\le 10^7$. Với $a_i \\le 10^9$, phải dùng `std::sort` hoặc `std::map`."
+    },
+    {
+      "question": "Trong bài toán có $T = 10^4$ bộ test, tổng $N$ qua các test $\\le 10^5$, giá trị $a_i \\le 10^6$. Học sinh dùng `memset(cnt, 0, sizeof(cnt));` ở đầu mỗi test. Chuyện gì sẽ xảy ra?",
+      "options": [
+        "A. Chạy rất nhanh và AC",
+        "B. Bị TLE vì $10^4 \\times 10^6 = 10^{10}$ phép gán 0",
+        "C. Bị MLE",
+        "D. Bị lỗi biên dịch"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lệnh `memset` xóa toàn bộ $10^6$ ô nhớ trong mỗi test. Lặp lại $10^4$ lần sẽ mất $10^{10}$ thao tác dẫn đến TLE. Cách sửa: Lưu lại mảng `a[]`, cuối mỗi test chạy `for (int i = 1; i <= n; i++) cnt[a[i]] = 0;`."
+    },
+    {
+      "question": "Nếu mảng `a[]` có $10^5$ số đều bằng `5`, học sinh viết `int ans = cnt[5] * (cnt[5] - 1) / 2;`. Tại sao kết quả in ra lại là một số âm kỳ lạ?",
+      "options": [
+        "A. Do chia cho 2 bị làm tròn sai",
+        "B. Do `cnt[5] * (cnt[5] - 1)` bị tràn kiểu `int` ($10^{10} > 2 \\cdot 10^9$)",
+        "C. Do mảng `cnt` chưa được khởi tạo",
+        "D. Do `cnt[5]` bằng 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hai biến `int` nhân với nhau sẽ tính trong kiểu `int` trước rồi mới gán. $10^5 \\times 99999 \\approx 10^{10}$ tràn kiểu `int` gây ra số âm. Phải ép kiểu: `long long ans = 1LL * cnt[5] * (cnt[5] - 1) / 2;`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Đếm tần suất xuất hiện (Mảng đánh dấu)",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/5"
+    },
+    {
+      "title": "Mang09 - Đếm số lần xuất hiện",
+      "platform": "Luyện Code (LCOJ)",
+      "url": "https://luyencode.net/problem/vt07"
+    },
+    {
+      "title": "Distinct Numbers (Đếm số phân biệt)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1621"
+    }
+  ]
+}

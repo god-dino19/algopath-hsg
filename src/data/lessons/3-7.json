@@ -1,0 +1,101 @@
+{
+  "id": "3-7",
+  "title": "Tập hợp rời nhau (DSU nén đường đi, gộp kích thước) & Cây khung nhỏ nhất (Kruskal/Prim)",
+  "stage": "Chặng 3: Cấp Thành phố / Tỉnh",
+  "visualizerType": null,
+  "analogy": "DSU giống như việc quản lý các câu lạc bộ trong trường: mỗi câu lạc bộ có một Chủ tịch (gốc). Khi hai câu lạc bộ sáp nhập, ta cho câu lạc bộ ít thành viên hơn đi theo Chủ tịch của câu lạc bộ đông hơn, và mọi thành viên đều lưu thẳng số điện thoại của Chủ tịch (nén đường đi) để hỏi xem hai bạn có cùng hội không chỉ trong nháy mắt.",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Tập hợp rời nhau (Disjoint Set Union - DSU)** là cấu trúc dữ liệu chuyên dùng để quản lý các tập hợp phần tử không giao nhau và hỗ trợ cực nhanh 2 thao tác:\n1. **Find(u):** Tìm đại diện (gốc) của tập hợp chứa phần tử $u$ (từ đó biết ngay $u$ và $v$ có nằm cùng một thành phần liên thông hay không).\n2. **Union(u, v):** Gộp tập hợp chứa $u$ và tập hợp chứa $v$ thành một tập hợp duy nhất.\n\n**Cây khung nhỏ nhất (Minimum Spanning Tree - MST):** Cho đồ thị vô hướng liên thông có trọng số gồm $N$ đỉnh và $M$ cạnh. Cần chọn ra đúng $N - 1$ cạnh sao cho cả $N$ đỉnh vẫn liên thông với nhau và **tổng trọng số các cạnh được chọn là nhỏ nhất**. Đây là bài toán kinh điển của đề thi HSG cấp Tỉnh/Thành phố (như xây dựng hệ thống đường sá, kéo dây điện tiết kiệm chi phí nhất). Có 2 thuật toán chính: **Kruskal** (sắp xếp cạnh kết hợp DSU — phổ biến nhất vì code cực ngắn và dễ mở rộng) và **Prim** (tương tự Dijkstra, dùng khi đồ thị cực dày $M \\approx N^2$).\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Cài đặt DSU tối ưu 2 kỹ thuật (đạt độ phức tạp gần như $O(1)$):**\nTa dùng mảng `par[u]` (cha của $u$) và `sz[u]` (kích thước tập hợp có gốc là $u$). Khởi tạo `par[i] = i`, `sz[i] = 1`.\n- **Nén đường đi (Path Compression):** Khi gọi `find(u)`, ta gán trực tiếp `par[u] = find(par[u])`. Nhờ đó cây bị ép phẳng lì, lần sau hỏi lại chỉ mất 1 bước nhảy.\n- **Gộp theo kích thước (Union by Size):** Khi gộp gốc `a` và gốc `b`, nếu `sz[a] < sz[b]` thì `swap(a, b)`, rồi gán `par[b] = a; sz[a] += sz[b];`. Luôn gắn cây nhỏ vào cây lớn giúp chiều cao cây không bao giờ vượt quá $\\log N$.\n- **Độ phức tạp DSU:** Thời gian trung bình cho mỗi thao tác là $O(\\alpha(N))$ với $\\alpha(N) \\le 4$ (hàm Ackermann ngược, coi như $O(1)$). Bộ nhớ $O(N)$.\n\n**Thuật toán Kruskal tìm Cây khung nhỏ nhất:**\n1. Sắp xếp toàn bộ $M$ cạnh theo **trọng số $w$ tăng dần**.\n2. Duyệt từng cạnh $(u, v, w)$: nếu `unite(u, v)` trả về `true` (tức $u, v$ chưa liên thông, nối cạnh này không tạo thành chu trình), ta chọn cạnh đó, cộng `w` vào `mstWeight` và tăng số cạnh đã chọn `edgesUsed++`.\n3. Dừng sớm khi `edgesUsed == N - 1`.\n- **Độ phức tạp Kruskal:** Thời gian $O(M \\log M)$ (chủ yếu do bước sắp xếp cạnh). Bộ nhớ $O(N + M)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Đồ thị KHÔNG liên thông:** Đề thi HSG rất hay gài test đồ thị bị tách làm nhiều mảnh. Sau khi chạy xong Kruskal, bắt buộc phải kiểm tra `if (edgesUsed < n - 1)` để in ra `IMPOSSIBLE` hoặc `-1` thay vì in nhầm tổng trọng số của một mảnh!\n- **Bẫy 2 — Quên khởi tạo DSU:** Nếu quên chạy vòng lặp `for (int i = 1; i <= n; i++) { par[i] = i; sz[i] = 1; }`, mọi `par[i]` đều bằng `0` dẫn đến hàm `find(u)` bị đệ quy vô tận hoặc trả về toàn `0`.\n- **Bẫy 3 — Tràn số `long long` ở tổng trọng số MST:** Với $N = 10^5$ đỉnh và trọng số cạnh $w_i \\le 10^9$, tổng trọng số cây khung có thể lên tới $10^5 \\times 10^9 = 10^{14}$, vượt xa kiểu `int`! Luôn khai báo `long long mstWeight = 0;`.\n- **Bẫy 4 — Quên kiểm tra `a == b` trong hàm `unite(u, v)`:** Nếu $u$ và $v$ đã cùng gốc (`a == b`) mà không `return false` ngay, lệnh `sz[a] += sz[b]` sẽ tự nhân đôi kích thước tập hợp lên sai hoàn toàn!",
+  "mermaidCode": "flowchart TD\n    A[Bài toán Cây khung nhỏ nhất MST] --> B[Thuật toán Kruskal]\n    B --> C[Sắp xếp M cạnh theo trọng số tăng dần]\n    C --> D[Duyệt từng cạnh u v w]\n    D --> E{DSU kiểm tra find u != find v}\n    E -->|Đúng - Không tạo chu trình| F[Gộp u v và cộng w vào đáp án]\n    E -->|Sai - Tạo chu trình| G[Bỏ qua cạnh này]\n    F --> H{Đủ N-1 cạnh chưa?}\n    G --> H\n    H -->|Chưa và còn cạnh| D\n    H -->|Xong| I[Kiểm tra đủ N-1 cạnh hay không liên thông]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nint par[MAXN], sz[MAXN];\n\nstruct Edge {\n    int u, v;\n    long long w;\n    bool operator<(const Edge &other) const {\n        return w < other.w; // Sắp xếp cạnh theo trọng số tăng dần\n    }\n};\n\n// Tìm gốc kết hợp Nén đường đi (Path Compression)\nint findRoot(int u) {\n    if (u == par[u]) return u;\n    return par[u] = findRoot(par[u]);\n}\n\n// Gộp 2 tập hợp theo kích thước (Union by Size)\nbool unite(int u, int v) {\n    int a = findRoot(u);\n    int b = findRoot(v);\n    if (a == b) return false; // Đã cùng thành phần liên thông\n    if (sz[a] < sz[b]) swap(a, b); // Luôn gộp cây nhỏ vào cây lớn\n    par[b] = a;\n    sz[a] += sz[b];\n    return true;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 4;\n    vector<Edge> edges = {{1, 2, 3}, {2, 3, 1}, {1, 3, 4}, {3, 4, 2}, {2, 4, 5}};\n    for (int i = 1; i <= n; i++) { par[i] = i; sz[i] = 1; }\n\n    sort(edges.begin(), edges.end());\n    long long mstWeight = 0;\n    int edgesUsed = 0;\n\n    for (auto &e : edges) {\n        if (unite(e.u, e.v)) {\n            mstWeight += e.w;\n            edgesUsed++;\n            if (edgesUsed == n - 1) break;\n        }\n    }\n\n    if (edgesUsed == n - 1) cout << \"MST = \" << mstWeight << '\\n';\n    else cout << \"IMPOSSIBLE\\n\";\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Sắp xếp cạnh",
+        "variables": "edges = [(2,3,1), (3,4,2), (1,2,3), (1,3,4), (2,4,5)]",
+        "note": "Khởi tạo par = [0,1,2,3,4], sz = [0,1,1,1,1], mstWeight = 0."
+      },
+      {
+        "step": "Xét cạnh (2, 3, 1)",
+        "variables": "unite(2,3) -> true | par[3]=2, sz[2]=2, mstWeight=1, edgesUsed=1",
+        "note": "2 và 3 khác gốc nên chọn cạnh này."
+      },
+      {
+        "step": "Xét cạnh (3, 4, 2)",
+        "variables": "unite(3,4) -> true | gốc(3)=2, par[4]=2, sz[2]=3, mstWeight=3, edgesUsed=2",
+        "note": "Gộp tập {4} nhỏ hơn vào tập {2, 3} có gốc là 2."
+      },
+      {
+        "step": "Xét cạnh (1, 2, 3)",
+        "variables": "unite(1,2) -> true | par[1]=2, sz[2]=4, mstWeight=6, edgesUsed=3",
+        "note": "Đã đủ N - 1 = 3 cạnh, dừng sớm vòng lặp. Kết quả MST = 6."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code trâu: Không dùng DSU, mỗi lần thêm cạnh lại chạy DFS/BFS kiểm tra u và v đã liên thông chưa\n// Độ phức tạp: O(M * (N + M))\nfor (auto &e : edges) {\n    if (!isConnectedDFS(e.u, e.v)) {\n        adj[e.u].push_back(e.v);\n        adj[e.v].push_back(e.u);\n        mstWeight += e.w;\n    }\n}",
+    "optimalCode": "// Code tối ưu: Dùng DSU nén đường đi + gộp kích thước\n// Độ phức tạp: O(M log M)\nfor (auto &e : edges) {\n    if (unite(e.u, e.v)) {\n        mstWeight += e.w;\n        if (++edgesUsed == n - 1) break;\n    }\n}",
+    "explanation": "Với giới hạn $N = 10^5, M = 2 \\cdot 10^5$:\n- **Code Trâu:** Mỗi cạnh chạy 1 lần DFS tốn $O(N)$ $\\rightarrow$ Tổng $M \\times N = 2 \\cdot 10^{10}$ phép tính $\\rightarrow$ Chắc chắn **TLE**.\n- **Code Tối ưu:** Sort $M$ cạnh mất $2 \\cdot 10^5 \\times 18 \\approx 3.6 \\cdot 10^6$ phép tính, các thao tác DSU tốn gần như $O(1)$ mỗi cạnh $\\rightarrow$ Chạy mượt trong **0.08 giây** (AC)."
+  },
+  "sampleProblem": {
+    "statement": "### Ví dụ 1 (Cơ bản): Kiểm tra liên thông động\nCho $N$ đỉnh ban đầu rời nhau và $Q$ truy vấn ($N, Q \\le 10^5$): loại `1 u v` nối đỉnh $u$ với $v$; loại `2 u v` hỏi $u$ và $v$ có liên thông không (`YES`/`NO`).\n\n### Ví dụ 2 (Mức đề HSG thật - File `ROADS.INP` / `ROADS.OUT`):\nCó $N$ thành phố ($1 \\le N \\le 10^5$) và $M$ tuyến đường tiềm năng ($1 \\le M \\le 2 \\cdot 10^5$). Tuyến đường thứ $i$ nối thành phố $u_i$ và $v_i$ với chi phí xây dựng $c_i$ ($1 \\le c_i \\le 10^9$). Hãy tìm chi phí nhỏ nhất để kết nối toàn bộ $N$ thành phố sao cho từ thành phố bất kỳ có thể đi tới mọi thành phố khác. Nếu không thể kết nối tất cả, in ra `IMPOSSIBLE`.\n- **Input (`ROADS.INP`):** Dòng 1 chứa $N, M$. $M$ dòng tiếp theo chứa $u_i, v_i, c_i$.\n- **Output (`ROADS.OUT`):** Một số nguyên duy nhất là chi phí nhỏ nhất, hoặc `IMPOSSIBLE`.",
+    "analysis": "- **Phân tích Ví dụ 2:**\n  1. Đây là bài toán tìm Cây khung nhỏ nhất (MST) chuẩn mực.\n  2. Dùng thuật toán Kruskal: lưu $M$ cạnh vào `vector<Edge>`, sắp xếp tăng dần theo `c`, dùng DSU (Path Compression + Union by Size) để chọn cạnh.\n  3. Chú ý bẫy `long long` cho tổng chi phí (có thể tới $10^{14}$) và kiểm tra `edgesUsed == n - 1` ở cuối (lưu ý trường hợp biên $N = 1$ thì cần 0 cạnh, chi phí 0).",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nint par[MAXN], sz[MAXN];\n\nstruct Edge {\n    int u, v;\n    long long w;\n    bool operator<(const Edge &other) const {\n        return w < other.w;\n    }\n};\n\nint findRoot(int u) {\n    return (u == par[u]) ? u : (par[u] = findRoot(par[u]));\n}\n\nbool unite(int u, int v) {\n    int a = findRoot(u), b = findRoot(v);\n    if (a == b) return false;\n    if (sz[a] < sz[b]) swap(a, b);\n    par[b] = a;\n    sz[a] += sz[b];\n    return true;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"ROADS.INP\", \"r\")) {\n        freopen(\"ROADS.INP\", \"r\", stdin);\n        freopen(\"ROADS.OUT\", \"w\", stdout);\n    }\n\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    vector<Edge> edges(m);\n    for (int i = 0; i < m; i++) {\n        cin >> edges[i].u >> edges[i].v >> edges[i].w;\n    }\n\n    for (int i = 1; i <= n; i++) { par[i] = i; sz[i] = 1; }\n    sort(edges.begin(), edges.end());\n\n    long long totalCost = 0;\n    int edgesUsed = 0;\n    for (auto &e : edges) {\n        if (unite(e.u, e.v)) {\n            totalCost += e.w;\n            edgesUsed++;\n            if (edgesUsed == n - 1) break;\n        }\n    }\n\n    if (edgesUsed == n - 1) cout << totalCost << '\\n';\n    else cout << \"IMPOSSIBLE\\n\";\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong hàm `unite(u, v)` của DSU, nếu bạn quên dòng `if (a == b) return false;` mà vẫn thực hiện `par[b] = a; sz[a] += sz[b];` thì chuyện gì sẽ xảy ra?",
+      "options": [
+        "A. Không sao cả, chỉ hơi chậm hơn",
+        "B. Mảng `sz[a]` bị nhân đôi sai lệch, đồng thời hàm trả về `true` làm thuật toán Kruskal cộng thừa cạnh tạo chu trình!",
+        "C. Bị lỗi biên dịch",
+        "D. Bị tràn bộ nhớ MLE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khi `a == b`, $u$ và $v$ đã nằm cùng tập hợp. Nếu không dừng lại ngay, `sz[a]` sẽ cộng thêm chính nó (gấp đôi lên), và Kruskal tưởng rằng vừa nối được 2 mảnh rời nhau nên cộng nhầm trọng số cạnh đó vào MST (WA)."
+    },
+    {
+      "question": "Độ phức tạp thời gian của thuật toán Kruskal trên đồ thị $N$ đỉnh, $M$ cạnh là bao nhiêu?",
+      "options": [
+        "A. O(N^2)",
+        "B. O(M log M)",
+        "C. O(N + M)",
+        "D. O(N * M)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bước tốn thời gian nhất của Kruskal là sắp xếp $M$ cạnh trong $O(M \\log M)$. Các thao tác DSU phía sau chỉ tốn $O(M \\cdot \\alpha(N)) \\approx O(M)$."
+    },
+    {
+      "question": "Khi chạy Kruskal xong cho đồ thị có $N = 5$ đỉnh, biến `edgesUsed` chỉ bằng `3`. Điều này chứng tỏ điều gì?",
+      "options": [
+        "A. Đồ thị có trọng số âm",
+        "B. Đồ thị có cạnh song song",
+        "C. Đồ thị không liên thông (có ít nhất 2 thành phần liên thông rời nhau)",
+        "D. Thuật toán bị sai"
+      ],
+      "correctIndex": 2,
+      "explanation": "Một cây khung trên $N$ đỉnh bắt buộc phải có đúng $N - 1 = 4$ cạnh. Nếu duyệt hết mọi cạnh mà chỉ chọn được 3 cạnh thì đồ thị ban đầu không liên thông."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Road Reparation (Kruskal chuẩn mực)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1675"
+    },
+    {
+      "title": "Road Construction (DSU theo dõi kích thước lớn nhất)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1676"
+    },
+    {
+      "title": "QBMST - Cây khung nhỏ nhất",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/qbmst"
+    },
+    {
+      "title": "Chuyên đề DSU & Cây khung nhỏ nhất",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/28"
+    }
+  ]
+}

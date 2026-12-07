@@ -1,0 +1,101 @@
+{
+  "id": "2-4",
+  "title": "Hàng đợi ưu tiên (priority_queue Max/Min-Heap), bài toán nối dây & Xóa lười (Lazy Deletion)",
+  "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
+  "visualizerType": null,
+  "analogy": "Hàng đợi ưu tiên giống như phòng cấp cứu bệnh viện: không phải ai đến trước được khám trước, mà người bệnh nặng nhất (ưu tiên cao nhất) luôn được đẩy lên đầu hàng để xử lý ngay lập tức. Còn kỹ thuật Xóa lười giống như việc bạn gạch tên một người trên danh sách hủy hẹn riêng, đến khi gọi loa tới tên họ thì mới bỏ qua.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong rất nhiều bài toán Tham lam (như nối dây, lập lịch, chọn phần tử tốt nhất) và Đồ thị (thuật toán Dijkstra, Prim), bạn liên tục cần thực hiện 3 thao tác:\n1. Thêm một phần tử mới vào tập hợp.\n2. Xem phần tử **lớn nhất** (hoặc **nhỏ nhất**) hiện tại.\n3. Xóa phần tử lớn nhất (hoặc nhỏ nhất) đó đi.\n\nDù `multiset` cũng làm được việc này, nhưng `priority_queue` (cài đặt bằng cấu trúc **Binary Heap** trên mảng liên tiếp) chạy **nhanh hơn gấp 3-5 lần** và tốn **ít bộ nhớ hơn rất nhiều** so với `multiset` (chỉ tốn 4-8 byte/phần tử).\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Max-Heap (mặc định — phần tử lớn nhất ở đỉnh `top()`):**\n  `priority_queue<int> pq;`\n- **Min-Heap (phần tử nhỏ nhất ở đỉnh `top()`):**\n  `priority_queue<int, vector<int>, greater<int>> pq;`\n  *(Lưu ý: nếu lưu `long long` thì phải đổi cả 3 chỗ thành `long long`)*.\n- **Các hàm cốt lõi:**\n  - `pq.push(x)`: Thêm phần tử — $O(\\log N)$.\n  - `pq.top()`: Xem phần tử ở đỉnh — $O(1)$.\n  - `pq.pop()`: Xóa phần tử ở đỉnh — $O(\\log N)$.\n  - `pq.empty()`, `pq.size()`: Kiểm tra rỗng và lấy kích thước — $O(1)$.\n\n**Bài toán Nối dây kinh điển:**\nCho $N$ sợi dây có độ dài $a_1, a_2, \\dots, a_N$. Chi phí nối 2 sợi dây dài $x$ và $y$ là $x + y$. Tìm tổng chi phí nhỏ nhất để nối thành 1 sợi dây duy nhất.\n- **Thuật toán:** Luôn chọn 2 sợi dây **ngắn nhất** hiện tại để nối, cộng tổng $x + y$ vào đáp án, rồi đẩy sợi dây mới dài $x + y$ trở lại **Min-Heap**. Lặp đến khi còn 1 sợi dây. Độ phức tạp $O(N \\log N)$.\n\n**Kỹ thuật Xóa lười (Lazy Deletion):**\n`priority_queue` không hỗ trợ xóa một phần tử bất kỳ nằm ở giữa. Để xóa phần tử `x` bất kỳ, ta dùng thêm một `priority_queue` thứ hai tên là `deleted` (cùng loại Max/Min-Heap) để lưu các phần tử cần xóa. Trước mỗi lần gọi `pq.top()`, ta lặp:\n`while (!deleted.empty() && pq.top() == deleted.top()) { pq.pop(); deleted.pop(); }`\nMỗi phần tử chỉ vào và ra khỏi mỗi heap tối đa 1 lần nên độ phức tạp vẫn là $O(\\log N)$!\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy gọi `top()` hoặc `pop()` khi Heap rỗng:** Khác với một số ngôn ngữ khác, C++ không báo lỗi rõ ràng mà gây sập chương trình ngay lập tức (RTE - Segmentation Fault). Luôn kiểm tra `if (!pq.empty())` trước khi lấy đỉnh.\n- **Bẫy tràn số `long long` trong bài toán Nối dây:** Với $N = 10^5$ và độ dài dây $a_i \\le 10^9$, tổng chi phí nối dây có thể lên tới $\\approx 10^{15}$, vượt xa `int`. Bắt buộc khai báo `priority_queue<long long, vector<long long>, greater<long long>>` và biến `long long ans = 0;`.\n- **Bẫy ngược dấu khi viết Comparator cho `struct`:** Trong `std::sort`, `return a.val < b.val` sắp xếp tăng dần. Nhưng trong `priority_queue`, Comparator lại **ngược lại**: `return a.val < b.val` tạo ra **Max-Heap** (vì nó ưu tiên đẩy phần tử lớn hơn lên đỉnh), còn muốn **Min-Heap** phải viết `return a.val > b.val`.",
+  "mermaidCode": "flowchart TD\n    A[Cần lấy Min hoặc Max liên tục] --> B[Dùng priority_queue]\n    B --> C[Max-Heap mặc định]\n    B --> D[Min-Heap dùng greater]\n    C --> E[push và pop tốn O log N]\n    D --> E\n    E --> F[\"Ứng dụng 1: Nối dây chọn 2 sợi ngắn nhất\"]\n    E --> G[\"Ứng dụng 2: Xóa lười dùng 2 Heap\"]\n    F --> H[Nhớ kiểm tra empty và dùng long long]\n    G --> H",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Min-Heap lưu long long để giải bài toán nối dây\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n    vector<long long> ropes = {4, 3, 2, 6};\n    for (long long x : ropes) pq.push(x);\n\n    long long totalCost = 0;\n    while (pq.size() > 1) {\n        long long first = pq.top(); pq.pop();  // Lấy sợi ngắn nhất\n        long long second = pq.top(); pq.pop(); // Lấy sợi ngắn nhì\n        long long cost = first + second;\n        totalCost += cost;                     // Cộng chi phí\n        pq.push(cost);                         // Đẩy sợi mới vào lại Heap\n    }\n\n    cout << \"Chi phi noi day nho nhat: \" << totalCost << '\\n'; // Output: 29\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo Min-Heap",
+        "variables": "pq = {2, 3, 4, 6}, totalCost = 0",
+        "note": "Đỉnh pq luôn là phần tử nhỏ nhất."
+      },
+      {
+        "step": "Bước nối 1",
+        "variables": "first=2, second=3 -> cost=5 | pq = {4, 5, 6}, totalCost = 5",
+        "note": "Nối 2 và 3 thành 5, đẩy 5 vào lại Heap."
+      },
+      {
+        "step": "Bước nối 2",
+        "variables": "first=4, second=5 -> cost=9 | pq = {6, 9}, totalCost = 14",
+        "note": "Nối 4 và 5 thành 9, đẩy 9 vào lại Heap."
+      },
+      {
+        "step": "Bước nối 3",
+        "variables": "first=6, second=9 -> cost=15 | pq = {15}, totalCost = 29",
+        "note": "Còn đúng 1 sợi dây, kết thúc vòng lặp. Đáp án là 29."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Mỗi lần nối dây lại sort toàn bộ mảng để lấy 2 sợi nhỏ nhất\nlong long totalCost = 0;\nwhile (a.size() > 1) {\n    sort(a.begin(), a.end());\n    long long cost = a[0] + a[1];\n    totalCost += cost;\n    a.erase(a.begin(), a.begin() + 2);\n    a.push_back(cost);\n}\n// Độ phức tạp: O(N^2 log N). Với N = 10^5 => ~1.6*10^11 phép tính (TLE)",
+    "optimalCode": "// Dùng Min-Heap lấy 2 sợi nhỏ nhất và đẩy lại trong O(log N)\npriority_queue<long long, vector<long long>, greater<long long>> pq(a.begin(), a.end());\nlong long totalCost = 0;\nwhile (pq.size() > 1) {\n    long long x = pq.top(); pq.pop();\n    long long y = pq.top(); pq.pop();\n    totalCost += x + y;\n    pq.push(x + y);\n}\n// Độ phức tạp: O(N log N). Với N = 10^5 => ~1.6*10^6 phép tính (AC)",
+    "explanation": "Code trâu sắp xếp lại toàn bộ mảng sau mỗi lần nối tốn O(N^2 log N), chắc chắn TLE ngay cả khi N = 5000. Dùng Min-Heap duy trì phần tử nhỏ nhất chỉ tốn O(log N) mỗi bước, giải quyết N = 2 * 10^5 trong chưa tới 0.05 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Cơ bản):** Cho $N$ sợi dây ($N \\le 2 \\cdot 10^5$, $a_i \\le 10^9$). Tính chi phí nhỏ nhất để nối tất cả thành 1 sợi dây.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `LAZYHEAP.INP` / `LAZYHEAP.OUT`):** Cho $Q$ truy vấn ($Q \\le 2 \\cdot 10^5$) trên một tập hợp ban đầu rỗng:\n- `1 x`: Thêm số nguyên $x$ ($|x| \\le 10^{12}$) vào tập hợp.\n- `2 x`: Xóa một phần tử có giá trị $x$ khỏi tập hợp (đảm bảo $x$ đang có trong tập).\n- `3`: In ra phần tử lớn nhất hiện tại trong tập hợp (hoặc `-1` nếu tập rỗng).\n- Input mẫu:\n```\n6\n1 10\n1 20\n3\n2 20\n3\n2 10\n```\n- Output mẫu:\n```\n20\n10\n```",
+    "analysis": "- **Ví dụ 1:** Dùng trực tiếp Min-Heap `long long` như phần Code minh họa.\n- **Ví dụ 2:** Dùng kỹ thuật **Xóa lười (Lazy Deletion)** với 2 Max-Heap: `pq` (chứa tất cả phần tử đã thêm) và `del` (chứa các phần tử đã bị yêu cầu xóa). Khi gặp truy vấn `1 x` thì `pq.push(x)`. Khi gặp `2 x` thì `del.push(x)`. Khi gặp `3`, ta dọn sạch đỉnh bằng vòng lặp `while (!del.empty() && pq.top() == del.top()) { pq.pop(); del.pop(); }`, sau đó nếu `pq.empty()` in `-1`, ngược lại in `pq.top()`. Độ phức tạp $O(Q \\log Q)$.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Lời giải Ví dụ 2 (Lazy Deletion trên priority_queue chuẩn Themis)\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    freopen(\"LAZYHEAP.INP\", \"r\", stdin);\n    freopen(\"LAZYHEAP.OUT\", \"w\", stdout);\n\n    int q;\n    if (!(cin >> q)) return 0;\n\n    priority_queue<long long> pq, del;\n    while (q--) {\n        int type;\n        cin >> type;\n        if (type == 1) {\n            long long x;\n            cin >> x;\n            pq.push(x);\n        } else if (type == 2) {\n            long long x;\n            cin >> x;\n            del.push(x);\n        } else {\n            // Dọn dẹp các phần tử đã bị đánh dấu xóa ở đỉnh Heap\n            while (!del.empty() && !pq.empty() && pq.top() == del.top()) {\n                pq.pop();\n                del.pop();\n            }\n            if (pq.empty()) cout << -1 << '\\n';\n            else cout << pq.top() << '\\n';\n        }\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Cú pháp nào dưới đây khai báo đúng một Min-Heap (phần tử nhỏ nhất ở đỉnh) lưu kiểu `long long` trong C++?",
+      "options": [
+        "A. `priority_queue<long long> pq;`",
+        "B. `priority_queue<long long, greater<long long>> pq;`",
+        "C. `priority_queue<long long, vector<long long>, greater<long long>> pq;`",
+        "D. `priority_queue<long long, vector<long long>, less<long long>> pq;`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`priority_queue` yêu cầu đủ 3 tham số template khi muốn đổi sang Min-Heap: kiểu dữ liệu, container lưu trữ (`vector<long long>`) và hàm so sánh (`greater<long long>`)."
+    },
+    {
+      "question": "Trong bài toán Nối dây với $N = 1$ (chỉ có sẵn 1 sợi dây dài 100), nếu bạn viết `while (!pq.empty())` rồi lấy 2 phần tử `pq.top(); pq.pop();` liên tiếp thì sẽ gặp lỗi gì?",
+      "options": [
+        "A. In ra 100 (Đúng)",
+        "B. In ra 0 (Đúng)",
+        "C. Lỗi Runtime Error (RTE) do gọi `top()`/`pop()` khi Heap đã rỗng",
+        "D. Vòng lặp vô tận (TLE)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Khi $N = 1$, sau khi lấy phần tử đầu tiên thì Heap đã rỗng. Gọi `pq.top()` lần thứ hai sẽ gây RTE. Điều kiện đúng luôn là `while (pq.size() > 1)`."
+    },
+    {
+      "question": "Tại sao kỹ thuật Xóa lười (Lazy Deletion) dùng 2 `priority_queue` vẫn giữ được độ phức tạp tổng thể là $O(Q \\log Q)$?",
+      "options": [
+        "A. Vì vòng lặp `while` dọn đỉnh chỉ chạy tối đa 1 lần",
+        "B. Vì mỗi phần tử được đẩy vào và rút ra khỏi mỗi Heap tối đa 1 lần trong suốt chương trình",
+        "C. Vì `del.pop()` chạy trong O(1)",
+        "D. Vì Heap tự động xóa các phần tử trùng nhau"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dù có vòng lặp `while` bên trong truy vấn loại 3, nhưng tổng số lần `pop()` của toàn bộ chương trình không bao giờ vượt quá tổng số lần `push()` (tối đa $Q$ lần), nên độ phức tạp trung bình mỗi truy vấn vẫn là $O(\\log Q)$."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Stick Divisions (Bài toán nối dây ngược)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1161"
+    },
+    {
+      "title": "Hàng đợi ưu tiên cơ bản",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/problem/167"
+    },
+    {
+      "title": "HEAP1 - Nối dây",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/heap1"
+    },
+    {
+      "title": "Nối dây chi phí nhỏ nhất",
+      "platform": "Luyện Code",
+      "url": "https://luyencode.net/problem/noiday"
+    }
+  ]
+}

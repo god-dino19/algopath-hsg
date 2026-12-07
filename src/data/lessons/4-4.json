@@ -1,0 +1,101 @@
+{
+  "id": "4-4",
+  "title": "Quy hoạch động nâng cao: Bitmask DP (TSP) & QHĐ trên đoạn (Interval DP)",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Bitmask DP giống như một dãy công tắc bóng đèn: thay vì ghi danh sách dài dòng 'đã thăm thành phố 1, 3, 4', bạn chỉ cần bật 3 công tắc tương ứng thành số nhị phân `1101` để gói gọn cả một tập hợp vào đúng một biến số nguyên! Còn Interval DP (QHĐ trên đoạn) giống như trò chơi ghép hình từ các mảnh nhỏ liền kề nhau, ghép dần từ đoạn dài 2, dài 3 cho tới khi hoàn thiện cả bức tranh.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nỞ cấp độ VOI, khi bảng QHĐ 1 chiều hay 2 chiều theo chỉ số không còn đủ để diễn tả trạng thái, ta nâng cấp lên hai vũ khí cực mạnh:\n- **Bitmask DP (QHĐ Trạng thái Bit):**\n  - **Dấu hiệu nhận biết:** Giới hạn một chiều rất nhỏ, thường là **$N \\le 20$** (hoặc $N \\le 15$ nếu có thêm vòng lặp). Khi $N \\le 20$, tổng số tập con chỉ là $2^{20} \\approx 10^6$, vừa đủ để dùng một số nguyên `mask` từ $0$ đến $2^N - 1$ làm chỉ số của mảng `dp[mask][...]`.\n  - **Ứng dụng kinh điển:** Bài toán Người du lịch (TSP - Traveling Salesman Problem), phân công công việc, lát gạch (Broken Profile DP).\n- **Interval DP (QHĐ trên đoạn `[L, R]`):**\n  - **Dấu hiệu nhận biết:** Giới hạn **$N \\le 500$**, đề bài yêu cầu gộp các phần tử liền kề, xóa đoạn con, nhân chuỗi ma trận, hoặc chèn ký tự làm xâu đối xứng.\n  - **Bản chất:** `dp[l][r]` là đáp án tối ưu cho đoạn con liên tiếp từ vị trí `l` đến vị trí `r`. Đoạn lớn `[l, r]` được tính bằng cách chia đôi tại một điểm cắt `k` ($l \\le k < r$) để gộp 2 đoạn nhỏ hơn `[l, k]` và `[k + 1, r]`.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Bitmask DP — Bài toán Người du lịch (TSP):**\nCho $N \\le 20$ thành phố và ma trận chi phí `c[u][v]`. Tìm hành trình ngắn nhất đi qua mỗi thành phố đúng 1 lần.\n- **Trạng thái:** `dp[mask][u]` là chi phí nhỏ nhất để thăm đúng tập các thành phố có bit 1 trong `mask`, và **đang dừng tại thành phố `u`** (lưu ý: bit `u` phải đang bật trong `mask`).\n- **Chuyển trạng thái (Push DP):** Từ trạng thái `(mask, u)`, duyệt thành phố tiếp theo `v` chưa được thăm (`!(mask & (1 << v))`):\n  `int nextMask = mask | (1 << v);`\n  `dp[nextMask][v] = min(dp[nextMask][v], dp[mask][u] + c[u][v]);`\n- **Độ phức tạp:** Thời gian $O(2^N \\cdot N^2)$, bộ nhớ $O(2^N \\cdot N)$.\n\n**b) Interval DP — Bài toán Gộp đống sỏi (Slimes):**\nCho $N \\le 400$ đống sỏi. Mỗi lần gộp 2 đống liền kề tốn chi phí bằng tổng số sỏi của 2 đống đó. Tìm tổng chi phí nhỏ nhất để gộp thành 1 đống.\n- **Trạng thái:** `dp[l][r]` là chi phí nhỏ nhất để gộp các đống từ `l` đến `r` thành 1 đống duy nhất.\n- **Thứ tự tính bắt buộc:** Phải duyệt theo **độ dài đoạn `len` tăng dần** từ `2` đến `N` (hoặc duyệt `l` giảm dần từ `N` về `1`, `r` tăng dần từ `l + 1` đến `N`) để đảm bảo mọi đoạn con ngắn hơn đã được tính trước!\n- **Công thức:** `dp[l][r] = min(dp[l][k] + dp[k + 1][r] + sum(l, r))` với mọi $l \\le k < r$.\n- **Độ phức tạp:** Thời gian $O(N^3)$, bộ nhớ $O(N^2)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Sai thứ tự vòng lặp trong Interval DP:** Nếu bạn viết `for (l = 1..n) for (r = l..n)` thì khi tính `dp[l][r]`, giá trị `dp[k+1][r]` (với $k + 1 > l$) **chưa hề được tính**, dẫn đến WA 100%! Bắt buộc lặp theo `len = 2..n` ở vòng ngoài cùng.\n- **Bẫy 2 — Thứ tự ưu tiên toán tử Bit trong Bitmask DP:** Toán tử `&`, `|` có độ ưu tiên **thấp hơn** `==`, `!=`. Luôn bọc ngoặc: `if ((mask & (1 << v)) == 0)` hoặc `if (!(mask >> v & 1))`.\n- **Bẫy 3 — Tràn bộ nhớ MLE ở Bitmask DP:** Với $N = 20$, mảng `long long dp[1 << 20][20]` có $2^{20} \\times 20 \\approx 2.1 \\cdot 10^7$ phần tử $\\times 8\\text{ bytes} \\approx 168\\text{ MB}$! Nếu đề chỉ cho **128 MB RAM** thì `long long` sẽ bị MLE (nên dùng `int` nếu đáp án $\\le 2 \\cdot 10^9$, hoặc chỉ đặt $N \\le 19$ cho `long long`). Ngoài ra, nhớ bỏ qua ngay các trạng thái không thể đạt tới (`if (dp[mask][u] == INF) continue;`) để tăng tốc độ chạy lên gấp 3-5 lần!",
+  "mermaidCode": "flowchart TD\n    A[Quy hoạch động nâng cao VOI] --> B{Quan sát giới hạn N}\n    B -->|N rất nhỏ tới 20| C[Bitmask DP]\n    B -->|N vừa khoảng 400 tới 500| D[Interval DP]\n    C --> C1[Dùng số nguyên mask đại diện tập con]\n    C1 --> C2[Trạng thái dp mask u với O 2^N N^2]\n    C2 --> C3[\"Bẫy: Ngoặc toán tử bit và RAM 168MB\"]\n    D --> D1[Trạng thái dp l r cho đoạn l đến r]\n    D1 --> D2[Chia tại điểm cắt k trong O N^3]\n    D2 --> D3[\"Bẫy: Bắt buộc lặp theo độ dài len tăng dần\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst long long INF = 1e18;\nlong long dp[405][405], pref[405], a[405];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Bài toán Gộp đống sỏi (Interval DP) với 4 đống: [10, 20, 30, 40]\n    int n = 4;\n    long long vals[] = {0, 10, 20, 30, 40};\n    for (int i = 1; i <= n; ++i) {\n        a[i] = vals[i];\n        pref[i] = pref[i - 1] + a[i]; // Mảng cộng dồn tính tổng đoạn O(1)\n        dp[i][i] = 0;                 // 1 đống không tốn chi phí gộp\n    }\n\n    // BẮT BUỘC duyệt theo độ dài đoạn len tăng dần từ 2 đến n\n    for (int len = 2; len <= n; ++len) {\n        for (int l = 1; l + len - 1 <= n; ++l) {\n            int r = l + len - 1;\n            dp[l][r] = INF;\n            long long sumLR = pref[r] - pref[l - 1];\n            for (int k = l; k < r; ++k) {\n                dp[l][r] = min(dp[l][r], dp[l][k] + dp[k + 1][r] + sumLR);\n            }\n        }\n    }\n\n    cout << \"Chi phi gop nho nhat: \" << dp[1][n] << '\\n'; // Output: 190\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "len = 1 (Khởi tạo)",
+        "variables": "dp[1][1]=0, dp[2][2]=0, dp[3][3]=0, dp[4][4]=0",
+        "note": "Đoạn gồm 1 đống không cần gộp nên chi phí bằng 0."
+      },
+      {
+        "step": "len = 2",
+        "variables": "dp[1][2]=30, dp[2][3]=50, dp[3][4]=70",
+        "note": "Chỉ có 1 cách cắt k=l: chi phí bằng tổng 2 đống liền kề."
+      },
+      {
+        "step": "len = 3",
+        "variables": "dp[1][3] = min(30+0, 0+50)+60 = 90 | dp[2][4] = min(50+0, 0+70)+90 = 140",
+        "note": "Đoạn [1..3] tối ưu khi gộp (10,20) trước rồi gộp với 30."
+      },
+      {
+        "step": "len = 4 (Đoạn [1..4])",
+        "variables": "k=1: 0+140+100=240 | k=2: 30+70+100=200 | k=3: 90+0+100=190",
+        "note": "Chọn k=3 đạt min = 190. Đáp án dp[1][4] = 190."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Bài toán TSP duyệt toàn bộ hoán vị bằng next_permutation: O(N! * N)\nvector<int> p(n); iota(p.begin(), p.end(), 0);\nlong long ans = INF;\ndo {\n    long long cost = 0;\n    for (int i = 0; i < n - 1; ++i) cost += c[p[i]][p[i+1]];\n    ans = min(ans, cost);\n} while (next_permutation(p.begin(), p.end()));\n// Với N = 18 => 18! = 6.4 * 10^15 phép tính (TLE tuyệt đối)",
+    "optimalCode": "// Bitmask DP cho bài toán TSP: O(2^N * N^2)\nfor (int mask = 1; mask < (1 << n); ++mask) {\n    for (int u = 0; u < n; ++u) {\n        if (dp[mask][u] == INF) continue;\n        for (int v = 0; v < n; ++v)\n            if (!(mask & (1 << v)))\n                dp[mask | (1 << v)][v] = min(dp[mask | (1 << v)][v], dp[mask][u] + c[u][v]);\n    }\n}\n// Với N = 18 => 2^18 * 18^2 ~ 8.4 * 10^7 phép tính (nhưng thực tế chia đôi nhờ mask bit) -> AC",
+    "explanation": "Với N = 18 thành phố, duyệt hoán vị tốn 18! ~ 6.4 * 10^15 phép tính (chạy mất hàng trăm năm). Bitmask DP gom toàn bộ các hoán vị đi qua cùng một tập đỉnh và kết thúc ở cùng đỉnh u về đúng 1 trạng thái `dp[mask][u]`, hạ độ phức tạp từ O(N!) xuống O(2^N * N^2), chạy mượt trong dưới 0.3 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Interval DP cơ bản):** Cho $N \\le 400$ đống sỏi có kích thước $a_i \\le 10^9$. Mỗi lần gộp 2 đống kề nhau tốn chi phí bằng tổng kích thước 2 đống. Tìm tổng chi phí nhỏ nhất để gộp thành 1 đống.\n\n**Ví dụ 2 (Đề HSG chuẩn Themis - File `TSP.INP` / `TSP.OUT`):** Có $N$ thành phố ($2 \\le N \\le 18$) đánh số từ $0$ đến $N-1$ và ma trận chi phí $C[u][v]$ ($0 \\le C[u][v] \\le 10^9$) đi từ $u$ đến $v$. Một người xuất phát từ **thành phố 0**, đi qua tất cả các thành phố còn lại mỗi nơi đúng 1 lần rồi **quay về thành phố 0**. Tìm tổng chi phí nhỏ nhất.\n- **Input mẫu:**\n```\n4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0\n```\n- **Output mẫu:**\n```\n80\n```",
+    "analysis": "- **Ví dụ 1:** Giải trực tiếp bằng Interval DP `dp[l][r]` như Code minh họa (chú ý tổng sỏi lên tới $400 \\times 10^9 = 4 \\cdot 10^{11}$ nên dùng `long long`).\n- **Ví dụ 2 (Bitmask DP - TSP):**\n  1. Khởi tạo toàn bộ bảng `dp[1 << n][n]` bằng `INF = 1e18`. Vì xuất phát từ thành phố `0`, đặt `dp[1][0] = 0` (mask `1` tức chỉ mới bật bit 0).\n  2. Duyệt `mask` từ `1` đến `(1 << n) - 1`. Với mỗi đỉnh `u` có `dp[mask][u] < INF`, thử đi tới các đỉnh `v` chưa thăm (`!(mask & (1 << v))`) để cập nhật `dp[mask | (1 << v)][v]`.\n  3. Cuối cùng, khi đã thăm hết tất cả thành phố (`fullMask = (1 << n) - 1`), cộng thêm chi phí quay về thành phố `0`: `ans = min(ans, dp[fullMask][u] + C[u][0])` với mọi $u = 1 \\dots n-1$.\n  4. **Bẫy `long long`:** Chi phí mỗi cạnh tới $10^9$, tổng 18 cạnh lên tới $1.8 \\cdot 10^{10}$ tràn `int`, nên bắt buộc dùng `long long`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst long long INF = 1e18;\nlong long C[20][20];\nlong long dp[1 << 18][18]; // 2^18 * 18 * 8 bytes ~ 37 MB RAM (Rất an toàn)\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    if (fopen(\"TSP.INP\", \"r\")) {\n        freopen(\"TSP.INP\", \"r\", stdin);\n        freopen(\"TSP.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    if (!(cin >> n)) return 0;\n    for (int i = 0; i < n; ++i)\n        for (int j = 0; j < n; ++j) cin >> C[i][j];\n\n    int fullMask = (1 << n) - 1;\n    for (int mask = 0; mask <= fullMask; ++mask)\n        for (int i = 0; i < n; ++i) dp[mask][i] = INF;\n\n    dp[1][0] = 0; // Xuất phát từ thành phố 0\n\n    for (int mask = 1; mask <= fullMask; ++mask) {\n        for (int u = 0; u < n; ++u) {\n            if (dp[mask][u] == INF) continue;\n            for (int v = 0; v < n; ++v) {\n                if ((mask & (1 << v)) == 0) { // Nếu v chưa được thăm\n                    int nextMask = mask | (1 << v);\n                    dp[nextMask][v] = min(dp[nextMask][v], dp[mask][u] + C[u][v]);\n                }\n            }\n        }\n    }\n\n    long long ans = INF;\n    for (int u = 1; u < n; ++u) {\n        if (dp[fullMask][u] < INF) {\n            ans = min(ans, dp[fullMask][u] + C[u][0]); // Quay về thành phố 0\n        }\n    }\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong Bitmask DP, nếu bạn viết `if (mask & (1 << v) == 0)` (thiếu ngoặc bao ngoài phép `&`), trình biên dịch C++ sẽ hiểu biểu thức này như thế nào?",
+      "options": [
+        "A. Hiểu đúng là kiểm tra bit v của mask bằng 0",
+        "B. Hiểu là `mask & ((1 << v) == 0)`, tức luôn sai (luôn bằng 0) vì `(1 << v)` khác 0",
+        "C. Báo lỗi biên dịch (Compile Error)",
+        "D. Tự động bật bit v của mask lên 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trong C++, toán tử so sánh `==` có độ ưu tiên CAO hơn toán tử bit `&`. Do đó `(1 << v) == 0` được tính trước (luôn là `false = 0`), rồi `mask & 0` luôn bằng `0`! Phải luôn viết `((mask & (1 << v)) == 0)`."
+    },
+    {
+      "question": "Trong Interval DP tính `dp[l][r]` từ `dp[l][k]` và `dp[k+1][r]`, cách lặp nào sau đây là ĐÚNG để mọi bài toán con đều đã được tính trước?",
+      "options": [
+        "A. `for (int l = 1; l <= n; ++l) for (int r = l + 1; r <= n; ++r)`",
+        "B. `for (int len = 2; len <= n; ++len) for (int l = 1; l + len - 1 <= n; ++l)`",
+        "C. `for (int r = n; r >= 1; --r) for (int l = 1; l < r; ++l)`",
+        "D. `for (int l = 1; l <= n; ++l) for (int r = n; r > l; --r)`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đoạn `[l, r]` phụ thuộc vào các đoạn ngắn hơn nó (`[l, k]` và `[k+1, r]`). Do đó lặp theo độ dài `len` tăng dần từ `2` đến `n` (hoặc `l` giảm dần từ `n` về `1`, `r` tăng dần từ `l+1` đến `n`) đảm bảo đúng thứ tự phụ thuộc."
+    },
+    {
+      "question": "Một bài toán Bitmask DP có giới hạn $N = 20$ và giới hạn bộ nhớ **128 MB**. Nếu bạn khai báo `long long dp[1 << 20][20];` thì điều gì sẽ xảy ra trên Themis?",
+      "options": [
+        "A. Chạy AC bình thường vì chỉ tốn ~40 MB",
+        "B. Bị MLE vì mảng tốn khoảng 168 MB RAM (> 128 MB)",
+        "C. Bị Compile Error vì `1 << 20` quá lớn",
+        "D. Bị TLE vì mảng 2 chiều chậm"
+      ],
+      "correctIndex": 1,
+      "explanation": "`2^20 * 20 * 8 bytes = 1,048,576 * 160 bytes ≈ 167.7 MB`, vượt quá giới hạn 128 MB gây MLE. Nếu đáp án vừa kiểu `int` (4 bytes), đổi sang `int` sẽ giảm còn ~84 MB."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Hamiltonian Flights (Bitmask DP kinh điển)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1690"
+    },
+    {
+      "title": "Slimes (Interval DP gộp đống sỏi)",
+      "platform": "VNOJ / AtCoder DP",
+      "url": "https://oj.vnoi.info/problem/atcoder_dp_n"
+    },
+    {
+      "title": "Matching (Bitmask DP ghép cặp O(2^N * N))",
+      "platform": "VNOJ / AtCoder DP",
+      "url": "https://oj.vnoi.info/problem/atcoder_dp_o"
+    },
+    {
+      "title": "Removal Game (Interval DP trò chơi trên đoạn)",
+      "platform": "CSES",
+      "url": "https://cses.fi/problemset/task/1097"
+    }
+  ]
+}

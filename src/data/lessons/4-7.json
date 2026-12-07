@@ -1,0 +1,101 @@
+{
+  "id": "4-7",
+  "title": "Chu trình/Đường đi Euler (Hierholzer) & Bài toán 2-SAT",
+  "stage": "Chặng 4: Quốc gia — VOI",
+  "visualizerType": null,
+  "analogy": "Tìm Chu trình Euler giống như trò chơi 'vẽ hình bằng một nét bút liền mạch không nhấc bút và không đồ lại cạnh cũ' — thuật toán Hierholzer cứ đi bừa cho tới khi bí đường thì lùi lại ghi tên đỉnh vào kết quả. Còn 2-SAT giống như bài toán xếp chỗ ngồi cho các vị khách khó tính ('nếu A không đi thì B phải đi'): ta biến mọi điều kiện thành mũi tên kéo theo trên đồ thị rồi dùng Tarjan SCC để kiểm tra xem có ai tự mâu thuẫn với chính mình không!",
+  "theory": "### 1. Bản chất & Khi nào dùng\n- **Chu trình / Đường đi Euler (Hierholzer):** Dùng khi bài toán yêu cầu đi qua **mỗi cạnh đúng 1 lần** (ví dụ: ghép các quân domino, tìm xâu ngắn nhất chứa tất cả các xâu con độ dài $K$ — dãy De Bruijn, vẽ hình một nét). Khác với Hamilton (đi qua mỗi đỉnh 1 lần là NP-Hard), bài toán Euler giải cực nhanh trong **$O(V + E)$**.\n- **Bài toán 2-SAT (2-Satisfiability):** Dùng khi bạn có $N$ biến Boolean $x_1, x_2, \\dots, x_N$ (`True`/`False`) và $M$ điều kiện ràng buộc dạng tuyển 2 biến: $(A \\lor B)$ (ít nhất 1 trong 2 mệnh đề đúng). Yêu cầu xác định xem có tồn tại cách gán giá trị thỏa mãn tất cả $M$ điều kiện hay không, và chỉ ra một nghiệm.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Điều kiện tồn tại & Thuật toán Hierholzer tìm Euler:**\n- **Đồ thị vô hướng** (các đỉnh có bậc $> 0$ phải liên thông):\n  + Có **Chu trình Euler** $\\iff$ Mọi đỉnh đều có **bậc chẵn**.\n  + Có **Đường đi Euler** $\\iff$ Có đúng **0 hoặc 2 đỉnh bậc lẻ** (bắt đầu từ 1 đỉnh bậc lẻ).\n- **Đồ thị có hướng** (liên thông yếu):\n  + Có **Chu trình Euler** $\\iff$ Mọi đỉnh có `inDeg[u] == outDeg[u]`.\n  + Có **Đường đi Euler** $\\iff$ Có đúng 1 đỉnh `outDeg - inDeg == 1` (xuất phát), 1 đỉnh `inDeg - outDeg == 1` (kết thúc), các đỉnh còn lại `inDeg == outDeg`.\n- **Thuật toán Hierholzer ($O(V + E)$):** Dùng `stack` (khử đệ quy để tránh tràn stack khi $E = 2 \\cdot 10^5$!). Tại đỉnh `u` trên đỉnh stack, lấy ra 1 cạnh chưa đi `(u, v)`, xóa cạnh đó (hoặc đánh dấu `used[edgeId] = true`), đẩy `v` vào stack. Nếu `u` không còn cạnh nào chưa đi, ta `pop` `u` ra và đẩy `u` vào mảng kết quả `path`. Cuối cùng **đảo ngược `path`**.\n\n**b) Giải 2-SAT bằng Đồ thị Kéo theo (Implication Graph) & Tarjan SCC:**\n- Mỗi biến $x_i$ ($0 \\le i < N$) tạo thành **2 đỉnh**: đỉnh `2*i` đại diện cho $x_i = \\text{True}$, đỉnh `2*i + 1` đại diện cho $\\neg x_i$ ($x_i = \\text{False}$).\n- Mọi điều kiện $(A \\lor B)$ tương đương với **2 cạnh có hướng**: $(\\neg A \\to B)$ và $(\\neg B \\to A)$.\n- Chạy **Tarjan SCC** trên đồ thị $2N$ đỉnh:\n  + **Vô nghiệm** $\\iff$ Tồn tại biến $x_i$ mà `sccId[2*i] == sccId[2*i + 1]` (tức là $x_i \\to \\neg x_i$ và $\\neg x_i \\to x_i$, tự mâu thuẫn).\n  + **Cách gán nghiệm đúng:** Trong thuật toán Tarjan, các SCC được đánh số theo **thứ tự Topo ngược** (SCC nằm ở cuối đồ thị có `sccId` nhỏ hơn). Do đó ta gán: **`val[i] = (sccId[2*i] < sccId[2*i + 1])`**.\n- **Độ phức tạp:** Thời gian **$O(N + M)$**, Bộ nhớ **$O(N + M)$**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy 1 — Lặp lại cạnh đã xóa trong Hierholzer gây TLE $O(E^2)$:** Khi duyệt danh sách kề `adj[u]`, tuyệt đối không duyệt `for (auto e : adj[u])` từ đầu mỗi lần! Phải dùng `while (!adj[u].empty())` rồi `adj[u].pop_back()` ngay lập tức để mỗi cạnh chỉ bị kiểm tra đúng 1 lần.\n- **Bẫy 2 — Đồ thị không liên thông trong bài toán Euler:** Đừng quên kiểm tra ở cuối thuật toán Hierholzer xem `path.size() == m + 1` hay không! Nếu đồ thị bị tách thành 2 thành phần rời nhau có cạnh, `path.size()` sẽ nhỏ hơn `m + 1` $\\implies$ in `IMPOSSIBLE`.\n- **Bẫy 3 — Ngược dấu `sccId` trong 2-SAT:** Với **Tarjan**, `sccId` nhỏ hơn nghĩa là đứng **sau** theo thứ tự Topo, nên gán `val[i] = (sccId[trueNode] < sccId[falseNode])`. Nếu bạn dùng thuật toán **Kosaraju**, thứ tự `sccId` lại ngược lại (`>`). Hãy thống nhất dùng duy nhất Tarjan để không bao giờ nhầm!",
+  "mermaidCode": "flowchart TD\n    A[Đồ thị Nâng cao VOI] --> B[Chu trình Euler - Hierholzer]\n    A --> C[Bài toán 2-SAT]\n    B --> B1[Kiểm tra điều kiện bậc chẵn/lẻ]\n    B --> B2[Dùng Stack khử đệ quy + pop_back cạnh]\n    B --> B3[Đảo ngược path và kiểm tra size == M + 1]\n    C --> C1[Mỗi biến tạo 2 đỉnh True và False]\n    C --> C2[Mệnh đề A OR B -> 2 cạnh kéo theo]\n    C --> C3[\"Chạy Tarjan SCC: vô nghiệm nếu scc True == scc False\"]",
+  "codeExample": {
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<pair<int, int>> adj[MAXN]; // {đỉnh kề, chỉ số cạnh}\nbool usedEdge[200005];\n\n// Thuật toán Hierholzer khử đệ quy tìm Chu trình Euler trên đồ thị vô hướng\nvector<int> findEulerCycle(int startNode, int m) {\n    vector<int> path;\n    stack<int> st;\n    st.push(startNode);\n\n    while (!st.empty()) {\n        int u = st.top();\n        // Xóa bỏ các cạnh đã sử dụng ở cuối danh sách kề\n        while (!adj[u].empty() && usedEdge[adj[u].back().second]) {\n            adj[u].pop_back();\n        }\n        if (!adj[u].empty()) {\n            auto [v, id] = adj[u].back();\n            adj[u].pop_back();\n            usedEdge[id] = true; // Đánh dấu cạnh vô hướng đã đi qua\n            st.push(v);\n        } else {\n            path.push_back(u);   // Hết cạnh đi -> ghi nhận đỉnh\n            st.pop();\n        }\n    }\n    reverse(path.begin(), path.end());\n    return path;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 3, m = 3;\n    vector<pair<int, int>> edges = {{1, 2}, {2, 3}, {3, 1}};\n    for (int i = 0; i < m; i++) {\n        auto [u, v] = edges[i];\n        adj[u].push_back({v, i});\n        adj[v].push_back({u, i});\n    }\n\n    vector<int> cycle = findEulerCycle(1, m);\n    for (int u : cycle) cout << u << \" \"; // Output: 1 3 2 1\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Khởi tạo",
+        "variables": "st = [1], path = [], usedEdge = [0, 0, 0]",
+        "note": "Bắt đầu từ đỉnh 1."
+      },
+      {
+        "step": "Đi cạnh (1,3)",
+        "variables": "st = [1, 3], usedEdge[2] = true",
+        "note": "Lấy cạnh cuối trong adj[1] là nối tới 3, đánh dấu cạnh 2 đã dùng."
+      },
+      {
+        "step": "Đi (3,2) và (2,1)",
+        "variables": "st = [1, 3, 2, 1], usedEdge = [1, 1, 1]",
+        "note": "Đi tiếp qua cạnh 1 và cạnh 0, quay lại đỉnh 1."
+      },
+      {
+        "step": "Quay lui & Đảo ngược",
+        "variables": "Pop lần lượt -> path = [1, 2, 3, 1] -> reverse -> [1, 3, 2, 1]",
+        "note": "Tất cả các đỉnh đều hết cạnh chưa dùng. Độ dài path = 4 = m + 1."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code trâu 2-SAT: Thử tất cả 2^N cách gán True/False cho N biến -> O(2^N * M)\nfor (int mask = 0; mask < (1 << n); mask++) {\n    // Kiểm tra M điều kiện có thỏa mãn không...\n}",
+    "optimalCode": "// Code tối ưu 2-SAT: Đồ thị kéo theo + Tarjan SCC -> O(N + M)\nfor (int i = 0; i < 2 * n; i++)\n    if (!num[i]) dfsTarjan(i);\n// Kiểm tra sccId[2*i] == sccId[2*i+1] trong O(N)",
+    "explanation": "Với N = 10^5 biến và M = 10^5 điều kiện, vét cạn 2^N là bất khả thi (chỉ chạy được khi N <= 20). Biến đổi sang đồ thị kéo theo và dùng Tarjan SCC giải quyết toàn bộ trong O(N + M) = ~3 * 10^5 phép tính, chạy dưới 0.05 giây."
+  },
+  "sampleProblem": {
+    "statement": "**Ví dụ 1 (Euler cơ bản):** Cho đồ thị vô hướng $N$ đỉnh, $M$ cạnh ($N, M \\le 10^5$). Tìm một chu trình Euler xuất phát và kết thúc tại đỉnh 1, hoặc in `IMPOSSIBLE`.\n\n**Ví dụ 2 (Mức đề VOI - 2-SAT - File `PIZZA.INP` / `PIZZA.OUT`):** Một gia đình có $N$ người ($N \\le 10^5$) cùng đặt 1 chiếc bánh pizza có $M$ loại topping ($M \\le 10^5$). Mỗi người đưa ra đúng 2 nguyện vọng dạng `+ x` (muốn có topping `x`) hoặc `- x` (không muốn có topping `x`). Hãy chọn tập topping sao cho **mỗi người đều được thỏa mãn ít nhất 1 trong 2 nguyện vọng**. Nếu không thể, in `IMPOSSIBLE`.\n- **Input mẫu:**\n```\n3 5\n+ 1 + 2\n- 1 + 3\n+ 4 - 2\n```\n- **Output mẫu:**\n```\n- + + + -\n```",
+    "analysis": "- **Ví dụ 1:** Kiểm tra mọi đỉnh có bậc chẵn, chạy Hierholzer từ đỉnh 1, kiểm tra `path.size() == m + 1`.\n- **Ví dụ 2:**\n  1. Đây là bài toán **2-SAT** chuẩn mực: mỗi topping $i$ ($0 \\le i < M$) là 1 biến Boolean (`+` là True: `2*i`, `-` là False: `2*i + 1`).\n  2. Mỗi người có 2 nguyện vọng $(A, B)$ tương ứng với mệnh đề $(A \\lor B)$. Ta thêm 2 cạnh: `(A ^ 1) -> B` và `(B ^ 1) -> A` (phép `^ 1` giúp đảo nhanh giữa True `2*i` và False `2*i + 1`).\n  3. Chạy Tarjan SCC. Nếu tồn tại $i$ có `sccId[2*i] == sccId[2*i + 1]` thì in `IMPOSSIBLE`. Ngược lại, topping $i$ được chọn (`+`) nếu `sccId[2*i] < sccId[2*i + 1]`, ngược lại `-`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXV = 200005;\nvector<int> adj[MAXV];\nint num[MAXV], low[MAXV], sccId[MAXV];\nbool inStack[MAXV];\nstack<int> st;\nint timer = 0, sccCount = 0;\n\nvoid dfsTarjan(int u) {\n    num[u] = low[u] = ++timer;\n    st.push(u);\n    inStack[u] = true;\n    for (int v : adj[u]) {\n        if (!num[v]) {\n            dfsTarjan(v);\n            low[u] = min(low[u], low[v]);\n        } else if (inStack[v]) {\n            low[u] = min(low[u], num[v]);\n        }\n    }\n    if (low[u] == num[u]) {\n        sccCount++;\n        while (true) {\n            int x = st.top(); st.pop();\n            inStack[x] = false;\n            sccId[x] = sccCount;\n            if (x == u) break;\n        }\n    }\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    if (fopen(\"PIZZA.INP\", \"r\")) {\n        freopen(\"PIZZA.INP\", \"r\", stdin);\n        freopen(\"PIZZA.OUT\", \"w\", stdout);\n    }\n\n    int n, m;\n    cin >> n >> m; // n người, m topping\n    for (int i = 0; i < n; i++) {\n        char c1, c2;\n        int x1, x2;\n        cin >> c1 >> x1 >> c2 >> x2;\n        x1--; x2--; // Chuyển về 0-based\n        int u = 2 * x1 + (c1 == '-' ? 1 : 0);\n        int v = 2 * x2 + (c2 == '-' ? 1 : 0);\n        // Mệnh đề (u OR v) <=> (!u -> v) và (!v -> u)\n        adj[u ^ 1].push_back(v);\n        adj[v ^ 1].push_back(u);\n    }\n\n    for (int i = 0; i < 2 * m; i++)\n        if (!num[i]) dfsTarjan(i);\n\n    vector<char> ans(m);\n    for (int i = 0; i < m; i++) {\n        if (sccId[2 * i] == sccId[2 * i + 1]) {\n            cout << \"IMPOSSIBLE\\n\";\n            return 0;\n        }\n        // Với Tarjan, sccId nhỏ hơn nằm sau theo thứ tự Topo\n        ans[i] = (sccId[2 * i] < sccId[2 * i + 1]) ? '+' : '-';\n    }\n\n    for (int i = 0; i < m; i++) cout << ans[i] << (i + 1 == m ? '\\n' : ' ');\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong bài toán 2-SAT, điều kiện buộc biến $A$ **luôn phải bằng True** có thể được biểu diễn thành mệnh đề nào để thêm cạnh vào đồ thị kéo theo?",
+      "options": [
+        "A. Thêm cạnh A -> !A",
+        "B. Mệnh đề (A OR A), tức là thêm cạnh !A -> A",
+        "C. Không thể biểu diễn trong 2-SAT",
+        "D. Thêm cạnh A -> A"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mệnh đề `(A OR A)` chỉ đúng khi `A = True`. Khi chuyển thành đồ thị kéo theo, nó tạo ra cạnh `!A -> A` (nếu chọn `!A` sẽ dẫn đến `A` gây mâu thuẫn, nên bắt buộc phải chọn `A`)."
+    },
+    {
+      "question": "Một đồ thị vô hướng có 5 đỉnh và 6 cạnh, mọi đỉnh đều có bậc chẵn. Tại sao sau khi chạy thuật toán Hierholzer từ đỉnh 1, đồ thị vẫn có thể KHÔNG có chu trình Euler?",
+      "options": [
+        "A. Vì số đỉnh là số lẻ",
+        "B. Vì đồ thị có thể bị tách thành 2 thành phần liên thông rời nhau (mỗi thành phần có 3 cạnh)",
+        "C. Vì thuật toán Hierholzer chỉ chạy trên đồ thị có hướng",
+        "D. Không thể xảy ra, mọi đỉnh bậc chẵn chắc chắn có chu trình Euler"
+      ],
+      "correctIndex": 1,
+      "explanation": "Điều kiện đủ của Chu trình Euler không chỉ là bậc chẵn, mà tất cả các cạnh phải nằm trong cùng 1 thành phần liên thông. Do đó luôn phải kiểm tra `path.size() == m + 1`."
+    },
+    {
+      "question": "Trong cài đặt thuật toán Hierholzer với $M = 2 \\cdot 10^5$ cạnh, tại sao ta nên dùng `stack` khử đệ quy thay vì gọi hàm đệ quy `dfs(u)`?",
+      "options": [
+        "A. Vì đệ quy không tìm được chu trình Euler",
+        "B. Vì độ sâu đệ quy có thể lên tới M = 2 * 10^5, dễ gây tràn bộ nhớ Stack (Stack Overflow / RTE) trên máy chấm Themis",
+        "C. Vì `stack` chạy nhanh hơn O(log M)",
+        "D. Vì đệ quy tốn nhiều RAM hơn gấp 10 lần"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chu trình Euler đi qua mọi cạnh nên độ sâu đệ quy bằng đúng số cạnh $M$. Trên Windows/Themis, giới hạn stack mặc định đôi khi thấp, khử đệ quy bằng `std::stack` giúp tránh hoàn toàn lỗi RTE."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Mail Delivery (Chu trình Euler vô hướng)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1691"
+    },
+    {
+      "title": "Giant Pizza (2-SAT kinh điển)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1684"
+    },
+    {
+      "title": "TWOSAT - Bài toán 2-SAT",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/twosat"
+    },
+    {
+      "title": "Chuyên đề Chu trình Euler & 2-SAT",
+      "platform": "MarisaOJ",
+      "url": "https://marisaoj.com/module/38"
+    }
+  ]
+}
