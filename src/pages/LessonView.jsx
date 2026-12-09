@@ -123,6 +123,8 @@ export default function LessonView({
   onChangeStatus,
   note = '',
   onSaveNote,
+  savedQuiz,
+  onSaveQuiz,
   onAddMistake,
 }) {
   const [loadState, setLoadState] = useState({
@@ -795,7 +797,20 @@ export default function LessonView({
 
         {/* Trắc nghiệm Bẫy Themis */}
         <div>
-          <ThemisQuiz questions={lesson.themisQuiz || []} />
+          <ThemisQuiz
+            questions={lesson.themisQuiz || []}
+            savedAnswers={savedQuiz}
+            onAnswersChange={(nextAns) => {
+              onSaveQuiz?.(nextAns);
+              const totalQ = (lesson.themisQuiz || []).length;
+              const answeredQ = Object.keys(nextAns || {}).length;
+              if (totalQ > 0 && answeredQ >= totalQ && status !== 'completed') {
+                onChangeStatus?.(lessonId, 'completed');
+              } else if (answeredQ > 0 && status === 'not_started') {
+                onChangeStatus?.(lessonId, 'in_progress');
+              }
+            }}
+          />
         </div>
 
         {/* Danh sách bài tập thực hành */}

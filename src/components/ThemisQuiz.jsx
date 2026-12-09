@@ -4,9 +4,17 @@ import MathMarkdown from './MathMarkdown';
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D'];
 
-export default function ThemisQuiz({ questions = [] }) {
-  const [quizState, setQuizState] = useState({ questionsRef: questions, answers: {} });
-  const answers = quizState.questionsRef === questions ? quizState.answers : {};
+export default function ThemisQuiz({ questions = [], savedAnswers, onAnswersChange }) {
+  const [quizState, setQuizState] = useState(() => ({
+    questionsRef: questions,
+    answers: savedAnswers && typeof savedAnswers === 'object' ? savedAnswers : {},
+  }));
+  const answers =
+    quizState.questionsRef === questions
+      ? quizState.answers
+      : savedAnswers && typeof savedAnswers === 'object'
+        ? savedAnswers
+        : {};
 
   if (!Array.isArray(questions) || questions.length === 0) {
     return (
@@ -26,14 +34,17 @@ export default function ThemisQuiz({ questions = [] }) {
 
   const handleSelect = (qIndex, optIndex) => {
     if (answers[qIndex] !== undefined) return;
+    const nextAnswers = { ...answers, [qIndex]: optIndex };
     setQuizState({
       questionsRef: questions,
-      answers: { ...answers, [qIndex]: optIndex },
+      answers: nextAnswers,
     });
+    onAnswersChange?.(nextAnswers);
   };
 
   const handleReset = () => {
     setQuizState({ questionsRef: questions, answers: {} });
+    onAnswersChange?.({});
   };
 
   return (
