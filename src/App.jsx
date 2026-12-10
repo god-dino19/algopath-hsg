@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import {
   LayoutDashboard,
   Map,
@@ -7,8 +7,10 @@ import {
   Settings as SettingsIcon,
   Flame,
   Code2,
+  CheckCircle2,
 } from 'lucide-react';
 import { useProgress } from './hooks/useProgress';
+import { CURRICULUM } from './data/curriculum';
 import Dashboard from './pages/Dashboard';
 import Roadmap from './pages/Roadmap';
 import MistakeLog from './pages/MistakeLog';
@@ -49,6 +51,11 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState('dashboard');
   const [activeLessonId, setActiveLessonId] = useState(null);
+
+  const completedCount = useMemo(
+    () => Object.values(progressMap || {}).filter((st) => st === 'completed').length,
+    [progressMap]
+  );
 
   const handleSelectTab = useCallback((tabId) => {
     setActiveTab(tabId);
@@ -168,8 +175,20 @@ export default function App() {
               })}
             </nav>
 
-            {/* Góc phải: Hiển thị nhanh số Streak */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            {/* Góc phải: Tiến độ tổng & Streak */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('roadmap')}
+                title="Tiến độ hoàn thành lộ trình"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border-2 border-slate-800 shadow-[2px_2px_0px_0px_#1E293B] px-3 py-1.5 hover:-translate-y-0.5 transition-transform cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span className="font-mono text-xs sm:text-sm font-extrabold text-emerald-700">
+                  {completedCount}/{CURRICULUM.length}
+                </span>
+              </button>
+
               <div
                 title={`Chuỗi ngày học liên tiếp: ${streak} ngày`}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-rose-50 border-2 border-slate-800 shadow-[2px_2px_0px_0px_#1E293B] px-3 py-1.5"
@@ -214,7 +233,10 @@ export default function App() {
       </header>
 
       {/* Nội dung trang chính / LessonView */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+      <main
+        key={activeLessonId || activeTab}
+        className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 animate-fade-slide-up"
+      >
         {activeLessonId ? (
           <LessonView
             key={activeLessonId}
@@ -268,6 +290,20 @@ export default function App() {
           />
         )}
       </main>
+
+      <footer className="mt-10 border-t border-slate-200/80 bg-white/70 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <div className="flex items-center gap-2 font-semibold text-slate-700">
+            <span className="font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-800">
+              AlgoPath HSG
+            </span>
+            <span>Lộ trình Lập trình Thi đấu C++17 chuẩn Themis (Số 0 &rarr; VOI)</span>
+          </div>
+          <div className="font-mono text-[11px] text-slate-400">
+            52 chuyên đề &middot; 349+ bài thực hành CPPro &middot; Stress Testing Lab
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   BookOpen,
   Check,
   CheckCircle2,
@@ -64,11 +65,24 @@ const ERROR_TYPES = [
 ];
 
 const PLATFORM_STYLES = {
+  CPPro: 'bg-violet-50 text-violet-700 border-violet-200',
   VNOJ: 'bg-blue-50 text-blue-700 border-blue-200',
   Codeforces: 'bg-indigo-50 text-indigo-700 border-indigo-200',
   CSES: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   LQDOJ: 'bg-amber-50 text-amber-800 border-amber-200',
 };
+
+const PRACTICE_DIFF_STYLES = {
+  'Dễ': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  TB: 'bg-amber-50 text-amber-800 border-amber-200',
+  'Khá': 'bg-orange-50 text-orange-700 border-orange-200',
+  'Khó': 'bg-rose-50 text-rose-700 border-rose-200',
+};
+
+function getPracticeDiff(title = '') {
+  const m = title.match(/\(Mức độ:\s*([^)]+)\)/i);
+  return m ? m[1].trim() : null;
+}
 
 function getVisualizerComponent(visualizerType) {
   if (!visualizerType) return null;
@@ -151,12 +165,22 @@ export default function LessonView({
   const noteTimerRef = useRef(null);
 
   // Reset per-lesson UI state cleanly during render when lessonId changes
+  const [practiceFilter, setPracticeFilter] = useState('all');
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 450);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   if (uiLessonId !== lessonId) {
     setUiLessonId(lessonId);
     setShowSolution(false);
     setShowMistakeForm(false);
     setMistakeSavedBanner(false);
     setCopiedPrompt(false);
+    setPracticeFilter('all');
   }
 
   const expectedNoteSyncKey = `${lessonId}::${note || ''}`;
@@ -814,41 +838,93 @@ export default function LessonView({
         </div>
 
         {/* Danh sách bài tập thực hành */}
-        {practiceLinks.length > 0 && (
-          <div className="border-t border-slate-100 pt-5">
-            <h3 className="mb-3 text-sm font-bold text-slate-900">
-              Bài tập thực hành đề xuất
-            </h3>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {practiceLinks.map((link, idx) => {
-                const badgeClass =
-                  PLATFORM_STYLES[link.platform] ||
-                  'bg-slate-100 text-slate-700 border-slate-200';
-                return (
-                  <a
-                    key={idx}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-xl border-[1.5px] border-slate-200 bg-slate-50/70 px-4 py-3 transition hover:border-blue-400 hover:bg-blue-50/50"
-                  >
-                    <div className="min-w-0">
-                      <span
-                        className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold ${badgeClass}`}
+        {practiceLinks.length > 0 && (() => {
+          const availableDiffs = ['Dễ', 'TB', 'Khá', 'Khó'].filter((d) =>
+            practiceLinks.some((l) => getPracticeDiff(l.title) === d)
+          );
+          const visibleLinks =
+            practiceFilter === 'all'
+              ? practiceLinks
+              : practiceLinks.filter((l) => getPracticeDiff(l.title) === practiceFilter);
+
+          return (
+            <div className="border-t border-slate-100 pt-5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-slate-900">
+                    Bài tập thực hành đề xuất
+                  </h3>
+                  <span className="rounded-full bg-slate-100 border border-slate-200 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-600">
+                    {visibleLinks.length}/{practiceLinks.length}
+                  </span>
+                </div>
+
+                {availableDiffs.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {['all', ...availableDiffs].map((diff) => (
+                      <button
+                        key={diff}
+                        type="button"
+                        onClick={() => setPracticeFilter(diff)}
+                        className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                          practiceFilter === diff
+                            ? 'border-slate-900 bg-slate-900 text-white'
+                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        }`}
                       >
-                        {link.platform || 'Online Judge'}
-                      </span>
-                      <p className="mt-1 truncate text-sm font-semibold text-slate-800 group-hover:text-blue-700">
-                        {link.title}
-                      </p>
-                    </div>
-                    <ExternalLink className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-blue-600" />
-                  </a>
-                );
-              })}
+                        {diff === 'all' ? 'Tất cả' : diff}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {visibleLinks.map((link, idx) => {
+                  const badgeClass =
+                    PLATFORM_STYLES[link.platform] ||
+                    'bg-slate-100 text-slate-700 border-slate-200';
+                  const diffLabel = getPracticeDiff(link.title);
+                  const diffClass =
+                    (diffLabel && PRACTICE_DIFF_STYLES[diffLabel]) ||
+                    'bg-slate-100 text-slate-600 border-slate-200';
+                  const cleanTitle = link.title.replace(/\s*\(Mức độ:\s*[^)]+\)\s*/i, '').trim();
+
+                  return (
+                    <a
+                      key={link.url || idx}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-3 rounded-xl border-[1.5px] border-slate-200 bg-slate-50/70 px-4 py-3 transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/50 hover:shadow-xs"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold ${badgeClass}`}
+                          >
+                            {link.platform || 'Online Judge'}
+                          </span>
+                          {diffLabel && (
+                            <span
+                              className={`inline-block rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold ${diffClass}`}
+                            >
+                              {diffLabel}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1.5 truncate text-sm font-semibold text-slate-800 group-hover:text-blue-700">
+                          {cleanTitle}
+                        </p>
+                      </div>
+                      <ExternalLink className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-blue-600" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* Ghi chú cá nhân */}
         <div className="border-t border-slate-100 pt-5">
@@ -1048,6 +1124,18 @@ export default function LessonView({
             <div className="hidden sm:block" />
           )}
         </nav>
+      )}
+
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Lên đầu trang"
+          title="Lên đầu trang"
+          className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-900 bg-white text-slate-800 shadow-[3px_3px_0px_0px_#1E293B] transition hover:-translate-y-0.5 hover:bg-[#2563EB] hover:text-white cursor-pointer"
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
       )}
     </div>
   );

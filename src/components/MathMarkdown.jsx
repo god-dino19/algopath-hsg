@@ -21,12 +21,12 @@ export default function MathMarkdown({ content, className = '', inline = false }
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="mt-4 mb-1.5 text-base font-bold text-slate-900">
+      <h3 className="mt-7 mb-3 border-l-4 border-[#2563EB] pl-3 text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
         {children}
       </h3>
     ),
     h4: ({ children }) => (
-      <h4 className="mt-3 mb-1 text-sm font-bold text-slate-800">
+      <h4 className="mt-5 mb-2.5 inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/90 px-3 py-1.5 text-sm font-extrabold text-indigo-900">
         {children}
       </h4>
     ),
@@ -59,7 +59,7 @@ export default function MathMarkdown({ content, className = '', inline = false }
       </blockquote>
     ),
     pre: ({ children }) => (
-      <pre className="my-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100 sm:text-[13px] [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
+      <pre className="my-3.5 overflow-x-auto rounded-2xl border border-slate-800 bg-[#0F172A] p-4 font-mono text-xs leading-relaxed text-slate-100 shadow-sm sm:text-[13px] [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
         {children}
       </pre>
     ),
