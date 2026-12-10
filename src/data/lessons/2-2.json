@@ -4,7 +4,7 @@
   "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
   "visualizerType": "prefix_sum",
   "analogy": "Mảng cộng dồn giống như đồng hồ công-tơ-mét trên xe máy: muốn biết hôm nay bạn đi bao nhiêu km, bạn không cần cộng từng mét đường mà chỉ cần lấy số công-tơ-mét cuối ngày trừ đi số đầu ngày. Còn Mảng hiệu giống như việc ghi chú 'từ trạm 2 có thêm 5 khách lên, qua trạm 5 thì 5 khách đó xuống' để cuối tuyến mới cộng dồn lại số khách trên từng chặng.",
-  "theory": "### 1. Bản chất & Khi nào dùng\nTrong các bài toán xử lý mảng tĩnh (mảng không bị thay đổi xen kẽ với truy vấn), có hai nhu cầu cực kỳ phổ biến:\n- **Truy vấn tổng đoạn nhiều lần (Prefix Sum):** Cho mảng $A$ gồm $N$ phần tử và $Q$ truy vấn ($N, Q \\le 10^5$), mỗi truy vấn yêu cầu tính tổng các phần tử từ vị trí $L$ đến $R$. Dùng vòng lặp cộng trực tiếp tốn $O(Q \\cdot N) = 10^{10}$ (TLE). Mảng cộng dồn tiền xử lý trong $O(N)$ để trả lời mỗi truy vấn trong $O(1)$.\n- **Cập nhật cả đoạn nhiều lần (Difference Array):** Cho mảng $A$ và $Q$ thao tác, mỗi thao tác cộng thêm giá trị $V$ vào mọi phần tử từ $L$ đến $R$, sau đó mới in ra mảng cuối cùng. Dùng vòng lặp cộng trực tiếp tốn $O(Q \\cdot N)$ (TLE). Mảng hiệu xử lý mỗi thao tác cộng đoạn trong $O(1)$, sau đó khôi phục mảng trong $O(N)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Mảng cộng dồn 1D (1-based):**\n- Khởi tạo `P[0] = 0`. Với $i$ từ $1$ đến $N$: $P[i] = P[i-1] + A[i]$.\n- Tổng đoạn $[L, R]$ là: $\\text{Sum}(L, R) = P[R] - P[L-1]$.\n- **Độ phức tạp:** Tiền xử lý $O(N)$, truy vấn $O(1)$, bộ nhớ $O(N)$.\n\n**Mảng cộng dồn 2D (Ma trận $N \\times M$, 1-based):**\n- $P[i][j]$ là tổng hình chữ nhật từ góc $(1, 1)$ đến $(i, j)$.\n- Công thức dựng bảng: $P[i][j] = A[i][j] + P[i-1][j] + P[i][j-1] - P[i-1][j-1]$.\n- Tổng hình chữ nhật con từ $(x_1, y_1)$ đến $(x_2, y_2)$:\n$$\\text{Sum} = P[x_2][y_2] - P[x_1-1][y_2] - P[x_2][y_1-1] + P[x_1-1][y_1-1]$$\n- **Độ phức tạp:** Tiền xử lý $O(N \\cdot M)$, truy vấn $O(1)$, bộ nhớ $O(N \\cdot M)$.\n\n**Mảng hiệu 1D (Difference Array):**\n- Khởi tạo mảng hiệu $D$ bằng 0 (hoặc $D[i] = A[i] - A[i-1]$).\n- Để cộng thêm $V$ vào mọi phần tử trong đoạn $[L, R]$, chỉ cần đúng 2 dòng:\n  `D[L] += V;` và `D[R + 1] -= V;`.\n- Sau khi xong hết $Q$ thao tác, cộng dồn mảng $D$ (`D[i] += D[i-1]`) rồi cộng vào $A[i]$ là ra kết quả cuối cùng.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Luôn dùng chỉ số 1-based (`1..N`):** Khi dùng 1-based, phần tử `P[0]` tự động bằng 0 nên công thức `P[R] - P[L-1]` hoạt động trơn tru ngay cả khi `L = 1` mà không cần viết câu lệnh `if (L == 1)` rườm rà.\n- **Bẫy tràn số `long long`:** Dù $A[i] \\le 10^9$ vừa kiểu `int`, nhưng tổng của $10^5$ phần tử lên tới $10^{14}$, chắc chắn tràn `int`! Mảng `P[]` và mảng `D[]` **bắt buộc phải khai báo `long long`**.\n- **Bẫy biên mảng `R + 1` trong Mảng hiệu:** Khi `R = N`, lệnh `D[R + 1] -= V` sẽ ghi vào ô `D[N + 1]`. Do đó luôn khai báo kích thước mảng dư ít nhất 5 phần tử (`MAXN = 100005` hoặc `200005`).\n- **Bẫy dùng sai bài toán:** Nếu đề bài vừa cập nhật đoạn vừa xen kẽ hỏi tổng đoạn liên tục (Online), Prefix Sum / Difference Array sẽ không dùng được nữa mà phải nâng cấp lên Fenwick Tree (BIT) hoặc Segment Tree ở Chặng 3.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong các bài toán xử lý mảng tĩnh (mảng không bị thay đổi xen kẽ với truy vấn), có hai nhu cầu cực kỳ phổ biến:\n- **Truy vấn tổng đoạn nhiều lần (Prefix Sum):** Cho mảng $A$ gồm $N$ phần tử và $Q$ truy vấn ($N, Q \\le 10^5$), mỗi truy vấn yêu cầu tính tổng các phần tử từ vị trí $L$ đến $R$. Dùng vòng lặp cộng trực tiếp tốn $O(Q \\cdot N) = 10^{10}$ (TLE). Mảng cộng dồn tiền xử lý trong $O(N)$ để trả lời mỗi truy vấn trong $O(1)$.\n- **Cập nhật cả đoạn nhiều lần (Difference Array):** Cho mảng $A$ và $Q$ thao tác, mỗi thao tác cộng thêm giá trị $V$ vào mọi phần tử từ $L$ đến $R$, sau đó mới in ra mảng cuối cùng. Dùng vòng lặp cộng trực tiếp tốn $O(Q \\cdot N)$ (TLE). Mảng hiệu xử lý mỗi thao tác cộng đoạn trong $O(1)$, sau đó khôi phục mảng trong $O(N)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Mảng cộng dồn 1D (1-based):**\n- Khởi tạo `P[0] = 0`. Với $i$ từ $1$ đến $N$: $P[i] = P[i-1] + A[i]$.\n- Tổng đoạn $[L, R]$ là: $\\text{Sum}(L, R) = P[R] - P[L-1]$.\n- **Độ phức tạp:** Tiền xử lý $O(N)$, truy vấn $O(1)$, bộ nhớ $O(N)$.\n\n**Mảng cộng dồn 2D (Ma trận $N \\times M$, 1-based):**\n- $P[i][j]$ là tổng hình chữ nhật từ góc $(1, 1)$ đến $(i, j)$.\n- Công thức dựng bảng: $P[i][j] = A[i][j] + P[i-1][j] + P[i][j-1] - P[i-1][j-1]$.\n- Tổng hình chữ nhật con từ $(x_1, y_1)$ đến $(x_2, y_2)$:\n$$\\text{Sum} = P[x_2][y_2] - P[x_1-1][y_2] - P[x_2][y_1-1] + P[x_1-1][y_1-1]$$\n- **Độ phức tạp:** Tiền xử lý $O(N \\cdot M)$, truy vấn $O(1)$, bộ nhớ $O(N \\cdot M)$.\n\n**Mảng hiệu 1D (Difference Array):**\n- Khởi tạo mảng hiệu $D$ bằng 0 (hoặc $D[i] = A[i] - A[i-1]$).\n- Để cộng thêm $V$ vào mọi phần tử trong đoạn $[L, R]$, chỉ cần đúng 2 dòng:\n  `D[L] += V;` và `D[R + 1] -= V;`.\n- Sau khi xong hết $Q$ thao tác, cộng dồn mảng $D$ (`D[i] += D[i-1]`) rồi cộng vào $A[i]$ là ra kết quả cuối cùng.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Luôn dùng chỉ số 1-based (`1..N`):** Khi dùng 1-based, phần tử `P[0]` tự động bằng 0 nên công thức `P[R] - P[L-1]` hoạt động trơn tru ngay cả khi `L = 1` mà không cần viết câu lệnh `if (L == 1)` rườm rà.\n- **Bẫy tràn số `long long`:** Dù $A[i] \\le 10^9$ vừa kiểu `int`, nhưng tổng của $10^5$ phần tử lên tới $10^{14}$, chắc chắn tràn `int`! Mảng `P[]` và mảng `D[]` **bắt buộc phải khai báo `long long`**.\n- **Bẫy biên mảng `R + 1` trong Mảng hiệu:** Khi `R = N`, lệnh `D[R + 1] -= V` sẽ ghi vào ô `D[N + 1]`. Do đó luôn khai báo kích thước mảng dư ít nhất 5 phần tử (`MAXN = 100005` hoặc `200005`).\n- **Bẫy dùng sai bài toán:** Nếu đề bài vừa cập nhật đoạn vừa xen kẽ hỏi tổng đoạn liên tục (Online), Prefix Sum / Difference Array sẽ không dùng được nữa mà phải nâng cấp lên Fenwick Tree (BIT) hoặc Segment Tree ở Chặng 3.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Mảng cộng dồn 1D/2D & Đếm đoạn con có tổng bằng $0$, bằng $K$ hoặc chia hết cho $K$\n1. **Dấu hiệu nhận diện trong đề thi:** Đề có $Q \\le 10^5$ truy vấn tính tổng đoạn $[L, R]$ hoặc hình chữ nhật $(x_1, y_1) \\to (x_2, y_2)$, tìm đoạn con tổng lớn nhất (có thể kết hợp điều kiện độ dài hoặc biên nguyên tố), hoặc đếm số đoạn con có tổng $= 0$, $= K$, hoặc chia hết cho $K$.\n2. **Bản chất tư duy & Công thức biến đổi:**\n   - **Tổng đoạn $[L, R]$:** $\\text{sum}(L, R) = P[R] - P[L - 1]$.\n   - **Đoạn con tổng $= K$:** $P[r] - P[l - 1] = K \\iff P[l - 1] = P[r] - K$. Duy trì `map<long long, int> cnt` (nhớ khởi tạo `cnt[0] = 1`).\n   - **Đoạn con tổng chia hết cho $K$ (`cses1662`):** $(P[r] - P[l - 1]) \\bmod K = 0 \\iff P[r] \\bmod K = P[l - 1] \\bmod K$. Chuẩn hóa số dư không âm `rem = ((P[r] % K) + K) % K` (khởi tạo `cnt[0] = 1`).\n   - **Mảng cộng dồn 2D:** $S[i][j] = a[i][j] + S[i-1][j] + S[i][j-1] - S[i-1][j-1]$. Tổng hình chữ nhật $(x_1, y_1) \\to (x_2, y_2)$ là $S[x_2][y_2] - S[x_1-1][y_2] - S[x_2][y_1-1] + S[x_1-1][y_1-1]$.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n// Đếm số đoạn con có tổng chia hết cho N (hoặc K) trong O(N)\nvector<long long> cnt(k, 0);\ncnt[0] = 1;\nlong long pref = 0, ans = 0;\nfor (int i = 1; i <= n; ++i) {\n    pref += a[i];\n    int rem = ((pref % k) + k) % k;\n    ans += cnt[rem];\n    cnt[rem]++;\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - **Quên `cnt[0] = 1`:** Sẽ bỏ sót toàn bộ các đoạn con bắt đầu từ chỉ số $1$ ($[1, r]$).\n   - **Chia dư số âm:** `pref % k` ra âm khi mảng có số âm; bắt buộc viết `((pref % k) + k) % k`.\n\n#### Dạng 2: Mảng hiệu (Difference Array) cập nhật đoạn $[L, R]$ hàng loạt\n1. **Dấu hiệu nhận diện trong đề thi:** Có $Q$ thao tác tăng/giảm toàn bộ đoạn $[L, R]$ thêm $V$, sau đó mới hỏi giá trị từng phần tử hoặc hỏi tổng truy vấn lớn nhất (`queryarray`, `batchenang`, `tongtruyvanlonnhat`).\n2. **Bản chất tư duy & Công thức biến đổi:** Tạo mảng hiệu $D[i] = a[i] - a[i-1]$. Tăng đoạn $[L, R]$ thêm $V$ chỉ cần 2 phép toán $O(1)$: `D[L] += V; D[R + 1] -= V;`. Sau $Q$ thao tác, khôi phục mảng bằng cộng dồn $a[i] = a[i-1] + D[i]$.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n// Cập nhật Q đoạn [l, r] += v trong O(N + Q)\nfor (int i = 0; i < q; ++i) {\n    int l, r; long long v;\n    cin >> l >> r >> v;\n    d[l] += v;\n    d[r + 1] -= v;\n}\nfor (int i = 1; i <= n; ++i) a[i] = a[i - 1] + d[i];\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Kích thước mảng hiệu `d` phải khai báo tối thiểu `MAXN + 5` để `d[R + 1]` không vượt biên khi $R = N$.",
   "mermaidCode": "flowchart TD\n    A[Bài toán truy vấn trên đoạn tĩnh] --> B{Loại thao tác chính}\n    B -->|Hỏi tổng đoạn L đến R nhiều lần| C[Dùng Prefix Sum]\n    B -->|Cộng V vào đoạn L đến R nhiều lần| D[Dùng Difference Array]\n    C --> C1[\"Mảng 1D: P R trừ P L-1\"]\n    C --> C2[\"Mảng 2D: Bao hàm loại trừ 4 góc\"]\n    D --> D1[\"Cập nhật O 1: D L += V và D R+1 -= V\"]\n    D --> D2[Cộng dồn lại D ở cuối chương trình]\n    C1 --> E[Nhớ dùng long long và chỉ số 1-based]\n    D2 --> E",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long a[MAXN], pref[MAXN], diff[MAXN];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 5;\n    // Mảng gốc 1-based: [0, 3, 1, 4, 2, 5]\n    long long initVal[] = {0, 3, 1, 4, 2, 5};\n    for (int i = 1; i <= n; ++i) {\n        a[i] = initVal[i];\n        pref[i] = pref[i - 1] + a[i]; // Xây mảng cộng dồn\n    }\n\n    // 1. Truy vấn tổng đoạn [2, 4] trong O(1)\n    cout << \"Tong [2..4] = \" << pref[4] - pref[1] << '\\n'; // 1 + 4 + 2 = 7\n\n    // 2. Mảng hiệu: Cộng 10 vào đoạn [2, 4] trong O(1)\n    diff[2] += 10;\n    diff[4 + 1] -= 10;\n\n    // Khôi phục mảng sau cập nhật\n    for (int i = 1; i <= n; ++i) {\n        diff[i] += diff[i - 1];\n        a[i] += diff[i];\n        cout << a[i] << \" \"; // Output: 3 11 14 12 5\n    }\n    return 0;\n}",
@@ -82,6 +82,131 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Dãy có tổng chia hết cho k ngắn nhất (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_sad"
+    },
+    {
+      "title": "Tổng dãy con (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tongdaycon"
+    },
+    {
+      "title": "Đoạn con có tổng lớn nhất (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/cses1643"
+    },
+    {
+      "title": "Dải số (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_daiso"
+    },
+    {
+      "title": "Tổng bằng 0 (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tongbang0"
+    },
+    {
+      "title": "Tổng dãy con (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tongdaycon1"
+    },
+    {
+      "title": "Truy vấn tổng 2D (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_truyvantong2d"
+    },
+    {
+      "title": "Chia đất (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_chiadat"
+    },
+    {
+      "title": "Trái cam (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_traicam"
+    },
+    {
+      "title": "Duyên Hải 2021 - Khối 10 - Bài 1 - Bài dễ (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/dhbb21_easytask"
+    },
+    {
+      "title": "VM 08 Bài 02 - Bàn cờ (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/vboard"
+    },
+    {
+      "title": "Bedao Mini Contest 06 - GIRLS (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/bedao_m06_girls"
+    },
+    {
+      "title": "Số bốn may mắn (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_so4mayman"
+    },
+    {
+      "title": "Nhà nghiên cứu (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_nhanghiencuu"
+    },
+    {
+      "title": "Số lượng ước số (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_ndiv"
+    },
+    {
+      "title": "Tổng hạnh phúc (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tonghp"
+    },
+    {
+      "title": "Đoạn con chia hết (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/cses1662"
+    },
+    {
+      "title": "Bạt che nắng (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_batchenang"
+    },
+    {
+      "title": "Truy vấn dãy (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_queryarray"
+    },
+    {
+      "title": "Tổng truy vấn lớn nhất (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tongtruyvanlonnhat"
+    },
+    {
+      "title": "Giá lớn nhất (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_maxprice"
+    },
+    {
+      "title": "VOI 19 Bài 1: Năng lượng mặt trời (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/voi2019_b1"
+    },
+    {
+      "title": "VOI 20 Bài 4: Giàn đèn (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/voi2020_b4"
+    },
+    {
+      "title": "Khu vườn hoa (Mức độ: Khó)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/c11gar"
+    },
+    {
+      "title": "Sums of segments (Mức độ: Khó)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_w03_cnd"
+    },
     {
       "title": "Static Range Sum Queries (Prefix Sum 1D)",
       "platform": "CSES",

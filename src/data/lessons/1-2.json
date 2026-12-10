@@ -4,7 +4,7 @@
   "stage": "Chặng 1: Cấp Trường",
   "visualizerType": null,
   "analogy": "Mảng 2 chiều giống như một bàn cờ vua hoặc bảng tính Excel có hàng (i) và cột (j). Còn kỹ thuật mảng hướng dx[], dy[] giống như chiếc la bàn bỏ túi giúp quân cờ biết ngay tọa độ 4 hoặc 8 ô xung quanh chỉ bằng 1 vòng lặp ngắn gọn thay vì viết 8 câu lệnh if dài dằng dặc.",
-  "theory": "### 1. Bản chất & Khi nào dùng\n**Mảng 2 chiều (Ma trận)** dùng để biểu diễn dữ liệu dạng lưới (bản đồ mê cung, bàn cờ, bảng điểm nhiều môn, ma trận ảnh). Một ma trận kích thước $M \\times N$ gồm $M$ hàng (đánh số từ $1$ đến $M$ từ trên xuống dưới) và $N$ cột (đánh số từ $1$ đến $N$ từ trái sang phải). Ô nằm ở giao điểm hàng $i$, cột $j$ được ký hiệu là `a[i][j]`.\n\nTrong đề thi HSG Tin học (từ cấp Trường đến Quốc gia), ma trận xuất hiện liên tục ở các bài toán: tính tổng hàng/cột/đường chéo, đếm số lượng ô thỏa mãn điều kiện với các ô kề cạnh (trò chơi Dò mìn - Minesweeper), và là nền tảng bắt buộc cho thuật toán Loang (DFS/BFS trên lưới) ở Chặng 3.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Khai báo toàn cục:**\n  ```cpp\n  const int MAXN = 1005;\n  int a[MAXN][MAXN]; // Tốn 1005 * 1005 * 4 bytes ~ 4 MB RAM\n  ```\n- **Tính chất vàng của 2 Đường chéo trên ma trận vuông $N \\times N$:**\n  1. **Đường chéo chính** (từ trên-trái xuống dưới-phải): Mọi ô đều có `i == j`. Các đường chéo song song với đường chéo chính có hiệu **`i - j = hằng số`**.\n  2. **Đường chéo phụ** (từ trên-phải xuống dưới-trái): Mọi ô đều có `i + j == n + 1` (với chỉ số 1-based). Các đường chéo song song với đường chéo phụ có tổng **`i + j = hằng số`**.\n- **Kỹ thuật mảng hướng `dx[]`, `dy[]` (Direction Array):**\n  Thay vì viết 4 hoặc 8 đoạn code kiểm tra `a[i-1][j]`, `a[i+1][j]`, `a[i][j-1]`, `a[i][j+1]` rất dễ gõ nhầm dấu, ta lưu độ dịch chuyển hàng `dx` và cột `dy` vào 2 mảng hằng:\n  - **4 hướng kề cạnh (Lên, Xuống, Trái, Phải):**\n    `int dx[4] = {-1, 1, 0, 0};`\n    `int dy[4] = {0, 0, -1, 1};`\n  - **8 hướng (Kề cạnh + 4 góc chéo):**\n    `int dx[8] = {-1, -1, -1, 0, 0, 1, 1, 1};`\n    `int dy[8] = {-1, 0, 1, -1, 1, -1, 0, 1};`\n  - **Cách duyệt:** Từ ô `(i, j)`, duyệt `k` từ `0` đến `3` (hoặc `7`), tính ô mới `u = i + dx[k]`, `v = j + dy[k]`. Bắt buộc kiểm tra nằm trong bảng: `if (u >= 1 && u <= m && v >= 1 && v <= n)`.\n- **Độ phức tạp:** Duyệt toàn bộ ma trận $M \\times N$ tốn $O(M \\times N)$ thời gian và $O(M \\times N)$ bộ nhớ.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy nhầm lẫn hệ tọa độ Oxy Toán học với Ma trận Tin học:** Trong Toán học, trục `x` nằm ngang, trục `y` thẳng đứng. Trong Ma trận Tin học, **`i` (hoặc `x`) là chỉ số HÀNG (chạy dọc từ trên xuống)**, còn **`j` (hoặc `y`) là chỉ số CỘT (chạy ngang từ trái sang phải)**. Đi lên trên là `i - 1`, đi xuống dưới là `i + 1`.\n2. **Bẫy quên kiểm tra biên bảng khi dùng `dx, dy`:** Nếu đang ở ô `(1, 1)` mà đi lên `u = 0, v = 1`, nếu không có lệnh `if (u >= 1 && u <= m && v >= 1 && v <= n)`, chương trình sẽ truy cập vào ô `a[0][1]` (có giá trị 0) làm sai kết quả đếm hoặc gây lỗi tràn mảng khi `u = m + 1`.\n3. **Bẫy MLE (Tràn bộ nhớ) với mảng 2 chiều:** Mảng `int a[10005][10005]` có tới $10^8$ phần tử $\\rightarrow$ tốn **400 MB RAM**, chắc chắn bị MLE (giới hạn Themis thường là 256MB hoặc 128MB). Quy tắc: Mảng 2 chiều tĩnh chỉ nên khai báo tối đa khoảng `5000 x 5000` (kiểu `int` ~ 100MB). Nếu đề cho $M \\times N \\le 10^6$ nhưng $M$ có thể lên tới $10^6$ và $N = 1$, bắt buộc phải dùng `vector<vector<int>>` thay vì mảng tĩnh!\n4. **Bẫy truy cập ngược cột trước hàng sau:** Luôn duyệt vòng ngoài theo hàng `i`, vòng trong theo cột `j` (`a[i][j]`) để tận dụng bộ nhớ đệm (CPU Cache), giúp code chạy nhanh gấp 3-5 lần so với duyệt cột trước.",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**Mảng 2 chiều (Ma trận)** dùng để biểu diễn dữ liệu dạng lưới (bản đồ mê cung, bàn cờ, bảng điểm nhiều môn, ma trận ảnh). Một ma trận kích thước $M \\times N$ gồm $M$ hàng (đánh số từ $1$ đến $M$ từ trên xuống dưới) và $N$ cột (đánh số từ $1$ đến $N$ từ trái sang phải). Ô nằm ở giao điểm hàng $i$, cột $j$ được ký hiệu là `a[i][j]`.\n\nTrong đề thi HSG Tin học (từ cấp Trường đến Quốc gia), ma trận xuất hiện liên tục ở các bài toán: tính tổng hàng/cột/đường chéo, đếm số lượng ô thỏa mãn điều kiện với các ô kề cạnh (trò chơi Dò mìn - Minesweeper), và là nền tảng bắt buộc cho thuật toán Loang (DFS/BFS trên lưới) ở Chặng 3.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Khai báo toàn cục:**\n  ```cpp\n  const int MAXN = 1005;\n  int a[MAXN][MAXN]; // Tốn 1005 * 1005 * 4 bytes ~ 4 MB RAM\n  ```\n- **Tính chất vàng của 2 Đường chéo trên ma trận vuông $N \\times N$:**\n  1. **Đường chéo chính** (từ trên-trái xuống dưới-phải): Mọi ô đều có `i == j`. Các đường chéo song song với đường chéo chính có hiệu **`i - j = hằng số`**.\n  2. **Đường chéo phụ** (từ trên-phải xuống dưới-trái): Mọi ô đều có `i + j == n + 1` (với chỉ số 1-based). Các đường chéo song song với đường chéo phụ có tổng **`i + j = hằng số`**.\n- **Kỹ thuật mảng hướng `dx[]`, `dy[]` (Direction Array):**\n  Thay vì viết 4 hoặc 8 đoạn code kiểm tra `a[i-1][j]`, `a[i+1][j]`, `a[i][j-1]`, `a[i][j+1]` rất dễ gõ nhầm dấu, ta lưu độ dịch chuyển hàng `dx` và cột `dy` vào 2 mảng hằng:\n  - **4 hướng kề cạnh (Lên, Xuống, Trái, Phải):**\n    `int dx[4] = {-1, 1, 0, 0};`\n    `int dy[4] = {0, 0, -1, 1};`\n  - **8 hướng (Kề cạnh + 4 góc chéo):**\n    `int dx[8] = {-1, -1, -1, 0, 0, 1, 1, 1};`\n    `int dy[8] = {-1, 0, 1, -1, 1, -1, 0, 1};`\n  - **Cách duyệt:** Từ ô `(i, j)`, duyệt `k` từ `0` đến `3` (hoặc `7`), tính ô mới `u = i + dx[k]`, `v = j + dy[k]`. Bắt buộc kiểm tra nằm trong bảng: `if (u >= 1 && u <= m && v >= 1 && v <= n)`.\n- **Độ phức tạp:** Duyệt toàn bộ ma trận $M \\times N$ tốn $O(M \\times N)$ thời gian và $O(M \\times N)$ bộ nhớ.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy nhầm lẫn hệ tọa độ Oxy Toán học với Ma trận Tin học:** Trong Toán học, trục `x` nằm ngang, trục `y` thẳng đứng. Trong Ma trận Tin học, **`i` (hoặc `x`) là chỉ số HÀNG (chạy dọc từ trên xuống)**, còn **`j` (hoặc `y`) là chỉ số CỘT (chạy ngang từ trái sang phải)**. Đi lên trên là `i - 1`, đi xuống dưới là `i + 1`.\n2. **Bẫy quên kiểm tra biên bảng khi dùng `dx, dy`:** Nếu đang ở ô `(1, 1)` mà đi lên `u = 0, v = 1`, nếu không có lệnh `if (u >= 1 && u <= m && v >= 1 && v <= n)`, chương trình sẽ truy cập vào ô `a[0][1]` (có giá trị 0) làm sai kết quả đếm hoặc gây lỗi tràn mảng khi `u = m + 1`.\n3. **Bẫy MLE (Tràn bộ nhớ) với mảng 2 chiều:** Mảng `int a[10005][10005]` có tới $10^8$ phần tử $\\rightarrow$ tốn **400 MB RAM**, chắc chắn bị MLE (giới hạn Themis thường là 256MB hoặc 128MB). Quy tắc: Mảng 2 chiều tĩnh chỉ nên khai báo tối đa khoảng `5000 x 5000` (kiểu `int` ~ 100MB). Nếu đề cho $M \\times N \\le 10^6$ nhưng $M$ có thể lên tới $10^6$ và $N = 1$, bắt buộc phải dùng `vector<vector<int>>` thay vì mảng tĩnh!\n4. **Bẫy truy cập ngược cột trước hàng sau:** Luôn duyệt vòng ngoài theo hàng `i`, vòng trong theo cột `j` (`a[i][j]`) để tận dụng bộ nhớ đệm (CPU Cache), giúp code chạy nhanh gấp 3-5 lần so với duyệt cột trước.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Duyệt ma trận, Đường chéo, Điểm yên ngựa & Bảng con\n1. **Dấu hiệu nhận diện trong đề thi:** Cho ma trận $N \\times M$ ($N, M \\le 1000$), yêu cầu tìm min/max hàng/cột, tổng chữ thập, tổng đường chéo chính/phụ, điểm yên ngựa (nhỏ nhất hàng và lớn nhất cột), kiểm tra đối xứng, hoặc xoay ma trận $90^\\circ$.\n2. **Bản chất tư duy & Công thức biến đổi:**\n   - Đường chéo chính: các ô có $i - j = \\text{const}$; đường chéo phụ: các ô có $i + j = \\text{const}$.\n   - Xoay ma trận vuông $N \\times N$ theo chiều kim đồng hồ $90^\\circ$: ô $(i, j)$ chuyển thành $(j, N - i + 1)$ (chỉ số 1-based).\n   - Điểm yên ngựa: tiền xử lý mảng `rowMin[i]` và `colMax[j]` trong $O(N \\cdot M)$, rồi kiểm tra `a[i][j] == rowMin[i] && a[i][j] == colMax[j]`.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n// Xoay ma trận vuông N x N sang phải 90 độ (1-based)\nfor (int i = 1; i <= n; ++i)\n    for (int j = 1; j <= n; ++j)\n        b[j][n - i + 1] = a[i][j];\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Nhầm kích thước $N \\times M$ (hình chữ nhật) thành $N \\times N$ (hình vuông) khi xoay bảng.\n   - Cộng trùng ô giao $(i, j)$ khi tính tổng chữ thập hoặc tổng hai đường chéo khi $N$ lẻ.\n\n#### Dạng 2: Điền số ZigZag, Xoắn ốc thuận/từ tâm & Mảng hướng `dx[]/dy[]`\n1. **Dấu hiệu nhận diện trong đề thi:** Tạo ma trận xoắn ốc từ ngoài vào trong hoặc từ tâm ra ngoài, ma trận ZigZag, đếm thành phần liên thông trên lưới, hoặc quân hậu kiểm soát ô.\n2. **Bản chất tư duy & Công thức biến đổi:** Dùng mảng hướng `dx[4] = {0, 1, 0, -1}, dy[4] = {1, 0, -1, 0}` (Phải $\\to$ Xuống $\\to$ Trái $\\to$ Lên). Khi ô kế tiếp vượt biên hoặc đã điền (`a[nx][ny] != 0`), đổi hướng `dir = (dir + 1) % 4`.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\nint dx[4] = {0, 1, 0, -1}, dy[4] = {1, 0, -1, 0};\nint x = 1, y = 1, dir = 0;\nfor (int val = 1; val <= n * m; ++val) {\n    a[x][y] = val;\n    int nx = x + dx[dir], ny = y + dy[dir];\n    if (nx < 1 || nx > n || ny < 1 || ny > m || a[nx][ny] != 0) {\n        dir = (dir + 1) % 4;\n        nx = x + dx[dir]; ny = y + dy[dir];\n    }\n    x = nx; y = ny;\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Quên kiểm tra điều kiện biên `nx < 1 || nx > n || ny < 1 || ny > m` **trước** khi truy cập `a[nx][ny]` gây lỗi truy cập bộ nhớ (RE).",
   "mermaidCode": "flowchart TD\n    A[Mảng 2 chiều M x N] --> B[Hệ tọa độ Ma trận]\n    B --> B1[i là Hàng chạy từ trên xuống]\n    B --> B2[j là Cột chạy từ trái sang phải]\n    A --> C[Tính chất Đường chéo]\n    C --> C1[\"Chéo chính: i - j không đổi\"]\n    C --> C2[\"Chéo phụ: i + j không đổi\"]\n    A --> D[Kỹ thuật dx dy]\n    D --> D1[4 hướng kề cạnh]\n    D --> D2[8 hướng cả góc chéo]\n    D --> D3[Luôn kiểm tra 1 <= u <= M và 1 <= v <= N]",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 105;\nint a[MAXN][MAXN];\n\n// Mảng 4 hướng: Lên, Xuống, Trái, Phải\nint dx[4] = {-1, 1, 0, 0};\nint dy[4] = {0, 0, -1, 1};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int m = 3, n = 3;\n    // Khởi tạo ma trận 3x3 mẫu\n    int val = 1;\n    for (int i = 1; i <= m; i++)\n        for (int j = 1; j <= n; j++)\n            a[i][j] = val++;\n\n    // Tính tổng các ô kề cạnh với ô (1, 2) [giá trị là 2]\n    int x = 1, y = 2, sum = 0;\n    for (int k = 0; k < 4; k++) {\n        int u = x + dx[k]; // Tọa độ hàng mới\n        int v = y + dy[k]; // Tọa độ cột mới\n        // Kiểm tra (u, v) có nằm trong ma trận không\n        if (u >= 1 && u <= m && v >= 1 && v <= n) {\n            sum += a[u][v];\n        }\n    }\n    cout << \"Tong 4 o ke canh (1,2) la: \" << sum << '\\n'; // 5 + 1 + 3 = 9\n    return 0;\n}",
@@ -77,6 +77,171 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Truy vấn phần tử (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/mang2d"
+    },
+    {
+      "title": "Min max trên hàng (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/minmaxtrenhang"
+    },
+    {
+      "title": "Min max trên cột (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/minmaxtrencot"
+    },
+    {
+      "title": "Sắp xếp hàng (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/sapxephang"
+    },
+    {
+      "title": "Sắp xếp cột (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/sapxepcot"
+    },
+    {
+      "title": "Tổng đường chéo (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/sumdia"
+    },
+    {
+      "title": "Liên thông (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_lthong"
+    },
+    {
+      "title": "Tam giác pascal (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_tamgiacpas"
+    },
+    {
+      "title": "Hiện diện (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_hiendien"
+    },
+    {
+      "title": "Tổng đường chéo (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/sumdia"
+    },
+    {
+      "title": "Phủ điểm (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_phudiem"
+    },
+    {
+      "title": "Thao tác đổi chỗ (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_doicho1"
+    },
+    {
+      "title": "Đếm số K (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_dem2kc"
+    },
+    {
+      "title": "Lớn Hơn Trung Bình Cộng (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_tbm2c"
+    },
+    {
+      "title": "Cột Chẵn (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_cotchan"
+    },
+    {
+      "title": "Tổng Bảng Con (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_sumbangcon"
+    },
+    {
+      "title": "Tổng Bàn Cờ Vua (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_bangcovua"
+    },
+    {
+      "title": "Quân hậu (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/quanhau"
+    },
+    {
+      "title": "Xoay bảng (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/xoaybang"
+    },
+    {
+      "title": "Tổng Chữ Thập (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/tngchthp"
+    },
+    {
+      "title": "Điểm yên ngựa (Saddle Point) (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/imynngasaddlepoint"
+    },
+    {
+      "title": "Đảo viền ma trận (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/ovinmatrn"
+    },
+    {
+      "title": "Kiểm tra đối xứng (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/kimtraixng"
+    },
+    {
+      "title": "Tổng đường chéo lớn nhất (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/tngngcholnnht"
+    },
+    {
+      "title": "ZigZag 1 (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/zigzag1"
+    },
+    {
+      "title": "Zig Zag 2 (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/zigzag2"
+    },
+    {
+      "title": "Xoắn ốc thuận (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/xoanoc_thuan"
+    },
+    {
+      "title": "Xoắn ốc từ tâm (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/xoanoc_nguoc"
+    },
+    {
+      "title": "Vẽ tam giác Pascal (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/vtamgicpascal"
+    },
+    {
+      "title": "Zig Zag 2 (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/zigzag2"
+    },
+    {
+      "title": "Xoắn ốc thuận (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/xoanoc_thuan"
+    },
+    {
+      "title": "Xoắn ốc từ tâm (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/xoanoc_nguoc"
+    },
+    {
+      "title": "Gấp Giấy Nghệ Thuật (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_origami"
+    },
     {
       "title": "MT01 - Nhập xuất và tính toán trên ma trận",
       "platform": "Luyện Code (LCOJ)",

@@ -4,7 +4,7 @@
   "stage": "Chặng 1: Cấp Trường",
   "visualizerType": null,
   "analogy": "Đánh giá Big-O giống như xem bản đồ trước khi đi phượt: nếu quãng đường dài 1000 km mà bạn định đi bộ (O(N^2)) thì chắc chắn trễ giờ (TLE). Bạn phải nhìn giới hạn đề bài (quãng đường) để chọn đúng phương tiện — xe máy (O(N log N)) hay máy bay (O(log N)) — trước khi bắt đầu gõ dòng code đầu tiên.",
-  "theory": "### 1. Bản chất & Khi nào dùng\nTrong thi HSG Tin học, viết ra một đoạn code chạy đúng kết quả mới chỉ đạt 50% yêu cầu; 50% còn lại là code phải chạy **đủ nhanh** (không bị **TLE - Time Limit Exceeded**) và tốn **đủ ít bộ nhớ** (không bị **MLE - Memory Limit Exceeded**). Đánh giá độ phức tạp **Big-O** giúp bạn ước lượng tốc độ thuật toán ngay trên giấy trước khi code, tránh mất 30 phút code xong một thuật toán chắc chắn bị TLE.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Quy tắc bỏ hằng số và bậc thấp:** Big-O chỉ giữ lại số hạng tăng nhanh nhất khi $N$ lớn. Ví dụ: $3N^2 + 5N + 100 \\rightarrow O(N^2)$.\n- **Quy tắc vàng $10^8$ phép tính/giây:** Máy chấm Themis hoặc các OJ hiện đại thực hiện được khoảng $10^8$ (100 triệu) phép toán cơ bản mỗi giây. Từ giới hạn $N$ của đề bài (với Time Limit = 1 giây), ta suy ngược ra độ phức tạp tối đa được phép dùng:\n  - $N \\le 20$: $O(2^N)$ hoặc $O(N!)$ (Quay lui, Bitmask).\n  - $N \\le 500$: $O(N^3)$ (3 vòng `for` lồng nhau).\n  - $N \\le 5000$: $O(N^2)$ (2 vòng `for` lồng nhau).\n  - $N \\le 10^5 \\sim 5 \\cdot 10^5$: $O(N \\log N)$ (Sort, Binary Search, STL).\n  - $N \\le 10^6 \\sim 10^7$: $O(N)$ (Duyệt tuyến tính, 2 con trỏ, Prefix Sum).\n  - $N \\le 10^{12}$: $O(\\sqrt{N})$ (Số học).\n  - $N \\le 10^{18}$: $O(\\log N)$ hoặc $O(1)$ (Công thức toán, Euclid, Chặt nhị phân).\n- **Ước lượng bộ nhớ RAM (tránh MLE):**\n  - `bool`, `char`: **1 byte**.\n  - `int`: **4 bytes**.\n  - `long long`, `double`: **8 bytes**.\n  - Quy đổi: $1\\text{ MB} \\approx 10^6\\text{ bytes}$. Vậy với giới hạn chuẩn **256 MB**, bạn chỉ khai báo được tối đa khoảng **$6 \\cdot 10^7$ phần tử `int`** hoặc **$3 \\cdot 10^7$ phần tử `long long`**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy hằng số ẩn (Constant Factor):** Một thuật toán $O(N)$ nhưng bên trong có nhiều phép chia dư `%` hoặc dùng `map`/`set` có thể chậm hơn nhiều so với $O(N)$ thuần cộng trừ. Luôn nhắm mục tiêu tổng số phép tính $\\le 5 \\cdot 10^7$ để an toàn tuyệt đối.\n- **Bẫy khai báo mảng lớn trong hàm `main()` (Stack Overflow):** Bộ nhớ Stack cục bộ trên Windows/Themis thường chỉ có 1–8 MB. Nếu bạn viết `int a[1000000];` bên trong `int main()`, chương trình sẽ chết ngay lập tức (Runtime Error / 0 điểm) dù đề cho 256 MB RAM! **Quy tắc vàng:** Mọi mảng lớn hơn $10^5$ phần tử BẮT BUỘC phải khai báo **toàn cục** (bên ngoài `int main()`).\n- **Bẫy mảng 2 chiều gây MLE:** Khai báo `long long dp[10000][10000];` tốn $10^8 \\times 8\\text{ bytes} = 800\\text{ MB}$, chắc chắn vượt quá giới hạn 256 MB và bị MLE ngay lập tức.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong thi HSG Tin học, viết ra một đoạn code chạy đúng kết quả mới chỉ đạt 50% yêu cầu; 50% còn lại là code phải chạy **đủ nhanh** (không bị **TLE - Time Limit Exceeded**) và tốn **đủ ít bộ nhớ** (không bị **MLE - Memory Limit Exceeded**). Đánh giá độ phức tạp **Big-O** giúp bạn ước lượng tốc độ thuật toán ngay trên giấy trước khi code, tránh mất 30 phút code xong một thuật toán chắc chắn bị TLE.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Quy tắc bỏ hằng số và bậc thấp:** Big-O chỉ giữ lại số hạng tăng nhanh nhất khi $N$ lớn. Ví dụ: $3N^2 + 5N + 100 \\rightarrow O(N^2)$.\n- **Quy tắc vàng $10^8$ phép tính/giây:** Máy chấm Themis hoặc các OJ hiện đại thực hiện được khoảng $10^8$ (100 triệu) phép toán cơ bản mỗi giây. Từ giới hạn $N$ của đề bài (với Time Limit = 1 giây), ta suy ngược ra độ phức tạp tối đa được phép dùng:\n  - $N \\le 20$: $O(2^N)$ hoặc $O(N!)$ (Quay lui, Bitmask).\n  - $N \\le 500$: $O(N^3)$ (3 vòng `for` lồng nhau).\n  - $N \\le 5000$: $O(N^2)$ (2 vòng `for` lồng nhau).\n  - $N \\le 10^5 \\sim 5 \\cdot 10^5$: $O(N \\log N)$ (Sort, Binary Search, STL).\n  - $N \\le 10^6 \\sim 10^7$: $O(N)$ (Duyệt tuyến tính, 2 con trỏ, Prefix Sum).\n  - $N \\le 10^{12}$: $O(\\sqrt{N})$ (Số học).\n  - $N \\le 10^{18}$: $O(\\log N)$ hoặc $O(1)$ (Công thức toán, Euclid, Chặt nhị phân).\n- **Ước lượng bộ nhớ RAM (tránh MLE):**\n  - `bool`, `char`: **1 byte**.\n  - `int`: **4 bytes**.\n  - `long long`, `double`: **8 bytes**.\n  - Quy đổi: $1\\text{ MB} \\approx 10^6\\text{ bytes}$. Vậy với giới hạn chuẩn **256 MB**, bạn chỉ khai báo được tối đa khoảng **$6 \\cdot 10^7$ phần tử `int`** hoặc **$3 \\cdot 10^7$ phần tử `long long`**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy hằng số ẩn (Constant Factor):** Một thuật toán $O(N)$ nhưng bên trong có nhiều phép chia dư `%` hoặc dùng `map`/`set` có thể chậm hơn nhiều so với $O(N)$ thuần cộng trừ. Luôn nhắm mục tiêu tổng số phép tính $\\le 5 \\cdot 10^7$ để an toàn tuyệt đối.\n- **Bẫy khai báo mảng lớn trong hàm `main()` (Stack Overflow):** Bộ nhớ Stack cục bộ trên Windows/Themis thường chỉ có 1–8 MB. Nếu bạn viết `int a[1000000];` bên trong `int main()`, chương trình sẽ chết ngay lập tức (Runtime Error / 0 điểm) dù đề cho 256 MB RAM! **Quy tắc vàng:** Mọi mảng lớn hơn $10^5$ phần tử BẮT BUỘC phải khai báo **toàn cục** (bên ngoài `int main()`).\n- **Bẫy mảng 2 chiều gây MLE:** Khai báo `long long dp[10000][10000];` tốn $10^8 \\times 8\\text{ bytes} = 800\\text{ MB}$, chắc chắn vượt quá giới hạn 256 MB và bị MLE ngay lập tức.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Đánh giá Big-O & Kỹ thuật tính tổng đóng góp (Contribution Technique)\n1. **Dấu hiệu nhận diện trong đề thi:** Đề cho $N \\le 10^5$ hoặc $10^6$ và yêu cầu tính tổng mọi đoạn con $\\sum_{l \\le r} \\text{sum}(l, r)$, tổng chênh lệch mọi cặp $\\sum_{i < j} |a_i - a_j|$, tổng bình phương mọi đoạn con, hoặc kiểm tra tính chất mảng trong $O(N)$ thay vì $O(N^2)$.\n2. **Bản chất tư duy & Công thức biến đổi:** Thay vì duyệt mọi đoạn con $[l, r]$ tốn $O(N^2)$, ta đảo ngược góc nhìn: **mỗi phần tử $a_i$ xuất hiện trong bao nhiêu đoạn con?**\n   - Số đoạn con chứa $a_i$ (chỉ số 1-based): có $i$ cách chọn đầu trái ($1 \\dots i$) và $(N - i + 1)$ cách chọn đầu phải ($i \\dots N$) $\\implies$ xuất hiện $i \\cdot (N - i + 1)$ lần!\n   - **Tổng chênh lệch $\\sum_{i < j} |a_i - a_j|$:** Sắp xếp mảng tăng dần ($a_1 \\le a_2 \\le \\dots \\le a_N$). Khi đó phần tử $a_i$ mang dấu $+$ với $i - 1$ phần tử đứng trước và dấu $-$ với $N - i$ phần tử đứng sau $\\implies$ đóng góp $(2i - N - 1) \\cdot a_i$.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n// Tính tổng mọi đoạn con trong O(N) modulo 1e9+7\nconst long long MOD = 1e9 + 7;\nlong long ans = 0;\nfor (int i = 1; i <= n; ++i) {\n    long long ways = (1LL * i * (n - i + 1)) % MOD;\n    long long val = ((a[i] % MOD) + MOD) % MOD;\n    ans = (ans + ways * val) % MOD;\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Phép nhân `1LL * i * (n - i + 1)` có thể lên tới $2.5 \\cdot 10^{11}$ (tràn `int`), và khi nhân tiếp với `a[i]` chưa lấy mod sẽ tràn `long long`. Luôn mod từng thừa số trước khi nhân.",
   "mermaidCode": "flowchart TD\n    A[Doc gioi han N cua de bai] --> B{N nho hon 5000?}\n    B -->|Co| C[Co the dung O N^2]\n    B -->|Khong| D{N den 10^5?}\n    D -->|Co| E[Bat buoc O N log N hoac O N]\n    D -->|Khong| F{N den 10^12?}\n    F -->|Co| G[Dung O can N]\n    F -->|Khong| H[Dung O log N hoac O 1]\n    E --> I[\"Kiem tra RAM: Mang lon khai bao toan cuc\"]",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 1e6 + 5;\nlong long a[MAXN]; // Khai bao toan cuc: 10^6 * 8 bytes = 8 MB (An toan)\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 100000;\n    // Vong lap O(N): Khoang 10^5 phep tinh (~0.001 giay)\n    long long sum = 0;\n    for (int i = 1; i <= n; i++) {\n        a[i] = i;\n        sum += a[i];\n    }\n    cout << \"Tong O(N) = \" << sum << '\\n';\n\n    // Cong thuc O(1): Chi mat dung 1 phep tinh\n    long long sumO1 = 1LL * n * (n + 1) / 2;\n    cout << \"Tong O(1) = \" << sumO1 << '\\n';\n    return 0;\n}",
@@ -77,6 +77,51 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "ICPC 2024 miền Trung - G: Corner-Shared Cells (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/icpc24_mt_g"
+    },
+    {
+      "title": "Bedao Regular Contest 06 - PYRAMID2 (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/bedao_r06_pyramid2"
+    },
+    {
+      "title": "Bedao Mini Contest 08 - CHECKARRAY (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/bedao_m08_checkarray"
+    },
+    {
+      "title": "Bedao Grand Contest 12 - ODDEVEN (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/bedao_g12_oddeven"
+    },
+    {
+      "title": "Tổng đoạn con (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/gogovoi_sumsubarray"
+    },
+    {
+      "title": "Tổng chênh lệch (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/gogovoi_sum_diff"
+    },
+    {
+      "title": "Tổng đoạn con (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_sumsubarray"
+    },
+    {
+      "title": "Tổng chênh lệch (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_sum_diff"
+    },
+    {
+      "title": "Tổng bình phương mọi đoạn con (Mức độ: Khó)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/gogovoi_sub2array"
+    },
     {
       "title": "Missing Number (Tìm số còn thiếu O(N))",
       "platform": "CSES",

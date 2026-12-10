@@ -4,7 +4,7 @@
   "stage": "Chặng 1: Cấp Trường",
   "visualizerType": null,
   "analogy": "Xâu ký tự std::string giống như một đoàn tàu hỏa mà mỗi toa chở đúng 1 chữ cái (char). Mỗi chữ cái lại mang một 'số căn cước' riêng trong bảng mã ASCII, giúp bạn dễ dàng biến chữ thường thành chữ hoa hay biến ký tự '5' thành số 5 chỉ bằng một phép cộng trừ đơn giản.",
-  "theory": "### 1. Bản chất & Khi nào dùng\nTrong C++, `std::string` là kiểu dữ liệu chuyên dùng để lưu trữ và xử lý văn bản (tên người, mật khẩu, chuỗi số siêu lớn lên tới $10^5$ chữ số mà `long long` không chứa nổi). Khác với mảng ký tự `char[]` kiểu C cũ dễ lỗi, `std::string` tự động co giãn kích thước, hỗ trợ cộng xâu (`+`), so sánh trực tiếp (`==`, `<`, `>`) và có sẵn hàng loạt hàm xử lý cực mạnh.\n\nLưu ý quan trọng: Khác với mảng số ta thường dùng 1-based, **`std::string` mặc định đánh chỉ số 0-based** từ `0` đến `s.size() - 1` (tuy nhiên bạn vẫn có thể thêm 1 dấu cách ở đầu `s = \" \" + s;` nếu muốn dùng 1-based).\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Nhập xâu có dấu cách (`getline`) & Bẫy `cin.ignore()`:**\n  - `cin >> s;` chỉ đọc đến dấu cách hoặc xuống dòng đầu tiên.\n  - `getline(cin, s);` đọc trọn vẹn cả một dòng (bao gồm cả dấu cách).\n  - **Kinh điển:** Nếu trước `getline` bạn có dùng `cin >> n;`, ký tự xuống dòng `'\\n'` vẫn còn kẹt lại trong bộ đệm nhập. `getline` sẽ đọc ngay ký tự `'\\n'` đó và trả về xâu rỗng! Cách khắc phục: Gọi `cin.ignore();` (hoặc `getline(cin >> ws, s);`) ngay trước `getline`.\n- **Bảng mã ASCII cốt lõi cần thuộc lòng:**\n  - Ký tự chữ số `'0'` đến `'9'`: Mã ASCII từ `48` đến `57`. Chuyển ký tự số sang số nguyên: `int d = c - '0';`.\n  - Ký tự chữ hoa `'A'` đến `'Z'`: Mã ASCII từ `65` đến `90`.\n  - Ký tự chữ thường `'a'` đến `'z'`: Mã ASCII từ `97` đến `122` (cách chữ hoa đúng `32` đơn vị).\n  - Đổi thường $\\leftrightarrow$ hoa: `tolower(c)`, `toupper(c)` hoặc `c - 32` / `c + 32`.\n- **Các hàm thông dụng & Độ phức tạp:**\n  - `s.size()` / `s.length()`: Lấy độ dài xâu — $O(1)$.\n  - `s.push_back(c)` hoặc `s += c`: Thêm 1 ký tự vào cuối — $O(1)$.\n  - `s.substr(pos, len)`: Cắt xâu con từ vị trí `pos` độ dài `len` — $O(\\text{len})$.\n  - `stoi(s)` / `stoll(s)`: Chuyển xâu sang `int` / `long long`. `to_string(x)`: Chuyển số sang xâu.\n  - **Kiểm tra xâu đối xứng (Palindrome):** So sánh từng cặp `s[i]` với `s[n - 1 - i]` với `i` chạy từ `0` đến `n/2 - 1` — $O(N)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy TLE khi nối xâu `s = s + c;`:**\n   Trong vòng lặp $N = 10^5$ lần, lệnh `s = s + c;` sẽ **tạo bản sao toàn bộ xâu `s`** rồi mới nối thêm `c` $\\rightarrow$ Độ phức tạp bị vọt lên **$O(N^2)$ gây TLE**! Luôn dùng `s += c;` hoặc `s.push_back(c);` (chỉ tốn $O(1)$).\n2. **Bẫy ký tự `'\\r'` (Carriage Return) khi chấm file Windows trên Linux:**\n   File `.INP` tạo trên Windows thường kết thúc dòng bằng `\\r\\n`. Khi đọc bằng `getline(cin, s)` trên máy chấm Linux, ký tự `'\\r'` có thể dính ở cuối xâu `s` làm sai độ dài và sai kiểm tra đối xứng! Quy tắc vàng: Sau `getline`, luôn thêm dòng: `if (!s.empty() && s.back() == '\\r') s.pop_back();`.\n3. **Bẫy `s.size() - 1` bị tràn số không dấu (Unsigned Underflow):**\n   Hàm `s.size()` trả về kiểu số nguyên không dấu `size_t`. Nếu xâu `s` rỗng (`s.size() == 0`), biểu thức `s.size() - 1` KHÔNG bằng `-1` mà biến thành số dương khổng lồ $1.8 \\times 10^{19}$, khiến vòng lặp `for (int i = 0; i < s.size() - 1; i++)` chạy vô tận và sập chương trình! Luôn ép kiểu: `int n = s.size();` rồi mới dùng `n - 1`.\n4. **Bẫy `stoll(s)` với số lớn hơn 18 chữ số:**\n   Nếu đề cho số nguyên có tới $10^5$ chữ số, tuyệt đối không gọi `stoll(s)` (sẽ bị lỗi Runtime Error `std::out_of_range`), mà phải xử lý trực tiếp trên từng ký tự của `string`.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong C++, `std::string` là kiểu dữ liệu chuyên dùng để lưu trữ và xử lý văn bản (tên người, mật khẩu, chuỗi số siêu lớn lên tới $10^5$ chữ số mà `long long` không chứa nổi). Khác với mảng ký tự `char[]` kiểu C cũ dễ lỗi, `std::string` tự động co giãn kích thước, hỗ trợ cộng xâu (`+`), so sánh trực tiếp (`==`, `<`, `>`) và có sẵn hàng loạt hàm xử lý cực mạnh.\n\nLưu ý quan trọng: Khác với mảng số ta thường dùng 1-based, **`std::string` mặc định đánh chỉ số 0-based** từ `0` đến `s.size() - 1` (tuy nhiên bạn vẫn có thể thêm 1 dấu cách ở đầu `s = \" \" + s;` nếu muốn dùng 1-based).\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Nhập xâu có dấu cách (`getline`) & Bẫy `cin.ignore()`:**\n  - `cin >> s;` chỉ đọc đến dấu cách hoặc xuống dòng đầu tiên.\n  - `getline(cin, s);` đọc trọn vẹn cả một dòng (bao gồm cả dấu cách).\n  - **Kinh điển:** Nếu trước `getline` bạn có dùng `cin >> n;`, ký tự xuống dòng `'\\n'` vẫn còn kẹt lại trong bộ đệm nhập. `getline` sẽ đọc ngay ký tự `'\\n'` đó và trả về xâu rỗng! Cách khắc phục: Gọi `cin.ignore();` (hoặc `getline(cin >> ws, s);`) ngay trước `getline`.\n- **Bảng mã ASCII cốt lõi cần thuộc lòng:**\n  - Ký tự chữ số `'0'` đến `'9'`: Mã ASCII từ `48` đến `57`. Chuyển ký tự số sang số nguyên: `int d = c - '0';`.\n  - Ký tự chữ hoa `'A'` đến `'Z'`: Mã ASCII từ `65` đến `90`.\n  - Ký tự chữ thường `'a'` đến `'z'`: Mã ASCII từ `97` đến `122` (cách chữ hoa đúng `32` đơn vị).\n  - Đổi thường $\\leftrightarrow$ hoa: `tolower(c)`, `toupper(c)` hoặc `c - 32` / `c + 32`.\n- **Các hàm thông dụng & Độ phức tạp:**\n  - `s.size()` / `s.length()`: Lấy độ dài xâu — $O(1)$.\n  - `s.push_back(c)` hoặc `s += c`: Thêm 1 ký tự vào cuối — $O(1)$.\n  - `s.substr(pos, len)`: Cắt xâu con từ vị trí `pos` độ dài `len` — $O(\\text{len})$.\n  - `stoi(s)` / `stoll(s)`: Chuyển xâu sang `int` / `long long`. `to_string(x)`: Chuyển số sang xâu.\n  - **Kiểm tra xâu đối xứng (Palindrome):** So sánh từng cặp `s[i]` với `s[n - 1 - i]` với `i` chạy từ `0` đến `n/2 - 1` — $O(N)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy TLE khi nối xâu `s = s + c;`:**\n   Trong vòng lặp $N = 10^5$ lần, lệnh `s = s + c;` sẽ **tạo bản sao toàn bộ xâu `s`** rồi mới nối thêm `c` $\\rightarrow$ Độ phức tạp bị vọt lên **$O(N^2)$ gây TLE**! Luôn dùng `s += c;` hoặc `s.push_back(c);` (chỉ tốn $O(1)$).\n2. **Bẫy ký tự `'\\r'` (Carriage Return) khi chấm file Windows trên Linux:**\n   File `.INP` tạo trên Windows thường kết thúc dòng bằng `\\r\\n`. Khi đọc bằng `getline(cin, s)` trên máy chấm Linux, ký tự `'\\r'` có thể dính ở cuối xâu `s` làm sai độ dài và sai kiểm tra đối xứng! Quy tắc vàng: Sau `getline`, luôn thêm dòng: `if (!s.empty() && s.back() == '\\r') s.pop_back();`.\n3. **Bẫy `s.size() - 1` bị tràn số không dấu (Unsigned Underflow):**\n   Hàm `s.size()` trả về kiểu số nguyên không dấu `size_t`. Nếu xâu `s` rỗng (`s.size() == 0`), biểu thức `s.size() - 1` KHÔNG bằng `-1` mà biến thành số dương khổng lồ $1.8 \\times 10^{19}$, khiến vòng lặp `for (int i = 0; i < s.size() - 1; i++)` chạy vô tận và sập chương trình! Luôn ép kiểu: `int n = s.size();` rồi mới dùng `n - 1`.\n4. **Bẫy `stoll(s)` với số lớn hơn 18 chữ số:**\n   Nếu đề cho số nguyên có tới $10^5$ chữ số, tuyệt đối không gọi `stoll(s)` (sẽ bị lỗi Runtime Error `std::out_of_range`), mà phải xử lý trực tiếp trên từng ký tự của `string`.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Chuẩn hóa xâu, Đếm từ, RLE (Nén xâu) & Kiểm tra xâu con\n1. **Dấu hiệu nhận diện trong đề thi:** Xóa khoảng trắng thừa và chuẩn hóa hoa/thường, kiểm tra mật khẩu mạnh, nén xâu theo độ dài chạy (RLE: `aaabb` $\\to$ `3a2b`), kiểm tra xâu $A$ có phải dãy con (subsequence) của $B$, tách số trong xâu, hoặc kiểm tra xâu họ hàng (anagram).\n2. **Bản chất tư duy & Công thức biến đổi:**\n   - **Chuẩn hóa & Đếm từ:** Dùng `stringstream ss(s); while (ss >> word) { ... }` tự động bỏ toàn bộ khoảng trắng thừa ở đầu, cuối và giữa các từ.\n   - **Kiểm tra Anagram (Họ hàng):** Đếm tần suất 26 chữ cái `cnt[c - 'a']` của hai xâu rồi so sánh, hoặc `sort` cả hai xâu trong $O(N \\log N)$.\n   - **LCM xâu ($S$ và $T$):** Hai xâu có bội chung khi và chỉ khi `S + T == T + S`; khi đó xâu lặp nhỏ nhất có độ dài $\\text{lcm}(|S|, |T|)$.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n// Nén xâu Run-Length Encoding (RLE)\nstring rle = \"\";\nfor (int i = 0; i < (int)s.size(); ) {\n    int j = i;\n    while (j < (int)s.size() && s[j] == s[i]) ++j;\n    rle += to_string(j - i) + s[i];\n    i = j;\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Dùng `getline(cin, s)` ngay sau `cin >> n` mà quên `cin.ignore()` (hoặc `getline(cin >> ws, s)`) khiến `s` đọc phải chuỗi rỗng.\n   - Gọi `s.size() - 1` khi `s` rỗng: `s.size()` trả về `size_t` (không dấu), `0 - 1` bị tràn thành $2^{64}-1$ gây lỗi vòng lặp vô tận! Luôn ép `(int)s.size()`.",
   "mermaidCode": "flowchart TD\n    A[\"Xâu ký tự std::string\"] --> B[Nhập xuất an toàn]\n    B --> B1[cin đọc 1 từ không dấu cách]\n    B --> B2[getline đọc cả dòng kèm cin.ignore]\n    B --> B3[Xóa ký tự \\r cuối dòng nếu có]\n    A --> C[Mã ASCII & Chuyển đổi]\n    C --> C1[\"Ký tự số sang int: c - '0'\"]\n    C --> C2[\"Chữ hoa thường: tolower toupper\"]\n    C --> C3[\"Số <-> Xâu: stoll và to_string\"]\n    A --> D[Tối ưu & Bẫy Themis]\n    D --> D1[Dùng s += c thay vì s = s + c]\n    D --> D2[Ép int n = s.size tránh tràn âm]",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string s = \"RaceCar\";\n    int n = s.size(); // Ép sang int để tránh lỗi unsigned\n\n    // 1. Đưa toàn bộ về chữ thường\n    for (int i = 0; i < n; i++) {\n        s[i] = tolower(s[i]);\n    }\n\n    // 2. Kiểm tra xâu đối xứng (Palindrome)\n    bool isPalin = true;\n    for (int i = 0; i < n / 2; i++) {\n        if (s[i] != s[n - 1 - i]) {\n            isPalin = false;\n            break; // Phát hiện khác nhau thì dừng ngay\n        }\n    }\n\n    if (isPalin) cout << s << \" la xau doi xung\\n\";\n    else cout << s << \" khong doi xung\\n\";\n    return 0;\n}",
@@ -77,6 +77,106 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Chữ thường (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_chuthuong"
+    },
+    {
+      "title": "Mật khẩu mạnh (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_matkhaumanh"
+    },
+    {
+      "title": "Đếm xâu (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_demxau"
+    },
+    {
+      "title": "Đếm từ (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_demtu"
+    },
+    {
+      "title": "Chuẩn hoá (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_normalize"
+    },
+    {
+      "title": "Cặp xâu (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_samestr"
+    },
+    {
+      "title": "Chèn xóa (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/chnxa"
+    },
+    {
+      "title": "Chuyển đổi ngày (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_day"
+    },
+    {
+      "title": "Cắt xâu (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_catxau"
+    },
+    {
+      "title": "Run-length encoding (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_rle"
+    },
+    {
+      "title": "Xâu nhỏ nhất (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_xaunhonhatxoak"
+    },
+    {
+      "title": "Kiểm tra xâu con (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_checksubseq"
+    },
+    {
+      "title": "Đối xứng (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_coban_doixung"
+    },
+    {
+      "title": "Đảo ngược (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_reverse"
+    },
+    {
+      "title": "Xoay vòng (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_shift"
+    },
+    {
+      "title": "Tách số (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_locso"
+    },
+    {
+      "title": "Xâu min (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_xaumin"
+    },
+    {
+      "title": "Họ hàng (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_coban_hohang"
+    },
+    {
+      "title": "LCM xâu (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_lcm"
+    },
+    {
+      "title": "Cow (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_cow"
+    },
     {
       "title": "STR01 - Chuẩn hóa xâu ký tự",
       "platform": "Luyện Code (LCOJ)",

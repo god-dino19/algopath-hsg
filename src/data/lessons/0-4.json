@@ -4,7 +4,7 @@
   "stage": "Chặng 0: C++ Từ số 0",
   "visualizerType": null,
   "analogy": "Phép chia lấy dư (%) giống như kim đồng hồ: dù bạn quay 25 tiếng thì kim vẫn chỉ số 1 (25 % 12 = 1). Còn các phép toán Bit (&, |, ^, <<, >>) giống như việc bạn bật/tắt trực tiếp từng công tắc đèn nhị phân 0 và 1 bên trong con chip CPU, giúp tính toán nhanh như chớp.",
-  "theory": "### 1. Bản chất & Khi nào dùng\nMọi thuật toán từ cơ bản đến nâng cao đều được xây dựng từ các phép toán số học (`+`, `-`, `*`, `/`, `%`), phép toán logic (`&&`, `||`, `!`) để kiểm tra điều kiện, và phép toán thao tác bit (`&`, `|`, `^`, `<<`, `>>`) để tối ưu tốc độ hoặc biểu diễn tập hợp (Bitmask ở Chặng 2-4).\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Toán tử số học & Phép chia trong C++:**\n- Nếu cả hai số đều là số nguyên, phép `/` là **chia lấy phần nguyên** (bỏ phần thập phân): `7 / 2 = 3`, `-7 / 2 = -3`.\n- Phép `%` (modulo) lấy **phần dư**: `7 % 2 = 1`. Lưu ý: `%` chỉ dùng cho số nguyên, không dùng được cho `double`.\n\n**b) Toán tử so sánh & Logic:**\n- So sánh: `==` (bằng), `!=` (khác), `<`, `<=`, `>`, `>=`.\n- Logic: `&&` (VÀ - đúng khi cả 2 cùng đúng), `||` (HOẶC - đúng khi ít nhất 1 cái đúng), `!` (PHỦ ĐỊNH - đảo đúng thành sai).\n\n**c) Thao tác Bit cơ bản (xử lý trực tiếp trên hệ nhị phân):**\n- `&` (AND): Bằng 1 khi cả hai bit đều là 1. **Mẹo:** `(n & 1)` trả về `1` nếu `n` lẻ, `0` nếu `n` chẵn.\n- `|` (OR): Bằng 1 khi ít nhất một bit là 1.\n- `^` (XOR): Bằng 1 khi hai bit khác nhau. Tính chất cực mạnh: `a ^ a = 0` và `a ^ 0 = a`.\n- `<<` (Dịch trái): `a << k` tương đương $a \\times 2^k$. Ví dụ `1 << 3` bằng $2^3 = 8$.\n- `>>` (Dịch phải): `a >> k` tương đương $\\lfloor a / 2^k \\rfloor$. Ví dụ `10 >> 1` bằng `5`.\n\n**Độ phức tạp:** Toàn bộ các phép toán số học, logic và thao tác bit đều thực thi trực tiếp trên thanh ghi CPU với thời gian $O(1)$ và bộ nhớ $O(1)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy chia dư số âm (`%` với số âm):** Trong Toán học, $-7 \\bmod 3 = 2$ (số dư luôn dương). Nhưng trong C++, `-7 % 3` lại trả về **`-1`**! Nếu bạn dùng kết quả này làm chỉ số mảng `a[x % k]` sẽ bị lỗi truy cập mảng âm (**RE - Runtime Error**). **Công thức vàng chống số dư âm:** `((a % m) + m) % m`.\n- **Bẫy tràn số với phép dịch bit `1 << k`:** Hằng số `1` mặc định là `int` (32-bit). Nếu bạn viết `1 << 31` hoặc `1 << 40`, nó sẽ bị **tràn số (Undefined Behavior)**. Luôn viết **`1LL << k`** khi $k \\ge 31$!\n- **Thứ tự ưu tiên toán tử Bit:** Các toán tử `&`, `|`, `^` có độ ưu tiên **thấp hơn** `==` và `!=`. Nếu viết `if (n & 1 == 0)` máy sẽ hiểu là `n & (1 == 0)` (luôn sai!). **Quy tắc vàng:** Luôn bọc phép toán bit trong ngoặc tròn: `if ((n & 1) == 0)`.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nMọi thuật toán từ cơ bản đến nâng cao đều được xây dựng từ các phép toán số học (`+`, `-`, `*`, `/`, `%`), phép toán logic (`&&`, `||`, `!`) để kiểm tra điều kiện, và phép toán thao tác bit (`&`, `|`, `^`, `<<`, `>>`) để tối ưu tốc độ hoặc biểu diễn tập hợp (Bitmask ở Chặng 2-4).\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Toán tử số học & Phép chia trong C++:**\n- Nếu cả hai số đều là số nguyên, phép `/` là **chia lấy phần nguyên** (bỏ phần thập phân): `7 / 2 = 3`, `-7 / 2 = -3`.\n- Phép `%` (modulo) lấy **phần dư**: `7 % 2 = 1`. Lưu ý: `%` chỉ dùng cho số nguyên, không dùng được cho `double`.\n\n**b) Toán tử so sánh & Logic:**\n- So sánh: `==` (bằng), `!=` (khác), `<`, `<=`, `>`, `>=`.\n- Logic: `&&` (VÀ - đúng khi cả 2 cùng đúng), `||` (HOẶC - đúng khi ít nhất 1 cái đúng), `!` (PHỦ ĐỊNH - đảo đúng thành sai).\n\n**c) Thao tác Bit cơ bản (xử lý trực tiếp trên hệ nhị phân):**\n- `&` (AND): Bằng 1 khi cả hai bit đều là 1. **Mẹo:** `(n & 1)` trả về `1` nếu `n` lẻ, `0` nếu `n` chẵn.\n- `|` (OR): Bằng 1 khi ít nhất một bit là 1.\n- `^` (XOR): Bằng 1 khi hai bit khác nhau. Tính chất cực mạnh: `a ^ a = 0` và `a ^ 0 = a`.\n- `<<` (Dịch trái): `a << k` tương đương $a \\times 2^k$. Ví dụ `1 << 3` bằng $2^3 = 8$.\n- `>>` (Dịch phải): `a >> k` tương đương $\\lfloor a / 2^k \\rfloor$. Ví dụ `10 >> 1` bằng `5`.\n\n**Độ phức tạp:** Toàn bộ các phép toán số học, logic và thao tác bit đều thực thi trực tiếp trên thanh ghi CPU với thời gian $O(1)$ và bộ nhớ $O(1)$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy chia dư số âm (`%` với số âm):** Trong Toán học, $-7 \\bmod 3 = 2$ (số dư luôn dương). Nhưng trong C++, `-7 % 3` lại trả về **`-1`**! Nếu bạn dùng kết quả này làm chỉ số mảng `a[x % k]` sẽ bị lỗi truy cập mảng âm (**RE - Runtime Error**). **Công thức vàng chống số dư âm:** `((a % m) + m) % m`.\n- **Bẫy tràn số với phép dịch bit `1 << k`:** Hằng số `1` mặc định là `int` (32-bit). Nếu bạn viết `1 << 31` hoặc `1 << 40`, nó sẽ bị **tràn số (Undefined Behavior)**. Luôn viết **`1LL << k`** khi $k \\ge 31$!\n- **Thứ tự ưu tiên toán tử Bit:** Các toán tử `&`, `|`, `^` có độ ưu tiên **thấp hơn** `==` và `!=`. Nếu viết `if (n & 1 == 0)` máy sẽ hiểu là `n & (1 == 0)` (luôn sai!). **Quy tắc vàng:** Luôn bọc phép toán bit trong ngoặc tròn: `if ((n & 1) == 0)`.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Phép chia nguyên, chia dư, tách chữ số & Đổi thời gian / tiền tệ\n1. **Dấu hiệu nhận diện trong đề thi:** Các bài toán chia kẹo đều cho $K$ bạn, đổi $S$ giây ra `giờ:phút:giây`, tách hàng trăm/chục/đơn vị, đảo ngược số nguyên 3–4 chữ số, đổi tiền thành ít tờ nhất, hoặc bài toán ốc sên leo cột ($A$ mét ban ngày, tụt $B$ mét ban đêm).\n2. **Bản chất tư duy & Công thức biến đổi:**\n   - Chia lấy phần nguyên `a / b` và phần dư `a % b`. Đổi giây: `h = S / 3600`, `m = (S % 3600) / 60`, `sec = S % 60`.\n   - Công thức làm tròn lên $\\lceil \\frac{X}{Y} \\rceil$ cho số nguyên dương: `(X + Y - 1) / Y` (tuyệt đối không dùng `ceil(1.0 * X / Y)` vì dễ sai số dấu phẩy động khi $X, Y \\le 10^{18}$).\n   - Bài ốc sên leo cột cao $V$, ngày lên $A$, đêm tụt $B$: nếu $A \\ge V$ thì chỉ mất $1$ ngày; ngược lại sau ngày cuối còn lại $V - A$, mỗi chu kỳ ngày-đêm tăng $A - B$, số ngày là $1 + \\lceil \\frac{V - A}{A - B} \\rceil$.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    long long A, B, V;\n    cin >> A >> B >> V;\n    if (A >= V) {\n        cout << 1 << '\\n';\n    } else {\n        long long days = 1 + (V - A + (A - B) - 1) / (A - B);\n        cout << days << '\\n';\n    }\n    return 0;\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Dùng `ceil(double)` với số lớn cỡ $10^{15} - 10^{18}$ gây mất chính xác do `double` chỉ giữ được 15–17 chữ số có nghĩa.\n   - Chia dư số âm trong C++ cho kết quả âm (ví dụ `-7 % 3 == -1`); chuẩn hóa bằng `((a % m) + m) % m`.",
   "mermaidCode": "mindmap\n  root((Toan tu C++))\n    So hoc\n      Chia nguyen / va chia du %\n      Bay chia du so am dung a%m+m %m\n    So sanh va Logic\n      Bang == va Khac !=\n      AND && OR || NOT !\n    Thao tac Bit\n      AND & kiem tra chan le\n      OR | bat bit\n      XOR ^ triet tieu cap giong nhau\n      Dich trai << nhan 2^k\n      Dich phai >> chia 2^k",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = -7, m = 3;\n    int duC = a % m;                 // C++ tra ve -1\n    int duToan = ((a % m) + m) % m;  // Chuan toan hoc tra ve 2\n    \n    int n = 13; // Nhi phan: 1101\n    bool laLe = (n & 1);             // Kiem tra bit cuoi cung (1 -> le)\n    long long luyThua = (1LL << 35); // Tinh 2^35 an toan bang 1LL\n    \n    cout << \"Du C++: \" << duC << \" | Du chuan: \" << duToan << '\\n';\n    cout << \"13 la so le? \" << laLe << '\\n';\n    cout << \"2^35 = \" << luyThua << '\\n';\n    return 0;\n}",
@@ -77,6 +77,66 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Chia kẹo (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/problems/chiakeo"
+    },
+    {
+      "title": "Đổi thời gian (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/problems/doigiay"
+    },
+    {
+      "title": "Tìm phần nguyên, phần dư phép chia (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p9"
+    },
+    {
+      "title": "Số nhị phân (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/binarynumber"
+    },
+    {
+      "title": "Food (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/food"
+    },
+    {
+      "title": "Chia kẹo (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/chiakeo"
+    },
+    {
+      "title": "Chữ số (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/chuso"
+    },
+    {
+      "title": "Đảo ngược (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/daonguoc"
+    },
+    {
+      "title": "Đổi tiền (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/doitien"
+    },
+    {
+      "title": "Đổi thời gian (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/doigiay"
+    },
+    {
+      "title": "Snail (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/snail"
+    },
+    {
+      "title": "Chia hết (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/chiahet"
+    },
     {
       "title": "CB05 - Tìm số dư",
       "platform": "Luyện Code",

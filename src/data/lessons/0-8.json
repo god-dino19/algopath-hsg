@@ -4,7 +4,7 @@
   "stage": "Chặng 0: C++ Từ số 0",
   "visualizerType": null,
   "analogy": "Kiểu cấu trúc struct giống như một tờ 'Phiếu thông tin học sinh' gom chung Tên, Điểm Toán, Điểm Tin vào cùng một tờ giấy thay vì để rời rạc ở 3 quyển sổ khác nhau. Nhờ vậy, khi cần sắp xếp danh sách theo điểm từ cao xuống thấp, bạn chỉ cần xếp lại các tờ phiếu là toàn bộ thông tin đi kèm tự động đi theo đúng chủ nhân.",
-  "theory": "### 1. Bản chất & Khi nào dùng\nTrong nhiều bài toán HSG (sắp xếp danh sách thí sinh, bài toán chọn lịch họp có thời gian bắt đầu/kết thúc, bài toán đồ thị lưu cạnh `(u, v, w)`), mỗi đối tượng có **từ 2 thông tin trở lên** luôn đi liền với nhau. Nếu lưu rời rạc bằng 3 mảng `ten[i]`, `toan[i]`, `tin[i]`, khi sắp xếp bạn sẽ rất dễ đổi chỗ nhầm làm lệch dữ liệu. **`struct`** cho phép bạn tự định nghĩa một kiểu dữ liệu mới gom tất cả các thuộc tính đó vào một gói duy nhất.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Định nghĩa `struct` và truy cập thuộc tính bằng dấu chấm `.`:**\n```cpp\nstruct HocSinh {\n    string ten;\n    int diem;\n    int id; // Thường lưu thêm chỉ số ban đầu trước khi sort\n}; // QUAN TRỌNG: Bắt buộc có dấu chấm phẩy sau dấu }\n```\n**b) Mảng `struct` và viết hàm so sánh `cmp` cho `std::sort`:**\nHàm `std::sort` mặc định không biết cách so sánh 2 `struct` do bạn tự tạo. Bạn phải viết thêm một hàm `bool cmp(const HocSinh &a, const HocSinh &b)` trả về `true` nếu muốn **`a` đứng TRƯỚC `b`** sau khi sắp xếp:\n```cpp\nbool cmp(const HocSinh &a, const HocSinh &b) {\n    if (a.diem != b.diem) return a.diem > b.diem; // Điểm cao đứng trước\n    return a.id < b.id; // Bằng điểm thì ai có id nhỏ hơn đứng trước\n}\n// Gọi sắp xếp mảng 1-based từ 1 đến n:\nsort(ds + 1, ds + n + 1, cmp);\n```\n- **Độ phức tạp sắp xếp mảng `struct`:** Thời gian $O(N \\log N)$, bộ nhớ $O(N)$.\n\n**c) Nguyên tắc tổ chức code sạch phòng thi:**\n1. Khai báo hằng số cố định ở đầu file: `const int MAXN = 2e5 + 5;`, `const long long MOD = 1e9 + 7;`, `const long long INF = 1e18;`.\n2. Đặt tên biến có nghĩa (`diem`, `tong`, `maxLen`) thay vì `a1, a2, x1, x2`.\n3. Gom phần đọc file, xử lý và in kết quả gọn gàng trong hàm `solve()` để dễ quản lý khi đề có nhiều bộ test `T`.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy Strict Weak Ordering (Dùng `<=` hoặc `>=` trong `cmp`):** Đây là lỗi kinh điển gây **Runtime Error (Segmentation Fault)** cực kỳ khó hiểu trên máy chấm! Trong hàm `cmp(a, b)`, khi `a` và `b` hoàn toàn bằng nhau, hàm **BẮT BUỘC phải trả về `false`**. Do đó chỉ được dùng dấu `<` hoặc `>`, TUYỆT ĐỐI KHÔNG dùng `<=` hoặc `>=`.\n2. **Bẫy quên dấu chấm phẩy `;` cuối `struct { ... };`:** Quên dấu `;` sau ngoặc nhọn đóng của `struct` sẽ gây ra hàng loạt lỗi biên dịch khó hiểu ở các dòng bên dưới.\n3. **Bẫy truyền tham trị trong `cmp` gây chậm:** Nếu `struct` chứa `string` hoặc mảng nhỏ, viết `bool cmp(HocSinh a, HocSinh b)` sẽ copy toàn bộ `struct` hàng triệu lần trong quá trình `sort`. Luôn viết `bool cmp(const HocSinh &a, const HocSinh &b)`.\n4. **Bẫy sai biên của `std::sort`:** `sort(first, last)` sắp xếp nửa khoảng `[first, last)` (không bao gồm `last`). Nếu mảng đánh số từ `0` đến `n - 1` thì gọi `sort(a, a + n, cmp)`. Nếu đánh số từ `1` đến `n` thì gọi `sort(a + 1, a + n + 1, cmp)`.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong nhiều bài toán HSG (sắp xếp danh sách thí sinh, bài toán chọn lịch họp có thời gian bắt đầu/kết thúc, bài toán đồ thị lưu cạnh `(u, v, w)`), mỗi đối tượng có **từ 2 thông tin trở lên** luôn đi liền với nhau. Nếu lưu rời rạc bằng 3 mảng `ten[i]`, `toan[i]`, `tin[i]`, khi sắp xếp bạn sẽ rất dễ đổi chỗ nhầm làm lệch dữ liệu. **`struct`** cho phép bạn tự định nghĩa một kiểu dữ liệu mới gom tất cả các thuộc tính đó vào một gói duy nhất.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**a) Định nghĩa `struct` và truy cập thuộc tính bằng dấu chấm `.`:**\n```cpp\nstruct HocSinh {\n    string ten;\n    int diem;\n    int id; // Thường lưu thêm chỉ số ban đầu trước khi sort\n}; // QUAN TRỌNG: Bắt buộc có dấu chấm phẩy sau dấu }\n```\n**b) Mảng `struct` và viết hàm so sánh `cmp` cho `std::sort`:**\nHàm `std::sort` mặc định không biết cách so sánh 2 `struct` do bạn tự tạo. Bạn phải viết thêm một hàm `bool cmp(const HocSinh &a, const HocSinh &b)` trả về `true` nếu muốn **`a` đứng TRƯỚC `b`** sau khi sắp xếp:\n```cpp\nbool cmp(const HocSinh &a, const HocSinh &b) {\n    if (a.diem != b.diem) return a.diem > b.diem; // Điểm cao đứng trước\n    return a.id < b.id; // Bằng điểm thì ai có id nhỏ hơn đứng trước\n}\n// Gọi sắp xếp mảng 1-based từ 1 đến n:\nsort(ds + 1, ds + n + 1, cmp);\n```\n- **Độ phức tạp sắp xếp mảng `struct`:** Thời gian $O(N \\log N)$, bộ nhớ $O(N)$.\n\n**c) Nguyên tắc tổ chức code sạch phòng thi:**\n1. Khai báo hằng số cố định ở đầu file: `const int MAXN = 2e5 + 5;`, `const long long MOD = 1e9 + 7;`, `const long long INF = 1e18;`.\n2. Đặt tên biến có nghĩa (`diem`, `tong`, `maxLen`) thay vì `a1, a2, x1, x2`.\n3. Gom phần đọc file, xử lý và in kết quả gọn gàng trong hàm `solve()` để dễ quản lý khi đề có nhiều bộ test `T`.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n1. **Bẫy Strict Weak Ordering (Dùng `<=` hoặc `>=` trong `cmp`):** Đây là lỗi kinh điển gây **Runtime Error (Segmentation Fault)** cực kỳ khó hiểu trên máy chấm! Trong hàm `cmp(a, b)`, khi `a` và `b` hoàn toàn bằng nhau, hàm **BẮT BUỘC phải trả về `false`**. Do đó chỉ được dùng dấu `<` hoặc `>`, TUYỆT ĐỐI KHÔNG dùng `<=` hoặc `>=`.\n2. **Bẫy quên dấu chấm phẩy `;` cuối `struct { ... };`:** Quên dấu `;` sau ngoặc nhọn đóng của `struct` sẽ gây ra hàng loạt lỗi biên dịch khó hiểu ở các dòng bên dưới.\n3. **Bẫy truyền tham trị trong `cmp` gây chậm:** Nếu `struct` chứa `string` hoặc mảng nhỏ, viết `bool cmp(HocSinh a, HocSinh b)` sẽ copy toàn bộ `struct` hàng triệu lần trong quá trình `sort`. Luôn viết `bool cmp(const HocSinh &a, const HocSinh &b)`.\n4. **Bẫy sai biên của `std::sort`:** `sort(first, last)` sắp xếp nửa khoảng `[first, last)` (không bao gồm `last`). Nếu mảng đánh số từ `0` đến `n - 1` thì gọi `sort(a, a + n, cmp)`. Nếu đánh số từ `1` đến `n` thì gọi `sort(a + 1, a + n + 1, cmp)`.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Đóng gói đối tượng bằng `struct` & Sắp xếp đa tiêu chí (`cmp`)\n1. **Dấu hiệu nhận diện trong đề thi:** Đề quản lý danh sách thực thể có nhiều thuộc tính đi kèm: ngày/tháng/năm (`Date`), sản phẩm (mã, giá, số lượng), điểm tọa độ Oxy, phân số $(tử, mẫu)$, số phức, vận động viên (tên, thành tích), hoặc thực hiện truy vấn sắp xếp theo nhiều tiêu chí ưu tiên.\n2. **Bản chất tư duy & Công thức biến đổi:** Gom các thuộc tính liên quan vào một `struct` để khi `sort`, mọi trường dữ liệu di chuyển đồng bộ cùng nhau. Viết hàm so sánh `cmp(const T &a, const T &b)` tuân thủ quy tắc *strict weak ordering*: chỉ trả về `true` khi `a` đứng trước `b` một cách nghiêm ngặt (không dùng `<=` hay `>=`).\n   - Với phân số $\\frac{a.tu}{a.mau} < \\frac{b.tu}{b.mau}$ (mẫu dương): so sánh tích chéo `1LL * a.tu * b.mau < 1LL * b.tu * a.mau` để tránh sai số thực.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Athlete {\n    string name;\n    int score, timePen;\n};\n\nbool cmp(const Athlete &a, const Athlete &b) {\n    if (a.score != b.score) return a.score > b.score; // Điểm cao xếp trước\n    if (a.timePen != b.timePen) return a.timePen < b.timePen; // Thời gian ít xếp trước\n    return a.name < b.name; // Tên từ điển tăng dần\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Dùng `<=` trong hàm `cmp` gây lỗi phân đoạn (Segmentation Fault / RE) trong `std::sort` khi có phần tử bằng nhau.\n   - Quên rút gọn phân số bằng `std::gcd` và chuẩn hóa dấu mẫu dương (`if (mau < 0) { tu = -tu; mau = -mau; }`) trước khi so sánh tích chéo.",
   "mermaidCode": "flowchart TD\n    A[Tổ chức dữ liệu với struct] --> B[Định nghĩa struct kèm dấu chấm phẩy]\n    A --> C[Khai báo mảng struct toàn cục]\n    C --> D[Truy cập thuộc tính bằng dấu chấm]\n    C --> E[Sắp xếp bằng std sort]\n    E --> F[Viết hàm bool cmp dùng tham chiếu const &]\n    F --> G[Chỉ dùng < hoặc > tuyệt đối cấm <= >=]\n    A --> H[Đặt hằng số MAXN MOD INF cho code sạch]",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Đặt hằng số chuẩn phòng thi\nconst int MAXN = 1e5 + 5;\n\n// Định nghĩa kiểu cấu trúc ThiSinh\nstruct ThiSinh {\n    string ten;\n    int diem;\n    int stt; // Số thứ tự gốc\n}; // Không quên dấu chấm phẩy!\n\nThiSinh ds[MAXN]; // Khai báo mảng struct toàn cục\n\n// Hàm so sánh: Điểm giảm dần, nếu bằng điểm thì stt tăng dần\nbool cmp(const ThiSinh &a, const ThiSinh &b) {\n    if (a.diem != b.diem) return a.diem > b.diem;\n    return a.stt < b.stt;\n}\n\nint main() {\n    int n = 3;\n    ds[1] = {\"An\", 85, 1};\n    ds[2] = {\"Binh\", 95, 2};\n    ds[3] = {\"Chi\", 85, 3};\n\n    // Sắp xếp mảng 1-based từ phần tử 1 đến n\n    sort(ds + 1, ds + n + 1, cmp);\n\n    for (int i = 1; i <= n; i++) {\n        cout << ds[i].ten << \" - \" << ds[i].diem << \" (STT: \" << ds[i].stt << \")\\n\";\n    }\n    return 0;\n}",
@@ -77,6 +77,51 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Date (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_data"
+    },
+    {
+      "title": "Sản phẩm (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_product"
+    },
+    {
+      "title": "Hình học (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_hinhhoc"
+    },
+    {
+      "title": "Phân số (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/phanso"
+    },
+    {
+      "title": "Số phức (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_sophuc"
+    },
+    {
+      "title": "Quản lý vận động viên (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_quanlyvdv"
+    },
+    {
+      "title": "Toạ độ Oxy (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_toadooxy"
+    },
+    {
+      "title": "Thực hiện truy vấn (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/thchintruyvn"
+    },
+    {
+      "title": "Truy vấn năm (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/truyvnnm"
+    },
     {
       "title": "Sum of Two Values (Sắp xếp struct kèm vị trí gốc)",
       "platform": "CSES Problem Set",

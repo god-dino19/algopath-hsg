@@ -7,6 +7,7 @@ import {
   Square,
   Cpu,
   Sparkles,
+  Download,
 } from 'lucide-react';
 import CodeBlock from '../components/CodeBlock';
 
@@ -156,25 +157,42 @@ function sanitizeIdent(raw, fallback) {
   return cleaned || fallback;
 }
 
+function downloadCppFile(filename, content) {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 export function LabTools() {
   const [activeTool, setActiveTool] = useState('checker');
 
-  // --- Tab 1: Stress Testing checker.cpp ---
+  // --- Tab 1: Stress Testing (gen.cpp + checker.cpp) ---
+  const [stressTab, setStressTab] = useState('gen'); // 'gen' | 'checker'
   const [checkerName, setCheckerName] = useState('TEST');
   const [numTests, setNumTests] = useState(100);
+  const [timeLimitMs, setTimeLimitMs] = useState(1000);
   const [osType, setOsType] = useState('windows');
 
   const [genArray, setGenArray] = useState(true);
   const [arrN, setArrN] = useState(10);
   const [arrL, setArrL] = useState(-10);
   const [arrR, setArrR] = useState(10);
+  const [arrPreset, setArrPreset] = useState('random'); // random | inc | dec | equal | alt
 
   const [genPerm, setGenPerm] = useState(false);
   const [genTree, setGenTree] = useState(false);
-  const [treeType, setTreeType] = useState('random'); // random | line | star
+  const [treeType, setTreeType] = useState('0'); // '0'=random | '1'=line | '2'=star
   const [genGraph, setGenGraph] = useState(false);
   const [genString, setGenString] = useState(false);
   const [strAlphabet, setStrAlphabet] = useState('ab'); // ab | az
+  const [genQueries, setGenQueries] = useState(false);
+  const [queryCount, setQueryCount] = useState(5);
   const [genMatrix, setGenMatrix] = useState(false);
 
   // --- Tab 2: Themis C++ Template ---
@@ -190,175 +208,271 @@ export function LabTools() {
     );
   };
 
-  const checkerCode = useMemo(() => {
+  const genCode = useMemo(() => {
     const name = sanitizeIdent(checkerName, 'TEST');
-    const tests = Math.max(1, Number(numTests) || 100);
     const nVal = Math.max(1, Number(arrN) || 10);
+    const qVal = Math.max(1, Number(queryCount) || 5);
     const lVal = Number.isFinite(Number(arrL)) ? Number(arrL) : -10;
     const rVal = Number.isFinite(Number(arrR)) ? Number(arrR) : 10;
     const minVal = Math.min(lVal, rVal);
     const maxVal = Math.max(lVal, rVal);
 
-    const blocks = [];
-
+    const calls = [];
     if (genArray) {
-      blocks.push(`    // 1. Sinh mảng số nguyên N phần tử trong [${minVal}, ${maxVal}]
+      const presetCode =
+        arrPreset === 'inc'
+          ? 'sort(a.begin(), a.end()); // Preset: Mảng tăng dần'
+          : arrPreset === 'dec'
+          ? 'sort(a.rbegin(), a.rend()); // Preset: Mảng giảm dần'
+          : arrPreset === 'equal'
+          ? `fill(a.begin(), a.end(), Rand(${minVal}, ${maxVal})); // Preset: Toàn số bằng nhau`
+          : arrPreset === 'alt'
+          ? `for (int i = 0; i < (int)a.size(); ++i) a[i] = (i & 1 ? -1 : 1) * Rand(1, max(1LL, abs(${maxVal}))); // Preset: Xen kẽ âm dương`
+          : '// Preset: Ngẫu nhiên phân phối đều';
+      calls.push(`    // 1. Sinh mảng N phần tử trong [${minVal}, ${maxVal}]
     int n = Rand(1, ${nVal});
+    vector<long long> a = genArray(n, ${minVal}, ${maxVal});
+    ${presetCode}
     inp << n << '\\n';
-    for (int i = 1; i <= n; ++i) {
-        inp << Rand(${minVal}, ${maxVal}) << (i == n ? '\\n' : ' ');
-    }`);
+    for (int i = 0; i < n; ++i) inp << a[i] << (i + 1 == n ? '\\n' : ' ');`);
     }
-
     if (genPerm) {
-      blocks.push(`    // Sinh hoán vị ngẫu nhiên 1..N bằng iota + shuffle
+      calls.push(`    // 2. Sinh hoán vị ngẫu nhiên 1..N
     int nPerm = Rand(1, ${nVal});
-    vector<int> perm(nPerm);
-    iota(perm.begin(), perm.end(), 1);
-    shuffle(perm.begin(), perm.end(), rng);
+    vector<int> perm = genPermutation(nPerm);
     inp << nPerm << '\\n';
-    for (int i = 0; i < nPerm; ++i) {
-        inp << perm[i] << (i + 1 == nPerm ? '\\n' : ' ');
-    }`);
+    for (int i = 0; i < nPerm; ++i) inp << perm[i] << (i + 1 == nPerm ? '\\n' : ' ');`);
     }
-
     if (genTree) {
-      let treeLoop = '';
-      if (treeType === 'line') {
-        treeLoop = `    // Cây đường thẳng sâu (dễ bắt lỗi tràn stack đệ quy / O(N^2))
-    for (int i = 2; i <= nTree; ++i) {
-        inp << i - 1 << ' ' << i << '\\n';
-    }`;
-      } else if (treeType === 'star') {
-        treeLoop = `    // Cây hoa thị (1 đỉnh gốc nối tới tất cả các đỉnh khác)
-    for (int i = 2; i <= nTree; ++i) {
-        inp << 1 << ' ' << i << '\\n';
-    }`;
-      } else {
-        treeLoop = `    // Cây ngẫu nhiên tổng quát
-    for (int i = 2; i <= nTree; ++i) {
-        inp << Rand(1, i - 1) << ' ' << i << '\\n';
-    }`;
-      }
-      blocks.push(`    // Sinh cây N đỉnh
+      calls.push(`    // 3. Sinh cây N đỉnh (type: 0=Ngẫu nhiên, 1=Đường thẳng sâu, 2=Hình sao)
     int nTree = Rand(2, ${Math.max(2, nVal)});
+    vector<pair<int, int>> treeEdges = genTree(nTree, ${treeType});
     inp << nTree << '\\n';
-${treeLoop}`);
+    for (auto [u, v] : treeEdges) inp << u << ' ' << v << '\\n';`);
     }
-
     if (genGraph) {
-      blocks.push(`    // Sinh đồ thị vô hướng liên thông đơn (không khuyên, không đa cạnh) dùng set
+      calls.push(`    // 4. Sinh đồ thị vô hướng liên thông N đỉnh M cạnh
     int nG = Rand(2, ${Math.max(2, nVal)});
     long long maxEdges = 1LL * nG * (nG - 1) / 2;
     int mG = Rand(nG - 1, (int)min(maxEdges, 2LL * nG));
-    set<pair<int, int>> edges;
-    for (int i = 2; i <= nG; ++i) {
-        int p = Rand(1, i - 1);
-        edges.insert({min(p, i), max(p, i)});
-    }
-    while ((int)edges.size() < mG) {
-        int u = Rand(1, nG), v = Rand(1, nG);
-        if (u != v) edges.insert({min(u, v), max(u, v)});
-    }
+    vector<pair<int, int>> graphEdges = genConnectedGraph(nG, mG);
     inp << nG << ' ' << mG << '\\n';
-    for (const auto& e : edges) {
-        inp << e.first << ' ' << e.second << '\\n';
-    }`);
+    for (auto [u, v] : graphEdges) inp << u << ' ' << v << '\\n';`);
     }
-
     if (genString) {
-      const maxChar = strAlphabet === 'ab' ? 1 : 25;
-      const desc =
-        strAlphabet === 'ab'
-          ? "bảng chữ cái 'a'..'b' (dễ lộ test biên KMP / Hash / Palindrome)"
-          : "bảng chữ cái 'a'..'z'";
-      blocks.push(`    // Sinh xâu ký tự — ${desc}
+      const hiChar = strAlphabet === 'ab' ? "'b'" : "'z'";
+      calls.push(`    // 5. Sinh xâu ký tự độ dài N trên bảng chữ cái ['a', ${hiChar}]
     int len = Rand(1, ${nVal});
-    string s(len, 'a');
-    for (int i = 0; i < len; ++i) {
-        s[i] = char('a' + Rand(0, ${maxChar}));
-    }
+    string s = genString(len, 'a', ${hiChar});
     inp << s << '\\n';`);
     }
-
+    if (genQueries) {
+      calls.push(`    // 6. Sinh Q truy vấn đoạn [L, R] thỏa mãn 1 <= L <= R <= N
+    int nBound = ${genArray ? 'n' : nVal};
+    int q = Rand(1, ${qVal});
+    vector<pair<int, int>> queries = genQueries(q, nBound);
+    inp << q << '\\n';
+    for (auto [l, r] : queries) inp << l << ' ' << r << '\\n';`);
+    }
     if (genMatrix) {
-      blocks.push(`    // Sinh ma trận kích thước R x C
+      calls.push(`    // 7. Sinh ma trận R x C
     int rows = Rand(1, ${Math.min(10, nVal)}), cols = Rand(1, ${Math.min(10, nVal)});
     inp << rows << ' ' << cols << '\\n';
-    for (int i = 1; i <= rows; ++i) {
-        for (int j = 1; j <= cols; ++j) {
-            inp << Rand(${minVal}, ${maxVal}) << (j == cols ? '\\n' : ' ');
-        }
-    }`);
+    for (int i = 1; i <= rows; ++i)
+        for (int j = 1; j <= cols; ++j)
+            inp << Rand(${minVal}, ${maxVal}) << (j == cols ? '\\n' : ' ');`);
     }
-
-    if (blocks.length === 0) {
-      blocks.push(`    // Chưa chọn mẫu dữ liệu nào — ví dụ sinh 1 số nguyên N
-    inp << Rand(1, 100) << '\\n';`);
+    if (calls.length === 0) {
+      calls.push(`    inp << Rand(1, 100) << '\\n';`);
     }
-
-    const runSol = osType === 'windows' ? `${name}.exe` : `./${name}`;
-    const runBrute = osType === 'windows' ? `${name}_trau.exe` : `./${name}_trau`;
-    const diffCmd =
-      osType === 'windows'
-        ? `fc /w ${name}.OUT ${name}.ANS > nul`
-        : `diff -w ${name}.OUT ${name}.ANS > /dev/null`;
 
     return `#include <bits/stdc++.h>
 using namespace std;
 
-// Bộ sinh số ngẫu nhiên 64-bit chuẩn phòng thi (ổn định hơn rand())
+// Bộ sinh số ngẫu nhiên 64-bit chuẩn thi đấu (không dùng % gây lệch phân phối)
 mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
 
-long long Rand(long long l, long long r) {
-    return uniform_int_distribution<long long>(l, r)(rng);
+long long Rand(long long L, long long R) {
+    assert(L <= R);
+    return uniform_int_distribution<long long>(L, R)(rng);
 }
 
-const string NAME = "${name}";
-const int NUM_TESTS = ${tests};
+// Sinh mảng N phần tử trong [L, R]
+vector<long long> genArray(int n, long long L, long long R) {
+    vector<long long> a(n);
+    for (int i = 0; i < n; ++i) a[i] = Rand(L, R);
+    return a;
+}
 
-void makeTest() {
-    ofstream inp((NAME + ".INP").c_str());
+// Sinh hoán vị ngẫu nhiên 1..N bằng iota + shuffle
+vector<int> genPermutation(int n) {
+    vector<int> p(n);
+    iota(p.begin(), p.end(), 1);
+    shuffle(p.begin(), p.end(), rng);
+    return p;
+}
 
-${blocks.join('\n\n')}
+// Sinh xâu độ dài N có ký tự trong [l, r]
+string genString(int n, char l = 'a', char r = 'z') {
+    string s(n, l);
+    for (int i = 0; i < n; ++i) s[i] = char(Rand(l, r));
+    return s;
+}
 
-    inp.close();
+// Sinh cây N đỉnh đánh lại nhãn ngẫu nhiên
+// type = 0: ngẫu nhiên | type = 1: đường thẳng sâu (ép stack/LCA) | type = 2: hình sao
+vector<pair<int, int>> genTree(int n, int type = 0) {
+    vector<int> perm = genPermutation(n);
+    vector<pair<int, int>> edges;
+    for (int i = 2; i <= n; ++i) {
+        int p = (type == 1) ? (i - 1) : (type == 2 ? 1 : Rand(1, i - 1));
+        int u = perm[p - 1], v = perm[i - 1];
+        if (Rand(0, 1)) swap(u, v);
+        edges.push_back({u, v});
+    }
+    shuffle(edges.begin(), edges.end(), rng);
+    return edges;
+}
+
+// Sinh đồ thị vô hướng liên thông N đỉnh M cạnh (chống khuyên và đa cạnh)
+vector<pair<int, int>> genConnectedGraph(int n, int m) {
+    set<pair<int, int>> used;
+    vector<pair<int, int>> edges;
+    for (auto [u, v] : genTree(n, 0)) {
+        used.insert({min(u, v), max(u, v)});
+        edges.push_back({u, v});
+    }
+    while ((int)edges.size() < m) {
+        int u = Rand(1, n), v = Rand(1, n);
+        if (u == v) continue;
+        pair<int, int> e = {min(u, v), max(u, v)};
+        if (used.insert(e).second) {
+            edges.push_back(Rand(0, 1) ? make_pair(u, v) : make_pair(v, u));
+        }
+    }
+    shuffle(edges.begin(), edges.end(), rng);
+    return edges;
+}
+
+// Sinh Q truy vấn đoạn [L, R] thỏa mãn 1 <= L <= R <= N
+vector<pair<int, int>> genQueries(int q, int n) {
+    vector<pair<int, int>> qs;
+    qs.reserve(q);
+    for (int i = 0; i < q; ++i) {
+        int l = Rand(1, n), r = Rand(1, n);
+        if (l > r) swap(l, r);
+        qs.push_back({l, r});
+    }
+    return qs;
 }
 
 int main() {
-    for (int iTest = 1; iTest <= NUM_TESTS; ++iTest) {
-        makeTest();
-
-        // Chạy lời giải tối ưu (${runSol}) và lời giải trâu (${runBrute})
-        system("${runSol}");
-        system("${runBrute}");
-
-        // So sánh kết quả (bỏ qua khoảng trắng thừa giống máy chấm Themis)
-        if (system("${diffCmd}") != 0) {
-            cout << "Test " << iTest << ": WRONG ANSWER! (Xem file " << NAME << ".INP)\\n";
-            return 0;
-        }
-        cout << "Test " << iTest << ": CORRECT!\\n";
-    }
-    cout << "=> PASSED ALL " << NUM_TESTS << " TESTS!\\n";
+    ofstream inp("${name}.INP");
+${calls.join('\n\n')}
+    inp.close();
     return 0;
 }`;
   }, [
     checkerName,
-    numTests,
-    osType,
     genArray,
     arrN,
     arrL,
     arrR,
+    arrPreset,
     genPerm,
     genTree,
     treeType,
     genGraph,
     genString,
     strAlphabet,
+    genQueries,
+    queryCount,
     genMatrix,
   ]);
+
+  const checkerCode = useMemo(() => {
+    const name = sanitizeIdent(checkerName, 'TEST');
+    const tests = Math.max(1, Number(numTests) || 100);
+    const tl = Math.max(50, Number(timeLimitMs) || 1000);
+    const isWin = osType === 'windows';
+
+    const genExec = isWin ? 'gen.exe' : './gen';
+    const solExec = isWin ? 'sol.exe' : './sol';
+    const bruteExec = isWin ? 'brute.exe' : './brute';
+    const diffCmd = isWin
+      ? `fc /w ${name}.OUT ${name}.ANS > nul`
+      : `diff -w ${name}.OUT ${name}.ANS > /dev/null`;
+
+    return `#include <bits/stdc++.h>
+using namespace std;
+
+const string NAME = "${name}";
+const int NUM_TESTS = ${tests};
+const double TIME_LIMIT_MS = ${tl}.0;
+
+bool compileFile(const string& src, const string& out) {
+    string cmd = "g++ -O2 -std=c++17 " + src + " -o " + out;
+    if (system(cmd.c_str()) != 0) {
+        cerr << "[COMPILE ERROR] Khong the bien dich " << src << "\\n";
+        return false;
+    }
+    return true;
+}
+
+int main() {
+    // 1. Tự động biên dịch gen.cpp, sol.cpp (tối ưu) và brute.cpp (trâu)
+    if (!compileFile("gen.cpp", "${isWin ? 'gen.exe' : 'gen'}")) return 1;
+    if (!compileFile("sol.cpp", "${isWin ? 'sol.exe' : 'sol'}")) return 1;
+    if (!compileFile("brute.cpp", "${isWin ? 'brute.exe' : 'brute'}")) return 1;
+
+    cout << "Bien dich thanh cong! Bat dau chay " << NUM_TESTS << " tests...\\n";
+
+    for (int iTest = 1; iTest <= NUM_TESTS; ++iTest) {
+        // 2. Sinh dữ liệu đầu vào ra ${name}.INP
+        if (system("${genExec}") != 0) {
+            cout << "Test " << iTest << ": [GEN ERROR]\\n";
+            return 1;
+        }
+
+        // 3. Chạy sol.cpp và đo thời gian thực tế bằng high_resolution_clock
+        auto tStart = chrono::high_resolution_clock::now();
+        int solExit = system("${solExec} < ${name}.INP > ${name}.OUT");
+        auto tEnd = chrono::high_resolution_clock::now();
+        double elapsedMs = chrono::duration<double, milli>(tEnd - tStart).count();
+
+        if (solExit != 0) {
+            cout << "Test " << iTest << ": [RTE] (Exit code = " << solExit
+                 << ") - Giu nguyen ${name}.INP de debug!\\n";
+            return 0;
+        }
+        if (elapsedMs > TIME_LIMIT_MS) {
+            cout << "Test " << iTest << ": [TLE] (" << fixed << setprecision(1)
+                 << elapsedMs << " ms > " << TIME_LIMIT_MS
+                 << " ms) - Giu nguyen ${name}.INP de debug!\\n";
+            return 0;
+        }
+
+        // 4. Chạy brute.cpp tạo đáp án chuẩn ${name}.ANS
+        if (system("${bruteExec} < ${name}.INP > ${name}.ANS") != 0) {
+            cout << "Test " << iTest << ": [BRUTE RTE]\\n";
+            return 1;
+        }
+
+        // 5. Đối chiếu ${name}.OUT và ${name}.ANS (bỏ qua khoảng trắng thừa)
+        if (system("${diffCmd}") != 0) {
+            cout << "Test " << iTest << ": [WA] (" << fixed << setprecision(1)
+                 << elapsedMs << " ms) - Xem file ${name}.INP de debug!\\n";
+            return 0;
+        }
+
+        cout << "Test " << iTest << ": [AC] (" << fixed << setprecision(1)
+             << elapsedMs << " ms)\\n";
+    }
+
+    cout << "=> PASSED ALL " << NUM_TESTS << " TESTS!\\n";
+    return 0;
+}`;
+  }, [checkerName, numTests, timeLimitMs, osType]);
 
   const templateCode = useMemo(() => {
     const cleanName = sanitizeIdent(tplName, '');
@@ -430,11 +544,15 @@ int main() {
                 Phòng Lab Sinh Test &amp; Template C++
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Công cụ thực chiến phòng thi Themis: tự động ghép code{' '}
+                Công cụ thực chiến phòng thi Themis: kiến trúc 2 file tách biệt{' '}
+                <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">
+                  gen.cpp
+                </code>{' '}
+                +{' '}
                 <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">
                   checker.cpp
                 </code>{' '}
-                (Stress Testing) và khuôn mẫu C++14 chuẩn sạch lỗi.
+                (Stress Testing) và khuôn mẫu C++17 chuẩn sạch lỗi.
               </p>
             </div>
           </div>
@@ -463,7 +581,7 @@ int main() {
             }`}
           >
             <Terminal className="w-4 h-4" />
-            <span>Trình Sinh Code checker.cpp (Stress Test)</span>
+            <span>Stress Testing (gen.cpp + checker.cpp)</span>
           </button>
 
           <button
@@ -493,23 +611,23 @@ int main() {
               Cấu hình sinh test tự động
             </h2>
 
-            {/* Tên bài + Số test */}
-            <div className="grid grid-cols-2 gap-3">
+            {/* Tên bài + Số test + Time Limit */}
+            <div className="grid grid-cols-3 gap-2.5">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Tên bài (FILE.INP/OUT)
+                  Tên bài (.INP/OUT)
                 </label>
                 <input
                   type="text"
                   value={checkerName}
                   onChange={(e) => setCheckerName(e.target.value)}
                   placeholder="TEST"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Số lượng test (NUM_TESTS)
+                  Số test
                 </label>
                 <input
                   type="number"
@@ -517,7 +635,21 @@ int main() {
                   max={10000}
                   value={numTests}
                   onChange={(e) => setNumTests(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  TL (ms)
+                </label>
+                <input
+                  type="number"
+                  min={50}
+                  max={10000}
+                  step={50}
+                  value={timeLimitMs}
+                  onChange={(e) => setTimeLimitMs(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
             </div>
@@ -573,34 +705,47 @@ int main() {
                   </span>
                 </label>
                 {genArray && (
-                  <div className="grid grid-cols-3 gap-2 pl-6">
-                    <div>
-                      <span className="text-[11px] font-semibold text-slate-500">N tối đa</span>
-                      <input
-                        type="number"
-                        value={arrN}
-                        onChange={(e) => setArrN(e.target.value)}
-                        className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
-                      />
+                  <div className="space-y-2 pl-6">
+                    <div className="grid grid-cols-3 gap-2">
+                      <div>
+                        <span className="text-[11px] font-semibold text-slate-500">N tối đa</span>
+                        <input
+                          type="number"
+                          value={arrN}
+                          onChange={(e) => setArrN(e.target.value)}
+                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-semibold text-slate-500">Giá trị L</span>
+                        <input
+                          type="number"
+                          value={arrL}
+                          onChange={(e) => setArrL(e.target.value)}
+                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-semibold text-slate-500">Giá trị R</span>
+                        <input
+                          type="number"
+                          value={arrR}
+                          onChange={(e) => setArrR(e.target.value)}
+                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-[11px] font-semibold text-slate-500">Giá trị L</span>
-                      <input
-                        type="number"
-                        value={arrL}
-                        onChange={(e) => setArrL(e.target.value)}
-                        className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
-                      />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-semibold text-slate-500">Giá trị R</span>
-                      <input
-                        type="number"
-                        value={arrR}
-                        onChange={(e) => setArrR(e.target.value)}
-                        className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
-                      />
-                    </div>
+                    <select
+                      value={arrPreset}
+                      onChange={(e) => setArrPreset(e.target.value)}
+                      className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+                    >
+                      <option value="random">Preset: Ngẫu nhiên phân phối đều</option>
+                      <option value="inc">Preset: Mảng tăng dần (test biên)</option>
+                      <option value="dec">Preset: Mảng giảm dần (test biên)</option>
+                      <option value="equal">Preset: Toàn số bằng nhau</option>
+                      <option value="alt">Preset: Xen kẽ âm dương</option>
+                    </select>
                   </div>
                 )}
               </div>
@@ -636,9 +781,9 @@ int main() {
                       onChange={(e) => setTreeType(e.target.value)}
                       className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
                     >
-                      <option value="random">Cây ngẫu nhiên tổng quát</option>
-                      <option value="line">Cây đường thẳng sâu (Line)</option>
-                      <option value="star">Cây hoa thị (Star)</option>
+                      <option value="0">0 = Cây ngẫu nhiên (đánh lại nhãn)</option>
+                      <option value="1">1 = Cây đường thẳng sâu (ép stack/LCA)</option>
+                      <option value="2">2 = Cây hình sao (ép độ bậc đỉnh)</option>
                     </select>
                   </div>
                 )}
@@ -682,7 +827,34 @@ int main() {
                 )}
               </div>
 
-              {/* 6. Ma trận */}
+              {/* 6. Truy vấn đoạn [L, R] */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={genQueries}
+                    onChange={(e) => setGenQueries(e.target.checked)}
+                    className="w-4 h-4 accent-[#2563EB] rounded"
+                  />
+                  <span className="text-sm font-bold text-slate-800">
+                    Q truy vấn đoạn <code className="font-mono text-xs">[L, R]</code>
+                  </span>
+                </label>
+                {genQueries && (
+                  <div className="pl-6">
+                    <span className="text-[11px] font-semibold text-slate-500">Số truy vấn Q tối đa</span>
+                    <input
+                      type="number"
+                      min={1}
+                      value={queryCount}
+                      onChange={(e) => setQueryCount(e.target.value)}
+                      className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* 7. Ma trận */}
               <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:bg-white transition">
                 <input
                   type="checkbox"
@@ -695,13 +867,62 @@ int main() {
             </div>
           </section>
 
-          {/* Cột phải: Code kết quả */}
-          <div className="lg:col-span-7">
-            <CodeBlock
-              title={`checker.cpp — Stress Testing (${sanitizeIdent(checkerName, 'TEST')})`}
-              language="cpp"
-              code={checkerCode}
-            />
+          {/* Cột phải: 2 Tab gen.cpp và checker.cpp */}
+          <div className="lg:col-span-7 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border-2 border-slate-800 p-2 shadow-[3px_3px_0px_0px_#1E293B]">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setStressTab('gen')}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                    stressTab === 'gen'
+                      ? 'bg-[#2563EB] text-white'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  Tab 1: gen.cpp (Sinh test)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStressTab('checker')}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                    stressTab === 'checker'
+                      ? 'bg-[#2563EB] text-white'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  Tab 2: checker.cpp (Chấm tự động)
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  downloadCppFile(
+                    stressTab === 'gen' ? 'gen.cpp' : 'checker.cpp',
+                    stressTab === 'gen' ? genCode : checkerCode
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 px-3 py-2 text-xs font-extrabold text-slate-700 transition cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Tải {stressTab === 'gen' ? 'gen.cpp' : 'checker.cpp'}</span>
+              </button>
+            </div>
+
+            {stressTab === 'gen' ? (
+              <CodeBlock
+                title={`gen.cpp — Thư viện sinh test (${sanitizeIdent(checkerName, 'TEST')}.INP)`}
+                language="cpp"
+                code={genCode}
+              />
+            ) : (
+              <CodeBlock
+                title={`checker.cpp — Biên dịch & Chấm tự động (${sanitizeIdent(checkerName, 'TEST')})`}
+                language="cpp"
+                code={checkerCode}
+              />
+            )}
           </div>
         </div>
       ) : (

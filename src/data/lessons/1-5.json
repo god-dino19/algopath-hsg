@@ -4,7 +4,7 @@
   "stage": "Chặng 1: Cấp Trường",
   "visualizerType": null,
   "analogy": "Tìm ước số của một số N giống như tìm tất cả các cách xếp N viên gạch thành hình chữ nhật: nếu bạn biết một cạnh dài d, cạnh kia chắc chắn dài N/d. Vì thế bạn chỉ cần thử các cạnh từ 1 đến căn bậc hai của N là đủ thấy hết mọi cặp ước, không cần thử dài dằng dặc đến tận N.",
-  "theory": "### 1. Bản chất & Khi nào dùng\nSố học sơ cấp là xương sống của hầu hết các đề thi HSG Tin học cấp Trường và cấp Quận. Bốn bài toán nền tảng bạn bắt buộc phải nắm lòng là: **kiểm tra số nguyên tố**, **đếm/tính tổng ước số**, **phân tích thừa số nguyên tố**, và **tìm Ước chung lớn nhất (ƯCLN) / Bội chung nhỏ nhất (BCNN)**.\n\nĐiểm chung của 3 bài toán đầu tiên là tính đối xứng của ước số: mọi hợp số $N$ đều có ít nhất một ước không vượt quá $\\sqrt{N}$. Nhờ tính chất này, ta giảm độ phức tạp từ $O(N)$ xuống $O(\\sqrt{N})$, giúp xử lý mượt mà các số lên tới $N = 10^{12}$ hoặc $10^{14}$ trong vòng chưa đầy 1 giây.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Kiểm tra số nguyên tố trong $O(\\sqrt{N})$:** Số nguyên tố là số nguyên dương lớn hơn 1 chỉ chia hết cho 1 và chính nó. Ta xét trường hợp $N < 2$ trả về `false`, sau đó duyệt $i$ từ $2$ đến $\\sqrt{N}$. Nếu $N \\bmod i == 0$ thì trả về `false`. Độ phức tạp thời gian: $O(\\sqrt{N})$, bộ nhớ: $O(1)$.\n- **Duyệt ước số trong $O(\\sqrt{N})$:** Khi $i$ là ước của $N$ ($N \\bmod i == 0$), thì $N / i$ cũng là một ước. Lưu ý đặc biệt: nếu $N$ là số chính phương ($i \\times i == N$) thì $i$ và $N/i$ trùng nhau, chỉ được đếm hoặc cộng 1 lần.\n- **Phân tích thừa số nguyên tố trong $O(\\sqrt{N})$:** Duyệt $i$ từ $2$ đến $\\sqrt{N}$, dùng vòng `while (n % i == 0)` để chia liên tục cho $i$. Sau vòng lặp, nếu $n > 1$ thì phần dư $n$ còn lại chính là một thừa số nguyên tố lớn hơn $\\sqrt{N_{ban\\_dau}}$.\n- **Thuật toán Euclid tìm ƯCLN và BCNN trong $O(\\log(\\min(a, b)))$:** Dựa trên tính chất $\\gcd(a, b) = \\gcd(b, a \\bmod b)$ cho đến khi $b = 0$. Trong C++17 trở lên, có sẵn hàm `__gcd(a, b)` và `std::lcm(a, b)` (hoặc `__gcd(a, b)` của GCC). Công thức liên hệ: $\\text{BCNN}(a, b) = \\frac{a}{\\text{ƯCLN}(a, b)} \\times b$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy điều kiện vòng lặp `i * i <= n`:** Tuyệt đối KHÔNG viết `i <= sqrt(n)` trong điều kiện `for` vì hàm `sqrt` làm việc trên số thực `double` dễ sai số khi $N$ lớn ($10^{15}$ trở lên) và chậm. Tuy nhiên, khi viết `i * i <= n`, biến `i` **bắt buộc phải là `long long`** nếu $N$ lên tới $10^{12}$, vì nếu `i` là `int` thì `i * i` sẽ bị tràn số `int` ($> 2 \\cdot 10^9$) và gây lặp vô tận (TLE).\n- **Bẫy tràn số khi tính BCNN:** Công thức toán học là `(a * b) / gcd(a, b)`, nhưng trong phòng thi Themis, nếu $a, b \\approx 10^{12}$ thì `a * b` sẽ tràn `long long` ($> 9 \\cdot 10^{18}$) trước khi kịp chia! Quy tắc vàng: **Luôn chia trước, nhân sau**: `(a / gcd(a, b)) * b`.\n- **Bẫy số 1 và số âm:** Số 1 KHÔNG phải số nguyên tố. Nếu đề cho mảng có số $0$ hoặc số âm, hàm kiểm tra nguyên tố phải chặn `if (n < 2) return false;` ngay dòng đầu tiên.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nSố học sơ cấp là xương sống của hầu hết các đề thi HSG Tin học cấp Trường và cấp Quận. Bốn bài toán nền tảng bạn bắt buộc phải nắm lòng là: **kiểm tra số nguyên tố**, **đếm/tính tổng ước số**, **phân tích thừa số nguyên tố**, và **tìm Ước chung lớn nhất (ƯCLN) / Bội chung nhỏ nhất (BCNN)**.\n\nĐiểm chung của 3 bài toán đầu tiên là tính đối xứng của ước số: mọi hợp số $N$ đều có ít nhất một ước không vượt quá $\\sqrt{N}$. Nhờ tính chất này, ta giảm độ phức tạp từ $O(N)$ xuống $O(\\sqrt{N})$, giúp xử lý mượt mà các số lên tới $N = 10^{12}$ hoặc $10^{14}$ trong vòng chưa đầy 1 giây.\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **Kiểm tra số nguyên tố trong $O(\\sqrt{N})$:** Số nguyên tố là số nguyên dương lớn hơn 1 chỉ chia hết cho 1 và chính nó. Ta xét trường hợp $N < 2$ trả về `false`, sau đó duyệt $i$ từ $2$ đến $\\sqrt{N}$. Nếu $N \\bmod i == 0$ thì trả về `false`. Độ phức tạp thời gian: $O(\\sqrt{N})$, bộ nhớ: $O(1)$.\n- **Duyệt ước số trong $O(\\sqrt{N})$:** Khi $i$ là ước của $N$ ($N \\bmod i == 0$), thì $N / i$ cũng là một ước. Lưu ý đặc biệt: nếu $N$ là số chính phương ($i \\times i == N$) thì $i$ và $N/i$ trùng nhau, chỉ được đếm hoặc cộng 1 lần.\n- **Phân tích thừa số nguyên tố trong $O(\\sqrt{N})$:** Duyệt $i$ từ $2$ đến $\\sqrt{N}$, dùng vòng `while (n % i == 0)` để chia liên tục cho $i$. Sau vòng lặp, nếu $n > 1$ thì phần dư $n$ còn lại chính là một thừa số nguyên tố lớn hơn $\\sqrt{N_{ban\\_dau}}$.\n- **Thuật toán Euclid tìm ƯCLN và BCNN trong $O(\\log(\\min(a, b)))$:** Dựa trên tính chất $\\gcd(a, b) = \\gcd(b, a \\bmod b)$ cho đến khi $b = 0$. Trong C++17 trở lên, có sẵn hàm `__gcd(a, b)` và `std::lcm(a, b)` (hoặc `__gcd(a, b)` của GCC). Công thức liên hệ: $\\text{BCNN}(a, b) = \\frac{a}{\\text{ƯCLN}(a, b)} \\times b$.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy điều kiện vòng lặp `i * i <= n`:** Tuyệt đối KHÔNG viết `i <= sqrt(n)` trong điều kiện `for` vì hàm `sqrt` làm việc trên số thực `double` dễ sai số khi $N$ lớn ($10^{15}$ trở lên) và chậm. Tuy nhiên, khi viết `i * i <= n`, biến `i` **bắt buộc phải là `long long`** nếu $N$ lên tới $10^{12}$, vì nếu `i` là `int` thì `i * i` sẽ bị tràn số `int` ($> 2 \\cdot 10^9$) và gây lặp vô tận (TLE).\n- **Bẫy tràn số khi tính BCNN:** Công thức toán học là `(a * b) / gcd(a, b)`, nhưng trong phòng thi Themis, nếu $a, b \\approx 10^{12}$ thì `a * b` sẽ tràn `long long` ($> 9 \\cdot 10^{18}$) trước khi kịp chia! Quy tắc vàng: **Luôn chia trước, nhân sau**: `(a / gcd(a, b)) * b`.\n- **Bẫy số 1 và số âm:** Số 1 KHÔNG phải số nguyên tố. Nếu đề cho mảng có số $0$ hoặc số âm, hàm kiểm tra nguyên tố phải chặn `if (n < 2) return false;` ngay dòng đầu tiên.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Kiểm tra Nguyên tố $O(\\sqrt{N})$, Đếm/Tổng ước, Phân tích thừa số & Euclid\n1. **Dấu hiệu nhận diện trong đề thi:** Kiểm tra số nguyên tố, số hoàn hảo, số phong phú, số siêu nguyên tố, phân tích thừa số nguyên tố, đếm ước chính phương, tìm $\\gcd(a, b)$ và $\\text{lcm}(a, b)$, giải hệ phương trình tuyến tính nguyên (gà và chó), hoặc bài toán đếm bội trong đoạn $[L, R]$.\n2. **Bản chất tư duy & Công thức biến đổi:**\n   - **Đếm số chia hết cho $k$ trong $[L, R]$:** $\\lfloor \\frac{R}{k} \\rfloor - \\lfloor \\frac{L - 1}{k} \\rfloor$ trong $O(1)$. Kết hợp Bao hàm – Loại trừ cho 2 hoặc 3 số: $|A \\cup B| = |A| + |B| - |A \\cap B|$ (dùng $\\text{lcm}$).\n   - **Đếm ước & Tổng ước:** Duyệt $i$ từ $1$ đến $\\lfloor \\sqrt{N} \\rfloor$: nếu $N \\bmod i == 0$, cộng cả $i$ và $N/i$ (trừ trường hợp $i^2 = N$ chỉ tính 1 lần).\n   - **Phân tích thừa số:** Nếu $N = p_1^{e_1} p_2^{e_2} \\dots p_k^{e_k}$ thì số ước là $\\prod (e_i + 1)$.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n// Tính LCM an toàn tránh tràn số long long\nlong long safe_lcm(long long a, long long b) {\n    return a / __gcd(a, b) * b; // Chia trước, nhân sau!\n}\n\n// Phân tích thừa số nguyên tố O(sqrt(N))\nfor (long long i = 2; i * i <= n; ++i) {\n    while (n % i == 0) {\n        // Xử lý thừa số i\n        n /= i;\n    }\n}\nif (n > 1) { /* Xử lý thừa số nguyên tố cuối cùng */ }\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Viết `a * b / __gcd(a, b)` bị tràn `long long` ngay ở phép nhân `a * b`; luôn chia trước: `a / __gcd(a, b) * b`.\n   - Quên `if (n > 1)` sau vòng lặp `i * i <= n` dẫn đến sót thừa số nguyên tố lớn hơn $\\sqrt{N}$.\n   - Coi $1$ là số nguyên tố (sai, số nguyên tố phải $\\ge 2$).",
   "mermaidCode": "mindmap\n  root((So hoc so cap))\n    Kiem tra nguyen to\n      Chan n nho hon 2\n      Duyet i den can N\n      Dung long long cho i\n    Uoc so cua N\n      Cap uoc i va N chia i\n      Can than so chinh phuong\n    Phan tich thua so\n      Vong while chia lien tuc\n      Kiem tra phan du n lon hon 1\n    Euclid UCLN va BCNN\n      Ham gcd do phuc tap log\n      Tinh BCNN chia truoc nhan sau",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Kiem tra so nguyen to O(sqrt(N))\nbool isPrime(long long n) {\n    if (n < 2) return false; // 0, 1 va so am khong phai nguyen to\n    for (long long i = 2; i * i <= n; i++) { // Dung long long de tranh tran i*i\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n\n// Tim UCLN bang thuat toan Euclid O(log(min(a, b)))\nlong long myGcd(long long a, long long b) {\n    while (b != 0) {\n        long long r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    long long n = 36;\n    cout << \"36 co la nguyen to? \" << isPrime(n) << '\\n';\n    long long a = 24, b = 36;\n    long long g = myGcd(a, b);\n    long long l = (a / g) * b; // Chia truoc nhan sau chong tran so\n    cout << \"UCLN = \" << g << \", BCNN = \" << l << '\\n';\n    return 0;\n}",
@@ -77,6 +77,186 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Ước số của N (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/uoc_so"
+    },
+    {
+      "title": "Số hoàn hảo (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/perfect"
+    },
+    {
+      "title": "Số chính phương (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin_biggestscp"
+    },
+    {
+      "title": "Chia hết (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/chiahet1"
+    },
+    {
+      "title": "GCD và LCM (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/gcd1"
+    },
+    {
+      "title": "Phân số (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/phanso"
+    },
+    {
+      "title": "Chia hết 4 hoặc 10 (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/chiahet3"
+    },
+    {
+      "title": "Gà và chó (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/gavacho"
+    },
+    {
+      "title": "Kiểm tra số nguyên tố (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/ktsonguyento"
+    },
+    {
+      "title": "Ước số của N (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/uocsocuan"
+    },
+    {
+      "title": "Số ước của n (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/soucocuan"
+    },
+    {
+      "title": "Phân tích thừa số nguyên tố (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/pttsnt"
+    },
+    {
+      "title": "Số phong phú (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/nkabd"
+    },
+    {
+      "title": "Số thân thiện (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/nknumfre"
+    },
+    {
+      "title": "Div game (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/gogovoi_abc169_d"
+    },
+    {
+      "title": "Đếm ước thật sự (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/demuoc"
+    },
+    {
+      "title": "Đếm cặp bạn thân (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/dembanthan"
+    },
+    {
+      "title": "Đếm ước chính phương (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/demuoccp"
+    },
+    {
+      "title": "Tổng đoạn (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/sumrange"
+    },
+    {
+      "title": "Chia hết (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/chiahet2"
+    },
+    {
+      "title": "APP (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/app"
+    },
+    {
+      "title": "Nhân cộng (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/nhancong"
+    },
+    {
+      "title": "Tổng bội (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/tongboi"
+    },
+    {
+      "title": "Chia hết 4, 7, 11 (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/chiahet4"
+    },
+    {
+      "title": "Vòi nước (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/water"
+    },
+    {
+      "title": "Hệ phương trình (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/hept3an"
+    },
+    {
+      "title": "Tam giác gần đều (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/almosttamgiac"
+    },
+    {
+      "title": "Đếm số học sinh (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/baoham2"
+    },
+    {
+      "title": "Bedao Mini Contest 22 - Đếm đi các bạn ơiiii (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/bedao_m22_b"
+    },
+    {
+      "title": "Bedao Mini Contest 08 - BOILEGG (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/bedao_m08_boilegg"
+    },
+    {
+      "title": "Số siêu nguyên tố (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/sieunt"
+    },
+    {
+      "title": "Ước chung (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/uocchung"
+    },
+    {
+      "title": "sqrt(n^2+n+X) (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/abc420_g"
+    },
+    {
+      "title": "Tam giác nguyên tố đặc biệt (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/tamgiacntdb"
+    },
+    {
+      "title": "Đếm cặp số 1111 (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/demcapso1111"
+    },
+    {
+      "title": "Tìm số (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/timso"
+    },
     {
       "title": "Counting Divisors (Đếm ước số)",
       "platform": "CSES",

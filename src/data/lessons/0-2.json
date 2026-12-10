@@ -4,7 +4,7 @@
   "stage": "Chặng 0: C++ Từ số 0",
   "visualizerType": null,
   "analogy": "Hãy tưởng tượng bộ nhớ RAM của máy tính là một dãy tủ đựng đồ. Mỗi 'biến' là một ngăn tủ có dán nhãn tên, còn 'kiểu dữ liệu' quyết định kích thước ngăn tủ đó to hay nhỏ: đựng số nhỏ thì dùng hộp cỡ vừa (int), đựng số khổng lồ thì phải dùng thùng container (long long), nếu cố nhét đồ quá to vào hộp nhỏ thì hộp sẽ vỡ tung (tràn số).",
-  "theory": "### 1. Bản chất & Khi nào dùng\nTrong lập trình, **biến (Variable)** dùng để lưu trữ dữ liệu (điểm số, tọa độ, số lượng phần tử...) để chương trình tính toán và thay đổi giá trị trong quá trình chạy. C++ là ngôn ngữ định kiểu tĩnh, nghĩa là trước khi dùng một biến, bạn bắt buộc phải khai báo nó thuộc **kiểu dữ liệu** nào để máy tính cấp phát đúng số byte bộ nhớ cần thiết.\n\n### 2. Cú pháp / Cơ chế hoạt động\nCú pháp khai báo: `<kiểu_dữ_liệu> <tên_biến> = <giá_trị_ban_đầu>;`\n\n**5 kiểu dữ liệu cốt lõi bắt buộc thuộc lòng trong thi HSG:**\n1. **`int` (4 bytes):** Lưu số nguyên trong khoảng $-2.14 \\cdot 10^9$ đến $+2.14 \\cdot 10^9$ (chính xác là $-2^{31}$ đến $2^{31}-1$). Dùng khi đề cho dữ liệu $\\le 10^9$ và phép tính không vượt quá $2 \\cdot 10^9$.\n2. **`long long` (8 bytes):** Lưu số nguyên siêu lớn từ $-9.22 \\cdot 10^{18}$ đến $+9.22 \\cdot 10^{18}$ ($-2^{63}$ đến $2^{63}-1$). Dùng khi kết quả có thể vượt $2 \\cdot 10^9$ (ví dụ tính tổng $10^5$ số cỡ $10^9$, hoặc nhân hai số $10^9$).\n3. **`double` (8 bytes):** Lưu số thực có phần thập phân (độ chính xác khoảng 15 chữ số có nghĩa). Trong thi đấu luôn ưu tiên `double` hoặc `long double`, hạn chế dùng `float` vì sai số lớn.\n4. **`char` (1 byte):** Lưu đúng 1 ký tự đơn đặt trong dấu nháy đơn, ví dụ `'A'`, `'5'`, `'#'`. Bản chất `char` được lưu dưới dạng mã số nguyên trong bảng mã **ASCII** (`'0'` = 48, `'A'` = 65, `'a'` = 97).\n5. **`bool` (1 byte):** Chỉ lưu 2 trạng thái đúng/sai (`true` = 1, `false` = 0).\n\n**Độ phức tạp:** Truy cập, gán hoặc tính toán trên các kiểu dữ liệu cơ bản đều tốn thời gian $O(1)$ và bộ nhớ cố định từ 1 đến 8 bytes.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tràn số cục bộ (Integer Overflow) — Lỗi 0 điểm kinh điển nhất:** Giả sử bạn khai báo `int a = 100000, b = 100000;` rồi viết `long long c = a * b;`. Bạn nghĩ `c` là `long long` nên sẽ chứa được $10^{10}$? **SAI HOÀN TOÀN!** Máy tính sẽ tính vế phải `a * b` trước. Vì cả `a` và `b` đều là `int`, tích của chúng được tính tạm trong vùng nhớ `int` và bị **tràn ra số âm** trước khi kịp gán vào `c`!\n- **Cách khắc phục triệt để:** Ép kiểu tường minh `long long c = (long long)a * b;` hoặc `1LL * a * b;` (nhân với hằng số `1LL` ở đầu biểu thức để kéo toàn bộ phép tính lên 64-bit). Trong phòng thi, nếu bộ nhớ cho phép, nhiều cao thủ khai báo luôn `long long` cho các biến đếm và tổng.\n- **Bẫy biến cục bộ chưa khởi tạo:** Khai báo `int sum;` bên trong hàm `main()` mà không viết `= 0` sẽ khiến `sum` chứa một **giá trị rác ngẫu nhiên** trong RAM, dẫn đến kết quả chạy đúng trên máy mình nhưng sai trên Themis.",
+  "theory": "### 1. Bản chất & Khi nào dùng\nTrong lập trình, **biến (Variable)** dùng để lưu trữ dữ liệu (điểm số, tọa độ, số lượng phần tử...) để chương trình tính toán và thay đổi giá trị trong quá trình chạy. C++ là ngôn ngữ định kiểu tĩnh, nghĩa là trước khi dùng một biến, bạn bắt buộc phải khai báo nó thuộc **kiểu dữ liệu** nào để máy tính cấp phát đúng số byte bộ nhớ cần thiết.\n\n### 2. Cú pháp / Cơ chế hoạt động\nCú pháp khai báo: `<kiểu_dữ_liệu> <tên_biến> = <giá_trị_ban_đầu>;`\n\n**5 kiểu dữ liệu cốt lõi bắt buộc thuộc lòng trong thi HSG:**\n1. **`int` (4 bytes):** Lưu số nguyên trong khoảng $-2.14 \\cdot 10^9$ đến $+2.14 \\cdot 10^9$ (chính xác là $-2^{31}$ đến $2^{31}-1$). Dùng khi đề cho dữ liệu $\\le 10^9$ và phép tính không vượt quá $2 \\cdot 10^9$.\n2. **`long long` (8 bytes):** Lưu số nguyên siêu lớn từ $-9.22 \\cdot 10^{18}$ đến $+9.22 \\cdot 10^{18}$ ($-2^{63}$ đến $2^{63}-1$). Dùng khi kết quả có thể vượt $2 \\cdot 10^9$ (ví dụ tính tổng $10^5$ số cỡ $10^9$, hoặc nhân hai số $10^9$).\n3. **`double` (8 bytes):** Lưu số thực có phần thập phân (độ chính xác khoảng 15 chữ số có nghĩa). Trong thi đấu luôn ưu tiên `double` hoặc `long double`, hạn chế dùng `float` vì sai số lớn.\n4. **`char` (1 byte):** Lưu đúng 1 ký tự đơn đặt trong dấu nháy đơn, ví dụ `'A'`, `'5'`, `'#'`. Bản chất `char` được lưu dưới dạng mã số nguyên trong bảng mã **ASCII** (`'0'` = 48, `'A'` = 65, `'a'` = 97).\n5. **`bool` (1 byte):** Chỉ lưu 2 trạng thái đúng/sai (`true` = 1, `false` = 0).\n\n**Độ phức tạp:** Truy cập, gán hoặc tính toán trên các kiểu dữ liệu cơ bản đều tốn thời gian $O(1)$ và bộ nhớ cố định từ 1 đến 8 bytes.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tràn số cục bộ (Integer Overflow) — Lỗi 0 điểm kinh điển nhất:** Giả sử bạn khai báo `int a = 100000, b = 100000;` rồi viết `long long c = a * b;`. Bạn nghĩ `c` là `long long` nên sẽ chứa được $10^{10}$? **SAI HOÀN TOÀN!** Máy tính sẽ tính vế phải `a * b` trước. Vì cả `a` và `b` đều là `int`, tích của chúng được tính tạm trong vùng nhớ `int` và bị **tràn ra số âm** trước khi kịp gán vào `c`!\n- **Cách khắc phục triệt để:** Ép kiểu tường minh `long long c = (long long)a * b;` hoặc `1LL * a * b;` (nhân với hằng số `1LL` ở đầu biểu thức để kéo toàn bộ phép tính lên 64-bit). Trong phòng thi, nếu bộ nhớ cho phép, nhiều cao thủ khai báo luôn `long long` cho các biến đếm và tổng.\n- **Bẫy biến cục bộ chưa khởi tạo:** Khai báo `int sum;` bên trong hàm `main()` mà không viết `= 0` sẽ khiến `sum` chứa một **giá trị rác ngẫu nhiên** trong RAM, dẫn đến kết quả chạy đúng trên máy mình nhưng sai trên Themis.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Tính toán công thức đại số, Hình học & Chuyển đổi đơn vị\n1. **Dấu hiệu nhận diện trong đề thi:** Đề cho 1–3 số đầu vào (tuổi, bán kính $R$, khối lượng kg, đơn giá bán hoa, diện tích thu hoạch...), yêu cầu tính một đại lượng theo công thức toán học (chu vi, diện tích hình tròn, đổi kg sang pound, tổng/tích, trị tuyệt đối).\n2. **Bản chất tư duy & Công thức biến đổi:** Xác định đúng miền giá trị của biến kết quả trước khi chọn kiểu dữ liệu. Nếu $A, B \\le 10^9$ thì $A \\cdot B \\le 10^{18}$ (vượt `int`), bắt buộc dùng `long long`. Với bài hình học như hình tròn ($S = \\pi R^2$, $C = 2\\pi R$) hoặc đổi đơn vị có hệ số thập phân, dùng `double` hoặc `long double` và hằng số $\\pi = \\arccos(-1.0)$ hoặc `3.141592653589793`.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    long long a, b;\n    if (cin >> a >> b) {\n        // Ép kiểu 1LL trước phép nhân để tránh tràn số trung gian trên kiểu int\n        long long prod = 1LL * a * b;\n        cout << prod << '\\n';\n    }\n    return 0;\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - **Tràn số cục bộ:** Khai báo `int a, b; long long c = a * b;` vẫn bị tràn vì `a * b` tính trên `int` trước khi gán sang `long long`.\n   - **Sai số thực:** Quên `fixed << setprecision(k)` khi đề yêu cầu in đúng $k$ chữ số thập phân (ví dụ diện tích hình tròn).",
   "mermaidCode": "mindmap\n  root((Kieu du lieu C++))\n    So nguyen\n      int 4 bytes den 2e9\n      long long 8 bytes den 9e18\n    So thuc\n      double 8 bytes chinh xac cao\n      long double 16 bytes sieu chinh xac\n    Ky tu va Logic\n      char 1 byte ma ASCII\n      bool 1 byte true hoac false\n    Bay phong thi\n      Tran so cuc bo khi nhan int\n      Bien cuc bo chua khoi tao chua gia tri rac",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 1000000;      // 10^6 nam gon trong kieu int\n    int b = 1000000;      // 10^6 nam gon trong kieu int\n    \n    // SAI: a * b bi tran int truoc khi gan vao tichSai\n    long long tichSai = a * b;\n    \n    // DUNG: nhan voi 1LL o dau de ep kieu sang long long\n    long long tichDung = 1LL * a * b;\n    \n    char kyTu = 'A';      // Luu 1 ky tu don\n    int maAscii = kyTu;   // Chuyen ky tu 'A' sang ma ASCII (65)\n    \n    cout << \"Tich sai: \" << tichSai << '\\n';\n    cout << \"Tich dung: \" << tichDung << '\\n';\n    cout << \"Ma ASCII cua A: \" << maAscii << '\\n';\n    return 0;\n}",
@@ -77,6 +77,51 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Diện tích hình tròn (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/problems/dientichhinhtron"
+    },
+    {
+      "title": "Tính tuổi (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/tinhtuoi"
+    },
+    {
+      "title": "Tích 2 số (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p2"
+    },
+    {
+      "title": "Tính tiền bán hoa (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p4"
+    },
+    {
+      "title": "Diện tích hình tròn (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/dientichhinhtron"
+    },
+    {
+      "title": "Đổi kilo ra pound (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p3"
+    },
+    {
+      "title": "Trị tuyệt đối (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl4p3"
+    },
+    {
+      "title": "TS10 Đồng Nai 2026 - Phần II - Bài 1: Thu hoạch lúa (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/ts10_26_dongnai_bai2"
+    },
+    {
+      "title": "Tổng 3 số (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p5"
+    },
     {
       "title": "CB02 - Tính tổng 2 số nguyên",
       "platform": "Luyện Code",

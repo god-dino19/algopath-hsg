@@ -4,7 +4,7 @@
   "stage": "Chặng 2: Cấp Cụm / Quận / Huyện",
   "visualizerType": null,
   "analogy": "Thay vì kiểm tra từng người trong một sân vận động 1 triệu người xem ai là gián điệp, bạn chỉ cần chỉ mặt người đầu tiên và gạch tên toàn bộ đồng bọn (bội số) của họ khỏi danh sách. Cứ lặp lại như vậy, những ai còn sống sót chắc chắn là người tốt (số nguyên tố).",
-  "theory": "### 1. Bản chất & Khi nào dùng\nKhi bài toán chỉ yêu cầu kiểm tra **1 số** $N$ có phải số nguyên tố hay không, thuật toán duyệt đến $\\sqrt{N}$ mất $O(\\sqrt{N})$ là quá đủ. Tuy nhiên, đề thi HSG thường cho **nhiều truy vấn** ($Q \\le 10^5$ hoặc $10^6$) hỏi số $X$ có phải số nguyên tố không, hoặc yêu cầu phân tích thừa số nguyên tố cho hàng trăm nghìn số. Lúc này, nếu chạy $O(\\sqrt{X})$ cho mỗi truy vấn, tổng độ phức tạp là $O(Q \\sqrt{X}) \\approx 10^9$, chắc chắn bị TLE.\n\n**Ba biến thể của Sàng số nguyên tố giải quyết triệt để vấn đề này:**\n- **Sàng Eratosthenes cơ bản:** Tìm toàn bộ số nguyên tố trong đoạn $[1, N]$ với $N \\le 10^7$.\n- **Sàng đoạn $[L, R]$ (Segmented Sieve):** Dùng khi $L, R$ rất lớn (lên tới $10^{12}$ hoặc $10^{14}$) nhưng độ dài đoạn $R - L \\le 10^6$. Không thể khai báo mảng kích thước $10^{12}$, ta chỉ tạo mảng độ dài $R - L + 1$ và dùng các số nguyên tố $\\le \\sqrt{R}$ để gạch bội trong đoạn $[L, R]$.\n- **Sàng ước nguyên tố nhỏ nhất (SPF - Smallest Prime Factor):** Thay vì chỉ đánh dấu `true/false`, ta lưu `minPrime[x]` là ước nguyên tố nhỏ nhất của $x$. Nhờ đó, ta phân tích thừa số nguyên tố của mọi số $x \\le 10^7$ chỉ trong $O(\\log x)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Sàng Eratosthenes cơ bản:**\n- Khởi tạo mảng `isPrime[0..N]` toàn `true`, đặt `isPrime[0] = isPrime[1] = false`.\n- Duyệt $i$ từ $2$ đến $\\sqrt{N}$: nếu `isPrime[i] == true`, duyệt các bội $j = i \\times i, i \\times i + i, \\dots \\le N$ và đánh dấu `isPrime[j] = false`. (Lý do bắt đầu từ $i \\times i$ vì các bội nhỏ hơn như $2i, 3i, \\dots, (i-1)i$ đã bị gạch bởi các số nguyên tố nhỏ hơn $i$).\n- **Độ phức tạp thời gian:** $O(N \\log \\log N)$ (với $N = 10^7$, chạy chỉ mất khoảng 0.08 giây).\n- **Độ phức tạp bộ nhớ:** $O(N)$ (mảng `bool` kích thước $10^7$ tốn khoảng 10 MB RAM).\n\n**Sàng đoạn $[L, R]$:**\n- Bước 1: Sàng thường tìm mọi số nguyên tố $p \\le \\sqrt{R}$.\n- Bước 2: Với mỗi $p$, tìm bội đầu tiên của $p$ nằm trong $[L, R]$ và lớn hơn hoặc bằng $p^2$ bằng công thức: `start = max(p * p, ((L + p - 1) / p) * p)`.\n- Bước 3: Gạch các chỉ số `j - L` trong mảng `isPrimeSeg[R - L + 1]`.\n\n**Sàng SPF:**\n- Ban đầu `minPrime[i] = 0`. Khi gặp `minPrime[i] == 0`, ta duyệt $j = i \\times i$ bước nhảy $i$; nếu `minPrime[j] == 0` thì gán `minPrime[j] = i`. Cuối cùng, với các số vẫn có `minPrime[i] == 0`, gán `minPrime[i] = i`.\n- Khi phân tích $x$: lặp `while (x > 1) { p = minPrime[x]; ...; x /= p; }`.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tràn số `i * i`:** Khi sàng đến $N = 10^7$, biến `i` chạy đến $\\sqrt{10^7} \\approx 3162$ nên `i * i` vẫn nằm trong `int`. Nhưng nếu bạn viết `for (int i = 2; i <= N; ++i)` rồi mới tính `j = i * i` mà không chặn `i * i <= N`, khi $i = 50000$ phép `i * i` sẽ tràn `int` thành số âm, gây lỗi truy cập mảng (RTE - Runtime Error). Luôn viết `for (int i = 2; 1LL * i * i <= N; ++i)`.\n- **Bẫy số 1 trong Sàng đoạn $[L, R]$:** Khi $L = 1$, công thức gạch bội không gạch số 1! Phải luôn có dòng `if (L == 1) isPrimeSeg[0] = false;`.\n- **Bẫy bộ nhớ MLE:** Đừng dùng `int isPrime[10000005]` (tốn 40 MB) nếu chỉ cần đúng/sai; hãy dùng `bool` (10 MB) hoặc `bitset<10000005>` (chỉ tốn 1.25 MB RAM!). Riêng mảng `minPrime` cho SPF bắt buộc dùng `int` nên giới hạn an toàn là $N \\le 10^7$ (40 MB).",
+  "theory": "### 1. Bản chất & Khi nào dùng\nKhi bài toán chỉ yêu cầu kiểm tra **1 số** $N$ có phải số nguyên tố hay không, thuật toán duyệt đến $\\sqrt{N}$ mất $O(\\sqrt{N})$ là quá đủ. Tuy nhiên, đề thi HSG thường cho **nhiều truy vấn** ($Q \\le 10^5$ hoặc $10^6$) hỏi số $X$ có phải số nguyên tố không, hoặc yêu cầu phân tích thừa số nguyên tố cho hàng trăm nghìn số. Lúc này, nếu chạy $O(\\sqrt{X})$ cho mỗi truy vấn, tổng độ phức tạp là $O(Q \\sqrt{X}) \\approx 10^9$, chắc chắn bị TLE.\n\n**Ba biến thể của Sàng số nguyên tố giải quyết triệt để vấn đề này:**\n- **Sàng Eratosthenes cơ bản:** Tìm toàn bộ số nguyên tố trong đoạn $[1, N]$ với $N \\le 10^7$.\n- **Sàng đoạn $[L, R]$ (Segmented Sieve):** Dùng khi $L, R$ rất lớn (lên tới $10^{12}$ hoặc $10^{14}$) nhưng độ dài đoạn $R - L \\le 10^6$. Không thể khai báo mảng kích thước $10^{12}$, ta chỉ tạo mảng độ dài $R - L + 1$ và dùng các số nguyên tố $\\le \\sqrt{R}$ để gạch bội trong đoạn $[L, R]$.\n- **Sàng ước nguyên tố nhỏ nhất (SPF - Smallest Prime Factor):** Thay vì chỉ đánh dấu `true/false`, ta lưu `minPrime[x]` là ước nguyên tố nhỏ nhất của $x$. Nhờ đó, ta phân tích thừa số nguyên tố của mọi số $x \\le 10^7$ chỉ trong $O(\\log x)$.\n\n### 2. Cú pháp / Cơ chế hoạt động\n**Sàng Eratosthenes cơ bản:**\n- Khởi tạo mảng `isPrime[0..N]` toàn `true`, đặt `isPrime[0] = isPrime[1] = false`.\n- Duyệt $i$ từ $2$ đến $\\sqrt{N}$: nếu `isPrime[i] == true`, duyệt các bội $j = i \\times i, i \\times i + i, \\dots \\le N$ và đánh dấu `isPrime[j] = false`. (Lý do bắt đầu từ $i \\times i$ vì các bội nhỏ hơn như $2i, 3i, \\dots, (i-1)i$ đã bị gạch bởi các số nguyên tố nhỏ hơn $i$).\n- **Độ phức tạp thời gian:** $O(N \\log \\log N)$ (với $N = 10^7$, chạy chỉ mất khoảng 0.08 giây).\n- **Độ phức tạp bộ nhớ:** $O(N)$ (mảng `bool` kích thước $10^7$ tốn khoảng 10 MB RAM).\n\n**Sàng đoạn $[L, R]$:**\n- Bước 1: Sàng thường tìm mọi số nguyên tố $p \\le \\sqrt{R}$.\n- Bước 2: Với mỗi $p$, tìm bội đầu tiên của $p$ nằm trong $[L, R]$ và lớn hơn hoặc bằng $p^2$ bằng công thức: `start = max(p * p, ((L + p - 1) / p) * p)`.\n- Bước 3: Gạch các chỉ số `j - L` trong mảng `isPrimeSeg[R - L + 1]`.\n\n**Sàng SPF:**\n- Ban đầu `minPrime[i] = 0`. Khi gặp `minPrime[i] == 0`, ta duyệt $j = i \\times i$ bước nhảy $i$; nếu `minPrime[j] == 0` thì gán `minPrime[j] = i`. Cuối cùng, với các số vẫn có `minPrime[i] == 0`, gán `minPrime[i] = i`.\n- Khi phân tích $x$: lặp `while (x > 1) { p = minPrime[x]; ...; x /= p; }`.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tràn số `i * i`:** Khi sàng đến $N = 10^7$, biến `i` chạy đến $\\sqrt{10^7} \\approx 3162$ nên `i * i` vẫn nằm trong `int`. Nhưng nếu bạn viết `for (int i = 2; i <= N; ++i)` rồi mới tính `j = i * i` mà không chặn `i * i <= N`, khi $i = 50000$ phép `i * i` sẽ tràn `int` thành số âm, gây lỗi truy cập mảng (RTE - Runtime Error). Luôn viết `for (int i = 2; 1LL * i * i <= N; ++i)`.\n- **Bẫy số 1 trong Sàng đoạn $[L, R]$:** Khi $L = 1$, công thức gạch bội không gạch số 1! Phải luôn có dòng `if (L == 1) isPrimeSeg[0] = false;`.\n- **Bẫy bộ nhớ MLE:** Đừng dùng `int isPrime[10000005]` (tốn 40 MB) nếu chỉ cần đúng/sai; hãy dùng `bool` (10 MB) hoặc `bitset<10000005>` (chỉ tốn 1.25 MB RAM!). Riêng mảng `minPrime` cho SPF bắt buộc dùng `int` nên giới hạn an toàn là $N \\le 10^7$ (40 MB).\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Sàng nguyên tố Eratosthenes, Sàng đoạn $[L, R]$ & Sàng ước nguyên tố nhỏ nhất (SPF)\n1. **Dấu hiệu nhận diện trong đề thi:** Đề có $Q \\le 10^5$ truy vấn kiểm tra nguyên tố, phân tích thừa số nguyên tố nhanh trong $O(\\log N)$ mỗi số, đếm số có đúng 4 ước ($p^3$ hoặc $p \\cdot q$), đếm số lượng cặp nguyên tố cùng nhau, hoặc tìm các số nguyên tố trong đoạn $[L, R]$ với $R \\le 10^{12}, R - L \\le 10^6$.\n2. **Bản chất tư duy & Công thức biến đổi:**\n   - **Sàng SPF (`spf[x]`):** Lưu ước nguyên tố nhỏ nhất của mọi số $x \\le 10^7$. Khi phân tích $x$, chỉ cần lặp `x /= spf[x]` tốn tối đa $\\log_2 x \\approx 23$ bước!\n   - **Bài toán cặp $(a_i, a_j)$ có $\\gcd(a_i, a_j) > 1$ hoặc tìm $\\gcd$ lớn nhất trong mảng (`cses1081`):** Duyệt bội $d$ từ $M$ xuống $1$, đếm tổng tần suất các bội $k \\cdot d$ trong mảng; nếu $\\ge 2$ thì $d$ chính là $\\gcd$ lớn nhất. Độ phức tạp $O(M \\ln M)$.\n   - **Tổng các ước từ $1$ đến $N$ (`cses1082`):** $\\sum_{d=1}^N d \\cdot \\lfloor \\frac{N}{d} \\rfloor$. Dùng kỹ thuật chia căn (Harmonic Lemma) gom các giá trị $\\lfloor N/d \\rfloor$ bằng nhau để tính trong $O(\\sqrt{N})$.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n// Sàng ước nguyên tố nhỏ nhất (SPF) và phân tích nhanh O(log N)\nconst int MAXA = 1e6 + 5;\nint spf[MAXA];\nvoid sieve_spf() {\n    for (int i = 2; i < MAXA; ++i) spf[i] = i;\n    for (int i = 2; i * i < MAXA; ++i) {\n        if (spf[i] == i) {\n            for (int j = i * i; j < MAXA; j += i) {\n                if (spf[j] == j) spf[j] = i;\n            }\n        }\n    }\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Sàng đoạn $[L, R]$ khi $L = 1$: quên đánh dấu số $1$ không phải số nguyên tố!\n   - Dùng `i * i <= R` với $R$ kiểu `int` gần $2 \\cdot 10^9$ bị tràn số thành âm; luôn viết `1LL * i * i <= R`.",
   "mermaidCode": "mindmap\n  root((Sàng Số Nguyên Tố))\n    Eratosthenes cơ bản\n      Giới hạn N tối đa 10^7\n      Thời gian N log log N\n      Bắt đầu gạch từ i nhân i\n    Sàng đoạn L đến R\n      Dùng khi R tới 10^12\n      Độ dài R trừ L tối đa 10^6\n      Nhớ xử lý riêng L bằng 1\n    Sàng SPF minPrime\n      Lưu ước nguyên tố nhỏ nhất\n      Phân tích thừa số trong log N\n      Đếm ước và tổng ước siêu nhanh\n    Bẫy Themis\n      Tràn số int tại i nhân i\n      MLE nếu dùng int thay bool",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MAXN = 1000000; // Giới hạn sàng 10^6\nint minPrime[MAXN + 5];   // minPrime[x] là ước nguyên tố nhỏ nhất của x\n\n// Hàm sàng SPF trong O(N log log N)\nvoid sieveSPF(int n) {\n    for (int i = 2; 1LL * i * i <= n; ++i) {\n        if (minPrime[i] == 0) { // i là số nguyên tố\n            for (int j = i * i; j <= n; j += i) {\n                if (minPrime[j] == 0) {\n                    minPrime[j] = i; // Gán ước nguyên tố nhỏ nhất cho j\n                }\n            }\n        }\n    }\n    for (int i = 2; i <= n; ++i) {\n        if (minPrime[i] == 0) minPrime[i] = i; // Chính nó là số nguyên tố\n    }\n}\n\n// Phân tích thừa số nguyên tố của x trong O(log x)\nvoid factorize(int x) {\n    while (x > 1) {\n        int p = minPrime[x];\n        cout << p << \" \";\n        x /= p;\n    }\n    cout << '\\n';\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    sieveSPF(MAXN);\n    factorize(60); // Output: 2 2 3 5\n    return 0;\n}",
@@ -82,6 +82,111 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Tìm số nguyên tố (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/pnumber"
+    },
+    {
+      "title": "Số bốn ước (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/sobonuoc"
+    },
+    {
+      "title": "Vòng tròn hoán vị (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cses3398"
+    },
+    {
+      "title": "Ước chung (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cses1081"
+    },
+    {
+      "title": "Số nguyên tố nhỏ nhất (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/ntmin"
+    },
+    {
+      "title": "Đếm ước (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/demuoc1"
+    },
+    {
+      "title": "Số nguyên tố đặc biệt (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/ntdb"
+    },
+    {
+      "title": "Thừa số nguyên tố (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/tsnt"
+    },
+    {
+      "title": "Tìm bội (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/timboi"
+    },
+    {
+      "title": "Bội chính phương (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/boichinhphuong"
+    },
+    {
+      "title": "Free Contest 102 - PRIME (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/fc102_prime"
+    },
+    {
+      "title": "Bedao Grand Contest 14 - COPRIMEPAIR (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/bedao_g14_a"
+    },
+    {
+      "title": "x^k (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cf_1225d"
+    },
+    {
+      "title": "Orac and LCM (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cf_1349a"
+    },
+    {
+      "title": "Đếm cặp (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cf_1499d"
+    },
+    {
+      "title": "Số nguyên tố (OLP 10 - 2019) (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/snt1"
+    },
+    {
+      "title": "Tin học trẻ 2021 - Vòng khu vực - Bảng B - Tập số (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/tht21_kvb_fset"
+    },
+    {
+      "title": "Bedao Grand Contest 01 - KPRIME (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/bedao_g01_kprime"
+    },
+    {
+      "title": "Maximum of GCDs (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/ksizegcd"
+    },
+    {
+      "title": "Sum of Divisors (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cses1082"
+    },
+    {
+      "title": "Bậc thang (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/bacthang"
+    },
     {
       "title": "Counting Divisors (Ứng dụng sàng SPF)",
       "platform": "CSES",

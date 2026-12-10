@@ -4,7 +4,7 @@
   "stage": "Chặng 1: Cấp Trường",
   "visualizerType": null,
   "analogy": "`std::vector` giống như một đoàn tàu hỏa thông minh có thể tự động nối thêm toa mới mỗi khi có thêm hành khách (`push_back`), thay vì phải cố định số toa từ đầu như mảng tĩnh. Còn `std::sort` kèm Comparator giống như một trọng tài siêu tốc có thể sắp xếp 100.000 thí sinh trong chớp mắt theo đúng tiêu chí bạn tự đặt ra.",
-  "theory": "### 1. Bản chất & Khi nào dùng\n**STL (Standard Template Library)** là vũ khí tối thượng của C++ trong lập trình thi đấu. Ở Chặng 1, hai công cụ quan trọng nhất bạn cần làm chủ là **`std::vector`** (mảng động thay thế mảng tĩnh khi không biết trước kích thước hoặc cần truyền vào hàm gọn gàng) và **`std::sort`** (hàm sắp xếp tốc độ cao $O(N \\log N)$ giúp giải quyết hàng loạt bài toán tìm kiếm, tham lam và gom nhóm).\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **`std::vector<T> v;`:**\n  - Khởi tạo có sẵn kích thước: `vector<int> v(n, 0);` (tạo $n$ phần tử đều bằng $0$). Độ phức tạp: $O(N)$.\n  - Thao tác cơ bản: `v.push_back(x)` (thêm cuối - $O(1)$ trung bình), `v.pop_back()` (xóa cuối - $O(1)$), `v.size()` (số phần tử - $O(1)$), `v.empty()` (kiểm tra rỗng - $O(1)$), `v.clear()` (xóa sạch - $O(N)$).\n- **`std::sort(first, last, cmp);`:**\n  - Sắp xếp mảng tĩnh `a[1..n]`: `sort(a + 1, a + n + 1);` (tăng dần).\n  - Sắp xếp vector `v`: `sort(v.begin(), v.end());` (tăng dần) hoặc `sort(v.begin(), v.end(), greater<int>());` (giảm dần).\n  - Độ phức tạp: $O(N \\log N)$ (dùng thuật toán Introsort), bộ nhớ phụ $O(\\log N)$.\n- **Hàm so sánh tùy biến (Comparator):** Khi cần sắp xếp `struct` hoặc theo tiêu chí riêng (VD: điểm giảm dần, nếu bằng điểm thì tên tăng dần), ta viết hàm `bool cmp(const T &a, const T &b)`. Hàm trả về `true` nếu muốn **`a` đứng trước `b`**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tử thần `v.size() - 1`:** Hàm `v.size()` trả về kiểu **số nguyên không dấu** (`size_t` / `unsigned long long`). Nếu vector `v` đang **rỗng** (`v.size() == 0`), phép tính `v.size() - 1` sẽ không ra `-1` mà bị **tràn ngược thành $18.446.744.073.709.551.615$** ($2^{64}-1$)! Khi đó vòng lặp `for (int i = 0; i < v.size() - 1; i++)` sẽ chạy vô tận và crash (RTE/TLE). **Cách sửa:** Luôn ép kiểu `(int)v.size() - 1` hoặc viết `i + 1 < v.size()`.\n- **Bẫy Strict Weak Ordering trong Comparator:** Khi viết `cmp(a, b)`, **TUYỆT ĐỐI KHÔNG** dùng dấu `<=` hoặc `>=` (ví dụ `return a <= b;` là SAI). Nếu `a == b`, hàm `cmp(a, b)` bắt buộc phải trả về `false`, nếu không `std::sort` sẽ bị lỗi bộ nhớ (Segmentation Fault / 0 điểm) trên các test có nhiều phần tử bằng nhau.\n- **Bẫy phạm vi nửa khoảng `[first, last)`:** `sort(a, a + n)` chỉ sắp xếp từ `a[0]` đến `a[n-1]`. Nếu dùng chỉ số từ `1` đến `n`, phải viết `sort(a + 1, a + n + 1)`.",
+  "theory": "### 1. Bản chất & Khi nào dùng\n**STL (Standard Template Library)** là vũ khí tối thượng của C++ trong lập trình thi đấu. Ở Chặng 1, hai công cụ quan trọng nhất bạn cần làm chủ là **`std::vector`** (mảng động thay thế mảng tĩnh khi không biết trước kích thước hoặc cần truyền vào hàm gọn gàng) và **`std::sort`** (hàm sắp xếp tốc độ cao $O(N \\log N)$ giúp giải quyết hàng loạt bài toán tìm kiếm, tham lam và gom nhóm).\n\n### 2. Cú pháp / Cơ chế hoạt động\n- **`std::vector<T> v;`:**\n  - Khởi tạo có sẵn kích thước: `vector<int> v(n, 0);` (tạo $n$ phần tử đều bằng $0$). Độ phức tạp: $O(N)$.\n  - Thao tác cơ bản: `v.push_back(x)` (thêm cuối - $O(1)$ trung bình), `v.pop_back()` (xóa cuối - $O(1)$), `v.size()` (số phần tử - $O(1)$), `v.empty()` (kiểm tra rỗng - $O(1)$), `v.clear()` (xóa sạch - $O(N)$).\n- **`std::sort(first, last, cmp);`:**\n  - Sắp xếp mảng tĩnh `a[1..n]`: `sort(a + 1, a + n + 1);` (tăng dần).\n  - Sắp xếp vector `v`: `sort(v.begin(), v.end());` (tăng dần) hoặc `sort(v.begin(), v.end(), greater<int>());` (giảm dần).\n  - Độ phức tạp: $O(N \\log N)$ (dùng thuật toán Introsort), bộ nhớ phụ $O(\\log N)$.\n- **Hàm so sánh tùy biến (Comparator):** Khi cần sắp xếp `struct` hoặc theo tiêu chí riêng (VD: điểm giảm dần, nếu bằng điểm thì tên tăng dần), ta viết hàm `bool cmp(const T &a, const T &b)`. Hàm trả về `true` nếu muốn **`a` đứng trước `b`**.\n\n### 3. Quy tắc vàng & Bẫy phòng thi Themis\n- **Bẫy tử thần `v.size() - 1`:** Hàm `v.size()` trả về kiểu **số nguyên không dấu** (`size_t` / `unsigned long long`). Nếu vector `v` đang **rỗng** (`v.size() == 0`), phép tính `v.size() - 1` sẽ không ra `-1` mà bị **tràn ngược thành $18.446.744.073.709.551.615$** ($2^{64}-1$)! Khi đó vòng lặp `for (int i = 0; i < v.size() - 1; i++)` sẽ chạy vô tận và crash (RTE/TLE). **Cách sửa:** Luôn ép kiểu `(int)v.size() - 1` hoặc viết `i + 1 < v.size()`.\n- **Bẫy Strict Weak Ordering trong Comparator:** Khi viết `cmp(a, b)`, **TUYỆT ĐỐI KHÔNG** dùng dấu `<=` hoặc `>=` (ví dụ `return a <= b;` là SAI). Nếu `a == b`, hàm `cmp(a, b)` bắt buộc phải trả về `false`, nếu không `std::sort` sẽ bị lỗi bộ nhớ (Segmentation Fault / 0 điểm) trên các test có nhiều phần tử bằng nhau.\n- **Bẫy phạm vi nửa khoảng `[first, last)`:** `sort(a, a + n)` chỉ sắp xếp từ `a[0]` đến `a[n-1]`. Nếu dùng chỉ số từ `1` đến `n`, phải viết `sort(a + 1, a + n + 1)`.\n\n### 4. Tổng hợp dạng bài thực chiến & Kỹ thuật giải nhanh\n#### Dạng 1: Chuẩn hóa dữ liệu bằng `std::sort`, Tham lam sắp xếp & Comparator\n1. **Dấu hiệu nhận diện trong đề thi:** Đếm số giá trị phân biệt (`Distinct Numbers`), ghép các số thành số lớn nhất (`3, 30, 34` $\\to$ `34303`), sắp xếp phân số, ghép cặp chênh lệch nhỏ nhất (`Kayaking`), hoặc tối ưu tích vô hướng $\\sum a_i b_i$ bằng sắp xếp ngược chiều (`Permutator`).\n2. **Bản chất tư duy & Công thức biến đổi:**\n   - **Ghép số lớn nhất:** Với hai xâu số $A$ và $B$, $A$ đứng trước $B$ tốt hơn khi `A + B > B + A`.\n   - **Tối thiểu hóa $\\sum a_i b_i$:** Theo bất đẳng thức hoán vị (Rearrangement Inequality), ghép phần tử lớn nhất của $a$ với nhỏ nhất của $b$ (sắp xếp $a$ tăng dần, $b$ giảm dần) luôn cho tổng nhỏ nhất.\n3. **Mẫu code cài đặt chuẩn Themis (C++17):**\n```cpp\n// Ghép các xâu số để tạo số lớn nhất\nsort(s.begin(), s.end(), [](const string &a, const string &b) {\n    return a + b > b + a;\n});\nif (s[0] == \"0\") cout << \"0\\n\"; // Bẫy toàn số 0!\nelse {\n    for (const string &x : s) cout << x;\n    cout << '\\n';\n}\n```\n4. **Bẫy 0 điểm & Lỗi biên thường gặp:**\n   - Bài ghép số lớn nhất khi toàn bộ đầu vào là `0` (`\"000\"` phải in là `\"0\"`).\n   - Quên `unique` sau `sort` khi muốn lọc phần tử phân biệt: `a.erase(unique(a.begin(), a.end()), a.end());`.",
   "mermaidCode": "mindmap\n  root((STL Co Ban))\n    std vector\n      Mang dong tu gian no\n      push_back va pop_back O1\n      Bay v.size tru 1 khi rong\n    std sort\n      Do phuc tap O N log N\n      Nua khoang first den last\n      greater de sap xep giam dan\n    Comparator tuy bien\n      Tra ve true neu a truoc b\n      Cam dung dau nho hon bang",
   "codeExample": {
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Student {\n    string name;\n    int score;\n};\n\n// Comparator chuan: Diem giam dan, neu bang diem thi ten tang dan\nbool cmp(const Student &a, const Student &b) {\n    if (a.score != b.score) return a.score > b.score; // Khong dung >=\n    return a.name < b.name;\n}\n\nint main() {\n    vector<Student> ds = {{\"An\", 8}, {\"Binh\", 9}, {\"Cuong\", 8}};\n    \n    // Sap xep vector trong O(N log N)\n    sort(ds.begin(), ds.end(), cmp);\n    \n    // Duyet an toan, tranh bay size() - 1\n    for (int i = 0; i < (int)ds.size(); i++) {\n        cout << ds[i].name << \": \" << ds[i].score << '\\n';\n    }\n    return 0;\n}",
@@ -77,6 +77,71 @@
     }
   ],
   "practiceLinks": [
+    {
+      "title": "Distinct Numbers (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/cses1621"
+    },
+    {
+      "title": "Sắp xếp phân số (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/sapxepphanso"
+    },
+    {
+      "title": "Sort (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_sort"
+    },
+    {
+      "title": "Merge Sort (Mức độ: Dễ)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_mergesort"
+    },
+    {
+      "title": "Ba số (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_threenum"
+    },
+    {
+      "title": "Cách nhiệt (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_cachnhiet"
+    },
+    {
+      "title": "Playing in a Casino (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/cf1808b"
+    },
+    {
+      "title": "Ghép số lớn nhất (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/ghepsolonnhat"
+    },
+    {
+      "title": "Kayaking (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/cf863b"
+    },
+    {
+      "title": "Permutator (Mức độ: TB)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/cf104520h"
+    },
+    {
+      "title": "Sort (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/gogovoi_summer6_bai1"
+    },
+    {
+      "title": "Tráo bài (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_coban_traobai"
+    },
+    {
+      "title": "ICPC 2025 vòng Quốc gia - B: Blowing Balloons (Mức độ: Khá)",
+      "platform": "CPPro",
+      "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/icpc25_national_b"
+    },
     {
       "title": "Distinct Numbers (Đếm số phân biệt bằng sort)",
       "platform": "CSES",
