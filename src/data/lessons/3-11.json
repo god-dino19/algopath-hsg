@@ -91,6 +91,16 @@
       "title": "Cây chỉ số nhị phân (Fenwick Tree)",
       "platform": "MarisaOJ",
       "url": "https://marisaoj.com/problem/201"
+    },
+    {
+      "title": "Range Update Queries (BIT mảng hiệu)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1651"
+    },
+    {
+      "title": "List Removals (Binary Lifting trên BIT)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1749"
     }
   ]
 }

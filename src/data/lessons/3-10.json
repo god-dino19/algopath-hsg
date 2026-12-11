@@ -91,6 +91,16 @@
       "title": "RMQSQ - Range Minimum Query",
       "platform": "VNOJ / SPOJ",
       "url": "https://oj.vnoi.info/problems/"
+    },
+    {
+      "title": "QMAX - Giá trị lớn nhất trên đoạn",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/qmax"
+    },
+    {
+      "title": "Range Xor Queries (Truy vấn tĩnh)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1650"
     }
   ]
 }

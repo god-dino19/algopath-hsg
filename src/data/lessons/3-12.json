@@ -91,6 +91,16 @@
       "title": "GSS - Đoạn con có tổng lớn nhất",
       "platform": "VNOJ",
       "url": "https://oj.vnoi.info/problem/gss"
+    },
+    {
+      "title": "Hotel Queries (Segment Tree Walk)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1143"
+    },
+    {
+      "title": "ITEZ1 - Cập nhật điểm, tìm Max",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/segtree_itez1"
     }
   ]
 }

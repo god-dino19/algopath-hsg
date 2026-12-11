@@ -96,6 +96,16 @@
       "title": "Ferris Wheel / Concert Tickets (Ứng dụng lower_bound)",
       "platform": "CSES Problem Set",
       "url": "https://cses.fi/problemset/task/1091"
+    },
+    {
+      "title": "Apartments (Sắp xếp + lower_bound)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1084"
+    },
+    {
+      "title": "Sum of Two Values (Tìm kiếm nhị phân 2-Sum)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1640"
     }
   ]
 }

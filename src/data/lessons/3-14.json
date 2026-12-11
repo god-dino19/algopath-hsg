@@ -91,6 +91,11 @@
       "title": "Kho đề thi HSG các tỉnh/thành phố (VNOJ)",
       "platform": "VNOJ",
       "url": "https://oj.vnoi.info/problems/"
+    },
+    {
+      "title": "Static Range Sum Queries (Luyện test biên & tràn số)",
+      "platform": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/task/1646"
     }
   ]
 }

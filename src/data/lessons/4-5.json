@@ -91,6 +91,11 @@
       "title": "Chuyên đề Digit DP",
       "platform": "MarisaOJ",
       "url": "https://marisaoj.com/module/44"
+    },
+    {
+      "title": "AtCoder DP S - Digit Sum (Digit DP chia dư)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/atcoder_dp_s"
     }
   ]
 }

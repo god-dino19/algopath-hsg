@@ -91,6 +91,16 @@
       "title": "Cập nhật lười cơ bản",
       "platform": "MarisaOJ",
       "url": "https://marisaoj.com/problem/205"
+    },
+    {
+      "title": "QMAX2 - Cập nhật đoạn, tìm Max",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/qmax2"
+    },
+    {
+      "title": "ITMIX - Lazy Cộng, Nhân, Gán",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problem/segtree_itmix"
     }
   ]
 }
