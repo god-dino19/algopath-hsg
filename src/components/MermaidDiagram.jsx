@@ -8,7 +8,7 @@ function ensureMermaidInit() {
   if (!mermaidInitialized) {
     mermaid.initialize({
       startOnLoad: false,
-      theme: 'dark',
+      theme: 'default',
       securityLevel: 'loose',
       fontFamily: "'Inter', system-ui, sans-serif",
     });
@@ -80,7 +80,7 @@ export default function MermaidDiagram({ chart }) {
           <span>Không thể vẽ sơ đồ Mermaid (lỗi cú pháp)</span>
         </div>
         <p className="mb-3 text-xs text-[#FCD34D]/90">{error}</p>
-        <pre className="overflow-x-auto rounded-xl border border-[#D97706]/35 bg-[#192134]/85 p-3 font-mono text-xs leading-relaxed text-slate-200">
+        <pre className="overflow-x-auto rounded-xl border border-[#D97706]/35 bg-white/90 dark:bg-[#131C2E]/90 p-3 font-mono text-xs leading-relaxed text-slate-700 dark:text-slate-200">
           <code>{chart}</code>
         </pre>
       </div>
@@ -88,8 +88,8 @@ export default function MermaidDiagram({ chart }) {
   }
 
   const toolbar = (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0F172A]/70 px-4 py-2.5">
-      <span className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0B1120]/70 px-4 py-2.5">
+      <span className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
         Sơ đồ trực quan
       </span>
       <div className="flex items-center gap-1.5">
@@ -97,7 +97,7 @@ export default function MermaidDiagram({ chart }) {
           type="button"
           onClick={handleZoomOut}
           title="Thu nhỏ"
-          className="inline-flex items-center justify-center rounded-lg border border-white/[0.08] bg-[#192134] p-1.5 text-slate-300 transition hover:border-white/[0.14] hover:bg-[#10242E] hover:text-white"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] p-1.5 text-slate-600 dark:text-slate-300 transition hover:border-slate-300 dark:border-white/[0.14] hover:bg-slate-100 dark:bg-[#1B263B] hover:text-slate-900 dark:text-white"
         >
           <ZoomOut className="h-4 w-4" />
         </button>
@@ -105,7 +105,7 @@ export default function MermaidDiagram({ chart }) {
           type="button"
           onClick={handleResetZoom}
           title="Đặt lại tỉ lệ 100%"
-          className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#192134] px-2 py-1 text-xs font-medium text-slate-300 transition hover:border-white/[0.14] hover:bg-[#10242E] hover:text-white"
+          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 transition hover:border-slate-300 dark:border-white/[0.14] hover:bg-slate-100 dark:bg-[#1B263B] hover:text-slate-900 dark:text-white"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>{Math.round(zoom * 100)}%</span>
@@ -114,7 +114,7 @@ export default function MermaidDiagram({ chart }) {
           type="button"
           onClick={handleZoomIn}
           title="Phóng to"
-          className="inline-flex items-center justify-center rounded-lg border border-white/[0.08] bg-[#192134] p-1.5 text-slate-300 transition hover:border-white/[0.14] hover:bg-[#10242E] hover:text-white"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] p-1.5 text-slate-600 dark:text-slate-300 transition hover:border-slate-300 dark:border-white/[0.14] hover:bg-slate-100 dark:bg-[#1B263B] hover:text-slate-900 dark:text-white"
         >
           <ZoomIn className="h-4 w-4" />
         </button>
@@ -122,7 +122,7 @@ export default function MermaidDiagram({ chart }) {
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
           title={isExpanded ? 'Thu gọn khung' : 'Phóng to toàn màn hình'}
-          className="ml-1 inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#192134] px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-blue-300 hover:bg-[#22C55E]/15 hover:text-blue-700"
+          className="ml-1 inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 transition hover:border-blue-300 hover:bg-blue-50 dark:bg-blue-500/15 hover:text-blue-700"
         >
           {isExpanded ? (
             <>
@@ -141,7 +141,7 @@ export default function MermaidDiagram({ chart }) {
   );
 
   const diagramCanvas = (
-    <div className="overflow-x-auto bg-[#192134] p-5">
+    <div className="overflow-x-auto bg-white dark:bg-[#131C2E] p-5">
       {svg ? (
         <div
           className="mx-auto flex w-max min-w-full justify-center transition-transform duration-150"
@@ -152,7 +152,7 @@ export default function MermaidDiagram({ chart }) {
           dangerouslySetInnerHTML={{ __html: svg }}
         />
       ) : (
-        <div className="flex h-32 items-center justify-center text-sm text-slate-400">
+        <div className="flex h-32 items-center justify-center text-sm text-slate-500 dark:text-slate-400">
           Đang vẽ sơ đồ...
         </div>
       )}
@@ -162,9 +162,9 @@ export default function MermaidDiagram({ chart }) {
   if (isExpanded) {
     return (
       <>
-        <div className="overflow-hidden rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134]">
+        <div className="overflow-hidden rounded-[16px] border-[1.5px] border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E]">
           {toolbar}
-          <div className="p-6 text-center text-sm text-slate-400">
+          <div className="p-6 text-center text-sm text-slate-500 dark:text-slate-400">
             Sơ đồ đang được mở ở chế độ phóng to.
           </div>
         </div>
@@ -174,7 +174,7 @@ export default function MermaidDiagram({ chart }) {
           onClick={() => setIsExpanded(false)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-[16px] border-[1.5px] border-white/[0.14] bg-[#192134] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-[16px] border-[1.5px] border-slate-300 dark:border-white/[0.14] bg-white dark:bg-[#131C2E] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {toolbar}
@@ -186,7 +186,7 @@ export default function MermaidDiagram({ chart }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] shadow-xs">
+    <div className="overflow-hidden rounded-[16px] border-[1.5px] border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] shadow-xs">
       {toolbar}
       {diagramCanvas}
     </div>

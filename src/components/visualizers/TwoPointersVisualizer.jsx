@@ -160,14 +160,14 @@ export function TwoPointersVisualizer() {
   const currentWindowLen = hasWindow ? currentStep.r - currentStep.l + 1 : 0;
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-white/[0.14] bg-[#192134] shadow-sm">
+    <div className="overflow-hidden rounded-2xl border-2 border-slate-300 dark:border-white/[0.14] bg-white dark:bg-[#131C2E] shadow-sm">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-white/[0.08] bg-[#0F172A] px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0B1120] px-4 py-3 sm:px-5">
         <div>
-          <h3 className="text-base font-bold text-white">
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">
             Trực quan hóa Hai con trỏ (Two Pointers / Sliding Window)
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Tìm độ dài đoạn con liên tiếp dài nhất có tổng &le; S = {LIMIT_S}
           </p>
         </div>
@@ -202,7 +202,7 @@ export function TwoPointersVisualizer() {
                 : 'border-sky-200 bg-sky-50/70'
             }`}
           >
-            <div className="text-xs font-semibold text-slate-300">
+            <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
               Tổng hiện tại (<span className="font-mono">currentSum</span>)
             </div>
             <div
@@ -214,17 +214,17 @@ export function TwoPointersVisualizer() {
             </div>
           </div>
 
-          <div className="rounded-xl border-2 border-white/[0.08] bg-[#0F172A] p-3.5">
-            <div className="text-xs font-semibold text-slate-300">
+          <div className="rounded-xl border-2 border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0B1120] p-3.5">
+            <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
               Giới hạn (<span className="font-mono">S = {LIMIT_S}</span>)
             </div>
-            <div className="mt-1 font-mono text-2xl font-extrabold text-white">
+            <div className="mt-1 font-mono text-2xl font-extrabold text-slate-900 dark:text-white">
               {LIMIT_S}
             </div>
           </div>
 
-          <div className="rounded-xl border-2 border-[#22C55E]/30 bg-[#22C55E]/15 p-3.5">
-            <div className="text-xs font-semibold text-slate-300">
+          <div className="rounded-xl border-2 border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/15 p-3.5">
+            <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
               Độ dài lớn nhất (<span className="font-mono">maxLen</span>)
             </div>
             <div className="mt-1 flex items-baseline gap-2">
@@ -232,7 +232,7 @@ export function TwoPointersVisualizer() {
                 {currentStep.maxLen}
               </span>
               {currentStep.bestRange && (
-                <span className="font-mono text-xs font-medium text-[#22C55E]">
+                <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-blue-400">
                   tại [{currentStep.bestRange[0]}..{currentStep.bestRange[1]}]
                 </span>
               )}
@@ -247,7 +247,7 @@ export function TwoPointersVisualizer() {
               ? 'border-rose-400 bg-[#DC2626]/15'
               : hasWindow
                 ? 'border-sky-300 bg-sky-50/40'
-                : 'border-white/[0.08] bg-[#0F172A]/70'
+                : 'border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0B1120]/70'
           }`}
         >
           <div className="grid min-w-[460px] grid-cols-7 gap-2.5">
@@ -256,7 +256,7 @@ export function TwoPointersVisualizer() {
               const isL = currentStep.l === idx;
               const isR = currentStep.r === idx;
 
-              let cellClass = 'border-white/[0.14] bg-[#192134] text-slate-400';
+              let cellClass = 'border-slate-300 dark:border-white/[0.14] bg-white dark:bg-[#131C2E] text-slate-500 dark:text-slate-400';
               if (inWindow && currentStep.isOverflow) {
                 cellClass =
                   'border-rose-500 bg-rose-100 text-rose-200 ring-2 ring-rose-200';
@@ -268,7 +268,7 @@ export function TwoPointersVisualizer() {
               return (
                 <div key={`tp-${idx}`} className="flex flex-col items-center">
                   {/* Index */}
-                  <span className="mb-1 font-mono text-[11px] font-semibold text-slate-400">
+                  <span className="mb-1 font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     {idx}
                   </span>
 
@@ -288,7 +288,7 @@ export function TwoPointersVisualizer() {
                     )}
                     {isR && (
                       <span
-                        className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shadow-xs ${
+                        className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-900 dark:text-white shadow-xs ${
                           currentStep.isOverflow ? 'bg-rose-600' : 'bg-emerald-600'
                         }`}
                       >
