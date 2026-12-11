@@ -40,7 +40,7 @@ const STATUS_OPTIONS = [
     value: 'not_started',
     label: 'Chưa học',
     icon: Circle,
-    activeClass: 'bg-slate-800 text-white border-slate-800',
+    activeClass: 'bg-slate-800 text-white border-white/[0.14]',
   },
   {
     value: 'in_progress',
@@ -66,17 +66,17 @@ const ERROR_TYPES = [
 
 const PLATFORM_STYLES = {
   CPPro: 'bg-violet-50 text-violet-700 border-violet-200',
-  VNOJ: 'bg-blue-50 text-blue-700 border-blue-200',
-  Codeforces: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  CSES: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  LQDOJ: 'bg-amber-50 text-amber-800 border-amber-200',
+  VNOJ: 'bg-[#22C55E]/15 text-blue-700 border-[#22C55E]/30',
+  Codeforces: 'bg-[#10242E] text-[#4ADE80] border-[#22C55E]/25',
+  CSES: 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/30',
+  LQDOJ: 'bg-[#D97706]/15 text-[#FCD34D] border-[#D97706]/35',
 };
 
 const PRACTICE_DIFF_STYLES = {
-  'Dễ': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  TB: 'bg-amber-50 text-amber-800 border-amber-200',
-  'Khá': 'bg-orange-50 text-orange-700 border-orange-200',
-  'Khó': 'bg-rose-50 text-rose-700 border-rose-200',
+  'Dễ': 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/30',
+  TB: 'bg-[#D97706]/15 text-[#FCD34D] border-[#D97706]/35',
+  'Khá': 'bg-[#D97706]/15 text-[#FBBF24] border-[#D97706]/35',
+  'Khó': 'bg-[#DC2626]/15 text-rose-300 border-[#DC2626]/35',
 };
 
 function getPracticeDiff(title = '') {
@@ -331,9 +331,9 @@ export default function LessonView({
     return (
       <div className="mx-auto max-w-4xl px-4 py-10">
         <div className="animate-pulse space-y-5">
-          <div className="h-14 rounded-[16px] bg-slate-200/80" />
-          <div className="h-32 rounded-[16px] bg-slate-200/70" />
-          <div className="h-56 rounded-[16px] bg-slate-200/60" />
+          <div className="h-14 rounded-[16px] bg-white/[0.08]/80" />
+          <div className="h-32 rounded-[16px] bg-white/[0.08]/70" />
+          <div className="h-56 rounded-[16px] bg-white/[0.08]/60" />
         </div>
       </div>
     );
@@ -342,28 +342,28 @@ export default function LessonView({
   if (notFound || !lesson) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12">
-        <div className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-8 text-center shadow-xs">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-200 bg-amber-50 text-amber-600">
+        <div className="rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-8 text-center shadow-xs">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D97706]/35 bg-[#D97706]/15 text-amber-600">
             <FileWarning className="h-7 w-7" />
           </div>
 
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-xl font-bold text-white">
             Bài học <span className="font-mono text-blue-600">{lessonId}</span> chưa có dữ liệu
           </h2>
 
           {curriculumMeta && (
-            <p className="mt-1.5 text-sm font-medium text-slate-600">
+            <p className="mt-1.5 text-sm font-medium text-slate-300">
               {curriculumMeta.title}
               {stageInfo ? ` · ${stageInfo.name}` : ''}
             </p>
           )}
 
-          <p className="mt-4 text-sm leading-relaxed text-slate-600">
+          <p className="mt-4 text-sm leading-relaxed text-slate-300">
             Nội dung chi tiết cho bài học này chưa được tạo. Để thêm bài học, hãy tạo tệp JSON theo
             đúng cấu trúc chuẩn tại đường dẫn sau:
           </p>
 
-          <div className="mt-4 inline-flex items-center gap-2 rounded-xl border-[1.5px] border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-xs font-semibold text-slate-800 sm:text-sm">
+          <div className="mt-4 inline-flex items-center gap-2 rounded-xl border-[1.5px] border-white/[0.08] bg-[#0F172A] px-4 py-2.5 font-mono text-xs font-semibold text-slate-100 sm:text-sm">
             <span>src/data/lessons/{lessonId}.json</span>
           </div>
 
@@ -404,12 +404,12 @@ export default function LessonView({
 
     return (
       <div className="mx-auto max-w-3xl px-4 py-10">
-        <div className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div className="rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-6 shadow-xs sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
+              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-white/[0.08] bg-[#0F172A] px-3.5 py-2 text-sm font-semibold text-slate-200 transition hover:border-white/[0.14] hover:bg-[#10242E] hover:text-white"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Quay lại Dashboard</span>
@@ -417,43 +417,43 @@ export default function LessonView({
 
             <div className="flex flex-wrap items-center gap-2">
               {stageInfo && (
-                <span className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                <span className="rounded-lg border border-[#22C55E]/30 bg-[#22C55E]/15 px-2.5 py-1 text-xs font-semibold text-blue-700">
                   {stageInfo.name}
                 </span>
               )}
-              <span className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 font-mono text-xs font-semibold text-amber-700">
+              <span className="rounded-lg border border-[#D97706]/35 bg-[#D97706]/15 px-2.5 py-1 font-mono text-xs font-semibold text-[#FBBF24]">
                 {placeholderId} · Đang chờ biên soạn
               </span>
             </div>
           </div>
 
           <div className="mt-6 flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-600">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#22C55E]/30 bg-[#22C55E]/15 text-blue-600">
               <Sparkles className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+              <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
                 {placeholderTitle}
               </h1>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-400">
                 Bài học này đang ở trạng thái khung chờ. Bạn có thể dùng lệnh bên dưới để đúc nội dung chuẩn JSON.
               </p>
             </div>
           </div>
 
-          <div className="mt-6 rounded-[16px] border-[1.5px] border-slate-200 bg-slate-50/80 p-5">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-slate-500 uppercase">
+          <div className="mt-6 rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#0F172A]/70 p-5">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-slate-400 uppercase">
               <BookOpen className="h-4 w-4 text-blue-600" />
               <span>Đề cương kiến thức trọng tâm</span>
             </div>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-200 sm:text-base">
               {placeholderSyllabus}
             </p>
           </div>
 
-          <div className="mt-5 flex flex-col gap-3 rounded-xl border-[1.5px] border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-xs font-medium text-slate-500">Đường dẫn tệp bài học:</div>
-            <code className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-xs font-semibold text-slate-800">
+          <div className="mt-5 flex flex-col gap-3 rounded-xl border-[1.5px] border-white/[0.08] bg-[#192134] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="text-xs font-medium text-slate-400">Đường dẫn tệp bài học:</div>
+            <code className="rounded-lg border border-white/[0.08] bg-[#0F172A] px-3 py-1.5 font-mono text-xs font-semibold text-slate-100">
               src/data/lessons/{placeholderId}.json
             </code>
           </div>
@@ -497,12 +497,12 @@ export default function LessonView({
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 pb-16">
       {/* Top Navigation & Status Bar */}
-      <header className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs">
+      <header className="rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
+            className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-white/[0.08] bg-[#0F172A] px-3.5 py-2 text-sm font-semibold text-slate-200 transition hover:border-white/[0.14] hover:bg-[#10242E] hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Quay lại</span>
@@ -520,7 +520,7 @@ export default function LessonView({
                   className={`inline-flex items-center gap-1.5 rounded-xl border-[1.5px] px-3 py-1.5 text-xs font-semibold transition ${
                     isActive
                       ? opt.activeClass
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                      : 'border-white/[0.08] bg-[#192134] text-slate-300 hover:border-white/[0.14] hover:bg-[#0F172A]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -532,31 +532,31 @@ export default function LessonView({
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-xs font-bold text-blue-700">
+          <span className="inline-flex items-center rounded-lg border border-[#22C55E]/30 bg-[#22C55E]/15 px-2.5 py-0.5 font-mono text-xs font-bold text-blue-700">
             Bài {lesson.id || lessonId}
           </span>
           {stageInfo && (
-            <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-              <Layers className="h-3.5 w-3.5 text-slate-500" />
+            <span className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#10242E] px-2.5 py-0.5 text-xs font-semibold text-slate-200">
+              <Layers className="h-3.5 w-3.5 text-slate-400" />
               <span>{stageInfo.name}</span>
             </span>
           )}
           {curriculumMeta?.estimatedTime && (
-            <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-500">
+            <span className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#192134] px-2.5 py-0.5 text-xs font-medium text-slate-400">
               <Clock className="h-3.5 w-3.5" />
               <span>{curriculumMeta.estimatedTime}</span>
             </span>
           )}
         </div>
 
-        <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           {lesson.title || curriculumMeta?.title || `Bài học ${lessonId}`}
         </h1>
       </header>
 
       {/* KHỐI 1 — Ví dụ đời thường */}
       {lesson.analogy && (
-        <section className="rounded-[16px] border border-blue-200 border-l-4 border-l-blue-600 bg-blue-50 p-5 sm:p-6">
+        <section className="rounded-[16px] border border-[#22C55E]/30 border-l-4 border-l-blue-600 bg-[#22C55E]/15 p-5 sm:p-6">
           <div className="mb-2.5 flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
               <Lightbulb className="h-4.5 w-4.5" />
@@ -565,26 +565,26 @@ export default function LessonView({
               <span className="text-[11px] font-bold tracking-wider text-blue-700 uppercase">
                 Khối 1 · Góc nhìn trực quan
               </span>
-              <h2 className="text-lg font-bold text-slate-900">Ví dụ đời thường</h2>
+              <h2 className="text-lg font-bold text-white">Ví dụ đời thường</h2>
             </div>
           </div>
-          <div className="text-[15px] leading-relaxed text-slate-800">
+          <div className="text-[15px] leading-relaxed text-slate-100">
             <MathMarkdown content={lesson.analogy} />
           </div>
         </section>
       )}
 
       {/* KHỐI 2 — Kiến thức cốt lõi & Sơ đồ trực quan */}
-      <section className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-        <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+      <section className="rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-5 shadow-xs sm:p-6">
+        <div className="mb-4 flex items-center gap-2.5 border-b border-white/[0.06] pb-3.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#10242E] text-indigo-600">
             <BookOpen className="h-4.5 w-4.5" />
           </div>
           <div>
             <span className="text-[11px] font-bold tracking-wider text-indigo-600 uppercase">
               Khối 2 · Lý thuyết trọng tâm
             </span>
-            <h2 className="text-lg font-bold text-slate-900">Kiến thức cốt lõi & Sơ đồ trực quan</h2>
+            <h2 className="text-lg font-bold text-white">Kiến thức cốt lõi & Sơ đồ trực quan</h2>
           </div>
         </div>
 
@@ -610,17 +610,17 @@ export default function LessonView({
                   <Sparkles className="h-3 w-3" />
                   Tương tác trực quan
                 </span>
-                <h2 className="mt-1 text-lg font-bold text-slate-900">{visualizerEntry.title}</h2>
+                <h2 className="mt-1 text-lg font-bold text-white">{visualizerEntry.title}</h2>
               </div>
             </div>
           </div>
 
           {VisualizerComponent ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+            <div className="rounded-xl border border-white/[0.08] bg-[#192134] p-3 sm:p-4">
               <VisualizerComponent />
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-blue-300 bg-white/80 p-5 text-center text-sm text-slate-600">
+            <div className="rounded-xl border border-dashed border-blue-300 bg-[#192134]/85 p-5 text-center text-sm text-slate-300">
               Mô phỏng tương tác (<code className="font-mono text-blue-700">{lesson.visualizerType}</code>) đang
               được khởi tạo từ <code className="font-mono">src/components/visualizers/index.js</code>.
             </div>
@@ -630,16 +630,16 @@ export default function LessonView({
 
       {/* KHỐI 3 — Code C++ minh họa & Bảng chạy tay (Trace Table) */}
       {lesson.codeExample?.code && (
-        <section className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-          <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-800">
+        <section className="rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-5 shadow-xs sm:p-6">
+          <div className="mb-4 flex items-center gap-2.5 border-b border-white/[0.06] pb-3.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#10242E] text-slate-100">
               <Code2 className="h-4.5 w-4.5" />
             </div>
             <div>
-              <span className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+              <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                 Khối 3 · Cài đặt chuẩn
               </span>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-white">
                 Code C++ minh họa & Bảng chạy tay (Trace Table)
               </h2>
             </div>
@@ -649,29 +649,29 @@ export default function LessonView({
 
           {traceTable.length > 0 && (
             <div className="mt-5">
-              <div className="mb-2.5 flex items-center gap-2 text-sm font-bold text-slate-800">
+              <div className="mb-2.5 flex items-center gap-2 text-sm font-bold text-slate-100">
                 <Table2 className="h-4 w-4 text-blue-600" />
                 <span>Bảng chạy tay từng bước (Trace Table)</span>
               </div>
-              <div className="overflow-x-auto rounded-[16px] border-[1.5px] border-slate-200">
+              <div className="overflow-x-auto rounded-[16px] border-[1.5px] border-white/[0.08]">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50 text-xs font-bold tracking-wide text-slate-600 uppercase">
+                    <tr className="border-b border-white/[0.08] bg-[#0F172A] text-xs font-bold tracking-wide text-slate-300 uppercase">
                       <th className="w-24 px-4 py-3">Bước</th>
                       <th className="px-4 py-3">Trạng thái biến</th>
                       <th className="px-4 py-3">Giải thích / Ghi chú</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white">
+                  <tbody className="divide-y divide-slate-100 bg-[#192134]">
                     {traceTable.map((row, idx) => (
-                      <tr key={idx} className="transition hover:bg-blue-50/40">
+                      <tr key={idx} className="transition hover:bg-[#22C55E]/15">
                         <td className="px-4 py-3 align-top font-mono text-xs font-bold text-blue-700">
                           {row.step ?? idx + 1}
                         </td>
-                        <td className="px-4 py-3 align-top font-mono text-xs text-slate-800">
+                        <td className="px-4 py-3 align-top font-mono text-xs text-slate-100">
                           {formatVariables(row.variables)}
                         </td>
-                        <td className="px-4 py-3 align-top text-slate-700">{row.note || '—'}</td>
+                        <td className="px-4 py-3 align-top text-slate-200">{row.note || '—'}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -684,36 +684,36 @@ export default function LessonView({
 
       {/* KHỐI 4 — So sánh Code Trâu vs. Code Tối ưu */}
       {hasComparison && (
-        <section className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-          <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+        <section className="rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-5 shadow-xs sm:p-6">
+          <div className="mb-4 flex items-center gap-2.5 border-b border-white/[0.06] pb-3.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D97706]/15 text-amber-600">
               <GitCompare className="h-4.5 w-4.5" />
             </div>
             <div>
               <span className="text-[11px] font-bold tracking-wider text-amber-600 uppercase">
                 Khối 4 · Tối ưu độ phức tạp
               </span>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-white">
                 So sánh Code Trâu (TLE) vs. Code Tối ưu (AC)
               </h2>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-[16px] border-[1.5px] border-orange-200 bg-orange-50/70 p-3.5">
+            <div className="rounded-[16px] border-[1.5px] border-[#D97706]/35 bg-[#D97706]/10 p-3.5">
               <div className="mb-2.5 flex items-center justify-between">
-                <span className="text-sm font-bold text-orange-900">Cách 1: Vét cạn (Code Trâu)</span>
-                <span className="rounded-md bg-orange-600 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                <span className="text-sm font-bold text-[#FCD34D]">Cách 1: Vét cạn (Code Trâu)</span>
+                <span className="rounded-md bg-[#D97706] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0F172A]">
                   TLE
                 </span>
               </div>
               <CodeBlock code={lesson.comparison.bruteCode} title="Code Trâu" language="cpp" />
             </div>
 
-            <div className="rounded-[16px] border-[1.5px] border-emerald-200 bg-emerald-50/70 p-3.5">
+            <div className="rounded-[16px] border-[1.5px] border-[#22C55E]/35 bg-[#22C55E]/10 p-3.5">
               <div className="mb-2.5 flex items-center justify-between">
-                <span className="text-sm font-bold text-emerald-900">Cách 2: Thuật toán Tối ưu</span>
-                <span className="rounded-md bg-emerald-600 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                <span className="text-sm font-bold text-[#4ADE80]">Cách 2: Thuật toán Tối ưu</span>
+                <span className="rounded-md bg-[#22C55E] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0F172A]">
                   AC
                 </span>
               </div>
@@ -726,8 +726,8 @@ export default function LessonView({
           </div>
 
           {lesson.comparison.explanation && (
-            <div className="mt-4 rounded-xl border-[1.5px] border-slate-200 bg-slate-50 p-4">
-              <p className="mb-1 text-xs font-bold tracking-wide text-slate-600 uppercase">
+            <div className="mt-4 rounded-xl border-[1.5px] border-white/[0.08] bg-[#0F172A] p-4">
+              <p className="mb-1 text-xs font-bold tracking-wide text-slate-300 uppercase">
                 Phân tích độ phức tạp
               </p>
               <MathMarkdown content={lesson.comparison.explanation} />
@@ -738,21 +738,21 @@ export default function LessonView({
 
       {/* KHỐI 5 — Bài tập mẫu giải chi tiết */}
       {lesson.sampleProblem && (
-        <section className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-          <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+        <section className="rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-5 shadow-xs sm:p-6">
+          <div className="mb-4 flex items-center gap-2.5 border-b border-white/[0.06] pb-3.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#22C55E]/15 text-emerald-600">
               <Target className="h-4.5 w-4.5" />
             </div>
             <div>
               <span className="text-[11px] font-bold tracking-wider text-emerald-600 uppercase">
                 Khối 5 · Áp dụng thực chiến
               </span>
-              <h2 className="text-lg font-bold text-slate-900">Bài tập mẫu giải chi tiết</h2>
+              <h2 className="text-lg font-bold text-white">Bài tập mẫu giải chi tiết</h2>
             </div>
           </div>
 
-          <div className="rounded-xl border-[1.5px] border-slate-200 bg-slate-50/80 p-4 sm:p-5">
-            <p className="mb-2 text-xs font-bold tracking-wide text-slate-500 uppercase">Đề bài</p>
+          <div className="rounded-xl border-[1.5px] border-white/[0.08] bg-[#0F172A]/70 p-4 sm:p-5">
+            <p className="mb-2 text-xs font-bold tracking-wide text-slate-400 uppercase">Đề bài</p>
             <MathMarkdown content={lesson.sampleProblem.statement} />
           </div>
 
@@ -762,7 +762,7 @@ export default function LessonView({
               onClick={() => setShowSolution((prev) => !prev)}
               className={`inline-flex items-center gap-2 rounded-xl border-[1.5px] px-4 py-2.5 text-sm font-semibold transition ${
                 showSolution
-                  ? 'border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200'
+                  ? 'border-white/[0.14] bg-[#10242E] text-slate-100 hover:bg-white/[0.08]'
                   : 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700'
               }`}
             >
@@ -781,10 +781,10 @@ export default function LessonView({
           </div>
 
           {showSolution && (
-            <div className="mt-5 space-y-4 border-t border-slate-100 pt-5">
+            <div className="mt-5 space-y-4 border-t border-white/[0.06] pt-5">
               {lesson.sampleProblem.analysis && (
-                <div className="rounded-xl border-[1.5px] border-emerald-200 bg-emerald-50/60 p-4">
-                  <p className="mb-1.5 text-xs font-bold tracking-wide text-emerald-800 uppercase">
+                <div className="rounded-xl border-[1.5px] border-[#22C55E]/30 bg-[#22C55E]/15 p-4">
+                  <p className="mb-1.5 text-xs font-bold tracking-wide text-[#4ADE80] uppercase">
                     Phân tích hướng nghĩ
                   </p>
                   <MathMarkdown content={lesson.sampleProblem.analysis} />
@@ -804,16 +804,16 @@ export default function LessonView({
       )}
 
       {/* KHỐI 6 — Góc Bẫy Themis, Thực hành & Ghi chú */}
-      <section className="space-y-6 rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-        <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+      <section className="space-y-6 rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-5 shadow-xs sm:p-6">
+        <div className="flex items-center gap-2.5 border-b border-white/[0.06] pb-3.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DC2626]/15 text-rose-600">
             <NotebookPen className="h-4.5 w-4.5" />
           </div>
           <div>
             <span className="text-[11px] font-bold tracking-wider text-rose-600 uppercase">
               Khối 6 · Luyện tập & Ghi nhớ
             </span>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-white">
               Góc Bẫy Themis, Thực hành & Ghi chú
             </h2>
           </div>
@@ -848,13 +848,13 @@ export default function LessonView({
               : practiceLinks.filter((l) => getPracticeDiff(l.title) === practiceFilter);
 
           return (
-            <div className="border-t border-slate-100 pt-5">
+            <div className="border-t border-white/[0.06] pt-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-white">
                     Bài tập thực hành đề xuất
                   </h3>
-                  <span className="rounded-full bg-slate-100 border border-slate-200 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-600">
+                  <span className="rounded-full bg-[#10242E] border border-white/[0.08] px-2 py-0.5 font-mono text-[11px] font-bold text-slate-300">
                     {visibleLinks.length}/{practiceLinks.length}
                   </span>
                 </div>
@@ -869,7 +869,7 @@ export default function LessonView({
                         className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                           practiceFilter === diff
                             ? 'border-slate-900 bg-slate-900 text-white'
-                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                            : 'border-white/[0.08] bg-[#192134] text-slate-300 hover:bg-[#0F172A]'
                         }`}
                       >
                         {diff === 'all' ? 'Tất cả' : diff}
@@ -883,11 +883,11 @@ export default function LessonView({
                 {visibleLinks.map((link, idx) => {
                   const badgeClass =
                     PLATFORM_STYLES[link.platform] ||
-                    'bg-slate-100 text-slate-700 border-slate-200';
+                    'bg-[#10242E] text-slate-200 border-white/[0.08]';
                   const diffLabel = getPracticeDiff(link.title);
                   const diffClass =
                     (diffLabel && PRACTICE_DIFF_STYLES[diffLabel]) ||
-                    'bg-slate-100 text-slate-600 border-slate-200';
+                    'bg-[#10242E] text-slate-300 border-white/[0.08]';
                   const cleanTitle = link.title.replace(/\s*\(Mức độ:\s*[^)]+\)\s*/i, '').trim();
 
                   return (
@@ -896,7 +896,7 @@ export default function LessonView({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-3 rounded-xl border-[1.5px] border-slate-200 bg-slate-50/70 px-4 py-3 transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/50 hover:shadow-xs"
+                      className="group flex items-center justify-between gap-3 rounded-xl border-[1.5px] border-white/[0.08] bg-[#0F172A]/70 px-4 py-3 transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-[#22C55E]/15 hover:shadow-xs"
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -913,7 +913,7 @@ export default function LessonView({
                             </span>
                           )}
                         </div>
-                        <p className="mt-1.5 truncate text-sm font-semibold text-slate-800 group-hover:text-blue-700">
+                        <p className="mt-1.5 truncate text-sm font-semibold text-slate-100 group-hover:text-blue-700">
                           {cleanTitle}
                         </p>
                       </div>
@@ -927,9 +927,9 @@ export default function LessonView({
         })()}
 
         {/* Ghi chú cá nhân */}
-        <div className="border-t border-slate-100 pt-5">
+        <div className="border-t border-white/[0.06] pt-5">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="lesson-personal-note" className="text-sm font-bold text-slate-900">
+            <label htmlFor="lesson-personal-note" className="text-sm font-bold text-white">
               Ghi chú cá nhân
             </label>
             <div className="flex items-center gap-2">
@@ -945,7 +945,7 @@ export default function LessonView({
               <button
                 type="button"
                 onClick={handleManualSaveNote}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#192134] px-3 py-1 text-xs font-semibold text-slate-200 transition hover:border-blue-300 hover:bg-[#22C55E]/15 hover:text-blue-700"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>Lưu ghi chú</span>
@@ -958,23 +958,23 @@ export default function LessonView({
             value={noteDraft}
             onChange={(e) => handleNoteChange(e.target.value)}
             placeholder="Ghi lại công thức quan trọng, lưu ý biên mảng, hoặc những điểm bạn dễ quên ở bài này..."
-            className="w-full rounded-xl border-[1.5px] border-slate-200 bg-slate-50/50 p-3.5 text-sm leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border-[1.5px] border-white/[0.08] bg-[#0F172A]/70 p-3.5 text-sm leading-relaxed text-slate-100 placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#192134] focus:outline-none"
           />
         </div>
 
         {/* Nút mở form nhanh Ghi lỗi sai vào Sổ tay */}
-        <div className="border-t border-slate-100 pt-5">
+        <div className="border-t border-white/[0.06] pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Vừa dính lỗi khi nộp bài?</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="text-sm font-bold text-white">Vừa dính lỗi khi nộp bài?</h3>
+              <p className="text-xs text-slate-400">
                 Lưu ngay vào Sổ tay lỗi sai để không bao giờ lặp lại khi đi thi HSG.
               </p>
             </div>
             <button
               type="button"
               onClick={showMistakeForm ? () => setShowMistakeForm(false) : handleOpenMistakeForm}
-              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 transition hover:border-rose-300 hover:bg-rose-100"
+              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-[#DC2626]/35 bg-[#DC2626]/15 px-4 py-2 text-sm font-semibold text-rose-300 transition hover:border-rose-300 hover:bg-rose-100"
             >
               {showMistakeForm ? (
                 <>
@@ -991,7 +991,7 @@ export default function LessonView({
           </div>
 
           {mistakeSavedBanner && (
-            <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800">
+            <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#22C55E]/30 bg-[#22C55E]/15 px-4 py-2.5 text-xs font-semibold text-[#4ADE80]">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
               <span>Đã thêm lỗi sai vào Sổ tay thành công!</span>
             </div>
@@ -1000,11 +1000,11 @@ export default function LessonView({
           {showMistakeForm && (
             <form
               onSubmit={handleSubmitMistake}
-              className="mt-4 space-y-3.5 rounded-[16px] border-[1.5px] border-rose-200 bg-rose-50/40 p-4"
+              className="mt-4 space-y-3.5 rounded-[16px] border-[1.5px] border-[#DC2626]/35 bg-[#DC2626]/15 p-4"
             >
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">
                     Tên bài / Chủ đề
                   </label>
                   <input
@@ -1013,17 +1013,17 @@ export default function LessonView({
                     value={mistakeProblem}
                     onChange={(e) => setMistakeProblem(e.target.value)}
                     placeholder="VD: VNOJ - NKSEQ"
-                    className="w-full rounded-xl border-[1.5px] border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-rose-400 focus:outline-none"
+                    className="w-full rounded-xl border-[1.5px] border-white/[0.08] bg-[#192134] px-3 py-2 text-sm text-slate-100 focus:border-rose-400 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">
                     Loại lỗi
                   </label>
                   <select
                     value={mistakeType}
                     onChange={(e) => setMistakeType(e.target.value)}
-                    className="w-full rounded-xl border-[1.5px] border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-rose-400 focus:outline-none"
+                    className="w-full rounded-xl border-[1.5px] border-white/[0.08] bg-[#192134] px-3 py-2 text-sm text-slate-100 focus:border-rose-400 focus:outline-none"
                   >
                     {ERROR_TYPES.map((type) => (
                       <option key={type} value={type}>
@@ -1035,7 +1035,7 @@ export default function LessonView({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-slate-200">
                   Bài học rút ra
                 </label>
                 <textarea
@@ -1044,7 +1044,7 @@ export default function LessonView({
                   value={mistakeTakeaway}
                   onChange={(e) => setMistakeTakeaway(e.target.value)}
                   placeholder="Mô tả ngắn nguyên nhân gây lỗi và cách phòng tránh lần sau..."
-                  className="w-full rounded-xl border-[1.5px] border-slate-200 bg-white p-3 text-sm text-slate-800 focus:border-rose-400 focus:outline-none"
+                  className="w-full rounded-xl border-[1.5px] border-white/[0.08] bg-[#192134] p-3 text-sm text-slate-100 focus:border-rose-400 focus:outline-none"
                 />
               </div>
 
@@ -1052,7 +1052,7 @@ export default function LessonView({
                 <button
                   type="button"
                   onClick={() => setShowMistakeForm(false)}
-                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                  className="rounded-xl border border-white/[0.08] bg-[#192134] px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-[#0F172A]"
                 >
                   Hủy
                 </button>
@@ -1078,17 +1078,17 @@ export default function LessonView({
             <button
               type="button"
               onClick={() => onSelectLesson(prevLesson.id)}
-              className="group flex items-center gap-3 rounded-[16px] border-[1.5px] border-slate-200 bg-white p-4 text-left shadow-xs transition hover:border-slate-800 hover:shadow-[3px_3px_0px_0px_#1E293B] cursor-pointer"
+              className="group flex items-center gap-3 rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-4 text-left shadow-xs transition hover:border-white/[0.14] hover:shadow-[3px_3px_0px_0px_#1E293B] cursor-pointer"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-[#2563EB]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0F172A] text-slate-300 transition group-hover:border-[#22C55E]/30 group-hover:bg-[#22C55E]/15 group-hover:text-[#22C55E]">
                 <ArrowLeft className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   ← Bài trước
                 </div>
-                <div className="mt-0.5 truncate text-sm font-bold text-slate-900 group-hover:text-[#2563EB]">
-                  <span className="mr-1.5 font-mono text-xs text-slate-500">
+                <div className="mt-0.5 truncate text-sm font-bold text-white group-hover:text-[#22C55E]">
+                  <span className="mr-1.5 font-mono text-xs text-slate-400">
                     {prevLesson.id}
                   </span>
                   {prevLesson.title}
@@ -1103,20 +1103,20 @@ export default function LessonView({
             <button
               type="button"
               onClick={() => onSelectLesson(nextLesson.id)}
-              className="group flex items-center justify-end gap-3 rounded-[16px] border-[1.5px] border-slate-200 bg-white p-4 text-right shadow-xs transition hover:border-slate-800 hover:shadow-[3px_3px_0px_0px_#1E293B] cursor-pointer"
+              className="group flex items-center justify-end gap-3 rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] p-4 text-right shadow-xs transition hover:border-white/[0.14] hover:shadow-[3px_3px_0px_0px_#1E293B] cursor-pointer"
             >
               <div className="min-w-0 flex-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Bài tiếp theo →
                 </div>
-                <div className="mt-0.5 truncate text-sm font-bold text-slate-900 group-hover:text-[#2563EB]">
-                  <span className="mr-1.5 font-mono text-xs text-slate-500">
+                <div className="mt-0.5 truncate text-sm font-bold text-white group-hover:text-[#22C55E]">
+                  <span className="mr-1.5 font-mono text-xs text-slate-400">
                     {nextLesson.id}
                   </span>
                   {nextLesson.title}
                 </div>
               </div>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-[#2563EB]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0F172A] text-slate-300 transition group-hover:border-[#22C55E]/30 group-hover:bg-[#22C55E]/15 group-hover:text-[#22C55E]">
                 <ArrowRight className="h-4 w-4" />
               </div>
             </button>
@@ -1132,7 +1132,7 @@ export default function LessonView({
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Lên đầu trang"
           title="Lên đầu trang"
-          className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-900 bg-white text-slate-800 shadow-[3px_3px_0px_0px_#1E293B] transition hover:-translate-y-0.5 hover:bg-[#2563EB] hover:text-white cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-900 bg-[#192134] text-slate-100 shadow-[3px_3px_0px_0px_#1E293B] transition hover:-translate-y-0.5 hover:bg-[#22C55E] text-[#0F172A] hover: cursor-pointer"
         >
           <ArrowUp className="h-5 w-5" />
         </button>

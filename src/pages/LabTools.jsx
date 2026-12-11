@@ -533,23 +533,23 @@ int main() {
   return (
     <div className="space-y-6 pb-10">
       {/* Header Phòng Lab */}
-      <section className="bg-white rounded-2xl border-2 border-slate-800 shadow-[4px_4px_0px_0px_#1E293B] p-5 sm:p-6 space-y-5">
+      <section className="bg-[#192134] rounded-2xl border border-[#22C55E]/25 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 text-[#2563EB] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#22C55E]/15 border border-[#22C55E]/30 text-[#22C55E] flex items-center justify-center shrink-0">
               <FlaskConical className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
                 Phòng Lab Sinh Test &amp; Template C++
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              <p className="text-xs sm:text-sm text-slate-400 mt-1">
                 Công cụ thực chiến phòng thi Themis: kiến trúc 2 file tách biệt{' '}
-                <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">
+                <code className="font-mono text-xs bg-[#10242E] px-1.5 py-0.5 rounded">
                   gen.cpp
                 </code>{' '}
                 +{' '}
-                <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">
+                <code className="font-mono text-xs bg-[#10242E] px-1.5 py-0.5 rounded">
                   checker.cpp
                 </code>{' '}
                 (Stress Testing) và khuôn mẫu C++17 chuẩn sạch lỗi.
@@ -557,7 +557,7 @@ int main() {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-amber-100 border border-amber-300 text-amber-900 px-3 py-1 text-xs font-extrabold">
+          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-[#D97706]/15 border border-[#D97706]/40 text-[#FCD34D] px-3 py-1 text-xs font-extrabold">
             <Sparkles className="w-3.5 h-3.5" />
             C++14 Themis Ready
           </span>
@@ -567,7 +567,7 @@ int main() {
         <div
           role="tablist"
           aria-label="Chọn công cụ Phòng Lab"
-          className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-xl bg-[#10242E] border border-white/[0.08]"
         >
           <button
             type="button"
@@ -576,8 +576,8 @@ int main() {
             onClick={() => setActiveTool('checker')}
             className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-extrabold transition-all cursor-pointer ${
               activeTool === 'checker'
-                ? 'bg-[#2563EB] text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? 'bg-[#22C55E] text-[#0F172A]  shadow-sm'
+                : 'text-slate-300 hover:text-white hover:bg-[#192134]'
             }`}
           >
             <Terminal className="w-4 h-4" />
@@ -591,8 +591,8 @@ int main() {
             onClick={() => setActiveTool('template')}
             className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-extrabold transition-all cursor-pointer ${
               activeTool === 'template'
-                ? 'bg-[#2563EB] text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? 'bg-[#22C55E] text-[#0F172A]  shadow-sm'
+                : 'text-slate-300 hover:text-white hover:bg-[#192134]'
             }`}
           >
             <FileCode2 className="w-4 h-4" />
@@ -605,16 +605,16 @@ int main() {
       {activeTool === 'checker' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Cột trái: Cấu hình */}
-          <section className="lg:col-span-5 bg-white rounded-2xl border-2 border-slate-800 shadow-[4px_4px_0px_0px_#1E293B] p-5 space-y-5">
-            <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-[#2563EB]" />
+          <section className="lg:col-span-5 bg-[#192134] rounded-2xl border border-[#22C55E]/25 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] p-5 space-y-5">
+            <h2 className="text-base font-extrabold text-white flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-[#22C55E]" />
               Cấu hình sinh test tự động
             </h2>
 
             {/* Tên bài + Số test + Time Limit */}
             <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-200 mb-1">
                   Tên bài (.INP/OUT)
                 </label>
                 <input
@@ -622,11 +622,11 @@ int main() {
                   value={checkerName}
                   onChange={(e) => setCheckerName(e.target.value)}
                   placeholder="TEST"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full rounded-xl border border-white/[0.14] bg-[#0F172A] focus:bg-[#192134] px-2.5 py-2 font-mono text-sm font-bold text-slate-100 focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-200 mb-1">
                   Số test
                 </label>
                 <input
@@ -635,11 +635,11 @@ int main() {
                   max={10000}
                   value={numTests}
                   onChange={(e) => setNumTests(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full rounded-xl border border-white/[0.14] bg-[#0F172A] focus:bg-[#192134] px-2.5 py-2 font-mono text-sm font-bold text-slate-100 focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-200 mb-1">
                   TL (ms)
                 </label>
                 <input
@@ -649,14 +649,14 @@ int main() {
                   step={50}
                   value={timeLimitMs}
                   onChange={(e) => setTimeLimitMs(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full rounded-xl border border-white/[0.14] bg-[#0F172A] focus:bg-[#192134] px-2.5 py-2 font-mono text-sm font-bold text-slate-100 focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
             </div>
 
             {/* Hệ điều hành */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold text-slate-200 mb-1.5">
                 Hệ điều hành (Lệnh so sánh file)
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -666,7 +666,7 @@ int main() {
                   className={`rounded-xl border px-3 py-2 text-xs font-extrabold transition cursor-pointer ${
                     osType === 'windows'
                       ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-white'
+                      : 'bg-[#0F172A] text-slate-300 border-white/[0.08] hover:bg-[#192134]'
                   }`}
                 >
                   Windows (fc /w)
@@ -677,7 +677,7 @@ int main() {
                   className={`rounded-xl border px-3 py-2 text-xs font-extrabold transition cursor-pointer ${
                     osType === 'linux'
                       ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-white'
+                      : 'bg-[#0F172A] text-slate-300 border-white/[0.08] hover:bg-[#192134]'
                   }`}
                 >
                   Linux / macOS (diff -w)
@@ -686,13 +686,13 @@ int main() {
             </div>
 
             {/* Loại dữ liệu cần sinh */}
-            <div className="space-y-2.5 pt-1 border-t border-slate-100">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            <div className="space-y-2.5 pt-1 border-t border-white/[0.06]">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
                 Chọn mẫu dữ liệu cần sinh
               </div>
 
               {/* 1. Mảng số nguyên */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
+              <div className="rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 space-y-2.5">
                 <label className="flex items-center gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
@@ -700,7 +700,7 @@ int main() {
                     onChange={(e) => setGenArray(e.target.checked)}
                     className="w-4 h-4 accent-[#2563EB] rounded"
                   />
-                  <span className="text-sm font-bold text-slate-800">
+                  <span className="text-sm font-bold text-slate-100">
                     Mảng số nguyên (N phần tử trong [L, R])
                   </span>
                 </label>
@@ -708,37 +708,37 @@ int main() {
                   <div className="space-y-2 pl-6">
                     <div className="grid grid-cols-3 gap-2">
                       <div>
-                        <span className="text-[11px] font-semibold text-slate-500">N tối đa</span>
+                        <span className="text-[11px] font-semibold text-slate-400">N tối đa</span>
                         <input
                           type="number"
                           value={arrN}
                           onChange={(e) => setArrN(e.target.value)}
-                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
+                          className="mt-0.5 w-full rounded-lg border border-white/[0.14] bg-[#192134] px-2 py-1 font-mono text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <span className="text-[11px] font-semibold text-slate-500">Giá trị L</span>
+                        <span className="text-[11px] font-semibold text-slate-400">Giá trị L</span>
                         <input
                           type="number"
                           value={arrL}
                           onChange={(e) => setArrL(e.target.value)}
-                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
+                          className="mt-0.5 w-full rounded-lg border border-white/[0.14] bg-[#192134] px-2 py-1 font-mono text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <span className="text-[11px] font-semibold text-slate-500">Giá trị R</span>
+                        <span className="text-[11px] font-semibold text-slate-400">Giá trị R</span>
                         <input
                           type="number"
                           value={arrR}
                           onChange={(e) => setArrR(e.target.value)}
-                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
+                          className="mt-0.5 w-full rounded-lg border border-white/[0.14] bg-[#192134] px-2 py-1 font-mono text-xs font-bold"
                         />
                       </div>
                     </div>
                     <select
                       value={arrPreset}
                       onChange={(e) => setArrPreset(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+                      className="w-full rounded-lg border border-white/[0.14] bg-[#192134] px-2.5 py-1.5 text-xs font-semibold text-slate-200"
                     >
                       <option value="random">Preset: Ngẫu nhiên phân phối đều</option>
                       <option value="inc">Preset: Mảng tăng dần (test biên)</option>
@@ -751,20 +751,20 @@ int main() {
               </div>
 
               {/* 2. Hoán vị */}
-              <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:bg-white transition">
+              <label className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 cursor-pointer hover:bg-[#192134] transition">
                 <input
                   type="checkbox"
                   checked={genPerm}
                   onChange={(e) => setGenPerm(e.target.checked)}
                   className="w-4 h-4 accent-[#2563EB] rounded"
                 />
-                <span className="text-sm font-bold text-slate-800">
+                <span className="text-sm font-bold text-slate-100">
                   Hoán vị ngẫu nhiên 1..N (<code className="font-mono text-xs">iota + shuffle</code>)
                 </span>
               </label>
 
               {/* 3. Cây N đỉnh */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+              <div className="rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 space-y-2">
                 <label className="flex items-center gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
@@ -772,14 +772,14 @@ int main() {
                     onChange={(e) => setGenTree(e.target.checked)}
                     className="w-4 h-4 accent-[#2563EB] rounded"
                   />
-                  <span className="text-sm font-bold text-slate-800">Cây N đỉnh</span>
+                  <span className="text-sm font-bold text-slate-100">Cây N đỉnh</span>
                 </label>
                 {genTree && (
                   <div className="pl-6">
                     <select
                       value={treeType}
                       onChange={(e) => setTreeType(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+                      className="w-full rounded-lg border border-white/[0.14] bg-[#192134] px-2.5 py-1.5 text-xs font-semibold text-slate-200"
                     >
                       <option value="0">0 = Cây ngẫu nhiên (đánh lại nhãn)</option>
                       <option value="1">1 = Cây đường thẳng sâu (ép stack/LCA)</option>
@@ -790,20 +790,20 @@ int main() {
               </div>
 
               {/* 4. Đồ thị liên thông */}
-              <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:bg-white transition">
+              <label className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 cursor-pointer hover:bg-[#192134] transition">
                 <input
                   type="checkbox"
                   checked={genGraph}
                   onChange={(e) => setGenGraph(e.target.checked)}
                   className="w-4 h-4 accent-[#2563EB] rounded"
                 />
-                <span className="text-sm font-bold text-slate-800">
+                <span className="text-sm font-bold text-slate-100">
                   Đồ thị vô hướng liên thông N đỉnh M cạnh (dùng <code className="font-mono text-xs">set</code>)
                 </span>
               </label>
 
               {/* 5. Xâu ký tự */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+              <div className="rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 space-y-2">
                 <label className="flex items-center gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
@@ -811,14 +811,14 @@ int main() {
                     onChange={(e) => setGenString(e.target.checked)}
                     className="w-4 h-4 accent-[#2563EB] rounded"
                   />
-                  <span className="text-sm font-bold text-slate-800">Xâu ký tự</span>
+                  <span className="text-sm font-bold text-slate-100">Xâu ký tự</span>
                 </label>
                 {genString && (
                   <div className="pl-6">
                     <select
                       value={strAlphabet}
                       onChange={(e) => setStrAlphabet(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+                      className="w-full rounded-lg border border-white/[0.14] bg-[#192134] px-2.5 py-1.5 text-xs font-semibold text-slate-200"
                     >
                       <option value="ab">Bảng chữ cái &apos;a&apos;..&apos;b&apos; (dễ lộ test biên)</option>
                       <option value="az">Bảng chữ cái &apos;a&apos;..&apos;z&apos; (đầy đủ 26 ký tự)</option>
@@ -828,7 +828,7 @@ int main() {
               </div>
 
               {/* 6. Truy vấn đoạn [L, R] */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+              <div className="rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 space-y-2">
                 <label className="flex items-center gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
@@ -836,48 +836,48 @@ int main() {
                     onChange={(e) => setGenQueries(e.target.checked)}
                     className="w-4 h-4 accent-[#2563EB] rounded"
                   />
-                  <span className="text-sm font-bold text-slate-800">
+                  <span className="text-sm font-bold text-slate-100">
                     Q truy vấn đoạn <code className="font-mono text-xs">[L, R]</code>
                   </span>
                 </label>
                 {genQueries && (
                   <div className="pl-6">
-                    <span className="text-[11px] font-semibold text-slate-500">Số truy vấn Q tối đa</span>
+                    <span className="text-[11px] font-semibold text-slate-400">Số truy vấn Q tối đa</span>
                     <input
                       type="number"
                       min={1}
                       value={queryCount}
                       onChange={(e) => setQueryCount(e.target.value)}
-                      className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-bold"
+                      className="mt-0.5 w-full rounded-lg border border-white/[0.14] bg-[#192134] px-2 py-1 font-mono text-xs font-bold"
                     />
                   </div>
                 )}
               </div>
 
               {/* 7. Ma trận */}
-              <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:bg-white transition">
+              <label className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 cursor-pointer hover:bg-[#192134] transition">
                 <input
                   type="checkbox"
                   checked={genMatrix}
                   onChange={(e) => setGenMatrix(e.target.checked)}
                   className="w-4 h-4 accent-[#2563EB] rounded"
                 />
-                <span className="text-sm font-bold text-slate-800">Ma trận N × M</span>
+                <span className="text-sm font-bold text-slate-100">Ma trận N × M</span>
               </label>
             </div>
           </section>
 
           {/* Cột phải: 2 Tab gen.cpp và checker.cpp */}
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border-2 border-slate-800 p-2 shadow-[3px_3px_0px_0px_#1E293B]">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#192134] rounded-2xl border-2 border-white/[0.14] p-2 shadow-[3px_3px_0px_0px_#1E293B]">
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setStressTab('gen')}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                     stressTab === 'gen'
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[#22C55E] text-[#0F172A] '
+                      : 'text-slate-300 hover:bg-[#10242E]'
                   }`}
                 >
                   Tab 1: gen.cpp (Sinh test)
@@ -887,8 +887,8 @@ int main() {
                   onClick={() => setStressTab('checker')}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                     stressTab === 'checker'
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[#22C55E] text-[#0F172A] '
+                      : 'text-slate-300 hover:bg-[#10242E]'
                   }`}
                 >
                   Tab 2: checker.cpp (Chấm tự động)
@@ -903,7 +903,7 @@ int main() {
                     stressTab === 'gen' ? genCode : checkerCode
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 px-3 py-2 text-xs font-extrabold text-slate-700 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.14] bg-[#0F172A] hover:bg-slate-900 hover:text-white hover:border-slate-900 px-3 py-2 text-xs font-extrabold text-slate-200 transition cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Tải {stressTab === 'gen' ? 'gen.cpp' : 'checker.cpp'}</span>
@@ -929,14 +929,14 @@ int main() {
         /* TAB 2: THEMIS C++ TEMPLATE */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Cột trái: Cấu hình Template */}
-          <section className="lg:col-span-5 bg-white rounded-2xl border-2 border-slate-800 shadow-[4px_4px_0px_0px_#1E293B] p-5 space-y-5">
-            <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <FileCode2 className="w-4 h-4 text-[#2563EB]" />
+          <section className="lg:col-span-5 bg-[#192134] rounded-2xl border border-[#22C55E]/25 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] p-5 space-y-5">
+            <h2 className="text-base font-extrabold text-white flex items-center gap-2">
+              <FileCode2 className="w-4 h-4 text-[#22C55E]" />
               Tùy chỉnh Template C++ phòng thi
             </h2>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-200 mb-1">
                 Tên bài Themis (để trống nếu nộp Online Judge)
               </label>
               <input
@@ -944,60 +944,60 @@ int main() {
                 value={tplName}
                 onChange={(e) => setTplName(e.target.value)}
                 placeholder="VD: BAI1"
-                className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 font-mono text-sm font-bold text-slate-800 focus:outline-none focus:border-[#2563EB]"
+                className="w-full rounded-xl border border-white/[0.14] bg-[#0F172A] focus:bg-[#192134] px-3 py-2 font-mono text-sm font-bold text-slate-100 focus:outline-none focus:border-[#2563EB]"
               />
             </div>
 
             {/* Các tùy chọn cơ bản */}
             <div className="space-y-2">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
                 Tùy chọn khung chương trình
               </div>
 
-              <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:bg-white transition">
+              <label className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 cursor-pointer hover:bg-[#192134] transition">
                 <input
                   type="checkbox"
                   checked={useFastIO}
                   onChange={(e) => setUseFastIO(e.target.checked)}
                   className="w-4 h-4 accent-[#2563EB] rounded"
                 />
-                <span className="text-sm font-bold text-slate-800">
+                <span className="text-sm font-bold text-slate-100">
                   Bật Fast I/O (<code className="font-mono text-xs">sync_with_stdio(false)</code>)
                 </span>
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:bg-white transition">
+              <label className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 cursor-pointer hover:bg-[#192134] transition">
                 <input
                   type="checkbox"
                   checked={useMultiTest}
                   onChange={(e) => setUseMultiTest(e.target.checked)}
                   className="w-4 h-4 accent-[#2563EB] rounded"
                 />
-                <span className="text-sm font-bold text-slate-800">
+                <span className="text-sm font-bold text-slate-100">
                   Vòng lặp Multi-test (<code className="font-mono text-xs">while (T--)</code>)
                 </span>
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:bg-white transition">
+              <label className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0F172A]/70 p-3 cursor-pointer hover:bg-[#192134] transition">
                 <input
                   type="checkbox"
                   checked={useConstants}
                   onChange={(e) => setUseConstants(e.target.checked)}
                   className="w-4 h-4 accent-[#2563EB] rounded"
                 />
-                <span className="text-sm font-bold text-slate-800">
+                <span className="text-sm font-bold text-slate-100">
                   Hằng số chuẩn (<code className="font-mono text-xs">MOD = 1e9+7, INF = 1e18</code>)
                 </span>
               </label>
             </div>
 
             {/* Chèn nhanh 5 mẫu thuật toán lõi */}
-            <div className="space-y-2 pt-2 border-t border-slate-100">
+            <div className="space-y-2 pt-2 border-t border-white/[0.06]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
                   Chèn nhanh khuôn mẫu thuật toán (5 mẫu lõi)
                 </span>
-                <span className="font-mono text-xs font-bold text-[#2563EB]">
+                <span className="font-mono text-xs font-bold text-[#22C55E]">
                   {selectedSnippets.length}/5
                 </span>
               </div>
@@ -1012,18 +1012,18 @@ int main() {
                       onClick={() => toggleSnippet(snip.id)}
                       className={`w-full flex items-start gap-2.5 rounded-xl border p-3 text-left transition cursor-pointer ${
                         active
-                          ? 'bg-blue-50/80 border-[#2563EB] text-slate-900'
-                          : 'bg-slate-50/70 border-slate-200 text-slate-700 hover:bg-white'
+                          ? 'bg-[#22C55E]/15 border-[#2563EB] text-white'
+                          : 'bg-[#0F172A]/70 border-white/[0.08] text-slate-200 hover:bg-[#192134]'
                       }`}
                     >
                       {active ? (
-                        <CheckSquare className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+                        <CheckSquare className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
                       ) : (
                         <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                       )}
                       <div className="min-w-0">
                         <div className="text-sm font-bold leading-snug">{snip.label}</div>
-                        <div className="text-xs text-slate-500 mt-0.5">{snip.desc}</div>
+                        <div className="text-xs text-slate-400 mt-0.5">{snip.desc}</div>
                       </div>
                     </button>
                   );

@@ -39,28 +39,28 @@ const DIFFICULTY_FILTERS = [
 
 const DIFFICULTY_STYLES = {
   'Cơ bản': 'bg-sky-50 text-sky-700 border-sky-200',
-  'Trung bình': 'bg-amber-50 text-amber-700 border-amber-200',
-  'Nâng cao': 'bg-rose-50 text-rose-700 border-rose-200',
-  Khó: 'bg-rose-50 text-rose-700 border-rose-200',
+  'Trung bình': 'bg-[#D97706]/15 text-[#FBBF24] border-[#D97706]/35',
+  'Nâng cao': 'bg-[#DC2626]/15 text-rose-300 border-[#DC2626]/35',
+  Khó: 'bg-[#DC2626]/15 text-rose-300 border-[#DC2626]/35',
   VOI: 'bg-purple-50 text-purple-700 border-purple-200',
 };
 
 const STATUS_META = {
   not_started: {
     label: 'Chưa học',
-    badgeClass: 'bg-slate-100 text-slate-600 border-slate-200',
-    codeBoxClass: 'bg-slate-50 text-slate-700 border-slate-300',
+    badgeClass: 'bg-[#10242E] text-slate-300 border-white/[0.08]',
+    codeBoxClass: 'bg-[#0F172A] text-slate-200 border-white/[0.14]',
     Icon: Circle,
   },
   in_progress: {
     label: 'Đang học',
-    badgeClass: 'bg-amber-50 text-[#D97706] border-amber-200',
+    badgeClass: 'bg-[#D97706]/15 text-[#D97706] border-[#D97706]/35',
     codeBoxClass: 'bg-[#F59E0B] text-white border-amber-600',
     Icon: CircleDot,
   },
   completed: {
     label: 'Hoàn thành',
-    badgeClass: 'bg-emerald-50 text-[#059669] border-emerald-200',
+    badgeClass: 'bg-[#22C55E]/15 text-[#059669] border-[#22C55E]/30',
     codeBoxClass: 'bg-[#10B981] text-white border-emerald-600',
     Icon: CheckCircle2,
   },
@@ -148,21 +148,21 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
   return (
     <div className="space-y-6 pb-10">
       {/* Khối điều khiển chính phong cách NEO + CPPro */}
-      <section className="bg-white rounded-2xl border-2 border-slate-800 shadow-[4px_4px_0px_0px_#1E293B] p-5 sm:p-6 space-y-5">
+      <section className="bg-[#192134] rounded-2xl border border-[#22C55E]/25 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-              <BookOpen className="w-6 h-6 text-[#2563EB]" />
-              Lộ trình chi tiết <span className="font-mono text-[#2563EB]">{CURRICULUM.length}</span> bài học
+            <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
+              <BookOpen className="w-6 h-6 text-[#22C55E]" />
+              Lộ trình chi tiết <span className="font-mono text-[#22C55E]">{CURRICULUM.length}</span> bài học
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-slate-400 mt-1">
               Chọn từng chặng thi đấu hoặc tìm nhanh chuyên đề thuật toán bạn muốn luyện tập.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700">
+          <div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl bg-[#10242E] border border-white/[0.08] px-3 py-1.5 text-xs font-bold text-slate-200">
             Hiển thị:{' '}
-            <span className="font-mono text-[#2563EB]">{filteredLessons.length}</span> /{' '}
+            <span className="font-mono text-[#22C55E]">{filteredLessons.length}</span> /{' '}
             <span className="font-mono">{CURRICULUM.length}</span> bài
           </div>
         </div>
@@ -171,7 +171,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
         <div
           role="tablist"
           aria-label="Chọn chặng học"
-          className="flex flex-wrap gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200"
+          className="flex flex-wrap gap-2 p-1.5 rounded-xl bg-[#10242E] border border-white/[0.08]"
         >
           {STAGE_TABS.map((tab) => {
             const isActive = selectedStage === tab.id;
@@ -189,16 +189,16 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
                 onClick={() => setSelectedStage(tab.id)}
                 className={`flex-1 min-w-[105px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#2563EB] text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
+                    ? 'bg-[#22C55E] text-[#0F172A]  shadow-sm'
+                    : 'text-slate-300 hover:text-white hover:bg-[#192134]/85'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`font-mono text-[11px] px-1.5 py-0.5 rounded-md ${
                     isActive
-                      ? 'bg-white/20 text-white'
-                      : 'bg-slate-200/80 text-slate-600'
+                      ? 'bg-[#192134]/85 text-white'
+                      : 'bg-white/[0.08]/80 text-slate-300'
                   }`}
                 >
                   {count}
@@ -217,14 +217,14 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm theo tên bài học hoặc mã bài (VD: 2-2, Prefix Sum, Quy hoạch động, Dijkstra)..."
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white pl-10 pr-9 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15 transition-all"
+              className="w-full rounded-xl border border-white/[0.14] bg-[#0F172A]/70 focus:bg-[#192134] pl-10 pr-9 py-2.5 text-sm text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15 transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Xóa từ khóa tìm kiếm"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -237,7 +237,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
               value={difficultyFilter}
               onChange={(e) => setDifficultyFilter(e.target.value)}
               aria-label="Lọc theo độ khó bài học"
-              className="w-full appearance-none rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white pl-10 pr-8 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15 transition-all cursor-pointer"
+              className="w-full appearance-none rounded-xl border border-white/[0.14] bg-[#0F172A]/70 focus:bg-[#192134] pl-10 pr-8 py-2.5 text-sm font-semibold text-slate-200 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15 transition-all cursor-pointer"
             >
               {DIFFICULTY_FILTERS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -253,7 +253,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Lọc theo trạng thái bài học"
-              className="w-full appearance-none rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white pl-10 pr-8 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15 transition-all cursor-pointer"
+              className="w-full appearance-none rounded-xl border border-white/[0.14] bg-[#0F172A]/70 focus:bg-[#192134] pl-10 pr-8 py-2.5 text-sm font-semibold text-slate-200 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15 transition-all cursor-pointer"
             >
               {STATUS_FILTERS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -267,21 +267,21 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
 
       {/* Danh sách thẻ bài học theo từng Chặng */}
       {groupedStages.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-10 text-center space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
+        <div className="bg-[#192134] rounded-2xl border border-white/[0.08] shadow-sm p-10 text-center space-y-3">
+          <div className="w-12 h-12 rounded-2xl bg-[#10242E] text-slate-400 flex items-center justify-center mx-auto">
             <Search className="w-6 h-6" />
           </div>
-          <h2 className="text-base font-extrabold text-slate-800">
+          <h2 className="text-base font-extrabold text-slate-100">
             Không tìm thấy bài học phù hợp
           </h2>
-          <p className="text-sm text-slate-500 max-w-md mx-auto">
+          <p className="text-sm text-slate-400 max-w-md mx-auto">
             Thử đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc trạng thái / chặng học để xem đầy đủ lộ trình.
           </p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-2 inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer"
+              className="mt-2 inline-flex items-center gap-2 rounded-xl bg-[#22C55E] text-[#0F172A] hover:bg-blue-700  px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Đặt lại bộ lọc
@@ -298,19 +298,19 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
                   <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-white">
                     CHẶNG {stage.id}
                   </span>
-                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+                  <h2 className="text-base sm:text-lg font-extrabold text-white">
                     {stage.name.replace(/^Chặng \d+:\s*/, '')}
                   </h2>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-28 h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div className="w-28 h-2 rounded-full bg-white/[0.08] overflow-hidden">
                     <div
                       className="h-full rounded-full bg-[#10B981] transition-all duration-500"
                       style={{ width: `${stage.percent}%` }}
                     />
                   </div>
-                  <span className="font-mono text-xs font-bold text-slate-600">
+                  <span className="font-mono text-xs font-bold text-slate-300">
                     {stage.completedCount}/{stage.totalCount} hoàn thành
                   </span>
                 </div>
@@ -324,13 +324,13 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
                   const StatusIcon = statusInfo.Icon;
                   const diffClass =
                     DIFFICULTY_STYLES[lesson.difficulty] ||
-                    'bg-slate-100 text-slate-700 border-slate-200';
+                    'bg-[#10242E] text-slate-200 border-white/[0.08]';
                   const hasNote = Boolean(notesMap[lesson.id]?.trim());
 
                   return (
                     <article
                       key={lesson.id}
-                      className="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-slate-800 hover:shadow-[3px_3px_0px_0px_#1E293B] transition-all p-5 flex flex-col justify-between gap-4"
+                      className="group bg-[#192134] rounded-2xl border border-white/[0.08] shadow-sm hover:border-white/[0.14] hover:shadow-[3px_3px_0px_0px_#1E293B] transition-all p-5 flex flex-col justify-between gap-4"
                     >
                       <div className="flex items-start gap-3.5">
                         {/* Ô mã bài */}
@@ -348,26 +348,26 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
                             >
                               {lesson.difficulty}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-400">
                               <Clock className="w-3.5 h-3.5 text-slate-400" />
                               {lesson.estimatedTime}
                             </span>
                             {hasNote && (
-                              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-[#2563EB] border border-blue-200">
+                              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30">
                                 Có ghi chú
                               </span>
                             )}
                           </div>
 
                           {/* Tên bài học */}
-                          <h3 className="text-base font-bold text-slate-900 group-hover:text-[#2563EB] transition-colors leading-snug">
+                          <h3 className="text-base font-bold text-white group-hover:text-[#22C55E] transition-colors leading-snug">
                             {lesson.title}
                           </h3>
                         </div>
                       </div>
 
                       {/* Chân thẻ: Trạng thái hiện tại + Nút Vào học */}
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                      <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
                         <span
                           className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg border ${statusInfo.badgeClass}`}
                         >
@@ -378,7 +378,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
                         <button
                           type="button"
                           onClick={() => onOpenLesson?.(lesson.id)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 active:translate-y-0.5 text-white px-4 py-2 text-xs font-extrabold transition-all cursor-pointer shadow-xs"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#22C55E] text-[#0F172A] hover:bg-blue-700 active:translate-y-0.5  px-4 py-2 text-xs font-extrabold transition-all cursor-pointer shadow-xs"
                         >
                           Vào học
                           <ArrowRight className="w-3.5 h-3.5" />

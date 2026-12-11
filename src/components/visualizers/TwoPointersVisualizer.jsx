@@ -160,14 +160,14 @@ export function TwoPointersVisualizer() {
   const currentWindowLen = hasWindow ? currentStep.r - currentStep.l + 1 : 0;
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-slate-800 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border-2 border-white/[0.14] bg-[#192134] shadow-sm">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-white/[0.08] bg-[#0F172A] px-4 py-3 sm:px-5">
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-white">
             Trực quan hóa Hai con trỏ (Two Pointers / Sliding Window)
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Tìm độ dài đoạn con liên tiếp dài nhất có tổng &le; S = {LIMIT_S}
           </p>
         </div>
@@ -175,9 +175,9 @@ export function TwoPointersVisualizer() {
         <span
           className={`rounded-full border px-3 py-1 text-xs font-bold ${
             currentStep.isOverflow
-              ? 'border-rose-300 bg-rose-100 text-rose-800'
+              ? 'border-rose-300 bg-rose-100 text-rose-200'
               : currentStep.isDone
-                ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
+                ? 'border-emerald-300 bg-emerald-100 text-[#4ADE80]'
                 : 'border-sky-300 bg-sky-100 text-sky-800'
           }`}
         >
@@ -198,41 +198,41 @@ export function TwoPointersVisualizer() {
           <div
             className={`rounded-xl border-2 p-3.5 transition-colors ${
               currentStep.isOverflow
-                ? 'border-rose-400 bg-rose-50'
+                ? 'border-rose-400 bg-[#DC2626]/15'
                 : 'border-sky-200 bg-sky-50/70'
             }`}
           >
-            <div className="text-xs font-semibold text-slate-600">
+            <div className="text-xs font-semibold text-slate-300">
               Tổng hiện tại (<span className="font-mono">currentSum</span>)
             </div>
             <div
               className={`mt-1 font-mono text-2xl font-extrabold ${
-                currentStep.isOverflow ? 'text-rose-700' : 'text-sky-900'
+                currentStep.isOverflow ? 'text-rose-300' : 'text-sky-200'
               }`}
             >
               {currentStep.currentSum}
             </div>
           </div>
 
-          <div className="rounded-xl border-2 border-slate-200 bg-slate-50 p-3.5">
-            <div className="text-xs font-semibold text-slate-600">
+          <div className="rounded-xl border-2 border-white/[0.08] bg-[#0F172A] p-3.5">
+            <div className="text-xs font-semibold text-slate-300">
               Giới hạn (<span className="font-mono">S = {LIMIT_S}</span>)
             </div>
-            <div className="mt-1 font-mono text-2xl font-extrabold text-slate-900">
+            <div className="mt-1 font-mono text-2xl font-extrabold text-white">
               {LIMIT_S}
             </div>
           </div>
 
-          <div className="rounded-xl border-2 border-emerald-200 bg-emerald-50/70 p-3.5">
-            <div className="text-xs font-semibold text-slate-600">
+          <div className="rounded-xl border-2 border-[#22C55E]/30 bg-[#22C55E]/15 p-3.5">
+            <div className="text-xs font-semibold text-slate-300">
               Độ dài lớn nhất (<span className="font-mono">maxLen</span>)
             </div>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="font-mono text-2xl font-extrabold text-emerald-800">
+              <span className="font-mono text-2xl font-extrabold text-[#4ADE80]">
                 {currentStep.maxLen}
               </span>
               {currentStep.bestRange && (
-                <span className="font-mono text-xs font-medium text-emerald-700">
+                <span className="font-mono text-xs font-medium text-[#22C55E]">
                   tại [{currentStep.bestRange[0]}..{currentStep.bestRange[1]}]
                 </span>
               )}
@@ -244,10 +244,10 @@ export function TwoPointersVisualizer() {
         <div
           className={`overflow-x-auto rounded-2xl border-2 p-4 transition-colors duration-200 ${
             currentStep.isOverflow
-              ? 'border-rose-400 bg-rose-50/70'
+              ? 'border-rose-400 bg-[#DC2626]/15'
               : hasWindow
                 ? 'border-sky-300 bg-sky-50/40'
-                : 'border-slate-200 bg-slate-50/50'
+                : 'border-white/[0.08] bg-[#0F172A]/70'
           }`}
         >
           <div className="grid min-w-[460px] grid-cols-7 gap-2.5">
@@ -256,13 +256,13 @@ export function TwoPointersVisualizer() {
               const isL = currentStep.l === idx;
               const isR = currentStep.r === idx;
 
-              let cellClass = 'border-slate-300 bg-white text-slate-500';
+              let cellClass = 'border-white/[0.14] bg-[#192134] text-slate-400';
               if (inWindow && currentStep.isOverflow) {
                 cellClass =
-                  'border-rose-500 bg-rose-100 text-rose-950 ring-2 ring-rose-200';
+                  'border-rose-500 bg-rose-100 text-rose-200 ring-2 ring-rose-200';
               } else if (inWindow) {
                 cellClass =
-                  'border-sky-500 bg-sky-100 text-sky-950 ring-2 ring-sky-200';
+                  'border-sky-500 bg-sky-100 text-sky-200 ring-2 ring-sky-200';
               }
 
               return (
@@ -306,13 +306,13 @@ export function TwoPointersVisualizer() {
         <div
           className={`rounded-xl border p-4 transition-colors ${
             currentStep.isOverflow
-              ? 'border-rose-200 bg-rose-50 text-rose-950'
-              : 'border-amber-200 bg-amber-50 text-amber-950'
+              ? 'border-[#DC2626]/35 bg-[#DC2626]/15 text-rose-200'
+              : 'border-[#D97706]/35 bg-[#D97706]/15 text-amber-200'
           }`}
         >
           <div
             className={`mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide ${
-              currentStep.isOverflow ? 'text-rose-800' : 'text-amber-800'
+              currentStep.isOverflow ? 'text-rose-200' : 'text-[#FCD34D]'
             }`}
           >
             <Lightbulb className="h-4 w-4" />

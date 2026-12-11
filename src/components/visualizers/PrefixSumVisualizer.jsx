@@ -169,26 +169,26 @@ export function PrefixSumVisualizer() {
   const showPrefixHighlights = !isBuildTab && queryStepIndex >= 1;
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-slate-800 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border-2 border-white/[0.14] bg-[#192134] shadow-sm">
       {/* Header & Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-white/[0.08] bg-[#0F172A] px-4 py-3 sm:px-5">
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-white">
             Trực quan hóa Mảng cộng dồn (Prefix Sum)
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Đánh chỉ số 1-based cho mảng A[1..6] và mảng cộng dồn P[0..6]
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-slate-300 bg-white p-1">
+        <div className="inline-flex rounded-xl border border-white/[0.14] bg-[#192134] p-1">
           <button
             type="button"
             onClick={() => handleSwitchTab('build')}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
               isBuildTab
                 ? 'bg-slate-800 text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                : 'text-slate-300 hover:bg-[#10242E] hover:text-white'
             }`}
           >
             Xây mảng P
@@ -199,7 +199,7 @@ export function PrefixSumVisualizer() {
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
               !isBuildTab
                 ? 'bg-slate-800 text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                : 'text-slate-300 hover:bg-[#10242E] hover:text-white'
             }`}
           >
             Truy vấn đoạn [L, R]
@@ -211,10 +211,10 @@ export function PrefixSumVisualizer() {
       <div className="space-y-5 p-4 sm:p-6">
         {/* Query Range Selector (only on query tab) */}
         {!isBuildTab && (
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-[#0F172A] p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-bold text-slate-700">Chọn L:</span>
+                <span className="text-xs font-bold text-slate-200">Chọn L:</span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5, 6].map((idx) => (
                     <button
@@ -224,7 +224,7 @@ export function PrefixSumVisualizer() {
                       className={`h-7 w-7 rounded-lg border font-mono text-xs font-bold transition ${
                         queryL === idx
                           ? 'border-sky-600 bg-sky-600 text-white'
-                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                          : 'border-white/[0.14] bg-[#192134] text-slate-200 hover:bg-[#10242E]'
                       }`}
                     >
                       {idx}
@@ -234,7 +234,7 @@ export function PrefixSumVisualizer() {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-bold text-slate-700">Chọn R:</span>
+                <span className="text-xs font-bold text-slate-200">Chọn R:</span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5, 6].map((idx) => (
                     <button
@@ -244,7 +244,7 @@ export function PrefixSumVisualizer() {
                       className={`h-7 w-7 rounded-lg border font-mono text-xs font-bold transition ${
                         queryR === idx
                           ? 'border-emerald-600 bg-emerald-600 text-white'
-                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                          : 'border-white/[0.14] bg-[#192134] text-slate-200 hover:bg-[#10242E]'
                       }`}
                     >
                       {idx}
@@ -255,7 +255,7 @@ export function PrefixSumVisualizer() {
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-medium text-slate-500">Mẫu nhanh:</span>
+              <span className="text-xs font-medium text-slate-400">Mẫu nhanh:</span>
               {QUERY_PRESETS.map((preset) => {
                 const isSelected = queryL === preset.l && queryR === preset.r;
                 return (
@@ -265,8 +265,8 @@ export function PrefixSumVisualizer() {
                     onClick={() => handlePreset(preset.l, preset.r)}
                     className={`rounded-lg border px-2 py-1 font-mono text-xs font-semibold transition ${
                       isSelected
-                        ? 'border-slate-800 bg-slate-800 text-white'
-                        : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-100'
+                        ? 'border-white/[0.14] bg-slate-800 text-white'
+                        : 'border-white/[0.14] bg-[#192134] text-slate-300 hover:bg-[#10242E]'
                     }`}
                   >
                     {preset.label}
@@ -286,7 +286,7 @@ export function PrefixSumVisualizer() {
                 Chỉ số i
               </div>
               {[0, 1, 2, 3, 4, 5, 6].map((idx) => (
-                <div key={`idx-${idx}`} className="font-mono text-xs font-bold text-slate-500">
+                <div key={`idx-${idx}`} className="font-mono text-xs font-bold text-slate-400">
                   {idx}
                 </div>
               ))}
@@ -294,10 +294,10 @@ export function PrefixSumVisualizer() {
 
             {/* Array A Row */}
             <div className="grid grid-cols-[64px_repeat(7,minmax(48px,1fr))] items-center gap-2">
-              <div className="font-mono text-sm font-bold text-slate-800">A[i]</div>
+              <div className="font-mono text-sm font-bold text-slate-100">A[i]</div>
 
               {/* A[0] placeholder */}
-              <div className="flex h-12 items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 font-mono text-sm text-slate-300">
+              <div className="flex h-12 items-center justify-center rounded-xl border border-dashed border-white/[0.08] bg-[#0F172A] font-mono text-sm text-slate-300">
                 —
               </div>
 
@@ -306,12 +306,12 @@ export function PrefixSumVisualizer() {
                 const isBuildActiveA = isBuildTab && currentBuildStep.currentI === idx;
                 const isInQueryRange = !isBuildTab && idx >= queryL && idx <= queryR;
 
-                let cellClass = 'border-slate-300 bg-white text-slate-800';
+                let cellClass = 'border-white/[0.14] bg-[#192134] text-slate-100';
                 if (isBuildActiveA) {
                   cellClass =
-                    'border-amber-500 bg-amber-100 text-amber-950 ring-2 ring-amber-300 scale-[1.03]';
+                    'border-amber-500 bg-amber-100 text-amber-200 ring-2 ring-amber-300 scale-[1.03]';
                 } else if (isInQueryRange) {
-                  cellClass = 'border-emerald-500 bg-emerald-50 text-emerald-950';
+                  cellClass = 'border-emerald-500 bg-[#22C55E]/15 text-emerald-200';
                 }
 
                 return (
@@ -337,7 +337,7 @@ export function PrefixSumVisualizer() {
 
             {/* Array P Row */}
             <div className="grid grid-cols-[64px_repeat(7,minmax(48px,1fr))] items-center gap-2">
-              <div className="font-mono text-sm font-bold text-slate-800">P[i]</div>
+              <div className="font-mono text-sm font-bold text-slate-100">P[i]</div>
 
               {prefixToDisplay.map((val, idx) => {
                 const isBuildPrevP = isBuildTab && currentBuildStep.currentI !== null && idx === currentBuildStep.currentI - 1;
@@ -346,19 +346,19 @@ export function PrefixSumVisualizer() {
                 const isQueryPR = showPrefixHighlights && idx === queryR;
                 const isQueryPLMinus1 = showPrefixHighlights && idx === queryL - 1;
 
-                let cellClass = 'border-slate-200 bg-slate-50 text-slate-400';
+                let cellClass = 'border-white/[0.08] bg-[#0F172A] text-slate-400';
                 if (val !== null) {
-                  cellClass = 'border-slate-300 bg-white text-slate-800';
+                  cellClass = 'border-white/[0.14] bg-[#192134] text-slate-100';
                 }
                 if (isBuildInitP0 || isBuildCurrP || isQueryPR) {
                   cellClass =
-                    'border-emerald-500 bg-emerald-100 text-emerald-950 ring-2 ring-emerald-300 scale-[1.03]';
+                    'border-emerald-500 bg-emerald-100 text-emerald-200 ring-2 ring-emerald-300 scale-[1.03]';
                 } else if (isBuildPrevP) {
                   cellClass =
-                    'border-sky-500 bg-sky-100 text-sky-950 ring-2 ring-sky-300 scale-[1.03]';
+                    'border-sky-500 bg-sky-100 text-sky-200 ring-2 ring-sky-300 scale-[1.03]';
                 } else if (isQueryPLMinus1) {
                   cellClass =
-                    'border-rose-500 bg-rose-100 text-rose-950 ring-2 ring-rose-300 scale-[1.03]';
+                    'border-rose-500 bg-rose-100 text-rose-200 ring-2 ring-rose-300 scale-[1.03]';
                 }
 
                 return (
@@ -398,28 +398,28 @@ export function PrefixSumVisualizer() {
         </div>
 
         {/* Formula Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0F172A] px-4 py-2.5">
           {isBuildTab ? (
             <>
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Công thức bước hiện tại
               </span>
-              <span className="font-mono text-sm font-bold text-slate-900">
+              <span className="font-mono text-sm font-bold text-white">
                 {currentBuildStep.formula}
               </span>
             </>
           ) : (
             <>
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Kết quả truy vấn [{queryL}, {queryR}]
               </span>
-              <span className="font-mono text-sm font-bold text-slate-900">
+              <span className="font-mono text-sm font-bold text-white">
                 Tổng({queryL}, {queryR}) ={' '}
-                <span className="text-emerald-700">P[{queryR}]</span> −{' '}
-                <span className="text-rose-700">P[{queryL - 1}]</span> ={' '}
-                <span className="text-emerald-700">{FULL_PREFIX[queryR]}</span> −{' '}
-                <span className="text-rose-700">{FULL_PREFIX[queryL - 1]}</span> ={' '}
-                <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-emerald-900">
+                <span className="text-[#22C55E]">P[{queryR}]</span> −{' '}
+                <span className="text-rose-300">P[{queryL - 1}]</span> ={' '}
+                <span className="text-[#22C55E]">{FULL_PREFIX[queryR]}</span> −{' '}
+                <span className="text-rose-300">{FULL_PREFIX[queryL - 1]}</span> ={' '}
+                <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-emerald-200">
                   {querySum}
                 </span>
               </span>
@@ -428,12 +428,12 @@ export function PrefixSumVisualizer() {
         </div>
 
         {/* Explanation Box */}
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <div className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-amber-800">
+        <div className="rounded-xl border border-[#D97706]/35 bg-[#D97706]/15 p-4">
+          <div className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#FCD34D]">
             <Lightbulb className="h-4 w-4 text-amber-600" />
             <span>Giải thích bước hiện tại</span>
           </div>
-          <p className="text-sm leading-relaxed text-amber-950">
+          <p className="text-sm leading-relaxed text-amber-200">
             {isBuildTab ? currentBuildStep.explanation : currentQueryStep.explanation}
           </p>
         </div>

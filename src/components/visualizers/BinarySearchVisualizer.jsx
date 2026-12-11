@@ -129,42 +129,42 @@ export function BinarySearchVisualizer() {
 
   const explanationBoxClass =
     currentStep.status === 'found'
-      ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
+      ? 'border-[#22C55E]/30 bg-[#22C55E]/15 text-emerald-200'
       : currentStep.status === 'not_found'
-        ? 'border-rose-200 bg-rose-50 text-rose-950'
-        : 'border-sky-200 bg-sky-50 text-sky-950';
+        ? 'border-[#DC2626]/35 bg-[#DC2626]/15 text-rose-200'
+        : 'border-sky-200 bg-sky-50 text-sky-200';
 
   const explanationTitleClass =
     currentStep.status === 'found'
-      ? 'text-emerald-800'
+      ? 'text-[#4ADE80]'
       : currentStep.status === 'not_found'
-        ? 'text-rose-800'
+        ? 'text-rose-200'
         : 'text-sky-800';
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-slate-800 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border-2 border-white/[0.14] bg-[#192134] shadow-sm">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-white/[0.08] bg-[#0F172A] px-4 py-3 sm:px-5">
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-white">
             Trực quan hóa Tìm kiếm nhị phân (Binary Search)
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Mảng 10 phần tử đã sắp xếp tăng dần — thu hẹp một nửa không gian tìm kiếm mỗi bước
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-1.5">
-          <span className="text-xs font-semibold text-slate-500">Đang tìm:</span>
-          <span className="font-mono text-sm font-bold text-slate-900">X = {target}</span>
+        <div className="inline-flex items-center gap-2 rounded-xl border border-white/[0.14] bg-[#192134] px-3 py-1.5">
+          <span className="text-xs font-semibold text-slate-400">Đang tìm:</span>
+          <span className="font-mono text-sm font-bold text-white">X = {target}</span>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="space-y-5 p-4 sm:p-6">
         {/* Quick Target Picker */}
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <span className="text-xs font-bold text-slate-700">Chọn nhanh X:</span>
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0F172A] p-3">
+          <span className="text-xs font-bold text-slate-200">Chọn nhanh X:</span>
           {QUICK_TARGETS.map((item) => {
             const active = target === item.value;
             return (
@@ -174,8 +174,8 @@ export function BinarySearchVisualizer() {
                 onClick={() => handleSelectTarget(item.value)}
                 className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition ${
                   active
-                    ? 'border-slate-800 bg-slate-800 text-white'
-                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-white/[0.14] bg-slate-800 text-white'
+                    : 'border-white/[0.14] bg-[#192134] text-slate-200 hover:bg-[#10242E]'
                 }`}
               >
                 {item.label}
@@ -185,7 +185,7 @@ export function BinarySearchVisualizer() {
         </div>
 
         {/* Legend */}
-        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300">
           <div className="flex items-center gap-1.5">
             <span className="inline-block rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[11px] font-bold text-white">
               L
@@ -205,7 +205,7 @@ export function BinarySearchVisualizer() {
             <span>Biên phải</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="inline-block h-3.5 w-3.5 rounded border border-slate-300 bg-slate-100 opacity-40" />
+            <span className="inline-block h-3.5 w-3.5 rounded border border-white/[0.14] bg-[#10242E] opacity-40" />
             <span>Đã loại bỏ</span>
           </div>
         </div>
@@ -223,17 +223,17 @@ export function BinarySearchVisualizer() {
               const isL = currentStep.l === idx;
               const isR = currentStep.r === idx;
 
-              let boxStyle = 'border-slate-300 bg-white text-slate-900';
+              let boxStyle = 'border-white/[0.14] bg-[#192134] text-white';
               if (!inRange) {
-                boxStyle = 'border-slate-200 bg-slate-100 text-slate-400 opacity-30';
+                boxStyle = 'border-white/[0.08] bg-[#10242E] text-slate-400 opacity-30';
               } else if (isFoundCell) {
                 boxStyle =
-                  'border-emerald-600 bg-emerald-100 text-emerald-950 ring-2 ring-emerald-300 scale-[1.04]';
+                  'border-emerald-600 bg-emerald-100 text-emerald-200 ring-2 ring-emerald-300 scale-[1.04]';
               } else if (isMid) {
                 boxStyle =
-                  'border-amber-500 bg-amber-100 text-amber-950 ring-2 ring-amber-300 scale-[1.04]';
+                  'border-amber-500 bg-amber-100 text-amber-200 ring-2 ring-amber-300 scale-[1.04]';
               } else {
-                boxStyle = 'border-slate-400 bg-white text-slate-900';
+                boxStyle = 'border-white/[0.22] bg-[#192134] text-white';
               }
 
               return (
@@ -275,8 +275,8 @@ export function BinarySearchVisualizer() {
         </div>
 
         {/* Comparison Summary Pill */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
-          <div className="flex items-center gap-3 font-mono text-xs font-semibold text-slate-600 sm:text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0F172A] px-4 py-2.5">
+          <div className="flex items-center gap-3 font-mono text-xs font-semibold text-slate-300 sm:text-sm">
             <span>
               <strong className="text-blue-700">L</strong> = {currentStep.l}
             </span>
@@ -285,10 +285,10 @@ export function BinarySearchVisualizer() {
               {currentStep.mid === null ? '—' : currentStep.mid}
             </span>
             <span>
-              <strong className="text-rose-700">R</strong> = {currentStep.r}
+              <strong className="text-rose-300">R</strong> = {currentStep.r}
             </span>
           </div>
-          <span className="font-mono text-xs font-bold text-slate-900 sm:text-sm">
+          <span className="font-mono text-xs font-bold text-white sm:text-sm">
             {currentStep.comparisonText}
           </span>
         </div>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import hljs from 'highlight.js/lib/core';
 import cpp from 'highlight.js/lib/languages/cpp';
-import 'highlight.js/styles/github.css';
+import 'highlight.js/styles/github-dark.css';
 import { Check, Code2, Copy } from 'lucide-react';
 
 hljs.registerLanguage('cpp', cpp);
@@ -63,14 +63,14 @@ export default function CodeBlock({ code = '', title, language = 'cpp' }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-[16px] border-[1.5px] border-slate-200 bg-white shadow-xs">
-      <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
+    <div className="overflow-hidden rounded-[16px] border-[1.5px] border-white/[0.08] bg-[#192134] shadow-xs">
+      <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0F172A] px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-2">
           <Code2 className="h-4 w-4 shrink-0 text-blue-600" />
-          <span className="truncate text-sm font-semibold text-slate-800">
+          <span className="truncate text-sm font-semibold text-slate-100">
             {title || 'Mã nguồn C++'}
           </span>
-          <span className="shrink-0 rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[11px] font-medium uppercase text-slate-500">
+          <span className="shrink-0 rounded-md border border-white/[0.08] bg-[#192134] px-1.5 py-0.5 font-mono text-[11px] font-medium uppercase text-slate-400">
             {language}
           </span>
         </div>
@@ -80,8 +80,8 @@ export default function CodeBlock({ code = '', title, language = 'cpp' }) {
           onClick={handleCopy}
           className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
             copied
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
-              : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900'
+              ? 'border-emerald-300 bg-[#22C55E]/15 text-[#22C55E]'
+              : 'border-white/[0.08] bg-[#192134] text-slate-300 hover:border-white/[0.14] hover:bg-[#10242E] hover:text-white'
           }`}
         >
           {copied ? (
@@ -98,8 +98,8 @@ export default function CodeBlock({ code = '', title, language = 'cpp' }) {
         </button>
       </div>
 
-      <div className="overflow-x-auto bg-white">
-        <pre className="m-0 p-4 font-mono text-[13.5px] leading-relaxed text-slate-800">
+      <div className="overflow-x-auto bg-[#192134]">
+        <pre className="m-0 p-4 font-mono text-[13.5px] leading-relaxed text-slate-100">
           <code
             className={`hljs language-${language} !bg-transparent !p-0`}
             dangerouslySetInnerHTML={{ __html: highlightedHtml }}

@@ -11,22 +11,22 @@ export default function MathMarkdown({ content, className = '', inline = false }
 
   const components = {
     h1: ({ children }) => (
-      <h1 className="mt-5 mb-2.5 text-xl font-extrabold tracking-tight text-slate-900">
+      <h1 className="mt-5 mb-2.5 text-xl font-extrabold tracking-tight text-white">
         {children}
       </h1>
     ),
     h2: ({ children }) => (
-      <h2 className="mt-4 mb-2 text-lg font-bold tracking-tight text-slate-900">
+      <h2 className="mt-4 mb-2 text-lg font-bold tracking-tight text-white">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="mt-7 mb-3 border-l-4 border-[#2563EB] pl-3 text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+      <h3 className="mt-7 mb-3 border-l-4 border-[#2563EB] pl-3 text-base font-extrabold tracking-tight text-white sm:text-lg">
         {children}
       </h3>
     ),
     h4: ({ children }) => (
-      <h4 className="mt-5 mb-2.5 inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/90 px-3 py-1.5 text-sm font-extrabold text-indigo-900">
+      <h4 className="mt-5 mb-2.5 inline-flex items-center gap-1.5 rounded-xl border border-[#22C55E]/25 bg-[#10242E]/90 px-3 py-1.5 text-sm font-extrabold text-emerald-200">
         {children}
       </h4>
     ),
@@ -34,32 +34,32 @@ export default function MathMarkdown({ content, className = '', inline = false }
       inline ? (
         <span>{children}</span>
       ) : (
-        <p className="leading-relaxed text-slate-700 [&:not(:last-child)]:mb-3">
+        <p className="leading-relaxed text-slate-200 [&:not(:last-child)]:mb-3">
           {children}
         </p>
       ),
     strong: ({ children }) => (
-      <strong className="font-semibold text-slate-900">{children}</strong>
+      <strong className="font-semibold text-white">{children}</strong>
     ),
-    em: ({ children }) => <em className="italic text-slate-800">{children}</em>,
+    em: ({ children }) => <em className="italic text-slate-100">{children}</em>,
     ul: ({ children }) => (
-      <ul className="my-2.5 list-disc space-y-1.5 pl-5 text-slate-700">
+      <ul className="my-2.5 list-disc space-y-1.5 pl-5 text-slate-200">
         {children}
       </ul>
     ),
     ol: ({ children }) => (
-      <ol className="my-2.5 list-decimal space-y-1.5 pl-5 text-slate-700">
+      <ol className="my-2.5 list-decimal space-y-1.5 pl-5 text-slate-200">
         {children}
       </ol>
     ),
     li: ({ children }) => <li className="leading-relaxed">{children}</li>,
     blockquote: ({ children }) => (
-      <blockquote className="my-3 rounded-r-xl border-l-4 border-blue-500 bg-blue-50/70 px-4 py-2.5 text-sm text-slate-700">
+      <blockquote className="my-3 rounded-r-xl border-l-4 border-blue-500 bg-[#22C55E]/15 px-4 py-2.5 text-sm text-slate-200">
         {children}
       </blockquote>
     ),
     pre: ({ children }) => (
-      <pre className="my-3.5 overflow-x-auto rounded-2xl border border-slate-800 bg-[#0F172A] p-4 font-mono text-xs leading-relaxed text-slate-100 shadow-sm sm:text-[13px] [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
+      <pre className="my-3.5 overflow-x-auto rounded-2xl border border-white/[0.14] bg-[#0F172A] p-4 font-mono text-xs leading-relaxed text-slate-100 shadow-sm sm:text-[13px] [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
         {children}
       </pre>
     ),
@@ -74,7 +74,7 @@ export default function MathMarkdown({ content, className = '', inline = false }
       }
       return (
         <code
-          className="rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[0.88em] text-blue-700"
+          className="rounded-md border border-white/[0.08] bg-[#10242E] px-1.5 py-0.5 font-mono text-[0.88em] text-blue-700"
           {...props}
         >
           {children}
@@ -91,7 +91,7 @@ export default function MathMarkdown({ content, className = '', inline = false }
         {children}
       </a>
     ),
-    hr: () => <hr className="my-4 border-slate-200" />,
+    hr: () => <hr className="my-4 border-white/[0.08]" />,
   };
 
   const Wrapper = inline ? 'span' : 'div';

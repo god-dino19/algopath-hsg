@@ -104,16 +104,9 @@ export default function App() {
   );
 
   return (
-    <div
-      className="min-h-screen text-slate-800 font-sans flex flex-col"
-      style={{
-        backgroundColor: '#F8FAFC',
-        backgroundImage: 'radial-gradient(#CBD5E1 1px, transparent 1px)',
-        backgroundSize: '20px 20px',
-      }}
-    >
-      {/* Thanh Header cố định */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div className="min-h-screen text-slate-100 font-sans flex flex-col">
+      {/* Thanh Header cố định (OLED Dark Mode) */}
+      <header className="sticky top-0 z-40 bg-[#0F172A]/90 backdrop-blur-md border-b border-white/[0.08]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="h-16 flex items-center justify-between gap-3">
             {/* Góc trái: Logo AlgoPath HSG */}
@@ -122,26 +115,26 @@ export default function App() {
               onClick={() => handleSelectTab('dashboard')}
               className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#2563EB] border-2 border-slate-900 shadow-[2px_2px_0px_0px_#1E293B] text-white flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
+              <div className="w-9 h-9 rounded-xl bg-[#22C55E] text-[#0F172A] shadow-[0_0_16px_rgba(34,197,94,0.35)] flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
                 <Code2 className="w-5 h-5" />
               </div>
               <div className="leading-tight">
-                <div className="text-base font-extrabold tracking-tight text-slate-900 flex items-center gap-1.5">
+                <div className="text-base font-extrabold tracking-tight text-white flex items-center gap-1.5">
                   <span>AlgoPath</span>
-                  <span className="font-mono text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-blue-50 text-[#2563EB] border border-blue-200">
+                  <span className="font-mono text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30">
                     HSG
                   </span>
                 </div>
-                <div className="hidden sm:block text-[11px] font-medium text-slate-500">
+                <div className="hidden sm:block text-[11px] font-medium text-slate-400">
                   Lộ trình Số 0 -&gt; VOI
                 </div>
               </div>
             </button>
 
-            {/* Ở giữa: 4 Tab điều hướng (Desktop) */}
+            {/* Ở giữa: 5 Tab điều hướng (Desktop) */}
             <nav
               aria-label="Điều hướng chính"
-              className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 border border-slate-200"
+              className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-[#192134] border border-white/[0.08]"
             >
               {NAV_TABS.map((tab) => {
                 const NavIcon = tab.Icon;
@@ -153,8 +146,8 @@ export default function App() {
                     onClick={() => handleSelectTab(tab.id)}
                     className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                       isCurrent
-                        ? 'bg-[#2563EB] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                        ? 'bg-[#22C55E] text-[#0F172A] shadow-[0_0_14px_rgba(34,197,94,0.28)]'
+                        : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
                     }`}
                   >
                     <NavIcon className="w-4 h-4" />
@@ -163,8 +156,8 @@ export default function App() {
                       <span
                         className={`font-mono text-[11px] px-1.5 py-0.2 rounded-full ${
                           isCurrent
-                            ? 'bg-white/20 text-white'
-                            : 'bg-rose-100 text-[#F43F5E]'
+                            ? 'bg-[#0F172A]/20 text-[#0F172A]'
+                            : 'bg-[#DC2626]/20 text-rose-300 border border-[#DC2626]/30'
                         }`}
                       >
                         {mistakes.length}
@@ -181,30 +174,30 @@ export default function App() {
                 type="button"
                 onClick={() => handleSelectTab('roadmap')}
                 title="Tiến độ hoàn thành lộ trình"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border-2 border-slate-800 shadow-[2px_2px_0px_0px_#1E293B] px-3 py-1.5 hover:-translate-y-0.5 transition-transform cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#10242E] border border-[#22C55E]/30 px-3 py-1.5 hover:border-[#22C55E]/60 transition-colors cursor-pointer"
               >
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span className="font-mono text-xs sm:text-sm font-extrabold text-emerald-700">
+                <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
+                <span className="font-mono tabular-nums text-xs sm:text-sm font-extrabold text-[#22C55E]">
                   {completedCount}/{CURRICULUM.length}
                 </span>
               </button>
 
               <div
                 title={`Chuỗi ngày học liên tiếp: ${streak} ngày`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-rose-50 border-2 border-slate-800 shadow-[2px_2px_0px_0px_#1E293B] px-3 py-1.5"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#192134] border border-[#D97706]/35 px-3 py-1.5"
               >
-                <Flame className="w-4 h-4 text-[#F43F5E] fill-[#F43F5E]/25" />
-                <span className="font-mono text-sm font-extrabold text-[#F43F5E]">
+                <Flame className="w-4 h-4 text-[#D97706] fill-[#D97706]/25" />
+                <span className="font-mono tabular-nums text-sm font-extrabold text-[#FBBF24]">
                   {streak}
                 </span>
-                <span className="hidden sm:inline text-xs font-bold text-slate-700">
+                <span className="hidden sm:inline text-xs font-semibold text-slate-300">
                   ngày
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Thanh 4 Tab trên màn hình nhỏ (Mobile) */}
+          {/* Thanh Tab trên màn hình nhỏ (Mobile) */}
           <nav
             aria-label="Điều hướng di động"
             className="md:hidden flex items-center gap-1 overflow-x-auto pb-2.5 pt-0.5"
@@ -219,8 +212,8 @@ export default function App() {
                   onClick={() => handleSelectTab(tab.id)}
                   className={`flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#2563EB] text-white'
-                      : 'bg-slate-100 text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#22C55E] text-[#0F172A]'
+                      : 'bg-[#192134] text-slate-300 border border-white/[0.08] hover:text-white'
                   }`}
                 >
                   <NavIcon className="w-3.5 h-3.5 shrink-0" />
@@ -291,10 +284,10 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-10 border-t border-slate-200/80 bg-white/70 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <div className="flex items-center gap-2 font-semibold text-slate-700">
-            <span className="font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-800">
+      <footer className="mt-10 border-t border-white/[0.08] bg-[#0F172A]/85 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <div className="flex items-center gap-2 font-semibold text-slate-200">
+            <span className="font-mono px-1.5 py-0.5 rounded bg-[#10242E] border border-[#22C55E]/30 text-[#22C55E]">
               AlgoPath HSG
             </span>
             <span>Lộ trình Lập trình Thi đấu C++17 chuẩn Themis (Số 0 &rarr; VOI)</span>
