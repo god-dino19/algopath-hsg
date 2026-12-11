@@ -26,7 +26,7 @@ export default function MathMarkdown({ content, className = '', inline = false }
       </h3>
     ),
     h4: ({ children }) => (
-      <h4 className="mt-5 mb-2.5 inline-flex items-center gap-1.5 rounded-xl border border-[#22C55E]/25 bg-slate-100 dark:bg-[#1B263B]/90 px-3 py-1.5 text-sm font-extrabold text-emerald-200">
+      <h4 className="mt-5 mb-2.5 inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-50 px-3 py-1.5 text-sm font-extrabold text-emerald-800 dark:border-[#22C55E]/25 dark:bg-[#1B263B]/90 dark:text-emerald-300">
         {children}
       </h4>
     ),
@@ -47,8 +47,11 @@ export default function MathMarkdown({ content, className = '', inline = false }
         {children}
       </ul>
     ),
-    ol: ({ children }) => (
-      <ol className="my-2.5 list-decimal space-y-1.5 pl-5 text-slate-700 dark:text-slate-200">
+    ol: ({ children, ...props }) => (
+      <ol
+        {...props}
+        className="my-2.5 list-decimal space-y-1.5 pl-5 text-slate-700 dark:text-slate-200"
+      >
         {children}
       </ol>
     ),
@@ -74,7 +77,7 @@ export default function MathMarkdown({ content, className = '', inline = false }
       }
       return (
         <code
-          className="rounded-md border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#1B263B] px-1.5 py-0.5 font-mono text-[0.88em] text-blue-700"
+          className="rounded-md border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#1B263B] px-1.5 py-0.5 font-mono text-[0.88em] text-blue-700 dark:text-blue-300"
           {...props}
         >
           {children}
@@ -86,7 +89,7 @@ export default function MathMarkdown({ content, className = '', inline = false }
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-blue-600 underline decoration-blue-300 underline-offset-2 hover:text-blue-700"
+        className="font-medium text-blue-600 dark:text-blue-400 underline decoration-blue-300 dark:decoration-blue-500/50 underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
       >
         {children}
       </a>
