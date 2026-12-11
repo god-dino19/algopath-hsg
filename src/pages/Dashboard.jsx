@@ -12,11 +12,11 @@ import { STAGES, CURRICULUM, compareLessonId } from '../data/curriculum';
 import { getLocalDateString } from '../hooks/useProgress';
 
 const STAGE_LEVEL_LABELS = {
-  0: { badge: 'Nhập môn C++', short: 'Từ số 0' },
+  0: { badge: 'Làm quen C++', short: 'Làm quen C++' },
   1: { badge: 'HSG Cấp Trường', short: 'Cấp Trường' },
-  2: { badge: 'HSG Cụm / Quận', short: 'Cụm / Quận' },
-  3: { badge: 'HSG Tỉnh / TP', short: 'Tỉnh / TP' },
-  4: { badge: 'Đội tuyển VOI', short: 'Quốc gia (VOI)' },
+  2: { badge: 'HSG Cấp Cụm', short: 'Cấp Cụm' },
+  3: { badge: 'HSG Cấp Thành phố', short: 'Cấp Thành phố' },
+  4: { badge: 'Đội tuyển VOI', short: 'Cấp Quốc gia (VOI)' },
 };
 
 const DIFFICULTY_TOOLTIP_STYLES = {
