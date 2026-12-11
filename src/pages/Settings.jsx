@@ -106,7 +106,7 @@ export function Settings({
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-10">
       {/* Header trang Cài đặt */}
-      <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-6">
+      <section className="card-hub p-6">
         <div className="flex items-start gap-3.5">
           <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 text-[#2563EB] dark:text-blue-400 flex items-center justify-center shrink-0">
             <SettingsIcon className="w-6 h-6" />

@@ -1,11 +1,8 @@
 import { useMemo } from 'react';
 import {
   Flame,
-  Target,
   Play,
-  CheckCircle2,
   TrendingUp,
-  BookMarked,
   Trophy,
   Sparkles,
   Layers,
@@ -154,12 +151,12 @@ export function Dashboard({
   const currentLevel = STAGE_LEVEL_LABELS[stats.dominantStageId] || STAGE_LEVEL_LABELS[0];
 
   return (
-    <div className="space-y-7 pb-10">
+    <div className="space-y-6 pb-10">
       {/* HÀNG 1: Banner chào mừng (2 phần) + Mục tiêu & Streak (1 phần) */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5 items-stretch">
         {/* Cột trái: Banner Cobalt-Indigo hiện đại */}
         <div
-          className="lg:col-span-2 relative overflow-hidden rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#1E40AF] via-[#2563EB] to-[#4338CA] text-white p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_-14px_rgba(37,99,235,0.35)]"
+          className="lg:col-span-2 relative overflow-hidden rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#004AC6] via-[#2563EB] to-[#1D4ED8] text-white p-6 sm:p-7 flex flex-col justify-between min-h-[260px] shadow-[0_12px_32px_-12px_rgba(37,99,235,0.35)]"
         >
           {/* Họa tiết lưới mờ */}
           <div
@@ -167,7 +164,7 @@ export function Dashboard({
             className="pointer-events-none absolute inset-0 opacity-20"
             style={{
               backgroundImage:
-                'linear-gradient(to right, rgba(255,255,255,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.28) 1px, transparent 1px)',
+                'linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)',
               backgroundSize: '28px 28px',
             }}
           />
@@ -177,93 +174,85 @@ export function Dashboard({
           />
 
           <div className="relative z-10 space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 text-slate-950 px-3 py-1 text-xs font-extrabold tracking-wide uppercase shadow-sm">
-                <Sparkles className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-white/15 backdrop-blur-sm border border-white/20 px-2.5 py-1 font-mono text-[11px] font-medium text-white tracking-wide">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 Lộ trình chuẩn hóa
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 px-3 py-1 text-xs font-semibold text-blue-50">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-white/15 backdrop-blur-sm border border-white/20 px-2.5 py-1 font-mono text-[11px] font-medium text-blue-50">
                 <Layers className="w-3.5 h-3.5" />
-                {STAGES.length} Chặng • <span className="font-mono font-bold text-white">{totalLessons}</span> Chuyên đề
+                {STAGES.length} Chặng • <span className="font-bold text-white">{totalLessons}</span> Chuyên đề
               </span>
             </div>
 
-            <div className="space-y-2 max-w-2xl">
-              <h1 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold leading-tight tracking-tight text-white">
+            <div className="space-y-2 max-w-xl">
+              <h1 className="text-2xl sm:text-[32px] font-bold leading-tight tracking-tight text-white">
                 Chinh phục HSG Tin học{' '}
                 <span className="text-amber-300 font-mono">(Số 0 -&gt; VOI)</span>
               </h1>
-              <p className="text-sm sm:text-base text-blue-100/95 leading-relaxed">
+              <p className="text-sm text-blue-100/90 leading-relaxed">
                 Hệ thống tự học thuật toán C++ trực quan từng bước: từ cú pháp cơ bản,
                 kỹ thuật duyệt tối ưu đến cấu trúc dữ liệu &amp; quy hoạch động cấp Quốc gia.
               </p>
             </div>
           </div>
 
-          <div className="relative z-10 mt-7 pt-5 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="min-w-0">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
-                {lastLessonId ? 'Bài đang theo dõi gần nhất' : 'Điểm khởi đầu đề xuất'}
-              </div>
-              <div className="mt-0.5 flex items-center gap-2 truncate">
-                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-white/20 text-white shrink-0">
-                  {resumeLesson.id}
-                </span>
-                <span className="font-semibold text-sm sm:text-base text-white truncate">
+          {/* Thanh tiếp tục học bài gần nhất (Frosted Resume Bar) */}
+          <div className="relative z-10 mt-6 p-3.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-[#2563EB] shrink-0 shadow-xs">
+                {resumeLesson.id}
+              </span>
+              <div className="min-w-0">
+                <div className="font-mono text-[11px] font-medium text-blue-100/85">
+                  {lastLessonId ? 'Bài học gần nhất' : 'Điểm khởi đầu đề xuất'}
+                </div>
+                <div className="font-semibold text-sm sm:text-base text-white truncate">
                   {resumeLesson.title}
-                </span>
+                </div>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => onOpenLesson?.(resumeLesson.id)}
-              className="shrink-0 inline-flex items-center justify-center gap-2.5 rounded-xl bg-white text-slate-900 hover:bg-amber-300 px-5 py-3 text-sm font-extrabold shadow-md transition-all cursor-pointer"
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-white text-[#2563EB] hover:bg-blue-50 px-4 py-2.5 text-sm font-semibold shadow-sm transition-all cursor-pointer"
             >
-              <Play className="w-4 h-4 fill-current text-[#2563EB]" />
+              <Play className="w-4 h-4 fill-current" />
               Tiếp tục học bài gần nhất
             </button>
           </div>
         </div>
 
         {/* Cột phải: 2 thẻ nhỏ xếp dọc (Mục tiêu hôm nay + Streak) */}
-        <div className="flex flex-col gap-5 justify-between">
+        <div className="flex flex-col gap-4 justify-between">
           {/* Thẻ 1: Mục tiêu hôm nay */}
-          <div className="flex-1 card-hub-dark p-5 flex flex-col justify-between">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
-                    goalReached
-                      ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-[#10B981]'
-                      : 'bg-blue-50 dark:bg-blue-500/15 border-blue-200 dark:border-blue-500/30 text-[#2563EB] dark:text-blue-400'
+          <div className="flex-1 card-hub p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    goalReached ? 'bg-[#10B981]' : 'bg-[#2563EB]'
                   }`}
-                >
-                  <Target className="w-5 h-5" />
-                </div>
-                <div>
-                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Mục tiêu hôm nay
-                  </h2>
-                  <p className="text-sm font-bold text-slate-800 dark:text-white mt-0.5">
-                    {goalReached ? 'Đã hoàn thành xuất sắc!' : 'Duy trì nhịp độ mỗi ngày'}
-                  </p>
-                </div>
+                />
+                <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                  Mục tiêu hôm nay
+                </h2>
               </div>
 
               <span
-                className={`font-mono tabular-nums text-lg font-extrabold px-2.5 py-1 rounded-lg border ${
+                className={`font-mono tabular-nums text-xl font-semibold ${
                   goalReached
-                    ? 'bg-emerald-50 dark:bg-emerald-500/15 text-[#10B981] border-emerald-200 dark:border-emerald-500/30'
-                    : 'bg-slate-50 dark:bg-[#0B1120] text-slate-800 dark:text-white border-slate-200 dark:border-white/[0.08]'
+                    ? 'text-[#10B981]'
+                    : 'text-[#2563EB] dark:text-blue-400'
                 }`}
               >
                 {todayCount}/{safeGoal}
               </span>
             </div>
 
-            <div className="mt-4 space-y-2">
-              <div className="h-3 w-full rounded-full bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-white/[0.08] overflow-hidden">
+            <div className="my-3">
+              <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-[#0B1120] overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     goalReached ? 'bg-[#10B981]' : 'bg-[#2563EB]'
@@ -271,54 +260,56 @@ export function Dashboard({
                   style={{ width: `${goalProgressPercent}%` }}
                 />
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                {goalReached
-                  ? `Bạn đã hoàn thành ${todayCount} bài trong hôm nay. Tiếp tục bứt phá nhé!`
-                  : `Còn ${remainingToday} bài chưa hoàn thành nữa để đạt mục tiêu ngày.`}
-              </p>
             </div>
+
+            <p className="text-[13px] text-slate-500 dark:text-slate-400">
+              {goalReached
+                ? `Bạn đã hoàn thành ${todayCount} bài trong hôm nay. Tiếp tục bứt phá nhé!`
+                : `Hoàn thành thêm ${remainingToday} chuyên đề để đạt mục tiêu ngày.`}
+            </p>
           </div>
 
           {/* Thẻ 2: Chuỗi ngày học (Streak) */}
-          <div className="flex-1 card-hub-dark p-5 flex flex-col justify-between">
+          <div className="flex-1 card-hub p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 flex items-center justify-center">
-                  <Flame className="w-6 h-6 text-[#F43F5E] fill-[#F43F5E]/20" />
-                </div>
-                <div>
-                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Chuỗi ngày học (Streak)
-                  </h2>
-                  <div className="flex items-baseline gap-1.5 mt-0.5">
-                    <span className="font-mono tabular-nums text-2xl font-extrabold text-[#F43F5E] dark:text-rose-400">
-                      {streak}
-                    </span>
-                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300">ngày liên tiếp</span>
-                  </div>
-                </div>
-              </div>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                Chuỗi ngày học (Streak)
+              </h2>
+              <Flame className="w-5 h-5 text-[#F43F5E] fill-[#F43F5E]/25" />
+            </div>
+
+            <div className="my-2 flex items-baseline gap-1.5">
+              <span className="font-mono tabular-nums text-[28px] leading-tight font-bold text-slate-900 dark:text-white">
+                {streak}
+              </span>
+              <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+                ngày liên tiếp
+              </span>
             </div>
 
             {/* Thanh 7 ngày gần nhất */}
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/[0.08] grid grid-cols-7 gap-1.5 text-center">
+            <div className="pt-2 grid grid-cols-7 gap-1.5 text-center">
               {recent7Days.map((day) => (
                 <div key={day.key} className="flex flex-col items-center gap-1">
                   <div
                     title={`${day.key}${day.studied ? ' — Đã học' : ' — Chưa học'}`}
-                    className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-mono font-bold border transition-colors ${
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-mono font-semibold border transition-colors ${
                       day.studied
-                        ? 'bg-[#F43F5E] border-rose-600 text-white'
+                        ? day.isToday
+                          ? 'bg-rose-50 dark:bg-rose-500/20 border-rose-200 dark:border-rose-500/40 text-[#F43F5E] dark:text-rose-300'
+                          : 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-200 dark:border-emerald-500/40 text-[#10B981] dark:text-emerald-300'
                         : day.isToday
-                          ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-300'
+                          ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-300 dark:border-amber-500/40 text-amber-600 dark:text-amber-300'
                           : 'bg-slate-50 dark:bg-[#0B1120] border-slate-200 dark:border-white/[0.08] text-slate-400 dark:text-slate-500'
                     }`}
                   >
                     {day.studied ? '✓' : '·'}
                   </div>
                   <span
-                    className={`text-[10px] font-bold ${
-                      day.isToday ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500'
+                    className={`font-mono text-[11px] font-medium ${
+                      day.isToday
+                        ? 'text-[#F43F5E] dark:text-rose-400 font-semibold'
+                        : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     {day.label}
@@ -333,20 +324,19 @@ export function Dashboard({
       {/* HÀNG 2: 4 thẻ chỉ số */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Chỉ số 1: Tổng bài đã xong */}
-        <div className="card-hub p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Tổng bài đã xong
+        <div className="card-hub p-5 flex flex-col justify-between gap-2">
+          <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
+            Tổng bài đã xong
+          </span>
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono tabular-nums text-[28px] leading-tight font-bold text-slate-900 dark:text-white">
+              {stats.completedCount} / {totalLessons}
             </span>
-            <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-1.5 font-mono tabular-nums">
-            <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
-              {stats.completedCount}
+            <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-400">
+              Chuyên đề
             </span>
-            <span className="text-base font-bold text-slate-400 dark:text-slate-500">/ {totalLessons}</span>
           </div>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             {stats.inProgressCount > 0
               ? `Đang nghiên cứu dở ${stats.inProgressCount} chuyên đề`
               : 'Chưa có bài nào đang bỏ dở'}
@@ -354,55 +344,56 @@ export function Dashboard({
         </div>
 
         {/* Chỉ số 2: Phần trăm hoàn thành tổng */}
-        <div className="card-hub p-5">
+        <div className="card-hub p-5 flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
               Hoàn thành tổng
             </span>
-            <TrendingUp className="w-4 h-4 text-[#2563EB] dark:text-blue-400" />
+            <TrendingUp className="w-4 h-4 text-[#10B981]" />
           </div>
-          <div className="mt-2 font-mono tabular-nums text-3xl font-extrabold text-[#2563EB] dark:text-blue-400">
-            {stats.completionPercent}%
-          </div>
-          <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-100 dark:bg-[#0B1120] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#10B981] transition-all duration-500"
-              style={{ width: `${stats.completionPercent}%` }}
-            />
+          <div className="space-y-2">
+            <span className="font-mono tabular-nums text-[28px] leading-tight font-bold text-[#10B981]">
+              {stats.completionPercent}%
+            </span>
+            <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-[#0B1120] overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[#10B981] transition-all duration-500"
+                style={{ width: `${stats.completionPercent}%` }}
+              />
+            </div>
           </div>
         </div>
 
         {/* Chỉ số 3: Số lỗi đã ghi sổ tay */}
-        <div className="card-hub p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Sổ tay lỗi sai
+        <div className="card-hub p-5 flex flex-col justify-between gap-2">
+          <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
+            Sổ tay lỗi sai
+          </span>
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono tabular-nums text-[28px] leading-tight font-bold text-[#F43F5E]">
+              {mistakes.length} bản ghi
             </span>
-            <BookMarked className="w-4 h-4 text-[#F43F5E]" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-1.5">
-            <span className="font-mono tabular-nums text-3xl font-extrabold text-slate-900 dark:text-white">
-              {mistakes.length}
+            <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-500/15 text-[#F43F5E] dark:text-rose-300">
+              Cần ôn
             </span>
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">bản ghi</span>
           </div>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Kinh nghiệm rút ra từ WA / TLE / RTE
           </p>
         </div>
 
         {/* Chỉ số 4: Trình độ hiện tại */}
-        <div className="card-hub p-5">
+        <div className="card-hub p-5 flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
               Trình độ hiện tại
             </span>
             <Trophy className="w-4 h-4 text-[#F59E0B]" />
           </div>
-          <div className="mt-2 text-xl font-extrabold text-slate-900 dark:text-white truncate">
+          <div className="text-lg font-bold text-slate-900 dark:text-white truncate">
             {currentLevel.badge}
           </div>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
+          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
             Trọng tâm:{' '}
             <span className="font-mono font-semibold text-slate-700 dark:text-slate-200">
               Chặng {stats.dominantStageId}
@@ -413,80 +404,80 @@ export function Dashboard({
       </section>
 
       {/* HÀNG 3: Lưới tiến trình chuyên đề */}
-      <section className="card-hub-dark p-5 sm:p-7">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-white/[0.08]">
+      <section className="card-hub p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
               Bản đồ tiến trình <span className="font-mono text-[#2563EB] dark:text-blue-400">{totalLessons}</span> chuyên đề
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
               Di chuột vào từng ô để xem chi tiết, nhấn trực tiếp vào ô để mở bài học ngay lập tức.
             </p>
           </div>
 
           {/* Chú thích màu sắc */}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-white dark:bg-[#0B1120] border-2 border-slate-300 dark:border-white/20 inline-block" />
+          <div className="flex flex-wrap items-center gap-4 font-mono text-xs font-medium">
+            <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+              <span className="w-3 h-3 rounded bg-slate-100 dark:bg-[#0B1120] border border-slate-300 dark:border-white/20 inline-block" />
               Chưa học
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-[#F59E0B] border border-amber-600 inline-block" />
+            <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
+              <span className="w-3 h-3 rounded bg-amber-100 dark:bg-amber-500/30 border border-amber-400/60 inline-block" />
               Đang học
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-[#10B981] border border-emerald-600 inline-block" />
+            <span className="inline-flex items-center gap-1.5 text-[#10B981] dark:text-emerald-400">
+              <span className="w-3 h-3 rounded bg-emerald-100 dark:bg-emerald-500/30 border border-emerald-500/50 inline-block" />
               Hoàn thành
             </span>
           </div>
         </div>
 
         {/* 5 Nhóm theo 5 Chặng */}
-        <div className="mt-6 space-y-5">
+        <div className="space-y-4">
           {stats.stageStats.map((stage) => (
             <div
               key={stage.id}
-              className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#0B1120]/65 p-4 sm:p-5"
+              className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/75 dark:bg-[#0B1120]/60 p-4 space-y-3"
             >
               {/* Header từng Chặng + thanh tiến độ nhỏ riêng */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-blue-500/20 dark:text-blue-300 dark:border dark:border-blue-500/30 text-white">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-500/20 text-[#2563EB] dark:text-blue-300 border border-blue-200/70 dark:border-blue-500/30">
                     CHẶNG {stage.id}
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-800 dark:text-white">
+                  <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
                     {stage.name.replace(/^Chặng \d+:\s*/, '')}
                   </h3>
                 </div>
 
-                <div className="flex items-center gap-3 sm:w-56">
-                  <div className="flex-1 h-2 rounded-full bg-slate-200 dark:bg-[#131C2E] overflow-hidden">
+                <div className="flex items-center gap-3 shrink-0">
+                  <div className="w-24 h-1.5 rounded-full bg-white dark:bg-[#131C2E] border border-slate-200/70 dark:border-white/[0.08] overflow-hidden">
                     <div
                       className="h-full rounded-full bg-[#10B981] transition-all duration-500"
                       style={{ width: `${stage.percent}%` }}
                     />
                   </div>
-                  <span className="font-mono tabular-nums text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0 w-14 text-right">
+                  <span className="font-mono tabular-nums text-xs font-medium text-slate-500 dark:text-slate-300 w-11 text-right">
                     {stage.completed}/{stage.lessons.length}
                   </span>
                 </div>
               </div>
 
               {/* Lưới các ô bài học của Chặng */}
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {stage.lessons.map((lesson) => {
                   const status = progressMap[lesson.id] || 'not_started';
                   let tileClasses =
-                    'bg-white dark:bg-[#131C2E] border-2 border-slate-200 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-[#2563EB] dark:hover:border-blue-400 hover:text-[#2563EB] dark:hover:text-blue-300';
+                    'bg-white dark:bg-[#131C2E] border-[1.5px] border-slate-200/90 dark:border-white/[0.12] text-slate-600 dark:text-slate-300 hover:border-[#2563EB] dark:hover:border-blue-400 hover:text-[#2563EB] dark:hover:text-blue-300';
                   let statusLabel = 'Chưa học';
 
                   if (status === 'completed') {
                     tileClasses =
-                      'bg-[#10B981] border-2 border-emerald-600 text-white hover:bg-emerald-600';
+                      'bg-emerald-50 dark:bg-emerald-500/20 border-[1.5px] border-emerald-400/70 dark:border-emerald-500/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/30';
                     statusLabel = 'Hoàn thành';
                   } else if (status === 'in_progress') {
                     tileClasses =
-                      'bg-[#F59E0B] border-2 border-amber-600 text-white hover:bg-amber-600';
+                      'bg-amber-50 dark:bg-amber-500/20 border-[1.5px] border-amber-400/80 dark:border-amber-500/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100/80 dark:hover:bg-amber-500/30';
                     statusLabel = 'Đang học';
                   }
 
@@ -501,7 +492,7 @@ export function Dashboard({
                         data-lesson-id={lesson.id}
                         onClick={() => onOpenLesson?.(lesson.id)}
                         aria-label={`Bài ${lesson.id}: ${lesson.title} (${lesson.difficulty})`}
-                        className={`w-12 h-12 rounded-xl font-mono text-xs font-extrabold flex items-center justify-center transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shadow-xs ${tileClasses}`}
+                        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl font-mono text-xs font-semibold flex items-center justify-center transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${tileClasses}`}
                       >
                         {lesson.id}
                       </button>

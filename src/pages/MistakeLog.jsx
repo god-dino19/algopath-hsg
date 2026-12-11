@@ -100,7 +100,7 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 pb-16">
       {/* Header */}
-      <header className="rounded-[16px] border-[1.5px] border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] p-5 shadow-xs sm:p-6">
+      <header className="card-hub p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#DC2626]/35 bg-[#DC2626]/15 text-rose-600">
