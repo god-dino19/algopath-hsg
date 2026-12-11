@@ -329,10 +329,10 @@ export function Dashboard({
             Tổng bài đã xong
           </span>
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-mono tabular-nums text-[28px] leading-tight font-bold text-slate-900 dark:text-white">
+            <span className="font-mono tabular-nums text-[28px] leading-tight font-bold text-slate-900 dark:text-white whitespace-nowrap">
               {stats.completedCount} / {totalLessons}
             </span>
-            <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-400">
+            <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-400 whitespace-nowrap shrink-0">
               Chuyên đề
             </span>
           </div>
@@ -362,6 +362,9 @@ export function Dashboard({
               />
             </div>
           </div>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Tiến độ toàn lộ trình ({STAGES.length} chặng)
+          </p>
         </div>
 
         {/* Chỉ số 3: Số lỗi đã ghi sổ tay */}
@@ -370,10 +373,15 @@ export function Dashboard({
             Sổ tay lỗi sai
           </span>
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-mono tabular-nums text-[28px] leading-tight font-bold text-[#F43F5E]">
-              {mistakes.length} bản ghi
-            </span>
-            <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-500/15 text-[#F43F5E] dark:text-rose-300">
+            <div className="flex items-baseline gap-1.5 min-w-0">
+              <span className="font-mono tabular-nums text-[28px] leading-tight font-bold text-[#F43F5E]">
+                {mistakes.length}
+              </span>
+              <span className="text-sm font-semibold text-rose-500/90 dark:text-rose-300/90 whitespace-nowrap">
+                bản ghi
+              </span>
+            </div>
+            <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-500/15 text-[#F43F5E] dark:text-rose-300 whitespace-nowrap shrink-0">
               Cần ôn
             </span>
           </div>
