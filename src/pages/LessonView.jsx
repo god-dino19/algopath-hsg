@@ -40,7 +40,7 @@ const STATUS_OPTIONS = [
     value: 'not_started',
     label: 'Chưa học',
     icon: Circle,
-    activeClass: 'bg-slate-800 text-slate-900 dark:text-white border-slate-300 dark:border-white/[0.14]',
+    activeClass: 'bg-slate-800 text-white border-slate-800 dark:bg-slate-700 dark:border-white/[0.14]',
   },
   {
     value: 'in_progress',
@@ -67,16 +67,16 @@ const ERROR_TYPES = [
 const PLATFORM_STYLES = {
   CPPro: 'bg-violet-50 text-violet-700 border-violet-200',
   VNOJ: 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 border-blue-200 dark:border-blue-500/30',
-  Codeforces: 'bg-slate-100 dark:bg-[#1B263B] text-[#4ADE80] border-[#22C55E]/25',
+  Codeforces: 'bg-emerald-50 dark:bg-[#1B263B] text-emerald-700 dark:text-[#4ADE80] border-emerald-200 dark:border-[#22C55E]/25',
   CSES: 'bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-400 border-blue-200 dark:border-blue-500/30',
-  LQDOJ: 'bg-[#D97706]/15 text-[#FCD34D] border-[#D97706]/35',
+  LQDOJ: 'bg-amber-50 dark:bg-[#D97706]/15 text-amber-700 dark:text-[#FCD34D] border-amber-200 dark:border-[#D97706]/35',
 };
 
 const PRACTICE_DIFF_STYLES = {
   'Dễ': 'bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-400 border-blue-200 dark:border-blue-500/30',
-  TB: 'bg-[#D97706]/15 text-[#FCD34D] border-[#D97706]/35',
-  'Khá': 'bg-[#D97706]/15 text-[#FBBF24] border-[#D97706]/35',
-  'Khó': 'bg-[#DC2626]/15 text-rose-300 border-[#DC2626]/35',
+  TB: 'bg-amber-50 dark:bg-[#D97706]/15 text-amber-700 dark:text-[#FCD34D] border-amber-200 dark:border-[#D97706]/35',
+  'Khá': 'bg-amber-50 dark:bg-[#D97706]/15 text-amber-700 dark:text-[#FBBF24] border-amber-200 dark:border-[#D97706]/35',
+  'Khó': 'bg-rose-50 dark:bg-[#DC2626]/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-[#DC2626]/35',
 };
 
 function getPracticeDiff(title = '') {
@@ -421,7 +421,7 @@ export default function LessonView({
                   {stageInfo.name}
                 </span>
               )}
-              <span className="rounded-lg border border-[#D97706]/35 bg-[#D97706]/15 px-2.5 py-1 font-mono text-xs font-semibold text-[#FBBF24]">
+              <span className="rounded-lg border border-amber-200 dark:border-[#D97706]/35 bg-amber-50 dark:bg-[#D97706]/15 px-2.5 py-1 font-mono text-xs font-semibold text-amber-700 dark:text-[#FBBF24]">
                 {placeholderId} · Đang chờ biên soạn
               </span>
             </div>
@@ -784,7 +784,7 @@ export default function LessonView({
             <div className="mt-5 space-y-4 border-t border-slate-100 dark:border-white/[0.06] pt-5">
               {lesson.sampleProblem.analysis && (
                 <div className="rounded-xl border-[1.5px] border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/15 p-4">
-                  <p className="mb-1.5 text-xs font-bold tracking-wide text-[#4ADE80] uppercase">
+                  <p className="mb-1.5 text-xs font-bold tracking-wide text-blue-700 dark:text-[#4ADE80] uppercase">
                     Phân tích hướng nghĩ
                   </p>
                   <MathMarkdown content={lesson.sampleProblem.analysis} />
@@ -974,7 +974,7 @@ export default function LessonView({
             <button
               type="button"
               onClick={showMistakeForm ? () => setShowMistakeForm(false) : handleOpenMistakeForm}
-              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-[#DC2626]/35 bg-[#DC2626]/15 px-4 py-2 text-sm font-semibold text-rose-300 transition hover:border-rose-300 hover:bg-rose-100"
+              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-rose-200 dark:border-[#DC2626]/35 bg-rose-50 dark:bg-[#DC2626]/15 px-4 py-2 text-sm font-semibold text-rose-700 dark:text-rose-300 transition hover:border-rose-300 hover:bg-rose-100 dark:hover:bg-[#DC2626]/25"
             >
               {showMistakeForm ? (
                 <>
@@ -991,7 +991,7 @@ export default function LessonView({
           </div>
 
           {mistakeSavedBanner && (
-            <div className="mt-3 flex items-center gap-2 rounded-xl border border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/15 px-4 py-2.5 text-xs font-semibold text-[#4ADE80]">
+            <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-200 dark:border-blue-500/30 bg-emerald-50 dark:bg-blue-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-800 dark:text-[#4ADE80]">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
               <span>Đã thêm lỗi sai vào Sổ tay thành công!</span>
             </div>

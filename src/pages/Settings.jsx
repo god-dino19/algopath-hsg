@@ -127,8 +127,8 @@ export function Settings({
             role="status"
             className={`mt-5 rounded-xl border px-4 py-3 flex items-start gap-3 text-sm font-semibold ${
               feedback.type === 'success'
-                ? 'bg-blue-50 dark:bg-blue-500/15 border-blue-200 dark:border-blue-500/30 text-[#4ADE80]'
-                : 'bg-[#DC2626]/15 border-[#DC2626]/35 text-rose-200'
+                ? 'bg-emerald-50 dark:bg-blue-500/15 border-emerald-200 dark:border-blue-500/30 text-emerald-800 dark:text-[#4ADE80]'
+                : 'bg-rose-50 dark:bg-[#DC2626]/15 border-rose-200 dark:border-[#DC2626]/35 text-rose-800 dark:text-rose-200'
             }`}
           >
             {feedback.type === 'success' ? (

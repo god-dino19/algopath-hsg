@@ -17,11 +17,11 @@ const ERROR_TYPES = [
 ];
 
 const ERROR_BADGE_STYLES = {
-  'TLE - Quá thời gian': 'bg-[#D97706]/15 text-[#FBBF24] border-[#D97706]/35',
-  'MLE - Tràn bộ nhớ': 'bg-purple-50 text-purple-700 border-purple-200',
-  'WA - Sai thuật toán': 'bg-[#DC2626]/15 text-rose-300 border-[#DC2626]/35',
-  'Tràn số (int/long long)': 'bg-[#D97706]/15 text-[#FCD34D] border-[#D97706]/35',
-  'Sai biên mảng / File I/O': 'bg-sky-50 text-sky-700 border-sky-200',
+  'TLE - Quá thời gian': 'bg-amber-50 dark:bg-[#D97706]/15 text-amber-700 dark:text-[#FBBF24] border-amber-200 dark:border-[#D97706]/35',
+  'MLE - Tràn bộ nhớ': 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/35',
+  'WA - Sai thuật toán': 'bg-rose-50 dark:bg-[#DC2626]/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-[#DC2626]/35',
+  'Tràn số (int/long long)': 'bg-amber-50 dark:bg-[#D97706]/15 text-amber-800 dark:text-[#FCD34D] border-amber-200 dark:border-[#D97706]/35',
+  'Sai biên mảng / File I/O': 'bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-500/35',
 };
 
 function getItemProblem(item) {

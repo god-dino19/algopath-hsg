@@ -175,10 +175,10 @@ export function TwoPointersVisualizer() {
         <span
           className={`rounded-full border px-3 py-1 text-xs font-bold ${
             currentStep.isOverflow
-              ? 'border-rose-300 bg-rose-100 text-rose-200'
+              ? 'border-rose-300 dark:border-rose-500/40 bg-rose-100 dark:bg-rose-500/20 text-rose-900 dark:text-rose-200'
               : currentStep.isDone
-                ? 'border-emerald-300 bg-emerald-100 text-[#4ADE80]'
-                : 'border-sky-300 bg-sky-100 text-sky-800'
+                ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-[#4ADE80]'
+                : 'border-sky-300 dark:border-sky-500/40 bg-sky-100 dark:bg-sky-500/20 text-sky-900 dark:text-sky-200'
           }`}
         >
           {currentStep.isOverflow
@@ -198,8 +198,8 @@ export function TwoPointersVisualizer() {
           <div
             className={`rounded-xl border-2 p-3.5 transition-colors ${
               currentStep.isOverflow
-                ? 'border-rose-400 bg-[#DC2626]/15'
-                : 'border-sky-200 bg-sky-50/70'
+                ? 'border-rose-400 bg-rose-50 dark:bg-[#DC2626]/15'
+                : 'border-sky-200 dark:border-sky-500/30 bg-sky-50/70 dark:bg-sky-500/10'
             }`}
           >
             <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
@@ -207,7 +207,7 @@ export function TwoPointersVisualizer() {
             </div>
             <div
               className={`mt-1 font-mono text-2xl font-extrabold ${
-                currentStep.isOverflow ? 'text-rose-300' : 'text-sky-200'
+                currentStep.isOverflow ? 'text-rose-700 dark:text-rose-300' : 'text-sky-700 dark:text-sky-200'
               }`}
             >
               {currentStep.currentSum}
@@ -228,7 +228,7 @@ export function TwoPointersVisualizer() {
               Độ dài lớn nhất (<span className="font-mono">maxLen</span>)
             </div>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="font-mono text-2xl font-extrabold text-[#4ADE80]">
+              <span className="font-mono text-2xl font-extrabold text-emerald-700 dark:text-[#4ADE80]">
                 {currentStep.maxLen}
               </span>
               {currentStep.bestRange && (
@@ -259,10 +259,10 @@ export function TwoPointersVisualizer() {
               let cellClass = 'border-slate-300 dark:border-white/[0.14] bg-white dark:bg-[#131C2E] text-slate-500 dark:text-slate-400';
               if (inWindow && currentStep.isOverflow) {
                 cellClass =
-                  'border-rose-500 bg-rose-100 text-rose-200 ring-2 ring-rose-200';
+                  'border-rose-500 bg-rose-100 dark:bg-rose-500/20 text-rose-900 dark:text-rose-200 ring-2 ring-rose-200 dark:ring-rose-500/30';
               } else if (inWindow) {
                 cellClass =
-                  'border-sky-500 bg-sky-100 text-sky-200 ring-2 ring-sky-200';
+                  'border-sky-500 bg-sky-100 dark:bg-sky-500/20 text-sky-900 dark:text-sky-200 ring-2 ring-sky-200 dark:ring-sky-500/30';
               }
 
               return (
@@ -306,13 +306,13 @@ export function TwoPointersVisualizer() {
         <div
           className={`rounded-xl border p-4 transition-colors ${
             currentStep.isOverflow
-              ? 'border-[#DC2626]/35 bg-[#DC2626]/15 text-rose-200'
-              : 'border-[#D97706]/35 bg-[#D97706]/15 text-amber-200'
+              ? 'border-rose-300 dark:border-[#DC2626]/35 bg-rose-50 dark:bg-[#DC2626]/15 text-rose-900 dark:text-rose-200'
+              : 'border-amber-300 dark:border-[#D97706]/35 bg-amber-50 dark:bg-[#D97706]/15 text-amber-900 dark:text-amber-200'
           }`}
         >
           <div
             className={`mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide ${
-              currentStep.isOverflow ? 'text-rose-200' : 'text-[#FCD34D]'
+              currentStep.isOverflow ? 'text-rose-800 dark:text-rose-200' : 'text-amber-800 dark:text-[#FCD34D]'
             }`}
           >
             <Lightbulb className="h-4 w-4" />

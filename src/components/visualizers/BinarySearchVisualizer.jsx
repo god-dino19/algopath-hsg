@@ -129,17 +129,17 @@ export function BinarySearchVisualizer() {
 
   const explanationBoxClass =
     currentStep.status === 'found'
-      ? 'border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/15 text-emerald-200'
+      ? 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'
       : currentStep.status === 'not_found'
-        ? 'border-[#DC2626]/35 bg-[#DC2626]/15 text-rose-200'
-        : 'border-sky-200 bg-sky-50 text-sky-200';
+        ? 'border-rose-200 dark:border-[#DC2626]/35 bg-rose-50 dark:bg-[#DC2626]/15 text-rose-900 dark:text-rose-200'
+        : 'border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/15 text-sky-900 dark:text-sky-200';
 
   const explanationTitleClass =
     currentStep.status === 'found'
-      ? 'text-[#4ADE80]'
+      ? 'text-emerald-800 dark:text-[#4ADE80]'
       : currentStep.status === 'not_found'
-        ? 'text-rose-200'
-        : 'text-sky-800';
+        ? 'text-rose-800 dark:text-rose-200'
+        : 'text-sky-800 dark:text-sky-200';
 
   return (
     <div className="overflow-hidden rounded-2xl border-2 border-slate-300 dark:border-white/[0.14] bg-white dark:bg-[#131C2E] shadow-sm">
@@ -228,10 +228,10 @@ export function BinarySearchVisualizer() {
                 boxStyle = 'border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#1B263B] text-slate-500 dark:text-slate-400 opacity-30';
               } else if (isFoundCell) {
                 boxStyle =
-                  'border-emerald-600 bg-emerald-100 text-emerald-200 ring-2 ring-emerald-300 scale-[1.04]';
+                  'border-emerald-600 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-300 dark:ring-emerald-500/40 scale-[1.04]';
               } else if (isMid) {
                 boxStyle =
-                  'border-amber-500 bg-amber-100 text-amber-200 ring-2 ring-amber-300 scale-[1.04]';
+                  'border-amber-500 bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 ring-2 ring-amber-300 dark:ring-amber-500/40 scale-[1.04]';
               } else {
                 boxStyle = 'border-slate-400 dark:border-white/[0.22] bg-white dark:bg-[#131C2E] text-slate-900 dark:text-white';
               }
@@ -285,7 +285,7 @@ export function BinarySearchVisualizer() {
               {currentStep.mid === null ? '—' : currentStep.mid}
             </span>
             <span>
-              <strong className="text-rose-300">R</strong> = {currentStep.r}
+              <strong className="text-rose-600 dark:text-rose-300">R</strong> = {currentStep.r}
             </span>
           </div>
           <span className="font-mono text-xs font-bold text-slate-900 dark:text-white sm:text-sm">

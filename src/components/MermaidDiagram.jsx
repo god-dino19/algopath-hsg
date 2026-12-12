@@ -74,12 +74,12 @@ export default function MermaidDiagram({ chart }) {
 
   if (error) {
     return (
-      <div className="rounded-[16px] border-[1.5px] border-amber-300 bg-[#D97706]/15 p-4 text-amber-200">
-        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#FCD34D]">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+      <div className="rounded-[16px] border-[1.5px] border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-[#D97706]/15 p-4 text-amber-900 dark:text-amber-200">
+        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-amber-800 dark:text-[#FCD34D]">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <span>Không thể vẽ sơ đồ Mermaid (lỗi cú pháp)</span>
         </div>
-        <p className="mb-3 text-xs text-[#FCD34D]/90">{error}</p>
+        <p className="mb-3 text-xs text-amber-800/90 dark:text-[#FCD34D]/90">{error}</p>
         <pre className="overflow-x-auto rounded-xl border border-[#D97706]/35 bg-white/90 dark:bg-[#131C2E]/90 p-3 font-mono text-xs leading-relaxed text-slate-700 dark:text-slate-200">
           <code>{chart}</code>
         </pre>

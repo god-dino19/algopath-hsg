@@ -53,8 +53,8 @@ export function VisualizerControls({
           onClick={onTogglePlay}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-sm font-semibold transition ${
             isPlaying
-              ? 'border-amber-500 bg-amber-100 text-amber-200 hover:bg-amber-200'
-              : 'border-slate-300 dark:border-white/[0.14] bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-700'
+              ? 'border-amber-500 bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 hover:bg-amber-200 dark:hover:bg-amber-500/30'
+              : 'border-slate-800 dark:border-white/[0.14] bg-slate-800 text-white hover:bg-slate-700'
           }`}
         >
           {isPlaying ? (

@@ -106,11 +106,11 @@ export default function ThemisQuiz({ questions = [], savedAnswers, onAnswersChan
                 if (isLocked) {
                   if (isThisCorrect) {
                     buttonStyle =
-                      'border-[#22C55E] bg-blue-50 dark:bg-blue-500/15 text-emerald-100 ring-1 ring-[#22C55E]/40';
-                    badgeStyle = 'bg-[#2563EB] text-white border-[#22C55E]';
+                      'border-[#22C55E] bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-100 ring-1 ring-[#22C55E]/40';
+                    badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
                   } else if (isThisSelected) {
                     buttonStyle =
-                      'border-rose-500 bg-[#DC2626]/20 text-rose-100 ring-1 ring-rose-500/40';
+                      'border-rose-500 bg-rose-50 dark:bg-[#DC2626]/20 text-rose-900 dark:text-rose-100 ring-1 ring-rose-500/40';
                     badgeStyle = 'bg-rose-600 text-white border-rose-600';
                   } else {
                     buttonStyle = 'border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0B1120]/70 text-slate-500 dark:text-slate-400 opacity-75';
@@ -151,8 +151,8 @@ export default function ThemisQuiz({ questions = [], savedAnswers, onAnswersChan
               <div
                 className={`mt-4 rounded-xl border-[1.5px] p-4 text-sm leading-relaxed ${
                   isCorrect
-                    ? 'border-[#22C55E]/35 bg-blue-50 dark:bg-blue-500/15 text-emerald-200'
-                    : 'border-[#D97706]/40 bg-[#D97706]/15 text-amber-200'
+                    ? 'border-emerald-300 dark:border-[#22C55E]/35 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'
+                    : 'border-amber-300 dark:border-[#D97706]/40 bg-amber-50 dark:bg-[#D97706]/15 text-amber-900 dark:text-amber-200'
                 }`}
               >
                 <div className="mb-1 flex items-center gap-1.5 font-bold">

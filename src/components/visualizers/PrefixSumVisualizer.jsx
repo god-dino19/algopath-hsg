@@ -309,9 +309,9 @@ export function PrefixSumVisualizer() {
                 let cellClass = 'border-slate-300 dark:border-white/[0.14] bg-white dark:bg-[#131C2E] text-slate-800 dark:text-slate-100';
                 if (isBuildActiveA) {
                   cellClass =
-                    'border-amber-500 bg-amber-100 text-amber-200 ring-2 ring-amber-300 scale-[1.03]';
+                    'border-amber-500 bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 ring-2 ring-amber-300 dark:ring-amber-500/40 scale-[1.03]';
                 } else if (isInQueryRange) {
-                  cellClass = 'border-emerald-500 bg-blue-50 dark:bg-blue-500/15 text-emerald-200';
+                  cellClass = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200';
                 }
 
                 return (
@@ -321,7 +321,7 @@ export function PrefixSumVisualizer() {
                   >
                     {val}
                     {!isBuildTab && idx === queryL && (
-                      <span className="absolute -top-2.5 left-1 rounded bg-sky-600 px-1 py-0.5 font-mono text-[10px] leading-none font-bold text-slate-900 dark:text-white">
+                      <span className="absolute -top-2.5 left-1 rounded bg-sky-600 px-1 py-0.5 font-mono text-[10px] leading-none font-bold text-white">
                         L
                       </span>
                     )}
@@ -352,13 +352,13 @@ export function PrefixSumVisualizer() {
                 }
                 if (isBuildInitP0 || isBuildCurrP || isQueryPR) {
                   cellClass =
-                    'border-emerald-500 bg-emerald-100 text-emerald-200 ring-2 ring-emerald-300 scale-[1.03]';
+                    'border-emerald-500 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-300 dark:ring-emerald-500/40 scale-[1.03]';
                 } else if (isBuildPrevP) {
                   cellClass =
-                    'border-sky-500 bg-sky-100 text-sky-200 ring-2 ring-sky-300 scale-[1.03]';
+                    'border-sky-500 bg-sky-100 dark:bg-sky-500/20 text-sky-900 dark:text-sky-200 ring-2 ring-sky-300 dark:ring-sky-500/40 scale-[1.03]';
                 } else if (isQueryPLMinus1) {
                   cellClass =
-                    'border-rose-500 bg-rose-100 text-rose-200 ring-2 ring-rose-300 scale-[1.03]';
+                    'border-rose-500 bg-rose-100 dark:bg-rose-500/20 text-rose-900 dark:text-rose-200 ring-2 ring-rose-300 dark:ring-rose-500/40 scale-[1.03]';
                 }
 
                 return (
@@ -416,10 +416,10 @@ export function PrefixSumVisualizer() {
               <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">
                 Tổng({queryL}, {queryR}) ={' '}
                 <span className="text-[#2563EB] dark:text-blue-400">P[{queryR}]</span> −{' '}
-                <span className="text-rose-300">P[{queryL - 1}]</span> ={' '}
+                <span className="text-rose-600 dark:text-rose-300">P[{queryL - 1}]</span> ={' '}
                 <span className="text-[#2563EB] dark:text-blue-400">{FULL_PREFIX[queryR]}</span> −{' '}
-                <span className="text-rose-300">{FULL_PREFIX[queryL - 1]}</span> ={' '}
-                <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-emerald-200">
+                <span className="text-rose-600 dark:text-rose-300">{FULL_PREFIX[queryL - 1]}</span> ={' '}
+                <span className="rounded-md bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 text-emerald-900 dark:text-emerald-200">
                   {querySum}
                 </span>
               </span>
@@ -428,12 +428,12 @@ export function PrefixSumVisualizer() {
         </div>
 
         {/* Explanation Box */}
-        <div className="rounded-xl border border-[#D97706]/35 bg-[#D97706]/15 p-4">
-          <div className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#FCD34D]">
-            <Lightbulb className="h-4 w-4 text-amber-600" />
+        <div className="rounded-xl border border-amber-300 dark:border-[#D97706]/35 bg-amber-50 dark:bg-[#D97706]/15 p-4">
+          <div className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-amber-800 dark:text-[#FCD34D]">
+            <Lightbulb className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             <span>Giải thích bước hiện tại</span>
           </div>
-          <p className="text-sm leading-relaxed text-amber-200">
+          <p className="text-sm leading-relaxed text-amber-900 dark:text-amber-200">
             {isBuildTab ? currentBuildStep.explanation : currentQueryStep.explanation}
           </p>
         </div>

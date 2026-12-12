@@ -38,11 +38,11 @@ const DIFFICULTY_FILTERS = [
 ];
 
 const DIFFICULTY_STYLES = {
-  'Cơ bản': 'bg-sky-50 text-sky-700 border-sky-200',
-  'Trung bình': 'bg-[#D97706]/15 text-[#FBBF24] border-[#D97706]/35',
-  'Nâng cao': 'bg-[#DC2626]/15 text-rose-300 border-[#DC2626]/35',
-  Khó: 'bg-[#DC2626]/15 text-rose-300 border-[#DC2626]/35',
-  VOI: 'bg-purple-50 text-purple-700 border-purple-200',
+  'Cơ bản': 'bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-500/35',
+  'Trung bình': 'bg-amber-50 dark:bg-[#D97706]/15 text-amber-700 dark:text-[#FBBF24] border-amber-200 dark:border-[#D97706]/35',
+  'Nâng cao': 'bg-rose-50 dark:bg-[#DC2626]/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-[#DC2626]/35',
+  Khó: 'bg-rose-50 dark:bg-[#DC2626]/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-[#DC2626]/35',
+  VOI: 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/35',
 };
 
 const STATUS_META = {

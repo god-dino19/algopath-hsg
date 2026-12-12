@@ -557,7 +557,7 @@ int main() {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-[#D97706]/15 border border-[#D97706]/40 text-[#FCD34D] px-3 py-1 text-xs font-extrabold">
+          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-amber-50 dark:bg-[#D97706]/15 border border-amber-300 dark:border-[#D97706]/40 text-amber-800 dark:text-[#FCD34D] px-3 py-1 text-xs font-extrabold">
             <Sparkles className="w-3.5 h-3.5" />
             C++14 Themis Ready
           </span>
