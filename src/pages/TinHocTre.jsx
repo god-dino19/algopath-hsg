@@ -39,9 +39,9 @@ export default function TinHocTre({ progressMap = {}, onOpenLesson }) {
   const [selectedTrack, setSelectedTrack] = useState(() => {
     try {
       const saved = window.localStorage.getItem('algopath_tht_track');
-      return saved === 'B' || saved === 'C2' || saved === 'C1' ? saved : 'B';
+      return saved === 'C2' || saved === 'C1' ? saved : 'C2';
     } catch {
-      return 'B';
+      return 'C2';
     }
   });
 
@@ -85,14 +85,14 @@ export default function TinHocTre({ progressMap = {}, onOpenLesson }) {
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 border border-amber-300/35 px-3 py-1 text-xs font-bold text-amber-200">
               <Trophy className="w-3.5 h-3.5" />
-              <span>Cẩm nang &amp; Lộ trình Ôn thi Tin học trẻ Việt Nam</span>
+              <span>Cẩm nang &amp; Lộ trình Ôn thi THPT (Tin học trẻ &amp; HSG)</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Đấu trường Tin học trẻ{' '}
-              <span className="text-amber-300 font-mono">(Bảng B • C2 • C1)</span>
+              Đấu trường THPT{' '}
+              <span className="text-amber-300 font-mono">(Bảng C2 • C1 &amp; HSG)</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              Không gian ôn thi tách riêng cho kỳ thi Tin học trẻ các cấp: chọn đúng bảng thi của bạn,
+              Không gian ôn thi dành riêng cho học sinh THPT: chọn bảng thi mục tiêu (Không Chuyên C2 hoặc Chuyên/HSG C1),
               nắm trọn bộ 6 bài Mẹo &amp; Chiến thuật phòng thi rồi đi theo lộ trình 3 giai đoạn.
             </p>
           </div>
@@ -118,8 +118,8 @@ export default function TinHocTre({ progressMap = {}, onOpenLesson }) {
           </div>
         </div>
 
-        {/* Tab chọn 3 bảng thi */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {/* Tab chọn 2 bảng THPT */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {EXAM_TRACKS.map((track) => {
             const active = track.id === currentTrack.id;
             return (

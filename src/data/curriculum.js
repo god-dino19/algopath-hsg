@@ -35,37 +35,15 @@ export const STAGES = [
 
 export const EXAM_TRACKS = [
   {
-    id: 'B',
-    label: 'Bảng B (THCS)',
-    shortLabel: 'Bảng B',
-    badge: 'THCS',
-    language: 'C++, Python (ưu tiên C++)',
-    description: 'Lập trình cá nhân THCS: Nền tảng C++, Mảng/Xâu, Số học, Sort & Tìm kiếm nhị phân, Prefix Sum, QHĐ cơ bản.',
-    stages: [
-      {
-        title: 'Giai đoạn 1: Nền tảng ngôn ngữ & STL cơ bản',
-        ids: ['0-1', '0-2', '0-3', '0-4', '0-5', '0-6', '0-7', '0-8', '1-1', '1-2', '1-3', '1-4', '1-7'],
-      },
-      {
-        title: 'Giai đoạn 2: Chuyên đề trọng tâm Bảng B',
-        ids: ['1-5', '1-6', '1-8', '2-1', '2-2', '2-3', '2-5', '2-7', '2-8', '2-9'],
-      },
-      {
-        title: 'Giai đoạn 3: QHĐ cơ bản & Thực chiến Themis',
-        ids: ['3-2', '3-3', '3-14'],
-      },
-    ],
-  },
-  {
     id: 'C2',
     label: 'Bảng C2 (THPT Không Chuyên)',
     shortLabel: 'Bảng C2',
     badge: 'THPT Không Chuyên',
-    language: 'C++, Python (ưu tiên C++)',
-    description: 'Toàn bộ nền tảng Bảng B + Tham lam, Hai con trỏ, Chặt nhị phân đáp án, Đồ thị BFS/DFS, QHĐ trung bình.',
+    language: 'C++17 (ưu tiên số 1), Python',
+    description: 'Trọng tâm THPT Không Chuyên & HSG Trường/Cụm: Nền tảng C++, Tham lam, Hai con trỏ, Chặt nhị phân đáp án, Đồ thị BFS/DFS, QHĐ cơ bản.',
     stages: [
       {
-        title: 'Giai đoạn 1: Nền tảng & STL cốt lõi',
+        title: 'Giai đoạn 1: Nền tảng C++ & STL cốt lõi',
         ids: ['0-3', '0-4', '0-8', '1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8'],
       },
       {
@@ -73,18 +51,18 @@ export const EXAM_TRACKS = [
         ids: ['2-1', '2-2', '2-3', '2-4', '2-5', '2-6', '2-7', '2-8', '2-9', '2-10'],
       },
       {
-        title: 'Giai đoạn 3: Đồ thị cơ bản, QHĐ & Thực chiến',
+        title: 'Giai đoạn 3: Đồ thị cơ bản, QHĐ & Thực chiến Themis',
         ids: ['3-1', '3-2', '3-3', '3-4', '3-5', '3-8', '3-14'],
       },
     ],
   },
   {
     id: 'C1',
-    label: 'Bảng C1 (THPT Chuyên)',
+    label: 'Bảng C1 (THPT Chuyên & HSG Tỉnh)',
     shortLabel: 'Bảng C1',
-    badge: 'THPT Chuyên',
-    language: 'C++ (khuyên dùng số 1), Java, Python',
-    description: 'Chuyên sâu & Tối ưu: STL thành thạo, Đồ thị (Dijkstra, Tarjan, LCA), SegTree/BIT/DSU, DP nâng cao, Xâu KMP/Hash.',
+    badge: 'THPT Chuyên / HSG',
+    language: 'C++17 (bắt buộc tối ưu tốc độ)',
+    description: 'Chuyên sâu THPT Chuyên & HSG Tỉnh/Thành phố: STL thành thạo, Đồ thị (Dijkstra, Tarjan, LCA), SegTree/BIT/DSU, DP nâng cao, Xâu KMP/Hash.',
     stages: [
       {
         title: 'Giai đoạn 1: STL nâng cao & Kỹ thuật nền tốc độ cao',
@@ -853,13 +831,13 @@ export const THT_TIPS_LESSONS = [
   {
     "id": "5-1",
     "stage": "tht",
-    "stageName": "Cẩm nang Tin học trẻ & Mẹo thực chiến",
-    "title": "Chiến lược Đa bảng Tin học trẻ (Bảng B, C2, C1), Lộ trình 3 giai đoạn & C++ vs Python",
+    "stageName": "Cẩm nang THPT & Mẹo thực chiến",
+    "title": "Chiến lược ôn thi THPT (Bảng C2, C1 & HSG), Lộ trình 3 giai đoạn & C++ vs Python",
     "visualizerType": null,
     "difficulty": "Cơ bản",
     "estimatedTime": "30 phút",
     "syllabus": [
-      "1. Bản chất & Phân cấp Bảng B / C2 / C1",
+      "1. Phân cấp Bảng C2 / C1 & Mục tiêu HSG THPT",
       "2. Lộ trình 3 giai đoạn & Chọn ngôn ngữ",
       "3. Mẹo chọn bài & Quy tắc vàng phòng thi"
     ]

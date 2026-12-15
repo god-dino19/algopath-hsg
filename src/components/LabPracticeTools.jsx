@@ -31,7 +31,7 @@ const PATTERNS = [
     technique: 'Mảng cộng dồn (Prefix Sum 1D/2D)',
     complexity: 'O(N) chuẩn bị, O(1) mỗi truy vấn',
     trap: 'Dùng chỉ số 1-based để không sai biên L - 1; dùng long long cho mảng tổng.',
-    track: 'B, C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'diff',
@@ -39,7 +39,7 @@ const PATTERNS = [
     technique: 'Mảng hiệu (Difference Array)',
     complexity: 'O(1) mỗi cập nhật, O(N) khôi phục',
     trap: 'Nhớ kích thước mảng hiệu phải là N + 2 để cập nhật d[R + 1] -= X an toàn.',
-    track: 'B, C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'bit-segtree',
@@ -47,7 +47,7 @@ const PATTERNS = [
     technique: 'Fenwick Tree (BIT) hoặc Segment Tree (+ Lazy)',
     complexity: 'O(log N) mỗi thao tác',
     trap: 'BIT bắt buộc chỉ số >= 1 (lặp vô tận nếu idx = 0); SegTree khai báo size 4*N.',
-    track: 'C1',
+    track: 'C1 & HSG',
   },
   {
     id: 'two-pointers',
@@ -55,7 +55,7 @@ const PATTERNS = [
     technique: 'Hai con trỏ (Two Pointers) / Cửa sổ trượt',
     complexity: 'O(N)',
     trap: 'Nếu mảng có số âm, tính chất đơn điệu của tổng đoạn bị phá vỡ -> phải dùng Prefix Sum + Map.',
-    track: 'B, C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'bs-answer',
@@ -63,7 +63,7 @@ const PATTERNS = [
     technique: 'Chặt nhị phân theo đáp án (Binary Search on Answer)',
     complexity: 'O(N log(MaxVal))',
     trap: 'Luôn viết mid = lo + (hi - lo) / 2 tránh tràn số; kiểm tra cận hi đủ lớn (1e18).',
-    track: 'C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'dp',
@@ -71,7 +71,7 @@ const PATTERNS = [
     technique: 'Quy hoạch động (DP) + Mảng lăn tối ưu RAM',
     complexity: 'O(N · W) hoặc O(N^2)',
     trap: 'Duyệt ngược W -> w[i] trong Knapsack 0/1; chú ý chia dư % MOD ở mỗi phép cộng.',
-    track: 'B, C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'bfs-dij',
@@ -79,7 +79,7 @@ const PATTERNS = [
     technique: 'BFS (không trọng số) / 0-1 BFS (trọng số 0,1) / Dijkstra (trọng số >= 0)',
     complexity: 'O(V + E) hoặc O((V + E) log V)',
     trap: 'Dijkstra nhớ dòng `if (d > dist[u]) continue;` và dùng `long long` cho `dist`.',
-    track: 'C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'dsu',
@@ -87,7 +87,7 @@ const PATTERNS = [
     technique: 'DSU (Disjoint Set Union) + Kruskal',
     complexity: 'O(α(N)) ≈ O(1) mỗi thao tác',
     trap: 'Nhớ khởi tạo `parent[i] = i` và gộp theo kích thước (Union by Size) để không TLE.',
-    track: 'C1',
+    track: 'C1 & HSG',
   },
   {
     id: 'backtrack-bitmask',
@@ -95,7 +95,7 @@ const PATTERNS = [
     technique: 'Quay lui (Backtracking) hoặc Bitmask DP',
     complexity: 'O(2^N) hoặc O(N!)',
     trap: 'Với bitmask trên 32/64 bit, luôn viết `1LL << i` khi i >= 31.',
-    track: 'B, C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'mitm',
@@ -103,7 +103,7 @@ const PATTERNS = [
     technique: 'Chia đôi tập (Meet in the Middle)',
     complexity: 'O(2^(N/2) · log)',
     trap: '2^40 sẽ TLE, nhưng chia đôi mỗi nửa 20 phần tử chỉ có 10^6 trạng thái.',
-    track: 'C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'mono-stack',
@@ -111,7 +111,7 @@ const PATTERNS = [
     technique: 'Ngăn xếp đơn điệu (Monotonic Stack)',
     complexity: 'O(N)',
     trap: 'Mỗi phần tử chỉ push và pop tối đa 1 lần; nhớ kiểm tra `!st.empty()` trước khi `.top()`.',
-    track: 'C2, C1',
+    track: 'C2, C1 & HSG',
   },
   {
     id: 'coord-compress',
@@ -119,7 +119,7 @@ const PATTERNS = [
     technique: 'Nén tọa độ (sort + unique + lower_bound)',
     complexity: 'O(N log N)',
     trap: 'Nhớ dùng `unique` trước khi `lower_bound` để gán chỉ số 1..K gọn sạch.',
-    track: 'C2, C1',
+    track: 'C2, C1 & HSG',
   },
 ];
 
@@ -499,9 +499,9 @@ export function VirtualExamRoom() {
           <div className="flex flex-wrap gap-1.5">
             {[
               { label: '45p (Tự nghĩ)', mins: 45 },
-              { label: '120p (Bảng B)', mins: 120 },
+              { label: '120p (HSG Trường/Cụm)', mins: 120 },
               { label: '150p (Bảng C2)', mins: 150 },
-              { label: '180p (Bảng C1)', mins: 180 },
+              { label: '180p (Bảng C1 / HSG Tỉnh)', mins: 180 },
             ].map((p) => (
               <button
                 key={p.mins}
