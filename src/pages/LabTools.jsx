@@ -229,85 +229,94 @@ export function LabTools() {
     if (genArray) {
       const presetCode =
         arrPreset === 'inc'
-          ? 'sort(a.begin(), a.end()); // Preset: Mảng tăng dần'
+          ? 'sort(all(a)); // Preset: Mảng tăng dần'
           : arrPreset === 'dec'
           ? 'sort(a.rbegin(), a.rend()); // Preset: Mảng giảm dần'
           : arrPreset === 'equal'
-          ? `fill(a.begin(), a.end(), Rand(${minVal}, ${maxVal})); // Preset: Toàn số bằng nhau`
+          ? `fill(all(a), Rand(${minVal}, ${maxVal})); // Preset: Toàn số bằng nhau`
           : arrPreset === 'alt'
-          ? `for (int i = 0; i < (int)a.size(); ++i) a[i] = (i & 1 ? -1 : 1) * Rand(1, max(1LL, abs(${maxVal}))); // Preset: Xen kẽ âm dương`
+          ? `for (int i = 0; i < sz(a); ++i) a[i] = (i & 1 ? -1 : 1) * Rand(1, max(1LL, abs(${maxVal}LL))); // Preset: Xen kẽ âm dương`
           : '// Preset: Ngẫu nhiên phân phối đều';
       calls.push(`    // 1. Sinh mảng N phần tử trong [${minVal}, ${maxVal}]
     int n = Rand(1, ${nVal});
-    vector<long long> a = genArray(n, ${minVal}, ${maxVal});
+    vector<ll> a = genArray(n, ${minVal}, ${maxVal});
     ${presetCode}
-    inp << n << '\\n';
-    for (int i = 0; i < n; ++i) inp << a[i] << (i + 1 == n ? '\\n' : ' ');`);
+    cout << n << '\\n';
+    for (int i = 0; i < n; ++i) cout << a[i] << (i + 1 == n ? '\\n' : ' ');`);
     }
     if (genPerm) {
       calls.push(`    // 2. Sinh hoán vị ngẫu nhiên 1..N
     int nPerm = Rand(1, ${nVal});
     vector<int> perm = genPermutation(nPerm);
-    inp << nPerm << '\\n';
-    for (int i = 0; i < nPerm; ++i) inp << perm[i] << (i + 1 == nPerm ? '\\n' : ' ');`);
+    cout << nPerm << '\\n';
+    for (int i = 0; i < nPerm; ++i) cout << perm[i] << (i + 1 == nPerm ? '\\n' : ' ');`);
     }
     if (genTree) {
       calls.push(`    // 3. Sinh cây N đỉnh (type: 0=Ngẫu nhiên, 1=Đường thẳng sâu, 2=Hình sao)
     int nTree = Rand(2, ${Math.max(2, nVal)});
     vector<pair<int, int>> treeEdges = genTree(nTree, ${treeType});
-    inp << nTree << '\\n';
-    for (auto [u, v] : treeEdges) inp << u << ' ' << v << '\\n';`);
+    cout << nTree << '\\n';
+    for (auto [u, v] : treeEdges) cout << u << ' ' << v << '\\n';`);
     }
     if (genGraph) {
       calls.push(`    // 4. Sinh đồ thị vô hướng liên thông N đỉnh M cạnh
     int nG = Rand(2, ${Math.max(2, nVal)});
-    long long maxEdges = 1LL * nG * (nG - 1) / 2;
+    ll maxEdges = 1LL * nG * (nG - 1) / 2;
     int mG = Rand(nG - 1, (int)min(maxEdges, 2LL * nG));
     vector<pair<int, int>> graphEdges = genConnectedGraph(nG, mG);
-    inp << nG << ' ' << mG << '\\n';
-    for (auto [u, v] : graphEdges) inp << u << ' ' << v << '\\n';`);
+    cout << nG << ' ' << mG << '\\n';
+    for (auto [u, v] : graphEdges) cout << u << ' ' << v << '\\n';`);
     }
     if (genString) {
       const hiChar = strAlphabet === 'ab' ? "'b'" : "'z'";
       calls.push(`    // 5. Sinh xâu ký tự độ dài N trên bảng chữ cái ['a', ${hiChar}]
     int len = Rand(1, ${nVal});
     string s = genString(len, 'a', ${hiChar});
-    inp << s << '\\n';`);
+    cout << s << '\\n';`);
     }
     if (genQueries) {
       calls.push(`    // 6. Sinh Q truy vấn đoạn [L, R] thỏa mãn 1 <= L <= R <= N
     int nBound = ${genArray ? 'n' : nVal};
     int q = Rand(1, ${qVal});
     vector<pair<int, int>> queries = genQueries(q, nBound);
-    inp << q << '\\n';
-    for (auto [l, r] : queries) inp << l << ' ' << r << '\\n';`);
+    cout << q << '\\n';
+    for (auto [l, r] : queries) cout << l << ' ' << r << '\\n';`);
     }
     if (genMatrix) {
       calls.push(`    // 7. Sinh ma trận R x C
     int rows = Rand(1, ${Math.min(10, nVal)}), cols = Rand(1, ${Math.min(10, nVal)});
-    inp << rows << ' ' << cols << '\\n';
+    cout << rows << ' ' << cols << '\\n';
     for (int i = 1; i <= rows; ++i)
         for (int j = 1; j <= cols; ++j)
-            inp << Rand(${minVal}, ${maxVal}) << (j == cols ? '\\n' : ' ');`);
+            cout << Rand(${minVal}, ${maxVal}) << (j == cols ? '\\n' : ' ');`);
     }
     if (calls.length === 0) {
-      calls.push(`    inp << Rand(1, 100) << '\\n';`);
+      calls.push(`    cout << Rand(1, 100) << '\\n';`);
     }
 
     return `#include <bits/stdc++.h>
 using namespace std;
 
-// Bộ sinh số ngẫu nhiên 64-bit chuẩn thi đấu (không dùng % gây lệch phân phối)
+using ll = long long;
+using ull = unsigned long long;
+using ld = long double;
+
+#define all(x) (x).begin(), (x).end()
+#define sz(x) (int)(x).size()
+
+const string TASK = "${name}";
+
+// Bộ sinh số ngẫu nhiên 64-bit chuẩn thi đấu
 mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
 
-long long Rand(long long L, long long R) {
+ll Rand(ll L, ll R) {
     assert(L <= R);
-    return uniform_int_distribution<long long>(L, R)(rng);
+    return uniform_int_distribution<ll>(L, R)(rng);
 }
 
 // Sinh mảng N phần tử trong [L, R]
-vector<long long> genArray(int n, long long L, long long R) {
-    vector<long long> a(n);
+vector<ll> genArray(int n, ll L, ll R) {
+    vector<ll> a(n);
     for (int i = 0; i < n; ++i) a[i] = Rand(L, R);
     return a;
 }
@@ -315,8 +324,8 @@ vector<long long> genArray(int n, long long L, long long R) {
 // Sinh hoán vị ngẫu nhiên 1..N bằng iota + shuffle
 vector<int> genPermutation(int n) {
     vector<int> p(n);
-    iota(p.begin(), p.end(), 1);
-    shuffle(p.begin(), p.end(), rng);
+    iota(all(p), 1);
+    shuffle(all(p), rng);
     return p;
 }
 
@@ -338,7 +347,7 @@ vector<pair<int, int>> genTree(int n, int type = 0) {
         if (Rand(0, 1)) swap(u, v);
         edges.push_back({u, v});
     }
-    shuffle(edges.begin(), edges.end(), rng);
+    shuffle(all(edges), rng);
     return edges;
 }
 
@@ -350,7 +359,7 @@ vector<pair<int, int>> genConnectedGraph(int n, int m) {
         used.insert({min(u, v), max(u, v)});
         edges.push_back({u, v});
     }
-    while ((int)edges.size() < m) {
+    while (sz(edges) < m) {
         int u = Rand(1, n), v = Rand(1, n);
         if (u == v) continue;
         pair<int, int> e = {min(u, v), max(u, v)};
@@ -358,7 +367,7 @@ vector<pair<int, int>> genConnectedGraph(int n, int m) {
             edges.push_back(Rand(0, 1) ? make_pair(u, v) : make_pair(v, u));
         }
     }
-    shuffle(edges.begin(), edges.end(), rng);
+    shuffle(all(edges), rng);
     return edges;
 }
 
@@ -375,9 +384,12 @@ vector<pair<int, int>> genQueries(int q, int n) {
 }
 
 int main() {
-    ofstream inp("${name}.INP");
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    freopen((TASK + ".INP").c_str(), "w", stdout);
+
 ${calls.join('\n\n')}
-    inp.close();
     return 0;
 }`;
   }, [
@@ -401,7 +413,7 @@ ${calls.join('\n\n')}
   const checkerCode = useMemo(() => {
     const name = sanitizeIdent(checkerName, 'TEST');
     const tests = Math.max(1, Number(numTests) || 100);
-    const tl = Math.max(50, Number(timeLimitMs) || 1000);
+    const tlSec = (Math.max(50, Number(timeLimitMs) || 1000) / 1000).toFixed(2);
     const isWin = osType === 'windows';
 
     const genExec = isWin ? 'gen.exe' : './gen';
@@ -414,14 +426,18 @@ ${calls.join('\n\n')}
     return `#include <bits/stdc++.h>
 using namespace std;
 
-const string NAME = "${name}";
+// QUY ƯỚC STRESS TEST:
+// - sol.cpp   : const string TASK = "${name}"; -> đọc ${name}.INP, ghi ${name}.OUT
+// - brute.cpp : đọc ${name}.INP, ghi ${name}.ANS
+
+const string TASK = "${name}";
 const int NUM_TESTS = ${tests};
-const double TIME_LIMIT_MS = ${tl}.0;
+const double TIME_LIMIT = ${tlSec};
 
 bool compileFile(const string& src, const string& out) {
     string cmd = "g++ -O2 -std=c++17 " + src + " -o " + out;
     if (system(cmd.c_str()) != 0) {
-        cerr << "[COMPILE ERROR] Khong the bien dich " << src << "\\n";
+        cerr << "[COMPILE ERROR] Khong the bien dich " << src << '\\n';
         return false;
     }
     return true;
@@ -442,39 +458,39 @@ int main() {
             return 1;
         }
 
-        // 3. Chạy sol.cpp và đo thời gian thực tế bằng high_resolution_clock
+        // 3. Chạy sol và đo thời gian thực tế bằng chrono::high_resolution_clock
         auto tStart = chrono::high_resolution_clock::now();
-        int solExit = system("${solExec} < ${name}.INP > ${name}.OUT");
+        int solExit = system("${solExec}");
         auto tEnd = chrono::high_resolution_clock::now();
-        double elapsedMs = chrono::duration<double, milli>(tEnd - tStart).count();
+        double elapsedSec = chrono::duration<double>(tEnd - tStart).count();
 
         if (solExit != 0) {
             cout << "Test " << iTest << ": [RTE] (Exit code = " << solExit
-                 << ") - Giu nguyen ${name}.INP de debug!\\n";
+                 << ") - Giu nguyen " << TASK << ".INP de debug!\\n";
             return 0;
         }
-        if (elapsedMs > TIME_LIMIT_MS) {
-            cout << "Test " << iTest << ": [TLE] (" << fixed << setprecision(1)
-                 << elapsedMs << " ms > " << TIME_LIMIT_MS
-                 << " ms) - Giu nguyen ${name}.INP de debug!\\n";
+        if (elapsedSec > TIME_LIMIT) {
+            cout << "Test " << iTest << ": [TLE] (" << fixed << setprecision(3)
+                 << elapsedSec << " s > " << TIME_LIMIT
+                 << " s) - Giu nguyen " << TASK << ".INP de debug!\\n";
             return 0;
         }
 
-        // 4. Chạy brute.cpp tạo đáp án chuẩn ${name}.ANS
-        if (system("${bruteExec} < ${name}.INP > ${name}.ANS") != 0) {
+        // 4. Chạy brute tạo đáp án chuẩn ${name}.ANS
+        if (system("${bruteExec}") != 0) {
             cout << "Test " << iTest << ": [BRUTE RTE]\\n";
             return 1;
         }
 
         // 5. Đối chiếu ${name}.OUT và ${name}.ANS (bỏ qua khoảng trắng thừa)
         if (system("${diffCmd}") != 0) {
-            cout << "Test " << iTest << ": [WA] (" << fixed << setprecision(1)
-                 << elapsedMs << " ms) - Xem file ${name}.INP de debug!\\n";
+            cout << "Test " << iTest << ": [WA] (" << fixed << setprecision(3)
+                 << elapsedSec << " s) - Xem file " << TASK << ".INP de debug!\\n";
             return 0;
         }
 
-        cout << "Test " << iTest << ": [AC] (" << fixed << setprecision(1)
-             << elapsedMs << " ms)\\n";
+        cout << "Test " << iTest << ": [AC] (" << fixed << setprecision(3)
+             << elapsedSec << " s)\\n";
     }
 
     cout << "=> PASSED ALL " << NUM_TESTS << " TESTS!\\n";
@@ -483,13 +499,28 @@ int main() {
   }, [checkerName, numTests, timeLimitMs, osType]);
 
   const templateCode = useMemo(() => {
-    const cleanName = sanitizeIdent(tplName, '');
-    const lines = ['#include <bits/stdc++.h>', 'using namespace std;', ''];
+    const cleanName = sanitizeIdent(tplName, 'TENBAI');
+    const lines = [
+      '#include <bits/stdc++.h>',
+      'using namespace std;',
+      '',
+      'using ll = long long;',
+      'using ull = unsigned long long;',
+      'using ld = long double;',
+      '',
+      '#define all(x) (x).begin(), (x).end()',
+      '#define sz(x) (int)(x).size()',
+      '',
+    ];
 
     if (useConstants) {
-      lines.push('const long long MOD = 1e9 + 7;');
-      lines.push('const long long INF = 1e18;');
+      lines.push(`const string TASK = "${cleanName}";`);
       lines.push('const int MAXN = 2e5 + 5;');
+      lines.push('const ll MOD = 1e9 + 7;');
+      lines.push('const ll INF = 1e18;');
+      lines.push('');
+    } else {
+      lines.push(`const string TASK = "${cleanName}";`);
       lines.push('');
     }
 
@@ -502,39 +533,32 @@ int main() {
     }
 
     lines.push('void solve() {');
-    lines.push('    // TODO: Viết lời giải bài toán tại đây');
+    lines.push('    // Logic bài toán');
     lines.push('}');
     lines.push('');
     lines.push('int main() {');
 
     if (useFastIO) {
-      lines.push('    ios::sync_with_stdio(false);');
-      lines.push('    cin.tie(nullptr);');
-    }
-
-    if (cleanName) {
-      lines.push('');
-      lines.push(`    // Đọc/ghi tệp chuẩn phòng thi Themis`);
-      lines.push(`    if (fopen("${cleanName}.INP", "r")) {`);
-      lines.push(`        freopen("${cleanName}.INP", "r", stdin);`);
-      lines.push(`        freopen("${cleanName}.OUT", "w", stdout);`);
-      lines.push('    }');
+      lines.push('    ios_base::sync_with_stdio(false);');
+      lines.push('    cin.tie(NULL);');
     }
 
     lines.push('');
-    if (useMultiTest) {
-      lines.push('    int T = 1;');
-      lines.push('    cin >> T;');
-      lines.push('    while (T--) {');
-      lines.push('        solve();');
-      lines.push('    }');
-    } else {
-      lines.push('    solve();');
-    }
+    lines.push('    freopen((TASK + ".INP").c_str(), "r", stdin);');
+    lines.push('    freopen((TASK + ".OUT").c_str(), "w", stdout);');
 
+    lines.push('');
+    lines.push('    int t = 1;');
+    if (useMultiTest) {
+      lines.push('    cin >> t;');
+    } else {
+      lines.push('    // cin >> t;');
+    }
+    lines.push('    while (t--) {');
+    lines.push('        solve();');
+    lines.push('    }');
     lines.push('    return 0;');
     lines.push('}');
-
     return lines.join('\n');
   }, [tplName, useFastIO, useMultiTest, useConstants, selectedSnippets]);
 

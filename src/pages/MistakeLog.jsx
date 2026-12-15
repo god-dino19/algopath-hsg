@@ -62,6 +62,13 @@ function formatDate(dateStr) {
   }
 }
 
+function isDueToday(item, todayStr) {
+  const stage = Number(item.reviewStage || 0);
+  if (stage >= 4) return false;
+  if (!item.nextReviewDate) return true;
+  return item.nextReviewDate <= todayStr;
+}
+
 export default function MistakeLog({ mistakes = [], onAddMistake, onMarkReviewed, onDeleteMistake }) {
   const [problemName, setProblemName] = useState('');
   const [source, setSource] = useState('');
@@ -75,15 +82,8 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onMarkReviewed
     [mistakes]
   );
 
-  const isDueToday = (item) => {
-    const stage = Number(item.reviewStage || 0);
-    if (stage >= 4) return false;
-    if (!item.nextReviewDate) return true;
-    return item.nextReviewDate <= todayStr;
-  };
-
   const dueCount = useMemo(
-    () => safeMistakes.filter((item) => isDueToday(item)).length,
+    () => safeMistakes.filter((item) => isDueToday(item, todayStr)).length,
     [safeMistakes, todayStr]
   );
 
@@ -101,7 +101,7 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onMarkReviewed
 
   const filteredMistakes = useMemo(() => {
     if (selectedFilter === 'ALL') return safeMistakes;
-    if (selectedFilter === 'DUE') return safeMistakes.filter((item) => isDueToday(item));
+    if (selectedFilter === 'DUE') return safeMistakes.filter((item) => isDueToday(item, todayStr));
     return safeMistakes.filter((item) => getItemErrorType(item) === selectedFilter);
   }, [safeMistakes, selectedFilter, todayStr]);
 
@@ -387,7 +387,7 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onMarkReviewed
                         )}
                         <span
                           className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${
-                            isDueToday(item)
+                            isDueToday(item, todayStr)
                               ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-[#D97706]/40 dark:bg-[#D97706]/15 dark:text-[#FBBF24]'
                               : Number(item.reviewStage || 0) >= 4
                                 ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-300'
