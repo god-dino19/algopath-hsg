@@ -376,7 +376,7 @@ export default function LessonView({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white transition hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Quay lại Dashboard</span>
@@ -470,7 +470,7 @@ export default function LessonView({
               className={`inline-flex items-center gap-2 rounded-xl border-[1.5px] px-5 py-2.5 text-sm font-semibold transition ${
                 copiedPrompt
                   ? 'border-emerald-600 bg-emerald-600 text-white'
-                  : 'border-slate-900 bg-slate-900 text-slate-900 dark:text-white hover:bg-slate-800'
+                  : 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800'
               }`}
             >
               {copiedPrompt ? (
@@ -873,7 +873,7 @@ export default function LessonView({
                         onClick={() => setPracticeFilter(diff)}
                         className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                           practiceFilter === diff
-                            ? 'border-slate-900 bg-slate-900 text-slate-900 dark:text-white'
+                            ? 'border-slate-900 bg-slate-900 text-white'
                             : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:bg-[#0B1120]'
                         }`}
                       >

@@ -742,7 +742,7 @@ int main() {
                   onClick={() => setOsType('windows')}
                   className={`rounded-xl border px-3 py-2 text-xs font-extrabold transition cursor-pointer ${
                     osType === 'windows'
-                      ? 'bg-slate-900 text-slate-900 dark:text-white border-slate-900'
+                      ? 'bg-slate-900 text-white border-slate-900'
                       : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08] hover:bg-white dark:bg-[#131C2E]'
                   }`}
                 >
@@ -753,7 +753,7 @@ int main() {
                   onClick={() => setOsType('linux')}
                   className={`rounded-xl border px-3 py-2 text-xs font-extrabold transition cursor-pointer ${
                     osType === 'linux'
-                      ? 'bg-slate-900 text-slate-900 dark:text-white border-slate-900'
+                      ? 'bg-slate-900 text-white border-slate-900'
                       : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08] hover:bg-white dark:bg-[#131C2E]'
                   }`}
                 >
@@ -980,7 +980,7 @@ int main() {
                     stressTab === 'gen' ? genCode : checkerCode
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-white/[0.14] bg-slate-50 dark:bg-[#0B1120] hover:bg-slate-900 hover:text-slate-900 dark:text-white hover:border-slate-900 px-3 py-2 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-white/[0.14] bg-slate-50 dark:bg-[#0B1120] hover:bg-slate-900 hover:text-white hover:border-slate-900 px-3 py-2 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Tải {stressTab === 'gen' ? 'gen.cpp' : 'checker.cpp'}</span>

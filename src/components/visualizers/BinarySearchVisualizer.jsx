@@ -174,7 +174,7 @@ export function BinarySearchVisualizer() {
                 onClick={() => handleSelectTarget(item.value)}
                 className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition ${
                   active
-                    ? 'border-slate-300 dark:border-white/[0.14] bg-slate-800 text-slate-900 dark:text-white'
+                    ? 'border-slate-300 dark:border-white/[0.14] bg-slate-800 text-white'
                     : 'border-slate-300 dark:border-white/[0.14] bg-white dark:bg-[#131C2E] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-[#1B263B]'
                 }`}
               >

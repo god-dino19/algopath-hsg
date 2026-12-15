@@ -254,7 +254,7 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onMarkReviewed
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white transition hover:bg-slate-800 active:scale-[0.99]"
+              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 active:scale-[0.99] cursor-pointer"
             >
               <PlusCircle className="h-4 w-4" />
               <span>Lưu vào Sổ tay</span>
@@ -277,7 +277,7 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onMarkReviewed
               onClick={() => setSelectedFilter('ALL')}
               className={`inline-flex items-center gap-1.5 rounded-xl border-[1.5px] px-3 py-1.5 text-xs font-semibold transition ${
                 selectedFilter === 'ALL'
-                  ? 'border-slate-900 bg-slate-900 text-slate-900 dark:text-white'
+                  ? 'border-slate-900 bg-slate-900 text-white'
                   : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:border-white/[0.14] hover:bg-slate-50 dark:bg-[#0B1120]'
               }`}
             >

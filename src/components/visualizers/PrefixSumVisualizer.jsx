@@ -187,8 +187,8 @@ export function PrefixSumVisualizer() {
             onClick={() => handleSwitchTab('build')}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
               isBuildTab
-                ? 'bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:bg-[#1B263B] hover:text-slate-900 dark:text-white'
+                ? 'bg-slate-800 text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1B263B] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Xây mảng P
@@ -198,8 +198,8 @@ export function PrefixSumVisualizer() {
             onClick={() => handleSwitchTab('query')}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
               !isBuildTab
-                ? 'bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:bg-[#1B263B] hover:text-slate-900 dark:text-white'
+                ? 'bg-slate-800 text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1B263B] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Truy vấn đoạn [L, R]
@@ -265,7 +265,7 @@ export function PrefixSumVisualizer() {
                     onClick={() => handlePreset(preset.l, preset.r)}
                     className={`rounded-lg border px-2 py-1 font-mono text-xs font-semibold transition ${
                       isSelected
-                        ? 'border-slate-300 dark:border-white/[0.14] bg-slate-800 text-slate-900 dark:text-white'
+                        ? 'border-slate-300 dark:border-white/[0.14] bg-slate-800 text-white'
                         : 'border-slate-300 dark:border-white/[0.14] bg-white dark:bg-[#131C2E] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:bg-[#1B263B]'
                     }`}
                   >

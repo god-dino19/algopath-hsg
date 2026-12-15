@@ -295,7 +295,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
               {/* Tiêu đề nhóm Chặng */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-slate-900 dark:text-white">
+                  <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-white">
                     CHẶNG {stage.id}
                   </span>
                   <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
