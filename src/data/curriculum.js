@@ -30,69 +30,92 @@ export const STAGES = [
     "id": 4,
     "name": "Chặng 4: Cấp Quốc gia (VOI)",
     "count": 12
-  },
-  {
-    "id": 5,
-    "name": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
-    "count": 6
   }
 ];
 
 export const EXAM_TRACKS = [
   {
-    id: 'all',
-    label: 'Tất cả (HSG & THT)',
-    shortLabel: 'Tất cả',
-    badge: 'Full 58 bài',
-    description: 'Toàn bộ lộ trình từ Số 0 đến VOI và kho Mẹo thực chiến.',
-  },
-  {
     id: 'B',
-    label: 'THT Bảng B (THCS)',
+    label: 'Bảng B (THCS)',
     shortLabel: 'Bảng B',
     badge: 'THCS',
-    description: 'Nền tảng C++, Mảng/Xâu, Số học, Sort/Binary Search, Prefix Sum, QHĐ cơ bản & Mẹo phòng thi.',
+    language: 'C++, Python (ưu tiên C++)',
+    description: 'Lập trình cá nhân THCS: Nền tảng C++, Mảng/Xâu, Số học, Sort & Tìm kiếm nhị phân, Prefix Sum, QHĐ cơ bản.',
+    stages: [
+      {
+        title: 'Giai đoạn 1: Nền tảng ngôn ngữ & STL cơ bản',
+        ids: ['0-1', '0-2', '0-3', '0-4', '0-5', '0-6', '0-7', '0-8', '1-1', '1-2', '1-3', '1-4', '1-7'],
+      },
+      {
+        title: 'Giai đoạn 2: Chuyên đề trọng tâm Bảng B',
+        ids: ['1-5', '1-6', '1-8', '2-1', '2-2', '2-3', '2-5', '2-7', '2-8', '2-9'],
+      },
+      {
+        title: 'Giai đoạn 3: QHĐ cơ bản & Thực chiến Themis',
+        ids: ['3-2', '3-3', '3-14'],
+      },
+    ],
   },
   {
     id: 'C2',
-    label: 'THT Bảng C2 (THPT Không Chuyên)',
+    label: 'Bảng C2 (THPT Không Chuyên)',
     shortLabel: 'Bảng C2',
-    badge: 'THPT KC',
-    description: 'Toàn bộ Bảng B + Tham lam, Hai con trỏ, BS theo đáp án, Đồ thị BFS/DFS, QHĐ trung bình & Mẹo.',
+    badge: 'THPT Không Chuyên',
+    language: 'C++, Python (ưu tiên C++)',
+    description: 'Toàn bộ nền tảng Bảng B + Tham lam, Hai con trỏ, Chặt nhị phân đáp án, Đồ thị BFS/DFS, QHĐ trung bình.',
+    stages: [
+      {
+        title: 'Giai đoạn 1: Nền tảng & STL cốt lõi',
+        ids: ['0-3', '0-4', '0-8', '1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8'],
+      },
+      {
+        title: 'Giai đoạn 2: Tham lam, Hai con trỏ, Chặt nhị phân & Chia để trị',
+        ids: ['2-1', '2-2', '2-3', '2-4', '2-5', '2-6', '2-7', '2-8', '2-9', '2-10'],
+      },
+      {
+        title: 'Giai đoạn 3: Đồ thị cơ bản, QHĐ & Thực chiến',
+        ids: ['3-1', '3-2', '3-3', '3-4', '3-5', '3-8', '3-14'],
+      },
+    ],
   },
   {
     id: 'C1',
-    label: 'THT Bảng C1 (THPT Chuyên)',
+    label: 'Bảng C1 (THPT Chuyên)',
     shortLabel: 'Bảng C1',
     badge: 'THPT Chuyên',
-    description: 'STL nâng cao, Đồ thị Dijkstra/Tarjan/LCA, SegTree/BIT/DSU, DP nâng cao, Xâu KMP/Hash & Mẹo.',
+    language: 'C++ (khuyên dùng số 1), Java, Python',
+    description: 'Chuyên sâu & Tối ưu: STL thành thạo, Đồ thị (Dijkstra, Tarjan, LCA), SegTree/BIT/DSU, DP nâng cao, Xâu KMP/Hash.',
+    stages: [
+      {
+        title: 'Giai đoạn 1: STL nâng cao & Kỹ thuật nền tốc độ cao',
+        ids: ['1-6', '2-1', '2-2', '2-3', '2-4', '2-5', '2-6', '2-7', '2-8', '2-9', '2-10'],
+      },
+      {
+        title: 'Giai đoạn 2: Đồ thị, Số học Modulo & Cấu trúc dữ liệu',
+        ids: ['3-1', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '3-8', '3-9', '3-10', '3-11', '3-12', '3-13', '3-14'],
+      },
+      {
+        title: 'Giai đoạn 3: Cây, DP nâng cao, Tarjan, Xâu & Tổ hợp C1',
+        ids: ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-8', '4-10'],
+      },
+    ],
   },
 ];
 
-const TRACK_B_IDS = new Set([
-  '0-1', '0-2', '0-3', '0-4', '0-5', '0-6', '0-7', '0-8',
-  '1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8',
-  '2-1', '2-2', '2-3', '2-5', '2-7', '2-8', '2-9',
-  '3-2', '3-3', '3-14',
-  '5-1', '5-2', '5-3', '5-4', '5-5', '5-6',
-]);
-
-const TRACK_C2_IDS = new Set([
-  ...TRACK_B_IDS,
-  '2-4', '2-6', '2-10',
-  '3-1', '3-4', '3-5', '3-8',
-]);
-
-export function isLessonInTrack(lessonId, trackId) {
-  if (!trackId || trackId === 'all') return true;
-  if (trackId === 'B') return TRACK_B_IDS.has(lessonId);
-  if (trackId === 'C2') return TRACK_C2_IDS.has(lessonId);
-  if (trackId === 'C1') {
-    const [stage] = String(lessonId).split('-').map(Number);
-    if (stage <= 3 || stage === 5) return true;
-    return ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-8', '4-10'].includes(lessonId);
+export function getTrackLessonIds(trackId) {
+  const track = EXAM_TRACKS.find((t) => t.id === trackId);
+  if (!track) return [];
+  const seen = new Set();
+  const ids = [];
+  for (const st of track.stages) {
+    for (const id of st.ids) {
+      if (!seen.has(id)) {
+        seen.add(id);
+        ids.push(id);
+      }
+    }
   }
-  return true;
+  return ids;
 }
 
 export const CURRICULUM = [
@@ -823,11 +846,14 @@ export const CURRICULUM = [
       "2. Cú pháp / Cơ chế hoạt động",
       "3. Quy tắc vàng & Bẫy phòng thi Themis"
     ]
-  },
+  }
+];
+
+export const THT_TIPS_LESSONS = [
   {
     "id": "5-1",
-    "stage": 5,
-    "stageName": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+    "stage": "tht",
+    "stageName": "Cẩm nang Tin học trẻ & Mẹo thực chiến",
     "title": "Chiến lược Đa bảng Tin học trẻ (Bảng B, C2, C1), Lộ trình 3 giai đoạn & C++ vs Python",
     "visualizerType": null,
     "difficulty": "Cơ bản",
@@ -840,8 +866,8 @@ export const CURRICULUM = [
   },
   {
     "id": "5-2",
-    "stage": 5,
-    "stageName": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+    "stage": "tht",
+    "stageName": "Cẩm nang Tin học trẻ & Mẹo thực chiến",
     "title": "Tư duy Top-Down 4 bước, Quy đổi N → Độ phức tạp & Mẹo ước lượng RAM (Mảng lăn)",
     "visualizerType": null,
     "difficulty": "Cơ bản",
@@ -854,8 +880,8 @@ export const CURRICULUM = [
   },
   {
     "id": "5-3",
-    "stage": 5,
-    "stageName": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+    "stage": "tht",
+    "stageName": "Cẩm nang Tin học trẻ & Mẹo thực chiến",
     "title": "Bí kíp Nhận dạng mẫu bài toán (Pattern Recognition) & 15 Dấu hiệu đề thi kinh điển",
     "visualizerType": null,
     "difficulty": "Trung bình",
@@ -868,8 +894,8 @@ export const CURRICULUM = [
   },
   {
     "id": "5-4",
-    "stage": 5,
-    "stageName": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+    "stage": "tht",
+    "stageName": "Cẩm nang Tin học trẻ & Mẹo thực chiến",
     "title": "Nghệ thuật cày Subtask, Quy tắc 45 phút & Checklist 5 mốc phòng thi không mất điểm oan",
     "visualizerType": null,
     "difficulty": "Trung bình",
@@ -882,8 +908,8 @@ export const CURRICULUM = [
   },
   {
     "id": "5-5",
-    "stage": 5,
-    "stageName": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+    "stage": "tht",
+    "stageName": "Cẩm nang Tin học trẻ & Mẹo thực chiến",
     "title": "Kho 20+ Mẹo & Bẫy C++ thi đấu: Tràn số, OBOE, Modulo âm, Fast I/O, Sai số & Stack Overflow",
     "visualizerType": null,
     "difficulty": "Trung bình",
@@ -896,8 +922,8 @@ export const CURRICULUM = [
   },
   {
     "id": "5-6",
-    "stage": 5,
-    "stageName": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+    "stage": "tht",
+    "stageName": "Cẩm nang Tin học trẻ & Mẹo thực chiến",
     "title": "Phương pháp tự học đỉnh cao: Active Recall, Spaced Repetition (1-3-7-14), Rubber Duck & Stress Test",
     "visualizerType": null,
     "difficulty": "Trung bình",
@@ -909,3 +935,5 @@ export const CURRICULUM = [
     ]
   }
 ];
+
+export const ALL_LESSONS = [...CURRICULUM, ...THT_TIPS_LESSONS];

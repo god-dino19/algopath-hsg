@@ -8,7 +8,7 @@ import {
   Layers,
   Clock,
 } from 'lucide-react';
-import { STAGES, CURRICULUM, EXAM_TRACKS, isLessonInTrack, compareLessonId } from '../data/curriculum';
+import { STAGES, CURRICULUM, compareLessonId } from '../data/curriculum';
 import { getLocalDateString } from '../hooks/useProgress';
 
 const STAGE_LEVEL_LABELS = {
@@ -17,7 +17,6 @@ const STAGE_LEVEL_LABELS = {
   2: { badge: 'HSG Cấp Cụm', short: 'Cấp Cụm' },
   3: { badge: 'HSG Cấp Thành phố', short: 'Cấp Thành phố' },
   4: { badge: 'Đội tuyển VOI', short: 'Cấp Quốc gia (VOI)' },
-  5: { badge: 'Mẹo & Chiến thuật', short: 'Mẹo Thực Chiến' },
 };
 
 const DIFFICULTY_TOOLTIP_STYLES = {
@@ -55,33 +54,23 @@ export function Dashboard({
   todayCount = 0,
   dailyGoal = 2,
   lastLessonId = null,
-  examTrack = 'all',
-  onChangeExamTrack,
   onOpenLesson,
 }) {
-  const trackLessons = useMemo(
-    () => CURRICULUM.filter((item) => isLessonInTrack(item.id, examTrack)),
-    [examTrack]
-  );
-  const totalLessons = trackLessons.length;
-  const activeTrackMeta = useMemo(
-    () => EXAM_TRACKS.find((t) => t.id === examTrack) || EXAM_TRACKS[0],
-    [examTrack]
-  );
+  const totalLessons = CURRICULUM.length;
 
   const resumeLesson = useMemo(() => {
     if (lastLessonId) {
-      const found = trackLessons.find((item) => item.id === lastLessonId) || CURRICULUM.find((item) => item.id === lastLessonId);
+      const found = CURRICULUM.find((item) => item.id === lastLessonId);
       if (found) return found;
     }
-    return trackLessons[0] || CURRICULUM[0];
-  }, [lastLessonId, trackLessons]);
+    return CURRICULUM[0];
+  }, [lastLessonId]);
 
   const stats = useMemo(() => {
     const stageStats = STAGES.map((stage) => {
-      const lessons = trackLessons
-        .filter((item) => item.stage === stage.id)
-        .sort((a, b) => compareLessonId(a.id, b.id));
+      const lessons = CURRICULUM.filter((item) => item.stage === stage.id).sort((a, b) =>
+        compareLessonId(a.id, b.id)
+      );
       let stageCompleted = 0;
       let stageInProgress = 0;
 
@@ -149,9 +138,9 @@ export function Dashboard({
       inProgressCount,
       completionPercent,
       dominantStageId,
-      stageStats: stageStats.filter((s) => s.lessons.length > 0),
+      stageStats,
     };
-  }, [progressMap, totalLessons, trackLessons]);
+  }, [progressMap, totalLessons]);
 
   const recent7Days = useMemo(() => getRecent7Days(studyDates), [studyDates]);
 
@@ -163,39 +152,6 @@ export function Dashboard({
 
   return (
     <div className="space-y-6 pb-10">
-      {/* Thanh chọn Mục tiêu Bảng thi (Đa bảng THT B, C2, C1 & HSG) */}
-      {onChangeExamTrack && (
-        <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Mục tiêu bảng thi
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
-              {activeTrackMeta.description}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-[#1B263B] p-1 rounded-xl border border-slate-200 dark:border-white/[0.08] shrink-0">
-            {EXAM_TRACKS.map((track) => {
-              const active = examTrack === track.id;
-              return (
-                <button
-                  key={track.id}
-                  type="button"
-                  onClick={() => onChangeExamTrack(track.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#2563EB] text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-[#131C2E]'
-                  }`}
-                >
-                  {track.shortLabel}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
       {/* HÀNG 1: Banner chào mừng (2 phần) + Mục tiêu & Streak (1 phần) */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5 items-stretch">
         {/* Cột trái: Banner Cobalt-Indigo hiện đại */}

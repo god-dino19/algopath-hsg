@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { CURRICULUM } from '../data/curriculum';
+import { ALL_LESSONS } from '../data/curriculum';
 
 const STORAGE_KEY = 'algopath_hsg_v1';
 const VALID_STATUSES = new Set(['not_started', 'in_progress', 'completed']);
-const VALID_LESSON_IDS = new Set(CURRICULUM.map((item) => item.id));
+const VALID_LESSON_IDS = new Set(ALL_LESSONS.map((item) => item.id));
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 export function getLocalDateString(date = new Date()) {

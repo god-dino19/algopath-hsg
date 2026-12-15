@@ -26,7 +26,7 @@ import {
   Target,
   X,
 } from 'lucide-react';
-import { CURRICULUM, STAGES, compareLessonId } from '../data/curriculum';
+import { ALL_LESSONS, CURRICULUM, THT_TIPS_LESSONS, STAGES, compareLessonId } from '../data/curriculum';
 import CodeBlock from '../components/CodeBlock';
 import MathMarkdown from '../components/MathMarkdown';
 import MermaidDiagram from '../components/MermaidDiagram';
@@ -193,9 +193,14 @@ export default function LessonView({
   const lesson = loading ? null : loadState.lesson;
   const notFound = loading ? false : loadState.notFound;
 
+  const isThtTip = useMemo(
+    () => THT_TIPS_LESSONS.some((item) => item.id === lessonId),
+    [lessonId]
+  );
+
   const orderedCurriculum = useMemo(
-    () => [...CURRICULUM].sort((a, b) => compareLessonId(a.id, b.id)),
-    []
+    () => [...(isThtTip ? THT_TIPS_LESSONS : CURRICULUM)].sort((a, b) => compareLessonId(a.id, b.id)),
+    [isThtTip]
   );
 
   const currentLessonIndex = useMemo(
@@ -211,7 +216,7 @@ export default function LessonView({
       : null;
 
   const curriculumMeta = useMemo(
-    () => CURRICULUM.find((item) => item.id === lessonId) || null,
+    () => ALL_LESSONS.find((item) => item.id === lessonId) || null,
     [lessonId]
   );
 

@@ -10,11 +10,13 @@ import {
   CheckCircle2,
   Sun,
   Moon,
+  Trophy,
 } from 'lucide-react';
 import { useProgress } from './hooks/useProgress';
 import { CURRICULUM } from './data/curriculum';
 import Dashboard from './pages/Dashboard';
 import Roadmap from './pages/Roadmap';
+import TinHocTre from './pages/TinHocTre';
 import MistakeLog from './pages/MistakeLog';
 import LabTools from './pages/LabTools';
 import Settings from './pages/Settings';
@@ -23,6 +25,7 @@ import LessonView from './pages/LessonView';
 const NAV_TABS = [
   { id: 'dashboard', label: 'Tổng quan', Icon: LayoutDashboard },
   { id: 'roadmap', label: 'Lộ trình', Icon: Map },
+  { id: 'tht', label: 'Tin học trẻ', Icon: Trophy },
   { id: 'mistakes', label: 'Sổ tay lỗi sai', Icon: BookMarked },
   { id: 'lab', label: 'Phòng Lab', Icon: FlaskConical },
   { id: 'settings', label: 'Cài đặt', Icon: SettingsIcon },
@@ -54,22 +57,6 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState('dashboard');
   const [activeLessonId, setActiveLessonId] = useState(null);
-  const [examTrack, setExamTrack] = useState(() => {
-    try {
-      const saved = window.localStorage.getItem('algopath_exam_track');
-      return saved === 'B' || saved === 'C2' || saved === 'C1' ? saved : 'all';
-    } catch {
-      return 'all';
-    }
-  });
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem('algopath_exam_track', examTrack);
-    } catch {
-      // ignore
-    }
-  }, [examTrack]);
   const [theme, setTheme] = useState(() => {
     try {
       const saved = window.localStorage.getItem('algopath_theme');
@@ -319,16 +306,17 @@ export default function App() {
             todayCount={todayCount}
             dailyGoal={dailyGoal}
             lastLessonId={lastLessonId}
-            examTrack={examTrack}
-            onChangeExamTrack={setExamTrack}
             onOpenLesson={handleOpenLesson}
           />
         ) : activeTab === 'roadmap' ? (
           <Roadmap
             progressMap={progressMap}
             notesMap={notesMap}
-            examTrack={examTrack}
-            onChangeExamTrack={setExamTrack}
+            onOpenLesson={handleOpenLesson}
+          />
+        ) : activeTab === 'tht' ? (
+          <TinHocTre
+            progressMap={progressMap}
             onOpenLesson={handleOpenLesson}
           />
         ) : activeTab === 'mistakes' ? (
