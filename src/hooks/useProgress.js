@@ -340,11 +340,39 @@ export function useProgress() {
             : typeof item.note === 'string'
               ? item.note.trim()
               : '',
+      source: typeof item.source === 'string' ? item.source.trim() : '',
+      reviewStage: Number.isFinite(Number(item.reviewStage)) ? Number(item.reviewStage) : 0,
+      nextReviewDate:
+        typeof item.nextReviewDate === 'string' && DATE_REGEX.test(item.nextReviewDate)
+          ? item.nextReviewDate
+          : shiftDateString(getLocalDateString(), 1),
     };
 
     setState((prev) => ({
       ...prev,
       mistakes: [newMistake, ...prev.mistakes],
+    }));
+  }, []);
+
+  const markMistakeReviewed = useCallback((id) => {
+    const targetId = String(id);
+    const REVIEW_INTERVALS = [1, 3, 7, 14];
+    const today = getLocalDateString();
+    setState((prev) => ({
+      ...prev,
+      mistakes: prev.mistakes.map((m) => {
+        if (String(m.id) !== targetId) return m;
+        const currentStage = Number.isFinite(Number(m.reviewStage)) ? Number(m.reviewStage) : 0;
+        const nextStage = Math.min(REVIEW_INTERVALS.length, currentStage + 1);
+        const daysToAdd = REVIEW_INTERVALS[Math.min(nextStage, REVIEW_INTERVALS.length - 1)];
+        return {
+          ...m,
+          reviewStage: nextStage,
+          lastReviewedDate: today,
+          nextReviewDate:
+            nextStage >= REVIEW_INTERVALS.length ? '' : shiftDateString(today, daysToAdd),
+        };
+      }),
     }));
   }, []);
 
@@ -468,6 +496,7 @@ export function useProgress() {
     saveNote,
     saveQuizAnswers,
     addMistake,
+    markMistakeReviewed,
     deleteMistake,
     setLastLessonId,
     setDailyGoal,

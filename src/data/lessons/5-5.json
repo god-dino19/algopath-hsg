@@ -1,0 +1,81 @@
+{
+  "id": "5-5",
+  "title": "Kho 20+ Mẹo & Bẫy C++ thi đấu: Tràn số, OBOE, Modulo âm, Fast I/O, Sai số & Stack Overflow",
+  "stage": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+  "visualizerType": null,
+  "analogy": "Trong lập trình thi đấu, 70% lần mất điểm không phải do bạn không biết thuật toán, mà do những 'cái bẫy tàng hình' dài đúng 1 dòng code: tràn số int, chia dư số âm, quên xóa mảng giữa các test, hay dùng endl gây TLE.",
+  "theory": "### Nhóm 1: Bẫy Số học & Tràn số (WA ngớ ngẩn)\n1. **Tràn số cục bộ khi nhân 2 biến `int`:** Viết `long long s = a * b;` với `a, b` là `int` vẫn bị tràn trước khi gán! → **Mẹo:** Luôn viết `1LL * a * b` hoặc khai báo `using ll = long long;` ngay từ đầu.\n2. **Chia dư số âm trong C++:** Trong C++, `(-7) % 5` cho kết quả `-2` (âm!), khác với toán học là `3`. → **Mẹo:** Luôn dùng `((x % MOD) + MOD) % MOD`.\n3. **Hàm `pow(a, b)` trả về `double`:** Dùng `pow(10, 18)` hoặc `pow(2, 50)` bị sai số dấu phẩy động! → **Mẹo:** Tự viết hàm lũy thừa nguyên (Binary Exponentiation) hoặc dùng `1LL << k` với lũy thừa của 2.\n4. **Sai số số thực (`double`):** So sánh `a == b` với `double` rất hay sai vì `0.1 + 0.2 != 0.3`. → **Mẹo:** Dùng `const double EPS = 1e-9; if (abs(a - b) < EPS)` và hạn chế dùng số thực nếu có thể quy về số nguyên (nhân chéo phân số `a*d < c*b`).\n5. **Tràn số khi tính trung bình cộng `(l + r) / 2`:** → **Mẹo:** Viết `l + (r - l) / 2`.\n\n### Nhóm 2: Bẫy Chỉ số, Mảng & Bộ nhớ (RTE / WA)\n6. **Sai chỉ số mảng (OBOE - Off By One Error):** Truy cập `a[n]` khi mảng chỉ cấp `n` phần tử (0..n-1). → **Mẹo:** Luôn khai báo dư `+ 5` hoặc `+ 10` (`const int MAXN = 1e5 + 5;`).\n7. **Bẫy `v.size() - 1` (Unsigned Underflow):** `v.size()` trả về `size_t` (số không dấu). Nếu `v` rỗng, `v.size() - 1` thành **$1.8 \\times 10^{19}$** làm vòng lặp chạy vô tận! → **Mẹo:** Ép kiểu `(int)v.size() - 1` hoặc kiểm tra `if (!v.empty())`.\n8. **Khai báo mảng lớn trong `main()` → Stack Overflow (RTE):** Stack mặc định chỉ 1–8 MB. → **Mẹo:** Đưa mảng lớn ra **toàn cục** (bên ngoài `main()`), vừa rộng hàng trăm MB vừa tự khởi tạo bằng `0`.\n9. **Bẫy `memset`:** `memset(dp, 1, sizeof(dp))` KHÔNG gán mảng `int` thành `1` (nó gán từng byte là `0x01`, tạo thành `16843009`)! → **Mẹo:** `memset` chỉ an toàn với `0`, `-1`, hoặc `0x3f` (tạo vô cực `~1.06e9` cho `int`); còn lại dùng `fill(a, a + n + 1, val)`.\n10. **Quên reset mảng/biến khi có nhiều test (`while (t--)`):** → **Mẹo:** Chỉ xóa đúng phần tử `1..n` đã dùng (`fill(a, a + n + 1, 0)`) chứ đừng `memset` cả mảng `10^6` trong mỗi test (sẽ bị TLE!).\n11. **Đệ quy DFS sâu ($N = 10^5$) tràn Stack trên Windows/Themis:** → **Mẹo:** Cài DFS khử đệ quy bằng `stack` nếu $N$ lớn và cây có thể suy biến thành đường thẳng.\n\n### Nhóm 3: Bẫy Tốc độ & Nhập xuất (TLE)\n12. **Quên Fast I/O:** Luôn thêm `ios::sync_with_stdio(false); cin.tie(nullptr);` ở đầu `main()`. Lưu ý: đã tắt `sync_with_stdio` thì **không trộn lẫn `scanf/printf` với `cin/cout`**.\n13. **Dùng `endl` trong vòng lặp:** `endl` ép flush bộ đệm mỗi lần in, làm chậm gấp 10 lần! → **Mẹo:** Luôn dùng `'\\n'`.\n14. **Dùng `getline` ngay sau `cin >> n`:** Bị trôi dòng do còn sót ký tự xuống dòng `'\\n'`. → **Mẹo:** Thêm `cin.ignore();` (hoặc `getline(cin >> ws, s);`).\n15. **Bẫy `unordered_map` bị hack TLE:** `unordered_map` có thể thoái hóa thành $O(N^2)$ trên test đặc biệt. → **Mẹo:** Dùng `map` hoặc `sort` + Nén tọa độ (hoặc custom hash `splitmix64`).\n16. **Truyền `vector` / `string` vào hàm không có `&`:** Mỗi lần gọi hàm sao chép toàn bộ mảng tốn $O(N)$ → TLE! → **Mẹo:** Luôn truyền tham chiếu `const vector<int>& a`.\n17. **Xóa phần tử đầu `vector` bằng `v.erase(v.begin())`:** Tốn $O(N)$ mỗi lần. → **Mẹo:** Dùng `deque` hoặc chỉ số đầu `head++`.",
+  "mermaidCode": "mindmap\n  root((Kho Bẫy & Mẹo C++))\n    Số học\n      1LL * a * b chống tràn int\n      ((x % M) + M) % M\n      Tránh pow() dùng lũy thừa nguyên\n      EPS = 1e-9 cho số thực\n    Bộ nhớ & Chỉ số\n      Mảng lớn để toàn cục\n      Khai báo MAXN dư + 5\n      (int)v.size() - 1\n      Reset đúng 1..n khi nhiều test\n    Tốc độ & I/O\n      Fast I/O + dùng '\\n' thay endl\n      getline(cin >> ws, s)\n      Truyền tham chiếu & vào hàm",
+  "codeExample": {
+    "code": "// Snippet 'Áo giáp' tổng hợp các mẹo chống bẫy C++ phòng thi\n#include <bits/stdc++.h>\nusing namespace std;\nusing ll = long long;\n\nconst ll MOD = 1e9 + 7;\nconst int MAXN = 1e5 + 5;\n\n// 1. Mẹo truyền tham chiếu const & để không copy vector tốn O(N)\nll sumMod(const vector<ll>& a) {\n    ll s = 0;\n    for (ll x : a) {\n        // 2. Mẹo chia dư an toàn kể cả khi x âm\n        s = (s + ((x % MOD) + MOD) % MOD) % MOD;\n    }\n    return s;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // 3. Mẹo getline sau cin >> n mà không bao giờ bị trôi dòng:\n    int n;\n    string line;\n    if (cin >> n) {\n        getline(cin >> ws, line); // ws tự động nuốt hết khoảng trắng và '\\n' thừa!\n    }\n\n    // 4. Mẹo tránh unsigned underflow với vector rỗng:\n    vector<int> v;\n    for (int i = 0; i < (int)v.size() - 1; i++) {\n        // An toàn tuyệt đối vì (int)0 - 1 = -1\n    }\n\n    cout << line << '\\n'; // 5. Luôn dùng '\\n' thay cho endl\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Modulo âm",
+        "variables": "((x % MOD) + MOD) % MOD",
+        "note": "Biến mọi số âm sau phép % thành số dương chuẩn trong [0, MOD - 1]."
+      },
+      {
+        "step": "getline(cin >> ws, line)",
+        "variables": "std::ws",
+        "note": "Tốt hơn cin.ignore() vì dù cuối dòng có dấu cách thừa + \\r\\n trên Windows vẫn xử lý sạch."
+      },
+      {
+        "step": "(int)v.size() - 1",
+        "variables": "Ép kiểu int",
+        "note": "Chặn đứng lỗi vòng lặp chạy 1.8*10^19 lần khi vector rỗng."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Code dính 4 bẫy cùng lúc:\nint s = a * b;              // Bẫy 1: Tràn int\nint r = x % MOD;            // Bẫy 2: Âm nếu x < 0\nfor (int i=0; i<v.size()-1; i++) // Bẫy 3: Underflow nếu v rỗng\n    cout << i << endl;      // Bẫy 4: TLE do flush liên tục",
+    "optimalCode": "// Code chuẩn đội tuyển:\nll s = 1LL * a * b;\nll r = ((x % MOD) + MOD) % MOD;\nfor (int i = 0; i < (int)v.size() - 1; i++)\n    cout << i << '\\n';",
+    "explanation": "Chỉ cần sửa 4 chi tiết nhỏ này đã loại bỏ phần lớn lỗi WA/TLE/RTE ngớ ngẩn trong phòng thi."
+  },
+  "sampleProblem": {
+    "statement": "Cho $T \\le 10^4$ bộ test. Mỗi bộ test cho $N \\le 10^5$ (tổng $N$ qua các test $\\le 2 \\cdot 10^5$) và dãy $N$ số nguyên có thể âm ($|a_i| \\le 10^9$). Tính $(\\sum a_i) \\pmod{10^9 + 7}$ và tích $a_1 \\cdot a_2$ với $N \\ge 2$. Hãy chỉ ra 3 bẫy cần tránh.",
+    "analysis": "1. Tổng $N$ chỉ $\\le 2 \\cdot 10^5$ nhưng $T = 10^4$: nếu dùng `memset(a, 0, sizeof(a))` cho mảng $10^5$ mỗi test sẽ tốn $10^4 \\times 10^5 = 10^9$ thao tác → **TLE**! Chỉ được reset đúng `n` phần tử hoặc dùng `vector` cỡ `n`.\n2. $a_i$ có thể âm → phải dùng `((a[i] % MOD) + MOD) % MOD`.\n3. Tích $a_1 \\cdot a_2$ lên tới $10^{18}$ → bắt buộc `1LL * a[0] * a[1]`.",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\nusing ll = long long;\nconst ll MOD = 1e9 + 7;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int t; cin >> t;\n    while (t--) {\n        int n; cin >> n;\n        vector<ll> a(n);\n        ll sum = 0;\n        for (int i = 0; i < n; i++) {\n            cin >> a[i];\n            sum = (sum + ((a[i] % MOD) + MOD) % MOD) % MOD;\n        }\n        ll prod = (n >= 2) ? (1LL * a[0] * a[1]) : 0;\n        cout << sum << ' ' << prod << '\\n';\n    }\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Nếu `vector<int> v;` đang rỗng (`v.size() == 0`), biểu thức `v.size() - 1` trong điều kiện `for (int i = 0; i < v.size() - 1; i++)` có giá trị là gì?",
+      "options": [
+        "A. -1",
+        "B. 0",
+        "C. Một số dương khổng lồ (~1.8 * 10^19) do tràn số không dấu (unsigned underflow)",
+        "D. Lỗi biên dịch"
+      ],
+      "correctIndex": 2,
+      "explanation": "`v.size()` trả về kiểu không dấu `size_t`, nên `0 - 1` quay vòng thành giá trị lớn nhất của kiểu 64-bit không dấu, làm vòng lặp chạy và truy cập vượt biên gây RTE!"
+    },
+    {
+      "question": "Với `int a = 100000, b = 100000;`, lệnh nào dưới đây KHÔNG bị tràn số?",
+      "options": [
+        "A. long long c = a * b;",
+        "B. long long c = 1LL * a * b;",
+        "C. int c = a * b;",
+        "D. long long c = (long long)(a * b);"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trong đáp án A và D, `a * b` được nhân theo kiểu `int` trước khi ép sang `long long`, nên vẫn tràn. Phải nhân với `1LL` từ đầu."
+    },
+    {
+      "question": "Khi có 10^4 bộ test mà tổng N <= 2*10^5, việc nào dưới đây gây TLE?",
+      "options": [
+        "A. Dùng vector<int> a(n) mới trong mỗi test",
+        "B. Gọi memset(a, 0, sizeof(a)) với mảng tĩnh kích thước 2*10^5 ở mỗi test",
+        "C. Dùng '\\n' để xuống dòng",
+        "D. Dùng ios::sync_with_stdio(false)"
+      ],
+      "correctIndex": 1,
+      "explanation": "`memset` toàn bộ mảng 2*10^5 trong 10^4 test tốn 2*10^9 thao tác, chắc chắn TLE. Chỉ reset đúng `n` phần tử!"
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Luyện bẫy Themis & Sinh test",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problems/"
+    }
+  ]
+}

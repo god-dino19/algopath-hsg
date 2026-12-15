@@ -3,10 +3,21 @@ import {
   AlertOctagon,
   BookMarked,
   Calendar,
+  CheckCircle2,
+  Clock,
   Filter,
   PlusCircle,
   Trash2,
 } from 'lucide-react';
+import { getLocalDateString } from '../hooks/useProgress';
+
+const REVIEW_STAGE_LABELS = [
+  'Mới ghi (ôn sau 1 ngày)',
+  'Mốc 1 ngày',
+  'Mốc 3 ngày',
+  'Mốc 7 ngày',
+  'Đã thuộc (14 ngày+)',
+];
 
 const ERROR_TYPES = [
   'TLE - Quá thời gian',
@@ -51,15 +62,29 @@ function formatDate(dateStr) {
   }
 }
 
-export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistake }) {
+export default function MistakeLog({ mistakes = [], onAddMistake, onMarkReviewed, onDeleteMistake }) {
   const [problemName, setProblemName] = useState('');
+  const [source, setSource] = useState('');
   const [errorType, setErrorType] = useState(ERROR_TYPES[0]);
   const [takeaway, setTakeaway] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('ALL');
+  const todayStr = getLocalDateString();
 
   const safeMistakes = useMemo(
     () => (Array.isArray(mistakes) ? mistakes : []),
     [mistakes]
+  );
+
+  const isDueToday = (item) => {
+    const stage = Number(item.reviewStage || 0);
+    if (stage >= 4) return false;
+    if (!item.nextReviewDate) return true;
+    return item.nextReviewDate <= todayStr;
+  };
+
+  const dueCount = useMemo(
+    () => safeMistakes.filter((item) => isDueToday(item)).length,
+    [safeMistakes, todayStr]
   );
 
   const countsByType = useMemo(() => {
@@ -76,8 +101,9 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
 
   const filteredMistakes = useMemo(() => {
     if (selectedFilter === 'ALL') return safeMistakes;
+    if (selectedFilter === 'DUE') return safeMistakes.filter((item) => isDueToday(item));
     return safeMistakes.filter((item) => getItemErrorType(item) === selectedFilter);
-  }, [safeMistakes, selectedFilter]);
+  }, [safeMistakes, selectedFilter, todayStr]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -87,6 +113,7 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
       onAddMistake({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         problemName: problemName.trim(),
+        source: source.trim(),
         errorType,
         takeaway: takeaway.trim(),
         createdAt: new Date().toISOString(),
@@ -94,6 +121,7 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
     }
 
     setProblemName('');
+    setSource('');
     setTakeaway('');
   };
 
@@ -116,11 +144,25 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
             </div>
           </div>
 
-          <div className="rounded-xl border-[1.5px] border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0B1120] px-4 py-2 text-right">
-            <p className="text-[11px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
-              Tổng số lỗi đã lưu
-            </p>
-            <p className="font-mono text-xl font-extrabold text-slate-900 dark:text-white">{safeMistakes.length}</p>
+          <div className="flex items-center gap-2.5">
+            {dueCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedFilter('DUE')}
+                className="rounded-xl border-[1.5px] border-amber-300 dark:border-[#D97706]/40 bg-amber-50 dark:bg-[#D97706]/15 px-3.5 py-2 text-right cursor-pointer hover:brightness-95 transition"
+              >
+                <p className="text-[11px] font-bold tracking-wider text-amber-800 dark:text-[#FBBF24] uppercase">
+                  Cần ôn hôm nay (1-3-7-14)
+                </p>
+                <p className="font-mono text-xl font-extrabold text-amber-900 dark:text-amber-300">{dueCount}</p>
+              </button>
+            )}
+            <div className="rounded-xl border-[1.5px] border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0B1120] px-4 py-2 text-right">
+              <p className="text-[11px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
+                Tổng số lỗi đã lưu
+              </p>
+              <p className="font-mono text-xl font-extrabold text-slate-900 dark:text-white">{safeMistakes.length}</p>
+            </div>
           </div>
         </div>
       </header>
@@ -133,7 +175,7 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label
                 htmlFor="mistake-problem-name"
@@ -147,7 +189,24 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
                 required
                 value={problemName}
                 onChange={(e) => setProblemName(e.target.value)}
-                placeholder="VD: VNOJ - QMAX, Đề HSG Tỉnh 2024 Bài 2..."
+                placeholder="VD: QMAX, THT Bảng C2 2024 Bài 2..."
+                className="w-full rounded-xl border-[1.5px] border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0B1120]/70 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:text-slate-400 focus:border-blue-500 focus:bg-white dark:bg-[#131C2E] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="mistake-source"
+                className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 dark:text-slate-200 uppercase"
+              >
+                Nguồn bài (Tùy chọn)
+              </label>
+              <input
+                id="mistake-source"
+                type="text"
+                value={source}
+                onChange={(e) => setSource(e.target.value)}
+                placeholder="VD: VNOJ, LQDOJ, Codeforces, Đề tỉnh..."
                 className="w-full rounded-xl border-[1.5px] border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0B1120]/70 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:text-slate-400 focus:border-blue-500 focus:bg-white dark:bg-[#131C2E] focus:outline-none"
               />
             </div>
@@ -234,6 +293,22 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
               </span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('DUE')}
+              className={`inline-flex items-center gap-1.5 rounded-xl border-[1.5px] px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                selectedFilter === 'DUE'
+                  ? 'border-amber-600 bg-amber-500 text-white'
+                  : 'border-amber-200 dark:border-[#D97706]/35 bg-amber-50/80 dark:bg-[#D97706]/10 text-amber-800 dark:text-[#FBBF24]'
+              }`}
+            >
+              <Clock className="h-3.5 w-3.5" />
+              <span>Cần ôn hôm nay</span>
+              <span className="rounded-md px-1.5 py-0.5 font-mono text-[11px] bg-white/80 dark:bg-[#131C2E]/80 text-slate-900 dark:text-white">
+                {dueCount}
+              </span>
+            </button>
+
             {ERROR_TYPES.map((type) => {
               const isSelected = selectedFilter === type;
               const count = countsByType[type] || 0;
@@ -300,11 +375,33 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
                         >
                           {type}
                         </span>
+                        {item.source && (
+                          <span className="rounded-lg border border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/15 px-2 py-0.5 text-[11px] font-bold text-blue-700 dark:text-blue-300">
+                            {item.source}
+                          </span>
+                        )}
                         {item.lessonId && (
                           <span className="rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0B1120] px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                             Bài {item.lessonId}
                           </span>
                         )}
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${
+                            isDueToday(item)
+                              ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-[#D97706]/40 dark:bg-[#D97706]/15 dark:text-[#FBBF24]'
+                              : Number(item.reviewStage || 0) >= 4
+                                ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-300'
+                                : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-white/[0.08] dark:bg-[#0B1120] dark:text-slate-300'
+                          }`}
+                        >
+                          <Clock className="h-3 w-3" />
+                          <span>
+                            {REVIEW_STAGE_LABELS[Math.min(4, Number(item.reviewStage || 0))]}
+                            {item.nextReviewDate && Number(item.reviewStage || 0) < 4
+                              ? ` • Hẹn: ${item.nextReviewDate}`
+                              : ''}
+                          </span>
+                        </span>
                         {formattedDate && (
                           <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                             <Calendar className="h-3.5 w-3.5" />
@@ -322,15 +419,28 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onDeleteMistake && onDeleteMistake(item.id)}
-                      title="Xóa ghi chép này"
-                      aria-label={`Xóa lỗi ${getItemProblem(item)}`}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] text-slate-500 dark:text-slate-400 transition hover:border-[#DC2626]/35 hover:bg-[#DC2626]/15 hover:text-rose-600"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
+                      {onMarkReviewed && Number(item.reviewStage || 0) < 4 && (
+                        <button
+                          type="button"
+                          onClick={() => onMarkReviewed(item.id)}
+                          title="Đánh dấu đã tự làm lại hôm nay (chuyển sang mốc ôn tiếp theo)"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 dark:border-emerald-500/35 bg-emerald-50 dark:bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 transition hover:bg-emerald-100 cursor-pointer"
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          <span>Đã ôn</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onDeleteMistake && onDeleteMistake(item.id)}
+                        title="Xóa ghi chép này"
+                        aria-label={`Xóa lỗi ${getItemProblem(item)}`}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131C2E] text-slate-500 dark:text-slate-400 transition hover:border-[#DC2626]/35 hover:bg-[#DC2626]/15 hover:text-rose-600 cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 </article>
               );

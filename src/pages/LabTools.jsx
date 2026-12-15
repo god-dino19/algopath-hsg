@@ -8,8 +8,16 @@ import {
   Cpu,
   Sparkles,
   Download,
+  Gauge,
+  Compass,
+  Timer,
 } from 'lucide-react';
 import CodeBlock from '../components/CodeBlock';
+import {
+  ComplexityMemoryEstimator,
+  PatternFinder,
+  VirtualExamRoom,
+} from '../components/LabPracticeTools';
 
 const ALGO_SNIPPETS = [
   {
@@ -563,25 +571,25 @@ int main() {
           </span>
         </div>
 
-        {/* 2 Tab chính */}
+        {/* 5 Tab chính */}
         <div
           role="tablist"
           aria-label="Chọn công cụ Phòng Lab"
-          className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-xl bg-slate-100 dark:bg-[#1B263B] border border-slate-200 dark:border-white/[0.08]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 p-1.5 rounded-xl bg-slate-100 dark:bg-[#1B263B] border border-slate-200 dark:border-white/[0.08]"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTool === 'checker'}
             onClick={() => setActiveTool('checker')}
-            className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
               activeTool === 'checker'
-                ? 'bg-[#2563EB] text-white  shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-white dark:bg-[#131C2E]'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
             }`}
           >
-            <Terminal className="w-4 h-4" />
-            <span>Stress Testing (gen.cpp + checker.cpp)</span>
+            <Terminal className="w-4 h-4 shrink-0" />
+            <span>Stress Testing</span>
           </button>
 
           <button
@@ -589,14 +597,59 @@ int main() {
             role="tab"
             aria-selected={activeTool === 'template'}
             onClick={() => setActiveTool('template')}
-            className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
               activeTool === 'template'
-                ? 'bg-[#2563EB] text-white  shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-white dark:bg-[#131C2E]'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
             }`}
           >
-            <FileCode2 className="w-4 h-4" />
-            <span>Trình Tạo Template C++ Phòng Thi Themis</span>
+            <FileCode2 className="w-4 h-4 shrink-0" />
+            <span>Template Themis</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTool === 'estimator'}
+            onClick={() => setActiveTool('estimator')}
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+              activeTool === 'estimator'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
+            }`}
+          >
+            <Gauge className="w-4 h-4 shrink-0" />
+            <span>Ước lượng N & RAM</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTool === 'patterns'}
+            onClick={() => setActiveTool('patterns')}
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+              activeTool === 'patterns'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
+            }`}
+          >
+            <Compass className="w-4 h-4 shrink-0" />
+            <span>Nhận dạng mẫu</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTool === 'exam'}
+            onClick={() => setActiveTool('exam')}
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+              activeTool === 'exam'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
+            }`}
+          >
+            <Timer className="w-4 h-4 shrink-0" />
+            <span>Phòng thi ảo</span>
           </button>
         </div>
       </section>
@@ -925,7 +978,7 @@ int main() {
             )}
           </div>
         </div>
-      ) : (
+      ) : activeTool === 'template' ? (
         /* TAB 2: THEMIS C++ TEMPLATE */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Cột trái: Cấu hình Template */}
@@ -1041,6 +1094,12 @@ int main() {
             />
           </div>
         </div>
+      ) : activeTool === 'estimator' ? (
+        <ComplexityMemoryEstimator />
+      ) : activeTool === 'patterns' ? (
+        <PatternFinder />
+      ) : (
+        <VirtualExamRoom />
       )}
     </div>
   );

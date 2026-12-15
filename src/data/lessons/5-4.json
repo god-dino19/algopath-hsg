@@ -1,0 +1,76 @@
+{
+  "id": "5-4",
+  "title": "Nghệ thuật cày Subtask, Quy tắc 45 phút & Checklist 5 mốc phòng thi không mất điểm oan",
+  "stage": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+  "visualizerType": null,
+  "analogy": "Trong phòng thi, người thắng không phải là người nghĩ ra lời giải 100 điểm cho 1 bài rồi bỏ trắng 2 bài kia, mà là người biết 'nhặt từng đồng' điểm Subtask chắc chắn trước rồi mới nâng cấp lên tối ưu.",
+  "theory": "### 1. Nghệ thuật cày Subtask (Ăn điểm từng phần)\nĐề Tin học trẻ & HSG hiện đại luôn chia mỗi bài thành các **Subtask** với giới hạn tăng dần (ví dụ: Subtask 1: 30% điểm với $N \\le 20$; Subtask 2: 30% điểm với $N \\le 1000$; Subtask 3: 40% điểm với $N \\le 10^5$):\n1. **10 phút đầu:** Đọc lướt toàn bộ đề, ghi chú độ khó và các Subtask của từng bài.\n2. **Ăn trọn Subtask 1 của TẤT CẢ các bài trước:** Viết thuật toán vét cạn / quay lui / `O(N^2)` cực kỳ chắc chắn. Thà có 3 bài mỗi bài 40% điểm (= 120/300) còn hơn kẹt 1 bài 0 điểm vì cố nghĩ `O(N)` không ra.\n3. **Giữ bản code chạy đúng trước khi tối ưu:** Trước khi sửa code sang bản tối ưu, **lưu/backup bản code trâu đã AC Subtask nhỏ** (hoặc viết hàm `solveSub1()`, `solveFull()` tách riêng trong cùng file!). Khi nộp mà bản tối ưu bị WA, bạn vẫn còn bản trâu để đối chiếu (Stress Test) hoặc nộp vớt điểm.\n4. **Mẹo gộp Subtask trong 1 file:** Dùng `if (n <= 20) solveSub1(); else solveFull();` — cực kỳ an toàn!\n\n### 2. Quy tắc 45 phút khi tự luyện & Quản lý thời gian phòng thi\n- **Khi tự luyện trên OJ (Quy tắc 45 phút):**\n  1. Tự suy nghĩ ít nhất **30–45 phút**, vẽ hình, thử ví dụ nhỏ, viết vét cạn.\n  2. Nếu vẫn bí, chỉ đọc **1 dòng gợi ý đầu** của Editorial rồi tự làm tiếp.\n  3. Sau khi hiểu, **tự viết lại code từ đầu mà không chép**.\n  4. Ghi vào Sổ tay lỗi sai & lên lịch làm lại sau 3 ngày.\n- **Khi ngồi phòng thi:**\n  - **Không sa lầy quá 40–50% thời gian vào 1 bài.** Nếu 30–40 phút chưa có tiến triển mới, hãy gói ghém phần điểm Subtask đang có rồi chuyển sang bài khác.\n  - **10 phút cuối giờ: TUYỆT ĐỐI KHÔNG viết lại thuật toán lớn!** Chỉ dùng 10 phút cuối để rà soát lỗi ngớ ngẩn (tên file, đọc/ghi file, `long long`, xóa dòng `cout` debug) và đảm bảo file nộp chạy được.\n\n### 3. Checklist 5 mốc phòng thi (Không bao giờ mất điểm oan)\n- **Trước thi 1 ngày:** Ngủ đủ giấc; chuẩn bị giấy nháp, bút; kiểm tra kỹ thể lệ (C++17 hay C++20, đọc stdin hay file `.INP/.OUT`, cách đặt tên file nộp).\n- **10 phút đầu giờ:** Đọc hết tất cả các bài, xếp thứ tự Dễ → Khó, khoanh tròn giới hạn $N$ và kiểu số (`int` hay `long long`).\n- **Khi làm bài:** Làm bài dễ trước; ăn Subtask 1 mọi bài; mỗi bài viết mã giả ngắn trên giấy trước khi gõ.\n- **Trước khi nộp mỗi bài:** Kiểm tra đúng tên file & đuôi `.cpp`; kiểm tra đọc/ghi file (`freopen`); xóa hết dòng `cerr`/`cout` debug; kiểm tra `long long` ở tổng/tích.\n- **10 phút cuối:** Chạy lại toàn bộ test ví dụ của đề trên đúng file code cuối cùng vừa sửa (rất nhiều bạn sửa 1 dấu chấm phẩy phút chót làm lỗi biên dịch rồi nộp luôn!).",
+  "mermaidCode": "flowchart LR\n  S1[\"10p đầu: Đọc hết đề\\nXếp thứ tự Dễ -> Khó\"] --> S2[\"Ăn Subtask 1 (Vét cạn)\\ncủa các bài dễ/vừa\"]\n  S2 --> S3[\"Tách hàm solveSub1()\\nvà nâng cấp solveFull()\"]\n  S3 --> S4[\"10p cuối: Rà tên file, I/O,\\nlong long & chạy lại test mẫu\"]",
+  "codeExample": {
+    "code": "// Mẹo gộp Subtask trong 1 file để KHÔNG BAO GIỜ mất điểm Subtask nhỏ\n#include <bits/stdc++.h>\nusing namespace std;\nusing ll = long long;\n\nint n;\nvector<ll> a;\n\nvoid solveSub1() {\n    // Thuật toán vét cạn O(N^2) - Chắc chắn đúng cho N <= 2000\n    ll ans = -4e18;\n    for (int i = 0; i < n; i++) {\n        ll sum = 0;\n        for (int j = i; j < n; j++) {\n            sum += a[j];\n            ans = max(ans, sum);\n        }\n    }\n    cout << ans << '\\n';\n}\n\nvoid solveFull() {\n    // Thuật toán tối ưu O(N) - Kadane cho N <= 10^6\n    ll cur = a[0], best = a[0];\n    for (int i = 1; i < n; i++) {\n        cur = max(a[i], cur + a[i]);\n        best = max(best, cur);\n    }\n    cout << best << '\\n';\n}\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    cin >> n;\n    a.resize(n);\n    for (ll &x : a) cin >> x;\n    if (n <= 2000) solveSub1(); // Subtask nhỏ dùng bản chắc chắn đúng!\n    else solveFull();\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Tách hàm",
+        "variables": "solveSub1() vs solveFull()",
+        "note": "Nếu solveFull() có bug ở test biên, Subtask nhỏ (n <= 2000) vẫn ăn trọn 100% điểm của subtask đó!"
+      },
+      {
+        "step": "Stress Test nhanh",
+        "variables": "So sánh solveSub1() == solveFull()",
+        "note": "Có sẵn hàm trâu ngay trong file giúp bạn tự kiểm tra thuật toán tối ưu với hàng nghìn test nhỏ."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Xóa sạch code trâu để viết đè code tối ưu lên\n// -> Nếu code tối ưu sai 1 dòng, mất cả chì lẫn chài (0 điểm toàn bài!)",
+    "optimalCode": "// Giữ nguyên solveSub1() và rẽ nhánh:\nif (n <= 2000) solveSub1();\nelse solveFull();",
+    "explanation": "Giữ lại lời giải trâu cho subtask nhỏ là bảo hiểm an toàn nhất trong phòng thi Tin học trẻ & HSG."
+  },
+  "sampleProblem": {
+    "statement": "Bạn đi thi 150 phút với 3 bài (mỗi bài 100 điểm, có 3 Subtask: 30% – 30% – 40%). Sau 40 phút bạn giải xong Bài 1 (100đ). Đến Bài 2, bạn nghĩ mãi chưa ra cách $O(N \\log N)$ nhưng biết chắc cách vét cạn $O(N^2)$ ăn 60% điểm. Bạn nên làm gì?",
+    "analysis": "1. Cài ngay bản $O(N^2)$ cho Bài 2 để chốt chắc **60 điểm** (tổng 160đ).\n2. Đọc và ăn tiếp Subtask 1–2 của Bài 3 (ví dụ thêm **40–60 điểm** → tổng 200–220đ).\n3. Thời gian còn lại mới quay lại tối ưu Bài 2 hoặc Bài 3 lên 100 điểm. Đừng bao giờ bỏ Bài 3 để ôm Bài 2 suốt 90 phút!",
+    "solutionCode": "// Chiến thuật điểm số:\n// Bài 1: 100đ | Bài 2 (Sub 1+2): 60đ | Bài 3 (Sub 1): 30đ -> An toàn 190/300đ trước khi tối ưu tiếp!"
+  },
+  "themisQuiz": [
+    {
+      "question": "Trong 10 phút cuối giờ thi, hành động nào là NGUY HIỂM nhất?",
+      "options": [
+        "A. Kiểm tra lại tên file và lệnh freopen",
+        "B. Xóa các dòng cout debug còn sót",
+        "C. Viết lại hoàn toàn một thuật toán lớn mới nghĩ ra",
+        "D. Chạy lại các test ví dụ của đề bài"
+      ],
+      "correctIndex": 2,
+      "explanation": "Viết lại thuật toán lớn ở 10 phút cuối rất dễ gây lỗi biên dịch (CE) hoặc sai logic, làm mất luôn điểm của bản code đang chạy được."
+    },
+    {
+      "question": "Mẹo nào giúp bạn vừa nộp bản tối ưu vừa không bao giờ mất điểm Subtask nhỏ nếu bản tối ưu lỡ sai?",
+      "options": [
+        "A. Không nộp bài nữa",
+        "B. Giữ lại hàm solveSub1() cho giới hạn nhỏ và rẽ nhánh bằng if (n <= ...)",
+        "C. Xóa hết code cũ đi",
+        "D. Chỉ làm bài 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tách hàm solveSub1() cho giới hạn nhỏ đảm bảo bạn luôn giữ chắc phần điểm Subtask đã kiểm chứng."
+    },
+    {
+      "question": "Theo Quy tắc 45 phút khi tự luyện, bạn nên tự suy nghĩ tối thiểu bao lâu trước khi xem gợi ý?",
+      "options": [
+        "A. 2 phút",
+        "B. 5 phút",
+        "C. 30 - 45 phút (vẽ hình, thử ví dụ nhỏ, viết vét cạn)",
+        "D. Không cần nghĩ, xem luôn lời giải"
+      ],
+      "correctIndex": 2,
+      "explanation": "Não bộ chỉ thực sự phát triển tư duy thuật toán khi được 'vật lộn' đủ sâu (30-45 phút) trước khi đọc gợi ý."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Đề thi Tin học trẻ các năm (LQDOJ)",
+      "platform": "LQDOJ",
+      "url": "https://lqdoj.edu.vn/contests/"
+    }
+  ]
+}

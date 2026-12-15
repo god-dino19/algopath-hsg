@@ -11,7 +11,7 @@ import {
   BookOpen,
   RotateCcw,
 } from 'lucide-react';
-import { STAGES, CURRICULUM, compareLessonId } from '../data/curriculum';
+import { STAGES, CURRICULUM, EXAM_TRACKS, isLessonInTrack, compareLessonId } from '../data/curriculum';
 
 const STAGE_TABS = [
   { id: 'all', label: 'Tất cả' },
@@ -20,6 +20,7 @@ const STAGE_TABS = [
   { id: 2, label: 'Chặng 2' },
   { id: 3, label: 'Chặng 3' },
   { id: 4, label: 'Chặng 4' },
+  { id: 5, label: 'Chặng 5 (Mẹo)' },
 ];
 
 const STATUS_FILTERS = [
@@ -66,7 +67,7 @@ const STATUS_META = {
   },
 };
 
-export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
+export function Roadmap({ progressMap = {}, notesMap = {}, examTrack = 'all', onChangeExamTrack, onOpenLesson }) {
   const [selectedStage, setSelectedStage] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -74,8 +75,13 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
+  const trackLessons = useMemo(
+    () => CURRICULUM.filter((lesson) => isLessonInTrack(lesson.id, examTrack)),
+    [examTrack]
+  );
+
   const filteredLessons = useMemo(() => {
-    return CURRICULUM.filter((lesson) => {
+    return trackLessons.filter((lesson) => {
       if (selectedStage !== 'all' && lesson.stage !== selectedStage) {
         return false;
       }
@@ -100,7 +106,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
 
       return true;
     }).sort((a, b) => compareLessonId(a.id, b.id));
-  }, [selectedStage, statusFilter, difficultyFilter, normalizedQuery, progressMap]);
+  }, [trackLessons, selectedStage, statusFilter, difficultyFilter, normalizedQuery, progressMap]);
 
   const groupedStages = useMemo(() => {
     const targetStages =
@@ -110,7 +116,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
 
     return targetStages
       .map((stage) => {
-        const stageAllLessons = CURRICULUM.filter((item) => item.stage === stage.id);
+        const stageAllLessons = trackLessons.filter((item) => item.stage === stage.id);
         const completedInStage = stageAllLessons.filter(
           (item) => progressMap[item.id] === 'completed'
         ).length;
@@ -130,7 +136,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
         };
       })
       .filter((group) => group.lessons.length > 0);
-  }, [selectedStage, filteredLessons, progressMap]);
+  }, [selectedStage, trackLessons, filteredLessons, progressMap]);
 
   const hasActiveFilters =
     selectedStage !== 'all' ||
@@ -153,19 +159,47 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
           <div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
               <BookOpen className="w-6 h-6 text-[#2563EB] dark:text-blue-400" />
-              Lộ trình chi tiết <span className="font-mono text-[#2563EB] dark:text-blue-400">{CURRICULUM.length}</span> bài học
+              Lộ trình chi tiết <span className="font-mono text-[#2563EB] dark:text-blue-400">{trackLessons.length}</span> bài học
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Chọn từng chặng thi đấu hoặc tìm nhanh chuyên đề thuật toán bạn muốn luyện tập.
+              Chọn bảng thi, chặng thi đấu hoặc tìm nhanh chuyên đề thuật toán bạn muốn luyện tập.
             </p>
           </div>
 
           <div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl bg-slate-100 dark:bg-[#1B263B] border border-slate-200 dark:border-white/[0.08] px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
             Hiển thị:{' '}
             <span className="font-mono text-[#2563EB] dark:text-blue-400">{filteredLessons.length}</span> /{' '}
-            <span className="font-mono">{CURRICULUM.length}</span> bài
+            <span className="font-mono">{trackLessons.length}</span> bài
           </div>
         </div>
+
+        {/* Bộ chọn Đa bảng Tin học trẻ */}
+        {onChangeExamTrack && (
+          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-500/10 border border-blue-200/80 dark:border-blue-500/25">
+            <span className="text-xs font-bold text-blue-900 dark:text-blue-200 px-1.5">
+              Bảng thi mục tiêu:
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {EXAM_TRACKS.map((track) => {
+                const active = examTrack === track.id;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => onChangeExamTrack(track.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#2563EB] text-white shadow-xs'
+                        : 'bg-white/80 dark:bg-[#131C2E] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08] hover:border-blue-300'
+                    }`}
+                  >
+                    {track.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Thanh Tab chọn Chặng */}
         <div
@@ -177,8 +211,8 @@ export function Roadmap({ progressMap = {}, notesMap = {}, onOpenLesson }) {
             const isActive = selectedStage === tab.id;
             const count =
               tab.id === 'all'
-                ? CURRICULUM.length
-                : STAGES.find((s) => s.id === tab.id)?.count ?? 0;
+                ? trackLessons.length
+                : trackLessons.filter((l) => l.stage === tab.id).length;
 
             return (
               <button

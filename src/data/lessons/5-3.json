@@ -1,0 +1,76 @@
+{
+  "id": "5-3",
+  "title": "Bí kíp Nhận dạng mẫu bài toán (Pattern Recognition) & 15 Dấu hiệu đề thi kinh điển",
+  "stage": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+  "visualizerType": null,
+  "analogy": "Bác sĩ giỏi nhìn triệu chứng là biết ngay cần xét nghiệm gì; cao thủ thuật toán đọc câu hỏi và ràng buộc của đề là bật ra ngay 1–2 kỹ thuật phù hợp thay vì ngồi đoán mò giữa rừng thuật toán.",
+  "theory": "### 1. Bảng 15 Dấu hiệu kinh điển trong đề thi Tin học trẻ & HSG\n1. **Tính tổng / đếm trên đoạn $[L, R]$ nhiều lần (mảng tĩnh):** → **Mảng cộng dồn (Prefix Sum 1D/2D)**.\n2. **Cập nhật cộng thêm cả đoạn $[L, R]$ nhiều lần rồi mới hỏi 1 lần cuối:** → **Mảng hiệu (Difference Array)**.\n3. **Vừa cập nhật phần tử/đoạn vừa truy vấn tổng/min/max liên tục:** → **Fenwick Tree (BIT) hoặc Segment Tree**.\n4. **Tìm đoạn con / cặp phần tử thỏa điều kiện đơn điệu trên dãy đã sắp xếp hoặc dãy số dương:** → **Hai con trỏ (Two Pointers) / Cửa sổ trượt**.\n5. **\"Tìm giá trị LỚN NHẤT của giá trị nhỏ nhất\" hoặc \"NHỎ NHẤT của giá trị lớn nhất\" (hoặc bài toán có tính đơn điệu Đúng/Sai):** → **Chặt nhị phân theo đáp án (Binary Search on Answer)**.\n6. **Đếm số cách, tối ưu hóa có cấu trúc con lặp lại, hoặc \"chọn hay không chọn\":** → **Quy hoạch động (DP)**.\n7. **Đường đi ngắn nhất / ít bước nhất trên đồ thị/lưới không trọng số (hoặc trọng số 0/1):** → **BFS (hoặc 0-1 BFS với deque)**.\n8. **Đường đi ngắn nhất có trọng số KHÔNG ÂM:** → **Dijkstra (Min-Heap)**.\n9. **Gộp các nhóm, kiểm tra 2 phần tử có cùng nhóm hay không, nối cạnh dần:** → **DSU (Disjoint Set Union)**.\n10. **$N$ rất nhỏ ($N \\le 20$):** → **Quay lui (Backtracking) hoặc Bitmask DP**.\n11. **$N \\le 40$ nhưng $2^N$ quá lớn:** → **Chia đôi tập (Meet in the Middle)** ($2^{20} \\approx 10^6$).\n12. **Chọn tối ưu từng bước, lịch trình công việc, nối dây, chia đoạn có thể sắp xếp theo tiêu chí:** → **Tham lam (Greedy) + Sort / Priority Queue**.\n13. **Dãy có giá trị cực lớn ($10^9$) nhưng $N \\le 10^5$ và chỉ quan tâm thứ tự lớn bé:** → **Nén tọa độ (Coordinate Compression)**.\n14. **Truy vấn tìm phần tử lớn hơn gần nhất bên trái/phải, diện tích hình chữ nhật lớn nhất:** → **Ngăn xếp đơn điệu (Monotonic Stack)**.\n15. **Kiểm tra xâu con bằng nhau nhiều lần / Đếm xâu con khác nhau:** → **Rolling Hash (2 modulo) hoặc Trie / KMP / Z-function**.\n\n### 2. Mẹo tránh 3 cặp nhầm lẫn kinh điển\n- **Tham lam vs Quy hoạch động:** Nếu thử 2–3 ví dụ nhỏ mà thấy chọn cái tốt nhất trước mắt bị sai (như bài Đổi tiền với mệnh giá `{1, 3, 4}`, đổi `6` thì Tham lam lấy `4+1+1 = 3` tờ, trong khi DP lấy `3+3 = 2` tờ) → **Chuyển sang DP ngay!**\n- **BFS vs Dijkstra:** Trọng số bằng nhau (hoặc bằng 1) thì dùng BFS $O(V + E)$ cho nhanh; có trọng số khác nhau không âm thì dùng Dijkstra $O((V + E) \\log V)$; có trọng số âm thì dùng Bellman-Ford.\n- **Dãy con (Subsequence) vs Đoạn con (Subarray):** *Đoạn con* bắt buộc liên tiếp (dùng Prefix Sum / Two Pointers / Kadane); *Dãy con* không cần liên tiếp (dùng DP hoặc Sort).",
+  "mermaidCode": "flowchart TD\n  Q[\"Đọc dấu hiệu đề bài\"] --> A[\"Truy vấn đoạn [L, R]?\"]\n  Q --> B[\"Max của Min / Min của Max?\"]\n  Q --> C[\"N <= 20?\"]\n  Q --> D[\"Gộp nhóm / Liên thông?\"]\n  A -->|\"Không sửa mảng\"| A1[\"Prefix Sum\"]\n  A -->|\"Có cập nhật\"| A2[\"BIT / SegTree\"]\n  B --> B1[\"Chặt nhị phân đáp án\"]\n  C --> C1[\"Quay lui / Bitmask\"]\n  D --> D1[\"DSU / BFS / DFS\"]",
+  "codeExample": {
+    "code": "// Dấu hiệu: \"Tìm giá trị X nhỏ nhất/lớn nhất sao cho thỏa mãn điều kiện đơn điệu\"\n// Mẫu chuẩn Chặt nhị phân theo đáp án (Binary Search on Answer)\n#include <bits/stdc++.h>\nusing namespace std;\nusing ll = long long;\n\nbool check(ll mid, const vector<ll>& a, ll k) {\n    // Kiểm tra xem đáp án 'mid' có hợp lệ không (ví dụ: chặt gỗ đủ K mét)\n    ll total = 0;\n    for (ll h : a) {\n        if (h > mid) total += (h - mid);\n    }\n    return total >= k;\n}\n\nint main() {\n    vector<ll> trees = {20, 15, 10, 17};\n    ll k = 7;\n    ll lo = 0, hi = *max_element(trees.begin(), trees.end()), ans = 0;\n    while (lo <= hi) {\n        ll mid = lo + (hi - lo) / 2; // MẸO: Tránh tràn số (lo + hi)\n        if (check(mid, trees, k)) {\n            ans = mid;      // Ghi nhận đáp án hợp lệ\n            lo = mid + 1;   // Thử tìm giá trị lớn hơn\n        } else {\n            hi = mid - 1;\n        }\n    }\n    cout << ans << '\\n'; // Kết quả: 15\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Dấu hiệu",
+        "variables": "Cần tìm độ cao cưa LỚN NHẤT để thu đủ >= K mét gỗ",
+        "note": "Cưa càng cao, gỗ càng ít -> Tính đơn điệu (Đúng, Đúng, ..., Sai, Sai) -> Chặt nhị phân đáp án!"
+      },
+      {
+        "step": "Tránh tràn mid",
+        "variables": "mid = lo + (hi - lo) / 2",
+        "note": "Nếu lo, hi ~ 2*10^9 mà viết (lo + hi) / 2 bằng int sẽ bị tràn số."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Thử mọi độ cao H từ max xuống 0 -> O(N * maxH) -> TLE khi maxH = 10^9",
+    "optimalCode": "// Chặt nhị phân H trong [0, maxH] -> O(N * log(maxH)) -> Chỉ ~30 lần gọi check()",
+    "explanation": "Nhận diện đúng mẫu 'đơn điệu' biến bài toán từ 10^9 bước xuống chỉ còn ~30 bước."
+  },
+  "sampleProblem": {
+    "statement": "Cho $N \\le 10^5$ đoạn thẳng $[l_i, r_i]$ và $Q \\le 10^5$ truy vấn: tại tọa độ $x$, có bao nhiêu đoạn thẳng chứa $x$? Các tọa độ lên tới $10^9$.",
+    "analysis": "Nhìn 2 dấu hiệu kết hợp:\n1. Tọa độ $10^9$ nhưng $N, Q \\le 10^5$ → **Nén tọa độ (Coordinate Compression)**.\n2. Cộng $+1$ trên nhiều đoạn $[l_i, r_i]$ rồi mới hỏi giá trị tại $x$ → **Mảng hiệu (Difference Array) + Prefix Sum**.\n(Hoặc Sweep Line sắp xếp sự kiện $+1$ ở $l_i$ và $-1$ ở $r_i + 1$).",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    // Minh họa Sweep Line cực gọn không cần nén mảng rời:\n    vector<pair<int,int>> segs = {{1, 5}, {3, 8}, {2, 4}};\n    vector<pair<int,int>> events;\n    for (auto [l, r] : segs) {\n        events.push_back({l, 1});\n        events.push_back({r + 1, -1});\n    }\n    sort(events.begin(), events.end());\n    // Đếm số đoạn tại điểm x = 3:\n    int cur = 0, x = 3;\n    for (auto [pos, delta] : events) {\n        if (pos > x) break;\n        cur += delta;\n    }\n    cout << cur << '\\n'; // 3 đoạn đều chứa 3\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Khi đề bài yêu cầu 'Tìm giá trị lớn nhất của khoảng cách nhỏ nhất giữa 2 con bò khi xếp vào chuồng', mẫu bài toán là gì?",
+      "options": [
+        "A. Quy hoạch động trên cây",
+        "B. Chặt nhị phân trên đáp án (Binary Search on Answer)",
+        "C. Thuật toán Dijkstra",
+        "D. Sàng Eratosthenes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cụm từ 'lớn nhất của nhỏ nhất' (hoặc ngược lại) là dấu hiệu kinh điển của Chặt nhị phân theo đáp án."
+    },
+    {
+      "question": "Đề cho mảng tĩnh N = 10^5 và 10^5 truy vấn hỏi tổng đoạn [L, R] (không sửa phần tử). Kỹ thuật nào nhanh và gọn nhất?",
+      "options": [
+        "A. Mảng cộng dồn (Prefix Sum) O(1) mỗi truy vấn",
+        "B. Quay lui",
+        "C. Duyệt for từ L đến R mỗi lần hỏi",
+        "D. Dijkstra"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mảng không thay đổi thì Prefix Sum mất O(N) chuẩn bị và O(1) trả lời, code chỉ 5 dòng."
+    },
+    {
+      "question": "Đề bài cho N <= 40 phần tử, cần chọn một tập con có tổng gần S nhất (S <= 10^12). Nên nghĩ ngay tới kỹ thuật nào?",
+      "options": [
+        "A. Quay lui O(2^N) trực tiếp",
+        "B. Mảng đánh dấu DP[S]",
+        "C. Chia đôi tập (Meet in the Middle) O(2^(N/2) * log)",
+        "D. Floyd-Warshall"
+      ],
+      "correctIndex": 2,
+      "explanation": "2^40 quá lớn (10^12) và S = 10^12 không làm mảng DP được. Chia đôi thành 2 nửa 20 phần tử (2^20 ~ 10^6) rồi ghép lại bằng Binary Search / Two Pointers!"
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Bài tập Chặt gỗ (Aggressive Cows / EKO)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problems/"
+    }
+  ]
+}

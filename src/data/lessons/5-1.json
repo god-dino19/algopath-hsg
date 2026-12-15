@@ -1,0 +1,86 @@
+{
+  "id": "5-1",
+  "title": "Chiến lược Đa bảng Tin học trẻ (Bảng B, C2, C1), Lộ trình 3 giai đoạn & C++ vs Python",
+  "stage": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+  "visualizerType": null,
+  "analogy": "Ôn thi Tin học trẻ nhiều bảng giống như leo núi theo từng trạm: Bảng B là trạm 1 (nền tảng chắc, không trượt chân ở cơ bản), Bảng C2 là trạm 2 (thêm kỹ năng phối hợp và định hướng), còn Bảng C1 là đỉnh chuyên sâu đòi hỏi đầy đủ trang bị tối ưu. Nắm bản đồ trước khi leo sẽ giúp bạn không ôn lan man.",
+  "theory": "### 1. Phân cấp 3 bảng lập trình cá nhân (Tin học trẻ Việt Nam)\n- **Bảng B (THCS):** Mức cơ bản đến trung bình. Trọng tâm: Nền tảng C++/Python, Mảng 1D/2D, Xâu ký tự, Số học (ƯCLN/BCNN, nguyên tố $O(\\sqrt{N})$, phân tích thừa số), Sắp xếp & Tìm kiếm tuần tự/nhị phân, Mảng cộng dồn (Prefix Sum), Vét cạn tối ưu và Quy hoạch động đơn giản (Fibonacci, LIS $O(N^2)$, Cái túi cơ bản, Đường đi trên bảng).\n- **Bảng C2 (THPT Không Chuyên):** Bao gồm **100% kiến thức Bảng B**, cộng thêm: Tham lam (Greedy, sắp xếp theo tiêu chí, chọn hoạt động), Tìm kiếm nhị phân theo đáp án, Hai con trỏ & Cửa sổ trượt, Đồ thị cơ bản (DFS, BFS, đếm thành phần liên thông, đường đi ngắn nhất không trọng số) và Quy hoạch động trung bình (LCS, đổi tiền, cái túi, trên bảng).\n- **Bảng C1 (THPT Chuyên):** Tư duy tối ưu và chọn đúng cấu trúc dữ liệu. Trọng tâm: Thành thạo STL (`vector`, `map`, `set`, `priority_queue`, `deque`), Đồ thị nâng cao (Dijkstra, Bellman-Ford, Floyd, MST, Tarjan SCC, Cầu/Khớp, LCA), Cấu trúc dữ liệu nâng cao (Segment Tree, BIT, DSU, Sparse Table), Quy hoạch động nâng cao (DP Bitmask, DP trên cây, Digit DP, tối ưu DP), Xâu (KMP, Z-function, Hashing, Trie) và Toán – Tổ hợp (Modulo, nghịch đảo modulo, tổ hợp, bao hàm loại trừ, nhân ma trận).\n\n### 2. Mẹo chọn ngôn ngữ: C++ vs Python\n- **C++ là lựa chọn số 1 ở mọi bảng:** Tốc độ nhanh hơn Python 20–50 lần, thư viện STL cực mạnh, được mọi máy chấm (Themis, VNOJ, LQDOJ, Codeforces) hỗ trợ chuẩn.\n- **Python phù hợp học nhanh ở Bảng B và C2** (cú pháp ngắn, hỗ trợ sẵn số nguyên lớn `BigInt`), nhưng **rất dễ bị TLE ở subtask lớn** ($N \\ge 10^5$).\n- **Mẹo thực chiến:** Nếu bạn đã quen Python, hãy giữ Python để kiểm tra đáp án số lớn hoặc làm Subtask nhỏ, nhưng **chuyển sang C++ càng sớm càng tốt** (chỉ mất 1–2 tuần làm quen cú pháp C++17 ở Chặng 0) để không bị trần tốc độ khi lên C2/C1.\n\n### 3. Lộ trình ôn luyện 3 giai đoạn (5–6 tháng hoặc co giãn)\n1. **Giai đoạn 1 — Nền tảng & Cấu trúc dữ liệu (Tháng 1–2):** Nhập xuất tối ưu, đọc/ghi file, chuỗi, mảng 1D/2D, `struct`, làm quen STL (`vector`, `pair`, `sort`, `map`, `set`). *Mục tiêu: Code nhanh, sạch, không còn lỗi cú pháp vặt.*\n2. **Giai đoạn 2 — Luyện dạng bài chuyên sâu (Tháng 3–4):** Bảng B/C2 cày `sort` + `lower_bound`, Lý thuyết số, Prefix Sum, Two Pointers, QHĐ cơ bản, BFS/DFS. Bảng C1 cày Đồ thị nâng cao, DSU/BIT/SegTree, DP Bitmask/Tree/Digit, KMP/Hash.\n3. **Giai đoạn 3 — Thực chiến đề thi thử (Tháng 5 – lúc thi):** Giải đề Tin học trẻ các năm trước (cấp Tỉnh/TP/Quốc gia) trên LQDOJ/VNOJ, bấm giờ như thi thật, rèn chiến thuật cày Subtask và cập nhật Nhật ký Bug.\n\n### 4. Mẹo chia lịch học trong tuần (Đều đặn thắng dài hạn)\n- **1,5 – 2 giờ mỗi ngày tập trung cao** hiệu quả gấp 3 lần dồn 10 giờ vào cuối tuần.\n- **Thứ 2, 4:** Học 1 chủ đề mới (lý thuyết + 3–5 bài áp dụng).\n- **Thứ 3, 5:** Luyện bài theo chủ đề trên OJ (áp dụng Quy tắc 45 phút).\n- **Thứ 6:** Ôn lại bài cũ theo Spaced Repetition (1-3-7-14 ngày), cập nhật Sổ tay lỗi sai.\n- **Thứ 7:** Thi thử bấm giờ 2–3 bài, chấm và phân tích lỗi.\n- **Chủ nhật:** Học nhóm (Pair Programming / Peer Review) hoặc nghỉ ngơi.",
+  "mermaidCode": "flowchart LR\n  B[\"Bảng B (THCS)\\nNền tảng + Số học + Prefix Sum + DP cơ bản\"] --> C2[\"Bảng C2 (THPT Không chuyên)\\n+ Greedy + 2 Pointers + BS Answer + BFS/DFS\"]\n  C2 --> C1[\"Bảng C1 (THPT Chuyên)\\n+ SegTree/BIT/DSU + Dijkstra/Tarjan/LCA + DP nâng cao + KMP\"]",
+  "codeExample": {
+    "code": "// Mẹo đọc/ghi file & Fast I/O chuẩn cho mọi bảng (B, C2, C1)\n#include <bits/stdc++.h>\nusing namespace std;\ntypedef long long ll;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // Nếu đề yêu cầu đọc/ghi file (thường gặp ở Bảng B/C2/HSG Tỉnh):\n    // Tự động nhận file nếu tồn tại, còn chấm stdin/stdout vẫn chạy bình thường!\n    if (fopen(\"BAI1.INP\", \"r\")) {\n        freopen(\"BAI1.INP\", \"r\", stdin);\n        freopen(\"BAI1.OUT\", \"w\", stdout);\n    }\n\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<ll> a(n);\n    for (ll &x : a) cin >> x;\n    cout << accumulate(a.begin(), a.end(), 0LL) << '\\n';\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Bước 1",
+        "variables": "ios::sync_with_stdio(false); cin.tie(nullptr);",
+        "note": "Tăng tốc độ đọc/ghi C++ gấp ~5-10 lần, đủ sức đọc 10^6 số trong < 0.2s."
+      },
+      {
+        "step": "Bước 2",
+        "variables": "if (fopen(\"BAI1.INP\", \"r\"))",
+        "note": "Mẹo vàng: Test trên máy bằng file .INP/.OUT hay nộp lên OJ chấm stdin đều không cần sửa code."
+      },
+      {
+        "step": "Bước 3",
+        "variables": "accumulate(..., 0LL)",
+        "note": "Truyền 0LL (long long) thay vì 0 (int) để tránh tràn số khi cộng mảng lớn."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "# Python: Tiện cho số lớn nhưng dễ TLE ở Subtask N = 10^5..10^6\nn = int(input())\na = list(map(int, input().split()))\n# Vòng lặp lồng hoặc xử lý xâu dài trong Python chậm hơn C++ 20-50 lần",
+    "optimalCode": "// C++17: Vượt mọi giới hạn thời gian 1.0s của các bảng B, C2, C1\n#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (auto &x : a) cin >> x;\n    sort(a.begin(), a.end()); // O(N log N) chạy ~0.05s với N = 10^5\n}",
+    "explanation": "Ở Bảng B và C2, Python có thể giải quyết tốt các bài nhỏ, nhưng khi gặp $N = 10^5$–$10^6$ hoặc đệ quy sâu, C++ gần như bắt buộc để đạt điểm tối đa."
+  },
+  "sampleProblem": {
+    "statement": "Bạn dự định thi Tin học trẻ Bảng C2 (hoặc Bảng B). Trong đề có bài: Cho mảng $N \\le 2 \\cdot 10^5$ số nguyên ($|a_i| \\le 10^9$). Hãy tìm hiệu lớn nhất giữa tổng hai phần tử bất kỳ và tổng hai phần tử nhỏ nhất. Yêu cầu chọn ngôn ngữ, kiểu dữ liệu và chiến lược đọc đề.",
+    "analysis": "1. $N = 2 \\cdot 10^5$ → cần thuật toán $O(N \\log N)$ hoặc $O(N)$, tránh Python vòng lặp lồng.\n2. $|a_i| \\le 10^9$ → tổng 2 số lên tới $2 \\cdot 10^9$ (ngấp nghé tràn `int` nếu là $2 \\cdot 10^9 + 1$), dùng `long long` tuyệt đối an toàn.\n3. Thực tế không cần sort $O(N \\log N)$, chỉ cần tìm 2 số lớn nhất và 2 số nhỏ nhất trong $O(N)$!",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (auto &x : a) cin >> x;\n    sort(a.begin(), a.end());\n    long long ans = (a[n - 1] + a[n - 2]) - (a[0] + a[1]);\n    cout << ans << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Sự khác biệt cốt lõi nhất về kiến thức giữa Bảng B (THCS), Bảng C2 (THPT Không chuyên) và Bảng C1 (THPT Chuyên) là gì?",
+      "options": [
+        "A. Ba bảng hoàn toàn độc lập, học bảng nào phải bỏ kiến thức bảng kia",
+        "B. Kiến thức lồng nhau: C2 bao gồm toàn bộ Bảng B + Tham lam/2 con trỏ/BFS-DFS; C1 thêm Cấu trúc dữ liệu & Đồ thị/DP nâng cao",
+        "C. Bảng B chỉ dùng Scratch, không dùng C++",
+        "D. Bảng C2 khó hơn Bảng C1"
+      ],
+      "correctIndex": 1,
+      "explanation": "C2 mở rộng từ nền tảng vững chắc của Bảng B, còn C1 nâng cấp thêm cấu trúc dữ liệu (SegTree, BIT, DSU) và thuật toán tối ưu chuyên sâu."
+    },
+    {
+      "question": "Vì sao Cẩm nang khuyến nghị chuyển sang C++ càng sớm càng tốt ngay cả khi bạn đang thi Bảng B hoặc C2?",
+      "options": [
+        "A. Vì Python không có vòng lặp for",
+        "B. Vì C++ chạy nhanh hơn Python rất nhiều (tránh TLE ở subtask lớn) và có STL cực mạnh",
+        "C. Vì máy chấm không chấm được Python",
+        "D. Vì C++ tự động sinh lời giải"
+      ],
+      "correctIndex": 1,
+      "explanation": "C++ nhanh hơn Python hàng chục lần và thư viện STL (`sort`, `lower_bound`, `priority_queue`, `set`, `map`) giúp cài đặt rất gọn."
+    },
+    {
+      "question": "Lịch ôn luyện nào mang lại hiệu quả cao nhất theo Cẩm nang?",
+      "options": [
+        "A. Nghỉ cả tuần, Chủ nhật cày liên tục 10 tiếng",
+        "B. Chỉ đọc lý thuyết và xem code mẫu cho nhanh",
+        "C. Duy trì đều đặn 1,5 - 2 giờ mỗi ngày kết hợp luyện đề và ôn lại lỗi sai",
+        "D. Chỉ làm bài dễ cho tăng tự tin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Học đều đặn mỗi ngày giúp não bộ củng cố trí nhớ dài hạn tốt hơn nhiều so với nhồi nhét cuối tuần."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "Kho đề Tin học trẻ & HSG (LQDOJ)",
+      "platform": "LQDOJ",
+      "url": "https://lqdoj.edu.vn/problems/"
+    },
+    {
+      "title": "Hệ thống bài tập theo chủ đề (VNOI)",
+      "platform": "VNOJ",
+      "url": "https://oj.vnoi.info/problems/"
+    }
+  ]
+}

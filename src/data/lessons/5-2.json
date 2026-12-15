@@ -1,0 +1,81 @@
+{
+  "id": "5-2",
+  "title": "Tư duy Top-Down 4 bước, Quy đổi N → Độ phức tạp & Mẹo ước lượng RAM (Mảng lăn)",
+  "stage": "Chặng 5: Mẹo Thực Chiến & Đa Bảng",
+  "visualizerType": null,
+  "analogy": "Đọc đề thi mà mở IDE gõ code ngay giống như xây nhà không xem bản vẽ: xây được nửa chừng mới phát hiện thiếu đất (MLE) hoặc quá chậm (TLE). Tư duy Top-Down 4 bước giúp bạn nhìn thấy toàn bộ ngôi nhà trên giấy chỉ trong 5 phút đầu.",
+  "theory": "### 1. Quy trình giải bài 4 bước bất di bất dịch\n1. **Đọc hiểu đề & Gạch chân giới hạn (Constraints):** Xác định Input, Output, và **giá trị lớn nhất của $N$**. Từ $N$ suy ngược ra độ phức tạp bắt buộc.\n2. **Thiết kế thuật toán trên giấy:** Tự làm tay với ví dụ của đề, thử thêm 1 ví dụ tự nghĩ để tìm quy luật, rồi viết công thức tổng quát.\n3. **Viết mã giả (Pseudo-code):** Xác định các hàm, biến chính, cấu trúc vòng lặp. *Sửa mã giả sai mất 30 giây, sửa code sai mất 30 phút.*\n4. **Cài đặt & Kiểm thử trường hợp biên:** Tuyệt đối thử các test biên: $N = 1$, mảng toàn số giống nhau, mảng toàn số âm, số cực lớn ($10^9$ / $10^{18}$), dãy đã sắp xếp sẵn hoặc sắp xếp ngược.\n\n### 2. Bảng quy đổi giới hạn $N$ → Độ phức tạp cho phép\nMáy chấm thường xử lý khoảng **$10^8$ phép tính đơn giản mỗi giây** (với 1.0s):\n- **$N \\le 10$:** $O(N!)$ → Hoán vị, quay lui (`next_permutation`).\n- **$N \\le 20$:** $O(2^N)$ hoặc $O(2^N \\cdot N)$ → Duyệt tập con, quay lui, nén trạng thái (Bitmask DP).\n- **$N \\le 500$:** $O(N^3)$ → Quy hoạch động 3 chiều, Floyd–Warshall.\n- **$N \\le 5\\,000$:** $O(N^2)$ → Quy hoạch động 2 chiều, hai vòng lặp lồng nhau.\n- **$N \\le 10^5 \\text{ đến } 10^6$:** $O(N \\log N)$ hoặc $O(N)$ → `sort`, Binary Search, Segment Tree, BIT, Two Pointers, Prefix Sum.\n- **$N \\le 10^7$:** $O(N)$ → Sàng nguyên tố tuyến tính, duyệt 1 lượt không dùng cấu trúc nặng (`map`/`set` sẽ TLE!).\n- **$N \\le 10^{18}$:** $O(\\log N)$ hoặc $O(\\sqrt{N})$ hoặc $O(1)$ → Lũy thừa nhị phân, Euclid, công thức toán, phân tích thừa số.\n\n### 3. Mẹo ước lượng bộ nhớ (Tránh MLE oan ức)\nGiới hạn bộ nhớ phổ biến là **128 MB hoặc 256 MB**:\n- Mảng `int` $10^6$ phần tử $\\approx 4\\text{ MB}$.\n- Mảng `long long` $10^6$ phần tử $\\approx 8\\text{ MB}$.\n- Mảng 2 chiều `int[5000][5000]` $= 2.5 \\times 10^7 \\times 4 \\approx 100\\text{ MB}$ (gần chạm ngưỡng 128 MB; nếu dùng `long long` sẽ lên **200 MB**!).\n- Mảng `bool[10^7]` $\\approx 10\\text{ MB}$, nhưng **`bitset<10000005>` chỉ tốn $\\approx 1.2\\text{ MB}$** (tiết kiệm gấp 8 lần!).\n\n### 4. Mẹo \"Mảng lăn\" (Rolling Array) giảm RAM từ $O(N^2)$ xuống $O(N)$\nKhi làm Quy hoạch động 2 chiều `dp[i][j]` mà hàng `i` chỉ phụ thuộc vào hàng `i - 1` (như bài Cái túi, LCS, Đếm đường đi), bạn chỉ cần **2 hàng `dp[2][MAX]`** (dùng `i & 1` và `(i - 1) & 1`) hoặc **1 mảng `dp[MAX]` duyệt ngược**! Nhờ đó `dp[5000][5000]` tốn 100 MB giảm xuống còn `dp[2][5000]` chỉ tốn **40 KB**!",
+  "mermaidCode": "flowchart TD\n  A[\"1. Đọc đề & Gạch chân N\"] --> B[\"2. Nhẩm Big-O từ N (10^8 ops/s)\"]\n  B --> C[\"3. Nháp tay & Viết mã giả\"]\n  C --> D[\"4. Ước lượng RAM (int=4B, ll=8B)\"]\n  D --> E[\"5. Code & Test biên (N=1, âm, max)\"]",
+  "codeExample": {
+    "code": "// Mẹo Mảng lăn (Rolling Array) cho bài Cái túi (Knapsack) N = 5000, W = 5000\n// Thay vì dp[5005][5005] tốn ~200MB (dễ MLE), chỉ dùng 1 mảng dp[5005] tốn 40KB!\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long dp[5005];\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n = 4, W = 7;\n    vector<int> w = {1, 3, 4, 5}, v = {1, 4, 5, 7};\n\n    for (int i = 0; i < n; i++) {\n        // MẸO: Duyệt ngược từ W về w[i] để mỗi vật chỉ được chọn tối đa 1 lần!\n        for (int j = W; j >= w[i]; j--) {\n            dp[j] = max(dp[j], dp[j - w[i]] + v[i]);\n        }\n    }\n    cout << dp[W] << '\\n'; // Kết quả: 9 (chọn vật 3+4 -> 4+5=9)\n    return 0;\n}",
+    "traceTable": [
+      {
+        "step": "Vật 0 (w=1, v=1)",
+        "variables": "dp[1..7] = 1",
+        "note": "Duyệt ngược từ 7 về 1 nên vật 0 không bị cộng dồn nhiều lần."
+      },
+      {
+        "step": "Vật 1 (w=3, v=4)",
+        "variables": "dp[7..4] = 5, dp[3] = 4",
+        "note": "dp[4] = max(dp[4], dp[1] + 4) = 5."
+      },
+      {
+        "step": "Vật 2 (w=4, v=5)",
+        "variables": "dp[7] = max(5, dp[3] + 5) = 9",
+        "note": "Chỉ dùng 1 mảng 1D 5005 phần tử, tiết kiệm 99.9% RAM."
+      }
+    ]
+  },
+  "comparison": {
+    "bruteCode": "// Dễ MLE nếu W, N lớn:\nlong long dp[5005][5005]; // Tốn 5005 * 5005 * 8 bytes ≈ 200 MB!\n// Nếu giới hạn bộ nhớ 128 MB -> Chắc chắn bị MLE (0 điểm)",
+    "optimalCode": "// Dùng Mảng lăn 1D:\nlong long dp[5005]; // Chỉ tốn 5005 * 8 bytes ≈ 40 KB!\n// Hoặc dùng 2 dòng dp[2][5005] với i & 1 khi công thức cần truy cập cả 2 chiều",
+    "explanation": "Ước lượng RAM trước khi khai báo mảng và dùng mảng lăn giúp bạn sống sót qua các bài giới hạn bộ nhớ chặt (64 MB / 128 MB)."
+  },
+  "sampleProblem": {
+    "statement": "Đề bài cho $N = 10^7$, giới hạn thời gian 1.0s, bộ nhớ 64 MB. Bạn cần đánh dấu các số nguyên tố từ $1$ đến $N$. Nếu khai báo `int isPrime[10000005]` hoặc dùng `unordered_map<int, bool>` có qua được không?",
+    "analysis": "1. `int isPrime[10000005]` tốn $10^7 \\times 4\\text{ bytes} \\approx 40\\text{ MB}$ (hơi sát 64 MB), còn `unordered_map` tốn > 300 MB và chắc chắn TLE ở $N = 10^7$.\n2. Dùng `bitset<10000005> isPrime;` chỉ tốn **$1.25\\text{ MB}$** và chạy siêu nhanh!",
+    "solutionCode": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXN = 10000000;\nbitset<MAXN + 5> isPrime;\n\nint main() {\n    isPrime.set(); // Bật toàn bộ bit lên 1\n    isPrime[0] = isPrime[1] = 0;\n    for (int i = 2; 1LL * i * i <= MAXN; i++) {\n        if (isPrime[i]) {\n            for (int j = i * i; j <= MAXN; j += i) isPrime[j] = 0;\n        }\n    }\n    cout << isPrime[9999991] << '\\n';\n    return 0;\n}"
+  },
+  "themisQuiz": [
+    {
+      "question": "Đề bài cho N <= 5000, giới hạn 1 giây. Độ phức tạp nào sau đây là AN TOÀN nhất để đạt 100% điểm?",
+      "options": [
+        "A. O(N^3)",
+        "B. O(N^2) hoặc O(N log N)",
+        "C. O(2^N)",
+        "D. O(N!)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Với N = 5000, N^2 = 2.5 * 10^7 phép tính, nằm gọn trong ngưỡng 10^8 phép tính/giây. O(N^3) = 1.25 * 10^11 sẽ TLE."
+    },
+    {
+      "question": "Mảng `long long a[5000][5000]` chiếm xấp xỉ bao nhiêu RAM?",
+      "options": [
+        "A. 20 MB",
+        "B. 100 MB",
+        "C. 200 MB",
+        "D. 400 MB"
+      ],
+      "correctIndex": 2,
+      "explanation": "5000 * 5000 = 2.5 * 10^7 phần tử. Mỗi `long long` tốn 8 bytes => 2.5 * 10^7 * 8 = 2 * 10^8 bytes ≈ 200 MB."
+    },
+    {
+      "question": "Kỹ thuật nào giúp giảm bộ nhớ mảng `bool` 10^7 phần tử từ ~10 MB xuống còn ~1.2 MB?",
+      "options": [
+        "A. Dùng vector<int>",
+        "B. Dùng std::bitset",
+        "C. Dùng std::set<int>",
+        "D. Khai báo biến cục bộ trong main()"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mỗi phần tử trong `bitset` chỉ chiếm đúng 1 bit (1/8 byte), giúp giảm 8 lần bộ nhớ so với `bool`."
+    }
+  ],
+  "practiceLinks": [
+    {
+      "title": "AtCoder Educational DP Contest",
+      "platform": "AtCoder",
+      "url": "https://atcoder.jp/contests/dp"
+    }
+  ]
+}

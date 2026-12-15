@@ -43,6 +43,7 @@ export default function App() {
     saveNote,
     saveQuizAnswers,
     addMistake,
+    markMistakeReviewed,
     deleteMistake,
     setLastLessonId,
     setDailyGoal,
@@ -53,6 +54,22 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState('dashboard');
   const [activeLessonId, setActiveLessonId] = useState(null);
+  const [examTrack, setExamTrack] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('algopath_exam_track');
+      return saved === 'B' || saved === 'C2' || saved === 'C1' ? saved : 'all';
+    } catch {
+      return 'all';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('algopath_exam_track', examTrack);
+    } catch {
+      // ignore
+    }
+  }, [examTrack]);
   const [theme, setTheme] = useState(() => {
     try {
       const saved = window.localStorage.getItem('algopath_theme');
@@ -302,18 +319,23 @@ export default function App() {
             todayCount={todayCount}
             dailyGoal={dailyGoal}
             lastLessonId={lastLessonId}
+            examTrack={examTrack}
+            onChangeExamTrack={setExamTrack}
             onOpenLesson={handleOpenLesson}
           />
         ) : activeTab === 'roadmap' ? (
           <Roadmap
             progressMap={progressMap}
             notesMap={notesMap}
+            examTrack={examTrack}
+            onChangeExamTrack={setExamTrack}
             onOpenLesson={handleOpenLesson}
           />
         ) : activeTab === 'mistakes' ? (
           <MistakeLog
             mistakes={mistakes}
             onAddMistake={addMistake}
+            onMarkReviewed={markMistakeReviewed}
             onDeleteMistake={deleteMistake}
           />
         ) : activeTab === 'lab' ? (
@@ -342,7 +364,7 @@ export default function App() {
             <span>Lộ trình Lập trình Thi đấu C++17 chuẩn Themis (Số 0 &rarr; VOI)</span>
           </div>
           <div className="font-mono text-[11px] text-slate-400">
-            52 chuyên đề &middot; 349+ bài thực hành CPPro &middot; Stress Testing Lab
+            {CURRICULUM.length} chuyên đề &middot; Đa bảng THT (B, C2, C1) &middot; Stress Testing Lab
           </div>
         </div>
       </footer>
