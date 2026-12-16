@@ -1,0 +1,1384 @@
+// Kho dữ liệu Cẩm nang Phản xạ & Thư viện Code Mẫu (Chuẩn C++17 Personal Template)
+
+export const COMPLEXITY_MAP = [
+  {
+    limit: 'N ≤ 10…12',
+    bigO: 'O(N!)',
+    algos: 'Sinh hoán vị (next_permutation), Quay lui vét cạn toàn phần',
+  },
+  {
+    limit: 'N ≤ 20…22',
+    bigO: 'O(2^N) · N',
+    algos: 'Bitmask, Bitmask DP (MASK/BIT), Quay lui cắt nhánh',
+  },
+  {
+    limit: 'N ≤ 40',
+    bigO: 'O(2^(N/2))',
+    algos: 'Meet in the Middle (Chia đôi tập)',
+  },
+  {
+    limit: 'N ≤ 500',
+    bigO: 'O(N^3)',
+    algos: 'Floyd-Warshall, Interval DP, Nhân ma trận nhỏ',
+  },
+  {
+    limit: 'N ≤ 3000…5000',
+    bigO: 'O(N^2)',
+    algos: 'DP 2D / Lưới / Knapsack / LCS, duyệt cặp (i, j)',
+  },
+  {
+    limit: 'N ≤ 10^5…2·10^5',
+    bigO: 'O(N log N)',
+    algos: 'Sort, Binary Search, Dijkstra, DSU, BIT, Segment Tree, LIS',
+  },
+  {
+    limit: 'N ≤ 10^6…5·10^6',
+    bigO: 'O(N) / O(N log log N)',
+    algos: 'Sàng nguyên tố, Prefix Sum, Two Pointers, Mono Stack/Deque, BFS/DFS, KMP/Z',
+  },
+  {
+    limit: 'N ≤ 10^9…10^18',
+    bigO: 'O(√N) / O(log N) / O(1)',
+    algos: 'Công thức toán học, Chặt nhị phân đáp án, binPow, Nhân ma trận, Digit DP',
+  },
+];
+
+export const CHEATSHEET_CATEGORIES = [
+  { id: 'math', label: '1. Số học & Tổ hợp' },
+  { id: 'array_search', label: '2. Mảng, Nén & Tìm kiếm' },
+  { id: 'greedy_two_pointers', label: '3. Hai con trỏ, Tham lam & Vét cạn' },
+  { id: 'monotonic', label: '4. Stack & Deque đơn điệu' },
+  { id: 'dp', label: '5. Quy hoạch động (DP)' },
+  { id: 'graph_tree', label: '6. Đồ thị & Cây' },
+  { id: 'ds', label: '7. Cấu trúc dữ liệu đoạn' },
+  { id: 'string_geo', label: '8. Xâu & Hình học 2D' },
+];
+
+export const CHEATSHEET_ITEMS = [
+  // ============================================================================
+  // NHÓM 1: SỐ HỌC & TỔ HỢP (math)
+  // ============================================================================
+  {
+    id: 'sieve-spf',
+    category: 'math',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Sàng nguyên tố + Sàng SPF & Phân tích thừa số O(log X)',
+    recognition: 'Kiểm tra nguyên tố nhiều số hoặc phân tích thừa số cho Q ≤ 10^5 truy vấn với A_i ≤ 10^6…10^7.',
+    complexity: 'Thời gian: O(M log log M) dựng, O(log X) phân tích | Bộ nhớ: O(M)',
+    usage: 'Gọi sieveSPF(1000000); một lần đầu solve(), sau đó gọi factorize(x) để lấy danh sách {p, số mũ}.',
+    traps: [
+      'Chạy vòng lặp i * i <= x cho mỗi truy vấn khiến 10^5 truy vấn bị TLE.',
+      'Viết i * i <= limit bằng int có thể tràn số nếu limit gần 10^9 → phải viết 1LL * i * i <= limit.',
+      'Quên kiểm tra x == 1 hoặc x == 0 trước khi dùng kết quả isPrime[x].',
+    ],
+    code: `int spf[1000005];
+
+void sieveSPF(int limit) {
+    iota(spf, spf + limit + 1, 0);
+    spf[0] = spf[1] = 0;
+    for (int i = 2; 1LL * i * i <= limit; i++) {
+        if (spf[i] == i) {
+            for (int j = i * i; j <= limit; j += i) {
+                if (spf[j] == j) spf[j] = i;
+            }
+        }
+    }
+}
+
+vector<pii> factorize(int x) {
+    vector<pii> res;
+    while (x > 1) {
+        int p = spf[x], cnt = 0;
+        while (x % p == 0) { x /= p; cnt++; }
+        res.pb({p, cnt});
+    }
+    return res;
+}`,
+  },
+  {
+    id: 'divisors-prime-sqrt',
+    category: 'math',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Đếm ước, Tổng ước & Kiểm tra nguyên tố O(√N)',
+    recognition: 'Đề cho một vài số N ≤ 10^12…10^14 và hỏi có phải số nguyên tố không, đếm số ước hoặc tính tổng các ước.',
+    complexity: 'Thời gian: O(√N) | Bộ nhớ: O(1)',
+    usage: 'Gọi isPrime(n) hoặc getDivisorStats(n) trả về {số ước, tổng ước}.',
+    traps: [
+      'Khi n là số chính phương (i * i == n), cộng/đếm cả i và n / i sẽ bị đếm trùng 2 lần.',
+      'Dùng vòng lặp i * i <= n với int khi n > 2·10^9 gây tràn số âm → luôn dùng ll i.',
+      'Quên trường hợp n < 2 (0 và 1 không phải số nguyên tố).',
+    ],
+    code: `bool isPrime(ll n) {
+    if (n < 2) return false;
+    if (n == 2 || n == 3) return true;
+    if (n % 2 == 0 || n % 3 == 0) return false;
+    for (ll i = 5; i * i <= n; i += 6) {
+        if (n % i == 0 || n % (i + 2) == 0) return false;
+    }
+    return true;
+}
+
+pll getDivisorStats(ll n) {
+    ll cnt = 0, sum = 0;
+    for (ll i = 1; i * i <= n; i++) {
+        if (n % i == 0) {
+            cnt++; sum += i;
+            if (i != n / i) { cnt++; sum += n / i; }
+        }
+    }
+    return {cnt, sum}; // {so uoc, tong uoc}
+}`,
+  },
+  {
+    id: 'combinatorics-ncr',
+    category: 'math',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Nghịch đảo Modulo & Tổ hợp C(n, k) mod MOD',
+    recognition: 'Đếm số cách chọn K phần tử, đi trên lưới, chia kẹo Euler với N ≤ 2·10^5 và kết quả lấy dư 10^9 + 7.',
+    complexity: 'Thời gian: O(N + log MOD) chuẩn bị, O(1) mỗi C(n, k) | Bộ nhớ: O(N)',
+    usage: 'Gọi initComb(n); đầu solve() (tận dụng hàm binPow có sẵn trong Template), rồi gọi nCr(n, k).',
+    traps: [
+      'Chia trực tiếp (a / b) % MOD là sai hoàn toàn → phải nhân với binPow(b, MOD - 2).',
+      'Không kiểm tra r < 0 || r > n trả về 0 gây truy cập âm mảng fact/invFact.',
+      'Nhân 3 số fact[n] * invFact[r] * invFact[n - r] cùng lúc không % MOD ở giữa gây tràn long long.',
+    ],
+    code: `ll fact[MAXN], invFact[MAXN];
+
+void initComb(int n) {
+    fact[0] = invFact[0] = 1;
+    for (int i = 1; i <= n; i++) fact[i] = fact[i - 1] * i % MOD;
+    invFact[n] = binPow(fact[n], MOD - 2);
+    for (int i = n - 1; i >= 1; i--) invFact[i] = invFact[i + 1] * (i + 1) % MOD;
+}
+
+ll nCr(int n, int r) {
+    if (r < 0 || r > n) return 0;
+    return fact[n] * invFact[r] % MOD * invFact[n - r] % MOD;
+}`,
+  },
+  {
+    id: 'matrix-exponentiation',
+    category: 'math',
+    level: 'Quốc gia (VOI)',
+    isCore20: false,
+    title: 'Nhân Ma trận giải Truy hồi tuyến tính (N ≤ 10^18)',
+    recognition: 'Tính F_N của dãy truy hồi tuyến tính bậc K (K ≤ 50, Fibonacci, lát gạch, đếm đường đi độ dài N) với N ≤ 10^18.',
+    complexity: 'Thời gian: O(K^3 log N) | Bộ nhớ: O(K^2)',
+    usage: 'Khởi tạo Matrix T(k); điền hệ số chuyển, rồi tính T = matPow(T, n - 1); và nhân với vector cơ sở.',
+    traps: [
+      'Quên dùng ma trận đơn vị (ident = true) khi khởi tạo biến res trong matPow.',
+      'Tràn long long khi cộng dồn nhiều tích → phải % MOD ngay trong vòng lặp j hoặc dùng __int128 nếu MOD > 10^9.',
+      'Sai số mũ n vs n - 1 (lệch 1 bước chuyển trạng thái).',
+    ],
+    code: `struct Matrix {
+    int n;
+    vector<vector<ll>> m;
+    Matrix(int _n = 0, bool ident = false) : n(_n), m(_n, vector<ll>(_n, 0)) {
+        if (ident) for (int i = 0; i < n; i++) m[i][i] = 1;
+    }
+    Matrix operator*(const Matrix &o) const {
+        Matrix res(n);
+        for (int i = 0; i < n; i++)
+            for (int k = 0; k < n; k++) if (m[i][k])
+                for (int j = 0; j < n; j++)
+                    res.m[i][j] = (res.m[i][j] + m[i][k] * o.m[k][j]) % MOD;
+        return res;
+    }
+};
+
+Matrix matPow(Matrix a, ll b) {
+    Matrix res(a.n, true);
+    while (b > 0) {
+        if (b & 1) res = res * a;
+        a = a * a;
+        b >>= 1;
+    }
+    return res;
+}`,
+  },
+
+  // ============================================================================
+  // NHÓM 2: MẢNG, CỘNG DỒN, NÉN & TÌM KIẾM (array_search)
+  // ============================================================================
+  {
+    id: 'freq-offset',
+    category: 'array_search',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Mảng đánh dấu tần suất + Dịch trục OFFSET xử lý số âm',
+    recognition: 'Đếm số cặp (i, j) có a[i] + a[j] = K hoặc kiểm tra xuất hiện với |A_i| ≤ 10^6 (có số âm).',
+    complexity: 'Thời gian: O(N) | Bộ nhớ: O(MAXVAL)',
+    usage: 'Khai báo cnt[2 * OFFSET + 5], truy cập tần suất của giá trị x qua cnt[x + OFFSET].',
+    traps: [
+      'Truy cập trực tiếp cnt[x] khi x < 0 gây Runtime Error (truy cập chỉ số âm).',
+      'Quên kiểm tra điều kiện biên |need| <= OFFSET trước khi đọc cnt[need + OFFSET].',
+      'Dùng unordered_map<ll, int> dễ bị hack test gây TLE trên Codeforces/Themis.',
+    ],
+    code: `const int OFFSET = 1000000;
+int cntFreq[2000005];
+
+ll countPairsWithSum(const vector<int> &a, int target) {
+    ll ans = 0;
+    for (int x : a) {
+        int need = target - x;
+        if (abs(need) <= OFFSET) ans += cntFreq[need + OFFSET];
+        cntFreq[x + OFFSET]++;
+    }
+    for (int x : a) cntFreq[x + OFFSET] = 0; // Reset sach cho multi-test
+    return ans;
+}`,
+  },
+  {
+    id: 'prefix-diff-1d-2d',
+    category: 'array_search',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Mảng cộng dồn 1D/2D & Mảng hiệu 1D (Cập nhật đoạn O(1))',
+    recognition: 'Nhiều truy vấn hỏi tổng đoạn [L, R] / hình chữ nhật (x1, y1)..(x2, y2), hoặc cộng +X lên đoạn [L, R] rồi mới in mảng.',
+    complexity: 'Thời gian: O(N) / O(R·C) chuẩn bị, O(1) mỗi thao tác | Bộ nhớ: O(N) / O(R·C)',
+    usage: 'Dùng mảng 1-based; gọi buildPref1D/getSum1D, updateDiff1D + buildFromDiff, hoặc buildPref2D/getRect2D.',
+    traps: [
+      'Quên dùng kiểu ll cho mảng cộng dồn (tổng 10^5 số 10^9 vượt 2·10^9).',
+      'Mảng hiệu 1D quên chừa kích thước N + 2 khi cập nhật diff[r + 1] -= val.',
+      'Cộng dồn 2D quên cộng lại phần giao pref[x1 - 1][y1 - 1].',
+    ],
+    code: `vector<ll> buildPref1D(const vector<ll> &a) { // a 1-based
+    vector<ll> pref(sz(a), 0);
+    for (int i = 1; i < sz(a); i++) pref[i] = pref[i - 1] + a[i];
+    return pref;
+}
+
+void addRangeDiff(vector<ll> &diff, int l, int r, ll val) { // diff size n + 2
+    diff[l] += val;
+    diff[r + 1] -= val;
+}
+
+ll getRect2D(const vector<vector<ll>> &pref, int x1, int y1, int x2, int y2) {
+    return pref[x2][y2] - pref[x1 - 1][y2] - pref[x2][y1 - 1] + pref[x1 - 1][y1 - 1];
+}`,
+  },
+  {
+    id: 'coordinate-compression',
+    category: 'array_search',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Nén tọa độ (Đưa A_i ≤ 10^9 về 1…N)',
+    recognition: 'Giá trị lên tới ±10^9 nhưng N ≤ 2·10^5 và bài toán chỉ quan tâm thứ tự lớn/bé hoặc cần làm chỉ số cho BIT.',
+    complexity: 'Thời gian: O(N log N) | Bộ nhớ: O(N)',
+    usage: 'Gọi vector<int> b = compress(a); trả về mảng mới có giá trị trong [1..K] giữ nguyên thứ tự tương đối.',
+    traps: [
+      'Quên sort(all(vals)) trước khi gọi unique(all(vals)).',
+      'Quên +1 nếu dùng kết quả cho Fenwick Tree (BIT 1-based).',
+      'Chỉ nén mảng A mà quên nén thêm các giá trị truy vấn Q nếu truy vấn cũng có giá trị tới 10^9.',
+    ],
+    code: `vector<int> compress(const vector<ll> &a) {
+    vector<ll> vals = a;
+    sort(all(vals));
+    vals.erase(unique(all(vals)), vals.end());
+    vector<int> res(sz(a));
+    for (int i = 0; i < sz(a); i++) {
+        res[i] = (int)(lower_bound(all(vals), a[i]) - vals.begin()) + 1;
+    }
+    return res;
+}`,
+  },
+  {
+    id: 'binary-search-answer',
+    category: 'array_search',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Chặt nhị phân trên đáp án & Chặt nhị phân số thực (100 bước)',
+    recognition: 'Tìm "LỚN NHẤT của giá trị nhỏ nhất", "NHỎ NHẤT của giá trị lớn nhất", hoặc bài hình học/vận tốc sai số 10^-6.',
+    complexity: 'Thời gian: O(N log(MaxVal)) / O(100·N) | Bộ nhớ: O(1)',
+    usage: 'Cài hàm check(mid) đơn điệu, rồi gọi findMinAns(lo, hi) hoặc findMaxAns(lo, hi) hoặc bsReal(lo, hi).',
+    traps: [
+      'Viết mid = (lo + hi) / 2 bị tràn số khi lo + hi > 2^63 - 1 → phải viết lo + (hi - lo) / 2.',
+      'Chặt nhị phân số thực dùng while (hi - lo > 1e-9) dễ lặp vô tận do sai số double → lặp cố định 100 bước là an toàn tuyệt đối.',
+      'Đặt cận hi quá nhỏ (ví dụ 1e9 thay vì 1e18).',
+    ],
+    code: `bool checkAns(ll mid) {
+    return true; // Cai dat dieu kien kiem tra theo de bai
+}
+
+ll findMinAns(ll lo, ll hi) {
+    ll ans = hi;
+    while (lo <= hi) {
+        ll mid = lo + (hi - lo) / 2;
+        if (checkAns(mid)) { ans = mid; hi = mid - 1; }
+        else lo = mid + 1;
+    }
+    return ans;
+}
+
+ll findMaxAns(ll lo, ll hi) {
+    ll ans = lo;
+    while (lo <= hi) {
+        ll mid = lo + (hi - lo) / 2;
+        if (checkAns(mid)) { ans = mid; lo = mid + 1; }
+        else hi = mid - 1;
+    }
+    return ans;
+}
+
+ld bsReal(ld lo, ld hi) {
+    for (int step = 0; step < 100; step++) {
+        ld mid = (lo + hi) / 2.0;
+        if (mid >= 0) hi = mid; // Thay bang checkReal(mid)
+        else lo = mid;
+    }
+    return (lo + hi) / 2.0;
+}`,
+  },
+
+  // ============================================================================
+  // NHÓM 3: HAI CON TRỎ, THAM LAM & VÉT CẠN THÔNG MINH (greedy_two_pointers)
+  // ============================================================================
+  {
+    id: 'two-pointers',
+    category: 'greedy_two_pointers',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Hai con trỏ / Cửa sổ trượt (Đoạn con tổng ≤ S)',
+    recognition: 'Tìm đoạn con dài nhất hoặc đếm số đoạn con liên tiếp có tổng ≤ S trên mảng SỐ DƯƠNG (A_i ≥ 0).',
+    complexity: 'Thời gian: O(N) | Bộ nhớ: O(1)',
+    usage: 'Gọi countSubarraysAtMostS(a, S) hoặc longestSubarrayAtMostS(a, S) với mảng 0-based.',
+    traps: [
+      'Áp dụng Two Pointers khi mảng có số âm (tính đơn điệu bị phá vỡ -> phải dùng Prefix Sum + nén/BIT).',
+      'Quên dùng long long cho biến sum và biến ans (số đoạn lên tới N*(N+1)/2 ~ 2·10^10).',
+      'Lệch chỉ số r - l + 1 khi cửa sổ rỗng (khi l > r).',
+    ],
+    code: `ll countSubarraysAtMostS(const vector<ll> &a, ll S) {
+    ll sum = 0, ans = 0;
+    int l = 0;
+    for (int r = 0; r < sz(a); r++) {
+        sum += a[r];
+        while (l <= r && sum > S) {
+            sum -= a[l];
+            l++;
+        }
+        ans += (r - l + 1);
+    }
+    return ans;
+}`,
+  },
+  {
+    id: 'greedy-struct-cmp',
+    category: 'greedy_two_pointers',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Tham lam + Hàm cmp cho struct (Nhân chéo chống sai số)',
+    recognition: 'Chọn lịch họp không giao nhau, sắp xếp công việc theo tỷ lệ W_i / T_i (Exchange Argument).',
+    complexity: 'Thời gian: O(N log N) | Bộ nhớ: O(N)',
+    usage: 'Định nghĩa struct Job, gọi sort(all(jobs), cmpRatio); để sắp xếp giảm dần theo w/t bằng tích chéo nguyên.',
+    traps: [
+      'Dùng <= hoặc >= trong hàm cmp của std::sort gây Segmentation Fault (vi phạm Strict Weak Ordering).',
+      'Chia double (1.0 * a.w / a.t) gây sai số làm WA → luôn nhân chéo 1LL * a.w * b.t > 1LL * b.w * a.t.',
+      'Quên dùng const Job &a, const Job &b khiến std::sort copy thừa gây chậm.',
+    ],
+    code: `struct Job {
+    ll w, t;
+    int id;
+};
+
+bool cmpRatio(const Job &a, const Job &b) {
+    // So sanh a.w / a.t > b.w / b.t bang tich cheo nguyen (khong dung <=)
+    ll lhs = a.w * b.t;
+    ll rhs = b.w * a.t;
+    if (lhs != rhs) return lhs > rhs;
+    return a.id < b.id;
+}`,
+  },
+  {
+    id: 'bitmask-backtrack-subtask',
+    category: 'greedy_two_pointers',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Vét cạn Bitmask O(2^N) & Quay lui cắt nhánh (Ăn Subtask)',
+    recognition: 'N ≤ 20 (Subtask 1/2 hoặc bài nhỏ), thử mọi cách chọn tập con hoặc phân chia thành 2 nhóm.',
+    complexity: 'Thời gian: O(2^N · N) | Bộ nhớ: O(1) hoặc O(N)',
+    usage: 'Dùng enumerateSubsets(a) để duyệt 2^N tập con bằng MASK/BIT, hoặc backtrack(idx, curSum) có cận cắt nhánh.',
+    traps: [
+      'Dùng (1 << i) thay vì MASK(i) gây tràn int khi i >= 31.',
+      'Viết (mask >> i) & 1 == 1 không bọc ngoặc (== ưu tiên cao hơn &) → luôn dùng BIT(mask, i).',
+      'Không cắt nhánh sớm (curSum > limit) khiến quay lui N = 22 bị TLE.',
+    ],
+    code: `ll bestSubsetSum(const vector<ll> &a, ll limit) {
+    int n = sz(a);
+    ll best = 0;
+    for (int mask = 0; mask < MASK(n); mask++) {
+        ll sum = 0;
+        for (int i = 0; i < n; i++) {
+            if (BIT(mask, i)) sum += a[i];
+        }
+        if (sum <= limit) ckmax(best, sum);
+    }
+    return best;
+}`,
+  },
+  {
+    id: 'meet-in-the-middle',
+    category: 'greedy_two_pointers',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'Meet in the Middle (N ≤ 40, vector + sort + upper_bound)',
+    recognition: 'N ≤ 40, cần chọn tập con có tổng ≤ S hoặc bằng S (S ≤ 10^15 nên không thể DP cái túi).',
+    complexity: 'Thời gian: O(2^(N/2) · (N/2)) | Bộ nhớ: O(2^(N/2))',
+    usage: 'Gọi genHalfSums cho nửa trái [0..n/2) và nửa phải [n/2..n), sort nửa phải rồi chặt nhị phân tìm cặp.',
+    traps: [
+      'Dùng std::map để lưu 2^20 trạng thái gây TLE và MLE → phải dùng vector<ll> + sort + upper_bound.',
+      'Quên trường hợp tập con rỗng (tổng = 0) trong cả hai nửa.',
+      'Tràn bộ nhớ nếu sinh cả hai nửa vượt quá 2·10^6 phần tử không cần thiết.',
+    ],
+    code: `vector<ll> genHalfSums(const vector<ll> &a, int l, int r) {
+    int len = r - l;
+    vector<ll> sums;
+    sums.reserve(MASK(len));
+    for (int mask = 0; mask < MASK(len); mask++) {
+        ll s = 0;
+        for (int i = 0; i < len; i++) if (BIT(mask, i)) s += a[l + i];
+        sums.pb(s);
+    }
+    return sums;
+}
+
+ll mitmMaxSum(const vector<ll> &a, ll S) {
+    int mid = sz(a) / 2;
+    vector<ll> L = genHalfSums(a, 0, mid);
+    vector<ll> R = genHalfSums(a, mid, sz(a));
+    sort(all(R));
+    ll ans = 0;
+    for (ll x : L) {
+        if (x > S) continue;
+        auto it = upper_bound(all(R), S - x);
+        if (it != R.begin()) ckmax(ans, x + *prev(it));
+    }
+    return ans;
+}`,
+  },
+
+  // ============================================================================
+  // NHÓM 4: NGĂN XẾP & HÀNG ĐỢI ĐƠN ĐIỆU (monotonic)
+  // ============================================================================
+  {
+    id: 'monotonic-stack',
+    category: 'monotonic',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'Monotonic Stack (Gần nhất trái/phải & Hình chữ nhật Max)',
+    recognition: 'Tìm phần tử nhỏ/lớn hơn gần nhất bên trái/phải cho mỗi vị trí, hoặc diện tích hình chữ nhật lớn nhất (Histogram).',
+    complexity: 'Thời gian: O(N) | Bộ nhớ: O(N)',
+    usage: 'Gọi maxHistogramArea(h) với h 1-based (size n + 1) để tính diện tích lớn nhất.',
+    traps: [
+      'Gọi st.top() khi chưa kiểm tra !st.empty() gây Runtime Error.',
+      'Chiều rộng đoạn [L[i] + 1 .. R[i] - 1] có độ dài là R[i] - L[i] - 1 (rất dễ nhầm thành R[i] - L[i]).',
+      'Tràn int khi nhân h[i] * width → phải ép kiểu ll.',
+    ],
+    code: `ll maxHistogramArea(int n, const vector<ll> &h) { // h 1-based
+    vector<int> L(n + 1, 0), R(n + 1, n + 1);
+    stack<int> st;
+    for (int i = 1; i <= n; i++) {
+        while (!st.empty() && h[st.top()] >= h[i]) st.pop();
+        L[i] = st.empty() ? 0 : st.top();
+        st.push(i);
+    }
+    while (!st.empty()) st.pop();
+    for (int i = n; i >= 1; i--) {
+        while (!st.empty() && h[st.top()] >= h[i]) st.pop();
+        R[i] = st.empty() ? n + 1 : st.top();
+        st.push(i);
+    }
+    ll ans = 0;
+    for (int i = 1; i <= n; i++) ckmax(ans, h[i] * (R[i] - L[i] - 1));
+    return ans;
+}`,
+  },
+  {
+    id: 'monotonic-deque',
+    category: 'monotonic',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'Monotonic Deque (Min/Max trên mọi đoạn độ dài K trong O(N))',
+    recognition: 'Tìm Min hoặc Max của mọi cửa sổ [i - K + 1 .. i] trượt trên mảng N ≤ 10^6, hoặc tối ưu DP chuyển từ đoạn [i - K .. i - 1].',
+    complexity: 'Thời gian: O(N) | Bộ nhớ: O(K)',
+    usage: 'Gọi slidingWindowMin(a, k) trả về mảng min của từng cửa sổ có độ dài k (0-based).',
+    traps: [
+      'Lưu giá trị a[i] vào deque thay vì lưu CHỈ SỐ i nên không biết khi nào phần tử đầu bị trượt ra ngoài cửa sổ.',
+      'Quên pop_front() khi dq.front() <= i - k.',
+      'In kết quả ngay từ i = 0 khi cửa sổ chưa đủ K phần tử (phải đợi i >= k - 1).',
+    ],
+    code: `vector<ll> slidingWindowMin(const vector<ll> &a, int k) {
+    deque<int> dq; // Luu chi so
+    vector<ll> res;
+    for (int i = 0; i < sz(a); i++) {
+        while (!dq.empty() && dq.front() <= i - k) dq.pop_front();
+        while (!dq.empty() && a[dq.back()] >= a[i]) dq.pop_back();
+        dq.pb(i);
+        if (i >= k - 1) res.pb(a[dq.front()]);
+    }
+    return res;
+}`,
+  },
+
+  // ============================================================================
+  // NHÓM 5: QUY HOẠCH ĐỘNG (dp)
+  // ============================================================================
+  {
+    id: 'dp-1d-2d-grid',
+    category: 'dp',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'DP 1D cơ bản & DP Lưới 2D (Đếm đường đi / Tổng lớn nhất)',
+    recognition: 'Leo cầu thang, robot đi từ (1, 1) đến (R, C) chỉ đi phải/xuống, đếm số cách mod MOD hoặc tối ưu tổng.',
+    complexity: 'Thời gian: O(R · C) | Bộ nhớ: O(R · C)',
+    usage: 'Khởi tạo dp[1][1], lặp i = 1..R, j = 1..C cộng từ ô trên dp[i - 1][j] và ô trái dp[i][j - 1].',
+    traps: [
+      'Quên kiểm tra ô vật cản (grid[1][1] == \'#\') ngay từ ô xuất phát.',
+      'Quên chia dư % MOD ở mỗi bước cộng khiến tổng vượt giới hạn long long.',
+      'Khởi tạo giá trị cơ sở dp[0][1] = 1 làm nhầm khi ô (1, 1) bị chặn.',
+    ],
+    code: `ll countGridPaths(int R, int C, const vector<string> &grid) { // grid 0-based
+    vector<vector<ll>> dp(R + 1, vector<ll>(C + 1, 0));
+    if (grid[0][0] == '#') return 0;
+    dp[1][1] = 1;
+    for (int i = 1; i <= R; i++) {
+        for (int j = 1; j <= C; j++) {
+            if ((i == 1 && j == 1) || grid[i - 1][j - 1] == '#') continue;
+            dp[i][j] = (dp[i - 1][j] + dp[i][j - 1]) % MOD;
+        }
+    }
+    return dp[R][C];
+}`,
+  },
+  {
+    id: 'dp-knapsack',
+    category: 'dp',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'DP Cái túi 0/1 & Cái túi vô hạn (Tối ưu mảng 1D)',
+    recognition: 'Chọn tập vật tổng trọng lượng ≤ W để tổng giá trị lớn nhất (mỗi vật 1 lần → duyệt ngược; vô hạn lần → duyệt xuôi).',
+    complexity: 'Thời gian: O(N · W) | Bộ nhớ: O(W)',
+    usage: 'Gọi knapsack01(w, v, W) hoặc knapsackUnbounded(w, v, W).',
+    traps: [
+      'Cái túi 0/1 duyệt j xuôi từ w[i] đến W khiến một vật bị chọn nhiều lần.',
+      'Cái túi vô hạn duyệt j ngược khiến mỗi vật chỉ được chọn 1 lần.',
+      'Khai báo mảng DP 2D N × W khi N = 1000, W = 10^5 gây tràn bộ nhớ MLE (10^8 * 8 bytes = 800MB).',
+    ],
+    code: `ll knapsack01(const vector<int> &w, const vector<ll> &v, int W) {
+    vector<ll> dp(W + 1, 0);
+    for (int i = 0; i < sz(w); i++) {
+        for (int j = W; j >= w[i]; j--) { // Duyet NGUOC cho 0/1
+            ckmax(dp[j], dp[j - w[i]] + v[i]);
+        }
+    }
+    return dp[W];
+}
+
+ll knapsackUnbounded(const vector<int> &w, const vector<ll> &v, int W) {
+    vector<ll> dp(W + 1, 0);
+    for (int i = 0; i < sz(w); i++) {
+        for (int j = w[i]; j <= W; j++) { // Duyet XUOI cho vo han
+            ckmax(dp[j], dp[j - w[i]] + v[i]);
+        }
+    }
+    return dp[W];
+}`,
+  },
+  {
+    id: 'dp-lis-nlogn',
+    category: 'dp',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Dãy con tăng dài nhất (LIS) O(N log N) + Truy vết',
+    recognition: 'Tìm độ dài (hoặc in ra) dãy con tăng dài nhất với N ≤ 2·10^5 (DP O(N^2) sẽ bị TLE).',
+    complexity: 'Thời gian: O(N log N) | Bộ nhớ: O(N)',
+    usage: 'Gọi getLIS(a) trả về vector các phần tử thuộc dãy con tăng ngặt dài nhất.',
+    traps: [
+      'Lấy trực tiếp mảng tail làm đáp án LIS là SAI (tail chỉ giữ giá trị kết thúc nhỏ nhất, không phải dãy con thật).',
+      'Dùng lower_bound cho tăng NGẶT (<), còn nếu đề hỏi KHÔNG GIẢM (<=) thì phải đổi thành upper_bound.',
+      'Quên reverse(all(lis)) sau khi truy vết ngược từ cuối.',
+    ],
+    code: `vector<ll> getLIS(const vector<ll> &a) {
+    int n = sz(a);
+    vector<ll> tail;
+    vector<int> tailIdx, par(n, -1);
+    for (int i = 0; i < n; i++) {
+        int pos = (int)(lower_bound(all(tail), a[i]) - tail.begin());
+        if (pos == sz(tail)) { tail.pb(a[i]); tailIdx.pb(i); }
+        else { tail[pos] = a[i]; tailIdx[pos] = i; }
+        if (pos > 0) par[i] = tailIdx[pos - 1];
+    }
+    vector<ll> lis;
+    for (int cur = tailIdx.back(); cur != -1; cur = par[cur]) lis.pb(a[cur]);
+    reverse(all(lis));
+    return lis;
+}`,
+  },
+  {
+    id: 'dp-lcs',
+    category: 'dp',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Xâu con chung dài nhất (LCS) & Truy vết xâu',
+    recognition: 'Cho 2 xâu S, T (|S|, |T| ≤ 3000), tìm độ dài hoặc in ra xâu con chung (không nhất thiết liên tiếp) dài nhất.',
+    complexity: 'Thời gian: O(|S| · |T|) | Bộ nhớ: O(|S| · |T|)',
+    usage: 'Gọi getLCS(s, t) trả về xâu con chung dài nhất của s và t.',
+    traps: [
+      'Lệch chỉ số 0-based của string với 1-based của bảng dp (nhớ so sánh s[i - 1] == t[j - 1]).',
+      'Quên reverse(all(res)) khi truy vết ngược từ (n, m) về (0, 0).',
+      'Nếu |S|·|T| lên tới 10^7 và chỉ hỏi độ dài → dùng mảng lăn 1D tránh MLE.',
+    ],
+    code: `string getLCS(const string &s, const string &t) {
+    int n = sz(s), m = sz(t);
+    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            if (s[i - 1] == t[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;
+            else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+    string res;
+    int i = n, j = m;
+    while (i > 0 && j > 0) {
+        if (s[i - 1] == t[j - 1]) { res.pb(s[i - 1]); i--; j--; }
+        else if (dp[i - 1][j] >= dp[i][j - 1]) i--;
+        else j--;
+    }
+    reverse(all(res));
+    return res;
+}`,
+  },
+  {
+    id: 'dp-interval',
+    category: 'dp',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'DP Đoạn (Interval DP — Lặp theo độ dài len tăng dần)',
+    recognition: 'Gộp 2 đống sỏi kề nhau, nhân dãy ma trận, xóa đoạn đối xứng, cắt thanh gỗ với N ≤ 500.',
+    complexity: 'Thời gian: O(N^3) | Bộ nhớ: O(N^2)',
+    usage: 'Gọi minMergeStones(a) (1-based), dùng pref để lấy tổng đoạn [l, r] trong O(1).',
+    traps: [
+      'Lặp l từ 1..n, r từ l..n thay vì lặp độ dài len tăng dần khiến trạng thái con chưa được tính.',
+      'Khởi tạo dp[l][r] = INF khi tìm min nhưng quên đặt dp[i][i] = 0.',
+      'Dùng int thay vì ll khi chi phí cộng dồn vượt 2·10^9.',
+    ],
+    code: `ll minMergeStones(int n, const vector<ll> &a) { // a 1-based
+    vector<ll> pref(n + 1, 0);
+    for (int i = 1; i <= n; i++) pref[i] = pref[i - 1] + a[i];
+    vector<vector<ll>> dp(n + 1, vector<ll>(n + 1, INF));
+    for (int i = 1; i <= n; i++) dp[i][i] = 0;
+    for (int len = 2; len <= n; len++) {
+        for (int l = 1; l + len - 1 <= n; l++) {
+            int r = l + len - 1;
+            ll sumLR = pref[r] - pref[l - 1];
+            for (int k = l; k < r; k++) {
+                ckmin(dp[l][r], dp[l][k] + dp[k + 1][r] + sumLR);
+            }
+        }
+    }
+    return dp[1][n];
+}`,
+  },
+  {
+    id: 'dp-bitmask',
+    category: 'dp',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'DP Trạng thái (Bitmask DP — N ≤ 20, MASK/BIT)',
+    recognition: 'N ≤ 20, bài toán TSP (đi qua mọi đỉnh), phân công N việc cho N người, hoặc chọn tập hợp không kề nhau.',
+    complexity: 'Thời gian: O(N^2 · 2^N) | Bộ nhớ: O(N · 2^N)',
+    usage: 'Gọi tspBitmask(n, cost) để tìm chu trình Hamilton ngắn nhất xuất phát và quay về đỉnh 0.',
+    traps: [
+      'Viết 1 << i hoặc 1 << n không dùng MASK(i) gây tràn hoặc lỗi ưu tiên toán tử.',
+      'Quên kiểm tra dp[mask][u] == INF trước khi cộng cost[u][v] (có thể tràn nếu INF lớn).',
+      'Khai báo mảng [1 << 20][20] kiểu ll tốn ~168MB RAM — chú ý giới hạn bộ nhớ 128MB/256MB.',
+    ],
+    code: `ll tspBitmask(int n, const vector<vector<ll>> &cost) {
+    vector<vector<ll>> dp(MASK(n), vector<ll>(n, INF));
+    dp[MASK(0)][0] = 0;
+    for (int mask = 1; mask < MASK(n); mask++) {
+        for (int u = 0; u < n; u++) {
+            if (!BIT(mask, u) || dp[mask][u] == INF) continue;
+            for (int v = 0; v < n; v++) {
+                if (BIT(mask, v)) continue;
+                ckmin(dp[mask | MASK(v)][v], dp[mask][u] + cost[u][v]);
+            }
+        }
+    }
+    ll ans = INF;
+    for (int u = 0; u < n; u++) ckmin(ans, dp[MASK(n) - 1][u] + cost[u][0]);
+    return ans;
+}`,
+  },
+  {
+    id: 'dp-tree-rerooting',
+    category: 'dp',
+    level: 'Quốc gia (VOI)',
+    isCore20: false,
+    title: 'DP trên Cây (Tính sz[u] & Rerooting chuyển gốc O(1))',
+    recognition: 'Tính tổng khoảng cách từ MỌI đỉnh đến tất cả các đỉnh khác trên cây (N ≤ 2·10^5).',
+    complexity: 'Thời gian: O(N) | Bộ nhớ: O(N)',
+    usage: 'Chạy dfsDown(1, 0) tính sz[u] và down[u], sau đó chạy dfsReroot(1, 0, n) để tính ans[u] cho mọi gốc u.',
+    traps: [
+      'Quên trừ sz[v] và cộng (n - sz[v]) khi chuyển gốc từ u sang con v.',
+      'Dùng int cho tổng khoảng cách trên cây đường thẳng N = 2·10^5 (tổng tới N*(N-1)/2 ~ 2·10^10 -> tràn int).',
+      'Đệ quy DFS quá sâu trên cây đường thẳng có thể tràn Stack Windows (cần lưu ý giới hạn stack).',
+    ],
+    code: `vector<int> treeG[MAXN];
+ll subSz[MAXN], downSum[MAXN], ansTree[MAXN];
+
+void dfsDown(int u, int p) {
+    subSz[u] = 1;
+    downSum[u] = 0;
+    for (int v : treeG[u]) {
+        if (v == p) continue;
+        dfsDown(v, u);
+        subSz[u] += subSz[v];
+        downSum[u] += downSum[v] + subSz[v];
+    }
+}
+
+void dfsReroot(int u, int p, int n) {
+    for (int v : treeG[u]) {
+        if (v == p) continue;
+        ansTree[v] = ansTree[u] - subSz[v] + (n - subSz[v]);
+        dfsReroot(v, u, n);
+    }
+}`,
+  },
+  {
+    id: 'dp-digit',
+    category: 'dp',
+    level: 'Quốc gia (VOI)',
+    isCore20: false,
+    title: 'Digit DP (Đếm số thỏa điều kiện trong đoạn [L, R])',
+    recognition: 'Đếm số lượng số trong đoạn [L, R] (R ≤ 10^18) có tổng chữ số chia hết cho D / không có 2 chữ số kề giống nhau.',
+    complexity: 'Thời gian: O(Số chữ số · Trạng thái · 10) | Bộ nhớ: O(Số chữ số · Trạng thái)',
+    usage: 'Tính countUpTo(R) - countUpTo(L - 1) hoặc kiểm tra trực tiếp L nếu L là số rất lớn dạng string.',
+    traps: [
+      'Chỉ lưu memo cho trạng thái !tight (vì khi tight == true không dùng chung được giữa các số giới hạn khác nhau).',
+      'Quên xử lý leading_zero khi điều kiện có liên quan đến số 0 đứng đầu.',
+      'Tính L - 1 bị sai khi L = 0.',
+    ],
+    code: `string numStr;
+ll memoDigit[20][200][2];
+
+ll dfsDigit(int pos, int sumDig, bool tight, int modD) {
+    if (pos == sz(numStr)) return (sumDig % modD == 0);
+    if (!tight && memoDigit[pos][sumDig][0] != -1) return memoDigit[pos][sumDig][0];
+    int lim = tight ? (numStr[pos] - '0') : 9;
+    ll res = 0;
+    for (int d = 0; d <= lim; d++) {
+        res = (res + dfsDigit(pos + 1, (sumDig + d) % modD, tight && (d == lim), modD)) % MOD;
+    }
+    if (!tight) memoDigit[pos][sumDig][0] = res;
+    return res;
+}
+
+ll solveDigitDP(ll x, int modD) {
+    if (x < 0) return 0;
+    numStr = to_string(x);
+    memset(memoDigit, -1, sizeof(memoDigit));
+    return dfsDigit(0, 0, true, modD);
+}`,
+  },
+
+  // ============================================================================
+  // NHÓM 6: ĐỒ THỊ & CÂY (graph_tree)
+  // ============================================================================
+  {
+    id: 'dfs-bfs-adj',
+    category: 'graph_tree',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'DFS / BFS danh sách kề (Thành phần liên thông & Đường ngắn nhất)',
+    recognition: 'Đếm vùng liên thông, kiểm tra 2 đỉnh nối được tới nhau, hoặc đường đi ít cạnh nhất trên đồ thị không trọng số.',
+    complexity: 'Thời gian: O(V + E) | Bộ nhớ: O(V + E)',
+    usage: 'Đọc cạnh vào adj[u].pb(v), gọi bfsGraph(start, n) hoặc dfsComp(u) cho các đỉnh chưa thăm.',
+    traps: [
+      'Quên reset mảng vis[] / dist[] và adj[1..n] giữa các bộ test trong while (t--).',
+      'Đánh dấu vis[v] = true khi pop ra khỏi queue thay vì đánh dấu ngay khi push vào queue (gây push trùng TLE/MLE).',
+      'Nhầm đồ thị vô hướng với có hướng khi thêm cạnh.',
+    ],
+    code: `vector<int> adjG[MAXN];
+bool visG[MAXN];
+
+void dfsComp(int u) {
+    visG[u] = true;
+    for (int v : adjG[u]) {
+        if (!visG[v]) dfsComp(v);
+    }
+}
+
+vector<int> bfsShortest(int n, int start) {
+    vector<int> dist(n + 1, -1);
+    queue<int> q;
+    dist[start] = 0;
+    q.push(start);
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        for (int v : adjG[u]) {
+            if (dist[v] == -1) {
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
+        }
+    }
+    return dist;
+}`,
+  },
+  {
+    id: 'bfs-grid-multisource',
+    category: 'graph_tree',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'BFS Lưới 2D (dx[], dy[]) & BFS Đa nguồn',
+    recognition: 'Thoát khỏi mê cung, lửa cháy lan từ nhiều điểm cùng lúc đến mỗi ô trên bảng R × C.',
+    complexity: 'Thời gian: O(R · C) | Bộ nhớ: O(R · C)',
+    usage: 'Đưa TẤT CẢ các điểm xuất phát (nguồn) vào queue với dist = 0 trước khi chạy vòng while (!q.empty()).',
+    traps: [
+      'Chạy BFS riêng cho từng nguồn gây TLE O(K · R · C) → phải đẩy tất cả nguồn vào cùng 1 queue ban đầu.',
+      'Quên kiểm tra biên 0 <= nx && nx < R && 0 <= ny && ny < C trước khi truy cập grid[nx][ny].',
+      'Dùng nhầm mảng char khi có ô chứa khoảng trắng nếu đọc bằng cin >> grid[i].',
+    ],
+    code: `vector<vector<int>> bfsMultiSourceGrid(int R, int C, const vector<string> &grid, const vector<pii> &sources) {
+    vector<vector<int>> dist(R, vector<int>(C, -1));
+    queue<pii> q;
+    for (auto [sx, sy] : sources) {
+        dist[sx][sy] = 0;
+        q.push({sx, sy});
+    }
+    while (!q.empty()) {
+        auto [x, y] = q.front(); q.pop();
+        for (int dir = 0; dir < 4; dir++) {
+            int nx = x + dx[dir], ny = y + dy[dir];
+            if (nx < 0 || nx >= R || ny < 0 || ny >= C) continue;
+            if (grid[nx][ny] == '#' || dist[nx][ny] != -1) continue;
+            dist[nx][ny] = dist[x][y] + 1;
+            q.push({nx, ny});
+        }
+    }
+    return dist;
+}`,
+  },
+  {
+    id: 'dijkstra-minheap',
+    category: 'graph_tree',
+    level: 'Cấp Trường / Cụm',
+    isCore20: true,
+    title: 'Dijkstra Min-Heap (if (d > dist[u]) continue; + ckmin)',
+    recognition: 'Tìm đường đi ngắn nhất từ 1 đỉnh (hoặc nhiều đỉnh) trên đồ thị có trọng số KHÔNG ÂM (w ≥ 0).',
+    complexity: 'Thời gian: O((V + E) log V) | Bộ nhớ: O(V + E)',
+    usage: 'Lưu cạnh {v, w} vào vector<pll> adj[MAXN], gọi dijkstra(n, start) trả về mảng dist[1..n].',
+    traps: [
+      'Quên dòng if (d > dist[u]) continue; khiến đỉnh bị duyệt lại nhiều lần gây TLE.',
+      'Dùng priority_queue mặc định (Max-Heap) mà không thêm greater<pll>.',
+      'Khai báo dist kiểu int hoặc INF = 1e9 (tổng trọng số lên tới 10^14 sẽ bị tràn).',
+    ],
+    code: `vector<pll> adjW[MAXN]; // {dinh ke, trong so}
+
+vector<ll> dijkstra(int n, int start) {
+    vector<ll> dist(n + 1, INF);
+    priority_queue<pll, vector<pll>, greater<pll>> pq;
+    dist[start] = 0;
+    pq.push({0, start});
+    while (!pq.empty()) {
+        auto [d, u] = pq.top(); pq.pop();
+        if (d > dist[u]) continue;
+        for (auto [v, w] : adjW[u]) {
+            if (ckmin(dist[v], dist[u] + w)) {
+                pq.push({dist[v], v});
+            }
+        }
+    }
+    return dist;
+}`,
+  },
+  {
+    id: 'floyd-warshall',
+    category: 'graph_tree',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'Floyd-Warshall (N ≤ 500, vòng k ngoài cùng)',
+    recognition: 'N ≤ 500, hỏi đường đi ngắn nhất giữa MỌI cặp đỉnh (u, v) với nhiều truy vấn.',
+    complexity: 'Thời gian: O(N^3) | Bộ nhớ: O(N^2)',
+    usage: 'Khởi tạo d[i][i] = 0, d[u][v] = min(d[u][v], w) cho mọi cạnh, rồi gọi floydWarshall(n, d).',
+    traps: [
+      'Đặt vòng k vào trong (i -> j -> k) thay vì k ở ngoài cùng làm sai kết quả.',
+      'Dùng LLONG_MAX làm INF nên khi cộng d[i][k] + d[k][j] bị tràn sang số âm (INF = 1e18 thì an toàn).',
+      'Quên kiểm tra d[i][k] < INF && d[k][j] < INF khi đồ thị có cạnh âm.',
+    ],
+    code: `void floydWarshall(int n, vector<vector<ll>> &d) {
+    for (int k = 1; k <= n; k++) {
+        for (int i = 1; i <= n; i++) {
+            if (d[i][k] == INF) continue;
+            for (int j = 1; j <= n; j++) {
+                if (d[k][j] < INF) ckmin(d[i][j], d[i][k] + d[k][j]);
+            }
+        }
+    }
+}`,
+  },
+  {
+    id: 'dsu-kruskal',
+    category: 'graph_tree',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'struct DSU & Cây khung nhỏ nhất Kruskal',
+    recognition: 'Gộp thành phần liên thông động, kiểm tra chu trình, tìm cây khung nhỏ nhất (MST) với M cạnh.',
+    complexity: 'Thời gian: O(M log M) | Bộ nhớ: O(N + M)',
+    usage: 'Dùng struct DSU riêng cho bài gộp tập, hoặc gọi kruskalMST(n, edges) trả về tổng trọng số MST (-1 nếu không liên thông).',
+    traps: [
+      'Quên kiểm tra số cạnh đã nối == n - 1 để phát hiện đồ thị không liên thông.',
+      'Không cài Union by Size / Rank hoặc Path Compression làm DSU thoái hóa thành O(N).',
+      'Tổng trọng số MST vượt 2·10^9 nhưng lại dùng int.',
+    ],
+    code: `struct DSU {
+    vector<int> p, sz;
+    DSU(int n = 0) { init(n); }
+    void init(int n) {
+        p.resize(n + 1);
+        sz.assign(n + 1, 1);
+        iota(all(p), 0);
+    }
+    int find(int v) { return p[v] == v ? v : p[v] = find(p[v]); }
+    bool unite(int a, int b) {
+        a = find(a); b = find(b);
+        if (a == b) return false;
+        if (sz[a] < sz[b]) swap(a, b);
+        p[b] = a; sz[a] += sz[b];
+        return true;
+    }
+};
+
+struct Edge { int u, v; ll w; };
+
+ll kruskalMST(int n, vector<Edge> &edges) {
+    sort(all(edges), [](const Edge &a, const Edge &b) { return a.w < b.w; });
+    DSU dsu(n);
+    ll total = 0; int used = 0;
+    for (const auto &e : edges) {
+        if (dsu.unite(e.u, e.v)) {
+            total += e.w;
+            if (++used == n - 1) break;
+        }
+    }
+    return used == n - 1 ? total : -1;
+}`,
+  },
+  {
+    id: 'topo-sort-kahn',
+    category: 'graph_tree',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'Sắp xếp Topo (Kahn BFS — Phát hiện chu trình có hướng)',
+    recognition: 'Xếp thứ tự công việc có ràng buộc trước-sau (u phải làm trước v), hoặc kiểm tra đồ thị có hướng có chu trình không.',
+    complexity: 'Thời gian: O(V + E) | Bộ nhớ: O(V + E)',
+    usage: 'Gọi topoSort(n, adj), nếu sz(order) < n chứng tỏ đồ thị có chu trình.',
+    traps: [
+      'Nhầm lẫn bậc vào (in-degree) với bậc ra khi dựng đồ thị.',
+      'Khi đề yêu cầu thứ tự từ điển nhỏ nhất nhưng lại dùng queue thường thay vì priority_queue Min-Heap.',
+      'Quên kiểm tra sz(order) < n để phát hiện chu trình.',
+    ],
+    code: `vector<int> topoSort(int n, const vector<vector<int>> &adj) {
+    vector<int> indeg(n + 1, 0);
+    for (int u = 1; u <= n; u++)
+        for (int v : adj[u]) indeg[v]++;
+    queue<int> q;
+    for (int i = 1; i <= n; i++) if (indeg[i] == 0) q.push(i);
+    vector<int> order;
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        order.pb(u);
+        for (int v : adj[u]) {
+            if (--indeg[v] == 0) q.push(v);
+        }
+    }
+    return order; // Neu sz(order) < n => Co chu trinh
+}`,
+  },
+  {
+    id: 'tarjan-scc-bridges',
+    category: 'graph_tree',
+    level: 'Quốc gia (VOI)',
+    isCore20: false,
+    title: 'Tarjan tìm Khớp, Cầu & Thành phần liên thông mạnh (SCC)',
+    recognition: 'Đếm cầu/khớp trên đồ thị vô hướng, hoặc nén đồ thị có hướng thành DAG (SCC) để DP.',
+    complexity: 'Thời gian: O(V + E) | Bộ nhớ: O(V + E)',
+    usage: 'Gọi tarjanBridge(u, -1) cho cầu vô hướng, hoặc tarjanSCC(u) để gán nhãn compId[u] cho từng SCC.',
+    traps: [
+      'Khi tìm cầu trên đồ thị vô hướng CÓ ĐA CẠNH, kiểm tra v == p bị sai → phải truyền chỉ số cạnh pEdgeId.',
+      'Quên kiểm tra onStack[v] khi cập nhật low[u] = min(low[u], tin[v]) trong Tarjan SCC.',
+      'Không reset timer, sccCnt, onStack khi chạy nhiều test.',
+    ],
+    code: `vector<int> sccAdj[MAXN];
+int tin[MAXN], low[MAXN], compId[MAXN], timerT = 0, sccCnt = 0;
+bool onStack[MAXN];
+stack<int> stTarjan;
+
+void tarjanSCC(int u) {
+    tin[u] = low[u] = ++timerT;
+    stTarjan.push(u); onStack[u] = true;
+    for (int v : sccAdj[u]) {
+        if (!tin[v]) {
+            tarjanSCC(v);
+            ckmin(low[u], low[v]);
+        } else if (onStack[v]) {
+            ckmin(low[u], tin[v]);
+        }
+    }
+    if (low[u] == tin[u]) {
+        sccCnt++;
+        while (true) {
+            int v = stTarjan.top(); stTarjan.pop();
+            onStack[v] = false;
+            compId[v] = sccCnt;
+            if (v == u) break;
+        }
+    }
+}`,
+  },
+  {
+    id: 'lca-binary-lifting',
+    category: 'graph_tree',
+    level: 'Quốc gia (VOI)',
+    isCore20: false,
+    title: 'LCA bằng Binary Lifting (Tính khoảng cách 2 đỉnh trên cây)',
+    recognition: 'Nhiều truy vấn hỏi tổ tiên chung gần nhất hoặc khoảng cách dist(u, v) trên cây N ≤ 2·10^5.',
+    complexity: 'Thời gian: O(N log N) dựng, O(log N) mỗi truy vấn | Bộ nhớ: O(N log N)',
+    usage: 'Gọi dfsLCA(1, 0) một lần, sau đó gọi getLCA(u, v) và distOnTree(u, v).',
+    traps: [
+      'Quên kiểm tra if (u == v) return u; sau khi đưa u, v về cùng độ sâu.',
+      'Chọn LOG quá nhỏ (2^17 = 131072 < 2·10^5 → phải chọn LOG = 19 hoặc 20).',
+      'Quên đặt up[1][0] = 0 hoặc cho gốc tự trỏ gây sai khi nhảy vượt gốc.',
+    ],
+    code: `const int LOG = 20;
+vector<int> treeAdj[MAXN];
+int up[MAXN][LOG], depthT[MAXN];
+
+void dfsLCA(int u, int p) {
+    up[u][0] = p;
+    for (int j = 1; j < LOG; j++) up[u][j] = up[up[u][j - 1]][j - 1];
+    for (int v : treeAdj[u]) {
+        if (v == p) continue;
+        depthT[v] = depthT[u] + 1;
+        dfsLCA(v, u);
+    }
+}
+
+int getLCA(int u, int v) {
+    if (depthT[u] < depthT[v]) swap(u, v);
+    int diff = depthT[u] - depthT[v];
+    for (int j = 0; j < LOG; j++) if (BIT(diff, j)) u = up[u][j];
+    if (u == v) return u;
+    for (int j = LOG - 1; j >= 0; j--) {
+        if (up[u][j] != up[v][j]) { u = up[u][j]; v = up[v][j]; }
+    }
+    return up[u][0];
+}
+
+int distOnTree(int u, int v) {
+    return depthT[u] + depthT[v] - 2 * depthT[getLCA(u, v)];
+}`,
+  },
+
+  // ============================================================================
+  // NHÓM 7: CẤU TRÚC DỮ LIỆU TRUY VẤN ĐOẠN (ds)
+  // ============================================================================
+  {
+    id: 'sparse-table',
+    category: 'ds',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'Sparse Table (RMQ Min/Max/GCD tĩnh trong O(1))',
+    recognition: 'Mảng KHÔNG thay đổi (tĩnh), nhưng có tới 10^6 truy vấn hỏi Min / Max / GCD trên đoạn [L, R].',
+    complexity: 'Thời gian: O(N log N) dựng, O(1) mỗi truy vấn | Bộ nhớ: O(N log N)',
+    usage: 'Khởi tạo SparseTable st(a); (a 1-based), sau đó gọi st.queryMin(l, r) trong O(1).',
+    traps: [
+      'Chỉ dùng O(1) được cho phép toán lũy đẳng (Min, Max, GCD, AND, OR) — KHÔNG dùng O(1) cho Tổng.',
+      'Tính sai log2(r - l + 1) hoặc không tiền xử lý mảng lg[] làm mất O(1).',
+      'Khai báo mảng [20][MAXN] tốn bộ nhớ khi MAXN lớn — chú ý giới hạn RAM.',
+    ],
+    code: `struct SparseTable {
+    int n;
+    vector<int> lg;
+    vector<vector<ll>> st;
+    SparseTable(const vector<ll> &a) { // a 1-based
+        n = sz(a) - 1;
+        lg.assign(n + 1, 0);
+        for (int i = 2; i <= n; i++) lg[i] = lg[i >> 1] + 1;
+        int K = lg[n] + 1;
+        st.assign(K, vector<ll>(n + 1));
+        for (int i = 1; i <= n; i++) st[0][i] = a[i];
+        for (int k = 1; k < K; k++)
+            for (int i = 1; i + MASK(k) - 1 <= n; i++)
+                st[k][i] = min(st[k - 1][i], st[k - 1][i + MASK(k - 1)]);
+    }
+    ll queryMin(int l, int r) const {
+        int k = lg[r - l + 1];
+        return min(st[k][l], st[k][r - MASK(k) + 1]);
+    }
+};`,
+  },
+  {
+    id: 'fenwick-bit',
+    category: 'ds',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'struct BIT (Fenwick Tree 1-based: Cập nhật điểm & Tổng đoạn)',
+    recognition: 'Vừa cập nhật cộng tại 1 vị trí vừa hỏi tổng đoạn [L, R], hoặc đếm cặp nghịch thế (Inversion Count).',
+    complexity: 'Thời gian: O(log N) mỗi thao tác | Bộ nhớ: O(N)',
+    usage: 'Khai báo BIT bit(n); dùng bit.add(idx, delta) và bit.rangeSum(l, r) (1-based).',
+    traps: [
+      'Truyền idx = 0 vào add(0, delta) khiến vòng lặp idx += idx & -idx chạy vô tận gây TLE.',
+      'Quên dùng kiểu ll cho mảng bit[] khi tổng vượt 2·10^9.',
+      'Dùng BIT khi mảng ban đầu có giá trị tới 10^9 mà chưa Nén tọa độ.',
+    ],
+    code: `struct BIT {
+    int n;
+    vector<ll> bit;
+    BIT(int _n = 0) : n(_n), bit(_n + 1, 0) {}
+    void add(int idx, ll delta) {
+        for (; idx <= n; idx += idx & -idx) bit[idx] += delta;
+    }
+    ll sum(int idx) const {
+        ll res = 0;
+        for (; idx > 0; idx -= idx & -idx) res += bit[idx];
+        return res;
+    }
+    ll rangeSum(int l, int r) const {
+        if (l > r) return 0;
+        return sum(r) - sum(l - 1);
+    }
+};`,
+  },
+  {
+    id: 'segment-tree-lazy',
+    category: 'ds',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'struct SegTree + Lazy Propagation (push cả update và query)',
+    recognition: 'Vừa cập nhật cộng/gán trên cả đoạn [u, v], vừa truy vấn tổng/min/max trên đoạn [u, v] với Q ≤ 2·10^5.',
+    complexity: 'Thời gian: O(log N) mỗi thao tác | Bộ nhớ: O(4N)',
+    usage: 'Khai báo SegTree st(n); gọi st.build(1, 1, n, a), st.update(1, 1, n, u, v, val), st.query(1, 1, n, u, v).',
+    traps: [
+      'Quên gọi push(id, l, r) trong hàm query làm đọc phải dữ liệu chưa đẩy xuống con.',
+      'Khai báo kích thước nhỏ hơn 4 * N + 5 gây Runtime Error ở các nút lá sâu.',
+      'Quên nhân (r - l + 1) khi cộng lazy vào tổng đoạn st[id].',
+    ],
+    code: `struct SegTree {
+    int n;
+    vector<ll> st, lazy;
+    SegTree(int _n = 0) : n(_n), st(4 * _n + 5, 0), lazy(4 * _n + 5, 0) {}
+
+    void push(int id, int l, int r) {
+        if (!lazy[id]) return;
+        int mid = (l + r) >> 1;
+        st[id << 1] += lazy[id] * (mid - l + 1);
+        lazy[id << 1] += lazy[id];
+        st[id << 1 | 1] += lazy[id] * (r - mid);
+        lazy[id << 1 | 1] += lazy[id];
+        lazy[id] = 0;
+    }
+    void build(int id, int l, int r, const vector<ll> &a) {
+        if (l == r) { st[id] = a[l]; return; }
+        int mid = (l + r) >> 1;
+        build(id << 1, l, mid, a);
+        build(id << 1 | 1, mid + 1, r, a);
+        st[id] = st[id << 1] + st[id << 1 | 1];
+    }
+    void update(int id, int l, int r, int u, int v, ll val) {
+        if (v < l || r < u) return;
+        if (u <= l && r <= v) {
+            st[id] += val * (r - l + 1);
+            lazy[id] += val;
+            return;
+        }
+        push(id, l, r);
+        int mid = (l + r) >> 1;
+        update(id << 1, l, mid, u, v, val);
+        update(id << 1 | 1, mid + 1, r, u, v, val);
+        st[id] = st[id << 1] + st[id << 1 | 1];
+    }
+    ll query(int id, int l, int r, int u, int v) {
+        if (v < l || r < u) return 0;
+        if (u <= l && r <= v) return st[id];
+        push(id, l, r);
+        int mid = (l + r) >> 1;
+        return query(id << 1, l, mid, u, v) + query(id << 1 | 1, mid + 1, r, u, v);
+    }
+};`,
+  },
+
+  // ============================================================================
+  // NHÓM 8: XÂU & HÌNH HỌC 2D (string_geo)
+  // ============================================================================
+  {
+    id: 'rolling-hash-kmp',
+    category: 'string_geo',
+    level: 'Cấp Tỉnh / TP',
+    isCore20: false,
+    title: 'Rolling Hash (O(1) so sánh đoạn) & KMP / Z-Function',
+    recognition: 'Tìm xâu mẫu P trong xâu T, kiểm tra xâu con đối xứng, đếm xâu con phân biệt hoặc tìm chu kỳ xâu.',
+    complexity: 'Thời gian: O(|S| + |T|) | Bộ nhớ: O(|S| + |T|)',
+    usage: 'Dùng RollingHash rh(s); gọi rh.get(l, r) (1-based), hoặc gọi prefixFunction(s) cho KMP.',
+    traps: [
+      'Rolling Hash dùng 1 modulo nhỏ hoặc base <= 26 dễ bị đụng độ (hash collision) ở test khó.',
+      'Quên + MOD trước khi % MOD khi tính hiệu (h[r] - h[l - 1] * p[len] % MOD) gây ra mã hash âm.',
+      'Nhầm lẫn chỉ số 0-based của string với 1-based của RollingHash.',
+    ],
+    code: `struct RollingHash {
+    static const ll BASE = 311;
+    vector<ll> h, p;
+    RollingHash(const string &s) {
+        int n = sz(s);
+        h.assign(n + 1, 0); p.assign(n + 1, 1);
+        for (int i = 1; i <= n; i++) {
+            p[i] = p[i - 1] * BASE % MOD;
+            h[i] = (h[i - 1] * BASE + s[i - 1]) % MOD;
+        }
+    }
+    ll get(int l, int r) const { // 1-based [l..r]
+        return (h[r] - h[l - 1] * p[r - l + 1] % MOD + MOD) % MOD;
+    }
+};
+
+vector<int> kmpPrefix(const string &s) {
+    int n = sz(s);
+    vector<int> pi(n, 0);
+    for (int i = 1; i < n; i++) {
+        int j = pi[i - 1];
+        while (j > 0 && s[i] != s[j]) j = pi[j - 1];
+        if (s[i] == s[j]) j++;
+        pi[i] = j;
+    }
+    return pi;
+}`,
+  },
+  {
+    id: 'binary-trie-xor',
+    category: 'string_geo',
+    level: 'Quốc gia (VOI)',
+    isCore20: false,
+    title: 'Binary Trie (Tìm Max XOR đoạn con — Luôn chèn 0 trước)',
+    recognition: 'Tìm 2 phần tử hoặc đoạn con [L, R] có tổng XOR lớn nhất trong mảng A_i ≤ 10^9.',
+    complexity: 'Thời gian: O(N · 30) | Bộ nhớ: O(N · 30)',
+    usage: 'Khởi tạo BinaryTrie trie; gọi trie.insert(0); trước khi duyệt prefix XOR và gọi trie.maxXor(prefXor).',
+    traps: [
+      'Quên insert(0) ban đầu khiến bỏ sót các đoạn con bắt đầu từ vị trí 1 ([1..r]).',
+      'Khai báo số nút Trie quá nhỏ (phải tối đa N * 31 nút, khoảng 6·10^6 cho N = 2·10^5).',
+      'Duyệt bit từ 0 lên 29 thay vì từ 29 xuống 0 (bit cao nhất quyết định độ lớn XOR).',
+    ],
+    code: `struct BinaryTrie {
+    struct Node { int nxt[2] = {-1, -1}; };
+    vector<Node> tr;
+    BinaryTrie() { tr.pb(Node()); }
+
+    void insert(int x) {
+        int u = 0;
+        for (int b = 29; b >= 0; b--) {
+            int bit = (x >> b) & 1;
+            if (tr[u].nxt[bit] == -1) {
+                tr[u].nxt[bit] = sz(tr);
+                tr.pb(Node());
+            }
+            u = tr[u].nxt[bit];
+        }
+    }
+    int maxXor(int x) const {
+        int u = 0, res = 0;
+        for (int b = 29; b >= 0; b--) {
+            int bit = (x >> b) & 1;
+            if (tr[u].nxt[bit ^ 1] != -1) {
+                res |= (1 << b);
+                u = tr[u].nxt[bit ^ 1];
+            } else {
+                u = tr[u].nxt[bit];
+            }
+        }
+        return res;
+    }
+};`,
+  },
+  {
+    id: 'geometry-2d',
+    category: 'string_geo',
+    level: 'Quốc gia (VOI)',
+    isCore20: false,
+    title: 'Hình học 2D cơ bản (struct Point, cross, 2S nguyên)',
+    recognition: 'Kiểm tra 3 điểm thẳng hàng, rẽ trái/phải (CCW), tính diện tích đa giác, bao lồi (Convex Hull).',
+    complexity: 'Thời gian: O(N) / O(N log N) | Bộ nhớ: O(N)',
+    usage: 'Dùng cross(A, B, C) kiểm tra hướng quay A->B->C, và polygonArea2(pts) trả về 2 * Diện tích nguyên.',
+    traps: [
+      'Dùng double tính diện tích sớm gây sai số dấu phẩy động → luôn giữ 2 * S dạng ll nguyên.',
+      'Tràn int khi nhân (b.x - a.x) * (c.y - a.y) khi tọa độ tới 10^9 (lúc này cần __int128 nếu tọa độ > 10^9).',
+      'Quên lấy trị tuyệt đối llabs(area2) khi tính diện tích đa giác.',
+    ],
+    code: `struct Point {
+    ll x, y;
+    Point operator-(const Point &o) const { return {x - o.x, y - o.y}; }
+};
+
+ll cross(const Point &a, const Point &b) {
+    return a.x * b.y - a.y * b.x;
+}
+
+ll ccw(const Point &a, const Point &b, const Point &c) {
+    return cross(b - a, c - a); // >0: re trai, <0: re phai, =0: thang hang
+}
+
+ll polygonArea2(const vector<Point> &pts) {
+    ll area2 = 0;
+    int n = sz(pts);
+    for (int i = 0; i < n; i++) {
+        area2 += cross(pts[i], pts[(i + 1) % n]);
+    }
+    return llabs(area2); // Tra ve 2 * S nguyen
+}`,
+  },
+];
+
+export const THEMIS_CHECKLIST = [
+  {
+    id: 'chk-task',
+    title: 'Tên file .CPP & #define TASK "TENBAI" khớp 100% chữ HOA/thường',
+    detail: 'Kiểm tra đúng tên bài trong đề, không còn để "TEST" hay "CODE", và đã bọc if (fopen(TASK ".INP", "r")).',
+  },
+  {
+    id: 'chk-ll',
+    title: 'Ép kiểu 1LL * a * b ở mọi phép nhân/cộng có thể vượt 2·10^9',
+    detail: 'Biến nhận là long long nhưng a * b là int vẫn bị tràn trước khi gán!',
+  },
+  {
+    id: 'chk-global',
+    title: 'Toàn bộ mảng lớn (10^5…10^6) đặt ở phạm vi toàn cục',
+    detail: 'Khai báo mảng lớn bên trong main() hoặc solve() sẽ gây tràn Stack Windows (RTE / 0 điểm).',
+  },
+  {
+    id: 'chk-reset',
+    title: 'Reset vừa đủ 1..n (không memset toàn mảng MAXN) trong while (t--)',
+    detail: 'Dữ liệu test trước dính sang test sau gây WA, còn memset MAXN trong multi-test gây TLE.',
+  },
+  {
+    id: 'chk-newline',
+    title: 'Dùng \'\\n\' thay cho endl ở mọi câu lệnh cout',
+    detail: 'endl ép flush buffer liên tục gây TLE khi in nhiều dòng.',
+  },
+  {
+    id: 'chk-sz',
+    title: 'Dùng sz(v) thay cho v.size() khi trừ đi 1 (sz(v) - 1)',
+    detail: 'v.size() trả về size_t (không dấu); khi vector rỗng 0 - 1 biến thành 1.8·10^19.',
+  },
+  {
+    id: 'chk-edge',
+    title: 'Tự test lại các trường hợp biên (Edge Cases)',
+    detail: 'N = 1, N = 2, mảng toàn số âm, số 0, toàn số bằng nhau, đồ thị không liên thông.',
+  },
+  {
+    id: 'chk-stress',
+    title: 'Chạy Stress Test với brute.cpp (nếu còn thời gian)',
+    detail: 'Chạy 100 test nhỏ N ≤ 8 để bắt [WA], sau đó ép N max để đo thời gian chạy thực tế dưới Time Limit.',
+  },
+];
