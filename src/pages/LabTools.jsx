@@ -17,12 +17,15 @@ import {
   ChevronUp,
   CheckCircle2,
   RotateCcw,
+  ShieldAlert,
 } from 'lucide-react';
 import CodeBlock from '../components/CodeBlock';
 import {
+  EXAM_LEVELS,
   COMPLEXITY_MAP,
   CHEATSHEET_CATEGORIES,
   CHEATSHEET_ITEMS,
+  THEMIS_TRAPS_GROUPS,
   THEMIS_CHECKLIST,
 } from '../data/cheatsheet';
 
@@ -44,23 +47,27 @@ function downloadCppFile(filename, content) {
 }
 
 const LEVEL_BADGE = {
-  'Cấp Trường / Cụm': 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
-  'Cấp Tỉnh / TP': 'bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
-  'Quốc gia (VOI)': 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/30',
+  'Cấp Trường': 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
+  'Cấp Cụm': 'bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-500/30',
+  'Cấp Thành phố / Tỉnh': 'bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
+  'Cấp Quốc gia (VOI)': 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/30',
 };
 
 export function LabTools() {
-  // 3 Tab chính: 'cheatsheet' (mặc định), 'template', 'checker'
+  // 4 Tab chính: 'cheatsheet' (mặc định), 'template', 'checker', 'traps'
   const [activeTool, setActiveTool] = useState('cheatsheet');
 
-  // --- Tab 1: Cẩm nang Dạng bài & Code mẫu ---
+  // --- Tab 1: Cẩm nang 40 Dạng bài & Code mẫu ---
   const [showReflex, setShowReflex] = useState(true);
   const [cheatQuery, setCheatQuery] = useState('');
   const [cheatCat, setCheatCat] = useState('all');
+  const [cheatLevel, setCheatLevel] = useState('all');
   const [onlyCore20, setOnlyCore20] = useState(false);
   const [expandedCards, setExpandedCards] = useState(() =>
-    Object.fromEntries(CHEATSHEET_ITEMS.slice(0, 3).map((item) => [item.id, true]))
+    Object.fromEntries(CHEATSHEET_ITEMS.slice(0, 2).map((item) => [item.id, true]))
   );
+
+  // --- Tab 4: Mẹo & Bẫy + Checklist ---
   const [checkedIds, setCheckedIds] = useState([]);
 
   const filteredCheats = useMemo(() => {
@@ -68,6 +75,7 @@ export function LabTools() {
     return CHEATSHEET_ITEMS.filter((item) => {
       if (onlyCore20 && !item.isCore20) return false;
       if (cheatCat !== 'all' && item.category !== cheatCat) return false;
+      if (cheatLevel !== 'all' && item.level !== cheatLevel) return false;
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
@@ -77,7 +85,7 @@ export function LabTools() {
         item.complexity.toLowerCase().includes(q)
       );
     });
-  }, [cheatQuery, cheatCat, onlyCore20]);
+  }, [cheatQuery, cheatCat, cheatLevel, onlyCore20]);
 
   const toggleCard = (id) => {
     setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -117,6 +125,7 @@ export function LabTools() {
     return CHEATSHEET_ITEMS.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
+        item.level.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q)
     );
   }, [snippetFilter]);
@@ -160,12 +169,13 @@ export function LabTools() {
       lines.push('');
       lines.push('ll getLCM(ll a, ll b) {');
       lines.push('    if (a == 0 || b == 0) return 0;');
-      lines.push('    return (a / std::gcd(a, b)) * b;');
+      lines.push('    ll g = std::gcd(llabs(a), llabs(b));');
+      lines.push('    return (llabs(a) / g) * llabs(b);');
       lines.push('}');
       lines.push('');
       lines.push(`ll binPow(ll a, ll b, ll mod = ${useConstants ? 'MOD' : '1000000007LL'}) {`);
       lines.push('    ll res = 1 % mod;');
-      lines.push('    a %= mod;');
+      lines.push('    a = (a % mod + mod) % mod; // An toàn cả khi a < 0 (yêu cầu 1 <= mod <= 2e9)');
       lines.push('    while (b > 0) {');
       lines.push('        if (b & 1) res = (res * a) % mod;');
       lines.push('        a = (a * a) % mod;');
@@ -197,7 +207,8 @@ export function LabTools() {
       lines.push('');
     }
 
-    lines.push('    if (fopen(TASK ".INP", "r")) {');
+    lines.push('    if (FILE *f = fopen(TASK ".INP", "r")) {');
+    lines.push('        fclose(f);');
     lines.push('        freopen(TASK ".INP", "r", stdin);');
     lines.push('        freopen(TASK ".OUT", "w", stdout);');
     lines.push('    }');
@@ -459,10 +470,8 @@ int main() {
     }
 
     for (int iTest = 1; iTest <= NUM_TESTS; iTest++) {
-        // 1. Sinh du lieu moi -> ghi ra ${name}.INP
         system("${genExec}");
 
-        // 2. Chay code toi uu (sol -> ghi ${name}.OUT) va bam gio thuc te
         auto t1 = chrono::high_resolution_clock::now();
         int exitSol = system("${solExec}");
         auto t2 = chrono::high_resolution_clock::now();
@@ -478,10 +487,8 @@ int main() {
             return 0;
         }
 
-        // 3. Chay code trau (brute -> ghi ${name}.ANS)
         system("${bruteExec}");
 
-        // 4. Doi chieu ${name}.OUT va ${name}.ANS
         if (system("${diffCmd}") != 0) {
             cout << "Test " << iTest << ": [WA] SAI KET QUA! ("
                  << fixed << setprecision(3) << elapsed << "s)\\n";
@@ -508,17 +515,14 @@ int main() {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Phòng Lab Thực Chiến &amp; Cẩm Nang C++17
+                Phòng Lab Thực Chiến HSG THPT &amp; VOI
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Cẩm nang phản xạ 36 dạng bài, trình tạo Personal Template Themis và bộ Stress Testing đồng bộ{' '}
+                Cẩm nang 40 dạng bài 4 cấp thi, trình tạo Personal Template C++17, bộ Stress Testing{' '}
                 <code className="font-mono text-xs bg-slate-100 dark:bg-[#1B263B] px-1.5 py-0.5 rounded">
-                  gen.cpp
+                  gen + checker
                 </code>{' '}
-                +{' '}
-                <code className="font-mono text-xs bg-slate-100 dark:bg-[#1B263B] px-1.5 py-0.5 rounded">
-                  checker.cpp
-                </code>.
+                và Checklist 15 phút cuối Themis.
               </p>
             </div>
           </div>
@@ -529,11 +533,11 @@ int main() {
           </span>
         </div>
 
-        {/* 3 Tab rõ ràng */}
+        {/* 4 Tab rõ ràng */}
         <div
           role="tablist"
           aria-label="Chọn công cụ Phòng Lab"
-          className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-xl bg-slate-100 dark:bg-[#1B263B] border border-slate-200 dark:border-white/[0.08]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-xl bg-slate-100 dark:bg-[#1B263B] border border-slate-200 dark:border-white/[0.08]"
         >
           <button
             type="button"
@@ -547,7 +551,7 @@ int main() {
             }`}
           >
             <BookOpen className="w-4 h-4 shrink-0" />
-            <span>Cẩm nang Dạng bài &amp; Code mẫu</span>
+            <span>Cẩm nang 40 Dạng bài</span>
           </button>
 
           <button
@@ -562,7 +566,7 @@ int main() {
             }`}
           >
             <FileCode2 className="w-4 h-4 shrink-0" />
-            <span>Trình Tạo Template C++17 Themis</span>
+            <span>Template C++17 Themis</span>
           </button>
 
           <button
@@ -577,17 +581,32 @@ int main() {
             }`}
           >
             <Terminal className="w-4 h-4 shrink-0" />
-            <span>Stress Testing (gen + checker)</span>
+            <span>Stress Testing</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTool === 'traps'}
+            onClick={() => setActiveTool('traps')}
+            className={`inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+              activeTool === 'traps'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
+            }`}
+          >
+            <ShieldAlert className="w-4 h-4 shrink-0" />
+            <span>Bẫy Themis &amp; Checklist</span>
           </button>
         </div>
       </section>
 
       {/* ===================================================================== */}
-      {/* TAB 1: CẨM NANG DẠNG BÀI & CODE MẪU (Mặc định mở đầu tiên) */}
+      {/* TAB 1: CẨM NANG 40 DẠNG BÀI & CODE MẪU */}
       {/* ===================================================================== */}
       {activeTool === 'cheatsheet' ? (
         <div className="space-y-6">
-          {/* Khối 1: Bảng Phản Xạ Theo Giới Hạn N */}
+          {/* Bảng Phản Xạ Theo Giới Hạn N */}
           <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
@@ -633,7 +652,7 @@ int main() {
             )}
           </section>
 
-          {/* Khối 2: Tìm kiếm + Bộ lọc 8 nhóm + Nút Tủ 20/20 */}
+          {/* Tìm kiếm + Bộ lọc 4 Cấp thi + 8 Nhóm + Tủ 20/20 */}
           <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="relative flex-1">
@@ -642,7 +661,7 @@ int main() {
                   type="text"
                   value={cheatQuery}
                   onChange={(e) => setCheatQuery(e.target.value)}
-                  placeholder="Tìm dạng bài, dấu hiệu đề bài, bẫy 0 điểm (VD: SPF, nCr, lưới, 10^9, BIT, Dijkstra)..."
+                  placeholder="Tìm dạng bài, dấu hiệu đề bài, bẫy 0 điểm (VD: SPF, nCr, lưới, 10⁹, BIT, Dijkstra)..."
                   className="w-full rounded-xl border border-slate-300 dark:border-white/[0.14] bg-slate-50 dark:bg-[#0B1120] pl-10 pr-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
@@ -657,10 +676,43 @@ int main() {
                 }`}
               >
                 <Flame className="w-4 h-4 shrink-0" />
-                <span>Chỉ hiện Tủ 20/20 Cấp Trường &amp; Cụm</span>
+                <span>Chỉ hiện Tủ 20/20 (Trường &amp; Cụm)</span>
               </button>
             </div>
 
+            {/* Bộ lọc 4 Cấp thi HSG THPT */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+                Cấp thi:
+              </span>
+              <button
+                type="button"
+                onClick={() => setCheatLevel('all')}
+                className={`px-2.5 py-1 rounded-lg text-xs font-extrabold border transition cursor-pointer ${
+                  cheatLevel === 'all'
+                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                    : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
+                }`}
+              >
+                Tất cả 4 cấp
+              </button>
+              {EXAM_LEVELS.map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => setCheatLevel(lvl)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-extrabold border transition cursor-pointer ${
+                    cheatLevel === lvl
+                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                      : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
+                  }`}
+                >
+                  {lvl}
+                </button>
+              ))}
+            </div>
+
+            {/* Bộ lọc 8 Chuyên đề */}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -673,23 +725,20 @@ int main() {
               >
                 Tất cả ({CHEATSHEET_ITEMS.length})
               </button>
-              {CHEATSHEET_CATEGORIES.map((cat) => {
-                const active = cheatCat === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setCheatCat(cat.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
-                      active
-                        ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
-                        : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08] hover:border-slate-300'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
+              {CHEATSHEET_CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setCheatCat(cat.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                    cheatCat === cat.id
+                      ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
+                      : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08] hover:border-slate-300'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.06] text-xs">
@@ -718,7 +767,7 @@ int main() {
             </div>
           </section>
 
-          {/* Khối 3: Danh sách các thẻ Dạng bài (Accordion thoáng đẹp) */}
+          {/* Danh sách 40 thẻ dạng bài */}
           <div className="space-y-4">
             {filteredCheats.length === 0 ? (
               <div className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] p-8 text-center text-sm text-slate-500 dark:text-slate-400">
@@ -772,7 +821,6 @@ int main() {
                     {isOpen && (
                       <div className="px-5 pb-5 pt-1 space-y-4 border-t border-slate-100 dark:border-white/[0.06]">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs pt-3">
-                          {/* Độ phức tạp & Cách gọi */}
                           <div className="rounded-xl border border-blue-200 dark:border-blue-500/30 bg-blue-50/60 dark:bg-blue-500/10 p-3.5 space-y-2">
                             <div>
                               <span className="font-extrabold text-[#2563EB] dark:text-blue-300 uppercase tracking-wider text-[11px]">
@@ -792,7 +840,6 @@ int main() {
                             </div>
                           </div>
 
-                          {/* Hộp cảnh báo Bẫy 0 điểm */}
                           <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/80 dark:bg-rose-500/10 p-3.5 space-y-1.5">
                             <div className="font-extrabold text-rose-700 dark:text-rose-300 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                               <AlertTriangle className="w-3.5 h-3.5" />
@@ -818,79 +865,12 @@ int main() {
               })
             )}
           </div>
-
-          {/* Khối 4: Checklist 15 Phút Cuối Giờ Phòng Thi Themis */}
-          <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  Checklist 15 Phút Cuối Giờ Phòng Thi Themis
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Tick rà soát đủ 8 mục sinh tử trước khi đóng bài nộp lên máy chấm.
-                </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-extrabold text-[#2563EB] dark:text-blue-400">
-                  {checkedIds.length}/{THEMIS_CHECKLIST.length} đã kiểm tra
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setCheckedIds([])}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/[0.1] px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1B263B] cursor-pointer"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  Reset
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              {THEMIS_CHECKLIST.map((chk) => {
-                const done = checkedIds.includes(chk.id);
-                return (
-                  <button
-                    key={chk.id}
-                    type="button"
-                    onClick={() => toggleChecklist(chk.id)}
-                    className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition cursor-pointer ${
-                      done
-                        ? 'bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/30'
-                        : 'bg-slate-50/80 dark:bg-[#0B1120]/70 border-slate-200 dark:border-white/[0.08] hover:bg-white dark:hover:bg-[#131C2E]'
-                    }`}
-                  >
-                    {done ? (
-                      <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                    ) : (
-                      <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                    )}
-                    <div className="min-w-0">
-                      <div
-                        className={`text-xs font-extrabold leading-snug ${
-                          done
-                            ? 'line-through text-emerald-800 dark:text-emerald-300'
-                            : 'text-slate-800 dark:text-slate-100'
-                        }`}
-                      >
-                        {chk.title}
-                      </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                        {chk.detail}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
         </div>
       ) : activeTool === 'template' ? (
         /* ===================================================================== */
         /* TAB 2: TRÌNH TẠO TEMPLATE C++17 THEMIS */
         /* ===================================================================== */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Cột trái: Cấu hình Template */}
           <section className="lg:col-span-5 bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-5">
             <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <FileCode2 className="w-4 h-4 text-[#2563EB] dark:text-blue-400" />
@@ -964,11 +944,10 @@ int main() {
               </label>
             </div>
 
-            {/* Chèn nhanh hàm/struct từ CHEATSHEET_ITEMS */}
             <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Chèn hàm/struct từ Cẩm nang
+                  Chèn hàm/struct từ 40 dạng bài
                 </span>
                 <span className="font-mono text-xs font-bold text-[#2563EB] dark:text-blue-400">
                   Đã chọn {selectedSnippets.length}
@@ -1013,7 +992,6 @@ int main() {
             </div>
           </section>
 
-          {/* Cột phải: Code kết quả + Giải thích thu gọn được */}
           <div className="lg:col-span-7 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] p-2.5 shadow-sm">
               <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200 px-1.5">
@@ -1058,34 +1036,33 @@ int main() {
               {showTplExplain && (
                 <ul className="list-disc pl-4 space-y-1.5 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
                   <li>
-                    <code className="font-mono">ll / ull / ld / pii / pll</code>: <code className="font-mono">ll</code> chống tràn <code className="font-mono">10^9 * 10^9</code>; <code className="font-mono">ull</code> cho Hash <code className="font-mono">2^64</code>; <code className="font-mono">ld</code> cho hình học; <code className="font-mono">pii/pll</code> cho Dijkstra &amp; tham lam.
+                    <code className="font-mono">ll / ull / ld / pii / pll</code>: <code className="font-mono">ll</code> chống tràn <code className="font-mono">10⁹ · 10⁹</code>; <code className="font-mono">ull</code> cho Hash <code className="font-mono">2⁶⁴</code>; <code className="font-mono">ld</code> cho hình học; <code className="font-mono">pii/pll</code> cho Dijkstra &amp; tham lam.
                   </li>
                   <li>
-                    <code className="font-mono">sz(x)</code>: Ép <code className="font-mono">size_t</code> sang <code className="font-mono">int</code> để né bẫy <code className="font-mono">v.size() - 1</code> tràn thành <code className="font-mono">1.8·10^19</code> lúc vector rỗng.
+                    <code className="font-mono">sz(x)</code>: Ép <code className="font-mono">size_t</code> sang <code className="font-mono">int</code> để né bẫy <code className="font-mono">v.size() - 1</code> tràn thành <code className="font-mono">1.8·10¹⁹</code> lúc vector rỗng.
                   </li>
                   <li>
-                    <code className="font-mono">MASK(i), BIT(x, i)</code>: Dùng <code className="font-mono">1LL</code> tránh tràn khi <code className="font-mono">i &gt;= 31</code> và bọc ngoặc né lỗi ưu tiên toán tử <code className="font-mono">&amp;</code>.
+                    <code className="font-mono">MASK(i), BIT(x, i)</code>: Dùng <code className="font-mono">1LL</code> tránh tràn khi <code className="font-mono">i ≥ 31</code> và bọc ngoặc né lỗi ưu tiên toán tử <code className="font-mono">&amp;</code>.
                   </li>
                   <li>
                     <code className="font-mono">INF = 1e18</code>: Cộng <code className="font-mono">INF + INF</code> trong Floyd/Dijkstra vẫn nhỏ hơn <code className="font-mono">9e18</code> (không bị tràn âm như <code className="font-mono">LLONG_MAX</code>).
                   </li>
                   <li>
-                    <code className="font-mono">getLCM / binPow</code>: Dùng <code className="font-mono">std::gcd</code> của C++17, chia trước nhân sau chống tràn; <code className="font-mono">binPow(a, MOD - 2)</code> tính nghịch đảo modulo.
+                    <code className="font-mono">getLCM / binPow</code>: Dùng <code className="font-mono">std::gcd(llabs(a), llabs(b))</code> chia trước nhân sau; <code className="font-mono">binPow</code> chuẩn hóa <code className="font-mono">(a % mod + mod) % mod</code> an toàn cả khi <code className="font-mono">a &lt; 0</code>.
                   </li>
                   <li>
-                    <code className="font-mono">if (fopen(TASK &quot;.INP&quot;, &quot;r&quot;))</code>: Tự mở file trên Themis và tự chạy bàn phím trên VNOJ/CSES/CPPro không cần sửa code.
+                    <code className="font-mono">if (FILE *f = fopen(...))</code>: Đóng <code className="font-mono">fclose(f)</code> an toàn trên cả MinGW 32-bit và 64-bit trước khi gọi <code className="font-mono">freopen</code>.
                   </li>
                 </ul>
               )}
             </div>
           </div>
         </div>
-      ) : (
+      ) : activeTool === 'checker' ? (
         /* ===================================================================== */
         /* TAB 3: BỘ STRESS TESTING CHUẨN 2 FILE (gen.cpp + checker.cpp) */
         /* ===================================================================== */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Cột trái: Cấu hình sinh test & chấm */}
           <section className="lg:col-span-5 bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1328,7 +1305,6 @@ int main() {
             </div>
           </section>
 
-          {/* Cột phải: Tách riêng 2 khung code gen.cpp & checker.cpp có nút Copy độc lập */}
           <div className="lg:col-span-7 space-y-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -1384,6 +1360,97 @@ int main() {
               </p>
             </div>
           </div>
+        </div>
+      ) : (
+        /* ===================================================================== */
+        /* TAB 4: MẸO & BẪY THEMIS + CHECKLIST 15 PHÚT CUỐI */
+        /* ===================================================================== */
+        <div className="space-y-6">
+          {/* 4 Nhóm Mẹo & Bẫy Themis */}
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {THEMIS_TRAPS_GROUPS.map((grp) => (
+              <div
+                key={grp.id}
+                className="bg-white dark:bg-[#131C2E] rounded-2xl border border-rose-200 dark:border-rose-500/30 shadow-sm p-5 space-y-3"
+              >
+                <h2 className="text-sm font-extrabold text-rose-700 dark:text-rose-300 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>{grp.title}</span>
+                </h2>
+                <ul className="list-disc pl-4 space-y-1.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                  {grp.items.map((it, i) => (
+                    <li key={i}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+
+          {/* Checklist 15 Phút Cuối Giờ Phòng Thi Themis */}
+          <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  Checklist 15 Phút Cuối Giờ Phòng Thi Themis
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Tick rà soát đủ 8 mục sinh tử trước khi đóng bài nộp lên máy chấm.
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs font-extrabold text-[#2563EB] dark:text-blue-400">
+                  {checkedIds.length}/{THEMIS_CHECKLIST.length} đã kiểm tra
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCheckedIds([])}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/[0.1] px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1B263B] cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {THEMIS_CHECKLIST.map((chk) => {
+                const done = checkedIds.includes(chk.id);
+                return (
+                  <button
+                    key={chk.id}
+                    type="button"
+                    onClick={() => toggleChecklist(chk.id)}
+                    className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition cursor-pointer ${
+                      done
+                        ? 'bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/30'
+                        : 'bg-slate-50/80 dark:bg-[#0B1120]/70 border-slate-200 dark:border-white/[0.08] hover:bg-white dark:hover:bg-[#131C2E]'
+                    }`}
+                  >
+                    {done ? (
+                      <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    ) : (
+                      <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                    )}
+                    <div className="min-w-0">
+                      <div
+                        className={`text-xs font-extrabold leading-snug ${
+                          done
+                            ? 'line-through text-emerald-800 dark:text-emerald-300'
+                            : 'text-slate-800 dark:text-slate-100'
+                        }`}
+                      >
+                        {chk.title}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                        {chk.detail}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         </div>
       )}
     </div>
