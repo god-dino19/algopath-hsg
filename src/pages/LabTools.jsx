@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   FlaskConical,
   Terminal,
@@ -17,7 +17,10 @@ import {
   ChevronUp,
   CheckCircle2,
   RotateCcw,
-  ShieldAlert,
+  Target,
+  Copy,
+  Check,
+  Trash2,
 } from 'lucide-react';
 import CodeBlock from '../components/CodeBlock';
 import {
@@ -29,6 +32,8 @@ import {
   THEMIS_CHECKLIST,
   buildCheckerCode,
 } from '../data/cheatsheet';
+
+const CHECKLIST_STORAGE_KEY = 'algopath_themis_checklist_v1';
 
 function sanitizeIdent(raw, fallback) {
   const cleaned = (raw || '').trim().replace(/[^A-Za-z0-9_-]/g, '');
@@ -49,36 +54,74 @@ function downloadCppFile(filename, content) {
 
 const TIER_MAP = Object.fromEntries(HSG_TIERS.map((t) => [t.id, t]));
 
-const LEVEL_BADGE = {
+const TIER_BADGE = {
   school: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
-  cluster: 'bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-500/30',
-  city: 'bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
-  national: 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/30',
+  cluster: 'bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
+  city: 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/30',
+  national: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-500/30',
 };
 
 export function LabTools() {
-  // 4 Tab chính: 'cheatsheet' (mặc định), 'template', 'checker', 'traps'
-  const [activeTool, setActiveTool] = useState('cheatsheet');
+  // 4 Tab chính: 'reflex' (mặc định), 'library', 'template', 'checker'
+  const [activeTool, setActiveTool] = useState('reflex');
 
-  // --- Tab 1: Cẩm nang 40 Dạng bài & Code mẫu ---
-  const [showReflex, setShowReflex] = useState(true);
+  // --- Tab 1: Phản xạ HSG & Bẫy Themis ---
+  const [checkedIds, setCheckedIds] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem(CHECKLIST_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checkedIds));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [checkedIds]);
+
+  const toggleChecklist = (id) => {
+    setCheckedIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  // --- Tab 2: Thư viện 40 Code Mẫu ---
   const [cheatQuery, setCheatQuery] = useState('');
   const [cheatCat, setCheatCat] = useState('all');
-  const [cheatLevel, setCheatLevel] = useState('all');
-  const [onlyCore20, setOnlyCore20] = useState(false);
+  // 'all' | 'core20' | 'school' | 'cluster' | 'city' | 'national'
+  const [tierFilter, setTierFilter] = useState('all');
   const [expandedCards, setExpandedCards] = useState(() =>
     Object.fromEntries(CHEATSHEET_ITEMS.slice(0, 2).map((item) => [item.id, true]))
   );
 
-  // --- Tab 4: Mẹo & Bẫy + Checklist ---
-  const [checkedIds, setCheckedIds] = useState([]);
+  const tierCounts = useMemo(
+    () => ({
+      all: CHEATSHEET_ITEMS.length,
+      core20: CHEATSHEET_ITEMS.filter((x) => x.tier === 'school' || x.tier === 'cluster').length,
+      school: CHEATSHEET_ITEMS.filter((x) => x.tier === 'school').length,
+      cluster: CHEATSHEET_ITEMS.filter((x) => x.tier === 'cluster').length,
+      city: CHEATSHEET_ITEMS.filter((x) => x.tier === 'city').length,
+      national: CHEATSHEET_ITEMS.filter((x) => x.tier === 'national').length,
+    }),
+    []
+  );
 
   const filteredCheats = useMemo(() => {
     const q = cheatQuery.trim().toLowerCase();
     return CHEATSHEET_ITEMS.filter((item) => {
-      if (onlyCore20 && !item.isCore20) return false;
+      if (tierFilter === 'core20' && item.tier !== 'school' && item.tier !== 'cluster') {
+        return false;
+      }
+      if (tierFilter !== 'all' && tierFilter !== 'core20' && item.tier !== tierFilter) {
+        return false;
+      }
       if (cheatCat !== 'all' && item.category !== cheatCat) return false;
-      if (cheatLevel !== 'all' && item.tier !== cheatLevel) return false;
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
@@ -88,7 +131,7 @@ export function LabTools() {
         item.complexity.toLowerCase().includes(q)
       );
     });
-  }, [cheatQuery, cheatCat, cheatLevel, onlyCore20]);
+  }, [cheatQuery, cheatCat, tierFilter]);
 
   const toggleCard = (id) => {
     setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -100,13 +143,7 @@ export function LabTools() {
     setExpandedCards(next);
   };
 
-  const toggleChecklist = (id) => {
-    setCheckedIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
-  };
-
-  // --- Tab 2: Trình Tạo Template C++17 Themis ---
+  // --- Tab 3: Template C++17 Phòng Thi ---
   const [tplName, setTplName] = useState('CODE');
   const [useFastIO, setUseFastIO] = useState(true);
   const [useMultiTest, setUseMultiTest] = useState(false);
@@ -114,24 +151,13 @@ export function LabTools() {
   const [useHelpers, setUseHelpers] = useState(true);
   const [showTplExplain, setShowTplExplain] = useState(false);
   const [selectedSnippets, setSelectedSnippets] = useState([]);
-  const [snippetFilter, setSnippetFilter] = useState('');
+  const [tplCopied, setTplCopied] = useState(false);
 
   const toggleSnippet = (id) => {
     setSelectedSnippets((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
-
-  const filteredSnippetPicker = useMemo(() => {
-    const q = snippetFilter.trim().toLowerCase();
-    if (!q) return CHEATSHEET_ITEMS;
-    return CHEATSHEET_ITEMS.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        (TIER_MAP[item.tier]?.label || '').toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q)
-    );
-  }, [snippetFilter]);
 
   const templateCode = useMemo(() => {
     const cleanName = sanitizeIdent(tplName, 'CODE');
@@ -235,7 +261,19 @@ export function LabTools() {
     [templateCode]
   );
 
-  // --- Tab 3: Stress Testing (gen.cpp + checker.cpp) ---
+  const handleCopyFullTemplate = async () => {
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(templateCode);
+      }
+      setTplCopied(true);
+      setTimeout(() => setTplCopied(false), 1800);
+    } catch {
+      setTplCopied(false);
+    }
+  };
+
+  // --- Tab 4: Stress Testing (gen.cpp + checker.cpp) ---
   const [checkerName, setCheckerName] = useState('TEST');
   const [numTests, setNumTests] = useState(100);
   const [timeLimitMs, setTimeLimitMs] = useState(1000);
@@ -279,7 +317,7 @@ export function LabTools() {
           ? `for (int i = 0; i < sz(a); i++) a[i] = (i & 1 ? -1 : 1) * Rand(1, max(1LL, abs(${maxVal}LL))); // Preset: Xen kẽ âm dương`
           : '// Preset: Ngẫu nhiên phân phối đều';
       calls.push(`    // 1. Sinh mảng N phần tử trong [${minVal}, ${maxVal}]
-    int n = Rand(1, ${nVal});
+    int n = (int)Rand(1, ${nVal});
     vector<ll> a = genArray(n, ${minVal}, ${maxVal});
     ${presetCode}
     cout << n << '\\n';
@@ -287,23 +325,23 @@ export function LabTools() {
     }
     if (genPerm) {
       calls.push(`    // 2. Sinh hoán vị ngẫu nhiên 1..N
-    int nPerm = Rand(1, ${nVal});
+    int nPerm = (int)Rand(1, ${nVal});
     vector<int> perm = genPermutation(nPerm);
     cout << nPerm << '\\n';
     for (int i = 0; i < nPerm; i++) cout << perm[i] << " \\n"[i == nPerm - 1];`);
     }
     if (genTree) {
       calls.push(`    // 3. Sinh cây N đỉnh (type: 0=Ngẫu nhiên, 1=Đường thẳng sâu, 2=Hình sao)
-    int nTree = Rand(2, ${Math.max(2, nVal)});
+    int nTree = (int)Rand(2, ${Math.max(2, nVal)});
     vector<pii> treeEdges = genTree(nTree, ${treeType});
     cout << nTree << '\\n';
     for (auto [u, v] : treeEdges) cout << u << ' ' << v << '\\n';`);
     }
     if (genGraph) {
       calls.push(`    // 4. Sinh đồ thị vô hướng liên thông N đỉnh M cạnh
-    int nG = Rand(2, ${Math.max(2, nVal)});
+    int nG = (int)Rand(2, ${Math.max(2, nVal)});
     ll maxEdges = 1LL * nG * (nG - 1) / 2;
-    int mG = Rand(nG - 1, (int)min(maxEdges, 2LL * nG));
+    int mG = (int)Rand(nG - 1, min(maxEdges, 2LL * nG));
     vector<pii> graphEdges = genConnectedGraph(nG, mG);
     cout << nG << ' ' << mG << '\\n';
     for (auto [u, v] : graphEdges) cout << u << ' ' << v << '\\n';`);
@@ -311,21 +349,21 @@ export function LabTools() {
     if (genString) {
       const hiChar = strAlphabet === 'ab' ? "'b'" : "'z'";
       calls.push(`    // 5. Sinh xâu ký tự độ dài N trên ['a', ${hiChar}]
-    int len = Rand(1, ${nVal});
+    int len = (int)Rand(1, ${nVal});
     string s = genString(len, 'a', ${hiChar});
     cout << s << '\\n';`);
     }
     if (genQueries) {
       calls.push(`    // 6. Sinh Q truy vấn đoạn [L, R] (1 <= L <= R <= N)
     int nBound = ${genArray ? 'n' : nVal};
-    int q = Rand(1, ${qVal});
+    int q = (int)Rand(1, ${qVal});
     vector<pii> queries = genQueries(q, nBound);
     cout << q << '\\n';
     for (auto [l, r] : queries) cout << l << ' ' << r << '\\n';`);
     }
     if (genMatrix) {
       calls.push(`    // 7. Sinh ma trận R x C
-    int rows = Rand(1, ${Math.min(10, nVal)}), cols = Rand(1, ${Math.min(10, nVal)});
+    int rows = (int)Rand(1, ${Math.min(10, nVal)}), cols = (int)Rand(1, ${Math.min(10, nVal)});
     cout << rows << ' ' << cols << '\\n';
     for (int i = 1; i <= rows; i++)
         for (int j = 1; j <= cols; j++)
@@ -346,19 +384,22 @@ using pii = pair<int, int>;
 #define sz(x)  (int)(x).size()
 #define pb     push_back
 
-mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
+mt19937_64 rng;
 
 ll Rand(ll L, ll R) {
+    if (L > R) swap(L, R);
     return uniform_int_distribution<ll>(L, R)(rng);
 }
 
 vector<ll> genArray(int n, ll L, ll R) {
+    if (n <= 0) return {};
     vector<ll> a(n);
     for (int i = 0; i < n; i++) a[i] = Rand(L, R);
     return a;
 }
 
 vector<int> genPermutation(int n) {
+    if (n <= 0) return {};
     vector<int> p(n);
     iota(all(p), 1);
     shuffle(all(p), rng);
@@ -366,6 +407,7 @@ vector<int> genPermutation(int n) {
 }
 
 string genString(int n, char l = 'a', char r = 'z') {
+    if (n <= 0) return "";
     string s(n, ' ');
     for (int i = 0; i < n; i++) s[i] = (char)Rand(l, r);
     return s;
@@ -373,11 +415,12 @@ string genString(int n, char l = 'a', char r = 'z') {
 
 // type: 0 = ngẫu nhiên | 1 = đường thẳng sâu | 2 = hình sao
 vector<pii> genTree(int n, int type = 0) {
+    if (n <= 1) return {};
     vector<pii> edges;
     vector<int> p = genPermutation(n);
     for (int i = 2; i <= n; i++) {
         int par = 1;
-        if (type == 0) par = Rand(1, i - 1);
+        if (type == 0) par = (int)Rand(1, i - 1);
         else if (type == 1) par = i - 1;
         else if (type == 2) par = 1;
         edges.pb({p[par - 1], p[i - 1]});
@@ -387,7 +430,9 @@ vector<pii> genTree(int n, int type = 0) {
 }
 
 vector<pii> genConnectedGraph(int n, int m) {
-    m = max(m, n - 1);
+    if (n <= 1) return {};
+    ll maxM = 1LL * n * (n - 1) / 2;
+    m = (int)max((ll)n - 1, min((ll)m, maxM));
     set<pii> used;
     vector<pii> edges = genTree(n, 0);
     for (auto &[u, v] : edges) {
@@ -395,7 +440,7 @@ vector<pii> genConnectedGraph(int n, int m) {
         used.insert({u, v});
     }
     while (sz(edges) < m) {
-        int u = Rand(1, n), v = Rand(1, n);
+        int u = (int)Rand(1, n), v = (int)Rand(1, n);
         if (u == v) continue;
         if (u > v) swap(u, v);
         if (!used.count({u, v})) {
@@ -408,18 +453,24 @@ vector<pii> genConnectedGraph(int n, int m) {
 }
 
 vector<pii> genQueries(int q, int n) {
+    if (q <= 0 || n <= 0) return {};
     vector<pii> qs;
     for (int i = 0; i < q; i++) {
-        int l = Rand(1, n), r = Rand(1, n);
+        int l = (int)Rand(1, n), r = (int)Rand(1, n);
         if (l > r) swap(l, r);
         qs.pb({l, r});
     }
     return qs;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
+
+    uint64_t seed = chrono::steady_clock::now().time_since_epoch().count();
+    if (argc > 1) seed ^= (uint64_t)stoll(argv[1]) * 0x9e3779b97f4a7c15ULL;
+    rng.seed(seed);
+
     freopen(TASK ".INP", "w", stdout);
 
 ${calls.join('\n\n')}
@@ -450,6 +501,8 @@ ${calls.join('\n\n')}
     return buildCheckerCode(osType, tests, tlSec, name);
   }, [checkerName, numTests, timeLimitMs, osType]);
 
+  const progressPct = Math.round((checkedIds.length / THEMIS_CHECKLIST.length) * 100);
+
   return (
     <div className="space-y-6 pb-10">
       {/* Header Phòng Lab */}
@@ -464,11 +517,7 @@ ${calls.join('\n\n')}
                 Phòng Lab Thực Chiến HSG THPT &amp; VOI
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Cẩm nang 40 dạng bài 4 cấp thi, trình tạo Personal Template C++17, bộ Stress Testing{' '}
-                <code className="font-mono text-xs bg-slate-100 dark:bg-[#1B263B] px-1.5 py-0.5 rounded">
-                  gen + checker
-                </code>{' '}
-                và Checklist 15 phút cuối Themis.
+                Bảng phản xạ 30s, thư viện 40 dạng bài 4 cấp thi, trình tạo Personal Template C++17 và bộ Stress Testing đồng bộ.
               </p>
             </div>
           </div>
@@ -479,7 +528,7 @@ ${calls.join('\n\n')}
           </span>
         </div>
 
-        {/* 4 Tab rõ ràng */}
+        {/* 4 Tab chính */}
         <div
           role="tablist"
           aria-label="Chọn công cụ Phòng Lab"
@@ -488,16 +537,31 @@ ${calls.join('\n\n')}
           <button
             type="button"
             role="tab"
-            aria-selected={activeTool === 'cheatsheet'}
-            onClick={() => setActiveTool('cheatsheet')}
+            aria-selected={activeTool === 'reflex'}
+            onClick={() => setActiveTool('reflex')}
             className={`inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
-              activeTool === 'cheatsheet'
+              activeTool === 'reflex'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
+            }`}
+          >
+            <Target className="w-4 h-4 shrink-0" />
+            <span>🎯 Phản xạ &amp; Bẫy Themis</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTool === 'library'}
+            onClick={() => setActiveTool('library')}
+            className={`inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+              activeTool === 'library'
                 ? 'bg-[#2563EB] text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
             }`}
           >
             <BookOpen className="w-4 h-4 shrink-0" />
-            <span>Cẩm nang 40 Dạng bài</span>
+            <span>📚 Thư viện 40 Code Mẫu</span>
           </button>
 
           <button
@@ -512,7 +576,7 @@ ${calls.join('\n\n')}
             }`}
           >
             <FileCode2 className="w-4 h-4 shrink-0" />
-            <span>Template C++17 Themis</span>
+            <span>⚡ Template C++17</span>
           </button>
 
           <button
@@ -527,138 +591,238 @@ ${calls.join('\n\n')}
             }`}
           >
             <Terminal className="w-4 h-4 shrink-0" />
-            <span>Stress Testing</span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTool === 'traps'}
-            onClick={() => setActiveTool('traps')}
-            className={`inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
-              activeTool === 'traps'
-                ? 'bg-[#2563EB] text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131C2E]'
-            }`}
-          >
-            <ShieldAlert className="w-4 h-4 shrink-0" />
-            <span>Bẫy Themis &amp; Checklist</span>
+            <span>🧪 Stress Testing</span>
           </button>
         </div>
       </section>
 
       {/* ===================================================================== */}
-      {/* TAB 1: CẨM NANG 40 DẠNG BÀI & CODE MẪU */}
+      {/* TAB 1 — 🎯 PHẢN XẠ HSG & BẪY THEMIS (Mở mặc định) */}
       {/* ===================================================================== */}
-      {activeTool === 'cheatsheet' ? (
+      {activeTool === 'reflex' ? (
         <div className="space-y-6">
-          {/* Bảng Phản Xạ Theo Giới Hạn N */}
+          {/* Khối 1: Bảng Phản xạ chốt thuật toán theo giới hạn N (30 giây) */}
           <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[#2563EB] dark:text-blue-400" />
-                  Bảng Phản Xạ Chốt Thuật Toán Theo Giới Hạn N (30 giây)
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Đọc giới hạn N trong đề → Chốt ngay độ phức tạp mục tiêu để tránh chọn sai hướng.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowReflex((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-[#0B1120] px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 transition cursor-pointer shrink-0"
-              >
-                {showReflex ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                <span>{showReflex ? 'Thu gọn' : 'Mở rộng'}</span>
-              </button>
+            <div>
+              <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <Compass className="w-4 h-4 text-[#2563EB] dark:text-blue-400" />
+                Bảng Phản Xạ Chốt Thuật Toán Theo Giới Hạn N (30 giây)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Đọc giới hạn N trong đề → Chốt ngay độ phức tạp mục tiêu để không chọn sai hướng.
+              </p>
             </div>
 
-            {showReflex && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
-                {COMPLEXITY_MAP.map((row) => (
-                  <div
-                    key={row.limit}
-                    className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0B1120]/70 p-3 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-extrabold text-slate-900 dark:text-white">
-                        {row.limit}
-                      </span>
-                      <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-300">
-                        {row.bigO}
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300 leading-snug">
-                      {row.algos}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-
-          {/* Tìm kiếm + Bộ lọc 4 Cấp thi + 8 Nhóm + Tủ 20/20 */}
-          <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={cheatQuery}
-                  onChange={(e) => setCheatQuery(e.target.value)}
-                  placeholder="Tìm dạng bài, dấu hiệu đề bài, bẫy 0 điểm (VD: SPF, nCr, lưới, 10⁹, BIT, Dijkstra)..."
-                  className="w-full rounded-xl border border-slate-300 dark:border-white/[0.14] bg-slate-50 dark:bg-[#0B1120] pl-10 pr-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#2563EB]"
-                />
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setOnlyCore20((v) => !v)}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold border transition cursor-pointer shrink-0 ${
-                  onlyCore20
-                    ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
-                    : 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/30 hover:bg-amber-100'
-                }`}
-              >
-                <Flame className="w-4 h-4 shrink-0" />
-                <span>Chỉ hiện Tủ 20/20 (Trường &amp; Cụm)</span>
-              </button>
-            </div>
-
-            {/* Bộ lọc 4 Cấp thi HSG THPT */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
-                Cấp thi:
-              </span>
-              <button
-                type="button"
-                onClick={() => setCheatLevel('all')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-extrabold border transition cursor-pointer ${
-                  cheatLevel === 'all'
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                    : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
-                }`}
-              >
-                Tất cả 4 cấp
-              </button>
-              {HSG_TIERS.map((tier) => (
-                <button
-                  key={tier.id}
-                  type="button"
-                  onClick={() => setCheatLevel(tier.id)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-extrabold border transition cursor-pointer ${
-                    cheatLevel === tier.id
-                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                      : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
-                  }`}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+              {COMPLEXITY_MAP.map((row) => (
+                <div
+                  key={row.limit}
+                  className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0B1120]/70 p-3 space-y-1.5"
                 >
-                  {tier.label}
-                </button>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-extrabold text-slate-900 dark:text-white">
+                      {row.limit}
+                    </span>
+                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-300">
+                      {row.bigO}
+                    </span>
+                  </div>
+                  <div className="text-xs text-slate-600 dark:text-slate-300 leading-snug">
+                    {row.algos}
+                  </div>
+                </div>
               ))}
             </div>
+          </section>
 
-            {/* Bộ lọc 8 Chuyên đề */}
+          {/* Khối 2: Lưới 2×2 hiển thị 4 nhóm Mẹo & Bẫy 0 điểm Themis */}
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {HSG_TIPS_AND_TRAPS.map((grp) => (
+              <div
+                key={grp.id}
+                className="bg-white dark:bg-[#131C2E] rounded-2xl border border-rose-200 dark:border-rose-500/30 shadow-sm p-5 space-y-3"
+              >
+                <h2 className="text-sm font-extrabold text-rose-700 dark:text-rose-300 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>{grp.title}</span>
+                </h2>
+                <ul className="list-disc pl-4 space-y-1.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                  {grp.items.map((it, i) => (
+                    <li key={i}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+
+          {/* Khối 3: Checklist 15 phút cuối phòng thi Themis (lưu localStorage) */}
+          <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  Checklist 15 Phút Cuối Giờ Phòng Thi Themis
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Tick trực tiếp từng mục (tự động lưu vào trình duyệt) trước khi nộp bài lên máy chấm.
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs font-extrabold text-[#2563EB] dark:text-blue-400">
+                  {checkedIds.length}/{THEMIS_CHECKLIST.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCheckedIds([])}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/[0.1] px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1B263B] cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            {/* Thanh tiến độ x/8 */}
+            <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-[#1B263B] overflow-hidden">
+              <div
+                className="h-full bg-emerald-500 transition-all duration-300 rounded-full"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {THEMIS_CHECKLIST.map((chk) => {
+                const done = checkedIds.includes(chk.id);
+                return (
+                  <button
+                    key={chk.id}
+                    type="button"
+                    onClick={() => toggleChecklist(chk.id)}
+                    className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition cursor-pointer ${
+                      done
+                        ? 'bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/30'
+                        : 'bg-slate-50/80 dark:bg-[#0B1120]/70 border-slate-200 dark:border-white/[0.08] hover:bg-white dark:hover:bg-[#131C2E]'
+                    }`}
+                  >
+                    {done ? (
+                      <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    ) : (
+                      <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                    )}
+                    <div className="min-w-0">
+                      <div
+                        className={`text-xs font-extrabold leading-snug ${
+                          done
+                            ? 'line-through text-emerald-800 dark:text-emerald-300'
+                            : 'text-slate-800 dark:text-slate-100'
+                        }`}
+                      >
+                        {chk.title}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                        {chk.detail}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+      ) : activeTool === 'library' ? (
+        /* ===================================================================== */
+        /* TAB 2 — 📚 THƯ VIỆN 40 CODE MẪU (Phân chia 4 Cấp thi HSG) */
+        /* ===================================================================== */
+        <div className="space-y-6">
+          <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-4">
+            {/* Thanh nút lọc Cấp thi nổi bật */}
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setTierFilter('all')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                  tierFilter === 'all'
+                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-sm'
+                    : 'bg-slate-50 dark:bg-[#0B1120] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/[0.08]'
+                }`}
+              >
+                Tất cả ({tierCounts.all})
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTierFilter('core20')}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                  tierFilter === 'core20'
+                    ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                    : 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/30'
+                }`}
+              >
+                <Flame className="w-3.5 h-3.5" />
+                <span>Combo 20/20 Trường + Cụm ({tierCounts.core20})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTierFilter('school')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                  tierFilter === 'school'
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                    : 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30'
+                }`}
+              >
+                🟢 Cấp Trường ({tierCounts.school})
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTierFilter('cluster')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                  tierFilter === 'cluster'
+                    ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
+                    : 'bg-blue-50 dark:bg-blue-500/10 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-500/30'
+                }`}
+              >
+                🔵 Cấp Cụm ({tierCounts.cluster})
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTierFilter('city')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                  tierFilter === 'city'
+                    ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
+                    : 'bg-purple-50 dark:bg-purple-500/10 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-500/30'
+                }`}
+              >
+                🟣 Cấp Thành phố ({tierCounts.city})
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTierFilter('national')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                  tierFilter === 'national'
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                    : 'bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-500/30'
+                }`}
+              >
+                🔴 Quốc gia VOI ({tierCounts.national})
+              </button>
+            </div>
+
+            {/* Thanh tìm kiếm + Bộ lọc 8 nhóm chuyên đề */}
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={cheatQuery}
+                onChange={(e) => setCheatQuery(e.target.value)}
+                placeholder="Tìm dạng bài, dấu hiệu đề bài, bẫy 0 điểm (VD: SPF, nCr, lưới, 10⁹, BIT, Dijkstra)..."
+                className="w-full rounded-xl border border-slate-300 dark:border-white/[0.14] bg-slate-50 dark:bg-[#0B1120] pl-10 pr-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#2563EB]"
+              />
+            </div>
+
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -669,7 +833,7 @@ ${calls.join('\n\n')}
                     : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08] hover:border-slate-300'
                 }`}
               >
-                Tất cả ({CHEATSHEET_ITEMS.length})
+                Tất cả chuyên đề
               </button>
               {CHEATSHEET_CATEGORIES.map((cat) => (
                 <button
@@ -713,7 +877,7 @@ ${calls.join('\n\n')}
             </div>
           </section>
 
-          {/* Danh sách 40 thẻ dạng bài */}
+          {/* Danh sách thẻ 40 dạng bài */}
           <div className="space-y-4">
             {filteredCheats.length === 0 ? (
               <div className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] p-8 text-center text-sm text-slate-500 dark:text-slate-400">
@@ -753,7 +917,7 @@ ${calls.join('\n\n')}
                       <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
                         <span
                           className={`text-[11px] font-extrabold px-2.5 py-1 rounded-lg border ${
-                            LEVEL_BADGE[item.tier] || ''
+                            TIER_BADGE[item.tier] || ''
                           }`}
                         >
                           {TIER_MAP[item.tier]?.label || item.tier}
@@ -778,7 +942,7 @@ ${calls.join('\n\n')}
                             </div>
                             <div>
                               <span className="font-extrabold text-[#2563EB] dark:text-blue-300 uppercase tracking-wider text-[11px]">
-                                Cách gọi trong void solve():
+                                Hướng dẫn gọi trong solve():
                               </span>
                               <p className="text-slate-700 dark:text-slate-200 leading-relaxed mt-0.5">
                                 {item.usage}
@@ -814,18 +978,18 @@ ${calls.join('\n\n')}
         </div>
       ) : activeTool === 'template' ? (
         /* ===================================================================== */
-        /* TAB 2: TRÌNH TẠO TEMPLATE C++17 THEMIS */
+        /* TAB 3 — ⚡ TEMPLATE C++17 PHÒNG THI */
         /* ===================================================================== */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <section className="lg:col-span-5 bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-5">
             <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <FileCode2 className="w-4 h-4 text-[#2563EB] dark:text-blue-400" />
-              Tùy chỉnh Personal Template C++17
+              Cấu hình Personal Template C++17
             </h2>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
-                Tên bài Themis (<code className="font-mono">#define TASK</code> — tự bỏ qua nếu không có <code className="font-mono">.INP</code>)
+                Tên bài (<code className="font-mono">#define TASK</code> — tự bỏ qua nếu không có <code className="font-mono">.INP</code>)
               </label>
               <input
                 type="text"
@@ -890,50 +1054,55 @@ ${calls.join('\n\n')}
               </label>
             </div>
 
-            <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
-              <div className="flex items-center justify-between">
+            {/* Hộp Chèn nhanh hàm/struct phân nhóm theo 4 Cấp thi + nút Xóa chọn */}
+            <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Chèn hàm/struct từ 40 dạng bài
+                  Chèn nhanh hàm/struct ({selectedSnippets.length})
                 </span>
-                <span className="font-mono text-xs font-bold text-[#2563EB] dark:text-blue-400">
-                  Đã chọn {selectedSnippets.length}
-                </span>
+                {selectedSnippets.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSnippets([])}
+                    className="inline-flex items-center gap-1 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-2.5 py-1 text-[11px] font-extrabold text-rose-700 dark:text-rose-300 hover:bg-rose-100 cursor-pointer"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    Xóa chọn
+                  </button>
+                )}
               </div>
 
-              <input
-                type="text"
-                value={snippetFilter}
-                onChange={(e) => setSnippetFilter(e.target.value)}
-                placeholder="Lọc nhanh (VD: DSU, BIT, Dijkstra, nCr)..."
-                className="w-full rounded-xl border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-[#0B1120] px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#2563EB]"
-              />
-
-              <div className="space-y-1.5 max-h-80 overflow-y-auto pr-1">
-                {filteredSnippetPicker.map((snip) => {
-                  const active = selectedSnippets.includes(snip.id);
+              <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+                {HSG_TIERS.map((tier) => {
+                  const tierItems = CHEATSHEET_ITEMS.filter((x) => x.tier === tier.id);
                   return (
-                    <button
-                      key={snip.id}
-                      type="button"
-                      onClick={() => toggleSnippet(snip.id)}
-                      className={`w-full flex items-start gap-2.5 rounded-xl border p-2.5 text-left transition cursor-pointer ${
-                        active
-                          ? 'bg-blue-50 dark:bg-blue-500/15 border-[#2563EB] text-slate-900 dark:text-white'
-                          : 'bg-slate-50/80 dark:bg-[#0B1120]/70 border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-[#131C2E]'
-                      }`}
-                    >
-                      {active ? (
-                        <CheckSquare className="w-4 h-4 text-[#2563EB] dark:text-blue-400 shrink-0 mt-0.5" />
-                      ) : (
-                        <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                      )}
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold leading-snug">{snip.title}</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                          {TIER_MAP[snip.tier]?.label || snip.tier}
-                        </div>
+                    <div key={tier.id} className="space-y-1.5">
+                      <div className="text-[11px] font-extrabold text-slate-600 dark:text-slate-300 sticky top-0 bg-white dark:bg-[#131C2E] py-1">
+                        {tier.label} ({tierItems.length})
                       </div>
-                    </button>
+                      {tierItems.map((snip) => {
+                        const active = selectedSnippets.includes(snip.id);
+                        return (
+                          <button
+                            key={snip.id}
+                            type="button"
+                            onClick={() => toggleSnippet(snip.id)}
+                            className={`w-full flex items-start gap-2 rounded-xl border p-2 text-left transition cursor-pointer ${
+                              active
+                                ? 'bg-blue-50 dark:bg-blue-500/15 border-[#2563EB] text-slate-900 dark:text-white'
+                                : 'bg-slate-50/80 dark:bg-[#0B1120]/70 border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-[#131C2E]'
+                            }`}
+                          >
+                            {active ? (
+                              <CheckSquare className="w-3.5 h-3.5 text-[#2563EB] dark:text-blue-400 shrink-0 mt-0.5" />
+                            ) : (
+                              <Square className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                            )}
+                            <span className="text-xs font-bold leading-snug">{snip.title}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   );
                 })}
               </div>
@@ -942,9 +1111,15 @@ ${calls.join('\n\n')}
 
           <div className="lg:col-span-7 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] p-2.5 shadow-sm">
-              <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200 px-1.5">
-                Tải file đồng bộ Stress Testing
-              </span>
+              <button
+                type="button"
+                onClick={handleCopyFullTemplate}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer"
+              >
+                {tplCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{tplCopied ? 'Đã Copy toàn bộ!' : 'Copy toàn bộ'}</span>
+              </button>
+
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -971,44 +1146,39 @@ ${calls.join('\n\n')}
               code={templateCode}
             />
 
+            {/* Khung thu gọn giải thích 4 cụm macro (Active Recall 5 phút) */}
             <div className="rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#131C2E] p-4 text-xs text-slate-600 dark:text-slate-300 space-y-2">
               <button
                 type="button"
                 onClick={() => setShowTplExplain((v) => !v)}
                 className="w-full flex items-center justify-between font-extrabold text-slate-900 dark:text-white cursor-pointer"
               >
-                <span>Giải thích nhanh từng dòng Macro &amp; Hàm trong Template</span>
+                <span>Giải thích 4 cụm Macro &amp; Hàm (Active Recall học thuộc trong 5 phút)</span>
                 {showTplExplain ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
 
               {showTplExplain && (
                 <ul className="list-disc pl-4 space-y-1.5 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
                   <li>
-                    <code className="font-mono">ll / ull / ld / pii / pll</code>: <code className="font-mono">ll</code> chống tràn <code className="font-mono">10⁹ · 10⁹</code>; <code className="font-mono">ull</code> cho Hash <code className="font-mono">2⁶⁴</code>; <code className="font-mono">ld</code> cho hình học; <code className="font-mono">pii/pll</code> cho Dijkstra &amp; tham lam.
+                    <strong>Cụm 1 — Kiểu &amp; Macro (<code className="font-mono">ll/ull/ld/pii/pll</code>, <code className="font-mono">all/rall/sz/pb/fi/se</code>, <code className="font-mono">MASK/BIT</code>):</strong> <code className="font-mono">sz(x)</code> ép về <code className="font-mono">int</code> né bẫy <code className="font-mono">v.size() - 1</code> tràn số; <code className="font-mono">MASK(i)</code> dùng <code className="font-mono">1LL</code> cho <code className="font-mono">i ≥ 31</code>.
                   </li>
                   <li>
-                    <code className="font-mono">sz(x)</code>: Ép <code className="font-mono">size_t</code> sang <code className="font-mono">int</code> để né bẫy <code className="font-mono">v.size() - 1</code> tràn thành <code className="font-mono">1.8·10¹⁹</code> lúc vector rỗng.
+                    <strong>Cụm 2 — Hằng số &amp; Lưới (<code className="font-mono">MAXN, MOD, INF, dx[], dy[]</code>):</strong> <code className="font-mono">INF = 1e18</code> tránh tràn âm khi cộng <code className="font-mono">INF + INF</code> trong Floyd/Dijkstra.
                   </li>
                   <li>
-                    <code className="font-mono">MASK(i), BIT(x, i)</code>: Dùng <code className="font-mono">1LL</code> tránh tràn khi <code className="font-mono">i ≥ 31</code> và bọc ngoặc né lỗi ưu tiên toán tử <code className="font-mono">&amp;</code>.
+                    <strong>Cụm 3 — Hàm an toàn (<code className="font-mono">ckmin/ckmax, getLCM, binPow</code>):</strong> <code className="font-mono">getLCM</code> dùng <code className="font-mono">std::gcd(llabs(a), llabs(b))</code> chia trước nhân sau; <code className="font-mono">binPow</code> chuẩn hóa <code className="font-mono">(a % mod + mod) % mod</code> an toàn khi <code className="font-mono">a &lt; 0</code>.
                   </li>
                   <li>
-                    <code className="font-mono">INF = 1e18</code>: Cộng <code className="font-mono">INF + INF</code> trong Floyd/Dijkstra vẫn nhỏ hơn <code className="font-mono">9e18</code> (không bị tràn âm như <code className="font-mono">LLONG_MAX</code>).
-                  </li>
-                  <li>
-                    <code className="font-mono">getLCM / binPow</code>: Dùng <code className="font-mono">std::gcd(llabs(a), llabs(b))</code> chia trước nhân sau; <code className="font-mono">binPow</code> chuẩn hóa <code className="font-mono">(a % mod + mod) % mod</code> an toàn cả khi <code className="font-mono">a &lt; 0</code>.
-                  </li>
-                  <li>
-                    <code className="font-mono">if (FILE *f = fopen(...))</code>: Đóng <code className="font-mono">fclose(f)</code> an toàn trên cả MinGW 32-bit và 64-bit trước khi gọi <code className="font-mono">freopen</code>.
+                    <strong>Cụm 4 — Cơ chế I/O tự động (<code className="font-mono">FILE *f = fopen(...)</code>):</strong> Gọi <code className="font-mono">fclose(f)</code> an toàn trên MinGW 32/64-bit; có file <code className="font-mono">.INP</code> (Themis) thì đọc file, không có (OJ/bàn phím) thì chạy chuẩn.
                   </li>
                 </ul>
               )}
             </div>
           </div>
         </div>
-      ) : activeTool === 'checker' ? (
+      ) : (
         /* ===================================================================== */
-        /* TAB 3: BỘ STRESS TESTING CHUẨN 2 FILE (gen.cpp + checker.cpp) */
+        /* TAB 4 — 🧪 STRESS TESTING (gen.cpp + checker.cpp) */
         /* ===================================================================== */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <section className="lg:col-span-5 bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-5">
@@ -1037,7 +1207,7 @@ ${calls.join('\n\n')}
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
-                  Số lượng test
+                  NUM_TESTS
                 </label>
                 <input
                   type="number"
@@ -1051,7 +1221,7 @@ ${calls.join('\n\n')}
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
-                  Time Limit (ms)
+                  TIME_LIMIT (ms)
                 </label>
                 <input
                   type="number"
@@ -1073,7 +1243,7 @@ ${calls.join('\n\n')}
                   className="w-full rounded-xl border border-slate-300 dark:border-white/[0.14] bg-slate-50 dark:bg-[#0B1120] px-3 py-2 text-sm font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#2563EB]"
                 >
                   <option value="windows">Windows (fc /w)</option>
-                  <option value="unix">Linux / macOS (diff -w)</option>
+                  <option value="unix">Linux (diff -wB)</option>
                 </select>
               </div>
             </div>
@@ -1257,7 +1427,7 @@ ${calls.join('\n\n')}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
-                  File 1: gen.cpp (Thư viện sinh test chuẩn — không lệch phân phối)
+                  File 1: gen.cpp (Seed an toàn + chặn biên n ≤ 0 / q ≤ 0)
                 </span>
                 <button
                   type="button"
@@ -1278,7 +1448,7 @@ ${calls.join('\n\n')}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
-                  File 2: checker.cpp (Tự biên dịch, đo thời gian &amp; bắt WA / TLE / RTE)
+                  File 2: checker.cpp (Xóa file cũ + kiểm tra [LOI FILE] + bắt WA/TLE/RTE)
                 </span>
                 <button
                   type="button"
@@ -1296,109 +1466,24 @@ ${calls.join('\n\n')}
               />
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#131C2E] p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-              <div className="font-extrabold text-slate-900 dark:text-white">
-                Quy trình Stress Test 2 bước trong phòng thi (<code className="font-mono">C:\StressTest</code>)
+            <div className="rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4 text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
+              <div className="font-extrabold text-amber-900 dark:text-amber-300">
+                Quy trình Stress Test 2 bước &amp; Lưu ý quan trọng (<code className="font-mono">C:\StressTest</code>)
               </div>
               <p>
-                <strong>Bước 1 — Bắt lỗi logic ([WA]):</strong> Để <code className="font-mono">N</code> nhỏ (<code className="font-mono">1..8</code>), giá trị hẹp (<code className="font-mono">[-5, 5]</code>). Chạy <code className="font-mono">checker.cpp</code>; hễ báo <code className="font-mono">[WA]</code>, mở <code className="font-mono">{sanitizeIdent(checkerName, 'TEST')}.INP</code> tính tay tìm bug trong 1 phút.
+                <strong>Lưu ý bắt buộc:</strong> Trong <code className="font-mono">brute.cpp</code> nhớ đổi{' '}
+                <code className="font-mono">freopen(TASK &quot;.OUT&quot;, &quot;w&quot;, stdout);</code> thành{' '}
+                <code className="font-mono">freopen(TASK &quot;.ANS&quot;, &quot;w&quot;, stdout);</code> và giữ cùng{' '}
+                <code className="font-mono">#define TASK &quot;{sanitizeIdent(checkerName, 'TEST')}&quot;</code>.
               </p>
               <p>
-                <strong>Bước 2 — Ép hiệu năng ([TLE] / RTE):</strong> Sau khi AC 100 test nhỏ, tăng <code className="font-mono">N</code> lên tối đa (cây <code className="font-mono">type = 1</code>), comment phần chạy <code className="font-mono">brute</code> và đối chiếu trong <code className="font-mono">checker.cpp</code> để đo thời gian thực tế.
+                <strong>Bước 1 — Bắt [WA] test nhỏ:</strong> Để <code className="font-mono">N</code> nhỏ (<code className="font-mono">1..8</code>), giá trị hẹp (<code className="font-mono">[-5, 5]</code>). Chạy <code className="font-mono">checker.cpp</code>; hễ báo <code className="font-mono">[WA]</code>, mở <code className="font-mono">{sanitizeIdent(checkerName, 'TEST')}.INP</code> tính tay tìm bug trong 1 phút.
+              </p>
+              <p>
+                <strong>Bước 2 — Ép [TLE] test max:</strong> Sau khi AC 100 test nhỏ, tăng <code className="font-mono">N</code> lên tối đa (cây <code className="font-mono">type = 1</code>), comment phần chạy <code className="font-mono">brute</code> và đối chiếu trong <code className="font-mono">checker.cpp</code> để đo thời gian thực tế.
               </p>
             </div>
           </div>
-        </div>
-      ) : (
-        /* ===================================================================== */
-        /* TAB 4: MẸO & BẪY THEMIS + CHECKLIST 15 PHÚT CUỐI */
-        /* ===================================================================== */
-        <div className="space-y-6">
-          {/* 4 Nhóm Mẹo & Bẫy Themis */}
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {HSG_TIPS_AND_TRAPS.map((grp) => (
-              <div
-                key={grp.id}
-                className="bg-white dark:bg-[#131C2E] rounded-2xl border border-rose-200 dark:border-rose-500/30 shadow-sm p-5 space-y-3"
-              >
-                <h2 className="text-sm font-extrabold text-rose-700 dark:text-rose-300 flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0" />
-                  <span>{grp.title}</span>
-                </h2>
-                <ul className="list-disc pl-4 space-y-1.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
-                  {grp.items.map((it, i) => (
-                    <li key={i}>{it}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-
-          {/* Checklist 15 Phút Cuối Giờ Phòng Thi Themis */}
-          <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-white/[0.1] shadow-sm p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  Checklist 15 Phút Cuối Giờ Phòng Thi Themis
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Tick rà soát đủ 8 mục sinh tử trước khi đóng bài nộp lên máy chấm.
-                </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-extrabold text-[#2563EB] dark:text-blue-400">
-                  {checkedIds.length}/{THEMIS_CHECKLIST.length} đã kiểm tra
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setCheckedIds([])}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/[0.1] px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1B263B] cursor-pointer"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  Reset
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              {THEMIS_CHECKLIST.map((chk) => {
-                const done = checkedIds.includes(chk.id);
-                return (
-                  <button
-                    key={chk.id}
-                    type="button"
-                    onClick={() => toggleChecklist(chk.id)}
-                    className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition cursor-pointer ${
-                      done
-                        ? 'bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/30'
-                        : 'bg-slate-50/80 dark:bg-[#0B1120]/70 border-slate-200 dark:border-white/[0.08] hover:bg-white dark:hover:bg-[#131C2E]'
-                    }`}
-                  >
-                    {done ? (
-                      <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                    ) : (
-                      <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                    )}
-                    <div className="min-w-0">
-                      <div
-                        className={`text-xs font-extrabold leading-snug ${
-                          done
-                            ? 'line-through text-emerald-800 dark:text-emerald-300'
-                            : 'text-slate-800 dark:text-slate-100'
-                        }`}
-                      >
-                        {chk.title}
-                      </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                        {chk.detail}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
         </div>
       )}
     </div>

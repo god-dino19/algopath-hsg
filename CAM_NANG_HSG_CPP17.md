@@ -1596,19 +1596,22 @@ using pii = pair<int, int>;
 #define sz(x)  (int)(x).size()
 #define pb     push_back
 
-mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
+mt19937_64 rng;
 
 ll Rand(ll L, ll R) {
+    if (L > R) swap(L, R);
     return uniform_int_distribution<ll>(L, R)(rng);
 }
 
 vector<ll> genArray(int n, ll L, ll R) {
+    if (n <= 0) return {};
     vector<ll> a(n);
     for (int i = 0; i < n; i++) a[i] = Rand(L, R);
     return a;
 }
 
 vector<int> genPermutation(int n) {
+    if (n <= 0) return {};
     vector<int> p(n);
     iota(all(p), 1);
     shuffle(all(p), rng);
@@ -1616,6 +1619,7 @@ vector<int> genPermutation(int n) {
 }
 
 string genString(int n, char l = 'a', char r = 'z') {
+    if (n <= 0) return "";
     string s(n, ' ');
     for (int i = 0; i < n; i++) s[i] = (char)Rand(l, r);
     return s;
@@ -1623,11 +1627,12 @@ string genString(int n, char l = 'a', char r = 'z') {
 
 // type: 0 = ngẫu nhiên | 1 = đường thẳng sâu | 2 = hình sao
 vector<pii> genTree(int n, int type = 0) {
+    if (n <= 1) return {};
     vector<pii> edges;
     vector<int> p = genPermutation(n);
     for (int i = 2; i <= n; i++) {
         int par = 1;
-        if (type == 0) par = Rand(1, i - 1);
+        if (type == 0) par = (int)Rand(1, i - 1);
         else if (type == 1) par = i - 1;
         else if (type == 2) par = 1;
         edges.pb({p[par - 1], p[i - 1]});
@@ -1637,7 +1642,9 @@ vector<pii> genTree(int n, int type = 0) {
 }
 
 vector<pii> genConnectedGraph(int n, int m) {
-    m = max(m, n - 1);
+    if (n <= 1) return {};
+    ll maxM = 1LL * n * (n - 1) / 2;
+    m = (int)max((ll)n - 1, min((ll)m, maxM));
     set<pii> used;
     vector<pii> edges = genTree(n, 0);
     for (auto &[u, v] : edges) {
@@ -1645,7 +1652,7 @@ vector<pii> genConnectedGraph(int n, int m) {
         used.insert({u, v});
     }
     while (sz(edges) < m) {
-        int u = Rand(1, n), v = Rand(1, n);
+        int u = (int)Rand(1, n), v = (int)Rand(1, n);
         if (u == v) continue;
         if (u > v) swap(u, v);
         if (!used.count({u, v})) {
@@ -1658,21 +1665,27 @@ vector<pii> genConnectedGraph(int n, int m) {
 }
 
 vector<pii> genQueries(int q, int n) {
+    if (q <= 0 || n <= 0) return {};
     vector<pii> qs;
     for (int i = 0; i < q; i++) {
-        int l = Rand(1, n), r = Rand(1, n);
+        int l = (int)Rand(1, n), r = (int)Rand(1, n);
         if (l > r) swap(l, r);
         qs.pb({l, r});
     }
     return qs;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
+
+    uint64_t seed = chrono::steady_clock::now().time_since_epoch().count();
+    if (argc > 1) seed ^= (uint64_t)stoll(argv[1]) * 0x9e3779b97f4a7c15ULL;
+    rng.seed(seed);
+
     freopen(TASK ".INP", "w", stdout);
 
-    int n = Rand(1, 10);
+    int n = (int)Rand(1, 10);
     cout << n << '\n';
     auto a = genArray(n, -10, 10);
     for (int i = 0; i < n; i++) cout << a[i] << " \n"[i == n - 1];
@@ -1699,8 +1712,18 @@ int main() {
     }
 
     for (int iTest = 1; iTest <= NUM_TESTS; iTest++) {
-        system("gen.exe");
+        // Xoa file cu de tranh [AC] gia neu quen doi #define TASK
+        remove(TASK ".OUT");
+        remove(TASK ".ANS");
 
+        // 1. Sinh du lieu moi kem tham so iTest
+        string genCmd = string("gen.exe ") + to_string(iTest);
+        if (system(genCmd.c_str()) != 0) {
+            cout << "Test " << iTest << ": [GEN RTE] Trinh sinh test bi loi!\n";
+            return 0;
+        }
+
+        // 2. Chay code toi uu (sol) va bam gio thuc te
         auto t1 = chrono::high_resolution_clock::now();
         int exitSol = system("sol.exe");
         auto t2 = chrono::high_resolution_clock::now();
@@ -1716,8 +1739,22 @@ int main() {
             return 0;
         }
 
-        system("brute.exe");
+        // 3. Chay code trau (brute)
+        if (system("brute.exe") != 0) {
+            cout << "Test " << iTest << ": [BRUTE RTE] Code trau bi crash!\n";
+            return 0;
+        }
 
+        // 4. Kiem tra ton tai ca 2 file output truoc khi doi chieu
+        ifstream fOut(TASK ".OUT"), fAns(TASK ".ANS");
+        if (!fOut.is_open() || !fAns.is_open()) {
+            cout << "Test " << iTest << ": [LOI FILE] Kiem tra lai #define TASK \"" TASK "\"\n";
+            return 0;
+        }
+        fOut.close();
+        fAns.close();
+
+        // 5. Doi chieu TEST.OUT va TEST.ANS
         if (system("fc /w " TASK ".OUT " TASK ".ANS > nul") != 0) {
             cout << "Test " << iTest << ": [WA] SAI KET QUA! ("
                  << fixed << setprecision(3) << elapsed << "s)\n";
