@@ -21,12 +21,13 @@ import {
 } from 'lucide-react';
 import CodeBlock from '../components/CodeBlock';
 import {
-  EXAM_LEVELS,
+  HSG_TIERS,
   COMPLEXITY_MAP,
   CHEATSHEET_CATEGORIES,
   CHEATSHEET_ITEMS,
-  THEMIS_TRAPS_GROUPS,
+  HSG_TIPS_AND_TRAPS,
   THEMIS_CHECKLIST,
+  buildCheckerCode,
 } from '../data/cheatsheet';
 
 function sanitizeIdent(raw, fallback) {
@@ -46,11 +47,13 @@ function downloadCppFile(filename, content) {
   URL.revokeObjectURL(url);
 }
 
+const TIER_MAP = Object.fromEntries(HSG_TIERS.map((t) => [t.id, t]));
+
 const LEVEL_BADGE = {
-  'Cấp Trường': 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
-  'Cấp Cụm': 'bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-500/30',
-  'Cấp Thành phố / Tỉnh': 'bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
-  'Cấp Quốc gia (VOI)': 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/30',
+  school: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
+  cluster: 'bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-500/30',
+  city: 'bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
+  national: 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/30',
 };
 
 export function LabTools() {
@@ -75,7 +78,7 @@ export function LabTools() {
     return CHEATSHEET_ITEMS.filter((item) => {
       if (onlyCore20 && !item.isCore20) return false;
       if (cheatCat !== 'all' && item.category !== cheatCat) return false;
-      if (cheatLevel !== 'all' && item.level !== cheatLevel) return false;
+      if (cheatLevel !== 'all' && item.tier !== cheatLevel) return false;
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
@@ -125,7 +128,7 @@ export function LabTools() {
     return CHEATSHEET_ITEMS.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
-        item.level.toLowerCase().includes(q) ||
+        (TIER_MAP[item.tier]?.label || '').toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q)
     );
   }, [snippetFilter]);
@@ -443,65 +446,8 @@ ${calls.join('\n\n')}
   const checkerCode = useMemo(() => {
     const name = sanitizeIdent(checkerName, 'TEST');
     const tests = Math.max(1, Number(numTests) || 100);
-    const tlSec = (Math.max(50, Number(timeLimitMs) || 1000) / 1000).toFixed(2);
-    const isWin = osType === 'windows';
-
-    const genExec = isWin ? 'gen.exe' : './gen';
-    const solExec = isWin ? 'sol.exe' : './sol';
-    const bruteExec = isWin ? 'brute.exe' : './brute';
-    const diffCmd = isWin
-      ? 'fc /w " TASK ".OUT " TASK ".ANS > nul'
-      : 'diff -w " TASK ".OUT " TASK ".ANS > /dev/null';
-
-    return `#include <bits/stdc++.h>
-using namespace std;
-
-#define TASK "${name}"
-const int NUM_TESTS = ${tests};
-const double TIME_LIMIT = ${tlSec};
-
-int main() {
-    cout << "Dang bien dich gen.cpp, sol.cpp, brute.cpp...\\n";
-    if (system("g++ -O2 -std=c++17 gen.cpp -o ${isWin ? 'gen.exe' : 'gen'}") != 0 ||
-        system("g++ -O2 -std=c++17 sol.cpp -o ${isWin ? 'sol.exe' : 'sol'}") != 0 ||
-        system("g++ -O2 -std=c++17 brute.cpp -o ${isWin ? 'brute.exe' : 'brute'}") != 0) {
-        cout << "[LOI BIEN DICH] Kiem tra lai cu phap!\\n";
-        return 0;
-    }
-
-    for (int iTest = 1; iTest <= NUM_TESTS; iTest++) {
-        system("${genExec}");
-
-        auto t1 = chrono::high_resolution_clock::now();
-        int exitSol = system("${solExec}");
-        auto t2 = chrono::high_resolution_clock::now();
-        double elapsed = chrono::duration<double>(t2 - t1).count();
-
-        if (exitSol != 0) {
-            cout << "Test " << iTest << ": [RTE] Code toi uu bi crash!\\n";
-            return 0;
-        }
-        if (elapsed > TIME_LIMIT) {
-            cout << "Test " << iTest << ": [TLE] Vuot thoi gian ("
-                 << fixed << setprecision(3) << elapsed << "s)!\\n";
-            return 0;
-        }
-
-        system("${bruteExec}");
-
-        if (system("${diffCmd}") != 0) {
-            cout << "Test " << iTest << ": [WA] SAI KET QUA! ("
-                 << fixed << setprecision(3) << elapsed << "s)\\n";
-            cout << "-> Mo file " TASK ".INP, " TASK ".OUT, " TASK ".ANS de debug.\\n";
-            return 0;
-        }
-
-        cout << "Test " << iTest << ": [AC] (" << fixed << setprecision(3) << elapsed << "s)\\n";
-    }
-
-    cout << "\\n>>> TUYET VOI! Vuot qua toan bo " << NUM_TESTS << " test <<<\\n";
-    return 0;
-}`;
+    const tlSec = Math.max(50, Number(timeLimitMs) || 1000) / 1000;
+    return buildCheckerCode(osType, tests, tlSec, name);
   }, [checkerName, numTests, timeLimitMs, osType]);
 
   return (
@@ -696,18 +642,18 @@ int main() {
               >
                 Tất cả 4 cấp
               </button>
-              {EXAM_LEVELS.map((lvl) => (
+              {HSG_TIERS.map((tier) => (
                 <button
-                  key={lvl}
+                  key={tier.id}
                   type="button"
-                  onClick={() => setCheatLevel(lvl)}
+                  onClick={() => setCheatLevel(tier.id)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-extrabold border transition cursor-pointer ${
-                    cheatLevel === lvl
+                    cheatLevel === tier.id
                       ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
                       : 'bg-slate-50 dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
                   }`}
                 >
-                  {lvl}
+                  {tier.label}
                 </button>
               ))}
             </div>
@@ -807,10 +753,10 @@ int main() {
                       <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
                         <span
                           className={`text-[11px] font-extrabold px-2.5 py-1 rounded-lg border ${
-                            LEVEL_BADGE[item.level] || ''
+                            LEVEL_BADGE[item.tier] || ''
                           }`}
                         >
-                          {item.level}
+                          {TIER_MAP[item.tier]?.label || item.tier}
                         </span>
                         <span className="p-1.5 rounded-lg bg-slate-100 dark:bg-[#1B263B] text-slate-600 dark:text-slate-300">
                           {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -983,7 +929,9 @@ int main() {
                       )}
                       <div className="min-w-0">
                         <div className="text-xs font-bold leading-snug">{snip.title}</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{snip.level}</div>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                          {TIER_MAP[snip.tier]?.label || snip.tier}
+                        </div>
                       </div>
                     </button>
                   );
@@ -1368,7 +1316,7 @@ int main() {
         <div className="space-y-6">
           {/* 4 Nhóm Mẹo & Bẫy Themis */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {THEMIS_TRAPS_GROUPS.map((grp) => (
+            {HSG_TIPS_AND_TRAPS.map((grp) => (
               <div
                 key={grp.id}
                 className="bg-white dark:bg-[#131C2E] rounded-2xl border border-rose-200 dark:border-rose-500/30 shadow-sm p-5 space-y-3"
