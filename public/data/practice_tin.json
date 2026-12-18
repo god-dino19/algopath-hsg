@@ -1,0 +1,3324 @@
+{
+  "chapters": [
+    {
+      "id": "chap-1",
+      "roman": "I",
+      "title": "Test kiến thức",
+      "subsections": [
+        {
+          "id": "chap-1-main",
+          "title": "",
+          "problems": [
+            {
+              "id": "tin-chap-1-1",
+              "order": 1,
+              "title": "Hello World",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/problems/helloworld",
+              "slug": "helloworld",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-2",
+              "order": 2,
+              "title": "Phép tính",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/problems/pheptinh",
+              "slug": "pheptinh",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-3",
+              "order": 3,
+              "title": "Diện tích hình tròn",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/problems/dientichhinhtron",
+              "slug": "dientichhinhtron",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-4",
+              "order": 4,
+              "title": "Chia kẹo",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/problems/chiakeo",
+              "slug": "chiakeo",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-5",
+              "order": 5,
+              "title": "Đổi thời gian",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/problems/doigiay",
+              "slug": "doigiay",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-6",
+              "order": 6,
+              "title": "Năm Nhuận",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/problems/namnhuan",
+              "slug": "namnhuan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-7",
+              "order": 7,
+              "title": "Số chính phương",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/problems/sochinhphuong",
+              "slug": "sochinhphuong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-8",
+              "order": 8,
+              "title": "In số tự nhiên",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/problems/sotunhien",
+              "slug": "sotunhien",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-9",
+              "order": 9,
+              "title": "Tổng các chữ số của N",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/problems/sum_digit",
+              "slug": "sum_digit",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-10",
+              "order": 10,
+              "title": "Bảng số tự nhiên 1",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/problems/bangsotunhien1",
+              "slug": "bangsotunhien1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-11",
+              "order": 11,
+              "title": "Bảng số tự nhiên 3",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/problems/bangsotunhien3",
+              "slug": "bangsotunhien3",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-12",
+              "order": 12,
+              "title": "Duyệt ngược",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/problems/duyetnguoc",
+              "slug": "duyetnguoc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-13",
+              "order": 13,
+              "title": "Tam giác",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/problems/tamgiac",
+              "slug": "tamgiac",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-14",
+              "order": 14,
+              "title": "Số chính phương",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/problems/sochinhphuong1",
+              "slug": "sochinhphuong1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-15",
+              "order": 15,
+              "title": "Đoạn thẳng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/problems/doanthang",
+              "slug": "doanthang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-16",
+              "order": 16,
+              "title": "Bedao Regular Contest 15 - SQUARE",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/problems/bedao_r15_square",
+              "slug": "bedao_r15_square",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-17",
+              "order": 17,
+              "title": "Free Contest 141 - JUMP",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/problems/fc141_jump",
+              "slug": "fc141_jump",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-18",
+              "order": 18,
+              "title": "Upin and Ipin",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/problems/vnoicup25_r1_a",
+              "slug": "vnoicup25_r1_a",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-19",
+              "order": 19,
+              "title": "Chia hết cho 3",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/problems/ctin10_div3",
+              "slug": "ctin10_div3",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-1-20",
+              "order": 20,
+              "title": "Xoá số",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/problems/ctin10_del1",
+              "slug": "ctin10_del1",
+              "hasLocalCppro": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chap-2",
+      "roman": "II",
+      "title": "Giới thiệu và hướng dẫn sử dụng C++, Các cấu trúc cơ bản trong C++",
+      "subsections": [
+        {
+          "id": "chap-2-a",
+          "label": "a",
+          "title": "Giới thiệu ngôn ngữ C++ và nhập xuất cơ bản",
+          "problems": [
+            {
+              "id": "tin-chap-2-21",
+              "order": 1,
+              "title": "Hello World",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/helloworld",
+              "slug": "helloworld",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-22",
+              "order": 2,
+              "title": "Tính tuổi",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/tinhtuoi",
+              "slug": "tinhtuoi",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-23",
+              "order": 3,
+              "title": "Phép tính",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/pheptinh",
+              "slug": "pheptinh",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-24",
+              "order": 4,
+              "title": "Tích 2 số",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p2",
+              "slug": "cdl1p2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-25",
+              "order": 5,
+              "title": "Tính tiền bán hoa",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p4",
+              "slug": "cdl1p4",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-26",
+              "order": 6,
+              "title": "Diện tích hình tròn",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/dientichhinhtron",
+              "slug": "dientichhinhtron",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-27",
+              "order": 7,
+              "title": "Đổi kilo ra pound",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p3",
+              "slug": "cdl1p3",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-28",
+              "order": 8,
+              "title": "Tổng 3 số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p5",
+              "slug": "cdl1p5",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-29",
+              "order": 9,
+              "title": "Tìm phần nguyên, phần dư phép chia",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl1p9",
+              "slug": "cdl1p9",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-30",
+              "order": 10,
+              "title": "Chia kẹo",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/chiakeo",
+              "slug": "chiakeo",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-31",
+              "order": 11,
+              "title": "Chữ số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/chuso",
+              "slug": "chuso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-32",
+              "order": 12,
+              "title": "Đảo ngược",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/daonguoc",
+              "slug": "daonguoc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-33",
+              "order": 13,
+              "title": "Chia hết",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/chiahet",
+              "slug": "chiahet",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-34",
+              "order": 14,
+              "title": "Đổi tiền",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/doitien",
+              "slug": "doitien",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-35",
+              "order": 15,
+              "title": "Đổi thời gian",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/doigiay",
+              "slug": "doigiay",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-36",
+              "order": 16,
+              "title": "Trị tuyệt đối",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/cdl4p3",
+              "slug": "cdl4p3",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-37",
+              "order": 17,
+              "title": "TS10 Đồng Nai 2026 - Phần II - Bài 1: Thu hoạch lúa",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week01/problem/ts10_26_dongnai_bai2",
+              "slug": "ts10_26_dongnai_bai2",
+              "hasLocalCppro": true
+            }
+          ]
+        },
+        {
+          "id": "chap-2-b",
+          "label": "b",
+          "title": "Làm quen các cấu trúc cơ bản trong C++",
+          "problems": [
+            {
+              "id": "tin-chap-2-38",
+              "order": 1,
+              "title": "Chẵn lẻ",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/chanle",
+              "slug": "chanle",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-39",
+              "order": 2,
+              "title": "Max 3 số",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/max3so",
+              "slug": "max3so",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-40",
+              "order": 3,
+              "title": "Sắp xếp 2 số",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/sort2",
+              "slug": "sort2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-41",
+              "order": 4,
+              "title": "Số chính phương",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/sochinhphuong",
+              "slug": "sochinhphuong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-42",
+              "order": 5,
+              "title": "Phương trình bậc nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/ptbac1",
+              "slug": "ptbac1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-43",
+              "order": 6,
+              "title": "Năm Nhuận",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/namnhuan",
+              "slug": "namnhuan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-44",
+              "order": 7,
+              "title": "Tính tiền điện",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/tinhtiendien",
+              "slug": "tinhtiendien",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-45",
+              "order": 8,
+              "title": "BMI",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/bmi",
+              "slug": "bmi",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-46",
+              "order": 9,
+              "title": "Tam giác vuông",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/tamgiacvuong",
+              "slug": "tamgiacvuong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-47",
+              "order": 10,
+              "title": "In số tự nhiên",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/sotunhien",
+              "slug": "sotunhien",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-48",
+              "order": 11,
+              "title": "Tổng từ 1 đến N",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/tong1denn",
+              "slug": "tong1denn",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-49",
+              "order": 12,
+              "title": "Ước số của N",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/uoc_so",
+              "slug": "uoc_so",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-50",
+              "order": 13,
+              "title": "Tổng các chữ số của N",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/sum_digit",
+              "slug": "sum_digit",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-51",
+              "order": 14,
+              "title": "Bảng số tự nhiên 1",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/bangsotunhien1",
+              "slug": "bangsotunhien1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-52",
+              "order": 15,
+              "title": "Bảng số tự nhiên 3",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/bangsotunhien3",
+              "slug": "bangsotunhien3",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-53",
+              "order": 16,
+              "title": "Số đặc biệt 1",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/so_dac_biet1",
+              "slug": "so_dac_biet1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-54",
+              "order": 17,
+              "title": "Tam giác",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/tamgiac",
+              "slug": "tamgiac",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-55",
+              "order": 18,
+              "title": "Duyệt ngược",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/duyetnguoc",
+              "slug": "duyetnguoc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-56",
+              "order": 19,
+              "title": "Chữ số tận cùng",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/last_digit",
+              "slug": "last_digit",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-57",
+              "order": 20,
+              "title": "Số chính phương",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/sochinhphuong1",
+              "slug": "sochinhphuong1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-58",
+              "order": 21,
+              "title": "Đoạn thẳng",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week02/problem/doanthang",
+              "slug": "doanthang",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-2-c",
+          "label": "c",
+          "title": "Bài test ôn tập cấu trúc C++ cơ bản",
+          "problems": [
+            {
+              "id": "tin-chap-2-59",
+              "order": 1,
+              "title": "Chữ số lớn nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/chusolonnhat",
+              "slug": "chusolonnhat",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-60",
+              "order": 2,
+              "title": "Đếm ước thật sự",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/demuoc",
+              "slug": "demuoc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-61",
+              "order": 3,
+              "title": "In dãy #2",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/inday2",
+              "slug": "inday2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-62",
+              "order": 4,
+              "title": "Bảng cửu chương tam giác",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/bangcuuchuong",
+              "slug": "bangcuuchuong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-63",
+              "order": 5,
+              "title": "Đếm cặp bạn thân",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/dembanthan",
+              "slug": "dembanthan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-64",
+              "order": 6,
+              "title": "Tam giác nguyên tố đặc biệt",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/tamgiacntdb",
+              "slug": "tamgiacntdb",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-65",
+              "order": 7,
+              "title": "Đường đi",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/duongdi",
+              "slug": "duongdi",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-66",
+              "order": 8,
+              "title": "Đếm ước chính phương",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/demuoccp",
+              "slug": "demuoccp",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-67",
+              "order": 9,
+              "title": "Đếm cặp số 1111",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/demcapso1111",
+              "slug": "demcapso1111",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-68",
+              "order": 10,
+              "title": "Xây dựng hình thoi",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/xaydunghinhthoi",
+              "slug": "xaydunghinhthoi",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-2-69",
+              "order": 11,
+              "title": "Xây dựng ma trận chia",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week03/problem/xaydungmatranchia",
+              "slug": "xaydungmatranchia",
+              "hasLocalCppro": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chap-3",
+      "roman": "III",
+      "title": "Mảng 1D và mảng 2D trong C++",
+      "subsections": [
+        {
+          "id": "chap-3-a",
+          "label": "a",
+          "title": "Mảng 1D",
+          "problems": [
+            {
+              "id": "tin-chap-3-70",
+              "order": 1,
+              "title": "Phần tử chẵn",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/ptchan",
+              "slug": "ptchan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-71",
+              "order": 2,
+              "title": "Phần tử nhỏ nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/min",
+              "slug": "min",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-72",
+              "order": 3,
+              "title": "Trung Bình Cộng",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/tbc",
+              "slug": "tbc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-73",
+              "order": 4,
+              "title": "Âm Dương",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/amduong",
+              "slug": "amduong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-74",
+              "order": 5,
+              "title": "Chênh lệch",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/diff",
+              "slug": "diff",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-75",
+              "order": 6,
+              "title": "Phần tử lớn nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/max_and_pos",
+              "slug": "max_and_pos",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-76",
+              "order": 7,
+              "title": "Thủ lĩnh",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/leader",
+              "slug": "leader",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-77",
+              "order": 8,
+              "title": "Tích lớn nhất của hai phần tử",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/maxpair",
+              "slug": "maxpair",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-78",
+              "order": 9,
+              "title": "Kiểm tra tăng dần",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/checkinc",
+              "slug": "checkinc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-79",
+              "order": 10,
+              "title": "Tìm số lớn nhì",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/second",
+              "slug": "second",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-80",
+              "order": 11,
+              "title": "Xác định dãy",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/xacdinhday",
+              "slug": "xacdinhday",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-81",
+              "order": 12,
+              "title": "Dãy con tăng dài nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/daycontangdainhat",
+              "slug": "daycontangdainhat",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-82",
+              "order": 13,
+              "title": "Phần tử xuất hiện nhiều nhất",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/phntxuthinnhiunht",
+              "slug": "phntxuthinnhiunht",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-83",
+              "order": 14,
+              "title": "Tứ số có tổng bằng K",
+              "difficulty": "Khó",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/tsctngbngk",
+              "slug": "tsctngbngk",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-84",
+              "order": 15,
+              "title": "Đảo ngược",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/daonguoc1",
+              "slug": "daonguoc1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-85",
+              "order": 16,
+              "title": "Xoay mảng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/xoaymang",
+              "slug": "xoaymang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-86",
+              "order": 17,
+              "title": "Palindrome",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/palin",
+              "slug": "palin",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-87",
+              "order": 18,
+              "title": "Chèn",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/chn",
+              "slug": "chn",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-88",
+              "order": 19,
+              "title": "Mảng giống nhau",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/giongnhau",
+              "slug": "giongnhau",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-89",
+              "order": 20,
+              "title": "Giá trị thường xuyên",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/thuongxuyen",
+              "slug": "thuongxuyen",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-90",
+              "order": 21,
+              "title": "Đổi chỗ",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/doicho",
+              "slug": "doicho",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-91",
+              "order": 22,
+              "title": "Ba số lớn nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week04/problem/baslnnht",
+              "slug": "baslnnht",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-3-b",
+          "label": "b",
+          "title": "Mảng 2D",
+          "problems": [
+            {
+              "id": "tin-chap-3-92",
+              "order": 1,
+              "title": "Truy vấn phần tử",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/mang2d",
+              "slug": "mang2d",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-93",
+              "order": 2,
+              "title": "Min max trên hàng",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/minmaxtrenhang",
+              "slug": "minmaxtrenhang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-94",
+              "order": 3,
+              "title": "Min max trên cột",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/minmaxtrencot",
+              "slug": "minmaxtrencot",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-95",
+              "order": 4,
+              "title": "Sắp xếp hàng",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/sapxephang",
+              "slug": "sapxephang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-96",
+              "order": 5,
+              "title": "Sắp xếp cột",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/sapxepcot",
+              "slug": "sapxepcot",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-97",
+              "order": 6,
+              "title": "Quân hậu",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/quanhau",
+              "slug": "quanhau",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-98",
+              "order": 7,
+              "title": "Xoay bảng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/xoaybang",
+              "slug": "xoaybang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-99",
+              "order": 8,
+              "title": "Tổng Chữ Thập",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/tngchthp",
+              "slug": "tngchthp",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-100",
+              "order": 9,
+              "title": "Điểm yên ngựa (Saddle Point)",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/imynngasaddlepoint",
+              "slug": "imynngasaddlepoint",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-101",
+              "order": 10,
+              "title": "Đảo viền ma trận",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/ovinmatrn",
+              "slug": "ovinmatrn",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-102",
+              "order": 11,
+              "title": "Kiểm tra đối xứng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/kimtraixng",
+              "slug": "kimtraixng",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-103",
+              "order": 12,
+              "title": "Tổng đường chéo lớn nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/tngngcholnnht",
+              "slug": "tngngcholnnht",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-104",
+              "order": 13,
+              "title": "Tổng đường chéo",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/sumdia",
+              "slug": "sumdia",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-105",
+              "order": 14,
+              "title": "Vẽ tam giác",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/tamgiac2",
+              "slug": "tamgiac2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-106",
+              "order": 15,
+              "title": "Hình chữ nhật",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/hcn",
+              "slug": "hcn",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-107",
+              "order": 16,
+              "title": "ZigZag 1",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/zigzag1",
+              "slug": "zigzag1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-108",
+              "order": 17,
+              "title": "Zig Zag 2",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/zigzag2",
+              "slug": "zigzag2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-109",
+              "order": 18,
+              "title": "Xoắn ốc thuận",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/xoanoc_thuan",
+              "slug": "xoanoc_thuan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-110",
+              "order": 19,
+              "title": "Xoắn ốc từ tâm",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05/problem/xoanoc_nguoc",
+              "slug": "xoanoc_nguoc",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-3-c",
+          "label": "c",
+          "title": "Ôn tập kiến thức (Nhập xuất, if else, for while, 1D + 2D)",
+          "problems": [
+            {
+              "id": "tin-chap-3-111",
+              "order": 1,
+              "title": "Bên trái",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/bentrai",
+              "slug": "bentrai",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-112",
+              "order": 2,
+              "title": "Tổng không biết số lượng phần tử",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/tong",
+              "slug": "tong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-113",
+              "order": 3,
+              "title": "Số đặc biệt",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/sodb",
+              "slug": "sodb",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-114",
+              "order": 4,
+              "title": "Dãy tăng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/daytang",
+              "slug": "daytang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-115",
+              "order": 5,
+              "title": "Dãy tăng 2",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/daytang2",
+              "slug": "daytang2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-116",
+              "order": 6,
+              "title": "Chia hết cho 3",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/div3",
+              "slug": "div3",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-117",
+              "order": 7,
+              "title": "Cặp số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/pair",
+              "slug": "pair",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-118",
+              "order": 8,
+              "title": "Xoá số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/ctin10_del1",
+              "slug": "ctin10_del1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-119",
+              "order": 9,
+              "title": "Kiểm tra năm nhuận",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/gogovoi_ctin10_w5_09",
+              "slug": "gogovoi_ctin10_w5_09",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-120",
+              "order": 10,
+              "title": "Phân loại tam giác",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/phnloitamgic",
+              "slug": "phnloitamgic",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-121",
+              "order": 11,
+              "title": "Phân phối giỏ quà",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/phnphigiqu",
+              "slug": "phnphigiqu",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-122",
+              "order": 12,
+              "title": "Tính ngày sau X ngày",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/tnhngysauxngy",
+              "slug": "tnhngysauxngy",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-123",
+              "order": 13,
+              "title": "Vẽ tam giác Pascal",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/vtamgicpascal",
+              "slug": "vtamgicpascal",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-124",
+              "order": 14,
+              "title": "Giao đoạn",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/giaodaiso",
+              "slug": "giaodaiso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-125",
+              "order": 15,
+              "title": "Số nhị phân",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/binarynumber",
+              "slug": "binarynumber",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-126",
+              "order": 16,
+              "title": "Tổng mũ 4",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/ctin_s4",
+              "slug": "ctin_s4",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-127",
+              "order": 17,
+              "title": "Số hoàn hảo",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/perfect",
+              "slug": "perfect",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-128",
+              "order": 18,
+              "title": "Thống kê điểm",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/tkd",
+              "slug": "tkd",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-129",
+              "order": 19,
+              "title": "Đoạn con 2 đầu bằng nhau",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/daybangnhau",
+              "slug": "daybangnhau",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-130",
+              "order": 20,
+              "title": "Đảo ngược và so sánh",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/daonguocvacompare",
+              "slug": "daonguocvacompare",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-3-131",
+              "order": 21,
+              "title": "SumMax",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week05_1/problem/summax",
+              "slug": "summax",
+              "hasLocalCppro": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chap-4",
+      "roman": "IV",
+      "title": "Mảng 1D và mảng 2D nâng cao, hàm trong C++, xâu trong C++",
+      "subsections": [
+        {
+          "id": "chap-4-main",
+          "title": "",
+          "problems": [
+            {
+              "id": "tin-chap-4-132",
+              "order": 1,
+              "title": "ICPC 2024 miền Trung - G: Corner-Shared Cells",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/icpc24_mt_g",
+              "slug": "icpc24_mt_g",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-133",
+              "order": 2,
+              "title": "Bedao Regular Contest 06 - PYRAMID2",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/bedao_r06_pyramid2",
+              "slug": "bedao_r06_pyramid2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-134",
+              "order": 3,
+              "title": "Bedao Mini Contest 08 - CHECKARRAY",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/bedao_m08_checkarray",
+              "slug": "bedao_m08_checkarray",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-135",
+              "order": 4,
+              "title": "Sort",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/gogovoi_summer6_bai1",
+              "slug": "gogovoi_summer6_bai1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-136",
+              "order": 5,
+              "title": "Bedao Grand Contest 12 - ODDEVEN",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/bedao_g12_oddeven",
+              "slug": "bedao_g12_oddeven",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-137",
+              "order": 6,
+              "title": "Tổng đoạn con",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/gogovoi_sumsubarray",
+              "slug": "gogovoi_sumsubarray",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-138",
+              "order": 7,
+              "title": "Tổng chênh lệch",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/gogovoi_sum_diff",
+              "slug": "gogovoi_sum_diff",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-139",
+              "order": 8,
+              "title": "Tổng bình phương mọi đoạn con",
+              "difficulty": "Khó",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week06/problem/gogovoi_sub2array",
+              "slug": "gogovoi_sub2array",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-4-b",
+          "label": "b",
+          "title": "Hàm trong C++",
+          "problems": [
+            {
+              "id": "tin-chap-4-140",
+              "order": 1,
+              "title": "Số cân bằng",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week07/problem/socanbang",
+              "slug": "socanbang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-141",
+              "order": 2,
+              "title": "Truy vấn lung tung",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week07/problem/gogovoi_ctin10_w17_b1",
+              "slug": "gogovoi_ctin10_w17_b1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-142",
+              "order": 3,
+              "title": "Đoạn Con Phân Biệt Dài Nhất",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week07/problem/gogovoi_max_diff",
+              "slug": "gogovoi_max_diff",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-143",
+              "order": 4,
+              "title": "Đoạn đường ổn định",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week07/problem/onngnnh",
+              "slug": "onngnnh",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-144",
+              "order": 5,
+              "title": "Ngọn đồi trên bản đồ",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week07/problem/ngnitrnbn",
+              "slug": "ngnitrnbn",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-145",
+              "order": 6,
+              "title": "Máy ATM mini",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week07/problem/atmmini",
+              "slug": "atmmini",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-146",
+              "order": 7,
+              "title": "Cỗ máy biến đổi",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week07/problem/comaybiendoi",
+              "slug": "comaybiendoi",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-4-c",
+          "label": "c",
+          "title": "Mảng 1D nâng cao P1",
+          "problems": [
+            {
+              "id": "tin-chap-4-147",
+              "order": 1,
+              "title": "Phân loại",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_ploai",
+              "slug": "gogovoi_ctin10_ploai",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-148",
+              "order": 2,
+              "title": "Số chính phương",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin_biggestscp",
+              "slug": "gogovoi_ctin_biggestscp",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-149",
+              "order": 3,
+              "title": "Hợp giao",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_bset",
+              "slug": "gogovoi_ctin10_bset",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-150",
+              "order": 4,
+              "title": "Tổng k lớn nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_sumkmax",
+              "slug": "gogovoi_ctin10_sumkmax",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-151",
+              "order": 5,
+              "title": "Trái dấu",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_diffsign",
+              "slug": "gogovoi_ctin10_diffsign",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-152",
+              "order": 6,
+              "title": "Số đoạn con chẵn",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_sodoanconchan",
+              "slug": "gogovoi_ctin10_sodoanconchan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-153",
+              "order": 7,
+              "title": "Dãy không âm dài nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_longestnoneg",
+              "slug": "gogovoi_ctin10_longestnoneg",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-154",
+              "order": 8,
+              "title": "Đoạn con có tổng lớn nhất",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_kadane",
+              "slug": "gogovoi_ctin10_kadane",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-155",
+              "order": 9,
+              "title": "Tìm vị trí số nhỏ nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_minn",
+              "slug": "gogovoi_ctin10_minn",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-156",
+              "order": 10,
+              "title": "Xuất hiện nhiều nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_coban_xuathiennhiu",
+              "slug": "gogovoi_coban_xuathiennhiu",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-157",
+              "order": 11,
+              "title": "Truy cập mảng",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_truycapmang",
+              "slug": "gogovoi_ctin10_truycapmang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-158",
+              "order": 12,
+              "title": "Tìm cặp số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_timcapso",
+              "slug": "gogovoi_ctin10_timcapso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-159",
+              "order": 13,
+              "title": "Đường tròn",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_duongtron",
+              "slug": "gogovoi_ctin10_duongtron",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-160",
+              "order": 14,
+              "title": "Mảng con dương",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_coban_mcduong",
+              "slug": "gogovoi_coban_mcduong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-161",
+              "order": 15,
+              "title": "Độc nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_docnhat",
+              "slug": "gogovoi_ctin10_docnhat",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-162",
+              "order": 16,
+              "title": "Giá trị xuất hiện nhiều nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_giatrixhnn",
+              "slug": "gogovoi_ctin10_giatrixhnn",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-163",
+              "order": 17,
+              "title": "Dãy nón",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_ctin10_dayno",
+              "slug": "gogovoi_ctin10_dayno",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-164",
+              "order": 18,
+              "title": "Đối xứng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_coban_doixung",
+              "slug": "gogovoi_coban_doixung",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-165",
+              "order": 19,
+              "title": "Đoạn Con Phân Biệt Dài Nhất",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_max_diff",
+              "slug": "gogovoi_max_diff",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-166",
+              "order": 20,
+              "title": "Tổng đoạn con",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_sumsubarray",
+              "slug": "gogovoi_sumsubarray",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-167",
+              "order": 21,
+              "title": "Tổng chênh lệch",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week08/problem/gogovoi_sum_diff",
+              "slug": "gogovoi_sum_diff",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-4-d",
+          "label": "d",
+          "title": "Mảng 1D nâng cao P2",
+          "problems": [
+            {
+              "id": "tin-chap-4-168",
+              "order": 1,
+              "title": "Dãy con phân biệt",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_array_distinct",
+              "slug": "gogovoi_ctin10_array_distinct",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-169",
+              "order": 2,
+              "title": "Dãy có tổng chia hết cho k ngắn nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_sad",
+              "slug": "gogovoi_ctin10_sad",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-170",
+              "order": 3,
+              "title": "Biến đổi dãy bằng nhau",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_minoptoequal",
+              "slug": "gogovoi_ctin10_minoptoequal",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-171",
+              "order": 4,
+              "title": "Di chuyển ít nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_minmove",
+              "slug": "gogovoi_ctin10_minmove",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-172",
+              "order": 5,
+              "title": "Biến đổi dãy khác nhau",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_diffarr",
+              "slug": "gogovoi_ctin10_diffarr",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-173",
+              "order": 6,
+              "title": "Biến đổi bằng nhau 2",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_avg",
+              "slug": "gogovoi_ctin10_avg",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-174",
+              "order": 7,
+              "title": "Thu gọn mảng",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_thugonmang",
+              "slug": "gogovoi_ctin10_thugonmang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-175",
+              "order": 8,
+              "title": "Số chính phương",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_socp",
+              "slug": "gogovoi_ctin10_socp",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-176",
+              "order": 9,
+              "title": "Chọn tranh",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_coban_chontranh",
+              "slug": "gogovoi_coban_chontranh",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-177",
+              "order": 10,
+              "title": "Longk",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_longk",
+              "slug": "gogovoi_ctin10_longk",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-178",
+              "order": 11,
+              "title": "Khoảng cách nhỏ nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_mmc13",
+              "slug": "gogovoi_ctin10_mmc13",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-179",
+              "order": 12,
+              "title": "Ba số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_threenum",
+              "slug": "gogovoi_ctin10_threenum",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-180",
+              "order": 13,
+              "title": "Xoá dãy",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_delarr",
+              "slug": "gogovoi_ctin10_delarr",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-181",
+              "order": 14,
+              "title": "Cách nhiệt",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_ctin10_cachnhiet",
+              "slug": "gogovoi_ctin10_cachnhiet",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-182",
+              "order": 15,
+              "title": "Tráo bài",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_coban_traobai",
+              "slug": "gogovoi_coban_traobai",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-183",
+              "order": 16,
+              "title": "Đếm hình bình hành",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week09/problem/gogovoi_coban_demhbh",
+              "slug": "gogovoi_coban_demhbh",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-4-e",
+          "label": "e",
+          "title": "Xâu",
+          "problems": [
+            {
+              "id": "tin-chap-4-184",
+              "order": 1,
+              "title": "Chữ thường",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_chuthuong",
+              "slug": "gogovoi_ctin10_chuthuong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-185",
+              "order": 2,
+              "title": "Mật khẩu mạnh",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_matkhaumanh",
+              "slug": "gogovoi_ctin10_matkhaumanh",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-186",
+              "order": 3,
+              "title": "Đếm xâu",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_demxau",
+              "slug": "gogovoi_ctin10_demxau",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-187",
+              "order": 4,
+              "title": "Đếm từ",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_demtu",
+              "slug": "gogovoi_ctin10_demtu",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-188",
+              "order": 5,
+              "title": "Chuẩn hoá",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_normalize",
+              "slug": "gogovoi_ctin10_normalize",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-189",
+              "order": 6,
+              "title": "Cặp xâu",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_samestr",
+              "slug": "gogovoi_ctin10_samestr",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-190",
+              "order": 7,
+              "title": "Run-length encoding",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_rle",
+              "slug": "gogovoi_ctin10_rle",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-191",
+              "order": 8,
+              "title": "Xâu nhỏ nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_xaunhonhatxoak",
+              "slug": "gogovoi_ctin10_xaunhonhatxoak",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-192",
+              "order": 9,
+              "title": "Kiểm tra xâu con",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_checksubseq",
+              "slug": "gogovoi_ctin10_checksubseq",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-193",
+              "order": 10,
+              "title": "Đối xứng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_coban_doixung",
+              "slug": "gogovoi_coban_doixung",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-194",
+              "order": 11,
+              "title": "Chèn xóa",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/chnxa",
+              "slug": "chnxa",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-195",
+              "order": 12,
+              "title": "Chuyển đổi ngày",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_day",
+              "slug": "gogovoi_ctin10_day",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-196",
+              "order": 13,
+              "title": "Đảo ngược",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_reverse",
+              "slug": "gogovoi_ctin10_reverse",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-197",
+              "order": 14,
+              "title": "Xoay vòng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_shift",
+              "slug": "gogovoi_ctin10_shift",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-198",
+              "order": 15,
+              "title": "Tách số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_locso",
+              "slug": "gogovoi_ctin10_locso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-199",
+              "order": 16,
+              "title": "LCM xâu",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_lcm",
+              "slug": "gogovoi_ctin10_lcm",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-200",
+              "order": 17,
+              "title": "Cow",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_cow",
+              "slug": "gogovoi_ctin10_cow",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-201",
+              "order": 18,
+              "title": "Cắt xâu",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_catxau",
+              "slug": "gogovoi_ctin10_catxau",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-202",
+              "order": 19,
+              "title": "Xâu min",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_ctin10_xaumin",
+              "slug": "gogovoi_ctin10_xaumin",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-203",
+              "order": 20,
+              "title": "Họ hàng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week10/problem/gogovoi_coban_hohang",
+              "slug": "gogovoi_coban_hohang",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-4-f",
+          "label": "f",
+          "title": "Ôn tập mảng 2D",
+          "problems": [
+            {
+              "id": "tin-chap-4-204",
+              "order": 1,
+              "title": "Liên thông",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_lthong",
+              "slug": "gogovoi_ctin10_lthong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-205",
+              "order": 2,
+              "title": "Tam giác pascal",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_tamgiacpas",
+              "slug": "gogovoi_ctin10_tamgiacpas",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-206",
+              "order": 3,
+              "title": "Hiện diện",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_hiendien",
+              "slug": "gogovoi_ctin10_hiendien",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-207",
+              "order": 4,
+              "title": "Tổng đường chéo",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/sumdia",
+              "slug": "sumdia",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-208",
+              "order": 5,
+              "title": "Phủ điểm",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_phudiem",
+              "slug": "gogovoi_ctin10_phudiem",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-209",
+              "order": 6,
+              "title": "Thao tác đổi chỗ",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_ctin10_doicho1",
+              "slug": "gogovoi_ctin10_doicho1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-210",
+              "order": 7,
+              "title": "Zig Zag 2",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/zigzag2",
+              "slug": "zigzag2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-211",
+              "order": 8,
+              "title": "Xoắn ốc thuận",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/xoanoc_thuan",
+              "slug": "xoanoc_thuan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-212",
+              "order": 9,
+              "title": "Xoắn ốc từ tâm",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/xoanoc_nguoc",
+              "slug": "xoanoc_nguoc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-213",
+              "order": 10,
+              "title": "Đếm số K",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_dem2kc",
+              "slug": "gogovoi_dem2kc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-214",
+              "order": 11,
+              "title": "Lớn Hơn Trung Bình Cộng",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_tbm2c",
+              "slug": "gogovoi_tbm2c",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-215",
+              "order": 12,
+              "title": "Cột Chẵn",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_cotchan",
+              "slug": "gogovoi_cotchan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-216",
+              "order": 13,
+              "title": "Tổng Bảng Con",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_sumbangcon",
+              "slug": "gogovoi_sumbangcon",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-217",
+              "order": 14,
+              "title": "Tổng Bàn Cờ Vua",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_bangcovua",
+              "slug": "gogovoi_bangcovua",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-218",
+              "order": 15,
+              "title": "Gấp Giấy Nghệ Thuật",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week11/problem/gogovoi_origami",
+              "slug": "gogovoi_origami",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-4-g",
+          "label": "g",
+          "title": "Struct",
+          "problems": [
+            {
+              "id": "tin-chap-4-219",
+              "order": 1,
+              "title": "Date",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_data",
+              "slug": "gogovoi_ctin10_data",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-220",
+              "order": 2,
+              "title": "Sản phẩm",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_product",
+              "slug": "gogovoi_ctin10_product",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-221",
+              "order": 3,
+              "title": "Hình học",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_hinhhoc",
+              "slug": "gogovoi_ctin10_hinhhoc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-222",
+              "order": 4,
+              "title": "Phân số",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/phanso",
+              "slug": "phanso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-223",
+              "order": 5,
+              "title": "Số phức",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_sophuc",
+              "slug": "gogovoi_ctin10_sophuc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-224",
+              "order": 6,
+              "title": "Quản lý vận động viên",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_quanlyvdv",
+              "slug": "gogovoi_ctin10_quanlyvdv",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-225",
+              "order": 7,
+              "title": "Toạ độ Oxy",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/gogovoi_ctin10_toadooxy",
+              "slug": "gogovoi_ctin10_toadooxy",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-226",
+              "order": 8,
+              "title": "Thực hiện truy vấn",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/thchintruyvn",
+              "slug": "thchintruyvn",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-4-227",
+              "order": 9,
+              "title": "Truy vấn năm",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week12/problem/truyvnnm",
+              "slug": "truyvnnm",
+              "hasLocalCppro": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chap-5",
+      "roman": "V",
+      "title": "Số học cơ bản",
+      "subsections": [
+        {
+          "id": "chap-5-a",
+          "label": "a",
+          "title": "Số học cơ bản",
+          "problems": [
+            {
+              "id": "tin-chap-5-228",
+              "order": 1,
+              "title": "Chia hết",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/chiahet1",
+              "slug": "chiahet1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-229",
+              "order": 2,
+              "title": "GCD và LCM",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/gcd1",
+              "slug": "gcd1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-230",
+              "order": 3,
+              "title": "Phân số",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/phanso",
+              "slug": "phanso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-231",
+              "order": 4,
+              "title": "Tổng đoạn",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/sumrange",
+              "slug": "sumrange",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-232",
+              "order": 5,
+              "title": "Chia hết",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/chiahet2",
+              "slug": "chiahet2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-233",
+              "order": 6,
+              "title": "APP",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/app",
+              "slug": "app",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-234",
+              "order": 7,
+              "title": "Nhân cộng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/nhancong",
+              "slug": "nhancong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-235",
+              "order": 8,
+              "title": "Tổng bội",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/tongboi",
+              "slug": "tongboi",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-236",
+              "order": 9,
+              "title": "Chia hết 4 hoặc 10",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/chiahet3",
+              "slug": "chiahet3",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-237",
+              "order": 10,
+              "title": "Chia hết 4, 7, 11",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/chiahet4",
+              "slug": "chiahet4",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-238",
+              "order": 11,
+              "title": "Số dãy",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/seqmod",
+              "slug": "seqmod",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-239",
+              "order": 12,
+              "title": "Truy hồi đồng dư",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/basicmodular",
+              "slug": "basicmodular",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-240",
+              "order": 13,
+              "title": "Gà và chó",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/gavacho",
+              "slug": "gavacho",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-241",
+              "order": 14,
+              "title": "Vòi nước",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/water",
+              "slug": "water",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-242",
+              "order": 15,
+              "title": "Khoảng cách",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/dist",
+              "slug": "dist",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-243",
+              "order": 16,
+              "title": "Kiểm tra tam giác",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/pytago",
+              "slug": "pytago",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-244",
+              "order": 17,
+              "title": "Bedao Regular Contest 15 - SQUARE",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/bedao_r15_square",
+              "slug": "bedao_r15_square",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-245",
+              "order": 18,
+              "title": "Tổng các chữ số của N",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/sum_digit",
+              "slug": "sum_digit",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-246",
+              "order": 19,
+              "title": "Đảo ngược số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/doanguocso",
+              "slug": "doanguocso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-247",
+              "order": 20,
+              "title": "Chữ số tận cùng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/last_digit",
+              "slug": "last_digit",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-248",
+              "order": 21,
+              "title": "A % 1e9 + 7",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/mod1",
+              "slug": "mod1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-249",
+              "order": 22,
+              "title": "MOD không có tính chất với phép chia",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/modchia",
+              "slug": "modchia",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-250",
+              "order": 23,
+              "title": "Tìm số",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13/problem/timso",
+              "slug": "timso",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-5-b",
+          "label": "b",
+          "title": "Kiểm tra số học",
+          "problems": [
+            {
+              "id": "tin-chap-5-251",
+              "order": 1,
+              "title": "ABC",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/abc",
+              "slug": "abc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-252",
+              "order": 2,
+              "title": "Xếp lịch",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/xeplich",
+              "slug": "xeplich",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-253",
+              "order": 3,
+              "title": "Function",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/ham",
+              "slug": "ham",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-254",
+              "order": 4,
+              "title": "Snail",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/snail",
+              "slug": "snail",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-255",
+              "order": 5,
+              "title": "Food",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/food",
+              "slug": "food",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-256",
+              "order": 6,
+              "title": "Hệ phương trình",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/hept3an",
+              "slug": "hept3an",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-257",
+              "order": 7,
+              "title": "Tam giác gần đều",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/almosttamgiac",
+              "slug": "almosttamgiac",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-258",
+              "order": 8,
+              "title": "Đếm số học sinh",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/baoham2",
+              "slug": "baoham2",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-259",
+              "order": 9,
+              "title": "Bedao Mini Contest 22 - Đếm đi các bạn ơiiii",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/bedao_m22_b",
+              "slug": "bedao_m22_b",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-260",
+              "order": 10,
+              "title": "Bedao Mini Contest 08 - BOILEGG",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week13_1/problem/bedao_m08_boilegg",
+              "slug": "bedao_m08_boilegg",
+              "hasLocalCppro": false
+            }
+          ]
+        },
+        {
+          "id": "chap-5-c",
+          "label": "c",
+          "title": "Sàng nguyên tố, sàng ước, LCM và GCD",
+          "problems": [
+            {
+              "id": "tin-chap-5-261",
+              "order": 1,
+              "title": "Kiểm tra số nguyên tố",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/ktsonguyento",
+              "slug": "ktsonguyento",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-262",
+              "order": 2,
+              "title": "Ước số của N",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/uocsocuan",
+              "slug": "uocsocuan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-263",
+              "order": 3,
+              "title": "Số ước của n",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/soucocuan",
+              "slug": "soucocuan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-264",
+              "order": 4,
+              "title": "Số siêu nguyên tố",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/sieunt",
+              "slug": "sieunt",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-265",
+              "order": 5,
+              "title": "Số nguyên tố nhỏ nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/ntmin",
+              "slug": "ntmin",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-266",
+              "order": 6,
+              "title": "Phân tích thừa số nguyên tố",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/pttsnt",
+              "slug": "pttsnt",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-267",
+              "order": 7,
+              "title": "Tìm số nguyên tố",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/pnumber",
+              "slug": "pnumber",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-268",
+              "order": 8,
+              "title": "Số phong phú",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/nkabd",
+              "slug": "nkabd",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-269",
+              "order": 9,
+              "title": "Số bốn ước",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/sobonuoc",
+              "slug": "sobonuoc",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-270",
+              "order": 10,
+              "title": "Đếm ước",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/demuoc1",
+              "slug": "demuoc1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-271",
+              "order": 11,
+              "title": "Số nguyên tố đặc biệt",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/ntdb",
+              "slug": "ntdb",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-272",
+              "order": 12,
+              "title": "Số nguyên tố (OLP 10 - 2019)",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/snt1",
+              "slug": "snt1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-273",
+              "order": 13,
+              "title": "Thừa số nguyên tố",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/tsnt",
+              "slug": "tsnt",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-274",
+              "order": 14,
+              "title": "Tìm bội",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/timboi",
+              "slug": "timboi",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-275",
+              "order": 15,
+              "title": "Số thân thiện",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/nknumfre",
+              "slug": "nknumfre",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-276",
+              "order": 16,
+              "title": "Ước chung",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/uocchung",
+              "slug": "uocchung",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-277",
+              "order": 17,
+              "title": "Bội chính phương",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/boichinhphuong",
+              "slug": "boichinhphuong",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-278",
+              "order": 18,
+              "title": "Free Contest 102 - PRIME",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/fc102_prime",
+              "slug": "fc102_prime",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-279",
+              "order": 19,
+              "title": "Bedao Grand Contest 14 - COPRIMEPAIR",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/bedao_g14_a",
+              "slug": "bedao_g14_a",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-280",
+              "order": 20,
+              "title": "Tin học trẻ 2021 - Vòng khu vực - Bảng B - Tập số",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/tht21_kvb_fset",
+              "slug": "tht21_kvb_fset",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-281",
+              "order": 21,
+              "title": "Bedao Grand Contest 01 - KPRIME",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/bedao_g01_kprime",
+              "slug": "bedao_g01_kprime",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-282",
+              "order": 22,
+              "title": "Div game",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/gogovoi_abc169_d",
+              "slug": "gogovoi_abc169_d",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-283",
+              "order": 23,
+              "title": "x^k",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cf_1225d",
+              "slug": "cf_1225d",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-284",
+              "order": 24,
+              "title": "Vòng tròn hoán vị",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cses3398",
+              "slug": "cses3398",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-285",
+              "order": 25,
+              "title": "Ước chung",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cses1081",
+              "slug": "cses1081",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-286",
+              "order": 26,
+              "title": "Orac and LCM",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cf_1349a",
+              "slug": "cf_1349a",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-287",
+              "order": 27,
+              "title": "Maximum of GCDs",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/ksizegcd",
+              "slug": "ksizegcd",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-288",
+              "order": 28,
+              "title": "Sum of Divisors",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cses1082",
+              "slug": "cses1082",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-289",
+              "order": 29,
+              "title": "Bậc thang",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/bacthang",
+              "slug": "bacthang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-290",
+              "order": 30,
+              "title": "Đếm cặp",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/cf_1499d",
+              "slug": "cf_1499d",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-5-291",
+              "order": 31,
+              "title": "sqrt(n^2+n+X)",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week14/problem/abc420_g",
+              "slug": "abc420_g",
+              "hasLocalCppro": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chap-6",
+      "roman": "VI",
+      "title": "Tổng tiền tố",
+      "subsections": [
+        {
+          "id": "chap-6-main",
+          "title": "",
+          "problems": [
+            {
+              "id": "tin-chap-6-292",
+              "order": 1,
+              "title": "Tổng dãy con",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tongdaycon",
+              "slug": "gogovoi_coban_tongdaycon",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-293",
+              "order": 2,
+              "title": "Đoạn con có tổng lớn nhất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/cses1643",
+              "slug": "cses1643",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-294",
+              "order": 3,
+              "title": "Dải số",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_daiso",
+              "slug": "gogovoi_coban_daiso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-295",
+              "order": 4,
+              "title": "Tổng bằng 0",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tongbang0",
+              "slug": "gogovoi_coban_tongbang0",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-296",
+              "order": 5,
+              "title": "Tổng dãy con",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tongdaycon1",
+              "slug": "gogovoi_coban_tongdaycon1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-297",
+              "order": 6,
+              "title": "Nhà nghiên cứu",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_nhanghiencuu",
+              "slug": "gogovoi_coban_nhanghiencuu",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-298",
+              "order": 7,
+              "title": "Truy vấn tổng 2D",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_truyvantong2d",
+              "slug": "gogovoi_coban_truyvantong2d",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-299",
+              "order": 8,
+              "title": "Chia đất",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_chiadat",
+              "slug": "gogovoi_coban_chiadat",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-300",
+              "order": 9,
+              "title": "Trái cam",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_traicam",
+              "slug": "gogovoi_coban_traicam",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-301",
+              "order": 10,
+              "title": "Duyên Hải 2021 - Khối 10 - Bài 1 - Bài dễ",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/dhbb21_easytask",
+              "slug": "dhbb21_easytask",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-302",
+              "order": 11,
+              "title": "VM 08 Bài 02 - Bàn cờ",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/vboard",
+              "slug": "vboard",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-303",
+              "order": 12,
+              "title": "Bedao Mini Contest 06 - GIRLS",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/bedao_m06_girls",
+              "slug": "bedao_m06_girls",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-304",
+              "order": 13,
+              "title": "Số lượng ước số",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_ndiv",
+              "slug": "gogovoi_coban_ndiv",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-305",
+              "order": 14,
+              "title": "Tổng hạnh phúc",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tonghp",
+              "slug": "gogovoi_coban_tonghp",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-306",
+              "order": 15,
+              "title": "Đoạn con chia hết",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/cses1662",
+              "slug": "cses1662",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-307",
+              "order": 16,
+              "title": "Số bốn may mắn",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_so4mayman",
+              "slug": "gogovoi_coban_so4mayman",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-308",
+              "order": 17,
+              "title": "Bạt che nắng",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_batchenang",
+              "slug": "gogovoi_coban_batchenang",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-309",
+              "order": 18,
+              "title": "Truy vấn dãy",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_queryarray",
+              "slug": "gogovoi_coban_queryarray",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-310",
+              "order": 19,
+              "title": "Tổng truy vấn lớn nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_coban_tongtruyvanlonnhat",
+              "slug": "gogovoi_coban_tongtruyvanlonnhat",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-311",
+              "order": 20,
+              "title": "Giá lớn nhất",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_maxprice",
+              "slug": "gogovoi_maxprice",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-312",
+              "order": 21,
+              "title": "Khu vườn hoa",
+              "difficulty": "Khó",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/c11gar",
+              "slug": "c11gar",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-313",
+              "order": 22,
+              "title": "VOI 19 Bài 1: Năng lượng mặt trời",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/voi2019_b1",
+              "slug": "voi2019_b1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-314",
+              "order": 23,
+              "title": "Sums of segments",
+              "difficulty": "Khó",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/gogovoi_w03_cnd",
+              "slug": "gogovoi_w03_cnd",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-6-315",
+              "order": 24,
+              "title": "VOI 20 Bài 4: Giàn đèn",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week16/problem/voi2020_b4",
+              "slug": "voi2020_b4",
+              "hasLocalCppro": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chap-7",
+      "roman": "VII",
+      "title": "Sort + Two pointer",
+      "subsections": [
+        {
+          "id": "chap-7-main",
+          "title": "",
+          "problems": [
+            {
+              "id": "tin-chap-7-316",
+              "order": 1,
+              "title": "Distinct Numbers",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/cses1621",
+              "slug": "cses1621",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-317",
+              "order": 2,
+              "title": "Playing in a Casino",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/cf1808b",
+              "slug": "cf1808b",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-318",
+              "order": 3,
+              "title": "Sắp xếp phân số",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/sapxepphanso",
+              "slug": "sapxepphanso",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-319",
+              "order": 4,
+              "title": "Xếp hàng thanh toán",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/xephangthanhtoan",
+              "slug": "xephangthanhtoan",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-320",
+              "order": 5,
+              "title": "Ghép số lớn nhất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/ghepsolonnhat",
+              "slug": "ghepsolonnhat",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-321",
+              "order": 6,
+              "title": "Lì xì",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/lixi",
+              "slug": "lixi",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-322",
+              "order": 7,
+              "title": "Lễ hội phim ảnh",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/lehoiphimanh",
+              "slug": "lehoiphimanh",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-323",
+              "order": 8,
+              "title": "Tổng đồng xu bị mất",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/tongdongxubimat",
+              "slug": "tongdongxubimat",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-324",
+              "order": 9,
+              "title": "Chạy deadline",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/chaydeadline",
+              "slug": "chaydeadline",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-325",
+              "order": 10,
+              "title": "Đọc sách",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/docsach",
+              "slug": "docsach",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-326",
+              "order": 11,
+              "title": "Kayaking",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/cf863b",
+              "slug": "cf863b",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-327",
+              "order": 12,
+              "title": "Permutator",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/cf104520h",
+              "slug": "cf104520h",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-328",
+              "order": 13,
+              "title": "ICPC 2025 vòng Quốc gia - B: Blowing Balloons",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/icpc25_national_b",
+              "slug": "icpc25_national_b",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-329",
+              "order": 14,
+              "title": "Counting Sort",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_countingsort",
+              "slug": "gogovoi_coban_countingsort",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-330",
+              "order": 15,
+              "title": "Sort",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_sort",
+              "slug": "gogovoi_coban_sort",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-331",
+              "order": 16,
+              "title": "Gộp dãy",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_haicontro1",
+              "slug": "gogovoi_coban_haicontro1",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-332",
+              "order": 17,
+              "title": "Merge Sort",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_mergesort",
+              "slug": "gogovoi_coban_mergesort",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-333",
+              "order": 18,
+              "title": "Nhỏ hơn",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_nhohon",
+              "slug": "gogovoi_coban_nhohon",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-334",
+              "order": 19,
+              "title": "Tìm cặp số",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_findpair",
+              "slug": "gogovoi_coban_findpair",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-335",
+              "order": 20,
+              "title": "Đếm cặp",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_demcap",
+              "slug": "gogovoi_coban_demcap",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-336",
+              "order": 21,
+              "title": "Bánh xe Ferris",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_ferris",
+              "slug": "gogovoi_coban_ferris",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-337",
+              "order": 22,
+              "title": "Danh sách phát",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_playlist",
+              "slug": "gogovoi_coban_playlist",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-338",
+              "order": 23,
+              "title": "Dãy số tròn",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_daysotron",
+              "slug": "gogovoi_coban_daysotron",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-339",
+              "order": 24,
+              "title": "Các lá bài Blackjack",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/ndccard",
+              "slug": "ndccard",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-340",
+              "order": 25,
+              "title": "Dãy 2-Sum",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/twosum",
+              "slug": "twosum",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-341",
+              "order": 26,
+              "title": "Khai bút đầu xuân",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/sopenp",
+              "slug": "sopenp",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-342",
+              "order": 27,
+              "title": "Búp bê",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_doll",
+              "slug": "gogovoi_coban_doll",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-343",
+              "order": 28,
+              "title": "Căn hộ",
+              "difficulty": "Dễ",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_canho",
+              "slug": "gogovoi_coban_canho",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-344",
+              "order": 29,
+              "title": "Tập đếm với xâu",
+              "difficulty": "TB",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_tapdem",
+              "slug": "gogovoi_coban_tapdem",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-345",
+              "order": 30,
+              "title": "COCI 2019/2020 - Contest 4 - Nivelle",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/coci1920_r4_nivelle",
+              "slug": "coci1920_r4_nivelle",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-346",
+              "order": 31,
+              "title": "VM 08 Bài 07 - Hình chữ nhật",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/helppm",
+              "slug": "helppm",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-347",
+              "order": 32,
+              "title": "Counting K-Rectangle",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/krect",
+              "slug": "krect",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-348",
+              "order": 33,
+              "title": "Tam giác",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/gogovoi_coban_tamgiac",
+              "slug": "gogovoi_coban_tamgiac",
+              "hasLocalCppro": false
+            },
+            {
+              "id": "tin-chap-7-349",
+              "order": 34,
+              "title": "VM 10 Bài 08 - Tích",
+              "difficulty": "Khá",
+              "url": "https://oj.cppro.vn/contests/gogovoi04_coban_week19/problem/product",
+              "slug": "product",
+              "hasLocalCppro": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalProblems": 349
+}

@@ -1,70 +1,71 @@
-import { useState, useCallback, useMemo, useEffect } from 'react';
-import {
-  LayoutDashboard,
-  Map,
-  BookMarked,
-  FlaskConical,
-  Settings as SettingsIcon,
-  Flame,
-  Code2,
-  CheckCircle2,
-  Sun,
-  Moon,
-  Trophy,
-} from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ChevronRight, Minimize2, Moon, Sun } from 'lucide-react';
+import ArchetypesView from './components/ArchetypesView';
+import CurriculumView from './components/CurriculumView';
+import DashboardView from './components/DashboardView';
+import ExamArchiveView from './components/examArchive/ExamArchiveView';
+import HandbookView from './components/HandbookView';
+import LabTools from './components/LabTools';
+import LessonView from './components/LessonView';
+import MistakeLog from './components/MistakeLog';
+import PracticeHubView from './components/PracticeHubView';
+import SettingsView from './components/SettingsView';
+import WorkspaceSidebar from './components/WorkspaceSidebar';
+import { ALL_LESSONS, getLessonById } from './data/curriculum';
+import { useCpproArchive } from './hooks/useCpproArchive';
 import { useProgress } from './hooks/useProgress';
-import { CURRICULUM } from './data/curriculum';
-import Dashboard from './pages/Dashboard';
-import Roadmap from './pages/Roadmap';
-import TinHocTre from './pages/TinHocTre';
-import MistakeLog from './pages/MistakeLog';
-import LabTools from './pages/LabTools';
-import Settings from './pages/Settings';
-import LessonView from './pages/LessonView';
+import { useStudyExtras } from './hooks/useStudyExtras';
+import { loadRunnerConfig, saveRunnerConfig } from './utils/mastery';
+import { WORKSPACE_NAV_META } from './utils/uiHelpers';
 
-const NAV_TABS = [
-  { id: 'dashboard', label: 'Tổng quan', Icon: LayoutDashboard },
-  { id: 'roadmap', label: 'Lộ trình', Icon: Map },
-  { id: 'tht', label: 'Tin học trẻ', Icon: Trophy },
-  { id: 'mistakes', label: 'Sổ tay lỗi sai', Icon: BookMarked },
-  { id: 'lab', label: 'Phòng Lab', Icon: FlaskConical },
-  { id: 'settings', label: 'Cài đặt', Icon: SettingsIcon },
-];
+const THEME_STORAGE_KEY = 'algopath_theme_v1';
+const SIDEBAR_STORAGE_KEY = 'algopath_sidebar_collapsed_v1';
+
+function getInitialTheme() {
+  try {
+    const saved =
+      window.localStorage.getItem(THEME_STORAGE_KEY) ||
+      window.localStorage.getItem('algopath_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage error
+  }
+  return 'light';
+}
+
+function getInitialCollapsed() {
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function getInitialTab() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab');
+    if (tab && WORKSPACE_NAV_META.some((n) => n.id === tab)) return tab;
+  } catch {
+    // Ignore URL error
+  }
+  return 'overview';
+}
 
 export default function App() {
-  const {
-    progressMap,
-    notesMap,
-    quizMap,
-    mistakes,
-    studyDates,
-    lastLessonId,
-    dailyGoal,
-    streak,
-    todayCount,
-    setStatus,
-    saveNote,
-    saveQuizAnswers,
-    addMistake,
-    markMistakeReviewed,
-    deleteMistake,
-    setLastLessonId,
-    setDailyGoal,
-    exportData,
-    importData,
-    resetData,
-  } = useProgress();
-
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState(getInitialTab);
   const [activeLessonId, setActiveLessonId] = useState(null);
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = window.localStorage.getItem('algopath_theme');
-      return saved === 'dark' ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
+  const [roadmapStageFilter, setRoadmapStageFilter] = useState('all');
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(getInitialCollapsed);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+
+  const progress = useProgress();
+  const studyExtras = useStudyExtras();
+  // Strictly lazy-loads categories.json + catalog.json only once the user opens "Kho đề thi" or "Tin học trẻ"
+  const isExamTab = activeTab === 'exams' || activeTab === 'tht';
+  const cpproArchive = useCpproArchive({ active: isExamTab });
 
   useEffect(() => {
     const root = document.documentElement;
@@ -74,288 +75,406 @@ export default function App() {
       root.classList.remove('dark');
     }
     try {
-      window.localStorage.setItem('algopath_theme', theme);
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
-      // ignore
+      // Ignore storage error
     }
   }, [theme]);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const handleToggleSidebar = useCallback(() => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
   }, []);
 
-  const completedCount = useMemo(
-    () => Object.values(progressMap || {}).filter((st) => st === 'completed').length,
-    [progressMap]
+  const handleToggleTheme = useCallback(() => {
+    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  const effectiveFocusMode =
+    focusMode && isExamTab && Boolean(cpproArchive.selectedProblemSlug);
+
+  const handleSelectTab = useCallback(
+    (tabId) => {
+      if (tabId === 'tht') {
+        cpproArchive.setSelectedCategory(10);
+        cpproArchive.setSearchQuery('');
+        cpproArchive.setStatusFilter('all');
+        cpproArchive.clearSelectedExam();
+      } else if (tabId === 'exams' && activeTab === 'tht') {
+        cpproArchive.setSelectedCategory('all');
+        cpproArchive.clearSelectedExam();
+      }
+      setActiveTab(tabId);
+      setActiveLessonId(null);
+      setFocusMode(false);
+    },
+    [activeTab, cpproArchive]
   );
 
-  const handleSelectTab = useCallback((tabId) => {
-    setActiveTab(tabId);
-    setActiveLessonId(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  const handleOpenLesson = useCallback(
-    (lessonId) => {
-      if (!lessonId) return;
-      setLastLessonId(lessonId);
-      if (!progressMap[lessonId] || progressMap[lessonId] === 'not_started') {
-        setStatus(lessonId, 'in_progress');
-      }
-      setActiveLessonId(lessonId);
+  const handleOpenLesson = useCallback((lessonId) => {
+    setActiveTab('roadmap');
+    setActiveLessonId(lessonId);
+    setFocusMode(false);
+    if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    },
-    [progressMap, setLastLessonId, setStatus]
-  );
-
-  const handleBackFromLesson = useCallback(() => {
-    setActiveLessonId(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, []);
 
-  const handleLessonStatusChange = useCallback(
-    (arg1, arg2) => {
-      if (arg2 !== undefined) {
-        setStatus(arg1, arg2);
-      } else if (activeLessonId) {
-        setStatus(activeLessonId, arg1);
-      }
+  const handleOpenStage = useCallback((stageId) => {
+    setRoadmapStageFilter(stageId);
+    setActiveTab('roadmap');
+    setActiveLessonId(null);
+    setFocusMode(false);
+  }, []);
+
+  const handleOpenExamCategory = useCallback(
+    (categoryId) => {
+      cpproArchive.setSelectedCategory(categoryId);
+      cpproArchive.setSearchQuery('');
+      cpproArchive.setStatusFilter('all');
+      cpproArchive.clearSelectedExam();
+      setActiveTab(Number(categoryId) === 10 ? 'tht' : 'exams');
+      setFocusMode(false);
     },
-    [activeLessonId, setStatus]
+    [cpproArchive]
   );
 
-  const handleLessonSaveNote = useCallback(
-    (arg1, arg2) => {
-      if (arg2 !== undefined) {
-        saveNote(arg1, arg2);
-      } else if (activeLessonId) {
-        saveNote(activeLessonId, arg1);
+  const handleOpenLocalCpproSlug = useCallback(
+    (slug) => {
+      if (!slug) return;
+      setActiveTab('exams');
+      setFocusMode(false);
+      cpproArchive.openStandaloneProblem(slug);
+    },
+    [cpproArchive]
+  );
+
+  // Unified v3 backup across all isolated localStorage stores (backwards compatible with v1 & v2)
+  const handleExportAll = useCallback(() => {
+    const payload = {
+      version: 3,
+      exportedAt: new Date().toISOString(),
+      progressMap: progress.progressMap,
+      notesMap: progress.notesMap,
+      mistakes: progress.mistakes,
+      activityDates: progress.activityDates,
+      dailyCounts: progress.dailyCounts,
+      todayCount: progress.todayCount,
+      cpproSolvedMap: cpproArchive.solvedMap,
+      cpproMasteryMap: cpproArchive.masteryMap,
+      cpproNotesMap: cpproArchive.notesMap,
+      practiceSolvedMap: studyExtras.practiceSolvedMap,
+      passedQuizzes: studyExtras.passedQuizzes,
+      checkedChecklist: studyExtras.checkedChecklist,
+      runnerConfig: loadRunnerConfig(),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `algopath-hsg-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [progress, cpproArchive.solvedMap, cpproArchive.masteryMap, cpproArchive.notesMap, studyExtras]);
+
+  const handleImportAll = useCallback(
+    async (file) => {
+      if (!file) return false;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== 'object') return false;
+
+        const ok = await progress.importData(
+          new File([text], file.name || 'backup.json', { type: 'application/json' })
+        );
+        if (!ok) return false;
+
+        if (parsed.cpproSolvedMap && typeof parsed.cpproSolvedMap === 'object') {
+          cpproArchive.replaceSolvedMap(parsed.cpproSolvedMap);
+        }
+        if (parsed.cpproMasteryMap && typeof parsed.cpproMasteryMap === 'object') {
+          for (const [slug, st] of Object.entries(parsed.cpproMasteryMap)) {
+            if (st === 'mastered' || st === 'review' || st === 'unlearned') {
+              cpproArchive.setProblemMastery(slug, st);
+            }
+          }
+        }
+        if (parsed.cpproNotesMap && typeof parsed.cpproNotesMap === 'object') {
+          for (const [slug, noteText] of Object.entries(parsed.cpproNotesMap)) {
+            if (typeof noteText === 'string') {
+              cpproArchive.saveProblemNote(slug, noteText);
+            }
+          }
+        }
+        if (parsed.runnerConfig && typeof parsed.runnerConfig === 'object') {
+          saveRunnerConfig(parsed.runnerConfig);
+        }
+        studyExtras.restoreExtras({
+          practiceSolvedMap: parsed.practiceSolvedMap,
+          passedQuizzes: parsed.passedQuizzes,
+          checkedChecklist: parsed.checkedChecklist,
+        });
+        return true;
+      } catch {
+        return false;
       }
     },
-    [activeLessonId, saveNote]
+    [progress, cpproArchive, studyExtras]
   );
+
+  const handleResetAll = useCallback(() => {
+    progress.resetData();
+    studyExtras.resetAllExtras();
+  }, [progress, studyExtras]);
+
+  const completedLessons = useMemo(
+    () => ALL_LESSONS.filter((l) => progress.progressMap[l.id] === 'completed').length,
+    [progress.progressMap]
+  );
+
+  const reviewLessonsCount = useMemo(
+    () => ALL_LESSONS.filter((l) => progress.progressMap[l.id] === 'in_progress').length,
+    [progress.progressMap]
+  );
+
+  const activeNav = WORKSPACE_NAV_META.find((n) => n.id === activeTab);
+  const activeLesson = activeLessonId ? getLessonById(activeLessonId) : null;
+
+  const breadcrumbTrail = useMemo(() => {
+    const trail = [{ label: activeNav?.label || 'Tổng quan' }];
+    if (activeTab === 'roadmap' && activeLesson) {
+      trail.push({ label: `Bài ${activeLesson.id}` });
+    } else if (isExamTab) {
+      if (cpproArchive.selectedExam) {
+        trail.push({ label: cpproArchive.selectedExam.title });
+      }
+      if (cpproArchive.selectedProblemSummary?.problem_code) {
+        trail.push({ label: cpproArchive.selectedProblemSummary.problem_code });
+      } else if (cpproArchive.problemDetail?.problem_code) {
+        trail.push({ label: cpproArchive.problemDetail.problem_code });
+      }
+    }
+    return trail;
+  }, [
+    activeNav,
+    activeTab,
+    isExamTab,
+    activeLesson,
+    cpproArchive.selectedExam,
+    cpproArchive.selectedProblemSummary,
+    cpproArchive.problemDetail,
+  ]);
+
+  const desktopPaddingClass = effectiveFocusMode
+    ? 'lg:pl-0'
+    : sidebarCollapsed
+      ? 'lg:pl-[68px]'
+      : 'lg:pl-[248px]';
+
+  const isSplitProblemOpen = isExamTab && Boolean(cpproArchive.selectedProblemSlug);
 
   return (
-    <div className="min-h-screen text-slate-900 dark:text-slate-100 font-sans flex flex-col">
-      {/* Thanh Header cố định (Light + Dark) */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-white/[0.08]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="h-16 flex items-center justify-between gap-4">
-            {/* Góc trái: Logo AlgoPath HSG */}
+    <div className="min-h-screen text-slate-900 transition-colors dark:text-[#E6EDF3]">
+      <WorkspaceSidebar
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={handleToggleSidebar}
+        mobileOpen={mobileMenuOpen}
+        onOpenMobile={() => setMobileMenuOpen(true)}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        focusMode={effectiveFocusMode}
+        completedLessons={completedLessons}
+        reviewLessonsCount={reviewLessonsCount}
+        tinSolvedCount={studyExtras.tinSolvedCount}
+        cpproSolvedCount={cpproArchive.solvedCount}
+        cpproReviewCount={cpproArchive.reviewCount}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+      />
+
+      <div className={`min-h-screen transition-[padding] duration-200 ${desktopPaddingClass}`}>
+        {/* Desktop Contextual Top Breadcrumb Strip */}
+        <div className="sticky top-0 z-20 hidden h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-6 backdrop-blur-md lg:flex dark:border-[#30363D] dark:bg-[#0D1117]/90">
+          <nav aria-label="Vị trí hiện tại" className="flex min-w-0 items-center gap-1.5 text-xs">
             <button
               type="button"
-              onClick={() => handleSelectTab('dashboard')}
-              className="flex items-center gap-3 text-left group cursor-pointer shrink-0"
+              onClick={() => handleSelectTab('overview')}
+              className="shrink-0 cursor-pointer font-semibold text-slate-500 transition-colors hover:text-blue-600 dark:text-[#8B949E] dark:hover:text-[#58A6FF]"
             >
-              <div className="w-9 h-9 rounded-lg bg-[#2563EB] text-white shadow-xs flex items-center justify-center group-hover:scale-95 transition-transform duration-150">
-                <Code2 className="w-5 h-5" />
-              </div>
-              <div className="leading-tight">
-                <div className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>AlgoPath</span>
-                  <span className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-400 border border-blue-200/80 dark:border-blue-500/30">
-                    HSG
-                  </span>
-                </div>
-                <div className="hidden sm:block text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  Lộ trình Số 0 -&gt; VOI
-                </div>
-              </div>
+              AlgoPath HSG
             </button>
-
-            {/* Ở giữa: 5 Tab điều hướng (Desktop) */}
-            <nav
-              aria-label="Điều hướng chính"
-              className="hidden md:flex items-center gap-6 h-16"
-            >
-              {NAV_TABS.map((tab) => {
-                const NavIcon = tab.Icon;
-                const isCurrent = !activeLessonId && activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => handleSelectTab(tab.id)}
-                    className={`h-full inline-flex items-center gap-2 border-b-2 text-sm transition-colors duration-150 cursor-pointer ${
-                      isCurrent
-                        ? 'border-[#2563EB] dark:border-blue-400 text-[#2563EB] dark:text-blue-400 font-semibold'
-                        : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium'
+            {breadcrumbTrail.map((crumb, idx) => {
+              const isLast = idx === breadcrumbTrail.length - 1;
+              return (
+                <span key={`${crumb.label}-${idx}`} className="flex min-w-0 items-center gap-1.5">
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-[#8B949E]" />
+                  <span
+                    className={`truncate ${
+                      isLast
+                        ? 'font-semibold text-slate-900 dark:text-[#E6EDF3]'
+                        : 'text-slate-500 dark:text-[#8B949E]'
                     }`}
                   >
-                    <NavIcon className="w-4 h-4" />
-                    <span>{tab.label}</span>
-                    {tab.id === 'mistakes' && mistakes.length > 0 && (
-                      <span
-                        className={`font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-full ${
-                          isCurrent
-                            ? 'bg-rose-100 dark:bg-rose-500/20 text-[#F43F5E] dark:text-rose-300'
-                            : 'bg-rose-100/80 dark:bg-rose-500/20 text-[#F43F5E] dark:text-rose-300'
-                        }`}
-                      >
-                        {mistakes.length}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Góc phải: Tiến độ tổng, Streak & Theme toggle */}
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => handleSelectTab('roadmap')}
-                title="Tiến độ hoàn thành lộ trình"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-emerald-50/90 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 px-2.5 py-1.5 hover:border-emerald-400 transition-colors cursor-pointer"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] dark:text-emerald-400" />
-                <span className="font-mono tabular-nums text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  {completedCount}/{CURRICULUM.length}
+                    {crumb.label}
+                  </span>
                 </span>
-              </button>
-
-              <div
-                title={`Chuỗi ngày học liên tiếp: ${streak} ngày`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50/90 dark:bg-rose-500/15 border border-rose-200/80 dark:border-rose-500/30 px-2.5 py-1.5"
-              >
-                <Flame className="w-3.5 h-3.5 text-[#F43F5E] fill-[#F43F5E]/25" />
-                <span className="font-mono tabular-nums text-xs font-semibold text-[#F43F5E] dark:text-rose-300">
-                  {streak}
-                </span>
-                <span className="hidden sm:inline font-mono text-xs font-medium text-[#F43F5E] dark:text-rose-300">
-                  ngày
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                title={theme === 'dark' ? 'Chuyển sang Nền sáng' : 'Chuyển sang Nền tối'}
-                aria-label="Chuyển đổi giao diện Sáng / Tối"
-                className="w-9 h-9 rounded-lg border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#131C2E] text-slate-600 dark:text-amber-300 hover:bg-slate-50 dark:hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Thanh Tab trên màn hình nhỏ (Mobile) */}
-          <nav
-            aria-label="Điều hướng di động"
-            className="md:hidden flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5"
-          >
-            {NAV_TABS.map((tab) => {
-              const NavIcon = tab.Icon;
-              const isCurrent = !activeLessonId && activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleSelectTab(tab.id)}
-                  className={`flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    isCurrent
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'bg-slate-100/80 dark:bg-[#131C2E] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08]'
-                  }`}
-                >
-                  <NavIcon className="w-3.5 h-3.5 shrink-0" />
-                  <span className="whitespace-nowrap">{tab.label}</span>
-                  {tab.id === 'mistakes' && mistakes.length > 0 && (
-                    <span
-                      className={`font-mono text-[10px] px-1.5 rounded-full ${
-                        isCurrent
-                          ? 'bg-white/20 text-white'
-                          : 'bg-rose-100 dark:bg-rose-500/20 text-[#F43F5E] dark:text-rose-300'
-                      }`}
-                    >
-                      {mistakes.length}
-                    </span>
-                  )}
-                </button>
               );
             })}
           </nav>
-        </div>
-      </header>
 
-      {/* Nội dung trang chính / LessonView */}
-      <main
-        key={activeLessonId || activeTab}
-        className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 animate-fade-slide-up"
-      >
-        {activeLessonId ? (
-          <LessonView
-            key={activeLessonId}
-            lessonId={activeLessonId}
-            onBack={handleBackFromLesson}
-            onSelectLesson={handleOpenLesson}
-            status={progressMap[activeLessonId] || 'not_started'}
-            onChangeStatus={handleLessonStatusChange}
-            note={notesMap[activeLessonId] || ''}
-            onSaveNote={handleLessonSaveNote}
-            savedQuiz={quizMap[activeLessonId]}
-            onSaveQuiz={(ans) => saveQuizAnswers(activeLessonId, ans)}
-            onAddMistake={addMistake}
-          />
-        ) : activeTab === 'dashboard' ? (
-          <Dashboard
-            progressMap={progressMap}
-            mistakes={mistakes}
-            studyDates={studyDates}
-            streak={streak}
-            todayCount={todayCount}
-            dailyGoal={dailyGoal}
-            lastLessonId={lastLessonId}
-            onOpenLesson={handleOpenLesson}
-          />
-        ) : activeTab === 'roadmap' ? (
-          <Roadmap
-            progressMap={progressMap}
-            notesMap={notesMap}
-            onOpenLesson={handleOpenLesson}
-          />
-        ) : activeTab === 'tht' ? (
-          <TinHocTre
-            progressMap={progressMap}
-            onOpenLesson={handleOpenLesson}
-          />
-        ) : activeTab === 'mistakes' ? (
-          <MistakeLog
-            mistakes={mistakes}
-            onAddMistake={addMistake}
-            onMarkReviewed={markMistakeReviewed}
-            onDeleteMistake={deleteMistake}
-          />
-        ) : activeTab === 'lab' ? (
-          <LabTools />
-        ) : (
-          <Settings
-            dailyGoal={dailyGoal}
-            onChangeDailyGoal={setDailyGoal}
-            progressMap={progressMap}
-            notesMap={notesMap}
-            mistakes={mistakes}
-            streak={streak}
-            onExportData={exportData}
-            onImportData={importData}
-            onResetData={resetData}
-          />
-        )}
-      </main>
-
-      <footer className="mt-10 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-[#0B1120]/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-200">
-            <span className="font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#131C2E] border border-slate-200 dark:border-white/[0.1] text-slate-800 dark:text-blue-400">
-              AlgoPath HSG
-            </span>
-            <span>Lộ trình Lập trình Thi đấu C++17 chuẩn Themis (Số 0 &rarr; VOI)</span>
-          </div>
-          <div className="font-mono text-[11px] text-slate-400">
-            {CURRICULUM.length} chuyên đề &middot; Đa bảng THT (B, C2, C1) &middot; Stress Testing Lab
+          <div className="flex shrink-0 items-center gap-2">
+            {effectiveFocusMode && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setFocusMode(false)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-[#58A6FF] dark:text-[#0D1117]"
+                >
+                  <Minimize2 className="h-3.5 w-3.5" />
+                  <span>Thoát chế độ tập trung (Esc)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleToggleTheme}
+                  aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#C9D1D9] dark:hover:bg-[#21262D]"
+                >
+                  {theme === 'dark' ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-blue-600" />}
+                </button>
+              </>
+            )}
           </div>
         </div>
-      </footer>
+
+        {/* Main Workspace Container */}
+        <main
+          className={`mx-auto px-4 pt-5 pb-24 sm:px-6 lg:py-6 ${
+            isSplitProblemOpen || effectiveFocusMode ? 'max-w-[1480px]' : 'max-w-[1260px]'
+          }`}
+        >
+          {activeTab === 'overview' && (
+            <DashboardView
+              progressMap={progress.progressMap}
+              streak={progress.streak}
+              todayCount={progress.todayCount}
+              dailyCounts={progress.dailyCounts}
+              activityDates={progress.activityDates}
+              solvedMap={cpproArchive.solvedMap}
+              practiceSolvedMap={studyExtras.practiceSolvedMap}
+              passedQuizzes={studyExtras.passedQuizzes}
+              cpproSolvedCount={cpproArchive.solvedCount}
+              cpproReviewCount={cpproArchive.reviewCount}
+              reviewProblems={cpproArchive.reviewProblems}
+              tinSolvedCount={studyExtras.tinSolvedCount}
+              passedQuizCount={studyExtras.passedQuizCount}
+              onNavigate={handleSelectTab}
+              onOpenLesson={handleOpenLesson}
+              onOpenStage={handleOpenStage}
+              onOpenExamCategory={handleOpenExamCategory}
+              onOpenLocalCpproSlug={handleOpenLocalCpproSlug}
+            />
+          )}
+
+          {activeTab === 'roadmap' &&
+            (activeLessonId ? (
+              <LessonView
+                key={activeLessonId}
+                lessonId={activeLessonId}
+                onBack={() => setActiveLessonId(null)}
+                status={progress.progressMap[activeLessonId] || 'not_started'}
+                onChangeStatus={progress.setStatus}
+                note={progress.notesMap[activeLessonId] || ''}
+                onSaveNote={progress.saveNote}
+                onAddMistake={progress.addMistake}
+                onOpenLesson={handleOpenLesson}
+                onOpenCpproSlug={handleOpenLocalCpproSlug}
+                quizRecord={studyExtras.passedQuizzes[activeLessonId] || null}
+                onQuizPassed={studyExtras.recordQuizResult}
+              />
+            ) : (
+              <CurriculumView
+                progressMap={progress.progressMap}
+                selectedStage={roadmapStageFilter}
+                onSelectStage={setRoadmapStageFilter}
+                onOpenLesson={handleOpenLesson}
+              />
+            ))}
+
+          {activeTab === 'practice' && (
+            <PracticeHubView
+              practiceSolvedMap={studyExtras.practiceSolvedMap}
+              onToggleSolved={studyExtras.togglePracticeSolved}
+              onOpenLocalCpproSlug={handleOpenLocalCpproSlug}
+            />
+          )}
+
+          {activeTab === 'exams' && (
+            <ExamArchiveView
+              archive={cpproArchive}
+              focusMode={effectiveFocusMode}
+              onToggleFocusMode={() => setFocusMode((v) => !v)}
+              onExitFocusMode={() => setFocusMode(false)}
+              onOpenSettings={() => handleSelectTab('settings')}
+            />
+          )}
+
+          {activeTab === 'tht' && (
+            <ExamArchiveView
+              archive={cpproArchive}
+              focusMode={effectiveFocusMode}
+              onToggleFocusMode={() => setFocusMode((v) => !v)}
+              onExitFocusMode={() => setFocusMode(false)}
+              onOpenSettings={() => handleSelectTab('settings')}
+              titleOverride="Kho đề Tin học trẻ (Bảng A · B · C)"
+              subtitleOverride="Tuyển tập đề thi Tin học trẻ các cấp trong kho CPPro — đọc đề trực tiếp kèm Test Studio & Sinh test mạnh."
+            />
+          )}
+
+          {activeTab === 'archetypes' && (
+            <ArchetypesView onOpenProblem={handleOpenLocalCpproSlug} />
+          )}
+
+          {activeTab === 'handbook' && (
+            <HandbookView
+              checkedChecklist={studyExtras.checkedChecklist}
+              onToggleChecklist={studyExtras.toggleChecklistItem}
+              onResetChecklist={studyExtras.resetChecklist}
+            />
+          )}
+
+          {activeTab === 'mistakes' && (
+            <MistakeLog
+              mistakes={progress.mistakes}
+              onAddMistake={progress.addMistake}
+              onDeleteMistake={progress.deleteMistake}
+            />
+          )}
+
+          {activeTab === 'lab' && (
+            <LabTools
+              onOpenHandbook={() => handleSelectTab('handbook')}
+              onOpenSettings={() => handleSelectTab('settings')}
+            />
+          )}
+
+          {activeTab === 'settings' && (
+            <SettingsView
+              onExport={handleExportAll}
+              onImport={handleImportAll}
+              onReset={handleResetAll}
+            />
+          )}
+        </main>
+      </div>
     </div>
   );
 }
