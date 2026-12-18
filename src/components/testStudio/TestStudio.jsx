@@ -1,6 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Archive, Code2, FlaskConical, Terminal } from 'lucide-react';
 import {
+  buildAutoSubtasks,
+  buildSubtaskZipEntries,
+  materializeSubtasks,
+} from '../../utils/subtaskBuilder';
+import {
   createDefaultGeneratorConfig,
   generateStressKit,
 } from '../../utils/testGenerator';
@@ -41,9 +46,14 @@ export default function TestStudio({
 }) {
   const [activeTab, setActiveTab] = useState('code'); // 'code' | 'generator' | 'stress'
   const [code, setCode] = useState('');
+  const [bruteCode, setBruteCode] = useState('');
+  const [checkerCode, setCheckerCode] = useState('');
   const [testCases, setTestCases] = useState(() => createInitialTests(samples));
   const [activeTestId, setActiveTestId] = useState(() => createInitialTests(samples)[0]?.id || 'custom-1');
   const [genConfig, setGenConfig] = useState(() => createDefaultGeneratorConfig());
+  const [subtasks, setSubtasks] = useState(() =>
+    buildAutoSubtasks(statementMd, samples, createDefaultGeneratorConfig())
+  );
   const [prevProblemSig, setPrevProblemSig] = useState(() => `${draftKey}::${samples?.length || 0}`);
   const [prevInjectedToken, setPrevInjectedToken] = useState(null);
 
@@ -53,6 +63,7 @@ export default function TestStudio({
     const fresh = createInitialTests(samples);
     setTestCases(fresh);
     setActiveTestId(fresh[0]?.id || 'custom-1');
+    setSubtasks(buildAutoSubtasks(statementMd, samples, genConfig));
   }
 
   if (injectedTest?.token && injectedTest.token !== prevInjectedToken) {
@@ -114,6 +125,22 @@ export default function TestStudio({
 
   const cleanCode = String(problemCode || 'TASK').replace(/[^A-Za-z0-9_]/g, '').toUpperCase() || 'TASK';
 
+  const handlePrepareSubtasks = () => materializeSubtasks(subtasks, samples, genConfig);
+
+  const handleDownloadSubtaskZip = (compareMode = 'tokens') => {
+    const materialized = handlePrepareSubtasks();
+    const entries = buildSubtaskZipEntries({
+      problemCode: cleanCode,
+      compareMode: typeof compareMode === 'string' ? compareMode : 'tokens',
+      subtasks: materialized,
+      genConfig,
+      mainCpp: code,
+      bruteCpp: bruteCode,
+      checkerCpp: checkerCode,
+    });
+    downloadZipFile(`${cleanCode}_subtask_pack.zip`, entries);
+  };
+
   const handleDownloadStressZip = () => {
     downloadZipFile(`${cleanCode}_stress_kit.zip`, [
       { name: 'sol.cpp', content: code || '// Đặt lời giải tối ưu của bạn vào đây\n' },
@@ -168,9 +195,15 @@ export default function TestStudio({
             problemCode={problemCode}
             code={code}
             onChangeCode={setCode}
+            bruteCode={bruteCode}
+            onChangeBruteCode={setBruteCode}
+            checkerCode={checkerCode}
+            onChangeCheckerCode={setCheckerCode}
           />
           <TestRunnerPanel
             code={code}
+            bruteCode={bruteCode}
+            checkerCode={checkerCode}
             problemCode={problemCode}
             testCases={testCases}
             activeTestId={activeTestId}
@@ -179,6 +212,8 @@ export default function TestStudio({
             onUpdateTest={handleUpdateTest}
             onDeleteTest={handleDeleteTest}
             onOpenSettings={onOpenSettings}
+            onPrepareSubtasks={handlePrepareSubtasks}
+            onDownloadSubtaskZip={handleDownloadSubtaskZip}
           />
         </div>
       )}
@@ -191,6 +226,10 @@ export default function TestStudio({
           sampleInput={samples?.[0]?.input ?? samples?.[0]?.in ?? ''}
           problemCode={problemCode}
           onInjectInput={handleInjectGenerated}
+          subtasks={subtasks}
+          onChangeSubtasks={setSubtasks}
+          onResetSubtasks={() => setSubtasks(buildAutoSubtasks(statementMd, samples, genConfig))}
+          onDownloadSubtaskZip={() => handleDownloadSubtaskZip('tokens')}
         />
       )}
 

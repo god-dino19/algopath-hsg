@@ -1,0 +1,576 @@
+{
+  "generated_at": "2026-12-18T16:31:36.136Z",
+  "total_exams": 279,
+  "total_slots": 1416,
+  "total_problems_analyzed": 990,
+  "missing_slugs": [
+    {
+      "slug": "voi2015_b2",
+      "exam_id": 283,
+      "exam_title": "Kỳ thi Học sinh giỏi Quốc gia 2015 Ngày 2",
+      "category_id": 1,
+      "title": "VOI 15 Bài 2: Chìa khóa mã hóa"
+    },
+    {
+      "slug": "voi2015_b2",
+      "exam_id": 282,
+      "exam_title": "Kỳ thi Học sinh giỏi Quốc gia 2015 Ngày 1",
+      "category_id": 1,
+      "title": "VOI 15 Bài 2: Chìa khóa mã hóa"
+    }
+  ],
+  "statement_quality": {
+    "full_md": 990,
+    "short_md": 0,
+    "pdf_only": 0,
+    "empty_or_broken": 0
+  },
+  "confidence_distribution": {
+    "high": 311,
+    "medium": 266,
+    "low": 152,
+    "unclassified": 261
+  },
+  "by_tier": {
+    "thcs_ts10": 383,
+    "hsg_thpt": 154,
+    "dtqg_voi": 453
+  },
+  "by_category": [
+    {
+      "id": 1,
+      "name": "HSG Quốc gia",
+      "exams": 40,
+      "unique_problems": 123,
+      "archetypes": {
+        "implementation": 25,
+        "geometry": 23,
+        "dp_knapsack": 7,
+        "dp_basic": 7,
+        "counting_basic_str": 12,
+        "nt_div_gcd": 10,
+        "graph_traversal": 7,
+        "prefix_diff": 7,
+        "dp_lis_lcs_str": 3,
+        "adhoc_constructive_game": 6,
+        "binary_search_answer": 7,
+        "combinatorics_prob": 6,
+        "dp_bitmask": 1,
+        "graph_shortest_path": 7,
+        "graph_topo_dag": 2,
+        "ds_mono_stack_deque": 1,
+        "dp_grid_interval_matrix": 2,
+        "greedy_sort_interval": 5,
+        "backtracking_mitm": 3,
+        "ds_heap_set": 1,
+        "nt_mod_pow": 2,
+        "ds_bit_compress": 2,
+        "ds_dsu": 1,
+        "nt_prime_sieve": 1,
+        "dp_opt": 1,
+        "ds_trie_sqrt": 1,
+        "graph_tarjan_scc": 1,
+        "dp_counting_digit": 1,
+        "binary_search_basic": 1,
+        "ds_segtree_sparse": 1,
+        "tree_lca_tour": 1
+      }
+    },
+    {
+      "id": 3,
+      "name": "HSG THCS",
+      "exams": 30,
+      "unique_problems": 125,
+      "archetypes": {
+        "two_pointers": 3,
+        "nt_div_gcd": 26,
+        "nt_prime_sieve": 16,
+        "ds_segtree_sparse": 6,
+        "counting_basic_str": 18,
+        "string_adv": 1,
+        "dp_basic": 3,
+        "implementation": 9,
+        "binary_search_answer": 9,
+        "greedy_sort_interval": 5,
+        "dp_grid_interval_matrix": 3,
+        "dp_counting_digit": 5,
+        "prefix_diff": 4,
+        "ds_heap_set": 1,
+        "dp_bitmask": 1,
+        "adhoc_constructive_game": 2,
+        "binary_search_basic": 2,
+        "nt_mod_pow": 1,
+        "divide_conquer": 1,
+        "combinatorics_prob": 1,
+        "dp_knapsack": 1,
+        "graph_traversal": 1,
+        "backtracking_mitm": 1,
+        "geometry": 1
+      }
+    },
+    {
+      "id": 4,
+      "name": "HSG THPT",
+      "exams": 33,
+      "unique_problems": 135,
+      "archetypes": {
+        "implementation": 14,
+        "nt_prime_sieve": 12,
+        "nt_div_gcd": 20,
+        "counting_basic_str": 18,
+        "dp_lis_lcs_str": 2,
+        "two_pointers": 2,
+        "dp_counting_digit": 6,
+        "graph_shortest_path": 8,
+        "graph_traversal": 5,
+        "dp_basic": 6,
+        "ds_heap_set": 1,
+        "prefix_diff": 4,
+        "nt_mod_pow": 2,
+        "binary_search_answer": 6,
+        "string_adv": 1,
+        "dp_grid_interval_matrix": 3,
+        "ds_mono_stack_deque": 2,
+        "dp_knapsack": 1,
+        "adhoc_constructive_game": 1,
+        "ds_segtree_sparse": 3,
+        "combinatorics_prob": 3,
+        "greedy_sort_interval": 3,
+        "divide_conquer": 1,
+        "dp_bitmask": 1,
+        "binary_search_basic": 1,
+        "ds_trie_sqrt": 1,
+        "backtracking_mitm": 1,
+        "tree_lca_tour": 1,
+        "geometry": 3
+      }
+    },
+    {
+      "id": 5,
+      "name": "Tuyển sinh 10 Chuyên",
+      "exams": 59,
+      "unique_problems": 245,
+      "archetypes": {
+        "graph_traversal": 6,
+        "implementation": 17,
+        "nt_prime_sieve": 25,
+        "ds_segtree_sparse": 4,
+        "dp_lis_lcs_str": 2,
+        "dp_counting_digit": 14,
+        "prefix_diff": 9,
+        "counting_basic_str": 35,
+        "nt_div_gcd": 59,
+        "binary_search_answer": 11,
+        "dp_grid_interval_matrix": 2,
+        "greedy_sort_interval": 5,
+        "nt_mod_pow": 3,
+        "geometry": 6,
+        "dp_basic": 7,
+        "adhoc_constructive_game": 4,
+        "dp_knapsack": 5,
+        "backtracking_mitm": 3,
+        "dp_bitmask": 2,
+        "binary_search_basic": 3,
+        "string_adv": 1,
+        "graph_topo_dag": 1,
+        "two_pointers": 2,
+        "combinatorics_prob": 2
+      }
+    },
+    {
+      "id": 9,
+      "name": "Khác",
+      "exams": 6,
+      "unique_problems": 19,
+      "archetypes": {
+        "nt_mod_pow": 2,
+        "dp_counting_digit": 2,
+        "prefix_diff": 5,
+        "ds_segtree_sparse": 4,
+        "counting_basic_str": 3,
+        "ds_dsu": 1,
+        "implementation": 4,
+        "binary_search_answer": 4,
+        "dp_tree": 1,
+        "tree_lca_tour": 1,
+        "adhoc_constructive_game": 1,
+        "geometry": 1,
+        "graph_shortest_path": 2,
+        "combinatorics_prob": 1,
+        "greedy_sort_interval": 1,
+        "nt_div_gcd": 1,
+        "graph_traversal": 1
+      }
+    },
+    {
+      "id": 10,
+      "name": "Tin học trẻ",
+      "exams": 4,
+      "unique_problems": 13,
+      "archetypes": {
+        "dp_counting_digit": 1,
+        "nt_div_gcd": 4,
+        "two_pointers": 1,
+        "implementation": 2,
+        "binary_search_answer": 2,
+        "counting_basic_str": 1,
+        "nt_mod_pow": 1,
+        "greedy_sort_interval": 3,
+        "backtracking_mitm": 1,
+        "adhoc_constructive_game": 1,
+        "nt_prime_sieve": 1
+      }
+    },
+    {
+      "id": 11,
+      "name": "Chọn đội tuyển HSGQG",
+      "exams": 107,
+      "unique_problems": 330,
+      "archetypes": {
+        "ds_segtree_sparse": 34,
+        "two_pointers": 4,
+        "greedy_sort_interval": 9,
+        "implementation": 39,
+        "prefix_diff": 20,
+        "geometry": 14,
+        "nt_prime_sieve": 12,
+        "binary_search_answer": 34,
+        "counting_basic_str": 41,
+        "graph_traversal": 39,
+        "tree_lca_tour": 11,
+        "graph_topo_dag": 9,
+        "nt_div_gcd": 37,
+        "graph_shortest_path": 38,
+        "dp_counting_digit": 7,
+        "adhoc_constructive_game": 6,
+        "nt_mod_pow": 11,
+        "dp_opt": 2,
+        "combinatorics_prob": 11,
+        "string_adv": 2,
+        "binary_search_basic": 7,
+        "dp_lis_lcs_str": 3,
+        "dp_grid_interval_matrix": 4,
+        "dp_basic": 15,
+        "ds_mono_stack_deque": 1,
+        "graph_mst": 2,
+        "dp_knapsack": 10,
+        "ds_bit_compress": 4,
+        "backtracking_mitm": 4,
+        "divide_conquer": 1,
+        "dp_bitmask": 5,
+        "dp_tree": 3,
+        "graph_tarjan_scc": 2,
+        "ds_heap_set": 1,
+        "graph_euler_flow": 2,
+        "ds_dsu": 2
+      }
+    }
+  ],
+  "top_triggers": [
+    {
+      "term": "ước số / tổng ước / số lượng ước",
+      "count": 137,
+      "archetype": "Số học: Ước–Bội, GCD/LCM & Chia hết",
+      "archetype_id": "nt_div_gcd"
+    },
+    {
+      "term": "xâu ký tự / chuỗi nhị phân / bảng chữ cái",
+      "count": 85,
+      "archetype": "Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản",
+      "archetype_id": "counting_basic_str"
+    },
+    {
+      "term": "xử lý ngày tháng / đồng hồ / bảng điểm",
+      "count": 67,
+      "archetype": "Mô phỏng & Cài đặt cẩn thận",
+      "archetype_id": "implementation"
+    },
+    {
+      "term": "số nguyên tố",
+      "count": 52,
+      "archetype": "Số học: Sàng nguyên tố & Phân tích thừa số",
+      "archetype_id": "nt_prime_sieve"
+    },
+    {
+      "term": "cạnh có trọng số / độ dài / chi phí di chuyển",
+      "count": 47,
+      "archetype": "Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford)",
+      "archetype_id": "graph_shortest_path"
+    },
+    {
+      "term": "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
+      "count": 43,
+      "archetype": "CTDL: Segment Tree / Lazy Propagation & Sparse Table",
+      "archetype_id": "ds_segtree_sparse"
+    },
+    {
+      "term": "phân biệt / khác nhau",
+      "count": 29,
+      "archetype": "Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản",
+      "archetype_id": "counting_basic_str"
+    },
+    {
+      "term": "di chuyển 4/8 hướng trên lưới / mê cung (BFS)",
+      "count": 28,
+      "archetype": "Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía",
+      "archetype_id": "graph_traversal"
+    },
+    {
+      "term": "đếm số nguyên trong đoạn [L, R] theo chữ số (Digit DP)",
+      "count": 27,
+      "archetype": "QHĐ Đếm cấu hình & Digit DP (Chữ số)",
+      "archetype_id": "dp_counting_digit"
+    },
+    {
+      "term": "số chính phương / hợp số / số siêu nguyên tố",
+      "count": 25,
+      "archetype": "Số học: Sàng nguyên tố & Phân tích thừa số",
+      "archetype_id": "nt_prime_sieve"
+    },
+    {
+      "term": "tọa độ Oxy / tam giác / đa giác / diện tích",
+      "count": 25,
+      "archetype": "Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi)",
+      "archetype_id": "geometry"
+    },
+    {
+      "term": "đỉnh và cạnh đồ thị",
+      "count": 24,
+      "archetype": "Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía",
+      "archetype_id": "graph_traversal"
+    },
+    {
+      "term": "tổ hợp / chỉnh hợp / hoán vị / Catalan",
+      "count": 24,
+      "archetype": "Tổ hợp, Xác suất / Kỳ vọng & Nguyên lý Bù trừ (PIE)",
+      "archetype_id": "combinatorics_prob"
+    },
+    {
+      "term": "xâu đối xứng / đảo ngược / nén xâu",
+      "count": 23,
+      "archetype": "Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản",
+      "archetype_id": "counting_basic_str"
+    },
+    {
+      "term": "biến đổi theo quy tắc",
+      "count": 22,
+      "archetype": "Mô phỏng & Cài đặt cẩn thận",
+      "archetype_id": "implementation"
+    },
+    {
+      "term": "tăng tất cả phần tử trên đoạn [L, R] thêm X",
+      "count": 21,
+      "archetype": "Mảng cộng dồn 1D/2D & Mảng hiệu",
+      "archetype_id": "prefix_diff"
+    },
+    {
+      "term": "hình tròn / đoạn thẳng cắt nhau / thẳng hàng",
+      "count": 21,
+      "archetype": "Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi)",
+      "archetype_id": "geometry"
+    },
+    {
+      "term": "sắp xếp / chọn tham lam tối ưu chi phí",
+      "count": 21,
+      "archetype": "Sắp xếp, Tham lam, Xếp lịch & Sweep Line",
+      "archetype_id": "greedy_sort_interval"
+    },
+    {
+      "term": "đường đi ngắn nhất có trọng số (Dijkstra)",
+      "count": 19,
+      "archetype": "Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford)",
+      "archetype_id": "graph_shortest_path"
+    },
+    {
+      "term": "ước chung lớn nhất (ƯCLN / GCD)",
+      "count": 17,
+      "archetype": "Số học: Ước–Bội, GCD/LCM & Chia hết",
+      "archetype_id": "nt_div_gcd"
+    },
+    {
+      "term": "tần suất / số lần xuất hiện",
+      "count": 17,
+      "archetype": "Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản",
+      "archetype_id": "counting_basic_str"
+    },
+    {
+      "term": "số cách đạt trạng thái / quy hoạch động 1D",
+      "count": 17,
+      "archetype": "Quy hoạch động cơ bản (1D & Trạng thái tuyến tính)",
+      "archetype_id": "dp_basic"
+    },
+    {
+      "term": "chọn phần tử không kề nhau / bước nhảy 1..K",
+      "count": 17,
+      "archetype": "Quy hoạch động cơ bản (1D & Trạng thái tuyến tính)",
+      "archetype_id": "dp_basic"
+    },
+    {
+      "term": "phân số tối giản / bội số",
+      "count": 16,
+      "archetype": "Số học: Ước–Bội, GCD/LCM & Chia hết",
+      "archetype_id": "nt_div_gcd"
+    },
+    {
+      "term": "mô phỏng quá trình",
+      "count": 16,
+      "archetype": "Mô phỏng & Cài đặt cẩn thận",
+      "archetype_id": "implementation"
+    }
+  ],
+  "co_occurrences": {
+    "global": [
+      {
+        "pair": "nt_div_gcd + nt_prime_sieve",
+        "count": 27
+      },
+      {
+        "pair": "dp_counting_digit + nt_div_gcd",
+        "count": 12
+      },
+      {
+        "pair": "graph_shortest_path + implementation",
+        "count": 11
+      },
+      {
+        "pair": "geometry + implementation",
+        "count": 11
+      },
+      {
+        "pair": "counting_basic_str + implementation",
+        "count": 10
+      },
+      {
+        "pair": "graph_shortest_path + graph_traversal",
+        "count": 10
+      },
+      {
+        "pair": "binary_search_answer + graph_traversal",
+        "count": 9
+      },
+      {
+        "pair": "binary_search_answer + nt_div_gcd",
+        "count": 9
+      },
+      {
+        "pair": "dp_counting_digit + nt_prime_sieve",
+        "count": 9
+      },
+      {
+        "pair": "graph_traversal + implementation",
+        "count": 7
+      },
+      {
+        "pair": "counting_basic_str + dp_counting_digit",
+        "count": 7
+      },
+      {
+        "pair": "implementation + nt_div_gcd",
+        "count": 7
+      }
+    ],
+    "thcs_ts10": [
+      {
+        "pair": "nt_div_gcd + nt_prime_sieve",
+        "count": 15
+      },
+      {
+        "pair": "dp_counting_digit + nt_div_gcd",
+        "count": 10
+      },
+      {
+        "pair": "dp_counting_digit + nt_prime_sieve",
+        "count": 6
+      },
+      {
+        "pair": "counting_basic_str + nt_div_gcd",
+        "count": 5
+      },
+      {
+        "pair": "counting_basic_str + dp_counting_digit",
+        "count": 4
+      },
+      {
+        "pair": "greedy_sort_interval + nt_div_gcd",
+        "count": 4
+      },
+      {
+        "pair": "ds_segtree_sparse + nt_prime_sieve",
+        "count": 3
+      },
+      {
+        "pair": "ds_segtree_sparse + nt_div_gcd",
+        "count": 3
+      }
+    ],
+    "hsg_thpt": [
+      {
+        "pair": "nt_div_gcd + nt_prime_sieve",
+        "count": 3
+      },
+      {
+        "pair": "dp_counting_digit + nt_prime_sieve",
+        "count": 3
+      },
+      {
+        "pair": "dp_counting_digit + prefix_diff",
+        "count": 3
+      },
+      {
+        "pair": "graph_shortest_path + graph_traversal",
+        "count": 2
+      },
+      {
+        "pair": "binary_search_answer + implementation",
+        "count": 2
+      },
+      {
+        "pair": "dp_basic + dp_grid_interval_matrix",
+        "count": 2
+      },
+      {
+        "pair": "nt_div_gcd + nt_mod_pow",
+        "count": 2
+      },
+      {
+        "pair": "implementation + nt_div_gcd",
+        "count": 2
+      }
+    ],
+    "dtqg_voi": [
+      {
+        "pair": "graph_shortest_path + implementation",
+        "count": 10
+      },
+      {
+        "pair": "nt_div_gcd + nt_prime_sieve",
+        "count": 9
+      },
+      {
+        "pair": "counting_basic_str + implementation",
+        "count": 9
+      },
+      {
+        "pair": "geometry + implementation",
+        "count": 9
+      },
+      {
+        "pair": "binary_search_answer + graph_traversal",
+        "count": 8
+      },
+      {
+        "pair": "graph_shortest_path + graph_traversal",
+        "count": 8
+      },
+      {
+        "pair": "binary_search_answer + nt_div_gcd",
+        "count": 7
+      },
+      {
+        "pair": "dp_basic + implementation",
+        "count": 6
+      }
+    ]
+  },
+  "pass_delta": "Pass 1 (397 high / 234 medium / 116 low / 243 unclassified) phát hiện 2 lỗi hệ thống: (1) mẫu ASCII 'dong du' khớp nhầm cụm 'dòng dữ liệu' làm phình nt_mod_pow lên 190 bài; (2) boost MinMax không ghi trigger và bỏ sót cú pháp '~N~' DMOJ, 'N-1 con đường' (cây), 'Q truy vấn'. Pass 2 đã loại bỏ >140 false positives ở nt_mod_pow, nâng độ chính xác cho ds_segtree_sparse (52 bài) và tree_lca_tour, đạt 311 high / 266 medium / 152 low / 261 unclassified trung thực."
+}

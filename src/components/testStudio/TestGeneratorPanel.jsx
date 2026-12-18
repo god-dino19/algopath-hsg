@@ -7,8 +7,11 @@ import {
   Dices,
   Download,
   FlaskConical,
+  Plus,
+  RotateCcw,
   Send,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
 import {
   generateBatchTests,
@@ -35,6 +38,13 @@ const PROFILES = [
   { id: 'max', label: 'Cực đại (Ép TLE)' },
 ];
 
+const SUBTASK_MODES = [
+  { id: 'sample', label: 'Sample (Đáp án mẫu)' },
+  { id: 'brute', label: 'Brute (Đối chiếu vét cạn)' },
+  { id: 'checker', label: 'Checker (Trình chấm riêng)' },
+  { id: 'perf_only', label: 'Perf-Only (Chỉ đo TLE/RTE)' },
+];
+
 export default function TestGeneratorPanel({
   config,
   onChangeConfig,
@@ -42,6 +52,10 @@ export default function TestGeneratorPanel({
   sampleInput = '',
   problemCode = 'TASK',
   onInjectInput,
+  subtasks = [],
+  onChangeSubtasks,
+  onResetSubtasks,
+  onDownloadSubtaskZip,
 }) {
   const [batchCount, setBatchCount] = useState(5);
   const [copied, setCopied] = useState(false);
@@ -586,6 +600,168 @@ export default function TestGeneratorPanel({
           <span>Tải bộ {batchCount} test (.zip)</span>
         </button>
       </div>
+
+      {/* Subtask Builder & Local Judge Pack Export */}
+      {onChangeSubtasks && (
+        <div className="space-y-3 border-t border-slate-200 pt-3.5 dark:border-[#30363D]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="font-mono text-[11px] font-semibold text-slate-500 uppercase dark:text-[#8B949E]">
+                Cấu hình Subtask & Gói chấm Offline (.zip)
+              </div>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-[#8B949E]">
+                Tổng điểm:{' '}
+                <span className="font-mono font-bold text-slate-900 dark:text-[#E6EDF3]">
+                  {subtasks.reduce((acc, s) => acc + (Number(s.points) || 0), 0)}
+                </span>{' '}
+                · Subtask không có oracle/checker sẽ chấm trung thực ở mức <code className="font-mono">PERF OK</code>.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {onResetSubtasks && (
+                <button
+                  type="button"
+                  onClick={onResetSubtasks}
+                  className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-[#30363D] dark:bg-[#0D1117] dark:text-[#C9D1D9]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Gợi ý lại từ đề</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeSubtasks((prev) => [
+                    ...prev,
+                    {
+                      id: `sub${prev.length + 1}`,
+                      name: `Subtask ${prev.length + 1}`,
+                      points: 20,
+                      boundN: config.n || 1000,
+                      testCount: 5,
+                      profile: 'adversarial',
+                      timeLimitMs: 1000,
+                      mode: 'perf_only',
+                    },
+                  ])
+                }
+                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-[#30363D] dark:bg-[#0D1117] dark:text-[#E6EDF3]"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Thêm Subtask</span>
+              </button>
+              {onDownloadSubtaskZip && (
+                <button
+                  type="button"
+                  onClick={onDownloadSubtaskZip}
+                  className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                >
+                  <Archive className="h-3.5 w-3.5" />
+                  <span>Tải gói Subtask (.zip)</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            {subtasks.map((sub, idx) => {
+              const updateSub = (partial) =>
+                onChangeSubtasks((prev) =>
+                  prev.map((item, i) => (i === idx ? { ...item, ...partial } : item))
+                );
+              return (
+                <div
+                  key={sub.id || idx}
+                  className="grid grid-cols-2 gap-2 rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 sm:grid-cols-12 dark:border-[#30363D] dark:bg-[#0D1117]"
+                >
+                  <label className="col-span-2 text-[11px] font-medium text-slate-600 sm:col-span-3 dark:text-[#8B949E]">
+                    Tên Subtask
+                    <input
+                      type="text"
+                      value={sub.name}
+                      onChange={(e) => updateSub({ name: e.target.value })}
+                      className="mt-0.5 w-full rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-900 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#E6EDF3]"
+                    />
+                  </label>
+                  <label className="text-[11px] font-medium text-slate-600 sm:col-span-1 dark:text-[#8B949E]">
+                    Điểm
+                    <input
+                      type="number"
+                      min={0}
+                      max={1000}
+                      value={sub.points}
+                      onChange={(e) => updateSub({ points: Math.max(0, Number(e.target.value) || 0) })}
+                      className="mt-0.5 w-full rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-900 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#E6EDF3]"
+                    />
+                  </label>
+                  <label className="text-[11px] font-medium text-slate-600 sm:col-span-2 dark:text-[#8B949E]">
+                    Giới hạn N
+                    <input
+                      type="number"
+                      min={1}
+                      max={200000}
+                      value={sub.boundN}
+                      disabled={sub.mode === 'sample'}
+                      onChange={(e) => updateSub({ boundN: Math.max(1, Number(e.target.value) || 1) })}
+                      className="mt-0.5 w-full rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-900 disabled:opacity-50 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#E6EDF3]"
+                    />
+                  </label>
+                  <label className="text-[11px] font-medium text-slate-600 sm:col-span-1 dark:text-[#8B949E]">
+                    Số test
+                    <input
+                      type="number"
+                      min={1}
+                      max={30}
+                      value={sub.testCount}
+                      disabled={sub.mode === 'sample'}
+                      onChange={(e) => updateSub({ testCount: Math.max(1, Math.min(30, Number(e.target.value) || 1)) })}
+                      className="mt-0.5 w-full rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-900 disabled:opacity-50 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#E6EDF3]"
+                    />
+                  </label>
+                  <label className="text-[11px] font-medium text-slate-600 sm:col-span-2 dark:text-[#8B949E]">
+                    TL (ms)
+                    <input
+                      type="number"
+                      min={100}
+                      max={10000}
+                      step={100}
+                      value={sub.timeLimitMs}
+                      onChange={(e) => updateSub({ timeLimitMs: Math.max(100, Number(e.target.value) || 1000) })}
+                      className="mt-0.5 w-full rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-900 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#E6EDF3]"
+                    />
+                  </label>
+                  <div className="col-span-2 flex items-end gap-1.5 sm:col-span-3">
+                    <label className="min-w-0 flex-1 text-[11px] font-medium text-slate-600 dark:text-[#8B949E]">
+                      Chế độ chấm
+                      <select
+                        value={sub.mode}
+                        onChange={(e) => updateSub({ mode: e.target.value })}
+                        className="mt-0.5 w-full rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-900 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#E6EDF3]"
+                      >
+                        {SUBTASK_MODES.map((m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.label}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {subtasks.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => onChangeSubtasks((prev) => prev.filter((_, i) => i !== idx))}
+                        aria-label="Xóa Subtask"
+                        className="inline-flex h-[28px] w-[28px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 hover:border-rose-300 hover:text-rose-600 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#8B949E]"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

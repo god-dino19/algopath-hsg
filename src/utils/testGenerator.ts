@@ -929,6 +929,7 @@ export function generateStressKit(cfg: GeneratorConfig, problemCode = 'TASK'): S
     }`;
   }
 
+  const safeSeed = Math.max(1, Math.floor(Math.abs(Number(cfg.seed) || 202605)));
   const genCpp = `// Stress-test generator for ${cleanCode} (C++17, mt19937_64)
 #include <bits/stdc++.h>
 using namespace std;
@@ -936,13 +937,14 @@ using namespace std;
 mt19937_64 rng;
 
 long long rnd(long long l, long long r) {
+    if (l > r) swap(l, r);
     return uniform_int_distribution<long long>(l, r)(rng);
 }
 
 int main(int argc, char** argv) {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    uint64_t seed = (argc > 1) ? stoull(argv[1]) : ${cfg.seed}ULL;
+    uint64_t seed = (argc > 1) ? stoull(argv[1]) : ${safeSeed}ULL;
     rng.seed(seed);
 
 ${genBody}

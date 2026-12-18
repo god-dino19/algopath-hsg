@@ -772,54 +772,115 @@ export default function LessonView({
             {/* TAB 2: Nhận diện & Từ khóa */}
             {activeTopTab === 'keywords' && (
               <div className="space-y-4">
-                {insight && (insight.keywords?.length > 0 || insight.howToRecognize?.length > 0) ? (
+                {insight && (insight.triggers?.length > 0 || insight.questionForms?.length > 0) ? (
                   <>
-                    {insight.keywords?.length > 0 && (
+                    {insight.triggers?.length > 0 && (
                       <div className="space-y-2.5">
                         <h2 className="text-sm font-bold text-slate-900 dark:text-[#E6EDF3]">
-                          Từ khóa & Dấu hiệu trong đề thi thật
+                          Từ khóa & Dấu hiệu nhận diện trong đề thi thật
                         </h2>
-                        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                          {insight.keywords.map((kw, idx) => (
+                        <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                          {insight.triggers.map((tr, idx) => (
                             <div
                               key={idx}
-                              className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-[#30363D] dark:bg-[#0D1117]/70"
+                              className="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-slate-800 dark:border-[#30363D] dark:bg-[#0D1117]/70 dark:text-[#E6EDF3]"
                             >
-                              <div className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400">
-                                {kw.term}
-                              </div>
-                              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#C9D1D9]">
-                                {kw.meaning}
-                              </p>
-                              {kw.exampleQuote && (
-                                <blockquote className="mt-2 border-l-2 border-blue-400 pl-2.5 text-[11px] italic text-slate-500 dark:text-[#8B949E]">
-                                  “{kw.exampleQuote}”
-                                </blockquote>
-                              )}
+                              {tr}
                             </div>
                           ))}
                         </div>
                       </div>
                     )}
 
-                    {insight.howToRecognize?.length > 0 && (
+                    {insight.questionForms?.length > 0 && (
                       <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-[#30363D] dark:bg-[#0D1117]">
                         <h3 className="text-xs font-bold tracking-wider text-slate-700 uppercase dark:text-[#C9D1D9]">
-                          Checklist nhận diện nhanh trong 30 giây đầu
+                          Dạng câu hỏi & Yêu cầu đề bài thường gặp
                         </h3>
                         <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-[#C9D1D9]">
-                          {insight.howToRecognize.map((item, idx) => (
+                          {insight.questionForms.map((item, idx) => (
                             <li key={idx}>{item}</li>
                           ))}
                         </ul>
                       </div>
                     )}
+
+                    {insight.distinguish?.length > 0 && (
+                      <div className="space-y-2">
+                        <h3 className="text-xs font-bold tracking-wider text-slate-700 uppercase dark:text-[#C9D1D9]">
+                          Phân biệt với dạng dễ nhầm
+                        </h3>
+                        <div className="space-y-2">
+                          {insight.distinguish.map((d, idx) => (
+                            <div
+                              key={idx}
+                              className="rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-700 dark:border-[#30363D] dark:bg-[#0D1117] dark:text-[#C9D1D9]"
+                            >
+                              <span className="font-semibold text-slate-900 dark:text-[#E6EDF3]">
+                                vs {d.vs}:{' '}
+                              </span>
+                              <span>{d.signal}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Compact Collapsible Deep-Coaching Cards (Preconditions, False Triggers, Story Mappings) */}
+                    <div className="space-y-2">
+                      {insight.preconditions?.length > 0 && (
+                        <details open className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#30363D] dark:bg-[#0D1117]">
+                          <summary className="cursor-pointer text-xs font-bold tracking-wider text-slate-700 uppercase select-none dark:text-[#E6EDF3]">
+                            Điều kiện tiên quyết (Preconditions)
+                          </summary>
+                          <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-slate-700 dark:text-[#C9D1D9]">
+                            {insight.preconditions.map((pre, i) => (
+                              <li key={i}>{pre}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+
+                      {insight.falseTriggers?.length > 0 && (
+                        <details className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 dark:border-amber-500/30 dark:bg-amber-950/20">
+                          <summary className="cursor-pointer text-xs font-bold tracking-wider text-amber-800 uppercase select-none dark:text-amber-300">
+                            Bẫy từ khóa giả (False Triggers)
+                          </summary>
+                          <div className="mt-2 space-y-1.5 text-xs text-slate-700 dark:text-[#C9D1D9]">
+                            {insight.falseTriggers.map((ft, i) => (
+                              <div key={i} className="rounded-lg border border-amber-200/80 bg-white/80 p-2.5 dark:border-amber-500/20 dark:bg-[#161B22]">
+                                <div className="font-semibold text-amber-900 dark:text-amber-200">“{ft.phrase}”</div>
+                                <div className="mt-0.5">{ft.whyTrap}</div>
+                                <div className="mt-0.5 font-semibold text-blue-700 dark:text-[#58A6FF]">→ {ft.actualDirection}</div>
+                              </div>
+                            ))}
+                          </div>
+                        </details>
+                      )}
+
+                      {insight.storyMappings?.length > 0 && (
+                        <details className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#30363D] dark:bg-[#0D1117]">
+                          <summary className="cursor-pointer text-xs font-bold tracking-wider text-slate-700 uppercase select-none dark:text-[#E6EDF3]">
+                            Vỏ bọc câu chuyện đề thi (Story Mappings)
+                          </summary>
+                          <ul className="mt-2 space-y-1.5 text-xs text-slate-700 dark:text-[#C9D1D9]">
+                            {insight.storyMappings.map((sm, i) => (
+                              <li key={i} className="rounded-lg border border-slate-200 bg-white p-2 dark:border-[#30363D] dark:bg-[#161B22]">
+                                <span className="font-semibold text-slate-900 dark:text-[#E6EDF3]">{sm.disguise}</span>
+                                <span className="mx-1.5 text-slate-400">→</span>
+                                <span>{sm.model}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </div>
                   </>
                 ) : (
                   <EmptyInsightPlaceholder
                     lessonId={lessonId}
                     title="Chưa có dữ liệu từ khóa từ kho 990 đề thật"
-                    detail="Cấu trúc nhận diện từ khóa & trích dẫn đề thi cho bài học này đã sẵn sàng. Chạy script phân tích 990 bài CPPro và điền vào src/data/examInsights.ts để hiển thị dữ liệu thống kê thật (không dùng số liệu giả lập)."
+                    detail="Cấu trúc nhận diện từ khóa & trích dẫn đề thi cho bài học này đã sẵn sàng."
                   />
                 )}
               </div>
@@ -828,37 +889,107 @@ export default function LessonView({
             {/* TAB 3: Kinh nghiệm cấp đề */}
             {activeTopTab === 'experience' && (
               <div className="space-y-4">
-                {insight && (insight.examFrequency || insight.levelBreakdown?.length > 0) ? (
+                {insight && (insight.constraints?.length > 0 || insight.tiers) ? (
                   <>
-                    {insight.examFrequency && (
-                      <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 text-sm font-medium text-blue-950 dark:border-blue-500/30 dark:bg-blue-950/20 dark:text-blue-200">
-                        <span className="font-bold">Tần suất xuất hiện: </span>
-                        {insight.examFrequency}
+                    {insight.constraints?.length > 0 && (
+                      <div className="algo-scroll overflow-x-auto rounded-xl border border-slate-200 dark:border-[#30363D]">
+                        <table className="w-full border-collapse text-left text-xs">
+                          <thead className="bg-slate-50 text-slate-600 dark:bg-[#0D1117] dark:text-[#8B949E]">
+                            <tr>
+                              <th className="px-3 py-2 font-semibold">Giới hạn</th>
+                              <th className="px-3 py-2 font-semibold">Độ phức tạp mục tiêu</th>
+                              <th className="px-3 py-2 font-semibold">Ghi chú C++17</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200 dark:divide-[#30363D]">
+                            {insight.constraints.map((row, idx) => (
+                              <tr key={idx}>
+                                <td className="px-3 py-2 font-mono font-semibold text-slate-900 dark:text-[#E6EDF3]">
+                                  {row.bound}
+                                </td>
+                                <td className="px-3 py-2 font-mono text-blue-700 dark:text-[#58A6FF]">
+                                  {row.targetComplexity}
+                                </td>
+                                <td className="px-3 py-2 text-slate-600 dark:text-[#C9D1D9]">
+                                  {row.note}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </div>
                     )}
-                    {insight.levelBreakdown?.length > 0 && (
-                      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                        {insight.levelBreakdown.map((lvl, idx) => (
-                          <div
-                            key={idx}
-                            className="rounded-xl border border-slate-200 bg-white p-4 dark:border-[#30363D] dark:bg-[#0D1117]"
-                          >
-                            <div className="font-mono text-xs font-bold text-blue-700 uppercase dark:text-blue-400">
-                              {lvl.level}
+
+                    {insight.tiers && (
+                      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                        {[
+                          { key: 'thcs_ts10', label: 'THCS & TS10 Chuyên' },
+                          { key: 'hsg_thpt', label: 'HSG THPT' },
+                          { key: 'dtqg_voi', label: 'Chọn ĐTQG & VOI' },
+                        ]
+                          .filter((t) => insight.tiers[t.key])
+                          .map((t) => (
+                            <div
+                              key={t.key}
+                              className="rounded-xl border border-slate-200 bg-white p-4 dark:border-[#30363D] dark:bg-[#0D1117]"
+                            >
+                              <div className="font-mono text-xs font-bold text-blue-700 uppercase dark:text-blue-400">
+                                {t.label}
+                              </div>
+                              <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-[#C9D1D9]">
+                                {insight.tiers[t.key]}
+                              </p>
                             </div>
-                            <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-[#C9D1D9]">
-                              {lvl.whatTheyAsk}
-                            </p>
-                          </div>
-                        ))}
+                          ))}
                       </div>
                     )}
+
+                    {/* Collapsible Subtask Ladder & Combos */}
+                    <div className="space-y-2">
+                      {insight.subtaskLadder?.length > 0 && (
+                        <details open className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#30363D] dark:bg-[#0D1117]">
+                          <summary className="cursor-pointer text-xs font-bold tracking-wider text-slate-700 uppercase select-none dark:text-[#E6EDF3]">
+                            Thang ăn điểm Subtask (Subtask Ladder)
+                          </summary>
+                          <div className="mt-2 space-y-1.5 text-xs">
+                            {insight.subtaskLadder.map((sl, i) => (
+                              <div key={i} className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 dark:border-[#30363D] dark:bg-[#161B22]">
+                                <span className="font-bold text-slate-900 dark:text-[#E6EDF3]">{sl.tier}</span>
+                                <span className="font-mono text-[11px] text-blue-700 dark:text-[#58A6FF]">{sl.bound} · {sl.complexity}</span>
+                                <p className="w-full text-slate-600 dark:text-[#C9D1D9]">{sl.approach}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </details>
+                      )}
+
+                      {insight.combos?.length > 0 && (
+                        <details className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-500/30 dark:bg-emerald-950/20">
+                          <summary className="cursor-pointer text-xs font-bold tracking-wider text-emerald-800 uppercase select-none dark:text-emerald-300">
+                            Phối hợp bài học (Combo Playbook)
+                          </summary>
+                          <div className="mt-2 space-y-1.5 text-xs text-slate-700 dark:text-[#C9D1D9]">
+                            {insight.combos.map((cb, i) => (
+                              <div key={i} className="rounded-lg border border-emerald-200/80 bg-white/80 p-2.5 dark:border-emerald-500/20 dark:bg-[#161B22]">
+                                <div className="font-mono font-bold text-emerald-900 dark:text-emerald-200">
+                                  Kết hợp Bài {cb.partnerLesson}
+                                </div>
+                                <div className="mt-0.5">{cb.trigger}</div>
+                                <div className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-[#8B949E]">
+                                  Thứ tự code: {cb.codeOrder}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </details>
+                      )}
+                    </div>
                   </>
                 ) : (
                   <EmptyInsightPlaceholder
                     lessonId={lessonId}
-                    title="Chưa có phân bổ tần suất theo cấp đề (TS10 · HSG · ĐTQG · VOI)"
-                    detail="Mục này sẽ hiển thị thống kê thật từ kho 990 bài CPPro về mức độ ra thi và cách biến thể đề theo từng cấp ngay sau khi chạy script phân tích thực tế."
+                    title="Chưa có phân bổ theo cấp đề (TS10 · HSG · ĐTQG · VOI)"
+                    detail="Mục này hiển thị thống kê giới hạn và biến thể đề theo từng cấp thi."
                   />
                 )}
               </div>
@@ -867,42 +998,36 @@ export default function LessonView({
             {/* TAB 4: Bẫy & Cách học kỹ */}
             {activeTopTab === 'traps' && (
               <div className="space-y-4">
-                {insight && (insight.commonTraps?.length > 0 || insight.studyTips?.length > 0) ? (
+                {insight && (insight.pitfalls?.length > 0 || insight.studyProtocol?.length > 0) ? (
                   <>
-                    {insight.commonTraps?.length > 0 && (
+                    {insight.pitfalls?.length > 0 && (
                       <div className="space-y-2.5">
                         <h2 className="text-sm font-bold text-slate-900 dark:text-[#E6EDF3]">
-                          Bẫy mất điểm thường gặp trong phòng thi
+                          Bẫy WA / TLE / RTE hay gặp trong phòng thi
                         </h2>
-                        <div className="space-y-2.5">
-                          {insight.commonTraps.map((trap, idx) => (
-                            <div
+                        <ul className="space-y-2">
+                          {insight.pitfalls.map((trap, idx) => (
+                            <li
                               key={idx}
-                              className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 dark:border-amber-500/30 dark:bg-amber-950/20"
+                              className="rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 text-sm leading-relaxed text-slate-800 dark:border-amber-500/30 dark:bg-amber-950/20 dark:text-[#E6EDF3]"
                             >
-                              <div className="text-xs font-bold text-amber-900 dark:text-amber-300">
-                                {trap.trap}
-                              </div>
-                              <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-[#C9D1D9]">
-                                <span className="font-semibold">Cách xử lý: </span>
-                                {trap.fix}
-                              </p>
-                            </div>
+                              {trap}
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </div>
                     )}
 
-                    {insight.studyTips?.length > 0 && (
+                    {insight.studyProtocol?.length > 0 && (
                       <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-500/30 dark:bg-emerald-950/20">
                         <h3 className="text-xs font-bold tracking-wider text-emerald-800 uppercase dark:text-emerald-300">
-                          Chiến lược học kỹ để không quên
+                          Quy trình luyện sâu để không quên
                         </h3>
-                        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-[#C9D1D9]">
-                          {insight.studyTips.map((tip, idx) => (
-                            <li key={idx}>{tip}</li>
+                        <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-[#C9D1D9]">
+                          {insight.studyProtocol.map((step, idx) => (
+                            <li key={idx}>{step}</li>
                           ))}
-                        </ul>
+                        </ol>
                       </div>
                     )}
                   </>
@@ -910,7 +1035,7 @@ export default function LessonView({
                   <EmptyInsightPlaceholder
                     lessonId={lessonId}
                     title="Chưa có dữ liệu bẫy chuyên sâu từ phân tích kho đề"
-                    detail="Bạn vẫn có thể tự ghi lại các bẫy Themis vừa gặp ở khung Ghi chú cá nhân bên dưới và lưu 1 chạm vào Sổ tay lỗi sai. Khi chạy script phân tích 990 bài, danh sách bẫy & mẹo học kỹ sẽ tự động xuất hiện tại đây."
+                    detail="Bạn vẫn có thể tự ghi lại các bẫy Themis vừa gặp ở khung Ghi chú cá nhân bên dưới."
                   />
                 )}
               </div>
@@ -920,13 +1045,13 @@ export default function LessonView({
             {activeTopTab === 'practice' && (
               <div className="space-y-6">
                 {/* Linked real CPPro problems from EXAM_INSIGHTS */}
-                {insight?.linkedProblems?.length > 0 ? (
+                {insight?.realProblems?.length > 0 ? (
                   <div className="space-y-2.5">
                     <h2 className="text-sm font-bold text-slate-900 dark:text-[#E6EDF3]">
-                      Đề thi thật trong Kho CPPro ({insight.linkedProblems.length} bài)
+                      Đề thi thật trong Kho CPPro ({insight.realProblems.length} bài)
                     </h2>
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      {insight.linkedProblems.map((prob) => (
+                      {insight.realProblems.map((prob) => (
                         <button
                           key={prob.slug}
                           type="button"
@@ -935,12 +1060,12 @@ export default function LessonView({
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-blue-700 dark:text-blue-400">
-                              <span>{prob.slug}</span>
-                              {prob.category && (
+                              <span>{prob.code || prob.slug}</span>
+                              {prob.examTitle && (
                                 <>
                                   <span aria-hidden="true">·</span>
-                                  <span className="text-slate-500 dark:text-[#8B949E]">
-                                    {prob.category}
+                                  <span className="truncate text-slate-500 dark:text-[#8B949E]">
+                                    {prob.examTitle}
                                   </span>
                                 </>
                               )}
@@ -948,9 +1073,9 @@ export default function LessonView({
                             <div className="truncate text-sm font-semibold text-slate-900 dark:text-[#E6EDF3]">
                               {prob.title}
                             </div>
-                            {prob.whyFit && (
+                            {prob.whyItMatches && (
                               <div className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-[#8B949E]">
-                                {prob.whyFit}
+                                {prob.whyItMatches}
                               </div>
                             )}
                           </div>
@@ -963,7 +1088,7 @@ export default function LessonView({
                   <EmptyInsightPlaceholder
                     lessonId={lessonId}
                     title="Danh sách đề CPPro gắn thẻ tự động chưa được sinh"
-                    detail="Sau khi chạy script phân tích 990 bài thật, các đề thi CPPro khớp chuyên đề này sẽ hiển thị nút mở thẳng vào Split-Pane Đọc đề + Code & Test Studio. Trong lúc đó, hãy luyện ngay Bài tập mẫu và tuyển tập OJ bên dưới."
+                    detail="Hãy luyện ngay Bài tập mẫu và tuyển tập OJ bên dưới."
                   />
                 )}
 

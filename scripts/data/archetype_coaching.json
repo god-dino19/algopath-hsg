@@ -1,0 +1,3791 @@
+{
+  "pass_delta": "Pass 1 (397 high / 234 medium / 116 low / 243 unclassified) phát hiện 2 lỗi hệ thống: (1) mẫu ASCII 'dong du' khớp nhầm cụm 'dòng dữ liệu' làm phình nt_mod_pow lên 190 bài; (2) boost MinMax không ghi trigger và bỏ sót cú pháp '~N~' DMOJ, 'N-1 con đường' (cây), 'Q truy vấn'. Pass 2 đã loại bỏ >140 false positives ở nt_mod_pow, nâng độ chính xác cho ds_segtree_sparse (52 bài) và tree_lca_tour, đạt 311 high / 266 medium / 152 low / 261 unclassified trung thực.",
+  "archetypes": {
+    "nt_div_gcd": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^6",
+          "complexity": "O(N log N)",
+          "note": "Duyệt bội số (harmonically sum N/d) hoặc đếm tần suất ước bằng mảng cnt[]."
+        },
+        {
+          "bound": "N <= 10^12",
+          "complexity": "O(sqrt(N))",
+          "note": "Duyệt ước tới sqrt(N), cặp (d, N/d), tránh đếm trùng khi d*d == N."
+        },
+        {
+          "bound": "A, B <= 10^18",
+          "complexity": "O(log(min(A,B)))",
+          "note": "Dùng std::gcd(a, b); tính LCM dạng a / gcd(a, b) * b để chống tràn 64-bit."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Sàng nguyên tố (nt_prime_sieve)",
+          "signal": "Đề hỏi ước chung, bội chung, chia hết hoặc tổng ước hơn là kiểm tra/liệt kê số nguyên tố thuần túy."
+        },
+        {
+          "vs": "Lũy thừa & Đồng dư (nt_mod_pow)",
+          "signal": "Không có phép mũ lớn a^b hay nghịch đảo modulo; trọng tâm là tính chất chia hết và biểu diễn bội số."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Chiếm tỷ trọng cực cao (89 bài): tìm ước chung lớn nhất dãy, đếm số chia hết trong [L, R] bằng công thức R/k - (L-1)/k.",
+        "hsg_thpt": "Tìm cặp có GCD lớn nhất bằng duyệt bội d từ maxA giảm dần; kết hợp mảng đánh dấu cnt[x].",
+        "dtqg_voi": "Kết hợp nguyên lý bù trừ (Mobius / inclusion-exclusion) trên ước số hoặc GCD trên đoạn với Sparse Table."
+      },
+      "pitfalls": [
+        "Tính BCNN bằng a * b / std::gcd(a, b) gây tràn long long ngay cả khi kết quả <= 10^18; phải viết a / std::gcd(a, b) * b.",
+        "Quên điều kiện d != N / d khi duyệt ước đến sqrt(N) khiến số chính phương bị cộng thừa 1 ước.",
+        "Đếm số chia hết trong [L, R] khi L = 0 hoặc số âm mà không xử lý phép chia làm tròn về 0 của C++."
+      ],
+      "study_protocol": [
+        "Nắm vững tổng điều hòa sum(N/d) = O(N log N) để giải bài tìm max GCD cặp trong 5 phút không cần phân tích từng số.",
+        "Thuộc lòng công thức đếm bội trên đoạn [L, R] và kiểm tra biên L = 1, L = R, A = B = 10^18.",
+        "Tự viết bài kiểm tra stress giữa duyệt cặp O(N^2) và duyệt bội O(M log M) với mảng nhiều phần tử trùng nhau."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "in kết quả chia lấy dư 10^9 + 7",
+          "why_trap": "Chỉ là chuẩn in đáp án lớn, không phải bài tính ước hay GCD.",
+          "actual_direction": "Xem lại cấu trúc đếm DP hoặc Tổ hợp."
+        },
+        {
+          "phrase": "chia dãy thành K đoạn",
+          "why_trap": "Từ \"chia\" ở đây là phân hoạch mảng chứ không phải phép chia hết số học.",
+          "actual_direction": "Chặt nhị phân đáp án hoặc DP chia đoạn."
+        }
+      ],
+      "preconditions": [
+        "GCD(a, b, c) có tính kết hợp và giảm tối đa O(log maxA) lần dọc theo tiền tố.",
+        "Mọi ước chung của a và b đều là ước của std::gcd(a, b)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Chia kẹo / chia nhóm đều không dư thành nhiều phần nhất",
+          "model": "Tìm GCD của các số lượng hoặc đếm ước chung."
+        },
+        {
+          "disguise": "Hai đèn nhấp nháy / hai xe buýt gặp lại nhau cùng lúc",
+          "model": "Tính chu kỳ gặp lại bằng BCNN (LCM = a / gcd(a,b) * b)."
+        },
+        {
+          "disguise": "Cắt tấm bìa A x B thành ít hình vuông bằng nhau nhất",
+          "model": "Cạnh hình vuông lớn nhất bằng std::gcd(A, B)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 1000",
+          "approach": "Duyệt mọi cặp (i, j) gọi std::gcd(a[i], a[j]).",
+          "complexity": "O(N^2 log A)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5, A_i <= 10^5",
+          "approach": "Đếm tần suất cnt[x] rồi duyệt bội d từ maxA giảm dần.",
+          "complexity": "O(M log M)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 10^5, A_i <= 10^6",
+          "approach": "Duyệt bội + nguyên lý bù trừ Mobius trên ước số.",
+          "complexity": "O(M log M)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "nt_prime_sieve",
+          "trigger": "Cần phân tích thừa số nguyên tố để đếm ước hoặc kiểm tra nguyên tố cùng nhau cho Q số.",
+          "code_order": "Sàng SPF trước -> phân tích từng số -> đếm tần suất ước/bội."
+        },
+        {
+          "partner_id": "ds_segtree_sparse",
+          "trigger": "Hỏi GCD trên nhiều đoạn [L, R] tĩnh hoặc có cập nhật.",
+          "code_order": "Xây Sparse Table / Segment Tree với phép gộp std::gcd."
+        }
+      ]
+    },
+    "counting_basic_str": {
+      "constraint_matrix": [
+        {
+          "bound": "Val <= 10^6",
+          "complexity": "O(N + maxVal)",
+          "note": "Mảng đánh dấu tĩnh cnt[maxVal + 1] chạy nhanh gấp 5–10 lần std::map."
+        },
+        {
+          "bound": "|Val| <= 10^9",
+          "complexity": "O(N log N)",
+          "note": "Sắp xếp mảng rồi đếm từng nhóm bằng nhau, hoặc nén tọa độ thay vì unordered_map."
+        },
+        {
+          "bound": "|S| <= 10^6",
+          "complexity": "O(|S|)",
+          "note": "Đếm tần suất 26 chữ cái hoặc 256 mã ASCII; tránh cộng chuỗi s = s + c trong vòng lặp."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Xâu nâng cao (string_adv)",
+          "signal": "Chỉ cần duyệt tần suất ký tự, nén đoạn giống nhau, kiểm tra đối xứng toàn xâu; không cần so khớp mẫu P trong S."
+        },
+        {
+          "vs": "Hai con trỏ (two_pointers)",
+          "signal": "Đếm trên toàn mảng/xâu chứ không tối ưu độ dài đoạn con [L, R] thỏa điều kiện."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Bài 1–2 kinh điển: đếm ký tự xuất hiện nhiều nhất, chuẩn hóa xâu, đếm số giá trị phân biệt.",
+        "hsg_thpt": "Kết hợp mảng đếm tần suất với ghép cặp theo phần dư mod K hoặc đếm anagram.",
+        "dtqg_voi": "Bước tiền xử lý bắt buộc trước khi nén tọa độ hoặc biến đổi xâu nhị phân theo bất biến."
+      },
+      "pitfalls": [
+        "Dùng std::unordered_map khi bộ test có chống hash (anti-hash test) dẫn đến O(N^2) và TLE oan.",
+        "Dùng getline(cin, s) ngay sau cin >> n mà quên cin.ignore() khiến xâu đầu tiên đọc vào bị rỗng.",
+        "Khai báo mảng cnt[] cục bộ trong main() với kích thước >= 10^6 gây tràn Stack (RTE)."
+      ],
+      "study_protocol": [
+        "Luôn kiểm tra miền giá trị trước khi chọn cnt[] tĩnh hay sort + đếm nhóm.",
+        "Luyện kỹ thuật đọc nhiều dòng có khoảng trắng an toàn bằng cin >> ws trước getline.",
+        "So sánh hiệu năng giữa sort + đếm nhóm và map trên bộ test N = 5*10^5."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "xâu nhị phân 0/1 dài N",
+          "why_trap": "Từ \"nhị phân\" dễ làm hiểu nhầm sang tìm kiếm nhị phân.",
+          "actual_direction": "Xử lý đếm tần suất, hai con trỏ hoặc DP trên xâu."
+        },
+        {
+          "phrase": "xâu con đối xứng dài nhất với |S| <= 10^5",
+          "why_trap": "Không giải nổi bằng đếm tần suất ký tự đơn thuần.",
+          "actual_direction": "Dùng Double Rolling Hash + BS hoặc Manacher."
+        }
+      ],
+      "preconditions": [
+        "Miền giá trị khóa nằm gọn trong [0..10^6] hoặc bảng ASCII 256 ký tự khi dùng mảng đếm tĩnh.",
+        "Thứ tự xuất hiện không làm thay đổi điều kiện (hoặc chỉ cần đếm theo nhóm liên tiếp)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Mã hóa bản tin / nén chuỗi tín hiệu lặp liên tiếp",
+          "model": "Run-Length Encoding quét 1 lượt O(|S|)."
+        },
+        {
+          "disguise": "Kiểm tra hai từ có phải đảo chữ (anagram) của nhau",
+          "model": "So sánh mảng tần suất 26 chữ cái cntA[26] == cntB[26]."
+        },
+        {
+          "disguise": "Tìm mã định danh / thẻ bài xuất hiện nhiều nhất",
+          "model": "Mảng đánh dấu cnt[] hoặc sort + đếm nhóm."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 2000",
+          "approach": "Hai vòng lặp đếm tần suất trực tiếp từng phần tử.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5, |a_i| <= 10^9",
+          "approach": "Sort mảng rồi gom nhóm bằng nhau hoặc dùng std::map.",
+          "complexity": "O(N log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 10^6, a_i <= 10^6",
+          "approach": "Mảng đếm tĩnh cnt[] toàn cục truy cập O(1).",
+          "complexity": "O(N + maxA)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "two_pointers",
+          "trigger": "Tìm xâu con/đoạn con dài nhất chứa tối đa K ký tự khác nhau.",
+          "code_order": "Duy trì mảng cnt[256] và biến distinct bên trong vòng trượt [L, R]."
+        },
+        {
+          "partner_id": "prefix_diff",
+          "trigger": "Hỏi tần suất ký tự c trong Q đoạn [L, R] của xâu S.",
+          "code_order": "Dựng 26 mảng cộng dồn pref[26][N] rồi trả lời mỗi truy vấn O(1)."
+        }
+      ]
+    },
+    "implementation": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^5",
+          "complexity": "O(N) hoặc O(N log N)",
+          "note": "Mô phỏng trực tiếp mỗi bước nếu tổng số thay đổi bị chặn bởi O(N)."
+        },
+        {
+          "bound": "Số bước T <= 10^18",
+          "complexity": "O(chu kỳ)",
+          "note": "Tìm chu kỳ lặp (pigeonhole) hoặc rút gọn bằng phép chia lấy dư thay vì mô phỏng từng bước."
+        },
+        {
+          "bound": "Bảng N x M <= 10^6",
+          "complexity": "O(N * M)",
+          "note": "Dùng mảng 1 chiều phẳng [i * M + j] hoặc vector<vector<int>> với mảng hướng dx[], dy[]."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Tham lam (greedy_sort_interval)",
+          "signal": "Quy tắc biến đổi đã cố định 100% trong đề, không cần chứng minh lựa chọn tối ưu."
+        },
+        {
+          "vs": "BFS / DFS lưới (graph_traversal)",
+          "signal": "Đi theo hướng xác định (xoắn ốc, phản xạ, quay bảng) thay vì tìm đường đi ngắn nhất giữa các ô."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Mô phỏng đồng hồ, tính cước, xoay ma trận, mô phỏng trò chơi lượt cố định.",
+        "hsg_thpt": "Mô phỏng nhiều điều kiện biên chồng chéo, yêu cầu tách hàm sạch để không rối chỉ số.",
+        "dtqg_voi": "Bài cài đặt nặng (implementation-heavy) hoặc mô phỏng có tăng tốc bằng chu kỳ / hàng đợi sự kiện."
+      },
+      "pitfalls": [
+        "Nhầm lẫn chỉ số 0-based và 1-based khi xoay ma trận hoặc kiểm tra biên (0 <= nx < N).",
+        "Không xử lý trường hợp biên N = 1, mảng toàn phần tử bằng nhau, hoặc số bước K = 0.",
+        "Gộp toàn bộ logic vào 1 hàm main() dài khiến bug biên cực khó lần ra dưới áp lực phòng thi."
+      ],
+      "study_protocol": [
+        "Vẽ bảng trạng thái bằng tay cho 2 test nhỏ (N=1, N=2) trước khi gõ dòng code đầu tiên.",
+        "Tách mỗi thao tác biến đổi thành một hàm nhỏ có tên rõ ràng và tự kiểm tra bất biến sau mỗi bước.",
+        "Dùng Stress Test so sánh bản mô phỏng rút gọn O(1)/O(log N) với bản mô phỏng từng bước O(T)."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "thực hiện K <= 10^18 bước biến đổi",
+          "why_trap": "Mô phỏng từng bước sẽ TLE ngay lập tức dù đề tả như bài mô phỏng.",
+          "actual_direction": "Tìm chu kỳ lặp (pigeonhole), công thức đóng hoặc nhân ma trận."
+        },
+        {
+          "phrase": "di chuyển trên bảng N x M tìm đường ngắn nhất",
+          "why_trap": "Mô phỏng bước cố định khác với tìm đường tối ưu.",
+          "actual_direction": "Chuyển sang BFS lưới hoặc Grid DP."
+        }
+      ],
+      "preconditions": [
+        "Quy tắc chuyển trạng thái ở mỗi bước là duy nhất và xác định hoàn toàn (deterministic).",
+        "Tổng số sự kiện thực tế xảy ra được chặn bởi O(N) hoặc có thể rút gọn qua chu kỳ."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Robot di chuyển theo lệnh U/D/L/R và quay hướng khi gặp tường",
+          "model": "Mảng hướng dx[], dy[] + theo dõi trạng thái (x, y, dir) phát hiện chu kỳ."
+        },
+        {
+          "disguise": "Tính tiền điện/nước theo khung bậc thang hoặc đồng hồ cộng phút",
+          "model": "Rẽ nhánh theo mốc chuẩn và quy đổi toàn bộ về đơn vị nhỏ nhất (giây/phút)."
+        },
+        {
+          "disguise": "Bảng xếp hạng giải đấu có nhiều tiêu chí phụ",
+          "model": "Struct + std::sort với comparator đa tiêu chí."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "T <= 10^5 bước",
+          "approach": "Mô phỏng trực tiếp từng bước đúng như mô tả đề.",
+          "complexity": "O(T)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "T <= 10^9, trạng thái nhỏ",
+          "approach": "Lưu mảng seen[state] để nhảy qua chu kỳ bằng phép chia dư.",
+          "complexity": "O(S)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "T <= 10^18",
+          "approach": "Rút gọn công thức O(1) hoặc Binary Lifting trên đồ thị hàm (functional graph).",
+          "complexity": "O(N log T)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "greedy_sort_interval",
+          "trigger": "Mô phỏng quá trình theo thứ tự thời gian sự kiện.",
+          "code_order": "Đưa sự kiện vào vector<Event>, sort theo thời gian rồi quét mô phỏng."
+        },
+        {
+          "partner_id": "ds_heap_set",
+          "trigger": "Mô phỏng hàng đợi phục vụ luôn chọn phần tử nhỏ nhất/sớm nhất.",
+          "code_order": "Duy trì priority_queue mô phỏng thời điểm hoàn thành tiếp theo."
+        }
+      ]
+    },
+    "binary_search_answer": {
+      "constraint_matrix": [
+        {
+          "bound": "Đáp án <= 10^9",
+          "complexity": "O(check * 30)",
+          "note": "Chặt nguyên trên [lo, hi]; khoảng 30 lần gọi hàm check(mid)."
+        },
+        {
+          "bound": "Đáp án <= 10^18",
+          "complexity": "O(check * 60)",
+          "note": "Dùng mid = lo + (hi - lo) / 2 để tuyệt đối không tràn long long khi lo + hi > 9e18."
+        },
+        {
+          "bound": "Đáp án số thực",
+          "complexity": "O(check * 80)",
+          "note": "Chạy cố định 80–100 vòng for thay vì while (hi - lo > eps) để tránh lặp vô hạn."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Tìm kiếm nhị phân cơ bản (binary_search_basic)",
+          "signal": "Không tìm phần tử trong mảng có sẵn mà tìm giá trị đáp án X và kiểm tra tính khả thi bằng hàm check(X) đơn điệu."
+        },
+        {
+          "vs": "Tham lam thuần (greedy_sort_interval)",
+          "signal": "Mục tiêu là MinMax/MaxMin (tối thiểu hóa giá trị lớn nhất hoặc tối đa hóa giá trị nhỏ nhất); tham lam nằm BÊN TRONG hàm check(X)."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Cắt gỗ, chia đoạn k phần tử, tìm tốc độ nhỏ nhất với hàm check(mid) duyệt O(N).",
+        "hsg_thpt": "Hàm check(mid) kết hợp mảng cộng dồn, hai con trỏ hoặc tham lam trên đoạn đã sắp xếp.",
+        "dtqg_voi": "Hàm check(mid) là BFS/Dijkstra/DSU/Flow hoặc chặt nhị phân song song (Parallel Binary Search)."
+      },
+      "pitfalls": [
+        "Tính mid = (lo + hi) / 2 bị tràn số nguyên có dấu khi hi = 10^18.",
+        "Đặt cận trên hi quá nhỏ (ví dụ 10^9 trong khi tổng đáp án lên tới N * maxA = 10^14) gây WA trên subtask lớn.",
+        "Sai điều kiện vòng lặp while (lo < hi) dẫn đến lặp vô hạn khi lo = hi - 1 (thiếu +1 khi dịch lo = mid)."
+      ],
+      "study_protocol": [
+        "Chứng minh tính đơn điệu trên giấy: nếu X thỏa thì X+1 (hoặc X-1) có chắc chắn thỏa không?",
+        "Cố định một khuôn mẫu duy nhất: lưu biến ans = -1, khi check(mid) đúng thì gán ans = mid và thu hẹp hi = mid - 1 (hoặc lo = mid + 1).",
+        "Kiểm tra biên khi đáp án bằng 0, bằng maxA, hoặc khi không tồn tại nghiệm."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "tìm giá trị nhỏ nhất của tổng chi phí bất kỳ",
+          "why_trap": "Không phải mọi bài hỏi \"nhỏ nhất\" đều đơn điệu theo ngưỡng đáp án.",
+          "actual_direction": "Kiểm tra xem hàm check(mid) có thực sự đơn điệu FFF...TTT không; nếu không thì dùng DP/Greedy."
+        },
+        {
+          "phrase": "xâu nhị phân độ dài N",
+          "why_trap": "Nhầm thuật ngữ hệ cơ số 2 với chặt nhị phân.",
+          "actual_direction": "Xâu / Bitmask / DP."
+        }
+      ],
+      "preconditions": [
+        "Tính đơn điệu tuyệt đối: nếu ngưỡng X khả thi thì mọi X' > X (hoặc X' < X) cũng chắc chắn khả thi.",
+        "Hàm kiểm tra check(mid) chạy nhanh (thường O(N) hoặc O(N log N)) và không tràn số ở cận trên hi."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Cắt gỗ thu ít nhất M mét gỗ với lưỡi cưa cao nhất có thể",
+          "model": "Chặt nhị phân chiều cao H; check(H) tính tổng max(0, a[i] - H) >= M."
+        },
+        {
+          "disguise": "Xếp K người/trạm vào N vị trí sao cho khoảng cách 2 trạm gần nhau nhất là lớn nhất",
+          "model": "Sort tọa độ + chặt nhị phân khoảng cách D; check(D) đặt tham lam."
+        },
+        {
+          "disguise": "Chia N gói hàng vào K xe sao cho tải trọng xe nặng nhất là nhỏ nhất",
+          "model": "Chặt nhị phân tải trọng W; check(W) gom tham lam số xe cần dùng <= K."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "Đáp án <= 1000",
+          "approach": "Thử từng giá trị đáp án X từ nhỏ đến lớn và gọi check(X).",
+          "complexity": "O(MaxAns * N)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^4, Đáp án <= 10^9",
+          "approach": "Chặt nhị phân nguyên trên [lo, hi] với check(mid) O(N).",
+          "complexity": "O(N log MaxAns)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 2*10^5, Đáp án <= 10^18",
+          "approach": "Chặt nhị phân long long + check(mid) tối ưu O(N) chặn tràn sớm.",
+          "complexity": "O(N log 10^18)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "graph_traversal",
+          "trigger": "Tìm ngưỡng trọng số/mực nước nhỏ nhất để vẫn đi được từ S đến T.",
+          "code_order": "Chặt nhị phân ngưỡng X; bên trong check(X) chạy BFS chỉ qua cạnh <= X."
+        },
+        {
+          "partner_id": "greedy_sort_interval",
+          "trigger": "Hàm check(mid) cần chọn/phủ tối thiểu bao nhiêu đối tượng.",
+          "code_order": "Sort dữ liệu 1 lần ngoài vòng chặt -> bên trong check(mid) quét tham lam O(N)."
+        }
+      ]
+    },
+    "nt_prime_sieve": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^7",
+          "complexity": "O(N log log N)",
+          "note": "Sàng Eratosthenes mảng bool/bitset; bắt đầu gạch từ i*i (ép kiểu long long)."
+        },
+        {
+          "bound": "Q <= 10^5, A_i <= 10^6",
+          "complexity": "O(M log log M + Q log A_i)",
+          "note": "Sàng ước nguyên tố nhỏ nhất spf[x] để phân tích thừa số mỗi số trong O(log A_i)."
+        },
+        {
+          "bound": "L, R <= 10^12, R - L <= 10^6",
+          "complexity": "O((R-L) log log R)",
+          "note": "Sàng đoạn [L, R] bằng danh sách nguyên tố <= sqrt(R); nhớ loại số 1 nếu L <= 1."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Ước–Bội & GCD (nt_div_gcd)",
+          "signal": "Đề nhắc trực tiếp số nguyên tố, số ước nguyên tố, phân tích thừa số hoặc sàng trên đoạn [L, R]."
+        },
+        {
+          "vs": "Số học đồng dư (nt_mod_pow)",
+          "signal": "Trọng tâm là tính nguyên tố / thừa số thay vì lũy thừa modulo hoặc đồng dư."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Kiểm tra nguyên tố O(sqrt(N)), sàng Eratosthenes đếm số nguyên tố trong [L, R] kết hợp mảng cộng dồn.",
+        "hsg_thpt": "Sàng SPF phân tích thừa số nhanh cho Q truy vấn, đếm số siêu nguyên tố / gần nguyên tố.",
+        "dtqg_voi": "Sàng đoạn R <= 10^12, hoặc kết hợp Miller-Rabin + Pollard Rho khi N <= 10^18."
+      },
+      "pitfalls": [
+        "Viết for (int j = i * i; ...) khi i > 46340 gây tràn int sang số âm và truy cập ngoài mảng (RTE).",
+        "Quên đánh dấu 0 và 1 không phải số nguyên tố trong cả sàng chuẩn lẫn sàng đoạn [L, R].",
+        "Chạy vòng lặp kiểm tra O(sqrt(N)) cho Q = 10^5 truy vấn thay vì sàng trước dẫn đến TLE."
+      ],
+      "study_protocol": [
+        "Code thuộc lòng 3 mẫu sàng trong < 3 phút: Sàng thường, Sàng SPF phân tích thừa số, và Sàng đoạn [L, R].",
+        "Đo RAM thực tế: mảng int spf[10^7] tốn ~40 MB, còn bitset<10^7> chỉ tốn ~1.25 MB.",
+        "Kiểm tra biên N = 0, 1, 2, 4 và đoạn [1, 1] khi test sàng đoạn."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "kiểm tra 1 số nguyên N <= 10^12 có nguyên tố không",
+          "why_trap": "Sàng mảng đến 10^12 gây MLE tức thì.",
+          "actual_direction": "Duyệt ước trực tiếp đến sqrt(N) trong O(sqrt(N)) hoặc Miller-Rabin."
+        },
+        {
+          "phrase": "số nguyên tố cùng nhau",
+          "why_trap": "Hai số nguyên tố cùng nhau (GCD = 1) không bắt buộc từng số phải là số nguyên tố.",
+          "actual_direction": "Dùng std::gcd(a, b) == 1 (nt_div_gcd)."
+        }
+      ],
+      "preconditions": [
+        "Cần kiểm tra nguyên tố hoặc phân tích thừa số cho nhiều số <= 10^7 (hoặc trên đoạn R - L <= 10^6).",
+        "Đủ RAM cho mảng bool/bitset (1.25 MB cho 10^7) hoặc int spf[] (40 MB cho 10^7)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Đếm số mã khóa \"đặc biệt\" có đúng 3 ước dương (số T-prime)",
+          "model": "Số có đúng 3 ước chính là bình phương p^2 của số nguyên tố p -> sàng tới sqrt(R)."
+        },
+        {
+          "disguise": "Tìm số lượng số đẹp trong Q khoảng [L, R] với R <= 10^6",
+          "model": "Sàng nguyên tố + mảng cộng dồn prefPrime[r] - prefPrime[l-1]."
+        },
+        {
+          "disguise": "Rút gọn tích N số hoặc kiểm tra tích hai dãy bằng nhau",
+          "model": "Sàng SPF phân tích từng số thành mũ thừa số nguyên tố rồi so sánh bảng mũ."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 10^4",
+          "approach": "Gọi hàm isPrime O(sqrt(x)) cho từng số.",
+          "complexity": "O(N sqrt(N))"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "Q <= 10^5, R <= 10^6",
+          "approach": "Sàng Eratosthenes + mảng cộng dồn đếm O(1) mỗi truy vấn.",
+          "complexity": "O(R log log R + Q)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "R <= 10^12, R - L <= 10^6",
+          "approach": "Sàng đoạn [L, R] bằng danh sách nguyên tố <= 10^6.",
+          "complexity": "O((R-L) log log R)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "nt_div_gcd",
+          "trigger": "Tính số ước / tổng ước hoặc đếm cặp nguyên tố cùng nhau cho cả mảng.",
+          "code_order": "Sàng SPF trước -> phân tích từng a[i] thành thừa số -> áp dụng công thức ước."
+        },
+        {
+          "partner_id": "prefix_diff",
+          "trigger": "Hỏi Q lần có bao nhiêu số nguyên tố/số đẹp trong [L, R].",
+          "code_order": "Sàng đánh dấu mảng ok[x] -> dựng mảng cộng dồn pref[x] -> trả lời O(1)."
+        }
+      ]
+    },
+    "graph_traversal": {
+      "constraint_matrix": [
+        {
+          "bound": "V, E <= 2*10^5",
+          "complexity": "O(V + E)",
+          "note": "Danh sách kề vector<vector<int>>; dùng BFS hàng đợi để tránh tràn stack đệ quy trên đồ thị đường thẳng."
+        },
+        {
+          "bound": "Lưới N x M <= 10^6",
+          "complexity": "O(N * M)",
+          "note": "BFS bằng queue<pair<int,int>> với dx[] = {-1,1,0,0}, dy[] = {0,0,-1,1}; đánh dấu visited ngay khi push."
+        },
+        {
+          "bound": "Đồ thị đầy đủ V <= 2000",
+          "complexity": "O(V^2)",
+          "note": "Ma trận kề hoặc BFS trên đồ thị phần bù bằng std::set các đỉnh chưa thăm."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Đường đi ngắn nhất (graph_shortest_path)",
+          "signal": "Cạnh không có trọng số (hoặc mọi trọng số bằng 1) nên BFS là đủ, không cần Dijkstra."
+        },
+        {
+          "vs": "QHĐ lưới 2D (dp_grid_interval_matrix)",
+          "signal": "Được di chuyển tự do 4 hướng (có thể quay lại/rẽ vòng) thay vì chỉ đi sang phải hoặc xuống dưới."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Loang trên lưới (đếm đảo, diện tích vùng liên thông lớn nhất), tìm đường ngắn nhất trong mê cung.",
+        "hsg_thpt": "BFS đa nguồn (multi-source BFS), kiểm tra đồ thị hai phía, tìm chu trình trên đồ thị vô hướng/có hướng.",
+        "dtqg_voi": "BFS trên đồ thị trạng thái (state-space BFS) kết hợp bitmask hoặc 0-1 BFS với deque."
+      },
+      "pitfalls": [
+        "Đánh dấu visited khi POP khỏi queue thay vì khi PUSH khiến cùng 1 đỉnh bị đẩy vào queue nhiều lần gây MLE/TLE.",
+        "Dùng DFS đệ quy trên đồ thị hình chuỗi N = 2*10^5 gây Stack Overflow trên Windows nếu chưa tăng stack.",
+        "Quên duyệt vòng for i = 1..N khi đồ thị không liên thông (chỉ gọi DFS/BFS từ đỉnh 1)."
+      ],
+      "study_protocol": [
+        "Luyện 3 biến thể BFS: 1 nguồn, đa nguồn (đẩy tất cả nguồn vào queue cùng lúc với dist = 0), và kiểm tra hai phía.",
+        "Tách hàm inBounds(r, c) khi làm bài lưới để tránh lỗi đánh nhầm N với M.",
+        "Sinh test đồ thị đường thẳng 1-2-...-N và đồ thị rỗng E = 0 để kiểm tra stack và vòng lặp liên thông."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "chỉ được đi sang phải hoặc xuống dưới trên lưới",
+          "why_trap": "Đồ thị lưới một chiều không có chu trình, dùng BFS chậm và không tính được tổng lớn nhất.",
+          "actual_direction": "Dùng Quy hoạch động lưới 2D (dp_grid_interval_matrix)."
+        },
+        {
+          "phrase": "mỗi con đường có độ dài / chi phí w_i khác nhau",
+          "why_trap": "BFS thường chỉ đếm số cạnh, sẽ WA ngay khi cạnh có trọng số khác nhau.",
+          "actual_direction": "Chuyển sang Dijkstra (graph_shortest_path)."
+        }
+      ],
+      "preconditions": [
+        "Mọi cạnh đều không có trọng số (hoặc trọng số chỉ nằm trong {0, 1} dùng 0-1 BFS).",
+        "Số đỉnh V và cạnh E <= 5*10^5 để biểu diễn bằng danh sách kề vector<vector<int>>."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Ngọn lửa lan rộng từng giây trên bản đồ, người cần thoát ra biên",
+          "model": "Multi-source BFS cho lửa trước để tính fireTime[r][c], sau đó BFS cho người."
+        },
+        {
+          "disguise": "Chia N học sinh thành 2 đội sao cho không có 2 bạn ghét nhau chung đội",
+          "model": "BFS tô 2 màu kiểm tra đồ thị hai phía (Bipartite)."
+        },
+        {
+          "disguise": "Đếm số đảo / vũng dầu trên ảnh vệ tinh 0/1",
+          "model": "Loang BFS 4 hoặc 8 hướng đếm thành phần liên thông."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "V <= 100",
+          "approach": "DFS/BFS trực tiếp hoặc lặp nhiều lần từ từng đỉnh.",
+          "complexity": "O(V * (V + E))"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "V, E <= 2*10^5",
+          "approach": "BFS 1 lượt / Multi-source BFS bằng queue, đánh dấu khi push.",
+          "complexity": "O(V + E)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "Đồ thị trạng thái V*K <= 10^6",
+          "approach": "BFS/0-1 BFS trên cặp trạng thái (u, state) với deque.",
+          "complexity": "O((V + E) * K)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "binary_search_answer",
+          "trigger": "Tìm độ cao/thời gian tối thiểu để vẫn còn đường đi từ S đến T.",
+          "code_order": "Chặt nhị phân ngưỡng X bên ngoài, gọi BFS kiểm tra liên thông bên trong."
+        },
+        {
+          "partner_id": "graph_shortest_path",
+          "trigger": "Vừa cần đếm vùng liên thông vừa tìm đường ngắn nhất có trọng số.",
+          "code_order": "Nén thành phần 0-cost bằng BFS/DSU rồi chạy Dijkstra."
+        }
+      ]
+    },
+    "graph_shortest_path": {
+      "constraint_matrix": [
+        {
+          "bound": "V, E <= 2*10^5, w >= 0",
+          "complexity": "O((V + E) log V)",
+          "note": "Dijkstra với min-heap priority_queue; bắt buộc bỏ qua trạng thái cũ if (d > dist[u]) continue."
+        },
+        {
+          "bound": "Trọng số w in {0, 1}",
+          "complexity": "O(V + E)",
+          "note": "0-1 BFS dùng std::deque (cạnh 0 push_front, cạnh 1 push_back)."
+        },
+        {
+          "bound": "V <= 400",
+          "complexity": "O(V^3)",
+          "note": "Floyd-Warshall tìm đường ngắn nhất mọi cặp; vòng k PHẢI ở ngoài cùng."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "BFS không trọng số (graph_traversal)",
+          "signal": "Các cạnh có trọng số/chi phí/thời gian khác nhau nên BFS thường sẽ cho kết quả sai."
+        },
+        {
+          "vs": "Cây khung nhỏ nhất (graph_mst)",
+          "signal": "Tối ưu tổng trọng số đường đi từ S đến T (hoặc từ S tới mọi đỉnh), không phải tổng trọng số mạng lưới nối toàn bộ đỉnh."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Hiếm xuất hiện trực tiếp; chủ yếu ở mức BFS lưới hoặc Dijkstra cơ bản đồ thị nhỏ.",
+        "hsg_thpt": "Dijkstra chuẩn + truy vết đường đi, Dijkstra 2 chiều (từ S và từ T gặp nhau tại cạnh/đỉnh trung gian).",
+        "dtqg_voi": "Dijkstra trên đồ thị phân tầng (layered graph: k vé miễn phí, đổi trạng thái) hoặc kết hợp chặt nhị phân."
+      },
+      "pitfalls": [
+        "Khởi tạo INF = 1e9 trong khi đường đi dài nhất là V * maxW = 10^14 gây tràn/sai; luôn dùng const ll INF = 4e18.",
+        "Thiếu câu lệnh if (d > dist[u]) continue trong Dijkstra khiến mỗi đỉnh bị duyệt lại nhiều lần gây TLE.",
+        "Đặt sai thứ tự vòng lặp i-j-k thay vì k-i-j trong Floyd-Warshall."
+      ],
+      "study_protocol": [
+        "Code chuẩn Dijkstra phân tầng dist[u][k] với trạng thái tuple<ll, int, int> trong min-heap.",
+        "Luôn kiểm tra đồ thị có đa cạnh (multiple edges) và khuyên (self-loops) khi dùng ma trận Floyd.",
+        "Đối chiếu Dijkstra với Bellman-Ford hoặc Floyd trên đồ thị ngẫu nhiên N <= 30."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "nối tất cả các thành phố với tổng chi phí nhỏ nhất",
+          "why_trap": "Đề hỏi tổng chi phí CÂY KHUNG chứ không phải đường đi từ S đến T.",
+          "actual_direction": "Dùng Kruskal / Prim MST (graph_mst)."
+        },
+        {
+          "phrase": "tìm đường đi DÀI NHẤT trên đồ thị có hướng",
+          "why_trap": "Đổi dấu cạnh chạy Dijkstra sẽ gặp trọng số âm và sai ngay.",
+          "actual_direction": "Nếu là DAG dùng Topo + DP; nếu có chu trình nhỏ dùng Bitmask DP."
+        }
+      ],
+      "preconditions": [
+        "Dijkstra yêu cầu mọi trọng số cạnh w >= 0 (có cạnh âm phải dùng Bellman-Ford / SPFA).",
+        "Dùng long long với INF = 4e18 khi tích V * maxW vượt 2*10^9."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Giao hàng giữa các thành phố, được miễn phí tối đa K tuyến đường",
+          "model": "Dijkstra trên đồ thị phân tầng dist[u][k] (0 <= k <= K)."
+        },
+        {
+          "disguise": "Chuyển đổi trạng thái/tuyến xe buýt mất phí chuyển trạm",
+          "model": "Tạo đỉnh ảo cho mỗi tuyến hoặc trạng thái (trạm, tuyến) rồi chạy Dijkstra."
+        },
+        {
+          "disguise": "Hai người xuất phát từ A và B gặp nhau tại 1 điểm rồi đi chung về C",
+          "model": "Chạy 3 lần Dijkstra từ A, B, C (trên đồ thị đảo cạnh nếu có hướng) rồi duyệt đỉnh gặp u."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "V <= 300",
+          "approach": "Floyd-Warshall 3 vòng lặp k-i-j.",
+          "complexity": "O(V^3)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "V, E <= 2*10^5, K = 0",
+          "approach": "Dijkstra chuẩn với Min-Heap priority_queue.",
+          "complexity": "O((V + E) log V)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "V, E <= 2*10^5, K <= 10",
+          "approach": "Dijkstra phân tầng dist[u][k] hoặc Dijkstra 2 chiều.",
+          "complexity": "O(K(V + E) log(KV))"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "implementation",
+          "trigger": "Mô phỏng thêm ràng buộc thời gian mở cửa/chờ đèn tại mỗi đỉnh.",
+          "code_order": "Viết hàm tính thời điểm đến tiếp theo ngay trong bước thư giãn cạnh của Dijkstra."
+        },
+        {
+          "partner_id": "binary_search_answer",
+          "trigger": "Tìm sức chứa bình xăng/vận tốc nhỏ nhất để đến đích kịp giờ T.",
+          "code_order": "Chặt nhị phân tham số bên ngoài, chạy Dijkstra kiểm tra dist[n] <= T."
+        }
+      ]
+    },
+    "ds_segtree_sparse": {
+      "constraint_matrix": [
+        {
+          "bound": "N, Q <= 2*10^5 (có cập nhật)",
+          "complexity": "O((N + Q) log N)",
+          "note": "Segment Tree mảng 4*N; thêm Lazy Propagation nếu cập nhật cả đoạn [L, R]."
+        },
+        {
+          "bound": "N, Q <= 2*10^5 (tĩnh, idempotent)",
+          "complexity": "O(N log N + Q)",
+          "note": "Sparse Table trả lời RMQ/GCD tĩnh trong O(1) mỗi truy vấn."
+        },
+        {
+          "bound": "N, Q <= 2000 (Subtask nhỏ)",
+          "complexity": "O(N * Q)",
+          "note": "Duyệt trực tiếp mảng để ăn nhanh subtask đầu và dùng làm brute.cpp đối chiếu."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Fenwick Tree / BIT (ds_bit_compress)",
+          "signal": "Truy vấn không có phép nghịch đảo (min, max, gcd, max subarray sum) hoặc cần cập nhật đoạn phức tạp (gán + cộng)."
+        },
+        {
+          "vs": "Mảng cộng dồn (prefix_diff)",
+          "signal": "Có xen kẽ cập nhật giá trị và truy vấn đoạn (online), mảng cộng dồn tĩnh không xử lý được."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Chủ yếu ăn subtask N, Q <= 5000 hoặc dùng Sparse Table / SegTree điểm cơ bản.",
+        "hsg_thpt": "Segment Tree gộp struct Node (max prefix/suffix/subarray), Lazy Propagation tăng/gán đoạn.",
+        "dtqg_voi": "Segment Tree kết hợp Euler Tour, chặt nhị phân trên cây phân đoạn (walk on SegTree O(log N)), hoặc Persistent IT."
+      },
+      "pitfalls": [
+        "Cấp phát mảng cây kích thước 2*N thay vì 4*N gây ghi đè bộ nhớ (RTE/WA khó hiểu).",
+        "Quên gọi pushDown(id) ở đầu cả hàm update lẫn hàm query trong Lazy Propagation.",
+        "Trả về phần tử trung hòa sai (ví dụ trả 0 cho truy vấn tìm Max khi mảng có số âm; phải trả -4e18)."
+      ],
+      "study_protocol": [
+        "Tách rõ hàm merge(Node a, Node b) và đặt phần tử trung hòa NEUTRAL riêng biệt.",
+        "Luyện mẫu Lazy Propagation hỗ trợ đồng thời gán đoạn (hasAssign) và cộng đoạn (addVal).",
+        "Luôn stress-test Segment Tree với vòng for O(N) trên N = 50, Q = 200 (có cả số âm và biên L = R)."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "Q truy vấn tăng đoạn [L, R] thêm X rồi in mảng sau cùng",
+          "why_trap": "Không có truy vấn hỏi xen kẽ online -> cài Lazy Segment Tree tốn thời gian không cần thiết.",
+          "actual_direction": "Dùng Mảng hiệu (prefix_diff) chỉ 5 dòng code O(N + Q)."
+        },
+        {
+          "phrase": "Q truy vấn đếm số giá trị phân biệt trong [L, R] không cập nhật",
+          "why_trap": "Segment Tree thường không gộp được số lượng phần tử phân biệt trong O(1).",
+          "actual_direction": "Dùng Offline sort theo R + BIT hoặc Thuật toán Mo."
+        }
+      ],
+      "preconditions": [
+        "Phép gộp merge(leftNode, rightNode) phải có tính kết hợp (associative).",
+        "Với Sparse Table O(1), mảng phải TĨNH và phép toán phải lũy đẳng (idempotent: min, max, gcd, AND, OR)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Hệ thống đèn trang trí bật/tắt cả dãy từ L đến R và đếm số đèn sáng",
+          "model": "Lazy Segment Tree với nhãn đảo bit (flip XOR 1): st[id] = len - st[id]."
+        },
+        {
+          "disguise": "Quản lý ghế trống rạp phim: đặt nhóm K ghế liên tiếp đầu tiên còn trống",
+          "model": "Segment Tree lưu maxPref/maxSuff/maxSub + Walk on SegTree O(log N)."
+        },
+        {
+          "disguise": "Lịch sử thay đổi giá chứng khoán, hỏi biên độ/tổng lớn nhất đoạn [L, R]",
+          "model": "Segment Tree struct Node 4 trường (sum, pref, suff, best)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N, Q <= 2000",
+          "approach": "Duyệt trực tiếp for từ L đến R cho mỗi cập nhật/truy vấn.",
+          "complexity": "O(N * Q)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "Không cập nhật, N, Q <= 2*10^5",
+          "approach": "Sparse Table RMQ O(1) hoặc Prefix Sum.",
+          "complexity": "O(N log N + Q)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "Cập nhật + hỏi online N, Q <= 2*10^5",
+          "approach": "Segment Tree mảng 4*N (kèm Lazy Propagation nếu cập nhật đoạn).",
+          "complexity": "O((N + Q) log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "tree_lca_tour",
+          "trigger": "Cập nhật giá trị cây con gốc u hoặc đường đi (u, v) trên cây.",
+          "code_order": "Chạy Euler Tour (hoặc HLD) ánh xạ đỉnh sang chỉ số 1D -> dùng Lazy Segment Tree."
+        },
+        {
+          "partner_id": "ds_bit_compress",
+          "trigger": "Chỉ số/tọa độ truy vấn lớn tới 10^9.",
+          "code_order": "Nén tọa độ toàn bộ điểm cập nhật và truy vấn trước khi build Segment Tree."
+        }
+      ]
+    },
+    "prefix_diff": {
+      "constraint_matrix": [
+        {
+          "bound": "N, Q <= 10^6 (1D tĩnh)",
+          "complexity": "O(N + Q)",
+          "note": "pref[r] - pref[l-1] với mảng 1-based kiểu long long."
+        },
+        {
+          "bound": "N, M <= 2000 (2D tĩnh)",
+          "complexity": "O(N * M + Q)",
+          "note": "Cộng dồn 2D: S[x2][y2] - S[x1-1][y2] - S[x2][y1-1] + S[x1-1][y1-1]."
+        },
+        {
+          "bound": "Q cập nhật đoạn rồi hỏi 1 lần",
+          "complexity": "O(N + Q)",
+          "note": "Mảng hiệu: diff[l] += v; diff[r+1] -= v; cộng dồn 1 lượt ở cuối."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Segment Tree (ds_segtree_sparse)",
+          "signal": "Tất cả cập nhật đoạn diễn ra TRƯỚC khi truy vấn (offline), hoặc mảng hoàn toàn tĩnh."
+        },
+        {
+          "vs": "Hai con trỏ (two_pointers)",
+          "signal": "Mảng có số âm nên tổng đoạn không đơn điệu; dùng prefix sum + map/min_pref thay cho hai con trỏ."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Tổng đoạn [L, R], đếm đoạn có tổng chia hết cho K (lưu tần suất pref[i] % K).",
+        "hsg_thpt": "Cộng dồn 2D tìm hình chữ nhật con tổng lớn nhất (nén 2 hàng + Kadane O(N^2 * M)), mảng hiệu 2D.",
+        "dtqg_voi": "Cộng dồn bậc 2 (cộng cấp số cộng trên đoạn), hoặc làm tiền xử lý cho DP và Binary Search."
+      },
+      "pitfalls": [
+        "Dùng int cho mảng pref[] khi N = 10^5, a[i] = 10^9 gây tràn số ngay từ chỉ số đầu.",
+        "Tính phần dư số âm pref[i] % K ra số âm trong C++; phải chuẩn hóa ((pref[i] % K) + K) % K.",
+        "Quên cộng 1 vào phần tử r+1 (cần mảng diff kích thước N + 2) gây truy cập ngoài biên."
+      ],
+      "study_protocol": [
+        "Luôn dùng chỉ số 1-based cho cả Prefix Sum 1D/2D và Difference Array để tránh rẽ nhánh l == 0.",
+        "Tự chứng minh công thức bù trừ 2D bằng hình vẽ 4 hình chữ nhật lồng nhau.",
+        "Luyện bài đếm đoạn tổng bằng S (dùng map<ll, int> cnt; cnt[0] = 1) có chứa số âm và số 0."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "cập nhật 1 phần tử và hỏi tổng đoạn xen kẽ nhau",
+          "why_trap": "Mảng cộng dồn tĩnh phải xây lại O(N) mỗi khi cập nhật -> TLE.",
+          "actual_direction": "Chuyển sang Fenwick Tree (BIT) hoặc Segment Tree."
+        },
+        {
+          "phrase": "tìm min/max trên đoạn [L, R]",
+          "why_trap": "Phép min/max không có phép trừ ngược nên không thể lấy pref[r] - pref[l-1].",
+          "actual_direction": "Dùng Sparse Table (tĩnh) hoặc Segment Tree."
+        }
+      ],
+      "preconditions": [
+        "Phép toán phải có nghịch đảo (tổng cộng/trừ hoặc XOR).",
+        "Với Mảng hiệu, tất cả lệnh cập nhật đoạn đều xử lý xong trước khi đọc kết quả."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Đặt N khung ảnh / quét vùng nắng trên sân chữ nhật, tìm vùng nhận nhiều nắng nhất",
+          "model": "Mảng hiệu 2D đánh dấu 4 góc (+1, -1, -1, +1) rồi cộng dồn 2 chiều."
+        },
+        {
+          "disguise": "Chọn đoạn liên tiếp chia hết cho K ngày để tổng điểm tròn bội K",
+          "model": "Đếm số cặp tiền tố có cùng số dư ((pref[i] % K) + K) % K."
+        },
+        {
+          "disguise": "Cắt bớt 1 đoạn ở giữa dãy sao cho phần còn lại đạt tối ưu",
+          "model": "Ghép mảng tiền tố [1..l-1] với mảng hậu tố [r+1..n]."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N, Q <= 2000",
+          "approach": "Tính tổng bằng vòng for trực tiếp từ L đến R.",
+          "complexity": "O(N * Q)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5, 1D",
+          "approach": "Mảng cộng dồn 1D long long 1-based hoặc mảng hiệu 1D.",
+          "complexity": "O(N + Q)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N, M <= 2000 (2D) hoặc kết hợp Map",
+          "approach": "Cộng dồn 2D / nén 2 hàng + Kadane / Prefix Sum + Map đếm đoạn.",
+          "complexity": "O(N * M + Q)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "dp_counting_digit",
+          "trigger": "Tối ưu chuyển trạng thái DP cộng tổng trên đoạn [l, r].",
+          "code_order": "Dựng mảng cộng dồn hàng DP trước để mỗi trạng thái tính trong O(1)."
+        },
+        {
+          "partner_id": "binary_search_basic",
+          "trigger": "Mảng không âm, tìm đoạn ngắn nhất từ i có tổng >= S.",
+          "code_order": "Xây pref[] tăng dần rồi gọi lower_bound(pref[i-1] + S)."
+        }
+      ]
+    },
+    "geometry": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 2000 điểm",
+          "complexity": "O(N^2)",
+          "note": "Duyệt cặp điểm/đoạn thẳng; dùng tích có hướng nguyên long long thay vì hệ số góc double."
+        },
+        {
+          "bound": "N <= 10^5 điểm",
+          "complexity": "O(N log N)",
+          "note": "Bao lồi Andrew Monotone Chain, Sweep Line hoặc sắp xếp theo góc cực."
+        },
+        {
+          "bound": "Tọa độ |x|, |y| <= 10^9",
+          "complexity": "O(1) mỗi phép toán",
+          "note": "Tích có hướng (x1*y2 - x2*y1) đạt 2*10^18; dùng __int128 nếu tính bình phương khoảng cách hoặc giao điểm."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Sweep Line / Tham lam 1D (greedy_sort_interval)",
+          "signal": "Bài toán có đủ 2 chiều (x, y), diện tích, góc, giao đoạn thẳng hoặc bao lồi."
+        },
+        {
+          "vs": "Đồ thị (graph_shortest_path)",
+          "signal": "Khoảng cách là Euclid/Manhattan trong mặt phẳng Oxy chứ không phải cạnh rời rạc cho trước."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Kiểm tra 3 điểm thẳng hàng, diện tích tam giác/hình chữ nhật giao nhau bằng tọa độ nguyên.",
+        "hsg_thpt": "Diện tích đa giác (Shoelace), kiểm tra điểm trong đa giác, hai đoạn thẳng cắt nhau.",
+        "dtqg_voi": "Bao lồi (Convex Hull), Rotating Calipers, cặp điểm gần nhất, Sweep Line hình chữ nhật."
+      },
+      "pitfalls": [
+        "Dùng double để kiểm tra thẳng hàng hoặc tính hệ số góc gây sai số dấu phẩy động và chia cho 0 khi đường thẳng đứng.",
+        "Tràn long long khi tính tích có hướng hoặc bình phương khoảng cách với |x|, |y| = 10^9.",
+        "Quên xử lý trường hợp các điểm trùng nhau hoặc tất cả điểm thẳng hàng trong thuật toán Bao lồi."
+      ],
+      "study_protocol": [
+        "Xây bộ struct Point { ll x, y; } với phép trừ, tích có hướng cross(), tích vô hướng dot() hoàn toàn bằng số nguyên.",
+        "Thuộc lòng hàm ccw(A, B, C) và thuật toán Bao lồi Monotone Chain (chú ý <= 0 vs < 0 khi giữ/bỏ điểm thẳng hàng).",
+        "Kiểm tra mọi trường hợp suy biến: 2 đoạn thẳng trùng nhau một phần, chạm nhau tại đầu mút, hoặc hình chữ nhật diện tích 0."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "bảng ô vuông N x M và khoảng cách Manhattan |x1-x2| + |y1-y2|",
+          "why_trap": "Không cần tích có hướng hay đa giác; đây thường là BFS lưới hoặc xoay trục 45 độ (u = x+y, v = x-y).",
+          "actual_direction": "BFS lưới hoặc đổi hệ tọa độ Chebyshev."
+        },
+        {
+          "phrase": "các đoạn thẳng trên trục số Ox (1 chiều)",
+          "why_trap": "Không phải hình học 2D.",
+          "actual_direction": "Sort + Tham lam / Sweep Line 1D."
+        }
+      ],
+      "preconditions": [
+        "Ưu tiên 100% phép toán số nguyên (tích có hướng cross, tích vô hướng dot) tránh sai số dấu phẩy động.",
+        "Kiểm tra cận tràn số: tọa độ 10^9 khiến tích có hướng lên 2*10^18 (cần __int128 nếu tính bình phương hoặc giao điểm)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Rào quanh tất cả các cây trong vườn bằng dây ngắn nhất",
+          "model": "Chu vi Bao lồi (Convex Hull — Andrew Monotone Chain)."
+        },
+        {
+          "disguise": "Kiểm tra camera / tia laser có quét trúng mục tiêu bị tường chắn không",
+          "model": "Kiểm tra hai đoạn thẳng cắt nhau bằng 4 phép định hướng ccw()."
+        },
+        {
+          "disguise": "Gấp mảnh giấy / phản xạ tia sáng qua gương",
+          "model": "Phép đối xứng điểm qua đường thẳng và giao điểm nguyên/phân số."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 200",
+          "approach": "Duyệt mọi bộ 3 điểm tính diện tích / kiểm tra bao phủ.",
+          "complexity": "O(N^3)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 2000",
+          "approach": "Duyệt cặp điểm/đoạn thẳng bằng tích có hướng nguyên.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 10^5",
+          "approach": "Bao lồi Monotone Chain / Rotating Calipers / Sweep Line.",
+          "complexity": "O(N log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "implementation",
+          "trigger": "Mô phỏng phản xạ, gấp hình hoặc xử lý nhiều trường hợp biên hình học.",
+          "code_order": "Xây thư viện struct Point nguyên sạch trước rồi mới viết mô phỏng."
+        },
+        {
+          "partner_id": "greedy_sort_interval",
+          "trigger": "Quét Sweep Line theo trục X trên tập hình chữ nhật hoặc đoạn thẳng.",
+          "code_order": "Sort sự kiện theo X -> quản lý đoạn hoạt động theo Y."
+        }
+      ]
+    },
+    "dp_basic": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^6",
+          "complexity": "O(N)",
+          "note": "QHĐ tuyến tính dp[i] chuyển từ O(1) trạng thái trước; có thể tối ưu RAM còn O(1)."
+        },
+        {
+          "bound": "N <= 5000",
+          "complexity": "O(N^2)",
+          "note": "dp[i] duyệt mọi j < i hoặc dp[i][k] chia i phần tử thành k nhóm."
+        },
+        {
+          "bound": "Bước nhảy <= K (N*K <= 10^7)",
+          "complexity": "O(N * K)",
+          "note": "Nếu K lớn, xét tối ưu bằng Prefix Sum (đếm) hoặc Monotonic Deque (min/max)."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Tham lam (greedy_sort_interval)",
+          "signal": "Lựa chọn tối ưu cục bộ ở bước i có thể phá hỏng bước i+1 (ví dụ chọn phần tử không kề nhau); cần lưu trạng thái."
+        },
+        {
+          "vs": "DP Balo (dp_knapsack)",
+          "signal": "Trạng thái không có chiều tổng trọng lượng/ngân sách W mà chỉ phụ thuộc vị trí i và số nhóm/trạng thái nhỏ."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Bậc thang, chọn phần tử không kề nhau, dãy con liên tiếp tổng lớn nhất (Kadane).",
+        "hsg_thpt": "QHĐ nhiều trạng thái tại vị trí i (dp[i][0/1/2]), chia dãy thành K đoạn tối ưu O(N^2).",
+        "dtqg_voi": "QHĐ kết hợp cấu trúc dữ liệu (BIT/SegTree) hoặc chuyển trạng thái theo nhóm tối ưu xuống O(N log N)."
+      },
+      "pitfalls": [
+        "Khởi tạo mảng dp[] bằng 0 cho bài toán tìm giá trị lớn nhất có số âm (phải khởi tạo -INF).",
+        "Quên trạng thái cơ sở dp[0] hoặc chuyển trạng thái tham chiếu chỉ số âm i - k < 0.",
+        "Tràn bộ nhớ MLE khi lưu bảng dp[N][K] trong khi chỉ cần 2 hàng prev[] và curr[]."
+      ],
+      "study_protocol": [
+        "Viết rõ 4 dòng trên giấy trước khi code: (1) Định nghĩa dp[...], (2) Công thức chuyển, (3) Cơ sở, (4) Đáp án cuối.",
+        "Thử code bản đệ quy có nhớ (memoization) cho test nhỏ rồi chuyển sang vòng lặp bottom-up nếu cần tối ưu tốc độ/RAM.",
+        "Luôn truy vết nghiệm bằng mảng trace[] và tự kiểm chứng nghiệm in ra có thỏa đề không."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "đếm số cách với N <= 10^18",
+          "why_trap": "Bảng DP O(N) sẽ TLE và MLE ngay.",
+          "actual_direction": "Tìm công thức đóng Tổ hợp hoặc dùng Nhân ma trận O(D^3 log N)."
+        },
+        {
+          "phrase": "chọn nhiều đoạn không giao nhau nhất (không trọng số)",
+          "why_trap": "Không cần DP khi mọi đoạn cùng giá trị 1.",
+          "actual_direction": "Tham lam sort theo đầu mút r trong O(N log N)."
+        }
+      ],
+      "preconditions": [
+        "Bài toán có cấu trúc con tối ưu và đồ thị phụ thuộc trạng thái không chứa chu trình (DAG).",
+        "Số trạng thái * số chuyển trạng thái <= 10^8 trong giới hạn 1 giây."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Trộm nhà / chọn học sinh đứng hàng ngang không chọn 2 người kề nhau",
+          "model": "DP tuyến tính dp[i] = max(dp[i-1], dp[i-2] + a[i])."
+        },
+        {
+          "disguise": "Ếch nhảy qua đá từ 1 đến N, mỗi bước nhảy tối đa K hòn đá",
+          "model": "dp[i] = min_{j in [i-K, i-1]}(dp[j] + cost(j, i))."
+        },
+        {
+          "disguise": "Chia dãy học sinh thành các nhóm liên tiếp sao cho tổng chi phí nhỏ nhất",
+          "model": "DP phân hoạch 1D dp[i] = min(dp[j] + w(j+1, i))."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 20",
+          "approach": "Quay lui thử chọn/không chọn mọi phần tử.",
+          "complexity": "O(2^N)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 5000",
+          "approach": "Bảng DP O(N^2) trực tiếp.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 2*10^5",
+          "approach": "Rút gọn trạng thái xuống O(N) hoặc tối ưu chuyển bằng Deque/BIT.",
+          "complexity": "O(N) / O(N log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "ds_mono_stack_deque",
+          "trigger": "Chuyển trạng thái lấy min/max trong cửa sổ cố định [i-K, i-1].",
+          "code_order": "Duy trì Monotonic Deque song song vòng lặp DP để giảm O(N*K) -> O(N)."
+        },
+        {
+          "partner_id": "binary_search_basic",
+          "trigger": "Chọn tập đoạn có trọng số không giao nhau (Weighted Interval Scheduling).",
+          "code_order": "Sort theo r -> dùng upper_bound tìm đoạn cuối kết thúc <= l[i] -> chuyển DP."
+        }
+      ]
+    },
+    "dp_counting_digit": {
+      "constraint_matrix": [
+        {
+          "bound": "L, R <= 10^18",
+          "complexity": "O(19 * 2 * states * 10)",
+          "note": "Digit DP dùng solve(R) - solve(L - 1); xử lý L = 0 riêng hoặc truyền xâu số."
+        },
+        {
+          "bound": "R tới 10^1000 (xâu chữ số)",
+          "complexity": "O(|S| * states * 10)",
+          "note": "Đọc L, R dạng std::string; không trừ 1 trên số lớn mà kiểm tra riêng L thỏa hay không."
+        },
+        {
+          "bound": "Đếm cấu hình N <= 5000",
+          "complexity": "O(N^2)",
+          "note": "Cộng modulo sau mỗi phép tính; cẩn thận không trừ ra số âm."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Tổ hợp thuần (combinatorics_prob)",
+          "signal": "Ràng buộc phụ thuộc chữ số liền kề, tổng chữ số, chia hết hoặc trạng thái cục bộ nên không có công thức đóng C(n, k)."
+        },
+        {
+          "vs": "Số học (nt_div_gcd)",
+          "signal": "Đếm số lượng trong đoạn [L, R] tới 10^18 thỏa điều kiện về chữ số thay vì chỉ chia hết đơn thuần."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Đếm số đẹp với R <= 10^6 (duyệt trực tiếp) hoặc công thức đếm chữ số cơ bản.",
+        "hsg_thpt": "Digit DP chuẩn theo (pos, tight, sum_or_rem) với R <= 10^18.",
+        "dtqg_voi": "Digit DP có thêm trạng thái leading_zero, bitmask chữ số đã dùng hoặc kết hợp giới hạn đồng thời cả L và R."
+      },
+      "pitfalls": [
+        "Lưu memoization chung cho cả trạng thái tight = 1 mà không reset giữa solve(R) và solve(L-1) (chỉ nên cache khi tight == 0).",
+        "Quên trạng thái started / leading_zero khiến các số 0 đứng đầu bị tính sai vào điều kiện '2 chữ số kề nhau' hoặc 'tích chữ số'.",
+        "Trừ 2 kết quả modulo (ansR - ansL) % MOD ra số âm; phải viết (ansR - ansL + MOD) % MOD."
+      ],
+      "study_protocol": [
+        "Thuộc lòng khuôn mẫu Digit DP đệ quy có nhớ với chữ ký dfs(pos, tight, started, state).",
+        "So sánh trực tiếp kết quả Digit DP với vòng lặp vét cạn for (int x = L; x <= R; x++) trên R <= 10^4.",
+        "Luyện kỹ thuật kiểm tra riêng L (solve(R) - solve(L) + check(L)) khi L, R là số lớn dạng xâu."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "tổng các chữ số của 1 số N duy nhất",
+          "why_trap": "Chỉ cần 1 vòng while (n > 0) tách chữ số, không phải Digit DP.",
+          "actual_direction": "Vòng lặp cơ bản (0-6)."
+        },
+        {
+          "phrase": "đếm số chia hết cho K trong [L, R]",
+          "why_trap": "Không có ràng buộc chữ số -> công thức R/K - (L-1)/K ra ngay O(1).",
+          "actual_direction": "Số học sơ cấp (nt_div_gcd)."
+        }
+      ],
+      "preconditions": [
+        "Đếm số nguyên trong [L, R] (R lớn tới 10^18 hoặc xâu chữ số) với điều kiện phụ thuộc từng chữ số.",
+        "Tính cộng được: ans(L, R) = solve(R) - solve(L - 1) (hoặc solve(R) - solve(L) + ok(L))."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Đếm số vé may mắn từ L đến R có tổng chữ số là số nguyên tố",
+          "model": "Digit DP trạng thái (pos, tight, sumDigits <= 162)."
+        },
+        {
+          "disguise": "Đếm số \"số bước sóng\" không có 2 chữ số liền kề giống nhau trong [L, R]",
+          "model": "Digit DP (pos, tight, started, lastDigit)."
+        },
+        {
+          "disguise": "Đếm số chia hết cho D và có tổng chữ số chia hết cho K",
+          "model": "Digit DP lưu đồng thời 2 số dư (remVal % D, remSum % K)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "R <= 10^6",
+          "approach": "Duyệt for x từ L đến R kiểm tra trực tiếp từng chữ số.",
+          "complexity": "O(R log_10 R)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "R <= 10^12",
+          "approach": "Digit DP đệ quy có nhớ cơ bản (chưa cần tối ưu chặt).",
+          "complexity": "O(13 * states * 10)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "R <= 10^18 hoặc 10^1000",
+          "approach": "Digit DP đọc xâu L, R, chỉ cache khi tight == 0, xử lý riêng L.",
+          "complexity": "O(|R| * states * 10)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "nt_div_gcd",
+          "trigger": "Số đẹp vừa ràng buộc chữ số vừa phải chia hết cho K.",
+          "code_order": "Đưa (rem * 10 + d) % K vào chiều trạng thái của Digit DP."
+        },
+        {
+          "partner_id": "nt_prime_sieve",
+          "trigger": "Tổng chữ số phải là số nguyên tố.",
+          "code_order": "Sàng nguyên tố tới 9 * maxLen (<= 200) -> kiểm tra isPrime[sum] tại lá pos == len."
+        }
+      ]
+    },
+    "greedy_sort_interval": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 2*10^5 đoạn/sự kiện",
+          "complexity": "O(N log N)",
+          "note": "Sắp xếp theo đầu mút kết thúc r (xếp lịch) hoặc tọa độ sự kiện (+1/-1 cho Sweep Line)."
+        },
+        {
+          "bound": "Cần chọn phần tử tốt nhất động",
+          "complexity": "O(N log N)",
+          "note": "Kết hợp std::priority_queue (Regret Greedy / Tham lam hoàn tác)."
+        },
+        {
+          "bound": "Tọa độ sự kiện <= 10^9",
+          "complexity": "O(N log N)",
+          "note": "Lưu danh sách sự kiện vector<pair<ll, int>> rồi sort thay vì mảng hiệu trực tiếp."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Quy hoạch động (dp_basic)",
+          "signal": "Có thể chứng minh tính đúng bằng phép hoán đổi (Exchange Argument): đổi chỗ 2 phần tử kề không làm tệ hơn."
+        },
+        {
+          "vs": "Chặt nhị phân đáp án (binary_search_answer)",
+          "signal": "Tính trực tiếp đáp án tối ưu sau khi sắp xếp mà không cần đoán trước ngưỡng X."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Sắp xếp tăng/giảm dần rồi ghép cặp, chọn nhiều hoạt động không giao nhau nhất (sort theo r).",
+        "hsg_thpt": "Sweep Line đếm số đoạn phủ tối đa, phủ đoạn [L, R] bằng ít đoạn nhất, bài toán lịch máy.",
+        "dtqg_voi": "Tham lam có hoàn tác (Regret Greedy dùng Heap) hoặc chứng minh comparator tỉ số a_i / b_i (Exchange Argument)."
+      },
+      "pitfalls": [
+        "Sắp xếp bài xếp lịch theo điểm bắt đầu l hoặc độ dài (r - l) thay vì điểm kết thúc r gây WA ngay.",
+        "Viết comparator không thỏa Strict Weak Ordering (dùng <= thay vì <) gây crash/UB trong std::sort.",
+        "Sai thứ tự xử lý sự kiện mở (+1) và đóng (-1) tại cùng một tọa độ trong Sweep Line."
+      ],
+      "study_protocol": [
+        "Trước khi code tham lam, luôn thử tìm 1 phản ví dụ nhỏ N = 3..4 để tự bẻ ý tưởng của mình.",
+        "Viết hàm so sánh bằng phép nhân chéo (a.w * b.t < b.w * a.t) thay vì chia số thực.",
+        "Bắt buộc stress-test mọi lời giải tham lam với brute.cpp O(N!) hoặc O(2^N) trên N <= 8."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "mỗi công việc có lợi nhuận w_i khác nhau và không giao nhau",
+          "why_trap": "Khi có trọng số khác nhau, tham lam chọn kết thúc sớm nhất sẽ SAI.",
+          "actual_direction": "Chuyển sang DP + Binary Search (Weighted Interval Scheduling)."
+        },
+        {
+          "phrase": "chọn đồ vật không vượt sức chứa W (mỗi vật có trọng lượng và giá trị)",
+          "why_trap": "Balo 0/1 không cắt nhỏ được nên tham lam theo đơn giá v_i/w_i sai.",
+          "actual_direction": "Dùng DP Balo (dp_knapsack)."
+        }
+      ],
+      "preconditions": [
+        "Chứng minh được tính đúng bằng Exchange Argument (hoán đổi 2 phần tử kề không làm tệ hơn) hoặc tính chất Matroid.",
+        "Comparator thỏa Strict Weak Ordering (dùng < / >, không dùng <= / >=)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Thuê phòng hội thảo / xếp lịch chiếu phim được nhiều buổi nhất",
+          "model": "Sort theo thời điểm kết thúc r tăng dần rồi chọn tham lam."
+        },
+        {
+          "disguise": "Đặt ít đèn đường / vòi tưới nhất phủ kín đoạn đường [0, L]",
+          "model": "Sort theo l tăng dần, ở mỗi bước mở rộng tầm phủ tới max(r) xa nhất."
+        },
+        {
+          "disguise": "Hoàn thành bài tập trước hạn deadline để thu thưởng tối đa",
+          "model": "Sort theo deadline tăng dần + Min-Heap (Regret Greedy) đẩy bài thưởng nhỏ nhất ra khi quá hạn."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 10",
+          "approach": "Thử mọi hoán vị hoặc mọi tập con tìm thứ tự tối ưu.",
+          "complexity": "O(N!) / O(2^N)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 2000",
+          "approach": "Sort + DP O(N^2) kiểm chứng ý tưởng.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 2*10^5",
+          "approach": "Sort theo tiêu chí Exchange Argument + quét 1 lượt (hoặc kèm Heap).",
+          "complexity": "O(N log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "ds_heap_set",
+          "trigger": "Cần loại bỏ lựa chọn tệ nhất đã chọn trước đó khi vượt hạn chót.",
+          "code_order": "Sort theo deadline -> đẩy vào priority_queue -> pop khi vượt quá số lượng cho phép."
+        },
+        {
+          "partner_id": "two_pointers",
+          "trigger": "Ghép cặp hai tập đã sắp xếp (ví dụ người và kích cỡ áo).",
+          "code_order": "Sort cả hai mảng -> dùng hai con trỏ i, j ghép tham lam O(N + M)."
+        }
+      ]
+    },
+    "dp_knapsack": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 1000, W <= 10^5",
+          "complexity": "O(N * W)",
+          "note": "Balo 1 chiều dp[w]: duyệt ngược w từ W về w_i cho 0/1 Knapsack, duyệt xuôi cho Unbounded."
+        },
+        {
+          "bound": "W <= 10^9, sum(V) <= 10^5",
+          "complexity": "O(N * sum(V))",
+          "note": "Đảo chiều trạng thái: dp[v] = trọng lượng nhỏ nhất để đạt tổng giá trị v."
+        },
+        {
+          "bound": "Subset Sum W <= 10^6",
+          "complexity": "O(N * W / 64)",
+          "note": "Dùng std::bitset<MAXW> với phép dịch bit dp |= (dp << w_i)."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Tham lam theo đơn giá v_i / w_i",
+          "signal": "Đồ vật không thể cắt nhỏ (0/1); tham lam theo đơn giá sẽ sai ngay trên test W=10, vật (6,6), (5,5), (5,5)."
+        },
+        {
+          "vs": "Meet in the Middle (backtracking_mitm)",
+          "signal": "Khi N <= 40 nhưng cả W và sum(V) đều tới 10^9..10^15, phải chia đôi tập thay vì DP."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Balo 0/1 cơ bản, đổi tiền ít tờ nhất, chia mảng thành 2 phần chênh lệch nhỏ nhất.",
+        "hsg_thpt": "Balo đảo chiều trạng thái (W lớn, V nhỏ), Balo giới hạn số lượng tách nhị phân (1, 2, 4, ...).",
+        "dtqg_voi": "Balo dùng bitset tối ưu 64x, Balo trên cây O(N * K), hoặc Balo kết hợp Monotonic Deque."
+      },
+      "pitfalls": [
+        "Duyệt xuôi w từ w_i lên W trong bài Balo 0/1 khiến mỗi đồ vật bị chọn nhiều lần.",
+        "Dùng bảng 2 chiều dp[1005][100005] kiểu long long (~800 MB) gây MLE thay vì tối ưu mảng 1 chiều.",
+        "Khởi tạo dp[v] = 0 thay vì INF trong bài Balo đảo chiều (tìm trọng lượng nhỏ nhất)."
+      ],
+      "study_protocol": [
+        "Nắm chắc 4 biến thể Balo: 0/1, Unbounded, Bounded (tách nhị phân), và Đảo chiều giá trị.",
+        "Luyện sử dụng bitset cho bài Subset Sum và đo thời gian chạy với N = 1000, W = 10^6.",
+        "Thực hành truy vết danh sách vật được chọn bằng mảng boolean 2D nhẹ hoặc chia để trị."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "N <= 40 nhưng sức chứa W <= 10^15 và giá trị V_i <= 10^15",
+          "why_trap": "Cả chiều W lẫn chiều sum(V) đều quá lớn cho bảng DP.",
+          "actual_direction": "Dùng Meet in the Middle (backtracking_mitm) chia đôi thành 2 nửa <= 20."
+        },
+        {
+          "phrase": "đổi tiền với hệ mệnh giá chuẩn (1, 2, 5, 10...)",
+          "why_trap": "Chỉ khi mệnh giá là bội nhau mới tham lam được; mệnh giá tổng quát bắt buộc dùng DP.",
+          "actual_direction": "Unbounded Knapsack dp[s] = min(dp[s - c_i] + 1)."
+        }
+      ],
+      "preconditions": [
+        "Ít nhất một trong hai chiều W hoặc sum(V) đủ nhỏ (<= 10^5..10^6) để làm chỉ số mảng DP.",
+        "Phân biệt rõ 0/1 Knapsack (duyệt ngược w) vs Unbounded Knapsack (duyệt xuôi w)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Chia N viên kẹo thành 2 túi có chênh lệch khối lượng nhỏ nhất",
+          "model": "Subset Sum tới totalSum / 2 (tối ưu bằng std::bitset)."
+        },
+        {
+          "disguise": "Mua hàng không vượt ngân sách S để đạt điểm thưởng lớn nhất",
+          "model": "0/1 Knapsack 1D mảng dp[S] duyệt ngược."
+        },
+        {
+          "disguise": "Chọn đồ vật khi sức chứa W = 10^9 nhưng mỗi vật chỉ có điểm <= 1000",
+          "model": "Balo đảo chiều trạng thái: dp[v] = trọng lượng nhỏ nhất đạt điểm v."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 20",
+          "approach": "Duyệt bitmask O(2^N) mọi tập vật.",
+          "complexity": "O(2^N)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 100, W <= 10^4",
+          "approach": "DP Balo 2 chiều dp[i][w] dễ truy vết.",
+          "complexity": "O(N * W)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 1000, W <= 10^5 (hoặc 10^6)",
+          "approach": "Balo 1 chiều duyệt ngược / Balo đảo chiều / bitset 64x.",
+          "complexity": "O(N * W) / O(NW/64)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "dp_tree",
+          "trigger": "Chọn đồ vật có ràng buộc phụ thuộc dạng cây (chọn con phải chọn cha).",
+          "code_order": "Tree Knapsack chặn vòng lặp theo min(sz[u], K) đạt O(N * K)."
+        },
+        {
+          "partner_id": "ds_mono_stack_deque",
+          "trigger": "Bounded Knapsack với số lượng c_i lớn nhưng cần O(N * W) tuyệt đối.",
+          "code_order": "Tách theo lớp đồng dư mod w_i rồi tối ưu bằng Monotonic Deque."
+        }
+      ]
+    },
+    "combinatorics_prob": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^6, mod nguyên tố",
+          "complexity": "O(N + Q)",
+          "note": "Tiền xử lý fact[N] và invFact[N] bằng nghịch đảo Fermat nhỏ."
+        },
+        {
+          "bound": "N <= 5000, mod bất kỳ",
+          "complexity": "O(N^2)",
+          "note": "Tam giác Pascal C[i][j] = (C[i-1][j-1] + C[i-1][j]) % M không cần nghịch đảo."
+        },
+        {
+          "bound": "K điều kiện cấm (K <= 20)",
+          "complexity": "O(2^K)",
+          "note": "Nguyên lý Bao hàm – Loại trừ (PIE): cộng chẵn trừ lẻ theo popcount(mask)."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "QHĐ đếm (dp_counting_digit)",
+          "signal": "Có thể phân rã trực tiếp bằng công thức tổ hợp C(n, k), chia kẹo Euler, Catalan hoặc tuyến tính của kỳ vọng."
+        },
+        {
+          "vs": "Số học (nt_mod_pow)",
+          "signal": "Phép chia modulo chỉ là công cụ để tính C(n, k) hoặc xác suất P/Q mod M."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Đếm cặp C(n, 2), hoán vị cơ bản, bài toán chia kẹo / chọn tổ hợp nhỏ.",
+        "hsg_thpt": "C(n, k) mod 10^9+7 với N <= 10^6, công thức chia kẹo Euler, Catalan cho dãy ngoặc.",
+        "dtqg_voi": "Nguyên lý Bao hàm–Loại trừ (PIE), tuyến tính kỳ vọng E[X+Y] = E[X] + E[Y], định lý Lucas khi M nhỏ."
+      },
+      "pitfalls": [
+        "Quên kiểm tra k < 0 || k > n trong hàm nCr(n, k) gây truy cập ngoài mảng invFact[].",
+        "Tính invFact[i] bằng powMod ở từng bước mất O(N log M) thay vì tính 1 lần invFact[N] rồi nhân ngược O(N).",
+        "Dùng Fermat nhỏ khi modulo M không phải số nguyên tố."
+      ],
+      "study_protocol": [
+        "Code sẵn khuôn mẫu Comb với fact[], invFact[] tính ngược trong O(N) và kiểm tra nCr(5, 2) = 10.",
+        "Ghi nhớ công thức chia kẹo Euler (Stars and Bars) cho cả nghiệm >= 0 và nghiệm >= 1.",
+        "Với bài kỳ vọng, luôn tách đại lượng cần tính thành tổng các biến chỉ thị X_i (0/1) để áp dụng tuyến tính kỳ vọng."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "đếm số cách với điều kiện phụ thuộc phần tử đứng ngay trước",
+          "why_trap": "Không có công thức C(n, k) đóng đơn giản.",
+          "actual_direction": "Chuyển sang Quy hoạch động đếm (dp_basic / dp_counting_digit)."
+        },
+        {
+          "phrase": "modulo M không phải số nguyên tố (ví dụ M = 10^9)",
+          "why_trap": "Fermat nhỏ a^(M-2) mod M sẽ cho kết quả SAI hoàn toàn.",
+          "actual_direction": "Dùng tam giác Pascal O(N^2) hoặc phân tích thừa số nguyên tố của C(n, k)."
+        }
+      ],
+      "preconditions": [
+        "Khi dùng nghịch đảo Fermat nhỏ (invFact[]), modulo P BẮT BUỘC phải là số nguyên tố > N.",
+        "Trong bài Kỳ vọng, khai thác tính tuyến tính E[X + Y] = E[X] + E[Y] ngay cả khi X, Y phụ thuộc nhau."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Chia M chiếc kẹo giống nhau cho N em bé (mỗi em >= 1 hoặc >= 0)",
+          "model": "Công thức chia kẹo Euler: C(M - 1, N - 1) hoặc C(M + N - 1, N - 1)."
+        },
+        {
+          "disguise": "Đếm số dãy ngoặc đúng độ dài 2N / số cây nhị phân N nút",
+          "model": "Số Catalan thứ N: C(2N, N) / (N + 1) mod P."
+        },
+        {
+          "disguise": "Đếm số đường đi trên lưới không chạm vào K ô cấm (N, M <= 10^5, K <= 2000)",
+          "model": "Tổ hợp C(x+y, x) kết hợp Bao hàm–Loại trừ / DP theo K ô cấm."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 20",
+          "approach": "Sinh trực tiếp cấu hình kiểm tra quy luật.",
+          "complexity": "O(2^N)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 3000",
+          "approach": "Tam giác Pascal C[i][j] hoặc DP tổ hợp O(N^2).",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 10^6, mod nguyên tố",
+          "approach": "Tiền xử lý fact[]/invFact[] O(N) + công thức đóng / PIE.",
+          "complexity": "O(N + Q)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "nt_mod_pow",
+          "trigger": "Tính nghịch đảo modulo P/Q mod (10^9+7) cho tổ hợp và xác suất.",
+          "code_order": "Viết powMod(a, b, MOD) -> initComb(MAXN) -> áp dụng công thức."
+        },
+        {
+          "partner_id": "dp_basic",
+          "trigger": "Đếm cấu hình chia khối cần nhân thêm hệ số chọn vị trí C(n, k).",
+          "code_order": "Chuyển trạng thái DP có nhân hệ số tổ hợp từ mảng fact[] đã dựng."
+        }
+      ]
+    },
+    "two_pointers": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^6",
+          "complexity": "O(N)",
+          "note": "Con trỏ L và R chỉ tiến về phía trước, tổng số bước dịch <= 2N."
+        },
+        {
+          "bound": "Cần sắp xếp trước (cặp a[i]+a[j])",
+          "complexity": "O(N log N)",
+          "note": "Sort mảng trước rồi dùng 2 con trỏ ngược chiều (L = 1, R = N)."
+        },
+        {
+          "bound": "Cửa sổ đếm số loại phần tử",
+          "complexity": "O(N)",
+          "note": "Duy trì mảng cnt[] và biến distinct; tăng/giảm khi cnt chuyển qua 0."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Mảng cộng dồn (prefix_diff)",
+          "signal": "Điều kiện đoạn [L, R] mang tính đơn điệu (mảng không âm, hoặc đếm số loại <= K) nên kéo L sẽ luôn làm giảm/giữ tính hợp lệ."
+        },
+        {
+          "vs": "Chặt nhị phân (binary_search_basic)",
+          "signal": "Hai con trỏ loại bỏ thừa số log N khi cả hai đầu mút đều dịch chuyển đơn điệu."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Tìm đoạn con tổng <= S dài nhất, đếm cặp tổng bằng/nhỏ hơn K trên mảng đã sắp xếp.",
+        "hsg_thpt": "Cửa sổ trượt chứa tối đa K giá trị phân biệt, đếm số đoạn con đẹp bằng atMost(K) - atMost(K-1).",
+        "dtqg_voi": "Hai con trỏ kết hợp cấu trúc dữ liệu (Multiset/Deque/GCD stack) để duy trì điều kiện trên cửa sổ."
+      },
+      "pitfalls": [
+        "Áp dụng hai con trỏ khi mảng có phần tử ÂM làm mất tính đơn điệu của tổng đoạn.",
+        "Đếm cặp có giá trị bằng nhau (a[L] == a[R]) bị bỏ sót tổ hợp C(cnt, 2) khi dùng 2 con trỏ ngược chiều.",
+        "Cập nhật đáp án ở sai vị trí (trước khi thu hẹp L xong) dẫn đến ghi nhận đoạn không hợp lệ."
+      ],
+      "study_protocol": [
+        "Kiểm tra tính đơn điệu trước tiên: mở rộng R làm điều kiện 'khó' hay 'dễ' hơn? Nếu có số âm, dừng ngay và đổi hướng.",
+        "Luyện công thức đếm đúng bằng K loại = atMost(K) - atMost(K - 1).",
+        "Stress-test vòng lặp 2 con trỏ với 2 vòng for O(N^2) trên mảng có nhiều số 0 và phần tử trùng."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "đoạn con dài nhất có tổng <= S (nhưng mảng có SỐ ÂM)",
+          "why_trap": "Khi có số âm, kéo L sang phải có thể làm tổng TĂNG lên -> phá vỡ tính đơn điệu.",
+          "actual_direction": "Dùng Prefix Sum + Monotonic Deque / Binary Search trên suffixMin."
+        },
+        {
+          "phrase": "dãy con (không nhất thiết liên tiếp) dài nhất",
+          "why_trap": "Cửa sổ trượt chỉ làm việc trên đoạn con LIÊN TIẾP (subarray).",
+          "actual_direction": "Chuyển sang DP (LIS/LCS) hoặc Tham lam."
+        }
+      ],
+      "preconditions": [
+        "Đoạn con phải liên tiếp (hoặc mảng đã được sắp xếp tăng dần cho 2 con trỏ ngược chiều).",
+        "Hàm kiểm tra tính hợp lệ của [L, R] phải đơn điệu khi mở rộng R và thu hẹp L."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Đọc nhiều sách liên tiếp nhất trong tổng thời gian <= T",
+          "model": "Cửa sổ trượt [L, R] duy trì sum <= T trong O(N)."
+        },
+        {
+          "disguise": "Chọn đoạn đường dài nhất đi qua tối đa K loại trạm khác nhau",
+          "model": "Cửa sổ trượt kèm mảng tần suất cnt[] và biến đếm số loại distinct <= K."
+        },
+        {
+          "disguise": "Ghép đôi các bạn có chiều cao chênh lệch không quá D",
+          "model": "Sort mảng + hai con trỏ cùng chiều tính số phần tử trong [a[i], a[i] + D]."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 2000",
+          "approach": "Duyệt mọi cặp (L, R) kiểm tra điều kiện.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5",
+          "approach": "Prefix Sum + chặt nhị phân tìm biên R cho từng L.",
+          "complexity": "O(N log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 10^6",
+          "approach": "Hai con trỏ L, R tiến đơn điệu (hoặc atMost(K) - atMost(K-1)).",
+          "complexity": "O(N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "counting_basic_str",
+          "trigger": "Đếm số đoạn con chứa tối đa/đúng K phần tử khác nhau.",
+          "code_order": "Gắn bảng đếm cnt[] vào vòng trượt L, R và viết hàm atMost(K)."
+        },
+        {
+          "partner_id": "ds_heap_set",
+          "trigger": "Đoạn con dài nhất có max - min <= D.",
+          "code_order": "Duy trì multiset (hoặc 2 Monotonic Deque) bên trong cửa sổ [L, R]."
+        }
+      ]
+    },
+    "tree_lca_tour": {
+      "constraint_matrix": [
+        {
+          "bound": "N, Q <= 2*10^5",
+          "complexity": "O((N + Q) log N)",
+          "note": "Binary Lifting bảng up[N][20] (LOG = 18..20) cho LCA và truy vấn đường đi tĩnh."
+        },
+        {
+          "bound": "Truy vấn cây con (Subtree)",
+          "complexity": "O((N + Q) log N)",
+          "note": "Euler Tour tin[u]..tout[u] biến cây con thành đoạn liên tiếp cho BIT/SegTree."
+        },
+        {
+          "bound": "Cập nhật + hỏi trên đường đi cây",
+          "complexity": "O(Q log^2 N)",
+          "note": "Heavy-Light Decomposition (HLD) + Segment Tree."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Đồ thị tổng quát (graph_traversal)",
+          "signal": "Đồ thị liên thông có đúng N đỉnh và N-1 cạnh (hoặc N thành phố, N-1 con đường) nên giữa 2 đỉnh có duy nhất 1 đường đi đơn."
+        },
+        {
+          "vs": "Tree DP (dp_tree)",
+          "signal": "Đề hỏi nhiều truy vấn Q trên các cặp đỉnh (u, v) hoặc cập nhật cây con, thay vì tính 1 giá trị tối ưu toàn cục trên cây."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Tìm đường kính cây (2 lần BFS/DFS), đếm số đỉnh trong cây con.",
+        "hsg_thpt": "LCA Binary Lifting tính khoảng cách dist(u, v) = d[u] + d[v] - 2*d[lca], Euler Tour + BIT.",
+        "dtqg_voi": "HLD, Centroid Decomposition, Small-to-Large (DSU on Tree), Virtual Tree."
+      },
+      "pitfalls": [
+        "Đặt LOG quá nhỏ (ví dụ 17 cho N = 2*10^5, 2^17 = 131072 < 200000) khiến nhảy nhị phân thiếu tầng.",
+        "Quên xử lý gốc cây khi độ sâu depth[root] = 0 (nên đặt depth[0] = 0, depth[root] = 1 để up[u][j] = 0 an toàn).",
+        "DFS đệ quy trên cây hình chuỗi N = 2*10^5 gây tràn Stack nếu không tăng stack hoặc khử đệ quy."
+      ],
+      "study_protocol": [
+        "Thuộc lòng bộ 3 công cụ trên cây: 2-BFS Đường kính, Binary Lifting LCA, và Euler Tour tin/tout.",
+        "Kiểm tra công thức khoảng cách trên cây có trọng số bằng d[u] + d[v] - 2*d[lca(u,v)].",
+        "Sinh cây hình đường thẳng (path), cây hình sao (star) và cây nhị phân để test LCA/Euler Tour."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "trồng N cây xanh dọc đại lộ / chặt hàng cây",
+          "why_trap": "Đây là \"cây\" thực vật xếp thành mảng 1 chiều, KHÔNG phải đồ thị dạng cây!",
+          "actual_direction": "Xử lý mảng 1D (Prefix Sum / Binary Search / DP)."
+        },
+        {
+          "phrase": "đồ thị N đỉnh, M cạnh bất kỳ (M >= N)",
+          "why_trap": "Có chu trình nên không tồn tại duy nhất đường đi giữa u và v.",
+          "actual_direction": "Đồ thị tổng quát (BFS/Dijkstra/Tarjan) hoặc xây cây khung trước."
+        }
+      ],
+      "preconditions": [
+        "Đồ thị liên thông có đúng N đỉnh và N - 1 cạnh (không có chu trình).",
+        "Với Binary Lifting, độ sâu gốc đặt depth[root] = 1 và bảng up[N][20] đủ cho N <= 5*10^5."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Mạng lưới N thành phố nối bằng N-1 tuyến đường hai chiều, hỏi lộ trình giữa u và v",
+          "model": "Cây vô hướng -> LCA Binary Lifting tính khoảng cách / cạnh max."
+        },
+        {
+          "disguise": "Sơ đồ tổ chức công ty (mỗi nhân viên có 1 sếp trực tiếp), hỏi toàn bộ cấp dưới của u",
+          "model": "Cây có gốc -> Euler Tour biến cây con gốc u thành đoạn [tin[u], tout[u]]."
+        },
+        {
+          "disguise": "Đặt trạm trung tâm sao cho khoảng cách tới điểm xa nhất là nhỏ nhất",
+          "model": "Trung điểm của Đường kính cây (2 lần BFS/DFS)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N, Q <= 2000",
+          "approach": "Mỗi truy vấn (u, v) chạy DFS/nhảy từng bước lên cha.",
+          "complexity": "O(N * Q)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "Cây đường thẳng (Path)",
+          "approach": "Đánh số lại dọc đường thẳng rồi dùng Prefix Sum / Segment Tree 1D.",
+          "complexity": "O((N + Q) log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N, Q <= 2*10^5",
+          "approach": "Binary Lifting LCA / Euler Tour + BIT / HLD.",
+          "complexity": "O((N + Q) log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "ds_segtree_sparse",
+          "trigger": "Cập nhật và truy vấn động trên cây con hoặc đường đi cây.",
+          "code_order": "Euler Tour (hoặc HLD) tạo mảng tin[] -> quản lý bằng Segment Tree."
+        },
+        {
+          "partner_id": "dp_tree",
+          "trigger": "Kết hợp kích thước cây con / độ sâu với nhảy nhị phân LCA.",
+          "code_order": "Tính đồng thời sz[], depth[], up[][0] trong 1 lượt DFS/BFS đầu."
+        }
+      ]
+    },
+    "nt_mod_pow": {
+      "constraint_matrix": [
+        {
+          "bound": "a, b <= 10^18, m <= 10^9",
+          "complexity": "O(log b)",
+          "note": "Lũy thừa nhị phân (Binary Exponentiation); nếu m <= 10^18 dùng __int128 cho phép nhân."
+        },
+        {
+          "bound": "Thao tác bit / XOR",
+          "complexity": "O(N * 30) hoặc O(N * 60)",
+          "note": "Tách độc lập từng bit 0..30 (hoặc 0..59) vì các bit không nhớ sang nhau trong AND/OR/XOR."
+        },
+        {
+          "bound": "Đổi hệ cơ số / đồng dư",
+          "complexity": "O(log_B N)",
+          "note": "Tách chữ số cơ số B; lưu ý giới hạn N = 0 và số âm."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Tổ hợp (combinatorics_prob)",
+          "signal": "Trọng tâm là tính lũy thừa, chữ số tận cùng, phép toán bit XOR/AND/OR hoặc phương trình đồng dư chứ không phải đếm tổ hợp."
+        },
+        {
+          "vs": "Chặt nhị phân (binary_search_basic)",
+          "signal": "Từ 'nhị phân' ở đây là hệ cơ số 2 / biểu diễn bit, không phải thuật toán chia đôi mảng."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Tính chữ số tận cùng của a^b, đổi hệ cơ số 2/10/16, thao tác bit cơ bản.",
+        "hsg_thpt": "Lũy thừa nhanh + nghịch đảo Fermat nhỏ, tính tổng XOR mọi cặp bằng tách từng bit.",
+        "dtqg_voi": "Định lý Euler mở rộng (a^b mod m khi gcd(a,m) != 1), CRT, Cơ sở tuyến tính XOR (XOR Basis)."
+      },
+      "pitfalls": [
+        "Nhân (a * b) % mod bị tràn long long khi mod > 3*10^9; phải ép (__int128)a * b % mod.",
+        "Dùng 1 << k thay vì 1LL << k khi k >= 31 gây Undefined Behavior / tràn int 32-bit.",
+        "Tính sai thứ tự ưu tiên toán tử bit: trong C++, == và != có độ ưu tiên CAO HƠN &, |, ^ (luôn bọc ngoặc (x & 1) == 0)."
+      ],
+      "study_protocol": [
+        "Thuộc lòng powMod(a, b, m) với a %= m ngay từ dòng đầu tiên.",
+        "Luyện kỹ thuật tách từng bit (bit-by-bit contribution) cho bài tổng XOR / tổng AND mọi cặp.",
+        "Ghi nhớ quy tắc ngoặc đơn cho mọi biểu thức bitwise trong C++17."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "in đáp án theo modulo 10^9 + 7",
+          "why_trap": "90% bài DP/Tổ hợp đều yêu cầu in mod 10^9+7, không phải bài số học đồng dư.",
+          "actual_direction": "Xác định bài toán đếm chính (DP / Tổ hợp) trước."
+        },
+        {
+          "phrase": "tìm kiếm nhị phân",
+          "why_trap": "Khác hoàn toàn với biểu diễn hệ nhị phân (cơ số 2).",
+          "actual_direction": "Binary Search (2-5 / 2-6)."
+        }
+      ],
+      "preconditions": [
+        "Phép nhân (a * b) % m phải tránh tràn 64-bit bằng __int128 nếu m > 3*10^9.",
+        "Khi tách bit XOR/AND/OR, các bit từ 0..59 phải hoàn toàn độc lập không có nhớ."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Tìm 3 chữ số tận cùng của A^B với B <= 10^18",
+          "model": "Lũy thừa nhị phân powMod(A, B, 1000)."
+        },
+        {
+          "disguise": "Tính tổng giá trị XOR của mọi cặp (a[i] ^ a[j]) trong mảng 10^5 phần tử",
+          "model": "Tách từng bit k = 0..30: đóng góp = cnt1 * cnt0 * (1LL << k)."
+        },
+        {
+          "disguise": "Mật mã chuyển đổi hệ cơ số hoặc công tắc bật tắt theo mặt nạ bit",
+          "model": "Thao tác bitwise và chia lấy dư hệ cơ số B."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "b <= 10^6 hoặc N <= 2000",
+          "approach": "Nhân lặp b lần hoặc duyệt mọi cặp tính XOR.",
+          "complexity": "O(b) / O(N^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "b <= 10^18, m <= 10^9",
+          "approach": "Lũy thừa nhị phân O(log b) hoặc tách 30 bit O(30 * N).",
+          "complexity": "O(log b) / O(30N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "m <= 10^18 hoặc tháp lũy thừa",
+          "approach": "Nhân __int128 + định lý Euler mở rộng (a^b mod m).",
+          "complexity": "O(sqrt(m) + log b)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "combinatorics_prob",
+          "trigger": "Tính nghịch đảo modulo trong công thức tổ hợp và xác suất.",
+          "code_order": "Cài powMod() làm hàm lõi cho initComb() và phép chia phân số mod P."
+        },
+        {
+          "partner_id": "dp_grid_interval_matrix",
+          "trigger": "Tính truy hồi tuyến tính N <= 10^18 bằng lũy thừa nhị phân ma trận.",
+          "code_order": "Thay phép nhân số bằng struct Matrix::operator* trong cùng khuôn mẫu lũy thừa nhị phân."
+        }
+      ]
+    },
+    "dp_lis_lcs_str": {
+      "constraint_matrix": [
+        {
+          "bound": "LIS N <= 2*10^5",
+          "complexity": "O(N log N)",
+          "note": "Mảng tail[] kết hợp lower_bound (tăng ngặt) hoặc upper_bound (không giảm)."
+        },
+        {
+          "bound": "LCS N, M <= 3000",
+          "complexity": "O(N * M)",
+          "note": "Bảng 2D dp[i][j]; tối ưu xuống 2 hàng nếu chỉ cần độ dài."
+        },
+        {
+          "bound": "LCS trên hoán vị N <= 10^5",
+          "complexity": "O(N log N)",
+          "note": "Ánh xạ vị trí mảng A sang mảng B rồi quy về bài toán LIS."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Hai con trỏ (two_pointers)",
+          "signal": "Dãy con KHÔNG NHẤT THIẾT liên tiếp (subsequence), không thể dùng cửa sổ trượt."
+        },
+        {
+          "vs": "Xâu nâng cao (string_adv)",
+          "signal": "Tối ưu độ dài dãy con chung / biến đổi chèn-xóa-thay thay vì khớp xâu con liên tiếp."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "LIS O(N^2) và LCS O(N*M) cơ bản kèm truy vết.",
+        "hsg_thpt": "LIS O(N log N) + truy vết, đếm số lượng LIS bằng BIT/SegTree, xóa ít ký tự nhất để đối xứng (N - LCS(S, rev(S))).",
+        "dtqg_voi": "Quy LCS hoán vị về LIS, LIS trên cây, hoặc biến thể Edit Distance có trọng số."
+      },
+      "pitfalls": [
+        "Nhầm giữa lower_bound (tăng ngặt a[i] < a[j]) và upper_bound (không giảm a[i] <= a[j]) trong LIS O(N log N).",
+        "In trực tiếp mảng tail[] làm nghiệm LIS (SAI: tail[] chỉ lưu phần tử kết thúc nhỏ nhất, cần mảng pos[] và parent[] để truy vết).",
+        "Tràn bộ nhớ với bảng int dp[5005][5005] (~100 MB) khi đề giới hạn 64 MB."
+      ],
+      "study_protocol": [
+        "Phân biệt rạch ròi 2 khái niệm: đoạn con liên tiếp (subarray/substring) vs dãy con (subsequence).",
+        "Code thành thạo truy vết LIS O(N log N) bằng mảng tailIdx[] và prevIdx[].",
+        "Ghi nhớ công thức đối xứng: số ký tự cần xóa (hoặc thêm) tối thiểu = |S| - LCS(S, reverse(S))."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "đoạn con tăng liên tiếp dài nhất",
+          "why_trap": "Từ \"liên tiếp\" nghĩa là subarray -> chỉ cần 1 vòng for O(N), không cần LIS.",
+          "actual_direction": "Quét tuyến tính O(N) đếm chuỗi tăng liên tiếp."
+        },
+        {
+          "phrase": "xâu con chung LIÊN TIẾP dài nhất",
+          "why_trap": "Substring liên tiếp khác với Subsequence không liên tiếp (LCS).",
+          "actual_direction": "Double Rolling Hash + Binary Search O(N log N) hoặc Suffix Array."
+        }
+      ],
+      "preconditions": [
+        "Dãy con / xâu con không nhất thiết gồm các phần tử đứng liền kề nhau.",
+        "Trong LIS O(N log N), phân biệt chặt tăng ngặt (lower_bound) vs không giảm (upper_bound)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Xóa ít phần tử nhất để dãy còn lại tăng dần",
+          "model": "Đáp án = N - LIS(a)."
+        },
+        {
+          "disguise": "Thêm ít ký tự nhất để biến xâu S thành xâu đối xứng",
+          "model": "Đáp án = |S| - LCS(S, reverse(S))."
+        },
+        {
+          "disguise": "Nối dây giữa 2 hàng cột số không cắt nhau nhiều nhất",
+          "model": "Bài toán LIS kinh điển sau khi sắp xếp theo hàng trên."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 20",
+          "approach": "Sinh mọi tập con kiểm tra tăng dần / con chung.",
+          "complexity": "O(2^N)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 3000",
+          "approach": "DP chuẩn O(N^2) hoặc bảng LCS O(N * M).",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 2*10^5",
+          "approach": "LIS O(N log N) với mảng tail[] + truy vết (hoặc quy LCS hoán vị về LIS).",
+          "complexity": "O(N log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "binary_search_basic",
+          "trigger": "Tối ưu LIS từ O(N^2) xuống O(N log N).",
+          "code_order": "Duy trì mảng tail[] tăng dần và cập nhật vị trí bằng lower_bound/upper_bound."
+        },
+        {
+          "partner_id": "ds_bit_compress",
+          "trigger": "Đếm số lượng LIS hoặc tìm LIS có tổng trọng số lớn nhất.",
+          "code_order": "Nén tọa độ a[i] -> dùng BIT lưu cặp (maxLen, ways) tiền tố."
+        }
+      ]
+    },
+    "backtracking_mitm": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10..12",
+          "complexity": "O(N!)",
+          "note": "Quay lui sinh hoán vị hoặc std::next_permutation."
+        },
+        {
+          "bound": "N <= 20..22",
+          "complexity": "O(2^N)",
+          "note": "Quay lui nhị phân hoặc duyệt bitmask for (int m = 0; m < (1<<N); m++)."
+        },
+        {
+          "bound": "N <= 40",
+          "complexity": "O(2^(N/2) * N)",
+          "note": "Meet in the Middle: chia đôi tập thành 2 nửa <= 20, sort nửa sau rồi chặt nhị phân."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Bitmask DP (dp_bitmask)",
+          "signal": "Cần liệt kê mọi cấu hình, hoặc N <= 40 dùng Meet in the Middle, hoặc nhánh cận cắt được phần lớn không gian tìm kiếm."
+        },
+        {
+          "vs": "DP Balo (dp_knapsack)",
+          "signal": "Khi N <= 40 nhưng W <= 10^15 khiến DP O(N*W) bất khả thi, Meet in the Middle là lời giải duy nhất."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Liệt kê tổ hợp/hoán vị, xếp hậu, tìm đường mê cung nhỏ, vét subtask 1 mọi bài.",
+        "hsg_thpt": "Quay lui nhánh cận (đánh giá cận dưới/trên), Meet in the Middle cho bài chọn tập con N <= 40.",
+        "dtqg_voi": "Vũ khí ăn 20–30% điểm Subtask 1 bắt buộc trong phòng thi và làm brute.cpp cho Stress Test."
+      },
+      "pitfalls": [
+        "Quên khôi phục trạng thái (used[i] = false) sau lời gọi đệ quy trong quay lui.",
+        "Không cắt nhánh sớm (curCost >= bestAns) khiến nhánh cận chạy chậm như vét cạn thuần.",
+        "Quên xử lý tập rỗng hoặc tràn số khi tính tổng tập con trong Meet in the Middle."
+      ],
+      "study_protocol": [
+        "Luyện viết brute.cpp O(2^N) hoặc O(N!) trong dưới 5 phút cho mọi bài thi để vừa ăn Subtask 1 vừa có oracle stress-test.",
+        "Thuộc lòng khuôn mẫu Meet in the Middle: sinh nửa trái A, sinh nửa phải B, sort(B), duyệt x in A rồi upper_bound(S - x).",
+        "Luôn kiểm tra cận dưới (lower bound) chặt khi dùng nhánh cận."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "tìm 1 cách phân hoạch với N <= 10^5",
+          "why_trap": "N lớn làm quay lui O(2^N) treo ngay từ test nhỏ.",
+          "actual_direction": "Chuyển sang Tham lam, DP hoặc Constructive."
+        }
+      ],
+      "preconditions": [
+        "Không gian tìm kiếm nhỏ (N <= 22 cho 2^N, N <= 10 cho N!, N <= 40 cho Meet in the Middle).",
+        "Mọi thay đổi trạng thái trước lời gọi đệ quy đều được hoàn tác nguyên vẹn sau khi quay về."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Chia N <= 40 túi vàng sao cho tổng gần S nhất nhưng không vượt S",
+          "model": "Meet in the Middle: sinh 2 nửa <= 20, sort nửa phải, chặt nhị phân."
+        },
+        {
+          "disguise": "Đặt thiết bị / bật công tắc trên hệ thống nhỏ <= 20 nút thỏa ràng buộc",
+          "model": "Duyệt bitmask O(2^N) hoặc quay lui cắt nhánh sớm."
+        },
+        {
+          "disguise": "Xếp thứ tự ghé thăm <= 10 địa điểm với chi phí nhỏ nhất",
+          "model": "Quay lui nhánh cận với cận dưới curCost + (n - cnt) * minEdge."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 12",
+          "approach": "Quay lui / next_permutation thuần.",
+          "complexity": "O(N!)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 22",
+          "approach": "Duyệt bitmask O(2^N) không đệ quy hoặc nhánh cận chặt.",
+          "complexity": "O(2^N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 40",
+          "approach": "Meet in the Middle kết hợp sort + upper_bound / 2 con trỏ.",
+          "complexity": "O(2^(N/2) * N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "binary_search_basic",
+          "trigger": "Ghép 2 nửa sinh ra trong Meet in the Middle.",
+          "code_order": "Sinh nửa trái A, nửa phải B -> sort(B) -> duyệt x in A gọi upper_bound(S - x)."
+        },
+        {
+          "partner_id": "dp_bitmask",
+          "trigger": "Nâng cấp từ quay lui O(N!) lên DP O(2^N * N) khi N = 16..20.",
+          "code_order": "Giữ nguyên trạng thái (mask, last) của quay lui rồi thêm bảng nhớ dp[mask][last]."
+        }
+      ]
+    },
+    "dp_grid_interval_matrix": {
+      "constraint_matrix": [
+        {
+          "bound": "Lưới N, M <= 2000",
+          "complexity": "O(N * M)",
+          "note": "dp[i][j] = opt(dp[i-1][j], dp[i][j-1]) + a[i][j]; tối ưu 2 hàng nếu cần tiết kiệm RAM."
+        },
+        {
+          "bound": "Interval DP N <= 500",
+          "complexity": "O(N^3)",
+          "note": "Duyệt độ dài len tăng dần từ 2..N, rồi l, r = l + len - 1, và điểm chia k in [l, r-1]."
+        },
+        {
+          "bound": "Truy hồi tuyến tính N <= 10^18, K <= 100",
+          "complexity": "O(K^3 log N)",
+          "note": "Nhân ma trận (Matrix Exponentiation) kích thước K x K."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "BFS/Dijkstra lưới (graph_traversal)",
+          "signal": "Chỉ được đi theo chiều tăng dần tọa độ (phải/xuống) nên đồ thị trạng thái là DAG, không có chu trình."
+        },
+        {
+          "vs": "DP 1D (dp_basic)",
+          "signal": "Cần ghép 2 đoạn liền kề [l, k] và [k+1, r] nên trạng thái bắt buộc phải có 2 đầu mút (l, r)."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Đếm đường đi hoặc tổng lớn nhất từ (1,1) đến (N,M) trên bảng số.",
+        "hsg_thpt": "QHĐ trên đoạn (ghép đá, cắt thanh, nhân chuỗi ma trận), QHĐ lưới có chướng ngại vật.",
+        "dtqg_voi": "Nhân ma trận cho truy hồi N <= 10^18, QHĐ trên đoạn kết hợp Knuth Optimization giảm xuống O(N^2)."
+      },
+      "pitfalls": [
+        "Duyệt l tăng dần từ 1..N trong Interval DP thay vì duyệt độ dài len tăng dần khiến dp[k+1][r] chưa được tính.",
+        "Quên kiểm tra ô (1, 1) hoặc (N, M) chính là ô chướng ngại vật trong QHĐ lưới.",
+        "Nhân ma trận mà quên khởi tạo ma trận đơn vị I (đường chéo chính bằng 1) cho kết quả lũy thừa."
+      ],
+      "study_protocol": [
+        "Luôn viết vòng lặp Interval DP theo thứ tự: len (2..N) -> l (1..N-len+1) -> r = l+len-1 -> k (l..r-1).",
+        "Viết sẵn struct Matrix gọn nhẹ với toán tử operator* dùng long long + modulo.",
+        "Kiểm tra biên lưới 1x1, 1xM, Nx1 trong bài QHĐ lưới."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "trên bảng N x M được đi 4 hướng lên/xuống/trái/phải",
+          "why_trap": "Có thể đi ngược tạo chu trình nên bảng DP lưới 2D không tính được theo thứ tự hàng-cột.",
+          "actual_direction": "Dùng BFS lưới hoặc Dijkstra lưới."
+        }
+      ],
+      "preconditions": [
+        "Grid DP: hướng đi phải tạo thành DAG (chỉ phải/xuống).",
+        "Interval DP: bài toán trên đoạn [l, r] tách được thành 2 đoạn con [l, k] và [k+1, r] độc lập."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Gộp 2 đống sỏi kề nhau thành 1 đống với chi phí bằng tổng 2 đống",
+          "model": "Interval DP dp[l][r] = min(dp[l][k] + dp[k+1][r]) + sum(l, r)."
+        },
+        {
+          "disguise": "Đếm số cách đi từ tầng 1 đến tầng N <= 10^18 với bước nhảy cố định",
+          "model": "Nhân ma trận chuyển trạng thái O(K^3 log N)."
+        },
+        {
+          "disguise": "Robot nhặt xu từ góc trên-trái (1,1) xuống góc dưới-phải (N,M)",
+          "model": "Grid DP 2D dp[i][j] = max(dp[i-1][j], dp[i][j-1]) + a[i][j]."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 15",
+          "approach": "Đệ quy thử mọi cách chia/đi.",
+          "complexity": "O(2^N)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 500 (Interval) / 2000 (Grid)",
+          "approach": "Bảng DP 2D chuẩn (duyệt len tăng dần cho Interval).",
+          "complexity": "O(N^3) / O(N*M)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 10^18 (truy hồi)",
+          "approach": "Lũy thừa nhị phân ma trận D x D.",
+          "complexity": "O(D^3 log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "prefix_diff",
+          "trigger": "Tính nhanh chi phí gộp đoạn sum(l, r) trong Interval DP.",
+          "code_order": "Xây mảng cộng dồn pref[] trước khi chạy 3 vòng lặp Interval DP."
+        },
+        {
+          "partner_id": "nt_mod_pow",
+          "trigger": "Lũy thừa ma trận theo modulo 10^9+7.",
+          "code_order": "Cài struct Matrix với phép nhân modulo rồi gọi hàm powMatrix(base, N)."
+        }
+      ]
+    },
+    "adhoc_constructive_game": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^6",
+          "complexity": "O(N) hoặc O(1)",
+          "note": "Tìm bất biến, tính chẵn lẻ, tổng XOR Nim hoặc xây dựng nghiệm trực tiếp."
+        },
+        {
+          "bound": "Trò chơi trạng thái nhỏ <= 10^5",
+          "complexity": "O(trạng thái * nước đi)",
+          "note": "Tính hàm Grundy (Sprague-Grundy) bằng DP rồi quan sát quy luật."
+        },
+        {
+          "bound": "Đa test T <= 10^4",
+          "complexity": "O(T * N)",
+          "note": "Không dùng memset toàn bộ mảng MAXN cho từng test; chỉ reset 1..n."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Tham lam (greedy_sort_interval)",
+          "signal": "Không tối ưu hóa một hàm mục tiêu mà yêu cầu tìm BẤT KỲ cấu hình nào thỏa điều kiện, hoặc xác định người thắng cuộc."
+        },
+        {
+          "vs": "Quay lui (backtracking_mitm)",
+          "signal": "N lớn tới 10^5 nên không thể duyệt thử; phải tìm công thức xây dựng tường minh."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Trò chơi bốc sỏi tính chẵn lẻ / chia dư K+1, xây dựng dãy thỏa điều kiện chẵn lẻ.",
+        "hsg_thpt": "Bài Constructive trên hoán vị/bảng số, trò chơi Nim cơ bản (XOR != 0).",
+        "dtqg_voi": "Tìm bất biến ẩn, định lý Sprague-Grundy tổng hợp nhiều trò chơi, xây dựng đồ thị/cây thỏa bậc."
+      },
+      "pitfalls": [
+        "Đoán quy luật từ N = 1, 2, 3 mà không viết brute kiểm tra đến N = 12 dẫn đến quy luật sai ở trường hợp đặc biệt.",
+        "In ra nghiệm có phần tử trùng lặp hoặc vượt miền giá trị cho phép trong bài Constructive.",
+        "Quên kiểm tra trường hợp vô nghiệm (-1 / NO) trước khi in cấu hình."
+      ],
+      "study_protocol": [
+        "Với mọi bài Game Theory / Constructive, viết ngay chương trình vét cạn nhỏ in kết quả N = 1..10 để soi quy luật.",
+        "Với bài Constructive, luôn viết kèm một checker.cpp kiểm tra tính hợp lệ của nghiệm tự xây dựng.",
+        "Nắm vững định lý Nim và quy tắc mex() của Sprague-Grundy."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "hai người chơi lấy điểm lớn nhất có thể trên mảng N <= 500",
+          "why_trap": "Trò chơi có điểm số thay vì chỉ thắng/thua thường là Minimax Interval DP.",
+          "actual_direction": "Dùng Interval DP dp[l][r] = max(a[l] - dp[l+1][r], a[r] - dp[l][r-1])."
+        }
+      ],
+      "preconditions": [
+        "Với Game Theory (Impartial Game): trạng thái thắng (N) chuyển được sang ít nhất 1 trạng thái thua (P).",
+        "Với Constructive: nghiệm tự xây dựng phải thỏa 100% ràng buộc (viết checker.cpp để xác minh)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Hai bạn An và Bình lần lượt bốc sỏi từ nhiều đống, ai hết nước đi thì thua",
+          "model": "Định lý Nim: An thắng khi a_1 ^ a_2 ^ ... ^ a_n != 0."
+        },
+        {
+          "disguise": "Xây dựng hoán vị độ dài N có đúng K vị trí cố định / K nghịch thế",
+          "model": "Constructive: ghép khối đảo ngược hoặc giữ đầu + xoay vòng đuôi."
+        },
+        {
+          "disguise": "Biến đổi bảng 0/1 theo hàng/cột xem có đưa về toàn 0 được không",
+          "model": "Tìm bất biến chẵn lẻ (parity invariant) của tổng hàng/cột."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 10",
+          "approach": "Vét cạn tìm nghiệm hoặc tính bảng Grundy soi quy luật.",
+          "complexity": "O(N!)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 2000",
+          "approach": "Tính DP trạng thái thắng/thua hoặc xây dựng từng bước O(N^2).",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 10^6",
+          "approach": "Công thức bất biến / XOR Nim / xây dựng tuyến tính O(N).",
+          "complexity": "O(N) / O(1)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "implementation",
+          "trigger": "In cấu hình Constructive có nhiều điều kiện biên N = 1, 2, 3.",
+          "code_order": "Xử lý riêng biên nhỏ -> sinh cấu hình theo công thức -> tự kiểm tra lại nghiệm."
+        },
+        {
+          "partner_id": "nt_mod_pow",
+          "trigger": "Phân tích tổng XOR trong trò chơi Nim / biến đổi bit.",
+          "code_order": "Tính XOR toàn mảng rồi xét bit cao nhất khác 0."
+        }
+      ]
+    },
+    "ds_mono_stack_deque": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^6",
+          "complexity": "O(N)",
+          "note": "Mỗi phần tử chỉ push và pop tối đa 1 lần trong suốt thuật toán."
+        },
+        {
+          "bound": "Lưới N x M <= 10^6 (Histogram 2D)",
+          "complexity": "O(N * M)",
+          "note": "Duyệt từng hàng cập nhật chiều cao h[j] rồi chạy Monotonic Stack O(M)."
+        },
+        {
+          "bound": "Cửa sổ độ dài K",
+          "complexity": "O(N)",
+          "note": "Monotonic Deque loại phần tử hết hạn (dq.front() <= i - K) và phần tử kém hơn ở cuối."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Segment Tree / Sparse Table (ds_segtree_sparse)",
+          "signal": "Truy vấn có độ dài cửa sổ cố định K trượt đều hoặc tìm phần tử lớn/nhỏ hơn gần nhất bên trái/phải; Deque/Stack chạy O(N) nhanh hơn O(N log N)."
+        },
+        {
+          "vs": "Hai con trỏ (two_pointers)",
+          "signal": "Cần biết chính xác min/max hiện tại bên trong cửa sổ trượt hoặc biên trái/phải của từng phần tử."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Kiểm tra dãy ngoặc đúng, tìm phần tử gần nhất bên trái lớn hơn.",
+        "hsg_thpt": "Hình chữ nhật lớn nhất trong biểu đồ cột (Histogram) và ma trận nhị phân 0/1, min/max cửa sổ trượt độ dài K.",
+        "dtqg_voi": "Tính tổng (max - min) của mọi đoạn con O(N), tối ưu chuyển trạng thái QHĐ bằng Monotonic Deque."
+      },
+      "pitfalls": [
+        "Xử lý sai các phần tử BẰNG NHAU khi tính biên trái/phải (cần 1 bên dùng < và 1 bên dùng <= để không đếm trùng đoạn con).",
+        "Quên đẩy giá trị lính canh (sentinel) hoặc xử lý các phần tử còn sót lại trong stack sau khi kết thúc vòng lặp.",
+        "Loại phần tử quá hạn trong Deque bằng điều kiện < i - K thay vì <= i - K."
+      ],
+      "study_protocol": [
+        "Thuộc lòng 2 mẫu kinh điển: L[i]/R[i] (phần tử nhỏ hơn gần nhất) và Sliding Window Min/Max bằng deque lưu chỉ số.",
+        "Ghi nhớ quy tắc chống đếm trùng: biên trái dùng strictly (<), biên phải dùng non-strictly (<=).",
+        "Áp dụng bài tổng min/max mọi đoạn con để kiểm chứng ngay trên mảng có nhiều số trùng nhau."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "hỏi min/max trên Q đoạn [L_i, R_i] độ dài bất kỳ",
+          "why_trap": "Cửa sổ không trượt đơn điệu cố định nên Deque không dùng được.",
+          "actual_direction": "Dùng Sparse Table O(1) hoặc Segment Tree."
+        }
+      ],
+      "preconditions": [
+        "Mỗi phần tử chỉ bị loại vĩnh viễn khi có phần tử mới hơn VÀ tốt hơn nó xuất hiện.",
+        "Quy tắc chống đếm trùng: một bên so sánh ngặt (<), bên còn lại không ngặt (<=)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Tòa nhà / cột phát sóng cao hơn che khuất tầm nhìn các cột thấp phía sau",
+          "model": "Monotonic Stack tìm phần tử lớn hơn gần nhất bên trái/phải."
+        },
+        {
+          "disguise": "Tìm khu đất hình chữ nhật trống lớn nhất trong bản đồ có cây/vật cản",
+          "model": "Histogram 2D: cập nhật chiều cao h[j] theo hàng rồi chạy Monotonic Stack O(M)."
+        },
+        {
+          "disguise": "Theo dõi nhiệt độ cao nhất trong mỗi khung K giờ liên tiếp",
+          "model": "Monotonic Deque trượt cửa sổ độ dài K trong O(N)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 2000",
+          "approach": "Duyệt mọi đoạn con cập nhật min/max trực tiếp.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5",
+          "approach": "Sparse Table / Segment Tree cho cửa sổ K.",
+          "complexity": "O(N log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 10^6",
+          "approach": "Monotonic Stack / Monotonic Deque O(N) thuần.",
+          "complexity": "O(N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "dp_basic",
+          "trigger": "Tối ưu chuyển trạng thái DP trên cửa sổ [i - K, i - 1].",
+          "code_order": "Chèn dp[i] vào Monotonic Deque ngay sau khi tính xong."
+        },
+        {
+          "partner_id": "implementation",
+          "trigger": "Xử lý biểu đồ cột 2D trên lưới ký tự 0/1.",
+          "code_order": "Tách hàm solveHistogram(h) chạy cho từng hàng của lưới."
+        }
+      ]
+    },
+    "ds_heap_set": {
+      "constraint_matrix": [
+        {
+          "bound": "N, Q <= 2*10^5",
+          "complexity": "O((N + Q) log N)",
+          "note": "priority_queue (Heap) nhanh hơn std::set/multiset khoảng 2–3 lần hằng số."
+        },
+        {
+          "bound": "Cần xóa phần tử bất kỳ trong Heap",
+          "complexity": "O(Q log N)",
+          "note": "Xóa lười (Lazy Deletion): dùng 2 heap (main & removed) hoặc lưu mảng trạng thái."
+        },
+        {
+          "bound": "Tìm phần tử gần nhất động",
+          "complexity": "O(Q log N)",
+          "note": "Dùng std::set / std::multiset với s.lower_bound(x) (KHÔNG dùng std::lower_bound(s.begin(), ...))."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Segment Tree (ds_segtree_sparse)",
+          "signal": "Chỉ thao tác trên tập hợp động (thêm, xóa, lấy min/max/kế cận) mà không hỏi theo đoạn chỉ số [L, R]."
+        },
+        {
+          "vs": "Sắp xếp tĩnh (greedy_sort_interval)",
+          "signal": "Giá trị mới liên tục được sinh ra và chèn lại vào tập hợp trong quá trình xử lý (như nối dây, tìm trung vị động)."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Bài toán nối dây (Min-Heap), duy trì K phần tử lớn nhất.",
+        "hsg_thpt": "Tìm trung vị động bằng 2 Heap (Max-Heap nửa nhỏ + Min-Heap nửa lớn), xóa lười.",
+        "dtqg_voi": "Slope Trick (2 Heap duy trì hàm lồi từng khúc), Small-to-Large với std::set."
+      },
+      "pitfalls": [
+        "Gọi multiset.erase(x) xóa TẤT CẢ bản sao của x thay vì chỉ 1 phần tử; phải viết multiset.erase(multiset.find(x)).",
+        "Gọi std::lower_bound(s.begin(), s.end(), x) trên std::set chạy O(N) gây TLE; bắt buộc gọi s.lower_bound(x).",
+        "Quên kiểm tra !pq.empty() trước khi gọi pq.top() hoặc pq.pop() gây RTE."
+      ],
+      "study_protocol": [
+        "Ghi nhớ cú pháp Min-Heap: priority_queue<ll, vector<ll>, greater<ll>> pq.",
+        "Thực hành cài đặt 2-Heap duy trì trung vị động và kiểm tra trường hợp tập có 1 hoặc 2 phần tử.",
+        "Luôn dùng it = ms.find(x); if (it != ms.end()) ms.erase(it) khi làm việc với multiset."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "chỉ cần sắp xếp mảng 1 lần rồi duyệt từ đầu đến cuối",
+          "why_trap": "Dùng std::set thay std::sort tốn RAM gấp 4 lần và chậm hơn nhiều.",
+          "actual_direction": "Dùng vector + std::sort O(N log N)."
+        }
+      ],
+      "preconditions": [
+        "Tập phần tử biến động liên tục (thêm/xóa xen kẽ lấy cực trị hoặc kế cận).",
+        "Không gọi std::lower_bound(s.begin(), s.end(), x) trên std::set (bắt buộc s.lower_bound(x))."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Nối N đoạn dây với chi phí bằng tổng độ dài 2 đoạn vừa nối",
+          "model": "Min-Heap rút 2 phần tử nhỏ nhất, cộng lại rồi đẩy vào lại."
+        },
+        {
+          "disguise": "Phân phát vé xem phim giá lớn nhất nhưng không vượt quá ngân sách khách",
+          "model": "std::multiset với prev(ms.upper_bound(budget)) và ms.erase(it)."
+        },
+        {
+          "disguise": "Tính trung vị dòng dữ liệu sau mỗi lần thêm 1 số mới",
+          "model": "2 Heap (Max-Heap nửa nhỏ, Min-Heap nửa lớn) cân bằng kích thước lệch <= 1."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 2000",
+          "approach": "Mỗi bước quét lại toàn mảng tìm min/max.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5",
+          "approach": "std::multiset xử lý thêm/xóa/tìm kiếm linh hoạt.",
+          "complexity": "O(N log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 5*10^5",
+          "approach": "priority_queue (+ Lazy Deletion nếu cần xóa giữa) để tối ưu hằng số.",
+          "complexity": "O(N log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "greedy_sort_interval",
+          "trigger": "Tham lam hoàn tác (Regret Greedy) theo hạn chót.",
+          "code_order": "Sort theo deadline -> đẩy vào Max-Heap -> loại phần tử lớn nhất khi quá hạn."
+        },
+        {
+          "partner_id": "graph_shortest_path",
+          "trigger": "Trích xuất đỉnh có khoảng cách nhỏ nhất trong Dijkstra.",
+          "code_order": "Dùng Min-Heap priority_queue<pair<ll, int>>."
+        }
+      ]
+    },
+    "binary_search_basic": {
+      "constraint_matrix": [
+        {
+          "bound": "N, Q <= 2*10^5",
+          "complexity": "O((N + Q) log N)",
+          "note": "Sort mảng 1 lần O(N log N), mỗi truy vấn dùng std::lower_bound / upper_bound O(log N)."
+        },
+        {
+          "bound": "Đếm số phần tử trong [L, R]",
+          "complexity": "O(log N) / truy vấn",
+          "note": "upper_bound(a, R) - lower_bound(a, L)."
+        },
+        {
+          "bound": "Tìm theo vị trí trên mảng kết hợp",
+          "complexity": "O(log N)",
+          "note": "Chặt nhị phân trên mảng cộng dồn dương (prefix sum tăng ngặt)."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Chặt nhị phân đáp án (binary_search_answer)",
+          "signal": "Tìm trực tiếp phần tử hoặc số lượng phần tử trong mảng đã sắp xếp, không cần xây hàm check(X) cho đáp án."
+        },
+        {
+          "vs": "Hai con trỏ (two_pointers)",
+          "signal": "Các truy vấn Q đến theo thứ tự bất kỳ (không đơn điệu), nên mỗi truy vấn cần O(log N) độc lập."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Tìm phần tử >= X nhỏ nhất, đếm số phần tử trong khoảng [L, R] với Q truy vấn.",
+        "hsg_thpt": "Kết hợp mảng cộng dồn + lower_bound tìm đoạn ngắn nhất có tổng >= S; tìm kiếm theo từng nhóm vị trí (vector<int> pos[val]).",
+        "dtqg_voi": "Tăng tốc bước chuyển trạng thái DP hoặc truy vấn vị trí kế tiếp trong bài toán dãy số."
+      },
+      "pitfalls": [
+        "Quên sắp xếp mảng trước khi gọi lower_bound / upper_bound.",
+        "Nhầm giữa lower_bound (phần tử đầu tiên >= X) và upper_bound (phần tử đầu tiên > X).",
+        "Truy cập *it khi it == v.end() gây Segmentation Fault (RTE)."
+      ],
+      "study_protocol": [
+        "Thuộc lòng 4 công thức: >= X (lower_bound), > X (upper_bound), <= X (upper_bound - 1), < X (lower_bound - 1).",
+        "Luôn kiểm tra biên it == v.begin() và it == v.end() trước khi giải tham chiếu.",
+        "Luyện kỹ thuật lưu vector<int> pos[val] để đếm số lần xuất hiện của val trong đoạn [L, R] bằng 2 lần lower/upper_bound."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "mảng chưa sắp xếp và có cập nhật xen kẽ truy vấn",
+          "why_trap": "Không giữ được thứ tự tăng dần tĩnh cho lower_bound trên mảng.",
+          "actual_direction": "Dùng std::set/multiset hoặc BIT/Segment Tree."
+        }
+      ],
+      "preconditions": [
+        "Mảng/vector tra cứu phải được sắp xếp không giảm trước khi gọi lower_bound / upper_bound.",
+        "Luôn kiểm tra iterator != end() và != begin() trước khi giải tham chiếu."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Đếm số học sinh có điểm nằm trong khoảng [L, R] cho Q lớp",
+          "model": "Sort mảng điểm + upper_bound(R) - lower_bound(L)."
+        },
+        {
+          "disguise": "Hỏi số lần xuất hiện của mã X trong đoạn chỉ số [l, r]",
+          "model": "Lưu vector<int> pos[X] tăng dần -> upper_bound(r) - lower_bound(l)."
+        },
+        {
+          "disguise": "Tìm vị trí gần nhất bên phải có tổng tích lũy đạt ngưỡng S",
+          "model": "lower_bound trên mảng cộng dồn dương pref[]."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N, Q <= 2000",
+          "approach": "Duyệt tuyến tính từng phần tử cho mỗi truy vấn.",
+          "complexity": "O(N * Q)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N, Q <= 10^5",
+          "approach": "Sort 1 lần + lower_bound/upper_bound.",
+          "complexity": "O((N + Q) log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N, Q <= 5*10^5",
+          "approach": "Sort + binary search kết hợp mảng vị trí pos[val] / nén tọa độ.",
+          "complexity": "O((N + Q) log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "prefix_diff",
+          "trigger": "Chặt nhị phân vị trí đạt tổng >= S trên dãy không âm.",
+          "code_order": "Xây pref[] O(N) -> gọi lower_bound cho từng điểm xuất phát."
+        },
+        {
+          "partner_id": "dp_lis_lcs_str",
+          "trigger": "Tìm vị trí thay thế nhỏ nhất trong mảng tail[] của LIS.",
+          "code_order": "Duyệt mảng gốc -> gọi lower_bound/upper_bound trên tail[]."
+        }
+      ]
+    },
+    "string_adv": {
+      "constraint_matrix": [
+        {
+          "bound": "|S| <= 10^6",
+          "complexity": "O(|S|)",
+          "note": "KMP (mảng pi[]), Z-Function (mảng z[]), hoặc Manacher (palindrome) chạy tuyến tính tuyệt đối."
+        },
+        {
+          "bound": "So sánh đoạn con O(1)",
+          "complexity": "O(|S| + Q)",
+          "note": "Double Rolling Hash (2 modulo độc lập) để chống đụng độ sinh nhật (Birthday Paradox)."
+        },
+        {
+          "bound": "Thứ tự từ điển mọi hậu tố",
+          "complexity": "O(|S| log |S|)",
+          "note": "Suffix Array + mảng LCP (Kasai) cho bài xâu con phân biệt / lặp lại."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Xâu cơ bản (counting_basic_str)",
+          "signal": "Liên quan đến khớp mẫu P trong S, chu kỳ xâu, so sánh 2 xâu con liên tiếp hoặc xâu con đối xứng dài nhất với |S| >= 10^5."
+        },
+        {
+          "vs": "Trie (ds_trie_sqrt)",
+          "signal": "Thao tác trên 1–2 xâu dài thay vì tập hợp nhiều xâu hỏi tiền tố chung."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Hiếm yêu cầu KMP/Hash; chủ yếu kiểm tra đối xứng cơ bản hoặc tìm xâu con độ dài nhỏ.",
+        "hsg_thpt": "Rolling Hash so sánh xâu con + chặt nhị phân độ dài LCP / Palindrome, KMP tìm chu kỳ và số lần khớp.",
+        "dtqg_voi": "Double Hash kết hợp chặt nhị phân, KMP Automaton kết hợp DP, Manacher và Suffix Array + LCP."
+      },
+      "pitfalls": [
+        "Dùng Rolling Hash 1 modulo 10^9+7 với base cố định (31/311) dễ bị đụng độ trên bộ test mạnh ĐTQG/VOI; luôn dùng 2 modulo.",
+        "Tính hash đoạn [l, r] quên cộng MOD trước khi chia dư dẫn đến giá trị âm.",
+        "Nhầm công thức chu kỳ xâu trong KMP: độ dài chu kỳ nhỏ nhất là p = n - pi[n-1] (n chia hết cho p nếu yêu cầu lặp nguyên lần)."
+      ],
+      "study_protocol": [
+        "Code thuộc lòng 3 bộ khung: KMP pi[], Z-function z[], và Double Rolling Hash getHash(l, r).",
+        "Luyện kỹ thuật tìm độ dài đối xứng lớn nhất tại tâm i bằng Hash + Chặt nhị phân O(N log N).",
+        "Kiểm tra xâu toàn 1 ký tự 'aaaaa' và xâu tuần hoàn 'ababab' cho mọi bài KMP/Z."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "kiểm tra toàn bộ xâu S có đối xứng không",
+          "why_trap": "Chỉ cần 2 con trỏ l=0, r=n-1 trong 5 dòng, không cần Manacher hay Hash.",
+          "actual_direction": "Vòng lặp so sánh s[i] == s[n-1-i] O(N)."
+        }
+      ],
+      "preconditions": [
+        "Dùng Double Rolling Hash (2 modulo nguyên tố) để triệt tiêu nguy cơ đụng độ sinh nhật.",
+        "KMP/Z/Manacher hoạt động tuyến tính tuyệt đối O(|S|) không phụ thuộc xác suất."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Tìm mẫu tín hiệu lặp lại ngắn nhất tạo thành toàn bộ băng truyền S",
+          "model": "Chu kỳ KMP: p = n - pi[n - 1] (kiểm tra n % p == 0 nếu lặp nguyên lần)."
+        },
+        {
+          "disguise": "Đếm số đoạn con đối xứng / tìm đoạn mã đối xứng dài nhất",
+          "model": "Manacher O(|S|) hoặc Double Hash xuôi-ngược + Binary Search O(N log N)."
+        },
+        {
+          "disguise": "So sánh nhanh hai đoạn văn bản [l1..r1] và [l2..r2] trong Q truy vấn",
+          "model": "Double Rolling Hash getHash(l, r) trong O(1)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "|S| <= 1000",
+          "approach": "Duyệt mọi tâm đối xứng hoặc substr() so khớp trực tiếp.",
+          "complexity": "O(|S|^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "|S| <= 2*10^5",
+          "approach": "Double Rolling Hash + Binary Search.",
+          "complexity": "O(|S| log |S|)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "|S| <= 10^6",
+          "approach": "KMP / Z-Function / Manacher / Suffix Array + Kasai LCP.",
+          "complexity": "O(|S|) / O(|S| log |S|)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "binary_search_basic",
+          "trigger": "Tìm độ dài LCP hoặc bán kính đối xứng lớn nhất.",
+          "code_order": "Tiền xử lý DoubleHash -> chặt nhị phân độ dài với mỗi check O(1)."
+        },
+        {
+          "partner_id": "ds_trie_sqrt",
+          "trigger": "Quản lý đồng thời nhiều xâu và truy vấn hậu tố/tiền tố.",
+          "code_order": "Đảo ngược xâu đưa vào Trie tĩnh hoặc kết hợp Hash."
+        }
+      ]
+    },
+    "dp_tree": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 2*10^5",
+          "complexity": "O(N)",
+          "note": "DFS post-order tính dp[u] từ các con v; thêm 1 lượt DFS pre-order nếu cần Rerooting."
+        },
+        {
+          "bound": "Tree Knapsack (N, K <= 3000)",
+          "complexity": "O(N * K)",
+          "note": "Chặn vòng lặp theo min(sz[u], K) và min(sz[v], K) để đạt O(N * K) thay vì O(N * K^2)."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "LCA & Euler Tour (tree_lca_tour)",
+          "signal": "Tính giá trị tối ưu/đếm toàn cục trên cây (hoặc cho mọi đỉnh làm gốc) bằng chuyển trạng thái từ cây con lên cha."
+        },
+        {
+          "vs": "DP Bitmask (dp_bitmask)",
+          "signal": "Cấu trúc là cây nên không cần bitmask tập đỉnh đã thăm; mỗi cây con độc lập hoàn toàn qua đỉnh cha."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Tính kích thước cây con, độ sâu lớn nhất trong cây con.",
+        "hsg_thpt": "Tập độc lập lớn nhất trên cây (dp[u][0/1]), tô màu cây, đường kính cây bằng DP.",
+        "dtqg_voi": "Rerooting DP (tính đáp án cho mọi đỉnh làm gốc trong O(N)), Knapsack trên cây O(N * K)."
+      },
+      "pitfalls": [
+        "Quên kiểm tra if (v == parent) continue khi duyệt danh sách kề cây vô hướng gây lặp vô hạn.",
+        "Cập nhật trực tiếp dp[u] ngay trong vòng lặp gộp con v mà không dùng mảng tạm tmp[] trong Tree Knapsack.",
+        "Quên khử/tách đóng góp của nhánh con v khi chuyển gốc từ u sang v trong Rerooting DP (dùng prefix/suffix của danh sách con nếu phép gộp không có nghịch đảo)."
+      ],
+      "study_protocol": [
+        "Luyện bài tập độc lập trên cây dp[u][0/1] rồi mở rộng sang 3 trạng thái (phủ đỉnh / camera trên cây).",
+        "Nắm vững kỹ thuật prefix/suffix con trong Rerooting DP để dùng được cả với phép max/min và modulo không khả nghịch.",
+        "Stress-test Rerooting O(N) bằng cách chạy DFS từ từng đỉnh làm gốc O(N^2) trên cây N <= 50."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "có Q truy vấn cập nhật trọng số đỉnh trên cây",
+          "why_trap": "Tree DP tĩnh tính 1 lần không xử lý được cập nhật online.",
+          "actual_direction": "Dùng Euler Tour + Segment Tree hoặc HLD."
+        }
+      ],
+      "preconditions": [
+        "Đồ thị là cây (N đỉnh, N - 1 cạnh) nên mỗi cây con chỉ giao tiếp với phần còn lại qua đúng 1 đỉnh cha.",
+        "Với Tree Knapsack, phải chặn vòng lặp theo kích thước thực tế sz[u] và sz[v] để đạt O(N * K)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Tổ chức tiệc công ty: mời sếp trực tiếp thì không mời nhân viên dưới quyền",
+          "model": "Tập độc lập lớn nhất trên cây: dp[u][0/1]."
+        },
+        {
+          "disguise": "Chọn trụ sở tại từng thành phố để tổng khoảng cách đi lại tới mọi nơi nhỏ nhất",
+          "model": "Rerooting DP tính ans[u] cho mọi u = 1..N trong O(N)."
+        },
+        {
+          "disguise": "Cắt ít cạnh nhất hoặc chọn đúng K nút liên thông có tổng giá trị lớn nhất",
+          "model": "Tree Knapsack O(N * K)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 20",
+          "approach": "Duyệt tập đỉnh O(2^N) kiểm tra hợp lệ.",
+          "complexity": "O(2^N)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 2000",
+          "approach": "Chạy DFS đặt từng đỉnh làm gốc (thay cho Rerooting).",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 2*10^5",
+          "approach": "Tree DP post-order + Rerooting pre-order (prefix/suffix con).",
+          "complexity": "O(N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "tree_lca_tour",
+          "trigger": "Cần thông tin độ sâu/kích thước cây con kết hợp truy vấn đường đi.",
+          "code_order": "Tính sz[], depth[] và dp[] cùng lúc trong lượt DFS đầu."
+        },
+        {
+          "partner_id": "dp_knapsack",
+          "trigger": "Phân bổ ngân sách/số lượng K trên các nhánh cây con.",
+          "code_order": "Dùng mảng tạm tmp[] gộp dp[u] với dp[v] trong giới hạn min(sz, K)."
+        }
+      ]
+    },
+    "ds_dsu": {
+      "constraint_matrix": [
+        {
+          "bound": "N, Q <= 5*10^5",
+          "complexity": "O((N + Q) * alpha(N))",
+          "note": "Nén đường đi (Path Compression) + gộp theo kích thước/hạng (Union by Size)."
+        },
+        {
+          "bound": "Truy vấn xóa cạnh",
+          "complexity": "O((N + Q) * alpha(N))",
+          "note": "Đọc toàn bộ truy vấn rồi đảo ngược thời gian biến 'xóa cạnh' thành 'thêm cạnh'."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "DFS/BFS liên thông (graph_traversal)",
+          "signal": "Các cạnh được thêm dần (hoặc xóa dần xử lý ngược) và cần kiểm tra liên thông / kích thước nhóm tức thời."
+        },
+        {
+          "vs": "MST Kruskal (graph_mst)",
+          "signal": "Không chỉ xây 1 cây khung nhỏ nhất mà quản lý các tập rời nhau, tô màu đoạn hoặc quan hệ tương đương."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Đếm số thành phần liên thông khi thêm cạnh dần.",
+        "hsg_thpt": "Đảo ngược truy vấn xóa cạnh/đỉnh, DSU quản lý kích thước nhóm lớn nhất, tô màu đoạn chưa tô.",
+        "dtqg_voi": "DSU có trọng số (Weighted DSU kiểm tra mâu thuẫn), DSU Rollback kết hợp Segment Tree theo thời gian."
+      },
+      "pitfalls": [
+        "Không kiểm tra if (u == v) return false trong unite(u, v) khiến sz[u] bị cộng gấp đôi chính nó.",
+        "Quên khởi tạo parent[i] = i và sz[i] = 1 cho mọi i từ 1..N.",
+        "Dùng Path Compression khi bài toán yêu cầu DSU Rollback (Rollback chỉ được dùng Union by Size)."
+      ],
+      "study_protocol": [
+        "Gói DSU thành struct DSU gọn 15 dòng với find(u), unite(u, v), size(u).",
+        "Luyện tư duy đảo ngược thời gian (Offline Reverse Time) cho mọi bài toán xóa cạnh/phá hủy thành phố.",
+        "Thực hành mẹo DSU nhảy qua phần tử đã tô (parent[i] = find(i + 1)) để gán màu đoạn trong O(N alpha(N))."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "đồ thị có hướng, hỏi có đường từ u đến v không",
+          "why_trap": "DSU chỉ biểu diễn quan hệ tương đương hai chiều (vô hướng).",
+          "actual_direction": "Dùng DFS/BFS hoặc Tarjan SCC."
+        }
+      ],
+      "preconditions": [
+        "Các cạnh chỉ được THÊM vào (nếu đề xóa cạnh offline -> đảo ngược thời gian biến thành thêm cạnh).",
+        "Khi dùng DSU Rollback, KHÔNG dùng nén đường đi (chỉ dùng Union by Size)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Phá hủy lần lượt các cây cầu, hỏi sau mỗi lần phá có bao nhiêu cụm cô lập",
+          "model": "Offline Reverse Time: đọc hết truy vấn rồi thêm ngược từ cuối bằng DSU."
+        },
+        {
+          "disguise": "Tô màu các đoạn [L, R] (chỉ tô ô chưa có màu), hỏi màu cuối cùng",
+          "model": "DSU nhảy qua ô đã tô: nextUnpainted[i] = find(i + 1)."
+        },
+        {
+          "disguise": "Các tuyên bố \"A cùng phe B\" hoặc \"A khác phe B\", kiểm tra mâu thuẫn",
+          "model": "Weighted DSU (lưu khoảng cách parity mod 2 tới gốc)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N, Q <= 2000",
+          "approach": "Mỗi truy vấn chạy lại BFS/DFS đếm thành phần liên thông.",
+          "complexity": "O(Q * (N + M))"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "Chỉ thêm cạnh, N, Q <= 2*10^5",
+          "approach": "DSU chuẩn nén đường đi + gộp theo kích thước.",
+          "complexity": "O((N + Q) alpha(N))"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "Xóa cạnh offline / Weighted DSU",
+          "approach": "Đảo ngược thời gian + DSU (hoặc DSU có trọng số).",
+          "complexity": "O((N + Q) alpha(N))"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "graph_mst",
+          "trigger": "Xây cây khung nhỏ nhất Kruskal.",
+          "code_order": "Sort cạnh tăng dần -> dùng dsu.unite(u, v) kiểm tra tạo chu trình."
+        },
+        {
+          "partner_id": "binary_search_answer",
+          "trigger": "Tìm thời điểm/ngưỡng đầu tiên hai đỉnh u, v liên thông.",
+          "code_order": "Thêm cạnh theo thứ tự trọng số bằng DSU (hoặc Parallel Binary Search)."
+        }
+      ]
+    },
+    "graph_mst": {
+      "constraint_matrix": [
+        {
+          "bound": "V, E <= 2*10^5",
+          "complexity": "O(E log E)",
+          "note": "Kruskal: sort cạnh theo trọng số tăng dần + DSU."
+        },
+        {
+          "bound": "Đồ thị đầy đủ V <= 2000 (E ~ V^2)",
+          "complexity": "O(V^2)",
+          "note": "Prim không dùng Heap chạy nhanh và không tốn RAM lưu E = 2*10^6 cạnh."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Đường đi ngắn nhất (graph_shortest_path)",
+          "signal": "Tối thiểu hóa TỔNG trọng số các cạnh được chọn để cả đồ thị liên thông, không phải khoảng cách từ 1 đỉnh gốc."
+        },
+        {
+          "vs": "DSU thuần (ds_dsu)",
+          "signal": "Trọng số cạnh quyết định thứ tự gộp cố định (tăng dần cho MST, giảm dần cho MaxST)."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Ít gặp trực tiếp; nếu có là Kruskal cơ bản nối N thành phố.",
+        "hsg_thpt": "Kruskal chuẩn, MST có sẵn một số cạnh bắt buộc/miễn phí (gộp sẵn trước khi sort).",
+        "dtqg_voi": "Cây khung nhỏ thứ hai (Second Best MST bằng LCA max-edge), Kruskal Reconstruction Tree, Boruvka."
+      },
+      "pitfalls": [
+        "Quên kiểm tra số cạnh chọn được == V - 1 (nếu < V - 1 thì đồ thị không liên thông, không có cây khung).",
+        "Dùng int lưu tổng trọng số MST thay vì long long.",
+        "Dùng Kruskal trên đồ thị đầy đủ N = 3000 (4.5 triệu cạnh) gây MLE/TLE thay vì Prim O(N^2)."
+      ],
+      "study_protocol": [
+        "Ghi nhớ tính chất đường đi minimax trên MST: cạnh lớn nhất trên đường đi từ u đến v trong MST là nhỏ nhất có thể.",
+        "Cài đặt thành thạo cả Kruskal O(E log E) và Prim O(V^2) cho đồ thị tọa độ dày.",
+        "Kiểm tra đồ thị có sẵn thành phần liên thông (cạnh trọng số 0) và đồ thị không liên thông."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "chi phí nhỏ nhất đi từ nhà A đến trường B",
+          "why_trap": "Đường đi ngắn nhất giữa 2 điểm có thể không nằm trên cây khung nhỏ nhất toàn cục.",
+          "actual_direction": "Dùng Dijkstra (graph_shortest_path)."
+        }
+      ],
+      "preconditions": [
+        "Đồ thị vô hướng có trọng số; kiểm tra số cạnh chọn được == V - 1 để đảm bảo liên thông.",
+        "Tính chất cắt (Cut Property): cạnh nhỏ nhất nối 2 thành phần rời nhau luôn thuộc một MST."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Kéo dây điện / cáp quang nối toàn bộ N trạm với tổng tiền nhỏ nhất",
+          "model": "Kruskal MST O(E log E) (hoặc Prim O(V^2) nếu nối mọi cặp tọa độ)."
+        },
+        {
+          "disguise": "Tìm tải trọng tối đa của xe đi từ u đến v (đường đi MaxMin cạnh)",
+          "model": "Đường đi giữa u và v trên Cây khung LỚN NHẤT (Maximum Spanning Tree)."
+        },
+        {
+          "disguise": "Nối các đảo bằng cầu đã có sẵn một số cây cầu cũ miễn phí",
+          "model": "Gộp sẵn các cạnh miễn phí vào DSU rồi mới chạy Kruskal cho các cạnh còn lại."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "V <= 10",
+          "approach": "Thử các tập V-1 cạnh kiểm tra liên thông.",
+          "complexity": "O(C(E, V-1))"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "V <= 2000 (đồ thị đầy đủ)",
+          "approach": "Prim O(V^2) không cần Heap, không lưu mảng E cạnh.",
+          "complexity": "O(V^2)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "V, E <= 2*10^5",
+          "approach": "Kruskal sort cạnh + DSU.",
+          "complexity": "O(E log E)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "ds_dsu",
+          "trigger": "Kiểm tra và gộp thành phần liên thông trong Kruskal.",
+          "code_order": "Sort cạnh -> duyệt cạnh gọi dsu.unite(u, v)."
+        },
+        {
+          "partner_id": "tree_lca_tour",
+          "trigger": "Tìm cây khung nhỏ thứ hai hoặc hỏi cạnh lớn nhất trên đường đi MST.",
+          "code_order": "Xây MST trước -> dựng Binary Lifting maxEdge[u][j] trên cây MST."
+        }
+      ]
+    },
+    "dp_bitmask": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 16..20",
+          "complexity": "O(2^N * N) hoặc O(2^N * N^2)",
+          "note": "mask biểu diễn tập con đã chọn/đã thăm; kiểm tra RAM: 2^20 * 20 * 4B = 80 MB."
+        },
+        {
+          "bound": "Duyệt mọi tập con của mask",
+          "complexity": "O(3^N)",
+          "note": "for (int sub = mask; sub > 0; sub = (sub - 1) & mask) cho N <= 15."
+        },
+        {
+          "bound": "Lưới hẹp K <= 12, N <= 10^5",
+          "complexity": "O(N * 2^K)",
+          "note": "Broken Profile DP / lát gạch theo cột."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Quay lui (backtracking_mitm)",
+          "signal": "Các tập con giống nhau lặp lại rất nhiều lần (ví dụ TSP đi qua tập S kết thúc tại u) nên DP giảm từ O(N!) xuống O(2^N * N^2)."
+        },
+        {
+          "vs": "DP thường (dp_basic)",
+          "signal": "Giới hạn đặc trưng N <= 20 kết hợp yêu cầu chọn/ghép từng phần tử đúng một lần."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Hiếm gặp; thường chỉ dùng duyệt bitmask O(2^N) thuần không DP.",
+        "hsg_thpt": "Người du lịch (TSP), phân công N người cho N việc, ghép cặp tối ưu với N <= 18.",
+        "dtqg_voi": "Bitmask DP kết hợp duyệt tập con O(3^N), SOS DP (Sum over Subsets O(N * 2^N)), Broken Profile DP."
+      },
+      "pitfalls": [
+        "Đảo thứ tự chiều mảng dp[u][mask] thay vì dp[mask][u] làm mất cache locality và chạy chậm hơn đáng kể.",
+        "Quên bỏ qua trạng thái không đạt được (if (dp[mask][u] == INF) continue) gây tràn số khi cộng thêm cạnh.",
+        "Dùng 1 << n khi n = 20 trong mảng kích thước nhỏ hơn (1 << 20) gây RTE."
+      ],
+      "study_protocol": [
+        "Thuộc lòng 4 phép bit: kiểm tra (mask >> i) & 1, bật mask | (1 << i), tắt mask & ~(1 << i), đếm __builtin_popcount(mask).",
+        "Luôn ước lượng RAM trước khi khai báo dp[1 << N][N] (đặc biệt khi dùng long long 8 byte).",
+        "Kiểm tra bài TSP cả 2 biến thể: đường đi Hamilton mở và chu trình Hamilton khép kín."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "tập hợp N <= 100 phần tử cần chọn không trùng",
+          "why_trap": "2^100 bất khả thi, không phải Bitmask DP.",
+          "actual_direction": "Kiểm tra xem có phải Cặp ghép hai phía (Flow) hay DP đa thức không."
+        }
+      ],
+      "preconditions": [
+        "Chiều tập hợp N <= 20 (hoặc N <= 15 cho duyệt tập con O(3^N)).",
+        "Thứ tự phần tử trong tập đã chọn không quan trọng (trừ phần tử kết thúc cuối cùng u)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Shipper đi qua toàn bộ N <= 18 địa điểm đúng 1 lần với quãng đường ngắn nhất",
+          "model": "TSP Bitmask DP dp[mask][u] trong O(2^N * N^2)."
+        },
+        {
+          "disguise": "Phân công N người làm N việc (mỗi người 1 việc) đạt tổng hiệu suất cao nhất",
+          "model": "dp[mask] với người đang xét i = __builtin_popcount(mask) trong O(2^N * N)."
+        },
+        {
+          "disguise": "Lát gạch domino 1x2 phủ kín bảng 4 x N",
+          "model": "Broken Profile DP chuyển theo mặt nạ bit cột kề nhau."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 10",
+          "approach": "Quay lui / next_permutation thử mọi hoán vị.",
+          "complexity": "O(N!)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 15",
+          "approach": "Bitmask DP đơn giản (kể cả duyệt submask O(3^N)).",
+          "complexity": "O(2^N * N^2) / O(3^N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 20",
+          "approach": "Bitmask DP tối ưu chiều mask ở ngoài + tiền xử lý chuyển trạng thái.",
+          "complexity": "O(2^N * N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "graph_shortest_path",
+          "trigger": "Đồ thị lớn nhưng chỉ có K <= 18 điểm quan trọng cần đi qua hết.",
+          "code_order": "Chạy K lần Dijkstra tính ma trận khoảng cách K x K -> chạy TSP Bitmask DP."
+        },
+        {
+          "partner_id": "dp_grid_interval_matrix",
+          "trigger": "Lát gạch bảng K x N với K <= 8 nhưng N <= 10^18.",
+          "code_order": "Xây ma trận chuyển mặt nạ bit 2^K x 2^K -> Nhân ma trận O(8^K log N)."
+        }
+      ]
+    },
+    "graph_topo_dag": {
+      "constraint_matrix": [
+        {
+          "bound": "V, E <= 2*10^5",
+          "complexity": "O(V + E)",
+          "note": "Thuật toán Kahn (queue + indeg[]) dễ phát hiện chu trình và lấy thứ tự từ điển nhỏ nhất (dùng min-heap)."
+        },
+        {
+          "bound": "DP trên DAG",
+          "complexity": "O(V + E)",
+          "note": "Duyệt đỉnh theo thứ tự Topo rồi đẩy dp[u] sang các đỉnh kề v."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Dijkstra (graph_shortest_path)",
+          "signal": "Đồ thị có hướng KHÔNG chu trình (DAG), có thể tính cả đường đi DÀI NHẤT và ĐẾM SỐ ĐƯỜNG ĐI trong O(V + E)."
+        },
+        {
+          "vs": "Tarjan SCC (graph_tarjan_scc)",
+          "signal": "Nếu đồ thị có hướng có thể chứa chu trình, phải nén SCC trước khi chạy Topo/DP trên DAG nén."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Xếp thứ tự công việc tiên quyết cơ bản.",
+        "hsg_thpt": "Tìm đường đi dài nhất / đếm số đường đi trên DAG, thứ tự Topo nhỏ nhất theo từ điển bằng Min-Heap.",
+        "dtqg_voi": "Nén SCC thành DAG rồi chạy DP trên DAG; phát hiện chu trình bằng Kahn (countVisited < N)."
+      },
+      "pitfalls": [
+        "Quên kiểm tra countVisited < N trong thuật toán Kahn để phát hiện đồ thị có chu trình (vô nghiệm).",
+        "Khởi tạo sai dp[u] = 0 cho mọi đỉnh trong bài đường đi dài nhất từ nguồn S cố định (phải khởi tạo -INF, chỉ dp[S] = 0).",
+        "Dùng queue thường thay vì priority_queue (Min-Heap) khi đề yêu cầu thứ tự từ điển nhỏ nhất."
+      ],
+      "study_protocol": [
+        "Ưu tiên dùng thuật toán Kahn (indeg[] + queue) vì không sợ tràn stack và phát hiện chu trình tức thì.",
+        "Thực hành kết hợp Kahn + DP tính đồng thời: số đường đi, đường ngắn nhất, đường dài nhất từ 1 đến N.",
+        "Kiểm tra đồ thị có nhiều cạnh song song giữa cùng cặp (u, v) xem có ảnh hưởng indeg[] không."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "đồ thị vô hướng cần xếp thứ tự đỉnh",
+          "why_trap": "Khái niệm thứ tự Topo chỉ tồn tại trên đồ thị CÓ HƯỚNG không chu trình (DAG).",
+          "actual_direction": "Kiểm tra DFS/BFS hoặc cây."
+        }
+      ],
+      "preconditions": [
+        "Đồ thị có hướng không chứa chu trình (nếu Kahn duyệt được < N đỉnh thì chắc chắn có chu trình).",
+        "Khi hỏi thứ tự Topo nhỏ nhất theo từ điển, thay queue bằng Min-Heap priority_queue."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Môn học A phải học xong trước môn B, tìm lịch học hợp lệ",
+          "model": "Cạnh có hướng A -> B, chạy Kahn Topo Sort."
+        },
+        {
+          "disguise": "Trò chơi qua các màn 1 chiều có điểm thưởng, tìm tổng điểm lớn nhất",
+          "model": "DP đường đi dài nhất trên DAG theo thứ tự Topo."
+        },
+        {
+          "disguise": "Tìm bộ từ điển thứ tự chữ cái ngoài hành tinh từ danh sách từ đã sắp xếp",
+          "model": "So sánh 2 từ liền kề tạo cạnh có hướng giữa ký tự khác đầu tiên -> Topo Sort."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "V <= 10",
+          "approach": "Thử mọi hoán vị đỉnh kiểm tra thỏa mọi cạnh u trước v.",
+          "complexity": "O(V! * E)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "V, E <= 2*10^5 (chỉ xếp thứ tự)",
+          "approach": "Kahn Topo Sort bằng queue + indeg[].",
+          "complexity": "O(V + E)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "V, E <= 2*10^5 (tối ưu/đếm trên DAG)",
+          "approach": "Kahn + DP đẩy trạng thái từ u sang v (hoặc Min-Heap cho thứ tự từ điển).",
+          "complexity": "O(V + E) / O((V+E) log V)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "graph_tarjan_scc",
+          "trigger": "Đồ thị có hướng ban đầu có chu trình nhưng cần DP tổng hợp.",
+          "code_order": "Nén SCC bằng Tarjan -> tạo DAG nén -> chạy Topo + DP."
+        },
+        {
+          "partner_id": "dp_basic",
+          "trigger": "Đếm số đường đi hoặc đường đi dài nhất trên DAG.",
+          "code_order": "Duyệt đỉnh theo mảng topo[] đã sinh để chuyển trạng thái DP."
+        }
+      ]
+    },
+    "ds_bit_compress": {
+      "constraint_matrix": [
+        {
+          "bound": "N, Q <= 2*10^5",
+          "complexity": "O((N + Q) log N)",
+          "note": "BIT chỉ ~10 dòng code, hằng số nhỏ hơn Segment Tree 3–4 lần."
+        },
+        {
+          "bound": "Giá trị |a_i| <= 10^9",
+          "complexity": "O(N log N)",
+          "note": "Rời rạc hóa (sort + unique + lower_bound) về [1..N] trước khi đưa vào BIT."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Segment Tree (ds_segtree_sparse)",
+          "signal": "Phép toán có tính nghịch đảo (tổng, đếm, XOR) hoặc chỉ hỏi tiền tố [1..x]; BIT gọn và nhanh hơn hẳn."
+        },
+        {
+          "vs": "Sắp xếp thường (greedy_sort_interval)",
+          "signal": "Cần đếm số cặp thỏa đồng thời điều kiện chỉ số (i < j) và điều kiện giá trị (a[i] > a[j])."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Đếm nghịch thế (có thể làm bằng Merge Sort hoặc BIT).",
+        "hsg_thpt": "Rời rạc hóa + BIT đếm bộ ba tăng/giảm, đếm phần tử nhỏ hơn đứng trước, cập nhật đoạn + hỏi đoạn bằng 2 BIT.",
+        "dtqg_voi": "BIT 2D, tìm phần tử thứ K trên BIT bằng Binary Lifting O(log N) (nhanh hơn chặt nhị phân O(log^2 N))."
+      },
+      "pitfalls": [
+        "Truyền chỉ số idx = 0 vào hàm update(idx, val) gây vòng lặp vô hạn vì 0 + (0 & -0) == 0.",
+        "Quên cộng 1 sau khi rời rạc hóa (lower_bound trả về 0-based) khiến idx = 0 rơi vào bẫy lặp vô hạn.",
+        "Dùng int cho tổng nghịch thế khi N = 10^5 (tối đa N*(N-1)/2 = 5*10^9 > 2*10^9)."
+      ],
+      "study_protocol": [
+        "Thuộc lòng 2 vòng lặp BIT 1-based: for (; i <= n; i += i & -i) và for (; i > 0; i -= i & -i).",
+        "Kết hợp thành thạo bộ đôi Rời rạc hóa + BIT cho bài đếm nghịch thế và đếm LIS.",
+        "Luyện kỹ thuật tìm phần tử thứ K trên BIT bằng bước nhảy lũy thừa 2 (Binary Lifting)."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "truy vấn min/max trên đoạn [L, R] tùy ý có cập nhật",
+          "why_trap": "BIT chỉ hỗ trợ min/max TIỀN TỐ [1..x], không hỏi được min/max đoạn [L, R] bất kỳ.",
+          "actual_direction": "Dùng Segment Tree (ds_segtree_sparse)."
+        }
+      ],
+      "preconditions": [
+        "Chỉ số truyền vào BIT BẮT BUỘC >= 1 (1-based; idx = 0 gây lặp vô hạn).",
+        "Giá trị lớn tới 10^9 phải được rời rạc hóa về [1..N] trước khi dùng làm chỉ số BIT."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Đếm số lần hai xe vượt nhau / số cặp nghịch thế khi đổi chỗ kề nhau",
+          "model": "Đếm cặp nghịch thế (i < j, a[i] > a[j]) bằng Nén tọa độ + BIT O(N log N)."
+        },
+        {
+          "disguise": "Đếm số bộ ba giảm dần a[i] > a[j] > a[k] với i < j < k",
+          "model": "Cố định j, dùng 2 cây BIT đếm leftGreater[j] và rightLess[j] rồi nhân lại."
+        },
+        {
+          "disguise": "Tìm phần tử nhỏ thứ K động sau các lệnh thêm/xóa số",
+          "model": "Binary Lifting nhảy lũy thừa 2 trực tiếp trên cây BIT O(log N)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 2000",
+          "approach": "Hai vòng lặp đếm trực tiếp số cặp nghịch thế.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5, 1 <= a_i <= 10^5",
+          "approach": "BIT trực tiếp không cần nén tọa độ.",
+          "complexity": "O(N log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 2*10^5, |a_i| <= 10^9",
+          "approach": "Nén tọa độ (sort + unique + lower_bound + 1) + BIT.",
+          "complexity": "O(N log N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "tree_lca_tour",
+          "trigger": "Cập nhật điểm và hỏi tổng cây con trên cây.",
+          "code_order": "Euler Tour tạo tin[u], tout[u] -> dùng BIT cập nhật tin[u] và query(tout[u]) - query(tin[u]-1)."
+        },
+        {
+          "partner_id": "dp_lis_lcs_str",
+          "trigger": "Tính tổng/số lượng dãy con tăng dài nhất.",
+          "code_order": "Nén tọa độ a[i] -> dùng BIT lưu prefix max (len, count)."
+        }
+      ]
+    },
+    "graph_tarjan_scc": {
+      "constraint_matrix": [
+        {
+          "bound": "V, E <= 2*10^5",
+          "complexity": "O(V + E)",
+          "note": "Tarjan 1 lượt DFS với num[], low[] và stack (cho SCC) hoặc đếm nhánh con gốc (cho Khớp)."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Topo Sort (graph_topo_dag)",
+          "signal": "Đồ thị có hướng có chứa chu trình; cần nén mỗi thành phần liên thông mạnh (SCC) thành 1 đỉnh để tạo ra DAG."
+        },
+        {
+          "vs": "DFS liên thông thường (graph_traversal)",
+          "signal": "Hỏi cạnh nào/đỉnh nào khi xóa đi làm tăng số thành phần liên thông (Cầu/Khớp) hoặc cặp đỉnh đi lại hai chiều."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Hầu như không xuất hiện.",
+        "hsg_thpt": "Đếm số đỉnh khớp, cạnh cầu, đếm số thành phần liên thông mạnh (SCC).",
+        "dtqg_voi": "Nén SCC thành DAG rồi DP/tìm đỉnh bậc vào = 0; xây Block-Cut Tree từ thành phần song liên thông."
+      },
+      "pitfalls": [
+        "Đồ thị vô hướng có đa cạnh (cạnh song song): chỉ kiểm tra v == parent sẽ báo sai cạnh song song là cầu; phải dùng chỉ số cạnh edgeId.",
+        "Trong Tarjan SCC, cập nhật low[u] với đỉnh đã thuộc SCC khác (đã pop khỏi stack); bắt buộc kiểm tra inStack[v].",
+        "Xử lý sai đỉnh gốc DFS khi tìm đỉnh khớp (gốc là khớp khi có >= 2 con DFS, không dùng low[v] >= num[u])."
+      ],
+      "study_protocol": [
+        "Phân biệt rõ 2 bản Tarjan: vô hướng (Khớp/Cầu, dùng edgeId chống đa cạnh) và có hướng (SCC, dùng stack + inStack[]).",
+        "Luyện bước nén đồ thị SCC thành DAG (loại cạnh trùng bằng sort + unique) rồi chạy DP trên DAG.",
+        "Kiểm tra đồ thị có khuyên, đa cạnh và nhiều thành phần liên thông rời nhau."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "đồ thị vô hướng hỏi số thành phần liên thông",
+          "why_trap": "Không cần Tarjan SCC cho đồ thị vô hướng.",
+          "actual_direction": "Dùng DFS/BFS hoặc DSU."
+        }
+      ],
+      "preconditions": [
+        "Với Khớp/Cầu vô hướng: truyền parentEdgeId để xử lý đúng đa cạnh song song.",
+        "Với Tarjan SCC có hướng: chỉ cập nhật low[u] với đỉnh còn nằm trong stack (inStack[v] == true)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Tuyến cáp quang / cây cầu huyết mạch nào bị đứt sẽ chia cắt thành phố",
+          "model": "Tìm cạnh cầu (Bridge) bằng Tarjan vô hướng O(V + E)."
+        },
+        {
+          "disguise": "Nhóm người có thể truyền tin qua lại hai chiều cho nhau",
+          "model": "Thành phần liên thông mạnh (SCC) trên đồ thị có hướng."
+        },
+        {
+          "disguise": "Cần xây thêm ít đường một chiều nhất để mọi cặp điểm đều đi lại được",
+          "model": "Nén SCC thành DAG -> đáp án = max(số đỉnh indeg=0, số đỉnh outdeg=0) (0 nếu chỉ có 1 SCC)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "V, E <= 500",
+          "approach": "Thử xóa từng cạnh/đỉnh rồi chạy lại DFS kiểm tra liên thông.",
+          "complexity": "O(E * (V + E))"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "V, E <= 2*10^5 (chỉ đếm khớp/cầu/SCC)",
+          "approach": "Tarjan 1 lượt DFS với num[], low[].",
+          "complexity": "O(V + E)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "V, E <= 2*10^5 (nén đồ thị + DP)",
+          "approach": "Tarjan SCC -> xây DAG nén -> Topo + DP trên DAG.",
+          "complexity": "O(V + E)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "graph_topo_dag",
+          "trigger": "Tính đường đi dài nhất / tổng lớn nhất trên đồ thị có hướng có chu trình.",
+          "code_order": "Tarjan SCC gộp tổng trọng số từng SCC -> dựng DAG -> DP trên DAG."
+        },
+        {
+          "partner_id": "graph_euler_flow",
+          "trigger": "Giải hệ mệnh đề logic 2-SAT.",
+          "code_order": "Dựng đồ thị kéo theo 2N đỉnh -> Tarjan SCC kiểm tra x và ~x khác SCC."
+        }
+      ]
+    },
+    "ds_trie_sqrt": {
+      "constraint_matrix": [
+        {
+          "bound": "Tổng độ dài xâu <= 10^6",
+          "complexity": "O(sum |S|)",
+          "note": "Trie tĩnh mảng child[MAXNODE][26] hoặc Trie nhị phân [2] cho bài XOR cực đại."
+        },
+        {
+          "bound": "N, Q <= 10^5 (offline không cập nhật)",
+          "complexity": "O((N + Q) * sqrt(N))",
+          "note": "Thuật toán Mo sắp xếp truy vấn theo block L / B và R zic-zac (Hilbert/odd-even)."
+        },
+        {
+          "bound": "N, Q <= 10^5 (Chia căn)",
+          "complexity": "O(Q * sqrt(N))",
+          "note": "Chia mảng thành các khối cỡ B ~ 320; tối ưu B theo hằng số thực tế."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Segment Tree (ds_segtree_sparse)",
+          "signal": "Truy vấn khó gộp 2 đoạn con (như đếm số giá trị phân biệt, tần suất mũ 2) nhưng dễ thêm/xóa 1 phần tử ở 2 đầu -> dùng Mo."
+        },
+        {
+          "vs": "KMP / Hash (string_adv)",
+          "signal": "Quản lý tập hợp nhiều xâu hỏi tiền tố chung, hoặc tìm cặp có XOR lớn nhất -> dùng Trie."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Ít gặp.",
+        "hsg_thpt": "Trie tìm xâu tiền tố / từ điển, Trie nhị phân tìm max XOR của 2 số.",
+        "dtqg_voi": "Thuật toán Mo (kể cả Mo trên cây bằng Euler Tour), Chia căn nặng/nhẹ (Heavy-Light threshold)."
+      },
+      "pitfalls": [
+        "Dùng con trỏ new Node() trong Trie gây rò rỉ/chậm và tốn RAM gấp đôi mảng tĩnh.",
+        "Trong Thuật toán Mo, thứ tự 4 vòng while sai (thu hẹp trước khi mở rộng khiến L > R gây tần suất âm); luôn mở rộng trước, thu hẹp sau.",
+        "Không rời rạc hóa giá trị trước khi dùng mảng cnt[] trong Thuật toán Mo."
+      ],
+      "study_protocol": [
+        "Cài đặt Trie nhị phân (duyệt từ bit 30 xuống 0) để giải bài Max XOR subarray trong 5 phút.",
+        "Thuộc lòng comparator zic-zac cho Mo (block lẻ sort R giảm dần để giảm nửa số bước dịch).",
+        "Kiểm tra RAM của mảng child[MAXNODE][26] (~104 MB cho 10^6 nút)."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "Q truy vấn online có cập nhật giá trị ở giữa mảng",
+          "why_trap": "Thuật toán Mo cơ bản chỉ xử lý offline không có cập nhật.",
+          "actual_direction": "Dùng Segment Tree / BIT (hoặc Mo có cập nhật O(N^(5/3)))."
+        }
+      ],
+      "preconditions": [
+        "Trie: tổng độ dài mọi xâu sum(|S|) <= 10^6 để cấp phát mảng tĩnh an toàn.",
+        "Mo: truy vấn offline không cập nhật, thao tác add/remove ở 2 đầu đoạn chạy O(1)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Hệ thống gợi ý tự động gõ từ điển / đếm số từ chung tiền tố",
+          "model": "Cây tiền tố Trie tĩnh lưu cntPass[] và cntEnd[]."
+        },
+        {
+          "disguise": "Chọn 2 số (hoặc đoạn con) có giá trị XOR lớn nhất",
+          "model": "Trie nhị phân 30 bit đi ưu tiên nhánh bit đối (1 - bit)."
+        },
+        {
+          "disguise": "Q truy vấn hỏi tổng bình phương tần suất các màu trong đoạn [L, R]",
+          "model": "Thuật toán Mo sắp xếp zic-zac O((N + Q) sqrt(N))."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N, Q <= 2000",
+          "approach": "Duyệt trực tiếp từng xâu hoặc từng đoạn [L, R].",
+          "complexity": "O(N * Q)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5 (Trie / Chia căn)",
+          "approach": "Trie mảng tĩnh hoặc chia khối cỡ B = 320.",
+          "complexity": "O(sum|S|) / O(Q sqrt(N))"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N, Q <= 10^5 (Mo tối ưu)",
+          "approach": "Mo zic-zac + nén tọa độ tránh dùng std::map trong add/remove.",
+          "complexity": "O((N + Q) sqrt(N))"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "tree_lca_tour",
+          "trigger": "Truy vấn đếm màu/tần suất trên cây con hoặc đường đi cây (offline).",
+          "code_order": "Euler Tour trải phẳng cây -> chạy Thuật toán Mo trên đoạn [tin[u], tout[u]]."
+        },
+        {
+          "partner_id": "nt_mod_pow",
+          "trigger": "Tìm đoạn con có XOR cực đại.",
+          "code_order": "Xây mảng prefXor[] -> chèn 0 -> duyệt i hỏi Max XOR trên Trie nhị phân."
+        }
+      ]
+    },
+    "dp_opt": {
+      "constraint_matrix": [
+        {
+          "bound": "N <= 10^5, K <= 100 (chia K đoạn)",
+          "complexity": "O(K * N log N)",
+          "note": "Divide & Conquer DP Optimization khi điểm chia tối ưu opt(i, j) đơn điệu."
+        },
+        {
+          "bound": "Chuyển trạng thái tuyến tính a_j * x_i + b_j",
+          "complexity": "O(N) hoặc O(N log N)",
+          "note": "Convex Hull Trick (Deque nếu hệ số góc đơn điệu, Li Chao Tree nếu bất kỳ)."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "DP cơ bản (dp_basic)",
+          "signal": "Công thức DP O(N^2) đã rõ ràng nhưng N <= 10^5; cần khai thác tính lồi / đơn điệu của hàm chi phí."
+        },
+        {
+          "vs": "Chặt nhị phân đáp án (binary_search_answer)",
+          "signal": "Chỉ dùng Aliens Trick (WQS Binary Search) kết hợp CHT khi K lớn và hàm đáp án theo K lồi."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Không xuất hiện.",
+        "hsg_thpt": "Tối ưu DP 1D bằng Monotonic Deque cho cửa sổ cố định.",
+        "dtqg_voi": "Convex Hull Trick (Deque / Li Chao Tree), Divide & Conquer DP, Knuth Optimization."
+      },
+      "pitfalls": [
+        "Tràn long long khi so sánh giao điểm 2 đường thẳng trong CHT (phải dùng __int128 hoặc long double).",
+        "Áp dụng D&C DP Optimization mà chưa kiểm tra bất đẳng thức tứ giác / tính đơn điệu của opt[i].",
+        "Quên xử lý 2 đường thẳng song song cùng hệ số góc trong CHT."
+      ],
+      "study_protocol": [
+        "Luôn viết bản DP O(N^2) đúng trước, in ra điểm chia tối ưu opt[i] trên test nhỏ để xác nhận tính đơn điệu.",
+        "Học Li Chao Tree (chỉ ~25 dòng code) vì không cần giả thiết hệ số góc hay truy vấn x_i đơn điệu.",
+        "Stress-test bản tối ưu với DP O(N^2) trên hàng trăm test ngẫu nhiên N <= 30."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "N <= 3000 và chỉ cần O(N^2)",
+          "why_trap": "Cài CHT/Li Chao khi N <= 3000 vừa tốn thời gian vừa dễ bug không cần thiết.",
+          "actual_direction": "Viết thẳng DP O(N^2) sạch gọn."
+        }
+      ],
+      "preconditions": [
+        "CHT: biểu thức chuyển trạng thái tách được thành dạng tuyến tính a_j * x_i + b_j.",
+        "D&C DP Optimization: điểm chia tối ưu opt(k, i) phải đơn điệu không giảm theo i."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Chia dãy thành K cụm với chi phí cụm là bình phương tổng (sum)^2",
+          "model": "Tách bình phương thành dạng đường thẳng -> Convex Hull Trick / Li Chao Tree."
+        },
+        {
+          "disguise": "Thuê máy / vận chuyển chi phí c_j * x_i + d_j với N <= 10^5",
+          "model": "Li Chao Tree (hoặc CHT Deque nếu hệ số góc đơn điệu)."
+        },
+        {
+          "disguise": "Chia N phần tử vào K nhóm giảm thiểu tổng cặp nghịch thế/độ lệch nội bộ",
+          "model": "Divide & Conquer DP Optimization kết hợp 2 con trỏ tính cost(l, r)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 2000",
+          "approach": "DP O(K * N^2) chuẩn làm đáp án gốc.",
+          "complexity": "O(K * N^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "K <= 50, N <= 10^5",
+          "approach": "D&C DP Optimization O(K * N log N).",
+          "complexity": "O(K * N log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "N <= 2*10^5",
+          "approach": "Convex Hull Trick (Deque / Li Chao Tree) dùng __int128 chống tràn.",
+          "complexity": "O(N) / O(N log X)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "dp_basic",
+          "trigger": "Hạ bậc công thức DP O(N^2) đã xây dựng đúng.",
+          "code_order": "Viết DP O(N^2) trước -> tách hệ số a_j, b_j -> thay vòng j bằng CHT/Li Chao."
+        },
+        {
+          "partner_id": "binary_search_answer",
+          "trigger": "Khi K lớn tới 10^5 và hàm đáp án theo K lồi (Aliens Trick).",
+          "code_order": "Chặt nhị phân chi phí phạt lambda bên ngoài -> bên trong chạy CHT O(N)."
+        }
+      ]
+    },
+    "divide_conquer": {
+      "constraint_matrix": [
+        {
+          "bound": "Cấu trúc đệ quy độ dài <= 10^18",
+          "complexity": "O(log K)",
+          "note": "Truy ngược vị trí K về nửa trái hoặc nửa phải sau mỗi bước chia đôi."
+        },
+        {
+          "bound": "N <= 10^5 (đếm cặp / đoạn cắt ngang mid)",
+          "complexity": "O(N log N) hoặc O(N log^2 N)",
+          "note": "Đệ quy xử lý [l, mid], [mid+1, r], rồi gộp phần cắt qua mid."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "Chặt nhị phân (binary_search_basic)",
+          "signal": "Không chỉ đi 1 nhánh mà có thể xử lý cả 2 nửa rồi gộp kết quả cắt ngang giữa (hoặc truy ngược đệ quy tự đồng dạng)."
+        },
+        {
+          "vs": "Segment Tree (ds_segtree_sparse)",
+          "signal": "Bài toán tĩnh có thể giải gọn bằng Chia để trị trên mảng/thời gian (CDQ) mà không cần cấu trúc phức tạp."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Tìm ký tự thứ K trong xâu Fibonacci / xâu nhân đôi.",
+        "hsg_thpt": "Merge Sort đếm nghịch thế, đếm đoạn con cắt qua mid thỏa điều kiện min/max.",
+        "dtqg_voi": "Cặp điểm gần nhất O(N log N), CDQ Divide & Conquer 3 chiều, Parallel Binary Search."
+      },
+      "pitfalls": [
+        "Tràn long long khi tiền xử lý độ dài len[i] của xâu đệ quy (dừng tính hoặc kẹp trần ở 2*10^18).",
+        "Lỗi phân chia đoạn vô hạn khi mid = (l + r) / 2 mà quên trường hợp cơ sở l == r.",
+        "Đếm trùng hoặc sót trường hợp phần tử nằm đúng tại biên mid."
+      ],
+      "study_protocol": [
+        "Luyện bài toán đếm đoạn con cắt qua mid bằng 2 con trỏ để làm quen tư duy gộp 2 nửa.",
+        "Kẹp trần độ dài bằng min(INF, len[i-1] + len[i-2]) trong mọi bài xâu đệ quy.",
+        "Kiểm tra trường hợp biên K = 1 và K = tổng độ dài lớn nhất."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "chia dãy thành 2 phần có tổng chênh lệch nhỏ nhất",
+          "why_trap": "Từ \"chia đôi\" ở đây là phân hoạch tập hợp, không phải thuật toán Chia để trị.",
+          "actual_direction": "Dùng DP Subset Sum (dp_knapsack) hoặc Meet in the Middle."
+        }
+      ],
+      "preconditions": [
+        "Bài toán trên [l, r] tách gọn thành 2 bài toán con độc lập [l, mid], [mid+1, r] và phần gộp cắt ngang mid giải được trong O(len) hoặc O(len log len)."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Xâu S_n = S_{n-1} + S_{n-2} (hoặc gấp đôi đảo ngược), hỏi ký tự thứ K <= 10^18",
+          "model": "Tiền xử lý độ dài kẹp trần INF rồi truy ngược đệ quy O(log K)."
+        },
+        {
+          "disguise": "Đếm số đoạn con có max - min <= K hoặc thỏa điều kiện 2 đầu mút",
+          "model": "Chia để trị xử lý các đoạn bắt đầu ở [l, mid] và kết thúc ở [mid+1, r]."
+        },
+        {
+          "disguise": "Tìm cặp điểm gần nhất trong N <= 10^5 điểm trên mặt phẳng Oxy",
+          "model": "Chia theo đường thẳng x = x_mid rồi kiểm tra dải hẹp bề rộng 2*d."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "N <= 2000",
+          "approach": "Duyệt mọi cặp (l, r) trực tiếp.",
+          "complexity": "O(N^2)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "N <= 10^5 (Merge Sort / truy ngược)",
+          "approach": "Chia đôi đoạn [l, r] và gộp phần cắt qua mid.",
+          "complexity": "O(N log N)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "3 chiều / Q truy vấn tĩnh",
+          "approach": "CDQ Divide & Conquer hoặc Parallel Binary Search.",
+          "complexity": "O(N log^2 N)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "two_pointers",
+          "trigger": "Đếm nhanh các cặp (i <= mid < j) trong bước gộp Chia để trị.",
+          "code_order": "Tính thông tin hậu tố của [l, mid] và tiền tố của [mid+1, r] rồi trượt 2 con trỏ."
+        },
+        {
+          "partner_id": "ds_bit_compress",
+          "trigger": "Đếm bộ ba 3 chiều trong CDQ Divide & Conquer.",
+          "code_order": "Sort chiều 1 -> chia để trị chiều 2 -> dùng BIT xử lý chiều 3."
+        }
+      ]
+    },
+    "graph_euler_flow": {
+      "constraint_matrix": [
+        {
+          "bound": "Euler Tour V, E <= 2*10^5",
+          "complexity": "O(V + E)",
+          "note": "Thuật toán Hierholzer dùng stack + con trỏ đầu danh sách kề để xóa cạnh O(1)."
+        },
+        {
+          "bound": "Cặp ghép hai phía V <= 2000",
+          "complexity": "O(E * sqrt(V))",
+          "note": "Hopcroft-Karp hoặc Dinic trên mạng hai phía (mỗi cạnh dung lượng 1)."
+        },
+        {
+          "bound": "Luồng cực đại V <= 500, E <= 5000",
+          "complexity": "O(V^2 * E)",
+          "note": "Dinic với mảng ptr[] (current arc optimization) chạy thực tế rất nhanh."
+        }
+      ],
+      "distinguish_rules": [
+        {
+          "vs": "DFS/BFS thường (graph_traversal)",
+          "signal": "Yêu cầu đi qua MỖI CẠNH đúng một lần (Euler), hoặc ghép cặp tối đa / lát cắt nhỏ nhất (Flow)."
+        },
+        {
+          "vs": "Bitmask DP (dp_bitmask)",
+          "signal": "Bài ghép cặp hai phía có N lớn tới vài trăm/vài nghìn nên không thể dùng Bitmask DP."
+        }
+      ],
+      "tier_analysis": {
+        "thcs_ts10": "Không xuất hiện.",
+        "hsg_thpt": "Kiểm tra điều kiện tồn tại đường đi/chu trình Euler theo bậc đỉnh, cặp ghép hai phía Kuhn.",
+        "dtqg_voi": "Hierholzer tìm hành trình Euler, Dinic Max Flow / Min Cut (định lý Konig), Min-Cost Max-Flow, 2-SAT."
+      },
+      "pitfalls": [
+        "Quên kiểm tra đồ thị chứa các cạnh có liên thông không trong bài Euler (đỉnh cô lập bậc 0 vẫn hợp lệ).",
+        "Thiếu tối ưu current arc (ptr[u]) trong Dinic khiến DFS bị lặp lại cạnh bão hòa và TLE.",
+        "Quên đảo ngược danh sách kết quả của Hierholzer trước khi in đường đi Euler."
+      ],
+      "study_protocol": [
+        "Thuộc lòng điều kiện bậc cho cả đồ thị vô hướng (0 hoặc 2 đỉnh bậc lẻ) và có hướng (in == out, hoặc lệch ±1).",
+        "Gói Dinic Max Flow vào 1 struct chuẩn dài ~45 dòng và kiểm chứng trên bài Cặp ghép cực đại.",
+        "Luyện mô hình hóa bài toán cắt (Min Cut) cho các bài chọn/bỏ có chi phí mâu thuẫn."
+      ],
+      "false_triggers": [
+        {
+          "phrase": "đi qua mỗi ĐỈNH đúng 1 lần (N <= 20)",
+          "why_trap": "Đó là hành trình Hamilton (NP-hard), không phải Euler.",
+          "actual_direction": "Dùng Bitmask DP TSP (dp_bitmask)."
+        }
+      ],
+      "preconditions": [
+        "Euler: kiểm tra điều kiện bậc (vô hướng: 0 hoặc 2 đỉnh bậc lẻ; có hướng: in==out hoặc lệch ±1) và toàn bộ cạnh phải liên thông.",
+        "Dinic: đồ thị luồng có dung lượng không âm, dùng mảng ptr[] (current arc) chống TLE."
+      ],
+      "story_mappings": [
+        {
+          "disguise": "Nối các quân domino / ghép các xâu độ dài 2 thành 1 chuỗi đi qua mọi mảnh",
+          "model": "Đường đi Euler trên đồ thị các ký tự đầu -> cuối bằng Hierholzer."
+        },
+        {
+          "disguise": "Ghép tối đa N thợ với M máy khi mỗi thợ chỉ vận hành được một số máy",
+          "model": "Cặp ghép cực đại trên đồ thị hai phía bằng Dinic O(E sqrt(V))."
+        },
+        {
+          "disguise": "Chọn dự án có lời (cộng) và thiết bị tốn chi phí (trừ) phụ thuộc nhau",
+          "model": "Project Selection -> Lát cắt nhỏ nhất (Min Cut = Max Flow)."
+        }
+      ],
+      "subtask_ladder": [
+        {
+          "tier": "Sub 1 (Brute)",
+          "bound": "V <= 15",
+          "approach": "Quay lui / Bitmask DP tìm cách ghép hoặc đi qua cạnh.",
+          "complexity": "O(2^V * V)"
+        },
+        {
+          "tier": "Sub 2 (Medium)",
+          "bound": "Cặp ghép V <= 1000",
+          "approach": "Thuật toán Kuhn (DFS tìm đường tăng luồng).",
+          "complexity": "O(V * E)"
+        },
+        {
+          "tier": "Sub 3 (Full)",
+          "bound": "Euler V, E <= 2*10^5 / Flow V <= 500",
+          "approach": "Hierholzer O(V + E) / Dinic Max Flow.",
+          "complexity": "O(V + E) / O(V^2 E)"
+        }
+      ],
+      "combo_playbook": [
+        {
+          "partner_id": "graph_tarjan_scc",
+          "trigger": "Kiểm tra thỏa mãn hệ mệnh đề logic 2-SAT.",
+          "code_order": "Biến mệnh đề thành cạnh kéo theo -> chạy Tarjan SCC."
+        },
+        {
+          "partner_id": "binary_search_answer",
+          "trigger": "Tìm thời gian/công suất nhỏ nhất để ghép đủ K cặp.",
+          "code_order": "Chặt nhị phân ngưỡng X -> xây đồ thị cạnh <= X -> chạy Dinic kiểm tra flow >= K."
+        }
+      ]
+    }
+  }
+}

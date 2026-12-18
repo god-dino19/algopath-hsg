@@ -191,6 +191,15 @@ export function filterExams(
           return tags.includes(archetypeFilter);
         });
         if (!hasMatch) return false;
+      } else {
+        const hasExamMatch = Object.values(problemTagsMap).some(
+          (tagInfo) =>
+            Array.isArray(tagInfo?.exam_ids) &&
+            tagInfo.exam_ids.includes(exam.id) &&
+            Array.isArray(tagInfo?.archetypes) &&
+            tagInfo.archetypes.includes(archetypeFilter)
+        );
+        if (!hasExamMatch) return false;
       }
     }
 

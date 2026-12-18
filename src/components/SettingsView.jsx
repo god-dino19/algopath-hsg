@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
+  checkLocalJudgeHealth,
   executeRemoteCpp,
   loadRunnerConfig,
   resetRunnerConfig,
@@ -60,7 +61,7 @@ export default function SettingsView({ onExport, onImport, onReset }) {
     setRunnerConfig(empty);
     setRunnerMessage({
       ok: true,
-      text: 'Đã đặt lại cấu hình Remote C++17 Endpoint về mặc định trống.',
+      text: 'Đã đặt lại Endpoint về mặc định Local Judge (http://127.0.0.1:8787).',
     });
   };
 
@@ -74,6 +75,24 @@ export default function SettingsView({ onExport, onImport, onReset }) {
     }
     setTestingRunner(true);
     setRunnerMessage(null);
+
+    const health = await checkLocalJudgeHealth(runnerConfig);
+    if (health.ok) {
+      setTestingRunner(false);
+      if (health.gppAvailable) {
+        setRunnerMessage({
+          ok: true,
+          text: `Local Judge đang chạy! Phát hiện ${health.gppVersion} (${health.gppPath}).`,
+        });
+      } else {
+        setRunnerMessage({
+          ok: false,
+          text: 'Local Judge đang chạy nhưng máy chưa có trình biên dịch g++ (MinGW/WinLibs). Hãy cài WinLibs (GCC/MinGW-w64) rồi mở lại Local Judge.',
+        });
+      }
+      return;
+    }
+
     const probeCode = '#include <iostream>\nint main(){ std::cout << 42; return 0; }\n';
     const res = await executeRemoteCpp(runnerConfig, {
       code: probeCode,
@@ -97,7 +116,7 @@ export default function SettingsView({ onExport, onImport, onReset }) {
     } else {
       setRunnerMessage({
         ok: false,
-        text: res.errorMessage || res.compileOutput || res.stderr || 'Không thể kết nối Endpoint.',
+        text: health.errorMessage || res.errorMessage || res.compileOutput || res.stderr || 'Không thể kết nối Endpoint.',
       });
     }
   };
@@ -124,13 +143,13 @@ export default function SettingsView({ onExport, onImport, onReset }) {
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 font-mono text-[11px] leading-relaxed text-slate-600 dark:border-[#30363D] dark:bg-[#0D1117]/80 dark:text-[#8B949E]">
-          <div className="font-bold text-slate-800 dark:text-[#E6EDF3]">Giao thức POST JSON mong đợi:</div>
+          <div className="font-bold text-slate-800 dark:text-[#E6EDF3]">Chế độ Local Judge Bridge (khuyên dùng trên Windows):</div>
           <div className="mt-1">
-            Request: <code>{`{ "language": "cpp", "version": "17", "code": "...", "stdin": "..." }`}</code>
+            1. Chạy lệnh: <code>python tools/local_judge.py --serve --port 8787</code>
           </div>
           <div>
-            Response:{' '}
-            <code>{`{ "stdout": "...", "stderr": "...", "compile_output": "...", "exit_code": 0, "runtime_ms": 12 }`}</code>
+            2. Nếu mở bản web HTTPS (Vercel) bị trình duyệt chặn gọi <code>http://127.0.0.1:8787</code>, hãy chạy{' '}
+            <code>npm run dev</code> và mở <code>http://localhost:3000</code> hoặc tải gói Subtask (.zip) về chạy <code>run.bat</code>.
           </div>
         </div>
 
@@ -150,7 +169,7 @@ export default function SettingsView({ onExport, onImport, onReset }) {
                 onChange={(e) =>
                   setRunnerConfig((prev) => ({ ...prev, endpointUrl: e.target.value }))
                 }
-                placeholder="https://your-cpp-runner.example.com/run"
+                placeholder="http://127.0.0.1:8787"
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none dark:border-[#30363D] dark:bg-[#0D1117] dark:text-[#E6EDF3]"
               />
             </div>
@@ -244,7 +263,7 @@ export default function SettingsView({ onExport, onImport, onReset }) {
               ) : (
                 <Play className="h-3.5 w-3.5" />
               )}
-              <span>Kiểm tra kết nối</span>
+              <span>Kiểm tra kết nối Local Judge</span>
             </button>
 
             <button

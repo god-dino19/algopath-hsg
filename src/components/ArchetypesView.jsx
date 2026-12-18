@@ -9,6 +9,7 @@ import {
   Search,
   Sparkles,
   Tag,
+  Zap,
 } from 'lucide-react';
 import { normalizeVietnamese } from '../utils/cppro';
 import {
@@ -16,6 +17,7 @@ import {
   fetchAnalysisSummary,
   fetchProblemTags,
 } from '../utils/cpproClient';
+import ReflexTrainer30s from './ReflexTrainer30s';
 
 const TIERS = [
   { id: 'all', label: 'Tất cả cấp thi' },
@@ -30,6 +32,7 @@ export default function ArchetypesView({ onOpenProblemSlug, onOpenLesson }) {
   const [archetypes, setArchetypes] = useState([]);
   const [problemTags, setProblemTags] = useState(null);
 
+  const [subMode, setSubMode] = useState('atlas'); // 'atlas' | 'reflex'
   const [selectedTier, setSelectedTier] = useState('all');
   const [keywordQuery, setKeywordQuery] = useState('');
   const [selectedId, setSelectedId] = useState(null);
@@ -69,7 +72,10 @@ export default function ArchetypesView({ onOpenProblemSlug, onOpenLesson }) {
         arch.name,
         arch.id,
         ...(arch.triggers || []),
+        ...(arch.top_triggers || []).map((t) => t.term),
         ...(arch.question_forms || []),
+        ...(arch.false_triggers || []).flatMap((f) => [f.phrase, f.why_trap, f.actual_direction]),
+        ...(arch.story_mappings || []).flatMap((s) => [s.disguise, s.model]),
         ...(arch.pitfalls || []),
       ];
       return normalizeVietnamese(fields.join(' ')).includes(norm);
@@ -184,6 +190,42 @@ export default function ArchetypesView({ onOpenProblemSlug, onOpenLesson }) {
       {/* Data-Ready Interactive Explorer */}
       {state === 'ready' && (
         <>
+          {/* Sub-Tabs: Tra cứu & Từ điển | Luyện phản xạ 30s */}
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-[#30363D] dark:bg-[#0D1117]">
+            <button
+              type="button"
+              onClick={() => setSubMode('atlas')}
+              className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                subMode === 'atlas'
+                  ? 'bg-white text-blue-700 shadow-xs dark:bg-[#161B22] dark:text-[#58A6FF]'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-[#8B949E] dark:hover:text-[#E6EDF3]'
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>Tra cứu & Từ điển</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubMode('reflex')}
+              className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                subMode === 'reflex'
+                  ? 'bg-white text-blue-700 shadow-xs dark:bg-[#161B22] dark:text-[#58A6FF]'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-[#8B949E] dark:hover:text-[#E6EDF3]'
+              }`}
+            >
+              <Zap className="h-3.5 w-3.5 text-amber-500" />
+              <span>Luyện phản xạ 30s</span>
+            </button>
+          </div>
+
+          {subMode === 'reflex' ? (
+            <ReflexTrainer30s
+              archetypes={archetypes}
+              problemTags={problemTags || {}}
+              onOpenProblemSlug={onOpenProblemSlug}
+            />
+          ) : (
+            <>
           {/* Summary KPI Strip + Filters */}
           <div className="algo-card space-y-4 p-4 sm:p-5">
             {summary && (
@@ -400,6 +442,93 @@ export default function ArchetypesView({ onOpenProblemSlug, onOpenLesson }) {
                       </div>
                     )}
 
+                  {/* 5 New Collapsible Deep-Coaching Cards */}
+                  <div className="space-y-2">
+                    {Array.isArray(activeArchetype.preconditions) && activeArchetype.preconditions.length > 0 && (
+                      <details open className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#30363D] dark:bg-[#0D1117]">
+                        <summary className="cursor-pointer text-xs font-bold tracking-wider text-slate-700 uppercase select-none dark:text-[#E6EDF3]">
+                          Điều kiện tiên quyết (Preconditions · {activeArchetype.preconditions.length})
+                        </summary>
+                        <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-slate-700 dark:text-[#C9D1D9]">
+                          {activeArchetype.preconditions.map((pre, i) => (
+                            <li key={i}>{pre}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+
+                    {Array.isArray(activeArchetype.false_triggers) && activeArchetype.false_triggers.length > 0 && (
+                      <details className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 dark:border-amber-500/30 dark:bg-amber-950/20">
+                        <summary className="cursor-pointer text-xs font-bold tracking-wider text-amber-800 uppercase select-none dark:text-amber-300">
+                          Bẫy từ khóa giả (False Triggers · {activeArchetype.false_triggers.length})
+                        </summary>
+                        <div className="mt-2 space-y-2 text-xs text-slate-700 dark:text-[#C9D1D9]">
+                          {activeArchetype.false_triggers.map((ft, i) => (
+                            <div key={i} className="rounded-lg border border-amber-200/80 bg-white/80 p-2.5 dark:border-amber-500/20 dark:bg-[#161B22]">
+                              <div className="font-semibold text-amber-900 dark:text-amber-200">“{ft.phrase}”</div>
+                              <div className="mt-0.5">{ft.why_trap}</div>
+                              <div className="mt-0.5 font-semibold text-blue-700 dark:text-[#58A6FF]">→ {ft.actual_direction}</div>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+
+                    {Array.isArray(activeArchetype.story_mappings) && activeArchetype.story_mappings.length > 0 && (
+                      <details className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#30363D] dark:bg-[#0D1117]">
+                        <summary className="cursor-pointer text-xs font-bold tracking-wider text-slate-700 uppercase select-none dark:text-[#E6EDF3]">
+                          Vỏ bọc đề thi thường gặp (Story Mappings · {activeArchetype.story_mappings.length})
+                        </summary>
+                        <ul className="mt-2 space-y-1.5 text-xs text-slate-700 dark:text-[#C9D1D9]">
+                          {activeArchetype.story_mappings.map((sm, i) => (
+                            <li key={i} className="rounded-lg border border-slate-200 bg-white p-2 dark:border-[#30363D] dark:bg-[#161B22]">
+                              <span className="font-semibold text-slate-900 dark:text-[#E6EDF3]">{sm.disguise}</span>
+                              <span className="mx-1.5 text-slate-400">→</span>
+                              <span>{sm.model}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+
+                    {Array.isArray(activeArchetype.subtask_ladder) && activeArchetype.subtask_ladder.length > 0 && (
+                      <details className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#30363D] dark:bg-[#0D1117]">
+                        <summary className="cursor-pointer text-xs font-bold tracking-wider text-slate-700 uppercase select-none dark:text-[#E6EDF3]">
+                          Thang ăn điểm Subtask (Subtask Ladder · {activeArchetype.subtask_ladder.length})
+                        </summary>
+                        <div className="mt-2 space-y-1.5 text-xs">
+                          {activeArchetype.subtask_ladder.map((sl, i) => (
+                            <div key={i} className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 dark:border-[#30363D] dark:bg-[#161B22]">
+                              <span className="font-bold text-slate-900 dark:text-[#E6EDF3]">{sl.tier}</span>
+                              <span className="font-mono text-[11px] text-blue-700 dark:text-[#58A6FF]">{sl.bound} · {sl.complexity}</span>
+                              <p className="w-full text-slate-600 dark:text-[#C9D1D9]">{sl.approach}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+
+                    {Array.isArray(activeArchetype.combo_playbook) && activeArchetype.combo_playbook.length > 0 && (
+                      <details className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-500/30 dark:bg-emerald-950/20">
+                        <summary className="cursor-pointer text-xs font-bold tracking-wider text-emerald-800 uppercase select-none dark:text-emerald-300">
+                          Combo Playbook (Phối hợp thuật toán · {activeArchetype.combo_playbook.length})
+                        </summary>
+                        <div className="mt-2 space-y-2 text-xs text-slate-700 dark:text-[#C9D1D9]">
+                          {activeArchetype.combo_playbook.map((cb, i) => (
+                            <div key={i} className="rounded-lg border border-emerald-200/80 bg-white/80 p-2.5 dark:border-emerald-500/20 dark:bg-[#161B22]">
+                              <div className="flex items-center justify-between gap-2 font-semibold text-emerald-900 dark:text-emerald-200">
+                                <span>+ {cb.partner_name}</span>
+                                <span className="font-mono text-[11px] opacity-80">{cb.count} bài thực tế</span>
+                              </div>
+                              <div className="mt-0.5">{cb.trigger}</div>
+                              <div className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-[#8B949E]">Thứ tự code: {cb.code_order}</div>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+                  </div>
+
                   {Array.isArray(activeArchetype.pitfalls) && activeArchetype.pitfalls.length > 0 && (
                     <div className="space-y-1.5">
                       <h3 className="text-xs font-bold tracking-wider text-rose-600 uppercase dark:text-rose-400">
@@ -476,6 +605,8 @@ export default function ArchetypesView({ onOpenProblemSlug, onOpenLesson }) {
               )}
             </div>
           </div>
+            </>
+          )}
         </>
       )}
     </div>

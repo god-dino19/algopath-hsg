@@ -276,7 +276,7 @@ export function saveCodeDraft(
 
 export function getDefaultRunnerConfig(): RemoteRunnerConfig {
   return {
-    endpointUrl: '',
+    endpointUrl: 'http://127.0.0.1:8787',
     headerName: '',
     headerValue: '',
     timeoutMs: 8000,
@@ -493,6 +493,8 @@ export async function executeRemoteCpp(
     };
   } catch (err: unknown) {
     const isAbort = err instanceof Error && err.name === 'AbortError';
+    const isLocalhost =
+      validUrl.hostname === '127.0.0.1' || validUrl.hostname === 'localhost';
     return {
       ok: false,
       verdict: isAbort ? 'TLE' : 'ERR',
@@ -502,7 +504,192 @@ export async function executeRemoteCpp(
       runtimeMs: Math.round(performance.now() - startedAt),
       errorMessage: isAbort
         ? `Quá thời gian chờ (${config.timeoutMs} ms).`
-        : 'Không thể kết nối tới C++17 Remote Judge Endpoint (kiểm tra CORS / mạng / URL). Bạn vẫn có thể dùng chế độ Chấm Output dán tay offline.',
+        : isLocalhost
+          ? 'Chưa bật Local Judge. Hãy mở cửa sổ dòng lệnh và chạy: python tools/local_judge.py --serve --port 8787'
+          : 'Không thể kết nối tới C++17 Remote Judge Endpoint (kiểm tra CORS / mạng / URL). Bạn vẫn có thể dùng chế độ Chấm Output dán tay offline.',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export interface LocalJudgeHealth {
+  ok: boolean;
+  gppAvailable: boolean;
+  gppVersion: string;
+  gppPath: string;
+  guide: string;
+  errorMessage?: string;
+}
+
+export async function checkLocalJudgeHealth(config: RemoteRunnerConfig): Promise<LocalJudgeHealth> {
+  const rawUrl = (config.endpointUrl || '').trim();
+  if (!rawUrl) {
+    return {
+      ok: false,
+      gppAvailable: false,
+      gppVersion: '',
+      gppPath: '',
+      guide: '',
+      errorMessage: 'Chưa nhập Endpoint URL.',
+    };
+  }
+  try {
+    const parsed = new URL(rawUrl);
+    const healthUrl = `${parsed.origin}/health`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Math.min(config.timeoutMs || 5000, 5000));
+    try {
+      const res = await fetch(healthUrl, { method: 'GET', signal: controller.signal });
+      if (!res.ok) {
+        return {
+          ok: false,
+          gppAvailable: false,
+          gppVersion: '',
+          gppPath: '',
+          guide: '',
+          errorMessage: `Local Judge trả về HTTP ${res.status}`,
+        };
+      }
+      const data = await res.json();
+      return {
+        ok: Boolean(data?.ok),
+        gppAvailable: Boolean(data?.gpp_available),
+        gppVersion: String(data?.version || data?.gpp_version || ''),
+        gppPath: String(data?.path || data?.gpp_path || ''),
+        guide: String(data?.guide || ''),
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch {
+    return {
+      ok: false,
+      gppAvailable: false,
+      gppVersion: '',
+      gppPath: '',
+      guide: '',
+      errorMessage:
+        'Không kết nối được Local Judge. Hãy chạy: python tools/local_judge.py --serve --port 8787 (nếu đang mở bản HTTPS, trình duyệt có thể chặn HTTP localhost — nên chạy npm run dev).',
+    };
+  }
+}
+
+export interface SubtaskJudgePayload {
+  main_cpp: string;
+  brute_cpp?: string;
+  checker_cpp?: string;
+  compare_mode: string;
+  stop_on_fail?: boolean;
+  subtasks: Array<{
+    id: string;
+    name: string;
+    points: number;
+    mode: string;
+    time_limit_ms: number;
+    tests: Array<{ name: string; input: string; expected?: string }>;
+  }>;
+}
+
+export interface SubtaskJudgeResult {
+  ok: boolean;
+  verdict: string;
+  error?: string;
+  guide?: string;
+  compile_output?: string;
+  verified_score: number;
+  perf_only_score: number;
+  total_points: number;
+  subtasks: Array<{
+    id: string;
+    name: string;
+    points: number;
+    requested_mode: string;
+    effective_mode: string;
+    verdict: string;
+    max_runtime_ms: number;
+    passed_tests: number;
+    total_tests: number;
+    tests: Array<{
+      name: string;
+      verdict: string;
+      runtime_ms: number;
+      first_diff?: { line: number; expected: string; actual: string; reason: string } | null;
+      note?: string;
+    }>;
+  }>;
+  hack?: {
+    subtask_id: string;
+    test_name: string;
+    verdict: string;
+    input: string;
+    expected?: string;
+    actual?: string;
+    note?: string;
+  } | null;
+}
+
+export async function executeSubtaskJudge(
+  config: RemoteRunnerConfig,
+  payload: SubtaskJudgePayload
+): Promise<SubtaskJudgeResult> {
+  const rawUrl = (config.endpointUrl || '').trim() || 'http://127.0.0.1:8787';
+  let judgeUrl: string;
+  try {
+    const parsed = new URL(rawUrl);
+    judgeUrl = `${parsed.origin}/judge`;
+  } catch {
+    return {
+      ok: false,
+      verdict: 'ERR',
+      error: 'Endpoint URL không hợp lệ.',
+      verified_score: 0,
+      perf_only_score: 0,
+      total_points: 0,
+      subtasks: [],
+    };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), Math.max(config.timeoutMs || 15000, 20000));
+  try {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    };
+    if (config.headerName && config.headerValue) {
+      headers[config.headerName] = config.headerValue;
+    }
+    const res = await fetch(judgeUrl, {
+      method: 'POST',
+      headers,
+      signal: controller.signal,
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      return {
+        ok: false,
+        verdict: 'ERR',
+        error: `Local Judge trả về HTTP ${res.status}`,
+        verified_score: 0,
+        perf_only_score: 0,
+        total_points: 0,
+        subtasks: [],
+      };
+    }
+    return (await res.json()) as SubtaskJudgeResult;
+  } catch (err: unknown) {
+    const isAbort = err instanceof Error && err.name === 'AbortError';
+    return {
+      ok: false,
+      verdict: 'ERR',
+      error: isAbort
+        ? 'Quá thời gian chờ Local Judge.'
+        : 'Không kết nối được Local Judge (http://127.0.0.1:8787). Hãy chạy: python tools/local_judge.py --serve --port 8787',
+      verified_score: 0,
+      perf_only_score: 0,
+      total_points: 0,
+      subtasks: [],
     };
   } finally {
     clearTimeout(timer);
