@@ -10,7 +10,15 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.env
+.env.local
+.env.*.local
 *.local
+*.tmp
+*.bak
+.cache/
+Thumbs.db
+Desktop.ini
 
 # Editor directories and files
 .vscode/*
