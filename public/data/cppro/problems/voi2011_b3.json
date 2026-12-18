@@ -1,0 +1,13 @@
+{
+  "id": 2290,
+  "slug": "voi2011_b3",
+  "problem_code": "voi2011_b3",
+  "title": "VOI 11 Bài 3: Hàng cây",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Một trang trại lớn có $n$ cây cảnh với độ cao khác nhau từng đôi. Các cây này được xếp theo một hàng dọc. Ông chủ trang trại là người có đầu óc thẩm mỹ nên hàng cây được bố trí có tính chất không đơn điệu sau đây: “Đi từ đầu hàng đến cuối hàng không có $3$ cây (không nhất thiết phải liên tiếp) có chiều cao giảm dần”.\n\nMột hôm ông chủ mua thêm một cây cảnh mới có chiều cao lớn hơn chiều cao của tất cả các cây đã có. Ông ta muốn xếp cây cảnh mới vào một trong $n + 1$ vị trí có thể của hàng cây đang có (vào vị trí đầu hàng, vị trí sau cây thứ nhất của hàng, vị trí sau cây thứ hai của hàng, ..., vị trí sau cây thứ $n$ của hàng) sao cho hàng cây thu được vẫn thỏa mãn yêu cầu về tính không đơn điệu nêu trên.\n\n**Yêu cầu:**\n\n- Hãy cho biết có bao nhiêu cách xếp cây cảnh cao nhất mới mua vào hàng cây sao cho vẫn đảm bảo điều kiện về tính không đơn điệu.\n- Giả sử mỗi ngày ông chủ muốn xếp $n + 1$ cây đã có thành hàng cây đảm bảo yêu cầu về tính không đơn điệu và hai hàng cây của hai ngày khác nhau là không trùng nhau, hãy giúp ông chủ tính xem việc đó có thể diễn ra nhiều nhất là bao nhiêu ngày.\n\n## Input\n\nVào từ file văn bản `TREELINE.INP`\n\n- Dòng thứ nhất chứa hai số nguyên dương $n$ và $h$ tương ứng là số lượng cây và chiều cao của cây cao nhất. Biết rằng $n \\le 10^5$, $h \\le 10^6$.\n- Dòng thứ hai chứa $n$ số nguyên dương (mỗi số đều nhỏ hơn $h$) tương ứng là dãy chiều cao của $n$ cây được xếp ban đầu.\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `TREELINE.OUT`\n\n- Dòng thứ nhất ghi một số nguyên là số cách xếp cây cao nhất vào hàng cây.\n- Dòng thứ hai ghi một số nguyên là phần dư trong phép chia số ngày lớn nhất tìm được cho $10^9$.\n\n## Sample Input\n```\n2 2011\n11 1\n```\n\n## Sample Output\n```\n2\n5\n```\n\n## Subtask\n\n- **Ràng buộc**: $50\\%$ số tests ứng với $50\\%$ số điểm của bài có $2 \\le n \\le 15$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2011_b3"
+}

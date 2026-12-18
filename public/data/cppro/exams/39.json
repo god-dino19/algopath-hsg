@@ -1,0 +1,34 @@
+[
+  {
+    "id": 835,
+    "problem_code": "ts10_lamdong2026_bai1",
+    "title": "TS10 Lâm Đồng 2026 - Bài 1: Số lớn nhất",
+    "points": 40.0,
+    "public_slug": "ts10_lamdong2026_bai1",
+    "problem_url": "/problems/ts10_lamdong2026_bai1"
+  },
+  {
+    "id": 836,
+    "problem_code": "ts10_lamdong2026_bai2",
+    "title": "TS10 Lâm Đồng 2026 - Bài 2: Tổng các chữ số",
+    "points": 60.0,
+    "public_slug": "ts10_lamdong2026_bai2",
+    "problem_url": "/problems/ts10_lamdong2026_bai2"
+  },
+  {
+    "id": 837,
+    "problem_code": "ts10_lamdong2026_bai3",
+    "title": "TS10 Lâm Đồng 2026 - Bài 3: Dãy số nguyên tố",
+    "points": 50.0,
+    "public_slug": "ts10_lamdong2026_bai3",
+    "problem_url": "/problems/ts10_lamdong2026_bai3"
+  },
+  {
+    "id": 838,
+    "problem_code": "ts10_lamdong2026_bai4",
+    "title": "TS10 Lâm Đồng 2026 - Bài 4: Đếm số",
+    "points": 50.0,
+    "public_slug": "ts10_lamdong2026_bai4",
+    "problem_url": "/problems/ts10_lamdong2026_bai4"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 1789,
+  "slug": "hsg9_quangninh2026_b1",
+  "problem_code": "hsg9_quangninh2026_b1",
+  "title": "HSG9 Quảng Ninh 2026 - Bài 1: Tiền công",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một công nhân tham gia một đợt làm thêm kéo dài liên tiếp trong ~d~ ngày. Ngày bắt đầu của đợt làm thêm này là ngày thứ ~k~ trong tuần. Tiền công làm việc hàng ngày được quy định như sau:\n\n- **Các ngày từ thứ Hai đến thứ Sáu:** Tiền công là ~a~ đồng mỗi ngày;\n- **Các ngày thứ Bảy và Chủ Nhật:** Tiền công là ~b~ đồng mỗi ngày.\n\n**Yêu cầu:** Cho biết các giá trị ~k,d,a~ và ~b~, hãy tính tổng số tiền công mà người công nhân đó nhận được sau khi kết thúc ~d~ ngày làm việc.\n\n## Input\n\nTừ tệp văn bản sal.inp gồm một dòng duy nhất chứa 4 số nguyên ~k,d,a,b~:\n\n- ~k~ là thứ bắt đầu (~2 \\le k \\le 8~, trong đó 2 là thứ Hai, 3 là thứ Ba, ..., 8 là Chủ Nhật);\n- ~d~ là tổng số ngày làm việc ~(1 \\le d \\le 1000)~;\n- ~a,b~ là tiền công tương ứng ~(1 \\le a,b \\le 10^5)~.\n\n## Output\n\nGhi ra tệp văn bản sal.out một dòng duy nhất chứa một số nguyên là tổng số tiền công nhận được.\n\n*Các số trên một dòng của dữ liệu vào được ghi cách nhau bởi một dấu cách.*\n\n## Sample Input 1\n\n```text\n2 4 3 5\n```\n\n## Sample Output 1\n\n```text\n12\n```\n\n## Sample Input 2\n\n```text\n2 7 2 4\n```\n\n## Sample Output 2\n\n```text\n18\n```\n\n## Sample Input 3\n\n```text\n4 14 2 3\n```\n\n## Sample Output 3\n\n```text\n32\n```\n\n## Sample Input 4\n\n```text\n3 12 1 2\n```\n\n## Sample Output 4\n\n```text\n15\n```\n\n## Subtask\n\n- **Ràng buộc 1:** ~80\\%~ số test ứng với ~80\\%~ số điểm của bài có ~1 \\le d \\le 5,k=2~;\n- **Ràng buộc 2:** ~20\\%~ số test ứng với ~20\\%~ số điểm của bài có ~6 \\le d \\le 1000~.\n\n## Note\n\n**Giải thích test 1:** ~k=2,d=4,a=3,b=5~ tức là công nhân bắt đầu làm từ thứ Hai và ~d=4~ nên sẽ làm liên tiếp các ngày thứ Hai, Ba, Tư và thứ Năm. Vì vậy tiền công là ~d*a=4*3=12~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangninh2026_b1"
+}

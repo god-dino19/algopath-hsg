@@ -1,0 +1,13 @@
+{
+  "id": 1373,
+  "slug": "hsg9_angiang2026_b1",
+  "problem_code": "hsg9_angiang2026_b1",
+  "title": "HSG9 An Giang 2026 - Bài 1: Ngôi nhà",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Có <code class=\"language-math math-inline\">N</code> ngôi nhà xếp thành hàng ngang (<code class=\"language-math math-inline\">1 \\le N \\le 500</code>). Chiều cao các ngôi nhà là <code class=\"language-math math-inline\">H[1]</code>, <code class=\"language-math math-inline\">H[2]</code>, …,\n<code class=\"language-math math-inline\">H</code>[<code class=\"language-math math-inline\">N</code>]. Qui ước bãi biển ở bên phải dãy ngôi nhà theo hướng từ trước nhìn vào nhà. Một ngôi\nnhà nhìn thấy bãi biển nếu tất cả các ngôi nhà bên phải nó đều thấp hơn nó.</p>\n\n<p><strong>Yêu cầu:</strong> Viết chương trình tính số lượng ngôi nhà nhìn thấy bãi biển.</p>\n\n<p><em><strong>Dữ liệu vào:</strong></em> Cho trong tập tin <code>BAI01.INP</code> gồm nhiều dòng:</p>\n\n<ul>\n<li>Dòng thứ nhất chứa số tự nhiên <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">1 \\le N \\le 500</code>);</li>\n<li>Dòng thứ hai gồm <code class=\"language-math math-inline\">N</code> số tự nhiên biểu thị độ cao các ngôi nhà (<code class=\"language-math math-inline\">H[i] \\le 100</code>, với\n<code class=\"language-math math-inline\">i = 1, 2, 3, \\ldots , N</code>), mỗi số cách nhau một ký tự khoảng trắng.</li>\n</ul>\n\n<p><em><strong>Dữ liệu ra:</strong></em> Ghi vào tập tin <code>BAI01.OUT</code> là một số duy nhất (Số lượng ngôi nhà nhìn\nthấy bãi biển).</p>\n\n## Sample Input\n\n```text\n6\n7 6 8 9 12 11\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n<p>2 là số ngôi nhà nhìn thấy bãi biển (ngôi nhà có chiều cao là 12, 11)</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_angiang2026_b1"
+}

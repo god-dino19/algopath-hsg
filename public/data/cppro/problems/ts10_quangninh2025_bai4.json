@@ -1,0 +1,13 @@
+{
+  "id": 249,
+  "slug": "ts10_quangninh2025_bai4",
+  "problem_code": "ts10_quangninh2025_bai4",
+  "title": "TS10 Quảng Ninh 2025 – Bài 4: Dãy con chung",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nCho dãy ~A~ gồm ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~. Giá trị ~n~ được gọi là **độ dài** của dãy ~A~.\n\n**Dãy con** của ~A~ là chính ~A~ hoặc là dãy nhận được từ dãy ban đầu bằng cách bỏ đi một số phần tử.\n\nDãy ~A~ được gọi là **dãy không giảm** nếu thỏa mãn: ~a_1 \\le a_2 \\le \\cdots \\le a_n~.\n\nCho dãy ~A~ gồm ~n~ số nguyên và dãy ~B~ gồm ~m~ số nguyên. Dãy ~C~ được gọi là **dãy con chung** của ~A~ và ~B~ nếu ~C~ vừa là dãy con của ~A~, vừa là dãy con của ~B~.\n\n**Yêu cầu:** Cho hai dãy ~A~ và ~B~ chỉ chứa các số ~0~ và ~1~, dãy ~A~ có ~n~ phần tử, dãy ~B~ có ~m~ phần tử. Hãy xác định độ dài lớn nhất của **dãy con chung không giảm** của ~A~ và ~B~.\n\n## Input\n- Dòng đầu chứa một số nguyên ~n~ (~1 \\le n \\le 2 \\cdot 10^5~) là số phần tử của dãy ~A~;\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ (~0 \\le a_i \\le 1~; ~i = 1, 2, \\ldots, n~) là các phần tử của dãy ~A~;\n- Dòng thứ ba chứa một số nguyên ~m~ (~1 \\le m \\le 2 \\cdot 10^5~) là số phần tử của dãy ~B~;\n- Dòng thứ tư chứa ~m~ số nguyên ~b_1, b_2, \\ldots, b_m~ (~0 \\le b_i \\le 1~; ~i = 1, 2, \\ldots, m~) là các phần tử của dãy ~B~.\n\n## Output\n- Một số nguyên duy nhất là độ dài lớn nhất của dãy con chung không giảm của ~A~ và ~B~.\n\n## Ví dụ 1\n\n### Input\n```\n7\n0 0 0 1 0 1 1\n6\n0 0 1 1 0 1\n```\n\n### Output\n```\n5\n```\n\n## Giải thích 1\nDãy con chung không giảm dài nhất là ~0, 0, 1, 1, 1~.\n\n## Ví dụ 2\n\n### Input\n```\n3\n1 1 1\n5\n1 0 1 0 0\n```\n\n### Output\n```\n2\n```\n\n## Giới hạn\n- **25%** số điểm tương ứng với số test có ~a_i = 1~ với mọi ~i = 1, 2, \\ldots, n~; ~1 \\le m, n \\le 3000~;\n- **25%** số điểm khác tương ứng với số test có ~m = n~; ~a_i = b_i~ với ~i = 1, 2, \\ldots, n~; ~1 \\le m, n \\le 3000~;\n- **25%** số điểm khác tương ứng với số test có ~1 \\le m, n \\le 3000~;\n- **25%** số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangninh2025_bai4"
+}

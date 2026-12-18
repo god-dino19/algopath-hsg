@@ -1,0 +1,13 @@
+{
+  "id": 1138,
+  "slug": "dtqg_quangngai2026_bai3",
+  "problem_code": "dtqg_quangngai2026_bai3",
+  "title": "ĐTQG Quảng Ngãi 2026 - Bài 3: ONGDAN",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Một công ty quản lý $n$ trạm bơm dầu (đánh số 1 đến $n$) nối với nhau bởi $m$ đường ống hai chiều. Giữa hai trạm có thể có nhiều hơn một đường ống nối trực tiếp (đường ống song song), không có đường ống nào nối một trạm với chính nó và toàn bộ mạng lưới là liên thông.\n\nMột đường ống được gọi là yếu điểm nếu việc loại bỏ riêng đường ống đó khiến mạng lưới mất tính liên thông. Nếu loại bỏ đồng thời tất cả các yếu điểm, các trạm còn lại sẽ tách thành một số cụm (hai trạm bất kỳ trong cùng một cụm luôn còn giữ được liên thông với nhau, một cụm có thể chỉ có một trạm). Trạm thứ $i$ có sản lượng $p_i$; sản lượng của một cụm là tổng sản lượng các trạm thuộc cụm đó.\n\nCó thể chứng minh rằng nếu coi mỗi cụm là một đỉnh, mỗi yếu điểm nối hai cụm khác nhau là một cạnh, thì cấu trúc thu được giữa các cụm luôn là một cây. Công ty muốn chọn ra một đường đi giữa hai cụm bất kỳ trên cây đó (có thể chỉ gồm một cụm duy nhất) sao cho tổng sản lượng của các cụm nằm trên đường đi là lớn nhất. Hãy tìm giá trị lớn nhất đó.\n\n## Input\n\nDữ liệu vào từ tệp văn bản ONGDAN.INP có cấu trúc:\n\n- Dòng 1: hai số nguyên $n,m$ $(1 \\le n \\le 2 \\times 10^5; n-1 \\le m \\le 4 \\times 10^5)$;\n- Dòng 2: $n$ số nguyên $p_1,\\ldots,p_n$ $(1 \\le i \\le n; 1 \\le p_i \\le 10^9)$;\n- $m$ dòng tiếp theo, mỗi dòng 2 số nguyên $u_j,v_j$ - đường ống hai chiều nối trạm $u_j$ và trạm $v_j$ $(1 \\le j \\le m; 1 \\le u_j,v_j \\le n)$.\n\nCác số trên cùng một dòng cách nhau bởi một dấu cách.\n\n## Output\n\nMột số nguyên là tổng sản lượng lớn nhất có thể đạt được.\n\n## Sample Input\n\n```text\n6 7\n3 1 4 1 5 9\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n5 6\n```\n\n## Sample Output\n\n```text\n23\n```\n\n## Note\n\nCác trạm 1,2,3 tạo một tam giác (đường ống khép kín) nên không có yếu điểm nào trong đó - cả 3 trạm thuộc cùng một cụm A, sản lượng $3+1+4=8$. Trạm 4 đứng riêng (cụm B, sản lượng 1). Hai trạm 5,6 được nối bởi 2 đường ống song song nên cũng không phải yếu điểm - cụm C, sản lượng $5+9=14$. Đường ống $(3,4)$ và $(4,5)$ đều là yếu điểm, nối 3 cụm A-B-C thành một cây (một đường thẳng). Đường đi có tổng sản lượng lớn nhất là đi qua cả 3 cụm A-B-C: $8+1+14=23$.\n\n## Subtask\n\n- Subtask 1: 70% số test có $n \\le 2 \\times 10^3; m \\le 4 \\times 10^3$;\n- Subtask 2: 30% số test có $n \\le 2 \\times 10^5; m \\le 4 \\times 10^5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2026_bai3"
+}

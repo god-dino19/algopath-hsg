@@ -1,0 +1,13 @@
+{
+  "id": 70,
+  "slug": "ts10_thainguyen2026_bai1",
+  "problem_code": "ts10_thainguyen2026_bai1",
+  "title": "TS10 Thái Nguyên 2026 – Bài 1: Mã số đặc biệt",
+  "difficulty": "easy",
+  "full_score": "600.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong chương trình trải nghiệm \"Thái Nguyên - Thủ đô gió ngàn - Vẻ đẹp tiềm ẩn\", trường THCS Hoa Sen tổ chức cho học sinh đi trải nghiệm tại các khu di tích lịch sử, du lịch sinh thái trong tỉnh Thái Nguyên.\n\nTại không gian văn hóa chè Tân Cương, mỗi bạn học sinh khi vào cổng tham quan sẽ được phát một tấm vé có in một số nguyên dương. Để tăng thêm tính hấp dẫn, Ban tổ chức thông báo: \"Những học sinh sở hữu tấm vé có **Mã số đặc biệt** sẽ nhận được một phần quà từ Ban tổ chức\".\n\nMột mã số được coi là **Mã số đặc biệt** nếu tổng các chữ số của nó chia hết cho số lượng chữ số của chính nó.\n\nVí dụ:\n- Mã số ~132~ là **Mã số đặc biệt** vì: tổng các chữ số của ~132~ là ~1 + 3 + 2 = 6~, số lượng các chữ số là ~3~ (~6~ chia hết cho ~3~).\n- Mã số ~251~ không phải là **Mã số đặc biệt** vì: tổng các chữ số của ~251~ là ~2 + 5 + 1 = 8~, số lượng các chữ số là ~3~ (~8~ không chia hết cho ~3~).\n\n**Yêu cầu:** Hãy viết chương trình đếm xem có bao nhiêu bạn học sinh may mắn trúng thưởng và nhận được phần quà từ Ban tổ chức (tức là đếm số lượng số đặc biệt không vượt quá ~n~).\n\n## Dữ liệu vào\n- Một dòng duy nhất chứa số nguyên dương ~n~ (~1 \\le n \\le 10^6~).\n\n## Kết quả\n- Một dòng duy nhất ghi ra số lượng số đặc biệt trong đoạn từ ~1~ đến ~n~.\n\n## Giới hạn\n- ~1 \\le n \\le 10^6~\n\n### Điểm số (Subtasks)\n- **Subtask 1 (30% số điểm):** ~1 \\le n < 10~.\n- **Subtask 2 (70% số điểm):** ~10 \\le n \\le 10^6~.\n\n## Ví dụ\n\n### Input:\n\n```\n15\n```\n\n### Output:\n\n```\n12\n```\n\n\n### Giải thích:\nTừ ~1~ đến ~15~ có ~12~ số: ~1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15~ thỏa mãn yêu cầu.\nCác số ~10, 12, 14~ không thỏa mãn vì cả hai số có số lượng chữ số là ~2~, tổng các chữ số: ~1+0=1, 1+2=3, 1+4=5~ đều không chia hết cho ~2~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thainguyen2026_bai1"
+}

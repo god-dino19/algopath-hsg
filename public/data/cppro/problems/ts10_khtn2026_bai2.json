@@ -1,0 +1,13 @@
+{
+  "id": 97,
+  "slug": "ts10_khtn2026_bai2",
+  "problem_code": "ts10_khtn2026_bai2",
+  "title": "TS10 KHTN 2026 - Bài 2: CARD",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "Bạn có ~N~ lá bài đặt thành một hàng, lá bài thứ ~i~ có giá trị ~a_i~.\n\nBạn chơi trò chơi sau:\n\n- Trong mỗi lượt, lấy hai lá bài ở đầu hàng bên trái ra so sánh giá trị.\n- Nếu một lá bài có giá trị lớn hơn, lá lớn hơn này được đặt lại vào đầu hàng, lá nhỏ hơn bị loại bỏ.\n- Nếu hai lá bài có giá trị bằng nhau, cả hai đều bị loại bỏ.\n\nLặp lại cho đến khi còn tối đa ~1~ lá bài.\n\nHãy in ra giá trị của lá bài còn lại cuối cùng. Nếu không còn lá bài nào, in ra ~0~.\n\n## Input\n\nGồm ~2~ dòng:\n\n- Dòng đầu tiên chứa một số nguyên dương ~N~ ~(1 \\le N \\le 10^5)~.\n- Dòng thứ hai chứa ~N~ số nguyên dương ~a_1, a_2, ..., a_N~ ~(1 \\le a_i \\le 10^9, 1 \\le i \\le N)~.\n\n## Output\n\nIn ra một số nguyên duy nhất: giá trị lá bài còn lại, hoặc ~0~ nếu không còn lá nào.\n\n## Sample Input 1\n```\n5\n3 1 4 1 5\n```\n\n## Sample Output 1\n```\n5\n```\n\n## Sample Input 2\n```\n4\n2 2 3 3\n```\n\n## Sample Output 2\n```\n0\n```\n\n## Subtask\n\n- ~40\\%~ số test có ~N \\le 10^3~.\n- ~60\\%~ không có ràng buộc thêm.\n\n## Explanation\n\nVới ví dụ ~1~:\n\n- Lượt ~1~: so ~3~ và ~1~, ~3~ lớn hơn, hàng còn lại: ~[3, 4, 1, 5]~.\n- Lượt ~2~: so ~3~ và ~4~, ~4~ lớn hơn, hàng còn lại: ~[4, 1, 5]~.\n- Lượt ~3~: so ~4~ và ~1~, ~4~ lớn hơn, hàng còn lại: ~[4, 5]~.\n- Lượt ~4~: so ~4~ và ~5~, ~5~ lớn hơn, hàng còn lại: ~[5]~.\n\nCòn lại lá bài có giá trị ~5~.\n\nVới ví dụ ~2~:\n\n- Lượt ~1~: so ~2~ và ~2~, bằng nhau, loại cả hai, hàng còn lại: ~[3, 3]~.\n- Lượt ~2~: so ~3~ và ~3~, bằng nhau, loại cả hai, hàng còn lại rỗng.\n\nKhông còn lá bài nào nên in ra ~0~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khtn2026_bai2"
+}

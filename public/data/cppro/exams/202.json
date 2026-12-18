@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5444,
+    "problem_code": "hsg12_quangtri2026_b1",
+    "title": "HSG12 Quảng Trị 2026 - Bài 1: Trò chơi điện tử",
+    "points": 50.0,
+    "public_slug": "hsg12_quangtri2026_b1",
+    "problem_url": "/problems/hsg12_quangtri2026_b1"
+  },
+  {
+    "id": 5445,
+    "problem_code": "hsg12_quangtri2026_b2",
+    "title": "HSG12 Quảng Trị 2026 - Bài 2: Thẻ bài",
+    "points": 50.0,
+    "public_slug": "hsg12_quangtri2026_b2",
+    "problem_url": "/problems/hsg12_quangtri2026_b2"
+  },
+  {
+    "id": 5446,
+    "problem_code": "hsg12_quangtri2026_b3",
+    "title": "HSG12 Quảng Trị 2026 - Bài 3: Phần tử thiếu",
+    "points": 50.0,
+    "public_slug": "hsg12_quangtri2026_b3",
+    "problem_url": "/problems/hsg12_quangtri2026_b3"
+  },
+  {
+    "id": 5447,
+    "problem_code": "hsg12_quangtri2026_b4",
+    "title": "HSG12 Quảng Trị 2026 - Bài 4: Bước nhảy không gian",
+    "points": 50.0,
+    "public_slug": "hsg12_quangtri2026_b4",
+    "problem_url": "/problems/hsg12_quangtri2026_b4"
+  }
+]

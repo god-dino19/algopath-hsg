@@ -1,0 +1,13 @@
+{
+  "id": 1856,
+  "slug": "hsg12_khanhhoa2026_b2",
+  "problem_code": "hsg12_khanhhoa2026_b2",
+  "title": "HSG12 Khánh Hòa 2026 - Bài 2: Dãy tăng liên tiếp",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho số nguyên dương ~n~ và dãy số nguyên dương ~a_1,a_2,\\ldots,a_n~. Với mỗi thao tác bạn có thể chọn số ~a_i~ bất kì để tăng giá trị lên 1 đơn vị hoặc giảm giá trị xuống 1 đơn vị.\n\n**Yêu cầu:** Hãy cho biết cần thực hiện ít nhất bao nhiêu thao tác để từ dãy số ban đầu tạo thành dãy mới sao cho các phần tử trong dãy mới thỏa mãn ~a_i-a_{i-1}=1~ ~(\\forall i=2\\ldots n)~?\n\n## Dữ liệu vào\n\n- Dòng đầu tiên ghi số nguyên dương ~n~ ~(2\\le n\\le 2000)~;\n- Dòng thứ hai ghi lần lượt các số nguyên ~a_1,a_2,\\ldots,a_n~ ~(0<a_i\\le 10^9)~.\n\n## Kết quả\n\n- Ghi một số nguyên duy nhất cho biết kết quả bài toán.\n\n## Sample Input\n\n```text\n5\n8 3 7 9 3\n```\n\n## Sample Output\n\n```text\n13\n```\n\n### Giải thích\n\nCần thực hiện **13** thao tác như sau:\n\n- Thực hiện **3** thao tác ~-1~ ở ~a_1~\n- Thực hiện **3** thao tác ~+1~ ở ~a_2~\n- Thực hiện **1** thao tác ~-1~ ở ~a_4~\n- Thực hiện **6** thao tác ~+1~ ở ~a_5~\n\nDãy số ban đầu trở thành: 5 6 7 8 9\n\n## Ràng buộc\n\n- **Subtask 1** (50% số điểm): ~n=2~;\n- **Subtask 2** (50% số điểm): không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_khanhhoa2026_b2"
+}

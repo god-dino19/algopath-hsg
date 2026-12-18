@@ -1,0 +1,13 @@
+{
+  "id": 2122,
+  "slug": "dtqg_quangninh2025_b1",
+  "problem_code": "dtqg_quangninh2025_b1",
+  "title": "ĐTQG Quảng Ninh 2025 - Bài 1: Liên minh",
+  "difficulty": "hard",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Tại một quốc gia XYZ, trong quốc hội có ~N~ ghế, mỗi ghế thuộc về một trong ~K~ đảng. Nhiệm vụ của các đảng là thành lập một liên minh cầm quyền.\n\nĐể một liên minh có thể cầm quyền, liên minh cần chiếm đa số trong quốc hội. Tuy nhiên, số lượng đảng trong liên minh càng nhiều thì sự ổn định càng giảm do sự khác biệt quan điểm. Do đó, một liên minh mà sau khi loại bỏ bất kỳ đảng nào vẫn còn chiếm đa số thì không được xem là ổn định.\n\nCụ thể, một nhóm các đảng có thể tạo thành liên minh cầm quyền ổn định nếu thỏa mãn hai điều kiện:\n\n1. Tổng số ghế của các đảng trong liên minh phải lớn hơn ~N/2~.\n2. Nếu loại bỏ bất kỳ đảng nào khỏi liên minh thì số ghế còn lại không còn lớn hơn ~N/2~.\n\n**Yêu cầu:** Hãy đếm số lượng nhóm đảng có thể tạo thành liên minh cầm quyền ổn định.\n\n## Input\n\nVào từ tệp văn bản `spc.inp`\n\n- Dòng đầu tiên gồm hai số nguyên ~N~ và ~K~, theo thứ tự là số ghế trong quốc hội và số đảng (~1\\le N\\le10^{18},1\\le K\\le36~);\n- Dòng thứ hai gồm ~K~ số nguyên ~M_1,M_2,\\ldots,M_K~ là số ghế của từng đảng (~1\\le M_i\\le N~), với tổng ~M_1+M_2+\\cdots+M_K=N~.\n\n*Các số trên cùng một dòng được ghi cách nhau bởi dấu cách.*\n\n## Output\n\nGhi ra tệp văn bản `spc.out`\n\n- Một số nguyên duy nhất là số lượng liên minh cầm quyền ổn định có thể tạo thành.\n\n## Sample Input 1\n\n```text\n18 5\n7 2 3 4 2\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n6 6\n1 1 1 1 1 1\n```\n\n## Sample Output 2\n\n```text\n15\n```\n\n## Note\n\n- Trong test ví dụ 1: Giả sử các đảng là ~1,2,3,4,5~ theo thứ tự. Các liên minh cầm quyền ổn định có thể là: ~\\{1,3\\},\\{1,4\\},\\{1,2,5\\},\\{2,3,4,5\\}~. Nhóm ~\\{1,2\\}~ không phải liên minh cầm quyền vì chỉ có tổng ~9~ ghế, không lớn hơn ~N/2=9~. Nhóm ~\\{1,2,3\\}~ là liên minh cầm quyền không ổn định, vì khi loại ~2~ ra vẫn còn ~\\{1,3\\}~ có đủ số ghế lớn hơn ~N/2=9~.\n- Trong test ví dụ 2: Bất kỳ nhóm ~4~ đảng nào trong ~6~ đảng cũng tạo thành liên minh ổn định.\n\n## Ràng buộc\n\n- Có ~20\\%~ số test ứng với ~20\\%~ số điểm của bài có ~K=3~;\n- Có ~20\\%~ số test ứng với ~20\\%~ số điểm của bài có ~K=N~;\n- Có ~15\\%~ số test ứng với ~15\\%~ số điểm của bài có ~K\\le20~;\n- Có ~15\\%~ số test ứng với ~15\\%~ số điểm của bài có ~N\\le10^6~;\n- Có ~30\\%~ số test còn lại ứng với ~30\\%~ số điểm của bài không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangninh2025_b1"
+}

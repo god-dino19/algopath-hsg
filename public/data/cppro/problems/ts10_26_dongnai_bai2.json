@@ -1,0 +1,13 @@
+{
+  "id": 57,
+  "slug": "ts10_26_dongnai_bai2",
+  "problem_code": "ts10_26_dongnai_bai2",
+  "title": "TS10 Đồng Nai 2026 - Phần II - Bài 1: Thu hoạch lúa",
+  "difficulty": "easy",
+  "full_score": "350.00",
+  "statement_format": "markdown",
+  "statement_md": "Bác Ba đang thu hoạch lúa trên thửa ruộng của mình. Biết thửa ruộng có dạng hình chữ nhật với chiều dài ~a~ mét, chiều rộng ~b~ mét. Trung bình ~1m^2~ thửa ruộng cho thu hoạch ~c~ kg lúa.\n\nHãy tính khối lượng lúa bác Ba thu được từ thửa ruộng.\n\n## Input\n\nGồm ~3~ dòng, mỗi dòng chứa một số nguyên dương lần lượt là ~a~, ~b~, ~c~.\n\n~(1 \\le a, b \\le 1000)~, ~(1 \\le c \\le 10)~\n\n## Output\n\nGhi ra một số nguyên là số kg lúa bác Ba thu được.\n\n## Sample Input \n```\n40\n30\n3\n```\n\n## Sample Output \n```\n3600\n```\n\n## Note\n\nDiện tích thửa ruộng là:\n\n~40 \\times 30 = 1200~\n\nMỗi ~1m^2~ thu được ~3~ kg lúa nên tổng khối lượng lúa thu được là:\n\n~1200 \\times 3 = 3600~",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_dongnai_bai2"
+}

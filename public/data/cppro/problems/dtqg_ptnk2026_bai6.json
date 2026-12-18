@@ -1,0 +1,13 @@
+{
+  "id": 938,
+  "slug": "dtqg_ptnk2026_bai6",
+  "problem_code": "dtqg_ptnk2026_bai6",
+  "title": "ĐTQG PTNK 2026 - Bài 6: Đồng xu",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Bạn có $n$ đồng xu, đồng xu thứ $i$ có giá trị nguyên dương $x_i$. Mỗi đồng xu chỉ được sử dụng nhiều nhất một lần.\n\nVới mỗi truy vấn gồm hai chỉ số $l,r$, bạn chỉ được chọn các đồng xu có số thứ tự từ $l$ đến $r$. Hãy tìm số nguyên dương nhỏ nhất không thể biểu diễn thành tổng giá trị của một số đồng xu được chọn. Bạn cũng có thể không chọn đồng xu nào để tạo ra tổng bằng $0$.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n,q$ ($1 \\le n,q \\le 2 \\cdot 10^5$), lần lượt là số đồng xu và số truy vấn.\n- Dòng thứ hai chứa $n$ số nguyên $x_1,x_2,\\ldots,x_n$ ($1 \\le x_i \\le 10^9$), là giá trị của các đồng xu.\n- Mỗi dòng trong $q$ dòng tiếp theo chứa hai số nguyên $l,r$ ($1 \\le l \\le r \\le n$), mô tả một truy vấn.\n\n## Output\n\nVới mỗi truy vấn, in ra trên một dòng số nguyên dương nhỏ nhất không thể tạo thành.\n\n## Sample Input\n\n```text\n7 5\n1 1 3 4 10 2 25\n1 4\n3 6\n1 6\n5 7\n2 6\n```\n\n## Sample Output\n\n```text\n10\n1\n22\n1\n21\n```\n\n## Note\n\n- Với truy vấn thứ nhất, các đồng xu có giá trị $1,1,3,4$ tạo được mọi tổng từ $0$ đến $9$, nhưng không tạo được $10$.\n- Với truy vấn thứ hai và thứ tư, không có đồng xu giá trị $1$, nên đáp án là $1$.\n- Với truy vấn thứ ba, sau khi sắp xếp ta có $1,1,2,3,4,10$. Các đồng xu này tạo được mọi tổng từ $0$ đến $21$, nên đáp án là $22$.\n- Với truy vấn cuối, các giá trị $1,2,3,4,10$ tạo được mọi tổng từ $0$ đến $20$ nhưng không tạo được $21$.\n\n## Subtask\n\n- 15% số điểm: $n,q \\le 1000$.\n- 15% số điểm: Mọi truy vấn có $l=1,r=n$.\n- 35% số điểm: Mọi truy vấn có $r=n$.\n- 35% số điểm: Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ptnk2026_bai6"
+}

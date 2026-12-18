@@ -1,0 +1,13 @@
+{
+  "id": 1046,
+  "slug": "dtqg_vinhlong2026_bai3",
+  "problem_code": "dtqg_vinhlong2026_bai3",
+  "title": "ĐTQG Vĩnh Long 2026 - Bài 3: Khôi Phục Tín Hiệu - SATCODE27",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Vào năm 2027, Chiến dịch Giám sát Không gian số Quốc gia vận hành chuỗi Vệ tinh quỹ đạo tầm thấp \"VNASAT-2027\". Trong một đợt truyền dữ liệu tọa độ định vị quan trọng về Trạm Kiểm soát Mặt đất, hệ thống ghi nhận một đoạn dữ liệu mã hóa số học cực kỳ lớn.\n\nTheo giao thức bảo mật của Vệ tinh năm 2027, khóa giải mã chính là kích thước khối dữ liệu $n!$ ($n$ giai thừa). Do băng thông truyền tải dải hẹp bị nhiễu, trạm kiểm soát không nhận được trực tiếp giá trị $n$ mà chỉ thu thập được chỉ số nén năng lượng bao gồm hai số nguyên dương $a$ và $k$. Nhờ tài liệu kỹ thuật của dự án, các kỹ sư biết rằng $n$ chính là số nguyên không âm nhỏ nhất sao cho dung lượng khối giai thừa $n!$ chia hết cho $a^k$ ($n! : a^k$).\n\nVì trong một chu kỳ truyền dữ liệu có tới $T=10^6$ truy vấn mã hóa từ nhiều Vệ tinh gửi về đồng thời, việc tính toán thủ công hay áp dụng thuật toán duyệt thông thường sẽ dẫn đến quá thời gian đáp ứng (Time Limit Exceeded) của hệ thống không gian số.\n\n**Yêu cầu:** Hãy lập trình giúp Trạm Kiểm soát Mặt đất xác định giá trị $n$ nhỏ nhất cho từng truy vấn để khôi phục hoàn toàn khóa giải mã và giải mã thành công tọa độ Vệ tinh trước khi tín hiệu bị gián đoạn.\n\n## Input\n\nDữ liệu vào từ file văn bản `SATCODE27.INP` gồm:\n\n- Dòng đầu tiên chứa số nguyên dương $T$ ($T\\le10^6$) – số lượng truy vấn giải mã từ hệ thống Vệ tinh.\n- $T$ dòng tiếp theo, mỗi dòng chứa hai số nguyên dương $a,k$ ($a,k\\le10^6$) cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `SATCODE27.OUT` gồm:\n\n- Ứng với mỗi truy vấn, in ra giá trị số nguyên $n$ nhỏ nhất tìm được trên một dòng riêng biệt.\n\n## Sample Input\n\n```text\n3\n8 3\n40 5\n999983 1000000\n```\n\n## Sample Output\n\n```text\n12\n25\n999982000017\n```\n\n## Subtask\n\n- 40% số test ứng với 40% số điểm với $T\\le10$.\n- 25% số test ứng với 25% số điểm với $T\\le10^3$.\n- 35% số test ứng với 35% số điểm với $T\\le10^6$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2026_bai3"
+}

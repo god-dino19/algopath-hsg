@@ -1,0 +1,13 @@
+{
+  "id": 1766,
+  "slug": "hsg9_nghean2026_b2",
+  "problem_code": "hsg9_nghean2026_b2",
+  "title": "HSG9 Nghệ An 2026 - Bài 2: Dàn đèn",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Sau khi hoàn thành bài thi, Alice, Bob cùng các bạn thi lập trình tham quan trải nghiệm tại công viên ánh sáng. Công viên có một dàn đèn gồm ~n~ bóng đèn được đặt vị trí theo phương nằm ngang. Các đèn đánh số thứ tự từ ~1~ đến ~n~ theo hướng từ trái sang phải. Mỗi bóng đèn có ánh sáng màu xanh hoặc màu đỏ.\n\nNhìn vào dàn đèn với ánh sáng màu xanh, màu đỏ rực rỡ, Alice đã yêu cầu Bob trả lời câu hỏi:\n\nNếu phải chọn ~k~ bóng đèn kề nhau và đổi trạng thái màu của các bóng đèn đó (màu xanh chuyển sang màu đỏ, màu đỏ chuyển sang màu xanh) thì số lượng bóng đèn màu xanh trên dàn đèn nhiều nhất là bao nhiêu?\n\nYêu cầu: Hãy đưa ra câu trả lời đúng của Bob.\n\n## Input\n\nDữ liệu cho từ tệp văn bản DANDEN.INP gồm:\n\n- Dòng thứ nhất ghi hai số nguyên dương ~n, k~ ~(3 \\le n \\le 10^6; 1 \\le k \\le n)~.\n- Dòng thứ hai ghi ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~, ~0 \\le a_i \\le 1~, trong đó, ~a_i = 0~ biểu thị đèn ~i~ có ánh sáng màu đỏ, ~a_i = 1~ biểu thị đèn ~i~ có ánh sáng màu xanh.\n\n## Output\n\nKết quả ghi ra tệp văn bản DANDEN.OUT gồm một số nguyên là số lượng bóng đèn màu xanh nhiều nhất có thể đạt được khi chọn ~k~ bóng đèn kề nhau và đổi màu sáng của ~k~ bóng đèn được chọn.\n\n## Sample Input 1\n\n```text\n8 2\n1 1 0 0 0 1 1 0\n```\n\n## Sample Output 1\n\n```text\n6\n```\n\n## Sample Input 2\n\n```text\n8 2\n1 1 1 1 1 1 1 1\n```\n\n## Sample Output 2\n\n```text\n6\n```\n\n## Sample Input 3\n\n```text\n8 1\n1 0 1 0 1 0 1 1\n```\n\n## Sample Output 3\n\n```text\n6\n```\n\n## Note\n\n**Ví dụ 1:** Có ~8~ bóng đèn, hiện tại bóng đèn thứ ~3~ và thứ ~4~ đang màu đỏ. Nếu chọn ~2~ đèn này và chuyển sang màu xanh, thì trạng thái màu sắc của ~8~ đèn là: ~1, 1, 1, 1, 0, 1, 1, 0~. Số lượng bóng đèn sáng màu xanh là ~6~. Đây là số lượng đèn màu xanh lớn nhất có thể đạt được khi chọn ~2~ bóng đèn kề nhau và đổi màu của chúng.\n\n**Ví dụ 2:** Hiện tại tất cả ~8~ bóng đèn đều có màu xanh. Nếu chọn ~2~ đèn kề nhau và chuyển thành màu đỏ thì số đèn màu xanh còn lại là ~6~.\n\n**Ví dụ 3:** Hiện tại có ~5~ đèn màu xanh và ~3~ đèn màu đỏ. Nếu chọn đèn thứ ~2~ và chuyển sang màu xanh thì có ~6~ đèn màu xanh.\n\n## Subtask\n\n- Có ~40\\%~ số test ứng với ~k = 1~;\n- Có ~40\\%~ số test ứng với ~k = 2~;\n- Có ~20\\%~ số test còn lại không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_nghean2026_b2"
+}

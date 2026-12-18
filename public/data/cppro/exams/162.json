@@ -1,0 +1,42 @@
+[
+  {
+    "id": 4295,
+    "problem_code": "hsg9_hungyen2026_b1",
+    "title": "HSG9 Hưng Yên 2026 - Bài 1: Vườn nhãn",
+    "points": 50.0,
+    "public_slug": "hsg9_hungyen2026_b1",
+    "problem_url": "/problems/hsg9_hungyen2026_b1"
+  },
+  {
+    "id": 4296,
+    "problem_code": "hsg9_hungyen2026_b2",
+    "title": "HSG9 Hưng Yên 2026 - Bài 2: Đếm số chính phương",
+    "points": 50.0,
+    "public_slug": "hsg9_hungyen2026_b2",
+    "problem_url": "/problems/hsg9_hungyen2026_b2"
+  },
+  {
+    "id": 4297,
+    "problem_code": "hsg9_hungyen2026_b3",
+    "title": "HSG9 Hưng Yên 2026 - Bài 3: Bia đá Xích Đằng",
+    "points": 40.0,
+    "public_slug": "hsg9_hungyen2026_b3",
+    "problem_url": "/problems/hsg9_hungyen2026_b3"
+  },
+  {
+    "id": 4298,
+    "problem_code": "hsg9_hungyen2026_b4",
+    "title": "HSG9 Hưng Yên 2026 - Bài 4: Khu rừng phi lao",
+    "points": 30.0,
+    "public_slug": "hsg9_hungyen2026_b4",
+    "problem_url": "/problems/hsg9_hungyen2026_b4"
+  },
+  {
+    "id": 4299,
+    "problem_code": "hsg9_hungyen2026_b5",
+    "title": "HSG9 Hưng Yên 2026 - Bài 5: Mã số Phố Hiến",
+    "points": 30.0,
+    "public_slug": "hsg9_hungyen2026_b5",
+    "problem_url": "/problems/hsg9_hungyen2026_b5"
+  }
+]

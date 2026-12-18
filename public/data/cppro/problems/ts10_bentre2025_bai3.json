@@ -1,0 +1,13 @@
+{
+  "id": 1982,
+  "slug": "ts10_bentre2025_bai3",
+  "problem_code": "ts10_bentre2025_bai3",
+  "title": "TS10 Bến Tre 2025 - Bài 3: CHIA GIẤY",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Bi là một thành viên trong đội Toán của trường. Để thử thách độ nhạy bén của Bi, giáo viên giao\ncho Bi một mảnh giấy hình vuông có diện tích <code class=\"language-math math-inline\">n</code> là một số nguyên dương (đơn vị: <code class=\"language-math math-inline\">c</code><code class=\"language-math math-inline\">m^{2}</code>).</p>\n\n<p><strong>Yêu cầu:</strong> Chọn phương án tối ưu nhất khi chia mảnh giấy thành nhiều hình vuông có kích thước\ncạnh là số nguyên dương sao cho tổng diện tích các hình vuông đúng bằng diện tích ban đầu của\nmảnh giấy và số hình vuông có được là ít nhất. Nếu có nhiều phương án thì chọn phương án trong đó\ncó chứa hình vuông có diện tích lớn nhất.</p>\n\n<p><strong>Dữ liệu vào:</strong> Đọc từ tệp văn bản <code>CHIAGIAY.INP</code> số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">n \\le 10^{3}</code>).</p>\n\n<p><strong>Dữ liệu ra:</strong> Ghi vào tệp văn bản <code>CHIAGIAY.OUT</code> một dòng duy nhất ghi kích thước cạnh các hình\nvuông tìm được, các số cách nhau dấu cách và được xếp theo thứ tự giảm dần.</p>\n\n## Sample Input 1\n\n```text\n60\n```\n\n## Sample Output 1\n\n```text\n7 3 1 1\n```\n\n## Sample Input 2\n\n```text\n20\n```\n\n## Sample Output 2\n\n```text\n4 2\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bentre2025_bai3"
+}

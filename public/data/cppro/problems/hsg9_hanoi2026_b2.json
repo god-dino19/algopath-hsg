@@ -1,0 +1,13 @@
+{
+  "id": 1772,
+  "slug": "hsg9_hanoi2026_b2",
+  "problem_code": "hsg9_hanoi2026_b2",
+  "title": "HSG9 Hà Nội 2026 - Bài 2: Cân bằng",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên ~A~ gồm ~N~ phần tử phân biệt ~A_1, A_2, \\ldots, A_N~ và số nguyên dương ~K~. Phần tử ~A_i~ được gọi là “cân bằng ~K~” nếu trong dãy xuất hiện phần tử có giá trị bằng ~A_i + K~ và ~A_i - K~. Ví dụ dãy số ~5, 2, 4, 6~ và ~K = 1~ thì có ~1~ phần tử cân bằng là ~5~ vì dãy số có phần tử là ~5 - 1 = 4~ và ~5 + 1 = 6~.\n\nYêu cầu: Đếm số lượng phần tử “cân bằng ~K~” của dãy số ~A~.\n\n## Input\n\nDữ liệu vào từ file văn bản CANBANG.INP:\n\n- Dòng đầu tiên chứa hai số nguyên dương ~N~ và ~K~ ~(N \\le 10^5; K \\le 10^9)~.\n- Dòng thứ hai chứa ~N~ số nguyên ~A_1, A_2, \\ldots, A_N~ ~(|A_i| \\le 10^9; 1 \\le i \\le N)~.\n\n## Output\n\nKết quả ghi ra file văn bản CANBANG.OUT: Gồm một số nguyên là kết quả của bài toán.\n\n## Sample Input 1\n\n```text\n6 1\n4 1 7 8 5 6\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n6 2\n4 -1 7 8 5 6\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Note\n\n**Ví dụ 1:** Có ~3~ phần tử ~5, 6~ và ~7~ là “cân bằng ~K~”.\n\n**Ví dụ 2:** Có ~1~ phần tử ~6~ là “cân bằng ~K~”.\n\n## Subtask\n\n- Có ~70\\%~ số test ứng với ~70\\%~ số điểm có ~K = 1; N \\le 10^3~ và ~0 \\le A_i \\le 10^3~.\n- ~20\\%~ số test tiếp theo ứng với ~20\\%~ số điểm có ~K = 1; 0 \\le A_i \\le 10^6~.\n- ~10\\%~ số test còn lại ứng với ~10\\%~ số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hanoi2026_b2"
+}

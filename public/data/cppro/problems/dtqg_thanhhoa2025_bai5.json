@@ -1,0 +1,13 @@
+{
+  "id": 591,
+  "slug": "dtqg_thanhhoa2025_bai5",
+  "problem_code": "dtqg_thanhhoa2025_bai5",
+  "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 5: SUPERIOR",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Đội dự tuyển có ~N~ học sinh vừa làm xong một contest gồm ~K~ bài, điểm tối đa của bài thứ ~j~ là ~M_j~. Bạn nhận được điểm của toàn bộ học sinh, điểm của học sinh ~i~ ở bài ~j~ là ~A_{i,j}~.\n\nHọc sinh ~i~ được coi là **vượt trội hoàn toàn** học sinh ~j~ nếu điểm của học sinh ~i~ trong mọi bài đều bằng hoặc cao hơn học sinh ~j~. Nói cách khác, học sinh ~i~ vượt trội hoàn toàn học sinh ~j~ nếu\n\n~A_{i,x}\\ge A_{j,x}~\n\nvới mọi ~1\\le x\\le K~.\n\nVới mỗi học sinh ~i~, hãy đếm số học sinh khác trong đội dự tuyển mà học sinh ~i~ vượt trội hoàn toàn.\n\nDữ liệu đảm bảo không có hai học sinh có kết quả giống hệt nhau. Nghĩa là với mọi cặp ~(i,j)~ thỏa mãn ~1\\le i<j\\le N~, luôn tồn tại một bài ~x~ sao cho ~A_{i,x}\\ne A_{j,x}~.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên ~N~ và ~K~ ~(1\\le N\\le3\\cdot10^5,\\ 1\\le K\\le20)~.\n- Dòng tiếp theo chứa ~K~ số nguyên ~M_1,M_2,\\ldots,M_K~ ~(1\\le M_i\\le10^9)~.\n- Mỗi dòng thứ ~i~ trong ~N~ dòng tiếp theo chứa ~K~ số nguyên ~A_{i,1},A_{i,2},\\ldots,A_{i,K}~ ~(0\\le A_{i,j}\\le M_j)~.\n\n## Output\n\nIn ra ~N~ dòng. Dòng thứ ~i~ là số học sinh khác trong đội dự tuyển mà học sinh ~i~ vượt trội hoàn toàn.\n\n## Sample Input\n\n```text\n3 2\n2 2\n1 1\n2 1\n1 2\n```\n\n## Sample Output\n\n```text\n0\n1\n1\n```\n\n## Subtask\n\nGọi\n\n~P=(M_1+1)(M_2+1)\\cdots(M_K+1)~.\n\n- Subtask 1 — 10% số điểm: ~N\\le10^3~.\n- Subtask 2 — 10% số điểm: ~K=1~.\n- Subtask 3 — 20% số điểm: ~K=2~.\n- Subtask 4 — 20% số điểm: ~P\\le3\\cdot10^5~ và ~M_i=1~.\n- Subtask 5 — 20% số điểm: ~P\\le3\\cdot10^5~ và ~10\\le M_i\\le20~.\n- Subtask 6 — 20% số điểm: ~P\\le3\\cdot10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thanhhoa2025_bai5"
+}

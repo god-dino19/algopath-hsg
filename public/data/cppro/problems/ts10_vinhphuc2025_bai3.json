@@ -1,0 +1,13 @@
+{
+  "id": 2023,
+  "slug": "ts10_vinhphuc2025_bai3",
+  "problem_code": "ts10_vinhphuc2025_bai3",
+  "title": "TS10 Vĩnh Phúc 2025 - Bài 3: Trò chơi [GAME]",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Nhân dịp Tết thiếu nhi ngày 1-6, Bờm và Cuội nhận được 2N đồ chơi, các đồ chơi có giá trị đôi một khác\nnhau, thuộc phạm vi từ 1 đến 2N. Đồ chơi của Bờm có giá trị <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, <code class=\"language-math math-inline\">a_{3}</code>, …, <code class=\"language-math math-inline\">a_{N}</code>, đồ chơi của Cuội có\ncác giá trị còn lại. Hai bạn cùng rủ nhau chơi một trò chơi như sau:</p>\n\n<ul>\n<li>Hai người lần lượt chọn một đồ chơi cho từng ván, mỗi người chỉ dùng mỗi đồ chơi đúng một lần.</li>\n<li>Người có đồ chơi có giá trị lớn hơn thì thắng ván đó.</li>\n</ul>\n\n<p><strong>Yêu cầu:</strong> Hỏi trong trường hợp may mắn nhất, Bờm có thể thắng bao nhiêu ván?</p>\n\n<p><strong>Dữ liệu</strong> (nhập từ bàn phím/thiết bị vào chuẩn):</p>\n\n<ul>\n<li>Dòng đầu tiên: Ghi một số nguyên <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">1 \\le N \\le 50000</code>);</li>\n<li><code class=\"language-math math-inline\">N</code> dòng tiếp theo: Mỗi dòng ghi 1 số nguyên <code class=\"language-math math-inline\">a_{i}</code> (<code class=\"language-math math-inline\">1 \\le a_i \\le 2N</code>), là giá trị các đồ chơi Bờm có.</li>\n</ul>\n\n<p><strong>Kết quả</strong> (ghi ra màn hình/thiết bị ra chuẩn): Một số nguyên duy nhất là số ván nhiều nhất mà Bờm\ncó thể thắng.</p>\n\n## Sample Input\n\n```text\n3\n1\n5\n4\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n<p>Ván 1: Bờm chọn đồ chơi có giá trị 1, Cuội chọn đồ chơi có giá trị 6 (Cuội thắng).<br/>Ván 2: Bờm chọn đồ chơi có giá trị 5, Cuội chọn đồ chơi có giá trị 2 (Bờm thắng).<br/>Ván 3: Bờm chọn đồ chơi có giá trị 4, Cuội chọn đồ chơi có giá trị 3 (Bờm thắng).</p>\n\n<p><strong>Subtasks:</strong></p>\n\n<ul>\n<li><strong>Subtask 1</strong> (50% điểm): <code class=\"language-math math-inline\">N \\le 100</code>;</li>\n<li><strong>Subtask 2</strong> (50% điểm): <code class=\"language-math math-inline\">N \\le 50000</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_vinhphuc2025_bai3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 632,
+  "slug": "dtqg_ninhbinh2025_bai2",
+  "problem_code": "dtqg_ninhbinh2025_bai2",
+  "title": "Chọn ĐTQG Ninh Bình 2025 - Bài 2: ĐỀN VUA ĐINH, VUA LÊ",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nCho dãy ~h~ gồm ~n~ số nguyên dương ~h_1, h_2, \\ldots, h_n~. **Độ hoàn hảo** của đoạn con liên tiếp ~h_l, h_{l+1}, \\ldots, h_r~ được tính bởi công thức sau:\n\n~~\\gcd(h_l, h_{l+1}, \\ldots, h_r) \\times \\sum_{i=l}^{r} h_i~~\n\ntrong đó ~\\gcd~ là ước chung lớn nhất của các số trong đoạn.\n\n**Yêu cầu:** Hãy tìm độ hoàn hảo lớn nhất của đoạn con có ít nhất ~k~ phần tử.\n\n## Input\n- Dòng đầu chứa hai số nguyên dương ~n, k~ (~1 \\le k \\le n \\le 10^6~);\n- Dòng tiếp theo chứa ~n~ số nguyên dương ~h_1, h_2, \\ldots, h_n~ (~1 \\le h_i \\le 10^6~);\n- Các số nguyên trên cùng một dòng phân cách nhau bởi dấu cách.\n\n## Output\n- Một số nguyên duy nhất là độ hoàn hảo lớn nhất tìm được.\n\n## Ví dụ 1\n\n### Input\n```\n8 2\n2 5 5 20 5 3 4 5\n```\n\n### Output\n```\n175\n```\n\n## Giải thích 1\nĐoạn con tốt nhất là ~(h_2, h_3, h_4, h_5) = (5, 5, 20, 5)~ có ~\\gcd = 5~ và tổng bằng ~35~, độ hoàn hảo là ~5 \\times 35 = 175~.\n\n## Ví dụ 2\n\n### Input\n```\n8 1\n2 5 5 20 5 3 4 5\n```\n\n### Output\n```\n400\n```\n\n## Giải thích 2\nVì ~k = 1~ nên có thể chọn đoạn chỉ gồm một phần tử ~h_4 = 20~, khi đó ~\\gcd = 20~ và tổng bằng ~20~, độ hoàn hảo là ~20 \\times 20 = 400~.\n\n## Giới hạn\n- **20%** số điểm tương ứng với số test có ~n, k \\le 100~;\n- **20%** số điểm tiếp theo tương ứng với số test có ~n, k \\le 5000~;\n- **20%** số điểm tiếp theo tương ứng với số test có ~h_i \\le 100~;\n- **20%** số điểm tiếp theo tương ứng với số test có ~n, k \\le 5 \\times 10^4~;\n- **20%** số điểm còn lại không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2025_bai2"
+}

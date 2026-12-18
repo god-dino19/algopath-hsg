@@ -1,0 +1,42 @@
+[
+  {
+    "id": 820,
+    "problem_code": "ts10_cantho2026_bai1",
+    "title": "TS10 Cần Thơ 2026 - Bài 1: Cước phí",
+    "points": 20.0,
+    "public_slug": "ts10_cantho2026_bai1",
+    "problem_url": "/problems/ts10_cantho2026_bai1"
+  },
+  {
+    "id": 821,
+    "problem_code": "ts10_cantho2026_bai2",
+    "title": "TS10 Cần Thơ 2026 - Bài 2: Số lượng hàng tồn kho",
+    "points": 30.0,
+    "public_slug": "ts10_cantho2026_bai2",
+    "problem_url": "/problems/ts10_cantho2026_bai2"
+  },
+  {
+    "id": 822,
+    "problem_code": "ts10_cantho2026_bai3",
+    "title": "TS10 Cần Thơ 2026 - Bài 3: Tam giác",
+    "points": 20.0,
+    "public_slug": "ts10_cantho2026_bai3",
+    "problem_url": "/problems/ts10_cantho2026_bai3"
+  },
+  {
+    "id": 823,
+    "problem_code": "ts10_cantho2026_bai4",
+    "title": "TS10 Cần Thơ 2026 - Bài 4: Trạm dừng chân",
+    "points": 20.0,
+    "public_slug": "ts10_cantho2026_bai4",
+    "problem_url": "/problems/ts10_cantho2026_bai4"
+  },
+  {
+    "id": 824,
+    "problem_code": "ts10_cantho2026_bai5",
+    "title": "TS10 Cần Thơ 2026 - Bài 5: Vé xem phim",
+    "points": 10.0,
+    "public_slug": "ts10_cantho2026_bai5",
+    "problem_url": "/problems/ts10_cantho2026_bai5"
+  }
+]

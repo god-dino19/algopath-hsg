@@ -1,0 +1,13 @@
+{
+  "id": 1152,
+  "slug": "dtqg_tayninh2026_bai2",
+  "problem_code": "dtqg_tayninh2026_bai2",
+  "title": "ĐTQG Tây Ninh 2026 - Bài 2: Fibonacci",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy $A$ gồm $N$ phần tử được đánh chỉ số từ $1$ đến $N$. Hãy đếm số cách chia dãy $A$ thành các dãy con gồm các phần tử liên tiếp sao cho tổng của mỗi dãy con là một số Fibonacci.\n\nBiết rằng dãy số Fibonacci $\\{F_n\\}$ là một dãy số nguyên được xác định bởi quan hệ truy hồi $F_n = F_{n-1} + F_{n-2}$ với điều kiện ban đầu $F_0 = 0, F_1 = 1$. Một số phần tử đầu tiên của dãy Fibonacci là $0, 1, 1, 2, 3, 5, 8, ...$\n\n## Input\n\nVào từ tập tin văn bản `FIBO.INP` gồm:\n\n- Dòng đầu tiên chứa số nguyên $N$ $(1 \\le N \\le 10^5)$.\n- Dòng tiếp theo chứa $N$ số nguyên $A_1, A_2, ..., A_N$ $(0 \\le A_i \\le 10^9; 1 \\le i \\le N)$ biểu thị dãy số $A$, các số cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra tập tin văn bản `FIBO.OUT` một dòng duy nhất chứa một số nguyên là phần dư của số cách chia sau khi chia cho $10^9 + 7$.\n\n## Sample Input\n\n```text\n5\n2 5 3 1 2\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\nCó $5$ cách chia là:\n\n- $[2],[5],[3],[1],[2]$\n- $[2],[5],[3],[1,2]$\n- $[2],[5,3],[1],[2]$\n- $[2],[5,3],[1,2]$\n- $[2,5,3,1,2]$\n\n## Subtask\n\n- 30% số điểm: $N \\le 10$.\n- 30% số điểm: $N \\le 10^3$.\n- 40% số điểm: Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tayninh2026_bai2"
+}

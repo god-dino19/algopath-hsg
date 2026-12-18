@@ -1,0 +1,13 @@
+{
+  "id": 61,
+  "slug": "tht_bk_hcm_26_c2_bai1",
+  "problem_code": "tht_bk_hcm_26_c2_bai1",
+  "title": "Bài 1: GIAO LƯU TIN HỌC TRẺ",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhân dịp kỷ niệm Hội thi Tin học trẻ Thành phố Hồ Chí Minh, ban tổ chức sắp xếp các thí sinh thành một hàng dài để tham gia hoạt động giao lưu.\n\nMỗi thí sinh thuộc một trong ~2~ đội:\n\n- đội Xanh, được ký hiệu bởi kí tự ~0~;\n- đội Đỏ, được ký hiệu bởi kí tự ~1~.\n\nBan tổ chức sẽ thực hiện thao tác ghép đôi sau đây nhiều lần:\n\nChọn ~2~ thí sinh đứng cạnh nhau và thuộc ~2~ đội khác nhau, tức là tạo thành cặp ~01~ hoặc ~10~. Sau đó cả hai thí sinh này sẽ rời khỏi hàng để tham gia thử thách đặc biệt.\n\nQuá trình ghép đôi tiếp tục cho đến khi không còn cặp thí sinh nào phù hợp.\n\nHãy xác định số lượng thí sinh ít nhất còn lại trong hàng nếu thực hiện các thao tác một cách tối ưu.\n\n## Input\n\nDòng đầu tiên chứa số nguyên ~T~ ~(1 \\le T \\le 100)~ là số lượng bộ test.\n\nVới mỗi bộ test:\n\n- Dòng đầu tiên chứa số nguyên ~N~ ~(1 \\le N \\le 10^5)~ là số lượng thí sinh.\n- Dòng thứ hai chứa xâu ~S~ độ dài ~N~, chỉ gồm các kí tự ~0~ và ~1~.\n\nTổng độ dài các xâu trong tất cả các bộ test không vượt quá ~10^5~.\n\n## Output\n\nVới mỗi bộ test, in ra một số nguyên duy nhất là số lượng thí sinh còn lại ít nhất chưa thể ghép đôi.\n\n## Sample Input \n```\n3\n4\n1100\n5\n01010\n3\n111\n```\n\n## Sample Output \n```\n0\n1\n3\n```\n\n## Note\n\nỞ test thứ nhất, ta có thể thực hiện:\n\n1100 -> 10 -> rỗng\n\nVậy không còn thí sinh nào chưa được ghép đôi.\n\nỞ test thứ hai, có thể ghép đôi ~4~ thí sinh, còn lại ~1~ thí sinh.\n\nỞ test thứ ba, tất cả thí sinh đều thuộc cùng một đội nên không thể thực hiện thao tác nào. Do đó còn lại cả ~3~ thí sinh.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht_bk_hcm_26_c2_bai1"
+}

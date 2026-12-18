@@ -1,0 +1,13 @@
+{
+  "id": 1977,
+  "slug": "ts10_tayninh2025_bai2",
+  "problem_code": "ts10_tayninh2025_bai2",
+  "title": "TS10 Tây Ninh 2025 - Bài 2: Min3",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Có <code class=\"language-math math-inline\">N</code> bạn đã tham gia cuộc thi chạy trong Hội khỏe Phù Đổng. Thời gian chạy của tất cả các bạn được\nban tổ chức tổng hợp trong một danh sách. Không có 2 bạn nào có thời gian chạy giống nhau. Bây giờ,\nbạn hãy giúp ban tổ chức cuộc thi chọn ra 3 bạn có thời gian chạy nhỏ nhất để trao giải.</p>\n\n<p><strong>Dữ liệu vào:</strong> Tệp văn bản <code>Min3.inp</code> gồm:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa một số nguyên <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">3 \\le N \\le 10^{3}</code>), là số lượng bạn tham gia cuộc thi.</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">N</code> số nguyên <code class=\"language-math math-inline\">A_{0}</code>, <code class=\"language-math math-inline\">A_{1}</code>, …, <code class=\"language-math math-inline\">A_{N}</code><code class=\"language-math math-inline\">-1</code> (<code class=\"language-math math-inline\">1 \\le A_{i} \\le 10^{4}, 0 \\le i &lt; N</code>), là thời gian chạy của\ncác bạn.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> Tệp văn bản <code>Min3.out</code>.</p>\n\n## Sample Input\n\n```text\n5\n150 120 180 170 90\n```\n\n## Sample Output\n\n```text\n90 120 150\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Subtask 1 (có 50% số điểm): <code class=\"language-math math-inline\">3 \\le N \\le 5</code></li>\n<li>Subtask 2 (có 50% số điểm): <code class=\"language-math math-inline\">3 \\le N \\le 10^{3}</code></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_tayninh2025_bai2"
+}

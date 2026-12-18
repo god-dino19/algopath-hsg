@@ -1,0 +1,13 @@
+{
+  "id": 93,
+  "slug": "ts10_quangtri2026_bai2",
+  "problem_code": "ts10_quangtri2026_bai2",
+  "title": "TS10 Quảng Trị 2026 - Bài 2: Đếm từ",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Từ là một hoặc một số các kí tự chữ cái viết liền nhau. Cho xâu kí tự ~S~ gồm các kí tự chữ cái và kí tự trắng.\n\nYêu cầu: Hãy tìm số lần xuất hiện của từ được lặp lại nhiều lần nhất trong xâu ~S~.\n\n## Input\n\nCho tệp văn bản `CAU2.INP` gồm một dòng chứa xâu văn bản có độ dài không quá ~6 \\times 10^4~ kí tự.\n\n## Output\n\nGhi ra tệp văn bản `CAU2.OUT` gồm một dòng ghi số dương là kết quả của bài toán.\n\n## Sample Input\n```text\nHoc hoc nua hoc mai\n```\n\n## Sample Output\n```text\n2\n```\n\n## Subtask\n- Có ~80\\%~ số test tương ứng ~80\\%~ số điểm của bài với xâu có độ dài dưới ~2 \\times 10^3~ kí tự.\n- Có ~20\\%~ số test tương ứng ~20\\%~ số điểm của bài với xâu có độ dài dưới ~6 \\times 10^4~ kí tự.\n\n## Note\n\nTừ `hoc` xuất hiện nhiều lần nhất (~2~ lần), nên kết quả ghi ra là ~2~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangtri2026_bai2"
+}

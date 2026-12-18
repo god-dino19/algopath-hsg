@@ -1,0 +1,13 @@
+{
+  "id": 2143,
+  "slug": "dtqg_tphcm2025_b4",
+  "problem_code": "dtqg_tphcm2025_b4",
+  "title": "ĐTQG TP.HCM 2025 - Ngày 2 - Bài 1: Số đẹp",
+  "difficulty": "hard_mid",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Với số nguyên dương ~K~ cho trước, số nguyên dương ~N~ được gọi là \"số đẹp\" nếu tổng các chữ số của ~N~ cũng như tổng chữ số của ~N+1~ khi viết trong hệ thập phân thì đều chia hết cho ~K~.\n\n**Yêu cầu:** Cho ~Q~ câu hỏi, mỗi câu gồm một số nguyên dương ~K~. Viết chương trình tìm số đẹp nhỏ nhất ứng với mỗi số ~K~. Biết rằng giá trị số đẹp như thế có thể rất lớn và thậm chí không tồn tại.\n\n## Input\n\nVào từ file SODEP.INP:\n\n- Dòng 1: gồm một số nguyên ~Q~ (~1 \\le Q \\le 10~) là số lượng số ~K~;\n- Trong ~Q~ dòng tiếp theo, mỗi dòng chứa một số nguyên dương ~K~ (~K \\le 10^{12}~).\n\n## Output\n\nGhi ra file SODEP.OUT gồm ~Q~ dòng, mỗi dòng ứng với mỗi ~K~ trong dữ liệu vào. Nếu tìm được số đẹp thì in ra hai số nguyên: chữ số đầu tiên từ trái qua và tổng chữ số của nó; trong trường hợp không tồn tại số đẹp thì in ra ~-1~.\n\n## Ràng buộc\n\n- **Subtask 1 (~20\\%~):** ~K \\le 13~\n- **Subtask 2 (~40\\%~):** ~K \\le 10^5~\n- **Subtask 3 (~40\\%~):** Không có giới hạn gì thêm\n\n## Sample Input\n\n```text\n3\n2\n2025\n10\n```\n\n## Sample Output\n\n```text\n1 10\n-1\n1 90\n```\n\n## Note\n\n- Với ~K = 2~, số ~N = 19~ là số đẹp nhỏ nhất vì khi đó ~N+1=20~ và ~N~, ~N+1~ có tổng chữ số lần lượt là ~10~, ~2~ đều chia hết cho ~2~.\n- Với ~K = 2025~ không tồn tại số đẹp ~N~.\n- Với ~K = 10~ thì ~N = 18999999999~ có tổng chữ số là ~90~ và ~N+1=19000000000~ có tổng chữ số là ~10~; các tổng này đều chia hết cho ~10~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2025_b4"
+}

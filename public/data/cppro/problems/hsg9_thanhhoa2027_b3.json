@@ -1,0 +1,13 @@
+{
+  "id": 2346,
+  "slug": "hsg9_thanhhoa2027_b3",
+  "problem_code": "hsg9_thanhhoa2027_b3",
+  "title": "HSG9 Thanh Hóa 2027 - Bài 3: Lịch phòng thực hành",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Một trường THCS có duy nhất một phòng thực hành Tin học và nhận được ~n~ đề xuất sử dụng phòng. Đề xuất thứ ~i~ cần sử dụng phòng từ thời điểm ~s_i~ đến thời điểm ~t_i~ (~s_i < t_i~).\n\nSau mỗi buổi thực hành được chọn, nhân viên phụ trách cần ít nhất ~D~ đơn vị thời gian để kiểm tra và chuẩn bị thiết bị trước khi buổi tiếp theo bắt đầu. Cụ thể, nếu chọn hai buổi liên tiếp là buổi ~i~ (kết thúc tại ~t_i~) và buổi ~j~ (bắt đầu tại ~s_j~), thì phải thỏa mãn ~s_j \\ge t_i+D~ (buổi đầu tiên được chọn không cần thời gian chuẩn bị trước).\n\n**Yêu cầu:** Hãy chọn được nhiều buổi thực hành nhất có thể.\n\n**Dữ liệu vào từ file văn bản LICHPH.INP:**\n\n- Dòng đầu tiên chứa hai số nguyên ~n,D~ (~1 \\le n \\le 10^5~; ~0 \\le D \\le 10^9~).\n- ~n~ dòng tiếp theo, dòng thứ ~i~ chứa hai số nguyên ~s_i,t_i~ (~0 \\le s_i < t_i \\le 10^9~).\n\n**Kết quả ghi ra file văn bản LICHPH.OUT:** Một số nguyên duy nhất là số buổi thực hành nhiều nhất có thể chọn.\n\n## Ví dụ\n\n### LICHPH.INP\n```\n6 1\n1 4\n4 6\n5 7\n2 9\n8 10\n7 11\n```\n\n### LICHPH.OUT\n```\n3\n```\n\n**Giải thích**\n\nVới ~D=1~, sau buổi ~[1,4)~ buổi kế tiếp phải bắt đầu từ thời điểm ~\\ge 5~ (không chọn được ~[4,6)~). Có thể chọn 3 buổi: ~[1,4)~, ~[5,7)~ và ~[8,10)~.\n\n### LICHPH.INP\n```\n7 0\n1 4\n3 5\n0 6\n5 7\n3 9\n7 9\n8 10\n```\n\n### LICHPH.OUT\n```\n3\n```\n\n**Giải thích**\n\nVới ~D=0~, hai buổi tiếp giáp được chọn liền nhau; ví dụ chọn ~[1,4)~, ~[5,7)~ và ~[7,9)~.\n\n**Ràng buộc:**\n\n- Có 25% số test ứng với 25% số điểm có ~n \\le 15~.\n- 25% số test tiếp theo ứng với 25% số điểm có ~n \\le 3000~.\n- 50% số test còn lại ứng với 50% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thanhhoa2027_b3"
+}

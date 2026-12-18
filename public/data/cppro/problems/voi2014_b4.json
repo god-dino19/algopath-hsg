@@ -1,0 +1,13 @@
+{
+  "id": 2160,
+  "slug": "voi2014_b4",
+  "problem_code": "voi2014_b4",
+  "title": "VOI 14 Bài 4: Ballgame",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "## Bài toán\n\nTrong hội thi Ballgame, ban tổ chức chuẩn bị một bàn lớn. Trên mặt bàn có $n$ bi xanh đánh số từ 1 đến $n$ và $n$ bi đỏ đánh số từ $n+1$ đến $2n$. Mỗi trận đấu, các vận động viên sẽ chơi luân phiên nhau. Đến lượt chơi của mình, Hùng cần tìm 3 bi mà vị trí của chúng là thẳng hàng nhau và sao cho trong số chúng hoặc là có 2 bi đỏ và 1 bi xanh (khi đó được ăn 1 bi đỏ), hoặc là có 2 bi xanh và 1 bi đỏ (khi đó được ăn 1 bi xanh).\n\n**Yêu cầu:** Cho biết tọa độ trên mặt phẳng tọa độ Đề-các của vị trí và màu của các bi hiện tại trên bàn, bạn hãy giúp Hùng tìm 3 bi cần chọn để chơi.\n\n## Input\n\nVào từ file văn bản `BALLGAME.INP` bao gồm:\n\n- Dòng đầu ghi số nguyên dương $n$.\n- Dòng thứ $i$ trong số $n$ dòng tiếp theo ghi hai số nguyên là hoành độ và tung độ trên mặt phẳng tọa độ Đề-các của vị trí đặt bi xanh với chỉ số $i$.\n- Dòng thứ $i$ trong số $n$ dòng cuối cùng ghi hai số nguyên là hoành độ và tung độ trên mặt phẳng tọa độ Đề-các của vị trí đặt bi đỏ với chỉ số $n+i$.\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách. Hoành độ và tung độ của các vị trí của các bi đều có trị tuyệt đối không quá $10^6$. Vị trí các bi là đôi một phân biệt.\n\n## Output\n\nGhi ra file `BALLGAME.OUT` ba chỉ số của 3 bi mà Hùng cần chọn để chơi hoặc ghi $-1$ nếu không lựa chọn được 3 bi để chơi. Nếu có nhiều cách chọn, hãy đưa ra một cách tùy ý.\n\n## Sample Input\n\n```text\n3\n1 1\n2 2\n4 9\n3 3\n6 20\n8 100\n```\n\n## Sample Output\n\n```text\n1 2 4\n```\n\n## Subtask\n\n- Có 30% số test ứng với 30% số điểm của bài có $n\\le2$.\n- Có 30% số test khác ứng với 30% số điểm của bài có $n\\le100$.\n- Có 40% số test còn lại ứng với 40% số điểm của bài có $n\\le1000$.",
+  "statement_pdf_url": "/pdf/b4056047-0074-40c0-a693-d2d973f528f0.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2014_b4"
+}

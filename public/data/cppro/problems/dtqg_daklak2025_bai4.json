@@ -1,0 +1,13 @@
+{
+  "id": 1118,
+  "slug": "dtqg_daklak2025_bai4",
+  "problem_code": "dtqg_daklak2025_bai4",
+  "title": "ĐTQG Đăk Lăk 2025 - Bài 4: Mã kiểm soát",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Giáo sư Việt sau một thời gian dài nghiên cứu đã chế tạo ra được một phiên bản robot mới. Phiên bản robot này tích hợp trí tuệ nhân tạo, có khả năng học hỏi và ngày càng trở nên thông minh hơn. Mặc dù rất tâm huyết với phiên bản robot mới này, nhưng Giáo sư sợ rằng đến một lúc nào đó robot có khả năng thực hiện những hành vi ngoài sự kiểm soát của con người.\n\nĐể dự phòng trường hợp xấu nhất xảy ra, Giáo sư bí mật tích hợp một mã kiểm soát vào \"bộ não\" của robot. Một khi mã này được kích hoạt, robot sẽ dừng hoạt động ngay lập tức. Tuy nhiên nếu mã này bị lộ thì sẽ bị kẻ xấu lợi dụng phá hoại robot. Vì vậy mã được Giáo sư giấu trong một dãy $A$ gồm có $N$ số nguyên không âm $a_1, a_2, \\ldots, a_N$. Mã kiểm soát là một đoạn con gồm các số liên tiếp và đoạn này xuất hiện nhiều lần nhất trong dãy $A$, nếu có nhiều đoạn con cùng có số lần xuất hiện nhiều nhất thì mã là đoạn có độ dài lớn nhất, nếu vẫn còn nhiều đoạn con thỏa mãn thì mã là đoạn xuất hiện cuối cùng.\n\n**Yêu cầu:** Cho dãy số nguyên $A$, hãy tìm vị trí bắt đầu và vị trí kết thúc của mã kiểm soát mà Giáo sư đã giấu vào dãy $A$.\n\n## Input\n\nĐọc từ tệp **BAI4.INP** có cấu trúc:\n\n- Dòng đầu tiên chứa số nguyên dương $N$ $(N \\le 10^5)$.\n- Dòng thứ hai chứa $N$ số nguyên không âm $a_1, a_2, \\ldots, a_N$ $(a_i \\le 10^9)$.\n\n## Output\n\nGhi ra tệp **BAI4.OUT** hai số nguyên lần lượt là vị trí bắt đầu và vị trí kết thúc của mã kiểm soát. Hai số cách nhau một khoảng trắng.\n\n## Sample Input\n\n```text\n12\n3 0 4 1 9 7 5 4 1 9 7 5\n```\n\n## Sample Output\n\n```text\n8 12\n```\n\n## Subtask\n\n- Có 25% số test tương ứng 25% số điểm với $N \\le 200$;\n- Có 25% số test khác tương ứng 25% số điểm với $N \\le 2000$;\n- Có 25% số test khác tương ứng 25% số điểm với $N \\le 10^5,\\ 0 \\le a_i \\le 1$;\n- Có 25% số test còn lại tương ứng 25% số điểm với $N \\le 10^5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_daklak2025_bai4"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 2831,
+    "problem_code": "dtqg_gialai2026_bai1",
+    "title": "ĐTQG Gia Lai 2026 - Bài 1: CẶP SỐ BẠN BÈ",
+    "points": 60.0,
+    "public_slug": "dtqg_gialai2026_bai1",
+    "problem_url": "/problems/dtqg_gialai2026_bai1"
+  },
+  {
+    "id": 2832,
+    "problem_code": "dtqg_gialai2026_bai2",
+    "title": "ĐTQG Gia Lai 2026 - Bài 2: XẾP KHỐI MÀU",
+    "points": 70.0,
+    "public_slug": "dtqg_gialai2026_bai2",
+    "problem_url": "/problems/dtqg_gialai2026_bai2"
+  },
+  {
+    "id": 2833,
+    "problem_code": "dtqg_gialai2026_bai3",
+    "title": "ĐTQG Gia Lai 2026 - Bài 3: ROBOT ĐỊA HÌNH",
+    "points": 70.0,
+    "public_slug": "dtqg_gialai2026_bai3",
+    "problem_url": "/problems/dtqg_gialai2026_bai3"
+  },
+  {
+    "id": 2834,
+    "problem_code": "dtqg_gialai2026_bai4",
+    "title": "ĐTQG Gia Lai 2026 - Bài 4: KHU VỰC CÂN BẰNG",
+    "points": 60.0,
+    "public_slug": "dtqg_gialai2026_bai4",
+    "problem_url": "/problems/dtqg_gialai2026_bai4"
+  },
+  {
+    "id": 2835,
+    "problem_code": "dtqg_gialai2026_bai5",
+    "title": "ĐTQG Gia Lai 2026 - Bài 5: CHIA SẺ TÀI LIỆU",
+    "points": 70.0,
+    "public_slug": "dtqg_gialai2026_bai5",
+    "problem_url": "/problems/dtqg_gialai2026_bai5"
+  },
+  {
+    "id": 2836,
+    "problem_code": "dtqg_gialai2026_bai6",
+    "title": "ĐTQG Gia Lai 2026 - Bài 6: TỔNG XOR",
+    "points": 70.0,
+    "public_slug": "dtqg_gialai2026_bai6",
+    "problem_url": "/problems/dtqg_gialai2026_bai6"
+  }
+]

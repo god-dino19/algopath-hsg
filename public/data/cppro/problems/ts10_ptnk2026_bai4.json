@@ -1,0 +1,13 @@
+{
+  "id": 91,
+  "slug": "ts10_ptnk2026_bai4",
+  "problem_code": "ts10_ptnk2026_bai4",
+  "title": "TS10 PTNK 2026 - Bài 4: EXPLORE",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ma trận kích thước ~n \\times m~.\n\nNhân vật phải di chuyển từ vị trí bắt đầu đến vị trí kết thúc theo chỉ định, bằng cách thực hiện các bước dịch chuyển từ vị trí ô ~(x, y)~ đến ô ~(z, t)~ thuộc bảng nếu thỏa mãn điều kiện: ~(z - x)^2 + (t - y)^2 = d_i~ với ~d_i~ là một trong ~k~ loại dịch chuyển cho trước.\n\nCó thử thách:\n\n- Cùng lúc với mỗi lượt nhân vật di chuyển, con sói cũng có thể đứng yên hoặc đi sang các ô chung cạnh với ô hiện tại của nó, trong phạm vi bảng. Nếu sau một lượt đi nào đó, nhân vật và sói đứng chung một ô thì nhân vật sẽ chết.\n- Một số ô bị cấm, không ai được phép đi vào, cả sói và nhân vật.\n- Sói nguy trang rất tốt nên nhân vật chỉ biết được vị trí ban đầu của chúng.\n\nLưu ý rằng cũng có thể có nhiều con sói trong ma trận.\n\nYêu cầu: Tìm số lượt di chuyển ít nhất để nhân vật về đích an toàn, nếu không có cách nào thì in ra ~-1~.\n\n## Input\n\nGồm:\n\n- Dòng đầu tiên gồm ba số nguyên ~n, m~ và ~k~ ~(1 \\le n, m \\le 500, 1 \\le k \\le 26)~.\n- ~n~ dòng tiếp theo, mỗi dòng chứa một xâu gồm ~m~ ký tự mô tả ma trận:\n  - `.`: Ô trống mà nhân vật và sói có thể đi vào.\n  - `#`: Ô tường cấm, không ai được phép đi vào.\n  - `s`: Vị trí xuất phát của nhân vật.\n  - `t`: Vị trí đích đến của nhân vật.\n  - `w`: Vị trí ban đầu của sói.\n- Dòng cuối cùng chứa ~k~ số nguyên ~d_1, d_2, ..., d_k~ ~(1 \\le d_1 < d_2 < ... < d_k \\le 26)~ là khoảng cách bình phương của các loại dịch chuyển.\n\n## Output\n\nMột số nguyên duy nhất là số lượt di chuyển ít nhất để nhân vật về đích an toàn, hoặc in ra ~-1~ nếu không có kế hoạch di chuyển nào khả thi.\n\n## Sample Input\n```\n2 5 2\ns..#.\nw..#t\n1 5\n```\n\n## Sample Output\n```\n3\n```\n\n## Subtask\n\n- ~8\\%~ số điểm có ~k = 1~, ~d = 1~, không có ô `w` và không có ô `#`.\n- ~20\\%~ số điểm có ~k = 1~, ~d = 5~, không có ô `w` và không có ô `#`.\n- ~20\\%~ số điểm không có ô `w`.\n- ~24\\%~ số điểm có đúng ~1~ ô `w`.\n- ~28\\%~ không có ràng buộc thêm.\n\n## Explanation\n\nNhân vật di chuyển như sau:\n\n\n\n~(1, 1) \\rightarrow (2, 3) \\rightarrow (1, 5) \\rightarrow (2, 5).~",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ptnk2026_bai4"
+}

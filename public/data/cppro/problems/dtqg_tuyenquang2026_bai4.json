@@ -1,0 +1,13 @@
+{
+  "id": 1178,
+  "slug": "dtqg_tuyenquang2026_bai4",
+  "problem_code": "dtqg_tuyenquang2026_bai4",
+  "title": "ĐTQG Tuyên Quang 2026 - Bài 4: Rô bốt",
+  "difficulty": "easy",
+  "full_score": "3000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một dây chuyền xuất khẩu cam của công ty XYZ tiến hành đánh giá sản phẩm. Trên dây chuyền có $n$ quả cam đánh số từ 1 đến $n$ đang được đưa vào đánh giá chất lượng, quả thứ $i$ có hàm lượng độc tố là $a_i$ $(i = 1, 2, \\ldots, n)$. Rô bốt P của công ty thực hiện việc phân lô sản phẩm để chia $n$ quả cam trên thành $k$ lô. Cam được phân lô theo thứ tự từ đầu đến cuối, mỗi lô ít nhất một quả. Rô bốt Q của công ty đối tác thực hiện việc đánh giá chất lượng, với mỗi lô cam, rô bốt Q sẽ chọn ra một quả có hàm lượng độc tố lớn nhất để làm đại diện cho lô hàng đó.\n\nYêu cầu: Hãy lập trình giúp rô bốt P chia lô sao cho tổng hàm lượng độc tố của tất cả $k$ lô cam là nhỏ nhất có thể.\n\n## Input\n\nTừ tệp văn bản `ROBOT.INP` có cấu trúc như sau:\n\n- Dòng thứ nhất gồm hai số nguyên dương $n, k$ $(k \\le n \\le 2 \\times 10^5)$;\n- Dòng thứ hai gồm $n$ số nguyên dương $a_1, a_2, \\ldots, a_n$ $(a_i \\le 10^9; 1 \\le i \\le n)$.\n\nCác số ghi trên cùng một dòng được phân cách nhau bởi một dấu cách.\n\n## Output\n\nGhi ra tệp văn bản `ROBOT.OUT` một số nguyên là tổng hàm lượng độc tố nhỏ nhất tìm được.\n\n## Sample Input\n\n```text\n7 3\n2 5 1 8 9 2 6\n```\n\n## Sample Output\n\n```text\n15\n```\n\n## Note\n\nLô 1: `2 5`\n\nLô 2: `1`\n\nLô 3: `8 9 2 6`\n\n## Subtask\n\n- Có 30% số test tương ứng 30% số điểm của bài với $n \\le 100$;\n- Có 30% số test tương ứng 30% số điểm của bài với $n \\le 1000$;\n- Có 20% số test tương ứng 20% số điểm của bài với $a_i \\le a_{i+1}$ $(1 \\le i < n)$;\n- Có 20% số test tương ứng 20% số điểm của bài không có thêm ràng buộc gì.",
+  "statement_pdf_url": "/pdf/6ecab36a-8e64-4658-9e4f-154e7030ca82.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2026_bai4"
+}

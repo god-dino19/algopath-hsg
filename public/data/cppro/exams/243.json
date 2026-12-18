@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5766,
+    "problem_code": "dtqg_thainguyen2025_b1",
+    "title": "ĐTQG Thái Nguyên 2025 - Bài 1: Mật khẩu",
+    "points": 70.0,
+    "public_slug": "dtqg_thainguyen2025_b1",
+    "problem_url": "/problems/dtqg_thainguyen2025_b1"
+  },
+  {
+    "id": 5767,
+    "problem_code": "dtqg_thainguyen2025_b2",
+    "title": "ĐTQG Thái Nguyên 2025 - Bài 2: Trò chơi gặp gỡ",
+    "points": 70.0,
+    "public_slug": "dtqg_thainguyen2025_b2",
+    "problem_url": "/problems/dtqg_thainguyen2025_b2"
+  },
+  {
+    "id": 5768,
+    "problem_code": "dtqg_thainguyen2025_b3",
+    "title": "ĐTQG Thái Nguyên 2025 - Bài 3: Sắp xếp nhân sự",
+    "points": 60.0,
+    "public_slug": "dtqg_thainguyen2025_b3",
+    "problem_url": "/problems/dtqg_thainguyen2025_b3"
+  }
+]

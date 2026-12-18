@@ -1,0 +1,13 @@
+{
+  "id": 2148,
+  "slug": "dtqg_camau2025_b3",
+  "problem_code": "dtqg_camau2025_b3",
+  "title": "ĐTQG Cà Mau 2025 - Bài 3: Trò chơi kinh doanh",
+  "difficulty": "hard",
+  "full_score": "2750.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\n\nAlice có ~T~ đồng trong tài khoản khi bắt đầu trò chơi kinh doanh ~n~ mặt hàng. Mỗi trong ~R~ lượt có một bảng giá mới. Trong một lượt Alice thực hiện hai bước theo thứ tự:\n\n1. **Bán:** Nếu đang có ~m_i~ đơn vị mặt hàng ~i~, Alice được bán ~s_i~ đơn vị với ~0\\le s_i\\le m_i~. Tài khoản thay đổi thêm ~s_i(P_i-e)~ đồng, với ~P_i~ là giá hiện tại và ~e~ là phụ phí bán một đơn vị.\n2. **Mua:** Sau khi bán, Alice có thể trả ~s_i(P_i+d)~ đồng để mua ~s_i~ đơn vị mặt hàng ~i~, trong đó ~d~ là phụ phí mua một đơn vị. Alice phải có đủ tiền để trả ngay. Sau khi mua, số đơn vị mặt hàng ~i~ trong kho không được vượt quá ~C_i~.\n\nTìm số tiền lớn nhất Alice có thể có trong tài khoản sau ~R~ lượt.\n\n## Input\n\nĐọc từ `BUSGAME.INP`:\n\n- Dòng đầu chứa năm số nguyên không âm ~n,T,R,d,e~ (~T\\le 10^9~, ~d,e\\le 10^6~).\n- Dòng thứ hai chứa ~n~ số nguyên dương ~C_1,C_2,\\ldots,C_n~ với ~C_i\\le 20~.\n- Mỗi dòng trong ~R~ dòng sau chứa ~n~ giá nguyên dương của các mặt hàng trong lượt đó, mỗi giá không vượt quá ~10^6~.\n\n## Output\n\nGhi ra `BUSGAME.OUT` một số nguyên là số tiền lớn nhất sau ~R~ lượt.\n\n## Sample Input\n\n```text\n3 2 2 1 0\n1 1 1\n1 1 1\n2 3 4\n```\n\n## Sample Output\n\n```text\n4\n```\n\n## Subtask\n\n- ~50\\%~ số test: ~n=3~, ~R\\le 5~.\n- ~25\\%~ số test: ~n\\le 5~, ~R\\le 5~.\n- ~25\\%~ số test: ~n\\le 5~, ~R\\le 500~, ~d=e=0~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_camau2025_b3"
+}

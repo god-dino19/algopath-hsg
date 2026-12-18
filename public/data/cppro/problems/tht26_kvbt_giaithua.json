@@ -1,0 +1,13 @@
+{
+  "id": 552,
+  "slug": "tht26_kvbt_giaithua",
+  "problem_code": "tht26_kvbt_giaithua",
+  "title": "THT KV Miền Bắc & Trung 2026: Giai thừa",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Ta nhận thấy rằng với ~n~ lớn, các chữ số cuối cùng của ~n!~ luôn có dạng ~\\ldots d_kd_{k-1}\\ldots d_2d_100\\ldots00~, với ~d_1 \\ne 0~.\n\nHãy tìm các chữ số ~d_k, d_{k-1}, \\ldots, d_2, d_1~ ở trên.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên dương ~T~ và ~k~, trong đó ~T~ là số lượng test case và ~k~ là số lượng chữ số cần tìm.\n- Dòng thứ hai chứa ~T~ số nguyên dương ~n_1, n_2, \\ldots, n_T~ là các test case.\n\n## Output\n\n- Một dòng duy nhất chứa ~T~ xâu, xâu thứ ~i~ gồm ~k~ chữ số ~d_kd_{k-1}\\ldots d_2d_1~ viết liền kề, mỗi xâu cách nhau bằng một khoảng trắng.\n\n## Sample Input\n```\n4 2\n10 11 12 13\n```\n\n## Sample Output\n```\n88 68 16 08\n```\n\n## Subtask\n- T = 5\n- Subtask 1 (10% số điểm): ~n \\le 10^6, k = 1~.\n- Subtask 2 (20% số điểm): ~n \\le 10^6, k = 6~.\n- Subtask 3 (35% số điểm): ~n \\le 10^{18}, k = 1~.\n- Subtask 4 (25% số điểm): ~n \\le 10^{18}, k = 6~.\n- Subtask 5 (10% số điểm): ~n \\le 10^{18}, k = 9~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht26_kvbt_giaithua"
+}

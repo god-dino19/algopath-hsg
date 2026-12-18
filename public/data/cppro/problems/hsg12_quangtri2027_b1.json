@@ -1,0 +1,13 @@
+{
+  "id": 2234,
+  "slug": "hsg12_quangtri2027_b1",
+  "problem_code": "hsg12_quangtri2027_b1",
+  "title": "HSG12 Quảng Trị 2027 - Bài 1: Đêm hoa đăng",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong Tuần lễ Văn hóa - Du lịch Quảng Trị, hoạt động tri ân các anh hùng liệt sĩ đã hi sinh trên sông Thạch Hãn, Ban Tổ chức bố trí rất nhiều đèn hoa đăng điện tử. Trong đó, đèn ~a~ được bật sáng tại các thời điểm là bội của ~a~ tức là tại các thời điểm ~a, 2 \\times a, 3 \\times a, \\ldots~; đèn ~b~ được bật sáng tại các thời điểm là bội của ~b~ tức là tại các thời điểm ~b, 2 \\times b, 3 \\times b, \\ldots~.\n\nBan Tổ chức gọi thời điểm sau khi khai mạc là **khoảnh khắc đồng sáng** của hai đèn nếu tại thời điểm đó hai đèn cùng bật sáng. Lúc khai mạc (thời điểm ~0~) tất cả các đèn đều được bật sáng.\n\n**Yêu cầu:** Hãy tìm ~L~ là **khoảnh khắc đồng sáng đầu tiên** của hai đèn.\n\n## Input\n\n**Dữ liệu vào:** Đọc từ tệp `HOADANG.INP` có cấu trúc như sau:\n\n- Gồm một dòng duy nhất chứa hai số nguyên dương ~a, b~ ~(1 \\le a, b \\le 10^{12})~.\n\n## Output\n\n**Kết quả:** Ghi ra tệp `HOADANG.OUT` một số nguyên duy nhất là giá trị ~L~.\n\n## Sample Input\n\n```text\n6 8\n```\n\n## Sample Output\n\n```text\n24\n```\n\n## Note\n\n~L = 24~ là khoảnh khắc đồng sáng đầu tiên\n\n## Subtask\n\n- Có ~60\\%~ số điểm: ~1 \\le a, b \\le 10^3~;\n- Có ~40\\%~ số điểm: Không có ràng buộc gì thêm;\n- Dữ liệu đảm bảo kết quả không vượt quá ~10^{18}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_quangtri2027_b1"
+}

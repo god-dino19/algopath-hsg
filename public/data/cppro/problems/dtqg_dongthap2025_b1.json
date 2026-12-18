@@ -1,0 +1,13 @@
+{
+  "id": 2104,
+  "slug": "dtqg_dongthap2025_b1",
+  "problem_code": "dtqg_dongthap2025_b1",
+  "title": "ĐTQG Đồng Tháp 2025 - Bài 1: Hệ thống",
+  "difficulty": "hard_mid",
+  "full_score": "1650.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice đang xây dựng một hệ thống được đặc trưng bằng một dãy gồm ~n~ số nguyên dương ~(a_1,a_2,\\ldots,a_n)~. Với hai chỉ số ~1\\le L<R\\le n~, Alice định nghĩa độ ổn định đoạn ~[L,R]~ của hệ thống bằng tổng tất cả tích các cặp số trong đoạn, cụ thể: ~S(L,R)=\\sum_{L\\le i<j\\le R} a_i\\times a_j~.\n\nVí dụ, dãy ~(2,1,3,5)~, ta có ~S(1,2)=2\\times 1=2~; ~S(2,4)=1\\times3+1\\times5+3\\times5=23~.\n\nTrong quá trình vận hành hệ thống, một số đặc trưng bị thay đổi và Alice cần tính độ ổn định của một số đoạn. Cụ thể, sẽ có ~q~ sự kiện lần lượt xảy ra, mỗi sự kiện thuộc một trong hai loại sau:\n\n1. Loại 1 có dạng: ~1\\ i\\ x~, trong đó ~1\\le i\\le n~ và ~1\\le x\\le 10^6~, có nghĩa là số thứ ~i~ của dãy bị thay đổi thành ~x~.\n2. Loại 2 có dạng: ~2\\ L\\ R~, trong đó ~1\\le L<R\\le n~, có nghĩa là cần tính độ ổn định đoạn ~[L,R]~ của hệ thống.\n\n**Yêu cầu:** Cho dãy ~(a_1,a_2,\\ldots,a_n)~ và ~q~ sự kiện, với mỗi sự kiện loại 2 hãy đưa ra độ ổn định của đoạn cần tính.\n\n## Input\n\nVào từ file văn bản `STSYS.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên dương ~n,q~ (~2\\le n,q\\le 2\\times10^5~).\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1,a_2,\\ldots,a_n~ (~a_i\\le10^6~).\n- Tiếp theo là ~q~ dòng, mỗi dòng chứa ba số ~1\\ i\\ x~ hoặc ~2\\ L\\ R~ mô tả dạng sự kiện xảy ra.\n\n## Output\n\nGhi ra file văn bản `STSYS.OUT` gồm một số dòng, mỗi dòng chứa một số là độ ổn định cần tính tương ứng với sự kiện loại 2 xảy ra. Vì giá trị này có thể rất lớn nên chỉ cần đưa ra giá trị ~S(L,R)\\mathbin{\\%}(10^9+7)~, trong đó phép toán ~\\%~ là phép toán chia lấy dư.\n\n## Ràng buộc\n\n- Có ~40\\%~ số test thỏa mãn: ~n,q\\le200~.\n- ~30\\%~ số test khác thỏa mãn: ~a_i\\le 10^3~ và cả ~q~ sự kiện đều là thao tác loại 2.\n- ~30\\%~ số test còn lại không có ràng buộc nào thêm.\n\n## Sample Input\n\n```text\n4 4\n2 1 3 5\n2 1 2\n2 2 4\n1 1 5\n2 1 3\n```\n\n## Sample Output\n\n```text\n2\n23\n23\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2025_b1"
+}

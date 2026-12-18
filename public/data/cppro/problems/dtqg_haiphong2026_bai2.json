@@ -1,0 +1,13 @@
+{
+  "id": 1086,
+  "slug": "dtqg_haiphong2026_bai2",
+  "problem_code": "dtqg_haiphong2026_bai2",
+  "title": "ĐTQG Hải Phòng 2026 - Bài 2: GRAVEL – Trò chơi viên sỏi",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Tí và Tèo nghĩ ra một trò chơi với các viên sỏi. Trò chơi gồm $n$ viên sỏi được đánh số thứ tự từ $1$ đến $n$. Mỗi viên sỏi có khối lượng $w_i$ và trên đó ghi một giá trị $v_i$.\n\nSố viên sỏi được chia cho hai bạn sao cho mỗi bạn phải có ít nhất một viên và không cần thiết chia hết số sỏi đang có. Ngoài ra, tổng khối lượng sỏi của hai bạn phải bằng nhau.\n\nSau khi chia xong, mỗi bạn chọn ra trong số sỏi của mình một viên có giá trị lớn nhất làm quân tướng. Nếu có nhiều viên cùng giá trị lớn nhất thì bất kỳ viên nào trong đó cũng có thể được chọn làm quân tướng.\n\nĐộ chính xác của mỗi cách chia sỏi được đánh giá bằng độ lệch giá trị giữa hai quân tướng của hai bạn.\n\n**Yêu cầu:** Tìm độ chính xác lớn nhất có thể trong các cách chia sỏi.\n\n## Input\n\nVào từ file `GRAVEL.INP`:\n\n- Dòng đầu tiên chứa số nguyên $n$ ($1 \\le n \\le 500$) là số viên sỏi;\n- Dòng thứ hai chứa $n$ số nguyên dương $w_1,w_2,\\ldots,w_n$ ($1 \\le w_1+w_2+\\cdots+w_n \\le 3\\times10^5$) với $w_i$ là khối lượng của viên sỏi thứ $i$ ($1 \\le i \\le n$);\n- Dòng thứ ba chứa $n$ số nguyên dương $v_1,v_2,\\ldots,v_n$ ($1 \\le v_i \\le 10^9$) với $v_i$ là giá trị được ghi trên viên sỏi thứ $i$ ($1 \\le i \\le n$).\n\nDữ liệu luôn đảm bảo tồn tại cách chia để tổng khối lượng sỏi của hai bạn bằng nhau.\n\n## Output\n\nGhi ra file `GRAVEL.OUT` một số nguyên duy nhất là độ chính xác lớn nhất có thể đạt được.\n\n## Sample Input\n\n```text\n8\n8 3 5 7 13 7 4 13\n2 3 4 9 3 2 8 1\n```\n\n## Sample Output\n\n```text\n7\n```\n\n## Note\n\n- Tí có thể được chia viên sỏi số $1$ và $8$ với tổng khối lượng $= 8 + 13 = 21$ và lấy viên sỏi số $1$ làm quân tướng với giá trị là $2$.\n- Tèo có thể được chia viên sỏi số $2,4,6,7$ với tổng khối lượng $= 3 + 7 + 7 + 4 = 21$ và lấy viên sỏi số $4$ làm quân tướng với giá trị là $9$.\n\nDo đó độ chính xác đạt được là $|9-2|=7$.\n\n## Subtask\n\n- $20\\%$ số điểm thỏa mãn $n \\le 14$;\n- $20\\%$ số điểm thỏa mãn $n \\le 30,\\ 1 \\le w_1+w_2+\\cdots+w_n \\le 1000$;\n- $30\\%$ số điểm thỏa mãn $n \\le 100,\\ 1 \\le w_1+w_2+\\cdots+w_n \\le 5000$;\n- $30\\%$ số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2026_bai2"
+}

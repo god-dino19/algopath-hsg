@@ -1,0 +1,13 @@
+{
+  "id": 1857,
+  "slug": "hsg12_khanhhoa2026_b3",
+  "problem_code": "hsg12_khanhhoa2026_b3",
+  "title": "HSG12 Khánh Hòa 2026 - Bài 3: Chia phần",
+  "difficulty": "hard_mid",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Nam và Việt cùng hợp tác thực hiện một dự án kinh doanh. Khi dự án kết thúc, tài sản còn lại gồm ~n~ vật dụng, vật dụng thứ ~i~ ~(i=1,2,\\ldots,n)~ có giá trị là ~c_i~.\n\nHai người cần chia các vật dụng thành hai phần để sở hữu riêng sao cho tổng giá trị của hai phần bằng nhau. Do mỗi vật dụng là nguyên khối và không thể tách nhỏ, nên không phải lúc nào cũng có thể sử dụng toàn bộ vật dụng để thực hiện cách phân chia này.\n\nSau khi chia các vật dụng thành hai phần có tổng giá trị bằng nhau và lớn nhất. Các vật dụng còn lại (nếu có) được bán cho đại lý để nhận phiếu mua hàng có giá trị bằng hai lần tổng giá trị của chúng. Giá trị phiếu mua hàng được chia đều và cộng vào tổng tài sản của mỗi người.\n\n**Yêu cầu:** Cho giá trị của ~n~ vật dụng ban đầu, hãy xác định tổng giá trị cuối cùng mỗi người nhận được.\n\n## Dữ liệu vào\n\n- Dòng đầu tiên ghi số nguyên dương ~n~ ~(n\\le 500)~ là số lượng vật dụng;\n- ~n~ dòng tiếp theo, mỗi dòng ghi một số nguyên dương ~c_i~ ~(c_i\\le 10^5)~ là giá trị của vật dụng thứ ~i~.\n\nDữ liệu vào bảo đảm ~\\sum_{i=1}^{n} c_i\\le 10^5~.\n\n## Kết quả\n\n- Một số nguyên duy nhất là tổng giá trị mà mỗi người nhận được.\n\n## Sample Input\n\n```text\n5\n2\n3\n5\n8\n13\n```\n\n## Sample Output\n\n```text\n18\n```\n\n### Giải thích\n\nCó thể chia các vật dụng thành hai phần ~\\{5,8\\}~ và ~\\{13\\}~, mỗi phần có tổng giá trị bằng 13, đây là tổng giá trị lớn nhất có thể đạt được. Các vật dụng còn lại là ~\\{2,3\\}~, có tổng giá trị là 5, được bán lại để nhận phiếu mua hàng có giá trị 10. Giá trị phiếu mua hàng được chia đều, mỗi người nhận thêm 5. Do đó, tổng giá trị cuối cùng mỗi người nhận được là ~13+5=18~.\n\n## Ràng buộc\n\n- **Subtask 1** (50% số điểm): ~n\\le 13~;\n- **Subtask 2** (30% số điểm): ~n\\le 50~; tổng giá trị vật dụng không vượt quá 1000;\n- **Subtask 3** (20% số điểm): Không ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_khanhhoa2026_b3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 269,
+  "slug": "ts10_danang2026_bai1",
+  "problem_code": "ts10_danang2026_bai1",
+  "title": "TS10 Đà Nẵng - 2026 - Bài 1: Số nguyên tố đẹp",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số nguyên dương ~x~ được gọi là số nguyên tố đẹp nếu thỏa mãn đồng thời 3 điều kiện sau:\n- ~x~ là số nguyên tố;\n- Lần lượt bỏ đi các chữ số bên phải của số ~x~ thì phần còn lại của nó vẫn là số nguyên tố;\n- Thêm vào bên phải của số ~x~ một chữ số bất kì thì số thu được cũng là số nguyên tố (tức là có thể thêm vào một chữ số để được một số nguyên tố).\n\nVí dụ số 313 là số nguyên tố đẹp, vì:\n+ Số 313 là số nguyên tố;\n+ Bỏ chữ số 3 được số 31 là số nguyên tố, bỏ tiếp chữ số 1 ta còn số 3 cũng là số nguyên tố;\n+ Thêm số 7 vào sau số 313 ta được số 3137 cũng là số nguyên tố.\n\nYêu cầu: Cho dãy ~a~ gồm ~n~ số nguyên dương ~a_1, a_2, ..., a_n~ (~1 \\le a_i \\le 10^6, 1 \\le i \\le n~) và ~m~ truy vấn. Mỗi truy vấn có dạng ~(u, v)~ với ý nghĩa: đếm số lượng số nguyên tố đẹp trong dãy ~a~ từ vị trí ~u~ tới ~v~.\n\nDữ liệu: Đọc từ tệp văn bản PRIME.INP gồm:\n- Dòng thứ nhất chứa số nguyên dương ~n~ (~1 \\le n \\le 10^5~);\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, ..., a_n~ (~1 \\le a_i \\le 10^6, 1 \\le i \\le n~);\n- Dòng thứ ba chứa số nguyên dương ~m~ là số lượng truy vấn (~1 \\le m \\le 10^5~);\n- ~m~ dòng tiếp theo, mỗi dòng chứa hai số nguyên dương ~u, v~ (~1 \\le u \\le v \\le n~).\n\nKết quả: Ghi ra tệp văn bản PRIME.OUT gồm ~m~ dòng, mỗi dòng theo thứ tự của truy vấn ghi ra số lượng số nguyên tố đẹp tìm được.\n\nVí dụ:\n\n**PRIME.INP**\n```\n6\n59 12 57 53 23 313\n3\n1 3\n2 5\n3 6\n```\n\n**PRIME.OUT**\n```\n1\n1\n2\n```\n\n**GIẢI THÍCH**\n- Có 1 số nguyên tố đẹp là 59 trong đoạn từ 1 đến 3.\n- Có 1 số nguyên tố đẹp là 23 trong đoạn từ 2 đến 5.\n- Có 2 số nguyên tố đẹp là 23 và 313 trong đoạn từ 3 đến 6.\n\nRàng buộc:\n- Có 70% test ứng 70% số điểm thoả mãn: (~1 \\le a_i \\le 10^3, 1 \\le n \\le 10^3, 1 \\le m \\le 10^3~);\n- Có 30% test còn lại ứng 30% số điểm: Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_danang2026_bai1"
+}

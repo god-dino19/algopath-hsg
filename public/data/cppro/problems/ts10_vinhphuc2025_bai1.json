@@ -1,0 +1,13 @@
+{
+  "id": 2021,
+  "slug": "ts10_vinhphuc2025_bai1",
+  "problem_code": "ts10_vinhphuc2025_bai1",
+  "title": "TS10 Vĩnh Phúc 2025 - Bài 1: Quà [GIFT]",
+  "difficulty": "easy",
+  "full_score": "750.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Nhân dịp Tết thiếu nhi ngày 1-6, Công đoàn của công ty VHP sẽ tổ chức phát quà cho các con của cán bộ\ncông nhân viên trong công ty có thành tích học tập tốt. Họ muốn phát <code class=\"language-math math-inline\">k</code> phần quà. Mỗi phần quà đều có\nmột bó hoa, một hộp bút, một quyển vở. Hiện tại, Công đoàn đã chuẩn bị được:</p>\n\n<ul>\n<li><code class=\"language-math math-inline\">a</code> bó hoa,</li>\n<li><code class=\"language-math math-inline\">b</code> hộp bút,</li>\n<li><code class=\"language-math math-inline\">c</code> quyển vở.</li>\n</ul>\n\n<p><strong>Yêu cầu:</strong> Tính số lượng tối thiểu các món đồ mà Công đoàn cần chuẩn bị thêm để đảm bảo có đủ <code class=\"language-math math-inline\">k</code> phần\nquà.</p>\n\n<p><strong>Dữ liệu</strong> (nhập từ bàn phím/thiết bị vào chuẩn): Một dòng gồm bốn số nguyên <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>, <code class=\"language-math math-inline\">c</code>, <code class=\"language-math math-inline\">k</code>\n(<code class=\"language-math math-inline\">1 \\le a, b, c, k \\le 1\\,000</code>) tương ứng là số bó hoa, số hộp bút, số quyển vở, số phần quà.</p>\n\n<p><strong>Kết quả</strong> (ghi ra màn hình/thiết bị ra chuẩn): Một số nguyên duy nhất là số món đồ cần chuẩn bị\nthêm.</p>\n\n## Sample Input\n\n```text\n2 3 5 4\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\n<p>Có 2 bó hoa, 3 hộp bút, 5 quyển vở nên chúng ta có 2 phần quà.<br/>Chúng ta cần có thêm 2 bó hoa, 1 hộp bút nữa để tổng số là 4 phần quà.<br/>Số món đồ cần chuẩn bị thêm là: <code class=\"language-math math-inline\">2 + 1 = 3</code>.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_vinhphuc2025_bai1"
+}

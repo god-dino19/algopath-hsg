@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5518,
+    "problem_code": "ts10_dongthap2025_bai1",
+    "title": "TS10 Đồng Tháp 2025 - Bài 1: (3,0 điểm) GHÉP SỐ",
+    "points": 30.0,
+    "public_slug": "ts10_dongthap2025_bai1",
+    "problem_url": "/problems/ts10_dongthap2025_bai1"
+  },
+  {
+    "id": 5519,
+    "problem_code": "ts10_dongthap2025_bai2",
+    "title": "TS10 Đồng Tháp 2025 - Bài 2: (2,0 điểm) CẮT GỖ",
+    "points": 20.0,
+    "public_slug": "ts10_dongthap2025_bai2",
+    "problem_url": "/problems/ts10_dongthap2025_bai2"
+  },
+  {
+    "id": 5520,
+    "problem_code": "ts10_dongthap2025_bai3",
+    "title": "TS10 Đồng Tháp 2025 - Bài 3: (3,0 điểm) ĐO TỐC ĐỘ",
+    "points": 30.0,
+    "public_slug": "ts10_dongthap2025_bai3",
+    "problem_url": "/problems/ts10_dongthap2025_bai3"
+  },
+  {
+    "id": 5521,
+    "problem_code": "ts10_dongthap2025_bai4",
+    "title": "TS10 Đồng Tháp 2025 - Bài 4: (2,0 điểm) ĐỔI QUÀ",
+    "points": 20.0,
+    "public_slug": "ts10_dongthap2025_bai4",
+    "problem_url": "/problems/ts10_dongthap2025_bai4"
+  }
+]

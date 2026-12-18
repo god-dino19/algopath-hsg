@@ -1,0 +1,13 @@
+{
+  "id": 1527,
+  "slug": "voi2022_b6",
+  "problem_code": "voi2022_b6",
+  "title": "VOI 22 Bài 6: Xây dựng ma trận",
+  "difficulty": "easy",
+  "full_score": "3200.00",
+  "statement_format": "markdown",
+  "statement_md": "Để xây dựng thêm chức năng biến đổi ảnh cho phần mềm vẽ, Nam cần xây dựng ma trận $A$ có tính chất sau:\n\n- Ma trận có $m$ hàng và $n$ cột, các hàng được đánh số từ $1$ đến $m$ từ trên xuống dưới, các cột được đánh số từ $1$ đến $n$ từ trái sang phải. Phần tử nằm ở hàng $i$ ($1\\le i\\le m$) và cột $j$ ($1\\le j\\le n$) kí hiệu là $A_{i,j}$, giá trị mỗi phần tử của ma trận đều là các số nguyên dương;\n- Hai phần tử cùng hàng nhưng có chỉ số cột là nguyên tố cùng nhau thì giá trị phải khác nhau. Cụ thể: với $1\\le j_1,j_2\\le n$ và ước số chung lớn nhất của $(j_1,j_2)$ bằng $1$ thì $A_{i,j_1}$ khác $A_{i,j_2}$ với mọi $i$ ($1\\le i\\le m$);\n- Hai phần tử cùng cột nhưng có chỉ số hàng là nguyên tố cùng nhau thì giá trị phải khác nhau. Cụ thể: với $1\\le i_1,i_2\\le m$ và ước số chung lớn nhất của $(i_1,i_2)$ bằng $1$ thì $A_{i_1,j}$ khác $A_{i_2,j}$ với mọi $j$ ($1\\le j\\le n$);\n- Thứ tự từ điển của ma trận là nhỏ nhất có thể.\n\nMa trận $A$ được gọi là có thứ tự từ điển nhỏ hơn ma trận $B$ (hai ma trận cùng có $m$ hàng và $n$ cột) nếu lần lượt so sánh từng phần tử theo từng hàng từ trên xuống dưới, trên mỗi hàng theo thứ tự từ trái sang phải để tìm phần tử khác nhau đầu tiên thì tại vị trí đó giá trị phần tử của ma trận $A$ nhỏ hơn giá trị phần tử của ma trận $B$.\n\n**Yêu cầu:** Cho $m$ và $n$, gọi $S$ là tổng các phần tử của ma trận, hãy tính $S\\bmod(10^9+7)$, trong đó $\\bmod$ là phép toán chia lấy dư.\n\n## Input\n\nVào từ file văn bản `MATRIX.INP` gồm một dòng duy nhất chứa hai số nguyên dương $m,n$ cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `MATRIX.OUT` một số nguyên duy nhất là $S\\bmod(10^9+7)$.\n\n## Sample Input\n\n```text\n1 3\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\nMa trận thoả mãn cần tìm là:\n\n```text\n1 2 3\n```\n\n## Sample Input 2\n\n```text\n3 3\n```\n\n## Sample Output 2\n\n```text\n21\n```\n\n## Note 2\n\nMa trận thoả mãn cần tìm là:\n\n```text\n1 2 3\n2 1 4\n3 4 1\n```\n\n## Subtask\n\n- Có 20% số test ứng với 20% số điểm của bài thỏa mãn: $m\\times n\\le 10^4$;\n- 30% số test khác ứng với 30% số điểm của bài thỏa mãn: $m=1$; $n\\le 10^9$;\n- 20% số test khác ứng với 20% số điểm của bài thỏa mãn: $m,n\\le 10^6$;\n- 30% số test còn lại ứng với 30% số điểm của bài thỏa mãn: $m,n\\le 10^9$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2022_b6"
+}

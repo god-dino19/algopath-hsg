@@ -1,0 +1,13 @@
+{
+  "id": 1873,
+  "slug": "dtqg_hanoi2025_bangb_b2",
+  "problem_code": "dtqg_hanoi2025_bangb_b2",
+  "title": "ĐTQG Hà Nội 2025 - Bài 2: Chất hữu cơ (Bảng B)",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho một chuỗi ký tự mô tả công thức hóa học của một chất hữu cơ chỉ gồm 3 loại ký tự ‘C’, ‘H’,\n‘O’ (tương ứng với các nguyên tố Carbon, Hydrogen, Oxygen) và các chữ số.</p>\n\n<p>Liền sau mỗi nguyên tố có thể là một số nguyên có giá trị không vượt quá <code class=\"language-math math-inline\">10^{12}</code> mô tả số lượng\nnguyên tử tương ứng với nguyên tố đó (nếu không có số nguyên liền sau mỗi nguyên tố thì có thể\nhiểu là số lượng nguyên tử tương ứng với nguyên tố đó bằng 1).</p>\n\n<p>Ví dụ một số công thức hoá học như sau: C6H12O6, CH3OH, C2H5OH, …</p>\n\n<p><em><strong>Yêu cầu:</strong></em> Cho các giá trị nguyên tử khối của các nguyên tố như sau: <code class=\"language-math math-inline\">C = 12, H = 1, O = 16</code>.\nHãy tính phân tử khối của chất hữu cơ được mô tả bởi chuỗi ký tự đã cho.</p>\n\n<p><em><strong>Dữ liệu vào từ tệp văn bản <code>CHC.INP</code>:</strong></em></p>\n\n<ul>\n<li>Một dòng duy nhất gồm chuỗi ký tự có độ dài không vượt quá <code class=\"language-math math-inline\">10^{5}</code> mô tả công thức hóa học của một\nchất hữu cơ, chỉ gồm 3 loại ký tự ‘C’, ‘H’, ‘O’ và các chữ số.</li>\n</ul>\n\n<p><em><strong>Kết quả ghi ra tệp văn bản <code>CHC.OUT</code>:</strong></em></p>\n\n<ul>\n<li>Một số nguyên dương duy nhất là kết quả của bài toán.</li>\n</ul>\n\n## Sample Input 1\n\n```text\nCH3OH\n```\n\n## Sample Output 1\n\n```text\n32\n```\n\n## Sample Input 2\n\n```text\nC6H12O6\n```\n\n## Sample Output 2\n\n```text\n180\n```\n\n## Sample Input 3\n\n```text\nC2H5OH\n```\n\n## Sample Output 3\n\n```text\n46\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Phân tử khối của chất hữu cơ là: <code class=\"language-math math-inline\">12 + 1 \\times 3 + 16 + 1 = 32</code>.</p>\n\n<p><strong>Ví dụ 2:</strong> Phân tử khối của chất hữu cơ là: <code class=\"language-math math-inline\">12 \\times 6 + 1 \\times 12 + 16 \\times 6 = 180</code>.</p>\n\n<p><strong>Ví dụ 3:</strong> Phân tử khối của chất hữu cơ là: <code class=\"language-math math-inline\">12 \\times 2 + 1 \\times 5 + 16 + 1 = 46</code>.</p>\n\n<p><em><strong>Ràng buộc:</strong></em></p>\n\n<ul>\n<li>Có 60% số test ứng với 60% số điểm: số lượng nguyên tử tương ứng với nguyên tố có giá trị trong\nđoạn <code class=\"language-math math-inline\">[1,9]</code>;</li>\n<li>40% số test còn lại ứng với 40% số điểm không có ràng buộc thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2025_bangb_b2"
+}

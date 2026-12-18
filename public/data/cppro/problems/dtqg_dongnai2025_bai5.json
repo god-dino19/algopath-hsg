@@ -1,0 +1,13 @@
+{
+  "id": 1547,
+  "slug": "dtqg_dongnai2025_bai5",
+  "problem_code": "dtqg_dongnai2025_bai5",
+  "title": "ĐTQG Đồng Nai 2025 - Bài 5: Lồng cá",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Gia đình Nam có ~n~ lồng cá nuôi ở ngoài vịnh được đánh số liên tục từ ~0~ đến ~n-1~. Giữa các lồng có các cổng nối một chiều để có thể đi từ lồng này sang lồng khác. Để kiểm soát dịch bệnh, các cổng được thiết kế sao cho trong quá trình di chuyển, robot không thể quay trở lại những lồng đã đi qua.\n\nSau cơn bão, Nam muốn kiểm tra chất lượng các lồng cá để đánh giá ảnh hưởng của dịch bệnh. Nam sử dụng robot gắn camera: máy bay không người lái sẽ thả robot xuống một lồng; robot tự động di chuyển liên tục qua các cổng sang lồng kế tiếp theo hướng cho phép, cho đến khi không thể đi tiếp thì dừng lại và chờ máy bay đến đón. Robot không quay trở lại những lồng đã đi. Mỗi lần thả chỉ dùng một robot và dữ liệu thu được thuộc về đúng một robot.\n\n**Yêu cầu.** Hãy cho biết Nam cần dùng ít nhất bao nhiêu robot để chắc chắn tất cả những lồng cá đều có robot đến kiểm tra.\n\n## Input\n\nĐọc từ tệp `LONGCA.INP`:\n\n- Dòng đầu: số nguyên dương ~n~ (~0<n\\le1000~).\n- ~n~ dòng tiếp theo: dòng thứ ~i~ (ứng với lồng ~i-1~) bắt đầu bởi số nguyên ~k~, sau đó là ~k~ số nguyên là chỉ số các lồng cá có cổng đi ra từ lồng ~i-1~ tới.\n\n## Output\n\nGhi ra tệp `LONGCA.OUT` một số nguyên duy nhất — số lượng robot tối thiểu Nam cần sử dụng.\n\n## Scoring\n\n- Subtask 1 (20%): ~n \\le 20~.\n- Subtask 2 (30%): ~n \\le 400~.\n- Subtask 3 (50%): không có ràng buộc thêm.\n\n## Sample 1\n\n### Input\n\n```text\n4\n1 1\n2 2 3\n0\n0\n```\n\n### Output\n\n```text\n2\n```\n\n## Sample 2\n\n### Input\n\n```text\n7\n2 3 4\n1 0\n1 0\n0\n0\n0\n1 1\n```\n\n### Output\n\n```text\n4\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2025_bai5"
+}

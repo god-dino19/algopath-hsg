@@ -1,0 +1,13 @@
+{
+  "id": 2082,
+  "slug": "dtqg_hanoi2025_bangb_b6",
+  "problem_code": "dtqg_hanoi2025_bangb_b6",
+  "title": "ĐTQG Hà Nội 2025 - Bài 6: Nguyên tố (Bảng B)",
+  "difficulty": "hard_mid",
+  "full_score": "1550.00",
+  "statement_format": "markdown",
+  "statement_md": "Hai số nguyên dương ~a, b~ được gọi là nguyên tố cùng nhau khi ước chung lớn nhất của chúng là ~1~.\n\nCho hai số nguyên dương ~N~ và ~Q~.\n\n**Yêu cầu:** Thực hiện ~Q~ truy vấn, mỗi truy vấn gồm hai số nguyên ~L, R~. Hãy đếm số lượng số nguyên tố cùng nhau với ~N~ trong đoạn ~[L,R]~.\n\n## Input\n\n**Dữ liệu vào từ tệp văn bản NT.INP:**\n\n- Dòng đầu tiên gồm hai số nguyên dương ~N, Q~ ~(1 \\le N \\le 10^{11}; 1 \\le Q \\le 3 \\times 10^4)~;\n- ~Q~ dòng tiếp theo, mỗi dòng gồm hai số nguyên ~L, R~ ~(1 \\le L \\le R \\le 10^{15})~ mô tả truy vấn.\n\n## Output\n\n**Kết quả ghi ra tệp văn bản NT.OUT:**\n\n- Gồm ~Q~ dòng, mỗi dòng in ra kết quả của truy vấn tương ứng.\n\n## Sample Input\n\n```text\n10 2\n1 5\n5 10\n```\n\n## Sample Output\n\n```text\n2\n2\n```\n\n## Note\n\n- Truy vấn 1: trong đoạn ~[1,5]~ có ~2~ số nguyên tố cùng nhau với ~10~ là ~1~ và ~3~.\n- Truy vấn 2: trong đoạn ~[5,10]~ có ~2~ số nguyên tố cùng nhau với ~10~ là ~7~ và ~9~.\n\n## Ràng buộc\n\n- Có ~20\\%~ số test ứng với ~20\\%~ số điểm có ~R \\times Q \\le 10^6~;\n- ~20\\%~ số test khác ứng với ~20\\%~ số điểm có ~R \\le 10^6~;\n- ~20\\%~ số test khác ứng với ~20\\%~ số điểm có ~N~ là lũy thừa của một số nguyên tố;\n- ~20\\%~ số test khác ứng với ~20\\%~ số điểm có ~N~ là tích của hai lũy thừa của một số nguyên tố;\n- ~20\\%~ số test còn lại ứng với ~20\\%~ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2025_bangb_b6"
+}

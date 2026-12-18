@@ -1,0 +1,13 @@
+{
+  "id": 74,
+  "slug": "ts10_nghean2026_bai2",
+  "problem_code": "ts10_nghean2026_bai2",
+  "title": "TS10 Nghệ An 2026 - Bài 2: Giải mã mật thư",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một chuyến thám hiểm lăng mộ, các nhà khảo cổ học tìm thấy một chuỗi ký tự (ký hiệu là ~T~) gồm ~n~ ký tự, chỉ chứa các chữ cái Latin và chữ số thập phân.\n\nĐể tìm ra mật mã mở cửa mật thất, các nhà khảo cổ cần giải mã hai thông tin quan trọng ẩn giấu trong chuỗi ký tự này:\n- Chỉ số năng lượng: Là số lượng các ký tự số có trong chuỗi ~T~;\n- Chìa khóa tối thượng (~P~): Là số nguyên tố có giá trị lớn nhất được trích xuất từ tất cả các ký tự số liên tiếp trong chuỗi ~T~ và không có số 0 vô nghĩa ở đầu.\n\n**Yêu cầu:** Hãy giúp các nhà khảo cổ xác định hai thông tin trên để mở cửa mật thất.\n\n## Input\nGồm một dòng duy nhất chứa chuỗi ký tự ~T~.\n\n## Output\nGồm các thông tin sau:\n- Dòng đầu tiên ghi một số nguyên là số lượng ký tự số đếm được;\n- Dòng thứ hai ghi giá trị của chìa khóa ~P~ (là số nguyên tố lớn nhất tìm được), nếu không tìm thấy thì ghi ra số 0.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 50% | ~n \\le 255, P \\le 10^3~ |\n| 2 | 30% | ~n \\le 10^4, P \\le 10^5~ |\n| 3 | 20% | ~n \\le 5 \\times 10^6, P \\le 5 \\times 10^6~ |\n\n## Sample Input 1\n```text\naB0011cd230d124ab17\n```\n\n## Sample Output 1\n```text\n12\n17\n```\n\n## Sample Input 2\n```text\nM4ndnd8nd9nd15nd200\n```\n\n## Sample Output 2\n```text\n8\n0\n```\n\n## Notes\n- Ví dụ 1: Xâu có 12 ký tự số. Các số lần lượt trích xuất được là 11, 230, 124 và 17. Số nguyên tố lớn nhất là 17.\n- Ví dụ 2: Xâu có 8 ký tự số. Các số lần lượt trích xuất được là 4, 8, 9, 15 và 200. Không có số nào là số nguyên tố.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_nghean2026_bai2"
+}

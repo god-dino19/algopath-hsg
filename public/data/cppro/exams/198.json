@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5412,
+    "problem_code": "hsg12_hatinh2026_b1",
+    "title": "HSG12 Hà Tĩnh 2026 - Bài 1: Tìm số",
+    "points": 70.0,
+    "public_slug": "hsg12_hatinh2026_b1",
+    "problem_url": "/problems/hsg12_hatinh2026_b1"
+  },
+  {
+    "id": 5413,
+    "problem_code": "hsg12_hatinh2026_b2",
+    "title": "HSG12 Hà Tĩnh 2026 - Bài 2: Số cặp nhảy",
+    "points": 70.0,
+    "public_slug": "hsg12_hatinh2026_b2",
+    "problem_url": "/problems/hsg12_hatinh2026_b2"
+  },
+  {
+    "id": 5414,
+    "problem_code": "hsg12_hatinh2026_b3",
+    "title": "HSG12 Hà Tĩnh 2026 - Bài 3: Hành trình cứu trợ",
+    "points": 60.0,
+    "public_slug": "hsg12_hatinh2026_b3",
+    "problem_url": "/problems/hsg12_hatinh2026_b3"
+  }
+]

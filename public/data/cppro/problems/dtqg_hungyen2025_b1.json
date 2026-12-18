@@ -1,0 +1,13 @@
+{
+  "id": 2086,
+  "slug": "dtqg_hungyen2025_b1",
+  "problem_code": "dtqg_hungyen2025_b1",
+  "title": "ĐTQG Hưng Yên 2025 - Bài 1: Trò chơi nuôi cá",
+  "difficulty": "hard",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Có ~n~ thùng nước thả cá với dung tích chứa nước vô hạn. Lượng nước trong thùng thứ ~i~ tại thời điểm bắt đầu trò chơi là ~a_i~. Các thùng đều bị rò nước, thùng thứ ~i~ rò mất ~b_i~ lít nước mỗi phút. Cá sẽ chết nếu thùng xuống dưới mực nước chết. Để đơn giản, ta coi mực nước chết bằng ~0~, nghĩa là thùng có thể bị rò nước xuống dưới mức ~0~. Mỗi phút người chơi có quyền bổ sung ~x~ lít nước cho một thùng duy nhất bất kỳ. (Ví dụ tại đầu phút thứ ~p~, thùng thứ ~i~ đang còn chứa ~c_i~ lít và được bổ sung thêm ~x~ lít thì lượng nước còn lại trong thùng khi bắt đầu phút ~p+1~ là ~c_i-b_i+x~ (lít)).\n\nNgười chơi thắng nếu duy trì được tất cả cá sống ~k~ phút. Tìm giá trị ~x~ nhỏ nhất để người chơi có thể thắng được. Nếu không có giá trị nào phù hợp, in ra ~-1~.\n\n## Input\n\n- Dòng 1: hai số nguyên ~n,k~, ~1\\le n,k\\le 2\\times10^5~.\n- Dòng 2: ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ - lượng nước ban đầu, ~1\\le a_i\\le10^{12}~, ~1\\le i\\le n~.\n- Dòng 3: ~n~ số nguyên ~b_1,b_2,\\ldots,b_n~ - mức rò của từng thùng, ~1\\le b_i\\le10^7~, ~1\\le i\\le n~.\n\n## Output\n\nIn ra một số nguyên duy nhất - giá trị nhỏ nhất của ~x~. Nếu không tồn tại, in ra ~-1~.\n\n## Giới hạn\n\nGiới hạn thời gian: 3s; giới hạn bộ nhớ: 256 MB.\n\n- ~40\\%~ số điểm: ~1\\le n\\le5~, ~1\\le k\\le10~; ~1\\le a_i,b_i\\le10~, ~1\\le i\\le n~.\n- ~10\\%~ số điểm: ~n=1~, ~1\\le k\\le2\\times10^5~; ~1\\le a_i\\le10^{12}~, ~1\\le b_i\\le10^7~, ~1\\le i\\le n~.\n- ~50\\%~ số điểm: ~1\\le n,k\\le2\\times10^5~; ~1\\le a_i\\le10^{12}~, ~1\\le b_i\\le10^7~, ~1\\le i\\le n~.\n\n## Sample Input\n\n```text\n2 4\n3 2\n4 2\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\nVới ~x=5~, thêm nước lần lượt cho thùng 1, 2, 1, ta có các giá trị qua từng phút lần lượt:\n\n- Phút 1: ~[3-4+5,2-2]=[4,0]~\n- Phút 2: ~[4-4,0-2+5]=[0,3]~\n- Phút 3: ~[0-4+5,3-2]=[1,1]~\n- Phút 4: ~[1-4,1-2+5]=[-3,4]~ nhưng chỉ xét đầu phút nên vẫn hợp lệ.\n\nKhông phần tử nào âm → ~x=5~ là nhỏ nhất.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hungyen2025_b1"
+}

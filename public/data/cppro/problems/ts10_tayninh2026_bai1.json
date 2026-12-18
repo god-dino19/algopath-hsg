@@ -1,0 +1,13 @@
+{
+  "id": 119,
+  "slug": "ts10_tayninh2026_bai1",
+  "problem_code": "ts10_tayninh2026_bai1",
+  "title": "TS10 Tây Ninh 2026 - Bài 1: Xe buýt",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Sau một ngày học tập, Nam đón xe buýt trở về nhà. Vì xe buýt khá ít người nên Nam nhanh chóng tìm được ghế ngồi và ngủ ngay lập tức vì quá mệt mỏi. Cậu ngủ quên ~M~ đơn vị thời gian. Xe chạy qua giữa mỗi hai trạm dừng là ~T~ đơn vị thời gian.\n\n**Yêu cầu:** Hãy cho biết Nam đã ngủ quên qua bao nhiêu trạm dừng. Biết rằng, nếu Nam tỉnh dậy chính xác ở trạm dừng thì xem như cậu không ngủ quên tại trạm dừng này.\n\n## Dữ liệu vào\n\n- Dòng đầu chứa số nguyên ~Q~ là số bộ dữ liệu.\n- ~Q~ dòng tiếp theo, mỗi dòng chứa hai số nguyên ~M~ và ~T~ tương ứng là thời gian Nam ngủ quên và thời gian xe di chuyển qua hai trạm dừng.\n\n**Giới hạn:** ~1 \\le Q \\le 10^5~, ~1 \\le T \\le M \\le 10^{12}~.\n\n## Kết quả\n\n~Q~ dòng, mỗi dòng chứa một số nguyên là số trạm dừng mà xe đã qua trong khi Nam ngủ quên tương ứng với từng bộ dữ liệu.\n\n### Điểm số (Subtasks)\n\n- **Subtask 1 (50% số điểm):** ~Q = 1~, ~1 \\le T \\le M \\le 10^6~.\n- **Subtask 2 (30% số điểm):** ~Q \\le 10^3~, ~1 \\le T \\le M \\le 10^6~.\n- **Subtask 3 (20% số điểm):** ~Q \\le 10^5~, ~1 \\le T \\le M \\le 10^{12}~.\n\n## Ví dụ\n\n### Input:\n```\n2\n13 5\n28 7\n```\n\n### Output:\n```\n2\n3\n```\n\n### Giải thích:\n\n- Bộ dữ liệu thứ nhất: Nam ngủ quên qua trạm dừng 1, 2. Kết quả là **2**.\n- Bộ dữ liệu thứ hai: Nam thức dậy chính xác ở trạm dừng thứ 4. Do đó không tính Nam ngủ quên tại trạm dừng này, nên kết quả là **3**.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_tayninh2026_bai1"
+}

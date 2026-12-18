@@ -1,0 +1,13 @@
+{
+  "id": 1182,
+  "slug": "dtqg_laocai2026_bai2",
+  "problem_code": "dtqg_laocai2026_bai2",
+  "title": "ĐTQG Lào Cai 2026 - Bài 2: Du lịch",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Vương quốc ZXY có $n$ thành phố du lịch nổi tiếng, được đánh số thứ tự từ $1$ tới $n$. Son là một du khách muốn thực hiện một hành trình du lịch qua $n$ thành phố này. Thành phố $i$ có điểm đánh giá của cộng đồng là $a_i$. Đối với mỗi thành phố, Son có thể lựa chọn hình thức ghé thăm là lướt qua (trong ngày, không ngủ lại) hay bình thường (có ngủ lại một đêm). Để đánh giá chất lượng của mỗi lượt thăm một thành phố, Son đề ra quy tắc tính sau:\n\n- Nếu lướt qua thành phố $i$, điểm chất lượng sẽ là $(a_i-c)^2$ với $c$ là hằng số cho trước.\n- Nếu thăm bình thường thành phố $i$, điểm chất lượng sẽ là $(a_i-a_p)^2$ với $p$ là thành phố thăm bình thường gần nhất trước đó. Nếu $i$ là thành phố thăm bình thường đầu tiên, điểm chất lượng của thành phố này bằng $0$.\n\nSon muốn hành trình của mình thăm các thành phố theo đúng thứ tự $1,2,\\ldots,n$, mỗi thành phố đúng một lần, các thành phố $1$ và thành phố $n$ phải được thăm bình thường, điểm chất lượng của thành phố $1$ bằng $0$.\n\nYêu cầu: hãy xác định tổng điểm chất lượng lớn nhất mà Son có thể đạt được sau hành trình của mình.\n\n## Input\n\n- Dòng 1: hai số nguyên $n,c$ ($1 \\le n \\le 10^6$; $-10^6 \\le c \\le 10^6$).\n- Dòng 2: $n$ số nguyên $a_1,a_2,\\ldots,a_n$ ($-10^6 \\le a_i \\le 10^6$).\n\n## Output\n\nGhi ra một số nguyên là tổng điểm chất lượng lớn nhất mà Son có thể đạt được.\n\n## Sample Input\n\n```text\n6 3\n5 1 6 5 0 1\n```\n\n## Sample Output\n\n```text\n82\n```\n\n## Note\n\nCác thành phố thăm bình thường là $\\{1,2,3,5,6\\}$.\n\nThành phố thăm lướt qua là $\\{4\\}$.\n\nTổng điểm chất lượng lớn nhất là:\n\n$$\n0+(1-5)^2+(6-1)^2+(5-3)^2+(0-6)^2+(1-0)^2=82.\n$$\n\n## Subtask\n\n- Có 30% số test ứng với 30% số điểm của câu với các truy vấn có $n \\le 500$.\n- Có 20% số test khác ứng với 20% số điểm của câu với $n \\le 5000$.\n- Có 20% số test khác ứng với 20% số điểm của câu với $a_i \\le a_{i+1}$, với $1 \\le i < n$.\n- Có 30% số test khác ứng với 30% số điểm của câu không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2026_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2347,
+  "slug": "hsg9_thanhhoa2027_b4",
+  "problem_code": "hsg9_thanhhoa2027_b4",
+  "title": "HSG9 Thanh Hóa 2027 - Bài 4: Biên tập mật khẩu",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Một mật khẩu là một xâu ~s~ chỉ gồm các chữ cái tiếng Anh viết thường (từ 'a' đến 'z'). Hệ thống quản trị gán cho mỗi chữ cái thứ ~k~ trong bảng chữ cái (theo thứ tự từ 'a' đến 'z', ~1 \\le k \\le 26~) một chi phí xóa là số nguyên dương ~c_k~.\n\nNgười quản trị được phép xóa một số ký tự khỏi xâu ~s~ (có thể không xóa ký tự nào) mà không làm thay đổi thứ tự của các ký tự còn lại, sao cho xâu thu được là một xâu đối xứng không rỗng (đọc từ trái sang phải giống hệt đọc từ phải sang trái).\n\n**Yêu cầu:** Tìm tổng chi phí xóa nhỏ nhất để biến xâu ~s~ thành xâu đối xứng không rỗng.\n\n**Dữ liệu vào từ file văn bản MATKHAU.INP:**\n\n- Dòng đầu tiên chứa 26 số nguyên dương ~c_1,c_2,\\ldots,c_{26}~ (~1 \\le c_k \\le 10^9~), lần lượt là chi phí xóa các chữ cái từ 'a' đến 'z'.\n- Dòng thứ hai chứa xâu ~s~ không có dấu cách (~1 \\le |s| \\le 1000~).\n\n**Kết quả ghi ra file văn bản MATKHAU.OUT:** Một số nguyên duy nhất là tổng chi phí xóa nhỏ nhất tìm được.\n\n## Ví dụ\n\n### MATKHAU.INP\n```\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\nagbdba\n```\n\n### MATKHAU.OUT\n```\n1\n```\n\n**Giải thích**\n\nMọi chữ cái đều có chi phí xóa bằng 1. Xóa ký tự 'g' (chi phí 1) thu được xâu đối xứng \"abdba\".\n\n### MATKHAU.INP\n```\n10 1 3 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\nabcb\n```\n\n### MATKHAU.OUT\n```\n5\n```\n\n**Giải thích**\n\nChi phí xóa: 'a' là 10, 'b' là 1, 'c' là 3. Nếu giữ lại \"bcb\" phải xóa 'a' tốn 10; nếu giữ lại \"a\" cần xóa hai chữ 'b' và một chữ 'c', tổng chi phí chỉ là ~1+3+1=5~ (nhỏ nhất).\n\n**Ràng buộc:**\n\n- Có 25% số test ứng với 25% số điểm có ~|s| \\le 15~.\n- 25% số test tiếp theo ứng với 25% số điểm có ~c_1=c_2=\\ldots=c_{26}=1~.\n- 50% số test còn lại ứng với 50% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thanhhoa2027_b4"
+}

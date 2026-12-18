@@ -1,0 +1,13 @@
+{
+  "id": 1776,
+  "slug": "hsg9_haiphong2026_b1",
+  "problem_code": "hsg9_haiphong2026_b1",
+  "title": "HSG9 Hải Phòng 2026 - Bài 1",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số nguyên dương ~x~ được gọi là đẹp nếu như nó chia hết cho 5 và tổng các chữ số của nó cũng chia hết cho 5.\n\n**Yêu cầu:** Cho dãy ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~. Hãy đếm xem có bao nhiêu số đẹp trong dãy trên.\n\n## Input\n\nNhập từ bàn phím\n\n- Dòng đầu chứa số nguyên dương ~n~\n- Tiếp theo là ~n~ dòng, dòng thứ ~i~ ~(i = 1, 2, \\ldots, n)~ chứa số nguyên dương ~a_i~. Tổng số lượng các chữ số của ~a_1, a_2, \\ldots, a_n~ không vượt quá ~10^6~\n\n## Output\n\nIn ra màn hình một số nguyên duy nhất là số lượng số đẹp trong dãy số đã cho.\n\n## Subtask\n\n- Có ~80\\%~ số tests ứng với ~80\\%~ số điểm của bài thoả mãn ~a_i \\le 10^9 \\quad \\forall i = 1, 2, \\ldots, n~\n- Các tests còn lại không có ràng buộc bổ sung\n\n## Sample Input\n\n```text\n5\n15\n50\n140\n25\n10\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\nChỉ có 2 số 50, 140 thoả mãn đồng thời hai điều kiện: chia hết cho 5 và tổng các chữ số cũng chia hết cho 5.",
+  "statement_pdf_url": "/pdf/c89cfb89-5f35-46b1-80b4-b46e307ce174.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_haiphong2026_b1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1359,
+  "slug": "hsg9_daklak2026_b5",
+  "problem_code": "hsg9_daklak2026_b5",
+  "title": "HSG9 Đắk Lắk 2026 - Bài 5: Trò chơi",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Quá trình phát triển công nghiệp hóa – hiện đại hóa khiến tốc độ đô thị hóa ngày càng nhanh, nhưng ở nhiều miền quê Việt Nam vẫn tồn tại và lưu giữ những nét yên bình, mộc mạc. Nơi ấy, cuộc sống con người chầm chậm trôi như thể “bỏ qua” sự hối hả nơi phồn hoa đô thị ngoài kia. Buổi trưa, giữa nắng hè oi ả, đám trẻ lại hò nhau “trốn” bố mẹ vui đùa dưới những bụi tre già: đá bóng, bắn bi, ô ăn quan, …, những trò chơi dân gian quen thuộc được các bạn nhỏ tổ chức, tham gia.\n\nHôm nay An và Linh tổ chức trò chơi mới. Để các bạn khác hiểu và tham gia trò chơi, An và Linh làm mẫu để các bạn khác xem và sau đó tham gia.\n\nTrò chơi gồm ~N~ thẻ đánh số từ 1 đến ~N~, thẻ thứ ~i~ có giá trị ~a_i~. Trò chơi này quy ước rằng trong hai người mỗi người được chọn đúng ~K~ thẻ có thể ghi số liên tiếp trong dãy ~(K\\le\\frac{N}{3})~ và không được cùng chọn bất cứ thẻ nào.\n\nHôm nay làm mẫu cho các bạn nên An sẽ chọn trước Linh chọn sau. Vì tính hiếu thắng, An muốn Linh nhận được các thẻ có tổng giá trị nhỏ nhất có thể.\n\n**Yêu cầu:** Xuất ra màn hình tổng giá trị lớn nhất Linh có thể đạt được sau khi An chọn.\n\n**Dữ liệu vào:** Đọc từ bàn phím như sau:\n\n- Dòng 1: Chứa 2 số nguyên ~N,K~ ~(3\\le N\\le 10^6;\\ 1\\le K\\le\\frac{N}{3})~.\n- Dòng 2 chứa ~N~ số nguyên ~a_1,a_2,\\ldots,a_n~; ~(\\forall i: 1\\le a_i\\le 10^6)~.\n\n**Kết quả:** Xuất ra màn hình một số nguyên duy nhất là kết quả tìm được.\n\n*Lưu ý: Bộ test đảm bảo luôn tồn tại đáp án.*\n\n## Sample Input 1\n\n```text\n9 3\n3 4 3 5 6 2 4 3 2\n```\n\n## Sample Output 1\n\n```text\n9\n```\n\n## Sample Input 2\n\n```text\n10 2\n1 2 3 4 5 6 7 8 9 10\n```\n\n## Sample Output 2\n\n```text\n13\n```\n\n**Giải thích:**\n\n- Ví dụ 1: An chọn các thẻ thứ 3, 4, 5, khi đó Linh chỉ có thể chọn các thẻ với tổng giá trị tối đa bằng 9 (chọn các thẻ thứ 6, 7, 8 hoặc 7, 8, 9).\n- Ví dụ 2: An chọn các thẻ thứ 8 và thứ 9, khi đó Linh chỉ có thể chọn các thẻ với tổng giá trị tối đa bằng 13 (chọn các thẻ thứ 6 và thứ 7).\n\n**Ràng buộc:**\n\n- Có 30% số test tương ứng 30% số điểm thỏa mãn ~3\\le N\\le 50;\\ a_i\\le 10^5~.\n- Có 30% số test tương ứng 30% số điểm thỏa mãn ~3\\le N\\le 5000;\\ a_i\\le 10^5~.\n- Có 40% số test còn lại tương ứng 40% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_daklak2026_b5"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2136,
+  "slug": "dtqg_quangngai2025_b3",
+  "problem_code": "dtqg_quangngai2025_b3",
+  "title": "ĐTQG Quảng Ngãi 2025 - Bài 3: Thuê nhân viên",
+  "difficulty": "hard",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty XYZ có ~n~ nhân viên được đánh số từ 1 đến ~n~, trong đó có một người được chọn làm ông chủ. Để tăng độ hài lòng của các khách hàng, ông chủ quyết định thuê chính nhân viên đang làm việc trong công ty của mình đến trao đổi và giao dịch với khách hàng của mình.\n\nNgoài ông chủ thì mỗi nhân viên khác có đúng một sếp. Để nhiệm vụ được bảo mật, mọi chỉ thị chỉ được truyền từ sếp xuống cấp dưới và không có chiều ngược lại. Ông chủ chỉ trả tiền cho nhân viên được thuê.\n\nĐể giao nhiệm vụ, ông chủ hoặc là người quản lý hoặc nhờ nhân viên làm quản lý. Người quản lý này phải có khả năng truyền thông tin về nhiệm vụ cho tất cả các nhân viên được thuê. Khi nhiệm vụ được giao, một nhân viên không được thuê có thể làm trung gian để truyền đạt nhiệm vụ. Nhân viên được nhờ làm quản lý không nhất thiết phải được thuê làm nhân viên giao dịch.\n\nVới số tiền để thuê nhân viên trong đợt này là ~M~, ông chủ muốn thuê nhân viên sao cho khách hàng hài lòng nhất có thể. Độ hài lòng của khách hàng được tính bằng số lượng nhân viên được thuê nhân với kinh nghiệm quản lý của người quản lý.\n\n**Yêu cầu:** Biết nhân viên thứ ~i~ có sếp là ~B_{i}~, số tiền phải trả khi thuê là ~C_{i}~, kinh nghiệm quản lý là ~L_{i}~. Tính độ hài lòng tối đa đạt được khi thuê nhân viên của ông chủ.\n\n## Input\n\nvào từ file văn bản `THUENV.INP` có cấu trúc:\n\n- Dòng thứ nhất chứa hai số nguyên dương ~n, M~ ~(1 \\le  n \\le  10^{5}, 1 \\le  M \\le  10^{9})~.\n- Dòng thứ ~i~ trong ~n~ dòng tiếp theo chứa ba số nguyên ~B_{i}, C_{i}, L_{i}~ lần lượt là sếp, số tiền thuê, và kinh nghiệm quản lý của nhân viên ~i~. Ông chủ là người có ~B_{i}~ bằng 0. Vì ~B_{i} < i~ nên với mỗi nhân viên, chỉ số của sếp luôn nhỏ hơn chỉ số của nhân viên ~(0 \\le  B_{i} < i, 1 \\le  C_{i} \\le  M, 1 \\le  L_{i} \\le  10^{9}, 1 \\le  i \\le  n)~.\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\n\nghi ra file văn bản `THUENV.OUT` có cấu trúc:\n\n- Ghi một số nguyên là độ hài lòng tối đa đạt được.\n\n## Sample Input\n\n```text\n5 4\n0 3 3\n1 3 5\n2 2 2\n1 2 4\n2 3 1\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\nÔng chủ là 1 và ông làm quản lý thuê hai nhân viên ~3, 4~.\n\n## Ràng buộc\n\n- Subtask 1: 40% số test có ~n \\le  300~.\n- Subtask 2: 30% số test có ~n \\le  10^{4}~.\n- Subtask 3: 30% số test có ~n \\le  10^{5}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2025_b3"
+}

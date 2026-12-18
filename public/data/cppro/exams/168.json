@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5154,
+    "problem_code": "hsg9_laocai2026_b1",
+    "title": "HSG9 Lào Cai 2026 - Bài 1",
+    "points": 40.0,
+    "public_slug": "hsg9_laocai2026_b1",
+    "problem_url": "/problems/hsg9_laocai2026_b1"
+  },
+  {
+    "id": 5155,
+    "problem_code": "hsg9_laocai2026_b2",
+    "title": "HSG9 Lào Cai 2026 - Bài 2",
+    "points": 40.0,
+    "public_slug": "hsg9_laocai2026_b2",
+    "problem_url": "/problems/hsg9_laocai2026_b2"
+  },
+  {
+    "id": 5156,
+    "problem_code": "hsg9_laocai2026_b3",
+    "title": "HSG9 Lào Cai 2026 - Bài 3",
+    "points": 40.0,
+    "public_slug": "hsg9_laocai2026_b3",
+    "problem_url": "/problems/hsg9_laocai2026_b3"
+  },
+  {
+    "id": 5157,
+    "problem_code": "hsg9_laocai2026_b4",
+    "title": "HSG9 Lào Cai 2026 - Bài 4",
+    "points": 40.0,
+    "public_slug": "hsg9_laocai2026_b4",
+    "problem_url": "/problems/hsg9_laocai2026_b4"
+  },
+  {
+    "id": 5158,
+    "problem_code": "hsg9_laocai2026_b5",
+    "title": "HSG9 Lào Cai 2026 - Bài 5",
+    "points": 40.0,
+    "public_slug": "hsg9_laocai2026_b5",
+    "problem_url": "/problems/hsg9_laocai2026_b5"
+  }
+]

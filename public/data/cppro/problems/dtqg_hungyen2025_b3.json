@@ -1,0 +1,13 @@
+{
+  "id": 2088,
+  "slug": "dtqg_hungyen2025_b3",
+  "problem_code": "dtqg_hungyen2025_b3",
+  "title": "ĐTQG Hưng Yên 2025 - Bài 3: Di chuyển",
+  "difficulty": "hard",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một bảng 2 chiều kích thước ~n\\times m~. Mỗi ô được gán một màu, biểu diễn bằng số nguyên từ ~1~ đến ~k~; dữ liệu đầu vào đảm bảo mỗi màu có ít nhất một ô có màu đó. Bạn có thể di chuyển theo các quy tắc sau:\n\n- Trong 1 giây, bạn có thể đi từ ô hiện tại sang một trong 4 ô kề cạnh (trên, dưới, trái, phải), nếu ô đó tồn tại.\n- Hoặc, trong 1 giây, bạn có thể đi từ ô hiện tại đến bất kỳ ô nào khác cùng màu.\n\nCó ~q~ truy vấn, mỗi truy vấn ở trên 1 dòng gồm hai ô ~(a,b)~ và ~(c,d)~. Hãy tính thời gian tối thiểu để đi từ ô ~(a,b)~ đến ô ~(c,d)~.\n\n## Input\n\n- Dòng đầu tiên chứa 3 số nguyên ~n,m,k~ ~(1\\le n,m\\le10^3;\\ 1\\le k\\le\\min(40,n\\times m))~.\n- ~n~ dòng tiếp theo, mỗi dòng gồm ~m~ số nguyên, biểu diễn màu của các ô.\n- Dòng tiếp theo chứa số nguyên ~q~ ~(1\\le q\\le10^5)~.\n- Mỗi dòng trong ~q~ dòng tiếp theo chứa 4 số nguyên ~a,b,c,d~ ~(1\\le a,c\\le n;\\ 1\\le b,d\\le m)~ mô tả một truy vấn.\n\n## Output\n\nVới mỗi truy vấn, in ra một số nguyên duy nhất - thời gian tối thiểu để đi từ ~(a,b)~ đến ~(c,d)~ - trên một dòng.\n\n## Giới hạn\n\nGiới hạn thời gian: 5s; giới hạn bộ nhớ: 256 MB.\n\n- ~20\\%~ số điểm: ~1\\le n,m\\le5~, ~1\\le q\\le10^5~; đảm bảo tất cả các ô có màu khác nhau.\n- ~30\\%~ số điểm: ~1\\le n,m\\le10~, ~1\\le q\\le10^5~; ~1\\le k\\le\\min(40,n\\times m)~.\n- ~50\\%~ số điểm còn lại: ~1\\le n,m\\le10^3~, ~1\\le q\\le10^5~; ~1\\le k\\le\\min(40,n\\times m)~.\n\n## Sample Input\n\n```text\n3 4 5\n1 2 1 3\n4 4 5 5\n1 2 1 3\n2\n1 1 3 4\n2 2 2 2\n```\n\n## Sample Output\n\n```text\n2\n0\n```\n\n## Note\n\nTruy vấn 1: nên đi từ ô ~(1,1)~ đến ô ~(3,3)~ vì chúng có cùng màu, sau đó từ ô ~(3,3)~ đến ô ~(3,4)~ vì chúng kề cạnh nhau (tổng cộng 2 giây di chuyển).\n\nTruy vấn 2: đã bắt đầu ngay tại ô đích.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hungyen2025_b3"
+}

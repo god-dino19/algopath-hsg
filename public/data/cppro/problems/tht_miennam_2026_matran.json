@@ -1,0 +1,13 @@
+{
+  "id": 557,
+  "slug": "tht_miennam_2026_matran",
+  "problem_code": "tht_miennam_2026_matran",
+  "title": "THT KV Miền Nam 2026: Ma Trận",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một bảng vuông gồm ~N \\times N~ ô. Các hàng và các cột được đánh số từ ~1~ đến ~N~.\n\nGiá trị của các ô được tạo theo từng lớp từ ngoài vào trong:\n\n- Lớp ngoài cùng có giá trị ~1~.\n- Các lớp tiếp theo lần lượt có giá trị ~2, 3, \\ldots, K~.\n- Sau khi đạt giá trị ~K~, giá trị của các lớp giảm dần ~K - 1, K - 2, \\ldots, 1~.\n- Quy luật trên tiếp tục được lặp lại cho đến khi tất cả các ô được điền giá trị.\n\nCho hai số nguyên ~x~ và ~y~. Hãy tính tổng giá trị của tất cả các ô thuộc hàng ~x~ hoặc cột ~y~.\n\nÔ nằm tại giao điểm của hàng ~x~ và cột ~y~ chỉ được tính đúng một lần.\n\n## Input\n\nDòng duy nhất chứa bốn số nguyên ~N, K, x, y~.\n\nTrong đó:\n\n- ~N~ là kích thước của bảng.\n- ~K~ là giá trị lớn nhất trong quy luật của các lớp.\n- ~x~ là chỉ số hàng cần xét.\n- ~y~ là chỉ số cột cần xét.\n\n## Output\n\nIn ra một số nguyên là tổng giá trị của tất cả các ô thuộc hàng ~x~ hoặc cột ~y~.\n\n## Sample Input\n\n    7 3 4 4\n\n## Sample Output\n\n    26\n\n## Subtask\n\n- 30% số điểm: ~1 \\le N \\le 10^3~, ~1 \\le K \\le 10^3~.\n- 30% số điểm: ~K = 1~, ~1 \\le N \\le 10^9~.\n- 40% số điểm: ~1 \\le N \\le 10^9~, ~1 \\le K \\le 10^3~.\n\n## Note\n\nVới ~N = 7~ và ~K = 3~, bảng được tạo thành như sau:\n\n    1 1 1 1 1 1 1\n    1 2 2 2 2 2 1\n    1 2 3 3 3 2 1\n    1 2 3 2 3 2 1\n    1 2 3 3 3 2 1\n    1 2 2 2 2 2 1\n    1 1 1 1 1 1 1\n\nTổng các phần tử trên hàng ~4~ là:\n\n~1 + 2 + 3 + 2 + 3 + 2 + 1 = 14~\n\nTổng các phần tử trên cột ~4~ cũng bằng ~14~.\n\nÔ ~(4, 4)~ có giá trị ~2~ và chỉ được tính một lần, do đó kết quả là:\n\n~14 + 14 - 2 = 26~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht_miennam_2026_matran"
+}

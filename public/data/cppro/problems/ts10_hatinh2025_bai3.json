@@ -1,0 +1,13 @@
+{
+  "id": 1965,
+  "slug": "ts10_hatinh2025_bai3",
+  "problem_code": "ts10_hatinh2025_bai3",
+  "title": "TS10 Hà Tĩnh 2025 - Bài 3: Cặp số chia hết",
+  "difficulty": "medium",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho dãy <code class=\"language-math math-inline\">A</code> gồm <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code>.</p>\n\n<p>Cặp số (<code class=\"language-math math-inline\">a_{i}</code>, <code class=\"language-math math-inline\">a_{j}</code>) được gọi là cặp số chia hết cho nhau nếu thỏa mãn hai điều kiện sau:</p>\n\n<ul>\n<li><code class=\"language-math math-inline\">1 \\le i &lt; j \\le n</code>;</li>\n<li><code class=\"language-math math-inline\">a_{i}</code> chia hết cho <code class=\"language-math math-inline\">a_{j}</code> hoặc <code class=\"language-math math-inline\">a_{j}</code> chia hết cho <code class=\"language-math math-inline\">a_{i}</code>.</li>\n</ul>\n\n<p><strong>Yêu cầu:</strong> Tìm số lượng cặp số chia hết cho nhau có trong dãy A.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ file văn bản <code>PDIV.INP</code> có cấu trúc:</p>\n\n<ul>\n<li>Dòng thứ nhất chứa số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">2 \\le n \\le 10^{6}</code>);</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">a_{i} \\le 10^{6}</code>; <code class=\"language-math math-inline\">1 \\le i \\le n</code>).</li>\n</ul>\n\n<p>Các số trên cùng một dòng ghi cách nhau một dấu cách.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra file văn bản <code>PDIV.OUT</code> một số nguyên duy nhất là số lượng cặp số chia hết cho\nnhau có trong dãy A.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 60% số test ứng với 60% số điểm của bài thỏa mãn điều kiện: <code class=\"language-math math-inline\">n \\le 10^{3}</code>;</li>\n<li>40% số test còn lại ứng với 40% số điểm không có ràng buộc gì thêm.</li>\n</ul>\n\n## Sample Input\n\n```text\n4\n4 3 2 6\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\n<p>Có 3 cặp số thỏa mãn: (4, 2), (3, 6), (2, 6)</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_hatinh2025_bai3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 65,
+  "slug": "ts10_ninhbinh2026_bai1",
+  "problem_code": "ts10_ninhbinh2026_bai1",
+  "title": "TS10 Ninh Bình 2026 – Bài 1: Thuê phòng",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Một đoàn khách có ~n~ người đăng kí thuê phòng ở khách sạn. Khách sạn chỉ có một loại phòng, mỗi phòng ở không quá ~3~ người. Hỏi đoàn khách cần thuê ít nhất bao nhiêu phòng?\n\n## Input\nGồm một số nguyên dương ~n~ (~0 < n \\le 100~).\n\n## Output\nGhi một số nguyên là số lượng phòng ít nhất đoàn khách cần thuê.\n\n## Sample Input 1\n```text\n25\n```\n## Sample Output 1\n```text\n9\n```\n## Sample Input 2\n```text\n21\n```\n## Sample Output 2\n```text\n7\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ninhbinh2026_bai1"
+}

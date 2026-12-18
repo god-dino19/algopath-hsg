@@ -1,0 +1,13 @@
+{
+  "id": 2129,
+  "slug": "dtqg_phutho2025_b2",
+  "problem_code": "dtqg_phutho2025_b2",
+  "title": "ĐTQG Phú Thọ 2025 - Bài 2: Truy vấn đồ thị",
+  "difficulty": "hard",
+  "full_score": "2150.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một đồ thị vô hướng liên thông có ~n~ đỉnh và ~m~ cạnh. Các đỉnh của đồ thị được đánh số từ 1 đến ~n~, các cạnh được đánh số từ 1 đến ~m~. Nhiệm vụ của bạn là trả lời ~q~ truy vấn, mỗi truy vấn gồm hai số nguyên ~l~ và ~r~. Kết quả của mỗi truy vấn là số nguyên không âm lớn nhất ~k~ thỏa mãn điều kiện sau:\n\n- Có *ít nhất một cặp số nguyên ~(a, b)~* sao cho ~l \\le  a < b \\le  r~, hai đỉnh ~a~ và ~b~ không thể đi đến nhau chỉ bằng cách sử dụng **~k~ cạnh đầu tiên** (tức là các cạnh ~1, 2, \\ldots , k~).\n\n## Input\n\n- Dòng đầu tiên của mỗi test chứa ba số nguyên ~n, m, q~ ~(2 \\le  n \\le  10^{5}, 1 \\le  m, q \\le  2\\times 10^{5})~ tương ứng là số lượng đỉnh, cạnh, và số truy vấn.\n- Mỗi dòng trong ~m~ dòng tiếp theo chứa hai số nguyên ~u_{i}, v_{i}~ ~(1 \\le  u_{i}, v_{i} \\le  n)~ - biểu diễn cạnh thứ ~i~ nối đỉnh ~u_{i}~ và ~v_{i}~. Dữ liệu đảm bảo rằng đồ thị luôn liên thông, không có cạnh trùng lặp hoặc vòng tự nối (self-loop).\n- Mỗi dòng trong ~q~ dòng tiếp theo chứa hai số nguyên ~l, r~ ~(1 \\le  l < r \\le  n)~ - mô tả một truy vấn.\n\n## Output\n\n- In ra ~q~ số nguyên trên một dòng (các số cách nhau một dấu cách) là kết quả của các truy vấn.\n\n## Sample Input 1\n\n```text\n2 1 1\n1 2\n1 2\n```\n\n## Sample Output 1\n\n```text\n0\n```\n\n## Sample Input 2\n\n```text\n5 5 4\n1 2\n1 3\n2 4\n3 4\n3 5\n1 4\n3 4\n2 5\n3 5\n```\n\n## Sample Output 2\n\n```text\n2 2 4 4\n```\n\n## Ràng buộc\n\n- Subtask 1 (20% số điểm): ~n, m, q \\le  10^{2}~;\n- Subtask 2 (20% số điểm): ~q = 10~;\n- Subtask 3 (15% số điểm): mỗi truy vấn ~r = l + 1~;\n- Subtask 4 (15% số điểm): ~m, n \\le  10^{3}~;\n- Subtask 5 (30% số điểm): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_phutho2025_b2"
+}

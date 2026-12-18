@@ -1,0 +1,13 @@
+{
+  "id": 2017,
+  "slug": "ts10_haiduong2025_bai2",
+  "problem_code": "ts10_haiduong2025_bai2",
+  "title": "TS10 Hải Dương 2025 - Bài 2: Máy rút tiền",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Có một máy tự động rút tiền (ATM) với số tiền hiện có trong máy là T. Có <code class=\"language-math math-inline\">n</code> người lần lượt đến rút\ntiền theo thứ tự 1, 2, …, n. Người thứ <code class=\"language-math math-inline\">i</code> yêu cầu rút số tiền là <code class=\"language-math math-inline\">a_{i}</code>. ATM hoạt động theo nguyên tắc:\n<em>“Nếu số tiền mà người yêu cầu rút không vượt quá số tiền hiện có trong ATM thì người này sẽ nhận\nđược số tiền theo đúng yêu cầu, ngược lại ATM sẽ từ chối và người định rút không nhận được số tiền\nnào cả. Anh ta sẽ buồn bã bỏ đi!”</em></p>\n\n<p>Hỏi rằng có bao nhiêu người buồn bã bỏ đi?</p>\n\n<p><strong>Dữ liệu:</strong> Nhập vào từ bàn phím:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa hai số nguyên dương <code class=\"language-math math-inline\">n</code>, <code class=\"language-math math-inline\">T</code> lần lượt là số người đến rút tiền và số tiền ban đầu\ncó trong máy ATM (<code class=\"language-math math-inline\">n \\le 10^{5}</code>; <code class=\"language-math math-inline\">T \\le 10^{9}</code>).</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">a_{i} \\le 10^{9}</code> ∀ <code class=\"language-math math-inline\">i = 1, 2, \\ldots , n</code>).</li>\n</ul>\n\n<p>Hai số liên tiếp trên cùng một dòng cách nhau bằng khoảng trống (space).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra màn hình duy nhất một số nguyên là số người buồn bã bỏ đi.</p>\n\n## Sample Input\n\n```text\n4 5\n2 5 1 4\n```\n\n## Sample Output\n\n```text\n2\n```\n\n<p><em>Giải thích:</em> Người thứ 2 và người thứ 4 sẽ buồn bã bỏ đi. Hai người còn lại rút được số tiền theo\nđúng yêu cầu của mình.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_haiduong2025_bai2"
+}

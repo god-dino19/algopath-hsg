@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1902,
+    "problem_code": "dtqg_cantho2026_bai1",
+    "title": "ĐTQG Cần Thơ 2026 - Bài 1: Robot vận chuyển",
+    "points": 70.0,
+    "public_slug": "dtqg_cantho2026_bai1",
+    "problem_url": "/problems/dtqg_cantho2026_bai1"
+  },
+  {
+    "id": 1903,
+    "problem_code": "dtqg_cantho2026_bai2",
+    "title": "ĐTQG Cần Thơ 2026 - Bài 2: Chia cụm dự án",
+    "points": 70.0,
+    "public_slug": "dtqg_cantho2026_bai2",
+    "problem_url": "/problems/dtqg_cantho2026_bai2"
+  },
+  {
+    "id": 1904,
+    "problem_code": "dtqg_cantho2026_bai3",
+    "title": "ĐTQG Cần Thơ 2026 - Bài 3: Tuyến đường huyết mạch",
+    "points": 60.0,
+    "public_slug": "dtqg_cantho2026_bai3",
+    "problem_url": "/problems/dtqg_cantho2026_bai3"
+  }
+]

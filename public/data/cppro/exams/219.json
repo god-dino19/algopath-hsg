@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5588,
+    "problem_code": "ts10_lamdong2025_bai1",
+    "title": "TS10 Lâm Đồng 2025 - Bài 1: Chia hết",
+    "points": 40.0,
+    "public_slug": "ts10_lamdong2025_bai1",
+    "problem_url": "/problems/ts10_lamdong2025_bai1"
+  },
+  {
+    "id": 5589,
+    "problem_code": "ts10_lamdong2025_bai2",
+    "title": "TS10 Lâm Đồng 2025 - Bài 2: Chi phí",
+    "points": 60.0,
+    "public_slug": "ts10_lamdong2025_bai2",
+    "problem_url": "/problems/ts10_lamdong2025_bai2"
+  },
+  {
+    "id": 5590,
+    "problem_code": "ts10_lamdong2025_bai3",
+    "title": "TS10 Lâm Đồng 2025 - Bài 3: Mã số",
+    "points": 50.0,
+    "public_slug": "ts10_lamdong2025_bai3",
+    "problem_url": "/problems/ts10_lamdong2025_bai3"
+  },
+  {
+    "id": 5591,
+    "problem_code": "ts10_lamdong2025_bai4",
+    "title": "TS10 Lâm Đồng 2025 - Bài 4: Dây chuyền",
+    "points": 50.0,
+    "public_slug": "ts10_lamdong2025_bai4",
+    "problem_url": "/problems/ts10_lamdong2025_bai4"
+  }
+]

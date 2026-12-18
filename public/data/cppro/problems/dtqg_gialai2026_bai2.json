@@ -1,0 +1,13 @@
+{
+  "id": 1230,
+  "slug": "dtqg_gialai2026_bai2",
+  "problem_code": "dtqg_gialai2026_bai2",
+  "title": "ĐTQG Gia Lai 2026 - Bài 2: XẾP KHỐI MÀU",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho $N$ khối màu, mỗi khối có dạng $[c_1 \\mid val \\mid c_2]$, trong đó $c_1, c_2$ là màu của hai đầu khối và $val$ là giá trị của khối. Mỗi khối có thể được lật ngược, khi đó khối $[c_1 \\mid val \\mid c_2]$ trở thành khối $[c_2 \\mid val \\mid c_1]$.\n\nYêu cầu: Hãy chọn một số khối và sắp xếp chúng thành dãy liên tiếp thỏa mãn:\n\n- Hai khối đứng cạnh nhau có hai đầu tiếp xúc phải cùng màu.\n- Tổng giá trị của các khối được sử dụng là lớn nhất.\n\n## Input\n\nDòng đầu tiên chứa một số nguyên $T$ là số trường hợp $(1 \\le T \\le 5)$.\n\n$T$ nhóm dòng tiếp theo, mỗi nhóm dòng tương ứng với một trường hợp có định dạng:\n\n- Dòng đầu tiên chứa một số nguyên $N$ $(1 \\le N \\le 10^5)$.\n- $N$ dòng tiếp theo, mỗi dòng chứa ba số nguyên $c_1, val, c_2$ $(1 \\le c_1,c_2 \\le 4;\\ 1 \\le val \\le 10^9)$.\n\nDòng thứ $i$ mô tả khối thứ $i$ có dạng $[c_1 \\mid val \\mid c_2]$.\n\nCác số trên cùng dòng được ghi cách nhau một dấu cách.\n\n## Output\n\nGhi ra $T$ dòng, mỗi dòng chứa một số nguyên là kết quả tương ứng của mỗi trường hợp.\n\n## Sample Input\n\n```text\n2\n4\n3 15 1\n1 30 4\n3 10 3\n2 20 1\n4\n3 15 1\n1 30 4\n3 10 3\n2 20 4\n```\n\n## Sample Output\n\n```text\n55\n75\n```\n\n## Note\n\n- Trường hợp 1:\n  - Một dãy hợp lệ đạt giá trị lớn nhất là:\n    $[3 \\mid 10 \\mid 3] \\rightarrow [3 \\mid 15 \\mid 1] \\rightarrow [1 \\mid 30 \\mid 4]$.\n  - Tổng giá trị lớn nhất: $10+15+30=55$.\n\n- Trường hợp 2:\n  - Lật khối $[2 \\mid 20 \\mid 4]$ thành $[4 \\mid 20 \\mid 2]$ và ghép thành dãy:\n    $[3 \\mid 10 \\mid 3] \\rightarrow [3 \\mid 15 \\mid 1] \\rightarrow [1 \\mid 30 \\mid 4] \\rightarrow [4 \\mid 20 \\mid 2]$.\n  - Tổng giá trị lớn nhất: $10+15+30+20=75$.\n\n## Subtask\n\n- Có 20% số điểm tương ứng với $N \\le 8$.\n- Có 20% số điểm tương ứng với $c_1,c_2 \\le 2;\\ N \\le 100$.\n- Có 20% số điểm tương ứng với $c_1,c_2 \\le 3;\\ N \\le 100$.\n- Có 20% số điểm tương ứng với $N \\le 100$.\n- 20% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_gialai2026_bai2"
+}

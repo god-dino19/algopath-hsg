@@ -1,0 +1,13 @@
+{
+  "id": 199,
+  "slug": "ts10_dhkhhue2026_bai3",
+  "problem_code": "ts10_dhkhhue2026_bai3",
+  "title": "TS10 ĐHKH Huế 2026 - Bài 3: Sữa bò",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Trang trại VNMILK sản xuất sữa tươi để phục vụ nhu cầu của khách hàng. Để đạt được sản lượng tốt nhất, chủ trang trại đã nuôi dưỡng và chăm sóc N con bò sữa để cho ra những hộp sữa tươi chất lượng. Biết rằng với N con bò sữa, con thứ *i* (*i* = 1..N) cho sản lượng sữa ~A_i~ lít trong mỗi lần vắt sữa. Tuy nhiên, mỗi khi vắt sữa một con bò thì những con còn lại sẽ sợ và số sữa giảm đi 1 lít (cho đến khi số sữa về 0 thì không thể vắt được nữa). Hãy cho biết số lượng sữa vắt được của từng con bò để thu được nhiều lít sữa nhất.\n\n## Yêu cầu\n\nTính số lượng sữa tối đa có thể thu được và cho biết số lượng sữa vắt được của từng con bò để thu được nhiều lít sữa nhất.\n\n## Dữ liệu vào\n\n- Dòng đầu tiên chứa số nguyên dương N (~N < 10^5~).\n- N dòng tiếp theo, mỗi dòng chứa một số nguyên dương ~A_i~ (*i* = 1..N), thể hiện lượng sữa của con bò thứ *i*.\n\n## Dữ liệu ra\n\nGồm 2 dòng:\n\n- Dòng thứ nhất là số lượng sữa tối đa có thể thu được.\n- Dòng thứ hai là lượng sữa vắt được của từng con bò để đạt được sản lượng tối đa, các số cách nhau một khoảng trắng.\n\n## Ví dụ\n\n### Dữ liệu vào\n\n```text\n6\n1\n8\n9\n2\n5\n10\n```\n\n### Kết quả\n\n```text\n26\n10 8 6 2 0 0\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhkhhue2026_bai3"
+}

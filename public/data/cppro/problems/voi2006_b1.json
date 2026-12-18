@@ -1,0 +1,13 @@
+{
+  "id": 2362,
+  "slug": "voi2006_b1",
+  "problem_code": "voi2006_b1",
+  "title": "VOI 06 Bảng A Bài 1: Dãy con dài nhất",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên\n\n$$\na_1, a_2, \\ldots, a_n.\n$$\n\nDãy số\n\n$$\na_i, a_{i+1}, \\ldots, a_j\n$$\n\nvới $1 \\le i \\le j \\le n$ được gọi là dãy con của dãy số đã cho và khi đó, $j-i+1$ được gọi là ***độ dài,*** còn $\\sum_{k=i}^{j} a_k$ được gọi là ***trọng lượng*** của dãy con này.\n\n**Yêu cầu:** Cho số nguyên $p$, trong số các dãy con của dãy số đã cho có trọng lượng không nhỏ hơn $p$ hãy tìm dãy con có độ dài lớn nhất.\n\n## Input\n\nVào từ file văn bản `MAXSEQ.INP`:\n\n- Dòng đầu tiên ghi hai số nguyên $n$ và $p$ cách nhau bởi dấu cách;\n- Dòng thứ $i$ trong số $n$ dòng tiếp theo chứa số nguyên $a_i$ là số hạng thứ $i$ của dãy số đã cho, $i = 1, 2, \\ldots, n$.\n\n## Output\n\nGhi ra file văn bản `MAXSEQ.OUT` số nguyên $k$ là độ dài của dãy con tìm được (qui ước: nếu không có dãy con nào thoả mãn điều kiện đặt ra thì $k = -1$) .\n\n## Sample Input 1\n```\n5 6\n-2\n3\n2\n-2\n3\n```\n\n## Sample Output 1\n```\n4\n```\n\n## Sample Input 2\n```\n4 9\n2\n3\n2\n-2\n```\n\n## Sample Output 2\n```\n-1\n```\n\n## Subtask\n\n- Trong tất cả các test: $1 \\le n \\le 20000$; $|a_i| \\le 20000$; $|p| \\le 10^9$.\n- Có $50\\%$ số lượng test với $n \\le 1000$.",
+  "statement_pdf_url": "/pdf/884a1424-32a1-470b-98a3-fead5cf13664.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2006_b1"
+}

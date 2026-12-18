@@ -1,0 +1,42 @@
+[
+  {
+    "id": 155,
+    "problem_code": "ts10_laocai2026",
+    "title": "TS10 Lào Cai 2026 - Bài 1: Tứ giác đặc biệt",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2026_bai1",
+    "problem_url": "/problems/ts10_laocai2026_bai1"
+  },
+  {
+    "id": 156,
+    "problem_code": "ts10_laocai2026_bai2",
+    "title": "TS10 Lào Cai 2026 - Bài 2: Mã tin mã hóa",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2026_bai2",
+    "problem_url": "/problems/ts10_laocai2026_bai2"
+  },
+  {
+    "id": 157,
+    "problem_code": "ts10_laocai2026_bai3",
+    "title": "TS10 Lào Cai 2026 - Bài 3: Sức mạnh",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2026_bai3",
+    "problem_url": "/problems/ts10_laocai2026_bai3"
+  },
+  {
+    "id": 158,
+    "problem_code": "ts10_laocai2026_bai4",
+    "title": "TS10 Lào Cai 2026 - Bài 4: Robot",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2026_bai4",
+    "problem_url": "/problems/ts10_laocai2026_bai4"
+  },
+  {
+    "id": 159,
+    "problem_code": "ts10_laocai2026_bai5",
+    "title": "TS10 Lào Cai 2026 - Bài 5: Đoạn số k đối xứng",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2026_bai5",
+    "problem_url": "/problems/ts10_laocai2026_bai5"
+  }
+]

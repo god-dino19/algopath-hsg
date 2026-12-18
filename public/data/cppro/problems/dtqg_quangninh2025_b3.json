@@ -1,0 +1,13 @@
+{
+  "id": 2124,
+  "slug": "dtqg_quangninh2025_b3",
+  "problem_code": "dtqg_quangninh2025_b3",
+  "title": "ĐTQG Quảng Ninh 2025 - Bài 3: Đoạn phủ mạnh",
+  "difficulty": "hard",
+  "full_score": "2750.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên trục số, bạn được cho ~N~ đoạn thẳng ~[L_1;R_1],[L_2;R_2],\\ldots,[L_N;R_N]~ với tọa độ đầu mút là các số nguyên dương.\n\nMột thao tác chia nhỏ sẽ thay thế đoạn thẳng ~[L;R]~ bằng hai đoạn ~[L;M]~ và ~[M;R]~, trong đó ~M~ là một số nguyên dương và ~L<M<R~. Bạn có thể chia cả những đoạn ban đầu lẫn những đoạn mới sinh ra sau các lần chia trước đó.\n\nTa nói đoạn thẳng ~[A;B]~, trong đó ~A<B~ và ~A,B~ là các số nguyên dương, phủ mạnh đoạn ~[L;R]~ nếu đoạn ~[A;B]~ bao phủ ít nhất một nửa độ dài của đoạn ~[L;R]~.\n\n**Yêu cầu:** Tìm độ dài ngắn nhất có thể của một đoạn thẳng ~[A;B]~ sao cho sau khi thực hiện chính xác ~K~ thao tác chia nhỏ, đoạn ~[A;B]~ phủ mạnh tất cả ~N+K~ đoạn thẳng cuối cùng.\n\n## Input\n\nVào từ tệp văn bản `segcov.inp`\n\n- Dòng đầu chứa hai số nguyên ~N~ và ~K~ (~1\\le N\\le10^5,0\\le K\\le10^{14}~).\n- ~N~ dòng tiếp theo, mỗi dòng chứa hai số nguyên ~L_i~ và ~R_i~ (~1\\le L_i<R_i\\le10^9~), biểu diễn đoạn thẳng thứ ~i~.\n\nBiết rằng, luôn tồn tại ~K~ thao tác chia nhỏ từ các đoạn đã cho và một số đoạn đầu vào có thể trùng nhau hoàn toàn.\n\n*Các số trên cùng một dòng được ghi cách nhau bởi dấu cách.*\n\n## Output\n\nGhi ra tệp văn bản `segcov.out`\n\n- Một số nguyên duy nhất là độ dài nhỏ nhất có thể của đoạn thẳng ~[A;B]~ sao cho ~[A;B]~ phủ mạnh tất cả các đoạn cuối cùng nhận được sau ~K~ thao tác chia nhỏ.\n\n## Sample Input 1\n\n```text\n3 3\n1 7\n3 8\n2 9\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n6 15\n4 10\n2 8\n7 14\n1 9\n5 12\n3 13\n```\n\n## Sample Output 2\n\n```text\n7\n```\n\n## Note\n\nTrong test ví dụ 1: Ta có thể chia đoạn ~[3;8]~ thành ba đoạn: ~[3;5],[5;7],[7;8]~; chia đoạn ~[2;9]~ thành hai đoạn: ~[2;6],[6;9]~; để nguyên đoạn ~[1;7]~. Sau đó, đoạn ~[4;8]~ có độ dài ~4~ phủ mạnh tất cả ~6~ đoạn thu được. Không tồn tại đoạn ngắn hơn nào thỏa mãn điều kiện này.\n\n## Ràng buộc\n\n- Có ~15\\%~ số test ứng với ~15\\%~ số điểm của bài có ~K=0~;\n- Có ~15\\%~ số test ứng với ~15\\%~ số điểm của bài không có hai đoạn thẳng nào giao nhau;\n- Có ~10\\%~ số test ứng với ~10\\%~ số điểm của bài có ~N\\le500,R_i\\le500~;\n- Có ~20\\%~ số test ứng với ~20\\%~ số điểm của bài có ~N\\le5000,R_i\\le5000~;\n- Có ~20\\%~ số test ứng với ~20\\%~ số điểm của bài có ~N\\le10^4~;\n- Có ~20\\%~ số test còn lại ứng với ~20\\%~ số điểm của bài không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangninh2025_b3"
+}

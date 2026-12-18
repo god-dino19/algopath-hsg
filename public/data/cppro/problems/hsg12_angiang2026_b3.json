@@ -1,0 +1,13 @@
+{
+  "id": 1850,
+  "slug": "hsg12_angiang2026_b3",
+  "problem_code": "hsg12_angiang2026_b3",
+  "title": "HSG12 An Giang 2026 - Bài 3: Dãy con",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Sau khi học lập trình một thời gian Bờm đã thi đậu vào đội tuyển dự thi học sinh giỏi cấp tỉnh. Bờm ôn luyện rất chăm chỉ, quyết tâm đạt một giải trong kỳ thi này nhưng trong quá trình ôn luyện Bờm học không giỏi về xử lý dãy số, các bài xử lý dãy số nâng cao càng làm Bờm gặp khó khăn nhiều hơn.\n\nTrong các bài xử lý dãy số có bài tìm dãy con liên tiếp có độ dài bất kỳ sao cho tổng giá trị các phần tử dãy con đạt giá trị lớn nhất Bờm chưa tìm ra được cách giải tối ưu, nhờ các bạn lập trình viên hỗ trợ tiếp Bờm giải quyết nhé.\n\nBài tìm dãy con mà Bờm chưa tìm ra cách giải tối ưu như sau:\n\nCho một dãy số nguyên ~A~ gồm ~N~ phần tử ~A_1,A_2,\\ldots,A_N~ và hai số nguyên dương ~U,V~ ~(1\\le U\\le V\\le N)~.\n\n**Yêu cầu:** Hãy tìm một dãy con liên tiếp của dãy ~A~ có tổng giá trị các phần tử đạt giá trị lớn nhất và độ dài ~D~ là tùy ý với ~U\\le D\\le V~. (Độ dài của dãy con là số lượng phần tử trên dãy con đó).\n\n## Dữ liệu\n\nVào từ file văn bản **DAYCON.INP**:\n\n- Dòng đầu chứa 3 số nguyên dương ~N,U,V~ ~(1\\le U\\le V\\le N\\le 10^5)~.\n- Dòng thứ hai chứa dãy số nguyên ~A~ gồm ~N~ phần tử ~A_1,A_2,\\ldots,A_N~ ~(\\lvert A_i\\rvert\\le 10^9,\\ 1\\le i\\le N)~.\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Kết quả\n\nGhi ra file văn bản **DAYCON.OUT**:\n\n- Một số nguyên duy nhất là tổng giá trị các phần tử trên dãy con tìm được.\n\n## Sample Input 1\n\n```text\n6 2 2\n-2 3 1 2 5 4\n```\n\n## Sample Output 1\n\n```text\n9\n```\n\n## Sample Input 2\n\n```text\n5 2 3\n-4 3 -2 -6 5\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Chấm điểm\n\n- **Subtask 1** (40% số điểm): ~U=V~ và ~N\\le 3\\cdot 10^2~;\n- **Subtask 2** (15% số điểm): ~U<V~ và ~N\\le 3\\cdot 10^2~;\n- **Subtask 3** (15% số điểm): ~U<V~ và ~N\\le 5\\cdot 10^3~;\n- **Subtask 4** (15% số điểm): ~U<V~ và ~N\\le 10^5~;\n- **Subtask 5** (15% số điểm): Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_angiang2026_b3"
+}

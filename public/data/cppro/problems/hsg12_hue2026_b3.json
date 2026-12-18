@@ -1,0 +1,13 @@
+{
+  "id": 1893,
+  "slug": "hsg12_hue2026_b3",
+  "problem_code": "hsg12_hue2026_b3",
+  "title": "HSG12 Huế 2026 - Bài 3: Hàng rào",
+  "difficulty": "hard_mid",
+  "full_score": "1450.00",
+  "statement_format": "markdown",
+  "statement_md": "An là một cậu bé rất thông minh, luôn tự đặt ra cho mình những câu hỏi thú vị về những vấn đề trong cuộc sống. Vào một ngày mưa lớn, khi nhìn qua khung cửa sổ, An thấy hàng rào nhà mình đang bị ngập một phần trong nước. Hàng rào nhà An được ghép liên tiếp bởi ~N~ thanh gỗ có độ cao khác nhau. Khi nước dâng lên từ từ, những thanh gỗ thấp hơn hoặc bằng mực nước sẽ bị ngập. Lúc này hàng rào bị chia cắt thành nhiều nhóm thanh gỗ riêng biệt. An muốn biết xem số nhóm nhiều nhất có thể xuất hiện tại cùng một thời điểm là bao nhiêu?\n\n**Yêu cầu:** Trong suốt quá trình nước dâng, hãy xác định số nhóm thanh gỗ riêng biệt nhiều nhất có thể xuất hiện tại cùng một thời điểm.\n\n## Input\n\nVào từ file văn bản **FENCE.INP**.\n\n- Dòng đầu gồm một số nguyên dương ~N~ ~(1\\le N\\le 10^5)~.\n- Dòng thứ ~i~ trong ~N~ dòng tiếp theo chứa số nguyên dương ~H_i~ tương ứng với độ cao của thanh gỗ thứ ~i~ ~(1\\le H_i\\le 10^9)~.\n\n## Output\n\nGhi vào file văn bản **FENCE.OUT** một số nguyên duy nhất là kết quả của bài toán.\n\n## Sample Input\n\n```text\n6\n2\n1\n1\n5\n1\n2\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Subtask\n\n- ~40\\%~ số điểm tương ứng với ~N\\le 1000~.\n- ~60\\%~ số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hue2026_b3"
+}

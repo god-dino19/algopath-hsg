@@ -1,0 +1,13 @@
+{
+  "id": 116,
+  "slug": "ts10_dhsphn2026_bai2",
+  "problem_code": "ts10_dhsphn2026_bai2",
+  "title": "TS10 ĐHSP Hà Nội 2026 - Bài 2: Cuộc thi",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Có ~n~ địa điểm thi, địa điểm thứ ~i~ hiện đang có ~a_i~ thí sinh. Cần phân bổ thí sinh vào các phòng thi sao cho mỗi phòng không chứa quá ~k~ người. Bạn được phép điều chuyển tối đa ~m~ thí sinh giữa các địa điểm nhằm mục đích làm cho **tổng số phòng thi cần sử dụng** trên toàn bộ ~n~ địa điểm là ít nhất có thể.\n\nTrong trường hợp có nhiều phương án đạt được số lượng phòng thi ít nhất, hãy chọn phương án có **tổng số thí sinh bị điều chuyển là nhỏ nhất**.\n\n## Dữ liệu vào\n\n- Dòng đầu tiên chứa ba số nguyên ~n, k, m~ (~1 \\le n \\le 10^6~; ~1 \\le k \\le 10^9~; ~1 \\le m \\le 10^9~).\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ (~1 \\le a_i \\le 10^9~).\n\n## Kết quả\n\nMột dòng duy nhất chứa hai số nguyên: **số phòng thi tối thiểu** và **số thí sinh bị điều chuyển** tương ứng.\n\n### Điểm số (Subtasks)\n\n- **Subtask 1 (30% số điểm):** ~n \\le 10~.\n- **Subtask 2 (30% số điểm):** ~n, k \\le 1000~.\n- **Subtask 3 (40% số điểm):** Không có ràng buộc gì thêm.\n\n## Ví dụ\n\n### Input:\n```\n3 2 1\n3 3 3\n```\n\n### Output:\n```\n5 1\n```\n\n### Giải thích:\n\nBan đầu số lượng thí sinh tại 3 điểm là ~3, 3, 3~. Tổng số phòng cần là ~\\lceil 3/2 \\rceil + \\lceil 3/2 \\rceil + \\lceil 3/2 \\rceil = 6~ phòng. Nếu chuyển 1 thí sinh từ địa điểm 1 sang địa điểm 2, số lượng thí sinh sẽ là ~2, 4, 3~. Số phòng cần dùng là ~\\lceil 2/2 \\rceil + \\lceil 4/2 \\rceil + \\lceil 3/2 \\rceil = 1 + 2 + 2 = 5~ phòng. Số lượng di chuyển là ~1 \\le m~. Kết quả là `5 1`.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhsphn2026_bai2"
+}

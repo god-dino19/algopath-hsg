@@ -1,0 +1,13 @@
+{
+  "id": 1374,
+  "slug": "hsg9_angiang2026_b2",
+  "problem_code": "hsg9_angiang2026_b2",
+  "title": "HSG9 An Giang 2026 - Bài 2: Vị trí",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Xét dãy số sau:</p>\n\n<pre><code class=\"language-text\">1\n2 3\n3 4 5\n4 5 6 7\n5 6 7 8 9\n...\n</code></pre>\n\n<p>Dãy số được tạo bằng cách: Dòng thứ <code class=\"language-math math-inline\">i</code> gồm <code class=\"language-math math-inline\">i</code> số tự nhiên liên tiếp bắt đầu từ i.</p>\n\n<p>Ví dụ: 5 dòng đầu tiên tạo thành dãy:</p>\n\n<pre><code class=\"language-text\">1 2 3 3 4 5 4 5 6 7 5 6 7 8 9\n</code></pre>\n\n<p>Gọi dãy số trên là dãy D.</p>\n\n<p><strong>Yêu cầu:</strong> Viết chương trình tìm vị trí xuất hiện đầu tiên của số <code class=\"language-math math-inline\">K</code> trong dãy D.</p>\n\n<p><em><strong>Dữ liệu vào:</strong></em> Cho trong tập tin <code>BAI02.INP</code> một dòng duy nhất là số tự nhiên <code class=\"language-math math-inline\">K</code>\n(<code class=\"language-math math-inline\">1 &lt; K &lt; 10^{10}</code>).</p>\n\n<p><em><strong>Dữ liệu ra:</strong></em> Ghi vào tập tin <code>BAI02.OUT</code> một số duy nhất (vị trí xuất hiện đầu tiên của\nsố <code class=\"language-math math-inline\">K</code> trong dãy <code class=\"language-math math-inline\">D</code>).</p>\n\n## Sample Input\n\n```text\n6\n```\n\n## Sample Output\n\n```text\n9\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_angiang2026_b2"
+}

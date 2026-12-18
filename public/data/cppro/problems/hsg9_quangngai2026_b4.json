@@ -1,0 +1,13 @@
+{
+  "id": 1342,
+  "slug": "hsg9_quangngai2026_b4",
+  "problem_code": "hsg9_quangngai2026_b4",
+  "title": "HSG9 Quảng Ngãi 2026 - Bài 4",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong tựa game chiến thuật \"Đế Chế Cổ Đại\", bạn đóng vai một vị tướng quân đang thiết lập một tuyến phòng thủ dọc theo biên giới. Trên tuyến đường biên giới thẳng tắp này, có sẵn ~N~ vị trí bằng phẳng khác nhau có thể dùng để xây dựng thành lũy. Tuy nhiên, tài nguyên hiện tại chỉ đủ để bạn xây dựng đúng ~K~ thành lũy ~(K<N)~, mỗi thành lũy được xây trên một vị trí. Giá trị khoảng cách giữa hai thành lũy gần nhau tương ứng với mức chênh lệch giá trị của hai vị trí đó.\n\nKẻ thù trong game sở hữu những cỗ máy bắn đá có khả năng sát thương diện rộng. Để giảm thiểu thiệt hại, tránh việc một lần bắn mà đá đập trúng nhiều thành lũy cùng lúc, bạn cần phải bố trí ~K~ thành lũy này sao cho khoảng cách gần nhất giữa hai thành lũy bất kỳ cần phải càng xa càng tốt.\n\n**Yêu cầu:** Cho ~N~ vị trí trên bản đồ và ~K~ vị trí để xây thành lũy. Tìm giá trị ~X~ sao cho ~X~ là lớn nhất trong số các khoảng cách gần nhau nhất giữa hai thành lũy bất kỳ.\n\n**Dữ liệu vào:** Đọc từ tệp văn bản **BAI4.INP**:\n\n- Dòng đầu tiên chứa hai số nguyên dương ~N~ và ~K~ ~(2\\le K<N)~;\n- Dòng thứ hai chứa ~N~ số nguyên dương ~A_1,A_2,\\ldots,A_n~ ~(0\\le A_i\\le 10^9)~ là các vị trí cần xây dựng. Các vị trí này chưa sắp xếp.\n\n**Dữ liệu ra:** Ghi ra tệp văn bản **BAI4.OUT** giá trị của ~X~.\n\n## Sample Input\n\n```text\n5 3\n1 2 8 4 9\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\n<p>Có thể chọn các vị trí để xây dựng, chẳng hạn:<br/>- Vị trí (2, 8, 4): Khoảng cách giữa hai thành lũy gần nhất là 2.<br/>- Vị trí (1, 8, 4): Khoảng cách giữa hai thành lũy gần nhất là 3.<br/>- Vị trí (8, 4, 9): Khoảng cách giữa hai thành lũy gần nhất là 1.<br/>....<br/>Vậy đáp án là 3</p>\n\n**Ràng buộc:**\n\n- Subtask 1 (40% số điểm): ~N\\le 100~;\n- Subtask 2 (60% số điểm): ~N\\le 10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangngai2026_b4"
+}

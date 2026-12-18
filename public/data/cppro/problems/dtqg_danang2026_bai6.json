@@ -1,0 +1,13 @@
+{
+  "id": 1168,
+  "slug": "dtqg_danang2026_bai6",
+  "problem_code": "dtqg_danang2026_bai6",
+  "title": "ĐTQG Đà Nẵng 2026 - Bài 6: Vận tải",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty vận tải AZ nhận chở hàng cho $n$ xã miền núi được đánh số từ $1$ đến $n$. Các xã nối với nhau bằng $m$ con đường hai chiều. Con đường thứ $j$ nối giữa hai xã $(x_j,y_j)$ và có độ dốc $w_j$. Giữa hai xã có thể có nhiều con đường khác nhau và độ dốc của chúng không nhất thiết khác nhau. Không có con đường nào vòng trực tiếp về đúng xã nó xuất phát.\n\nXe chở hàng là loại xe container có đầu kéo chuyên dụng. Chi phí một chuyến đi được tính bằng độ dốc cao nhất mà xe phải vượt qua trong hành trình.\n\nTài xế có thể đi vòng hoặc đi qua lại một xã nhiều lần để đi đến đích.\n\n**Yêu cầu:** Với mỗi kho hàng tại xã $u$, hãy tính tổng chi phí thấp nhất đến $n-1$ xã còn lại.\n\n## Input\n\n- Dòng đầu chứa hai số nguyên $n,m$ ($1 \\le n \\le 2 \\times 10^5$; $n-1 \\le m \\le 5 \\times 10^5$).\n- Trong $m$ dòng tiếp theo, dòng thứ $j$ chứa ba số nguyên $x_j,y_j,w_j$ ($1 \\le x_j,y_j \\le n$; $x_j \\ne y_j$; $1 \\le w_j \\le 10^9$).\n\n## Output\n\nGhi ra một dòng chứa $n$ số nguyên, số thứ $u$ là tổng chi phí thấp nhất ứng với kho hàng đặt tại xã $u$. Khi $n=1$ thì không có chuyến nào, in ra số $0$.\n\n## Sample Input 1\n```text\n4 5\n1 2 5\n2 3 3\n3 4 4\n1 3 7\n2 4 6\n```\n\n## Sample Output 1\n```text\n15 12 12 13\n```\n\n## Sample Input 2\n```text\n5 4\n1 2 3\n2 3 6\n3 4 6\n4 5 2\n```\n\n## Sample Output 2\n```text\n21 21 24 20 20\n```\n\n## Sample Input 3\n```text\n3 4\n1 2 9\n1 2 2\n2 3 5\n1 3 8\n```\n\n## Sample Output 3\n```text\n7 7 10\n```\n\n## Note\n\nVí dụ 1 khi đặt kho hàng tại xã $2$:\n\n- Chuyến đi từ kho hàng qua xã $1$ có hành trình $2 \\rightarrow 1$ với chi phí nhỏ nhất là $5$.\n- Chuyến đi từ kho hàng qua xã $3$ có hành trình $2 \\rightarrow 3$ với chi phí nhỏ nhất là $3$.\n- Chuyến đi từ kho hàng qua xã $4$ có hành trình $2 \\rightarrow 3 \\rightarrow 4$ với chi phí nhỏ nhất là $4$.\n\nVậy tổng chi phí vận chuyển đến các xã còn lại là: $5+3+4=12$.\n\n## Subtask\n\n- 20% số điểm với $n \\le 3 \\times 10^2$ và $m \\le 2 \\times 10^3$.\n- 20% số điểm với $n \\le 3 \\times 10^3$ và $m \\le 2 \\times 10^4$.\n- 25% số điểm với $m=n-1$ và con đường thứ $j$ nối hai xã $j$ và $j+1$.\n- 35% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_danang2026_bai6"
+}

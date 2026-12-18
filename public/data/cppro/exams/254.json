@@ -1,0 +1,50 @@
+[
+  {
+    "id": 5832,
+    "problem_code": "dtqg_tuyenquang2025_b1",
+    "title": "ĐTQG Tuyên Quang 2025 - Bài 1: Calo",
+    "points": 70.0,
+    "public_slug": "dtqg_tuyenquang2025_b1",
+    "problem_url": "/problems/dtqg_tuyenquang2025_b1"
+  },
+  {
+    "id": 5833,
+    "problem_code": "dtqg_tuyenquang2025_b2",
+    "title": "ĐTQG Tuyên Quang 2025 - Bài 2: Dãy con",
+    "points": 70.0,
+    "public_slug": "dtqg_tuyenquang2025_b2",
+    "problem_url": "/problems/dtqg_tuyenquang2025_b2"
+  },
+  {
+    "id": 5834,
+    "problem_code": "dtqg_tuyenquang2025_b3",
+    "title": "ĐTQG Tuyên Quang 2025 - Bài 3: Tập đỉnh",
+    "points": 60.0,
+    "public_slug": "dtqg_tuyenquang2025_b3",
+    "problem_url": "/problems/dtqg_tuyenquang2025_b3"
+  },
+  {
+    "id": 5835,
+    "problem_code": "dtqg_tuyenquang2025_b4",
+    "title": "ĐTQG Tuyên Quang 2025 - Bài 4: Song ca",
+    "points": 70.0,
+    "public_slug": "dtqg_tuyenquang2025_b4",
+    "problem_url": "/problems/dtqg_tuyenquang2025_b4"
+  },
+  {
+    "id": 5836,
+    "problem_code": "dtqg_tuyenquang2025_b5",
+    "title": "ĐTQG Tuyên Quang 2025 - Bài 5: Mua kẹo",
+    "points": 70.0,
+    "public_slug": "dtqg_tuyenquang2025_b5",
+    "problem_url": "/problems/dtqg_tuyenquang2025_b5"
+  },
+  {
+    "id": 5837,
+    "problem_code": "dtqg_tuyenquang2025_b6",
+    "title": "ĐTQG Tuyên Quang 2025 - Bài 6: Khám phá vũ trụ",
+    "points": 60.0,
+    "public_slug": "dtqg_tuyenquang2025_b6",
+    "problem_url": "/problems/dtqg_tuyenquang2025_b6"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 2087,
+  "slug": "dtqg_hungyen2025_b2",
+  "problem_code": "dtqg_hungyen2025_b2",
+  "title": "ĐTQG Hưng Yên 2025 - Bài 2: Gạch",
+  "difficulty": "hard_mid",
+  "full_score": "1750.00",
+  "statement_format": "markdown",
+  "statement_md": "Có một hàng gạch gồm ~n~ viên đặt liên tiếp, mỗi viên được sơn một màu, biểu diễn bằng một chữ cái thường (‘a’..‘z’).\n\nBạn có thể thực hiện nhiều lần thao tác sau cho đến khi không còn viên gạch nào:\n\n1. Chọn một đoạn liên tiếp gồm các viên gạch có cùng màu.\n2. Phá hủy toàn bộ đoạn này.\n3. Sau đó, hai phần gạch còn lại (nếu có) sẽ được ghép lại thành một hàng liên tục.\n\nNhiệm vụ của bạn là xác định số thao tác ít nhất cần thực hiện để phá bỏ toàn bộ hàng gạch.\n\n## Input\n\n- Dòng 1: số nguyên ~n~, ~1\\le n\\le500~.\n- Dòng 2: Xâu ký tự độ dài ~n~, chỉ gồm chữ cái thường, mô tả màu của các viên gạch.\n\n## Output\n\nIn ra một số nguyên duy nhất: số thao tác ít nhất cần thực hiện.\n\n## Giới hạn\n\nGiới hạn thời gian: 3s; giới hạn bộ nhớ: 256 MB.\n\n- ~20\\%~ số điểm: ~1\\le n\\le10~.\n- ~30\\%~ số điểm: ~1\\le n\\le20~.\n- ~50\\%~ số điểm: ~1\\le n\\le500~.\n\n## Sample Input\n\n```text\n5\nabaca\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\nPhá hủy ‘b’ (còn lại ‘aaca’) → phá hủy ‘c’ (còn lại ‘aaa’) → phá hủy ‘aaa’ (còn rỗng).",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hungyen2025_b2"
+}

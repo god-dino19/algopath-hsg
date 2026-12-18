@@ -1,0 +1,13 @@
+{
+  "id": 2117,
+  "slug": "dtqg_tuyenquang2025_b2",
+  "problem_code": "dtqg_tuyenquang2025_b2",
+  "title": "ĐTQG Tuyên Quang 2025 - Bài 2: Dãy con",
+  "difficulty": "hard_mid",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Tuyên và Quang chơi một trò chơi liên quan đến dãy số như sau:\n\nTuyên có ~k~ chiếc bút với màu mực khác nhau từ màu 1 đến màu ~k~. Tuyên viết ra giấy một dãy gồm ~n~ số nguyên dương ~a_{1}, a_{2}, \\ldots , a_{n}~. Phần tử thứ ~i~ được viết bởi chiếc bút có màu mực ~b_{i}~ (~1 \\le  b_{i} \\le  k~; ~1 \\le  i \\le  n~).\n\nQuang dùng bút xóa đi một số các phần tử của dãy ~a~ (cũng có thể không cần phải xóa phần tử nào) sao cho các phần tử còn lại chỉ được viết bằng một màu mực tạo thành một dãy con tăng dần dài nhất.\n\n**Yêu cầu:** Hãy lập trình giúp Quang giải quyết bài toán trên.\n\n## Input\n\nVào từ tệp `DAYCON.INP` có cấu trúc như sau:\n\n- Dòng 1: Chứa hai số nguyên dương ~n, k~ (~n \\le  10^{5}~; ~k \\le  10~);\n- Dòng thứ ~i~ trong ~n~ dòng sau chứa hai số nguyên dương ~a_{i}, b_{i}~ (~a_{i} \\le  10^{9}~; ~1 \\le  i \\le  n~).\n\n## Output\n\nGhi ra tệp `DAYCON.OUT` một số nguyên duy nhất là độ dài của dãy con dài nhất tìm được (số lượng phần tử còn lại nhiều nhất).\n\n## Sample Input\n\n```text\n5 3\n3 2\n2 1\n6 2\n7 3\n6 2\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Ràng buộc\n\n- *Có 30% số test tương ứng 30% số điểm của bài có ~n \\le  20~;*\n- *Có 30% số test tương ứng 30% số điểm của bài có ~k = 1~;*\n- *Có 20% số test tương ứng 20% số điểm của bài có ~n \\le  10^{3}~;*\n- *Có 20% số test tương ứng 20% số điểm của bài không có thêm ràng buộc gì.*",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2025_b2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2045,
+  "slug": "ts10_bacgiang2025_bai1",
+  "problem_code": "ts10_bacgiang2025_bai1",
+  "title": "TS10 Bắc Giang 2025 - Bài 1: Chữ số tận cùng",
+  "difficulty": "easy",
+  "full_score": "750.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Chữ số tận cùng của một số là chữ số cuối cùng của số đó.</p>\n\n<p><em>Ví dụ:</em> Số 268 có chữ số tận cùng là 8; số 7 có chữ số tận cùng là 7.</p>\n\n<p><strong>Yêu cầu:</strong> Cho hai số nguyên dương <code class=\"language-math math-inline\">a</code>, b. Hãy tìm chữ số tận cùng của <code class=\"language-math math-inline\">a^b</code>.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ tệp <code>POWMOD.INP</code> chỉ có một dòng duy nhất ghi hai số nguyên dương lần lượt\nlà <code class=\"language-math math-inline\">a</code>, b. Hai số cách nhau một dấu cách.</p>\n\n<p><strong>Kết quả:</strong> Ghi lên tệp <code>POWMOD.OUT</code> một số nguyên duy nhất là chữ số tận cùng tìm được.</p>\n\n## Sample Input\n\n```text\n3 4\n```\n\n## Sample Output\n\n```text\n1\n```\n\n## Note\n\n<p><code class=\"language-math math-inline\">3^{4} = 3 \\times 3 \\times 3 \\times 3 = 81</code></p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li><em>Subtask 1:</em> Có 80% số test ứng với 80% số điểm của bài có <code class=\"language-math math-inline\">1 \\le a, b \\le 15</code>;</li>\n<li><em>Subtask 2:</em> Có 20% số test ứng với 20% số điểm của bài có <code class=\"language-math math-inline\">1 \\le a, b \\le 10^{8}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bacgiang2025_bai1"
+}

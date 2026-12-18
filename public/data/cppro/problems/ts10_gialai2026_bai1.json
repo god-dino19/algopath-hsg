@@ -1,0 +1,13 @@
+{
+  "id": 480,
+  "slug": "ts10_gialai2026_bai1",
+  "problem_code": "ts10_gialai2026_bai1",
+  "title": "TS10 Gia Lai - 2026 - Bài 1: Số chia hết",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ba số nguyên dương $A$, $B$ và $K$.\n\nHãy xác định có bao nhiêu số thuộc đoạn $[A, B]$ chia hết cho $K$.\n\n## Input\n\nGồm ba số nguyên dương $A$, $B$, $K$.\n\nDữ liệu đảm bảo $1 \\le A \\le B \\le 10^{18}$ và $1 \\le K \\le 10^{18}$.\n\n## Output\n\nIn ra một số nguyên duy nhất là kết quả của bài toán.\n\n## Sample Input 1\n```\n5 20 3\n```\n\n## Sample Output 1\n```\n5\n```\n\n## Sample Input 2\n```\n10 30 56\n```\n\n## Sample Output 2\n```\n0\n```\n\n## Note\n\nỞ ví dụ 1, có $5$ số trong đoạn $[5, 20]$ chia hết cho $3$ là: $6, 9, 12, 15, 18$.\n\nỞ ví dụ 2, không có số nào trong đoạn $[10, 30]$ chia hết cho $56$.\n\n## Subtask\n\n- 50% số điểm: $1 \\le A \\le B \\le 10^9$.\n- 50% số điểm: $10^9 < A \\le B \\le 10^{18}$.",
+  "statement_pdf_url": "/pdf/fae23b9f-777d-4d57-bd20-e26a98a0b48e.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_gialai2026_bai1"
+}

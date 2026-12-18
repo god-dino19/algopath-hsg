@@ -1,0 +1,13 @@
+{
+  "id": 75,
+  "slug": "ts10_nghean2026_bai3",
+  "problem_code": "ts10_nghean2026_bai3",
+  "title": "TS10 Nghệ An 2026 - Bài 3: Chia hàng ủng hộ",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Sau đợt lũ lụt, nhiều học sinh miền núi không còn đồ dùng học tập để đến trường. An và nhóm bạn trong lớp quyết định quyên góp tiền tiết kiệm để mua ~n~ gói đồ dùng học tập ủng hộ cho các bạn học sinh nói trên. Các gói đồ dùng được đánh số từ 1 đến ~n~, gói thứ ~i~ có giá là ~v_i~. Thấy An và các bạn là người tốt, ông chủ cửa hàng đã áp dụng chương trình khuyến mãi đặc biệt dành cho các bạn.\n\nÔng cho phép nhóm bạn An chia ~n~ gói đồ dùng học tập trên thành một hoặc nhiều kiện hàng, mỗi kiện hàng gồm một hoặc nhiều gói. Đối với kiện hàng có nhiều hơn một gói thì giá chênh lệch giữa hai gói bất kỳ không bé hơn ~k~. Với mỗi kiện hàng chia được, nhóm bạn An chỉ phải thanh toán số tiền của gói đồ dùng học tập đắt nhất trong kiện hàng đó.\n\n**Yêu cầu:** Hãy giúp nhóm bạn An chia ~n~ gói đồ dùng học tập thành các kiện hàng sao cho tổng số tiền phải trả là ít nhất.\n\n## Input\n- Dòng đầu tiên gồm hai số nguyên dương ~n~ và ~k~ (~n \\le 10^6, k \\le 10^6~).\n- Dòng thứ hai gồm ~n~ số nguyên dương ~v_1, v_2, ..., v_n~ (~v_i \\le 10^9~).\n\n## Output\nGhi ra một số nguyên duy nhất là tổng số tiền phải trả.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 30% | ~n \\le 10^2~ |\n| 2 | 30% | ~n \\le 10^4~ |\n| 3 | 40% | Không có ràng buộc gì thêm |\n\n## Sample Input 1\n```text\n3 2\n1 5 5\n```\n\n## Sample Output 1\n```text\n10\n```\n\n## Sample Input 2\n```text\n4 1\n1 4 3 5\n```\n\n## Sample Output 2\n```text\n5\n```\n\n## Notes\nCác phương án có thể chia kiện hàng:\n- Ví dụ 1:\n    - ~(1); (5); (5)~: Số tiền phải trả 11;\n    - ~(1, 5); (5)~: Số tiền phải trả 10;\n    - Tổng số tiền phải trả ít nhất là 10.\n- Ví dụ 2: Có nhiều phương án chia kiện hàng nhưng phương án chia thành 1 kiện hàng ~(1, 4, 3, 5)~ có tổng tiền phải trả ít nhất là 5.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_nghean2026_bai3"
+}

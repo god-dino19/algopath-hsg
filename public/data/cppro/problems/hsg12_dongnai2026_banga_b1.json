@@ -1,0 +1,13 @@
+{
+  "id": 1951,
+  "slug": "hsg12_dongnai2026_banga_b1",
+  "problem_code": "hsg12_dongnai2026_banga_b1",
+  "title": "HSG12 Đồng Nai 2026 - Bài 1: Phát quà (Bảng A)",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong tiết sinh hoạt lớp, giáo viên chủ nhiệm tổ chức hoạt động phát quà cho các bạn học sinh\ntrong lớp chuyên. Giáo viên phát quà cho học sinh theo quy tắc sau:</p>\n\n<ul>\n<li>Mỗi học sinh sẽ đem theo một số lượng viên kẹo tùy ý.</li>\n<li>Học sinh xếp thành hàng ngang theo chiều tăng dần (từ trái qua phải) của số kẹo mà mình có.</li>\n<li>Học sinh nào đứng ở vị trí có số thứ tự trùng với số viên kẹo mình đem theo thì sẽ được ưu tiên\nphát quà trước, tiếp theo giáo viên sẽ phát quà cho các bạn còn lại.</li>\n</ul>\n\n<p>Biết rằng có <code class=\"language-math math-inline\">N</code> học sinh, học sinh thứ <code class=\"language-math math-inline\">i</code> đem theo <code class=\"language-math math-inline\">a_{i}</code> viên kẹo.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy đếm xem có bao nhiêu học sinh được ưu tiên phát quà trước.</p>\n\n<p><strong>Input:</strong> Vào từ tệp <code>PHATQUA.INP</code> gồm hai dòng:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa số nguyên dương <code class=\"language-math math-inline\">N</code> là số học sinh (<code class=\"language-math math-inline\">0 &lt; N \\le 10^{6}</code>).</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">N</code> số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, …, <code class=\"language-math math-inline\">a_{N}</code> là số kẹo học sinh đem theo (<code class=\"language-math math-inline\">0 &lt; a_{i} \\le 10^{9}</code>).</li>\n</ul>\n\n<p><strong>Output:</strong> Ghi ra tệp <code>PHATQUA.OUT</code> số lượng học sinh được ưu tiên phát quà trước.</p>\n\n## Sample Input 1\n\n```text\n5\n3 3 4 3 6\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n5\n5 3 4 7 6\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Các học sinh sau khi xếp thành hàng ngang theo chiều tăng dần của số kẹo tương ứng: vị trí 1, 2, 3, 4, 5 có số kẹo lần lượt là 3, 3, 3, 4, 6.<br/>2 học sinh đứng ở vị trí 3, 4 có số thứ tự trùng với số viên kẹo mình đem theo → có 2 học sinh được ưu tiên phát quà trước.</p>\n\n<p><strong>Ví dụ 2:</strong> Các học sinh sau khi xếp thành hàng ngang theo chiều tăng dần của số kẹo tương ứng: vị trí 1, 2, 3, 4, 5 có số kẹo lần lượt là 3, 4, 5, 6, 7.<br/>Không có học sinh nào đứng tại vị trí có số thứ tự trùng với số viên kẹo mình đem theo → có 0 học sinh được ưu tiên phát quà trước.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dongnai2026_banga_b1"
+}

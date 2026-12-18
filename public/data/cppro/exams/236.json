@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5724,
+    "problem_code": "dtqg_hungyen2025_b1",
+    "title": "ĐTQG Hưng Yên 2025 - Bài 1: Trò chơi nuôi cá",
+    "points": 70.0,
+    "public_slug": "dtqg_hungyen2025_b1",
+    "problem_url": "/problems/dtqg_hungyen2025_b1"
+  },
+  {
+    "id": 5725,
+    "problem_code": "dtqg_hungyen2025_b2",
+    "title": "ĐTQG Hưng Yên 2025 - Bài 2: Gạch",
+    "points": 70.0,
+    "public_slug": "dtqg_hungyen2025_b2",
+    "problem_url": "/problems/dtqg_hungyen2025_b2"
+  },
+  {
+    "id": 5726,
+    "problem_code": "dtqg_hungyen2025_b3",
+    "title": "ĐTQG Hưng Yên 2025 - Bài 3: Di chuyển",
+    "points": 60.0,
+    "public_slug": "dtqg_hungyen2025_b3",
+    "problem_url": "/problems/dtqg_hungyen2025_b3"
+  }
+]

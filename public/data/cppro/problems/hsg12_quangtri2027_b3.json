@@ -1,0 +1,13 @@
+{
+  "id": 2236,
+  "slug": "hsg12_quangtri2027_b3",
+  "problem_code": "hsg12_quangtri2027_b3",
+  "title": "HSG12 Quảng Trị 2027 - Bài 3: Xâu chia đôi",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Một xâu được gọi là xâu chia đôi nếu tồn tại ít nhất một cách sắp xếp lại xâu này để chia thành hai phần trái phải giống nhau hoàn toàn. Ví dụ: Xâu `abababba` có thể sắp xếp thành `aabbaabb`, khi đó xâu chia đôi thành hai phần giống nhau hoàn toàn là `aabb` và `aabb`.\n\nCho một xâu kí tự ~S~ chỉ chứa kí tự chữ cái in thường, hãy đếm số lượng xâu con của ~S~ là xâu chia đôi. Biết rằng xâu con của ~S~ là đoạn gồm các kí tự liên tiếp được lấy từ ~S~.\n\n**Yêu cầu:** Hãy đếm số lượng xâu con của ~S~ là xâu chia đôi.\n\n## Input\n\n**Dữ liệu vào:** Đọc từ tệp `CHIADOI.INP` có cấu trúc như sau:\n\n- Gồm một dòng duy nhất chứa xâu ~S~.\n\n## Output\n\n**Kết quả:** Ghi ra tệp `CHIADOI.OUT` một số nguyên duy nhất là số lượng xâu con thoả mãn.\n\n## Sample Input 1\n\n```text\naabaab\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Note 1\n\nCó ~4~ xâu con thoả mãn là: `aa`, `aabaab`, `baab`, `aa`\n\n## Sample Input 2\n\n```text\nacbbaca\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Note 2\n\nCó ~3~ xâu con thoả mãn là: `acbbac`, `cbbaca`, `bb`\n\n## Sample Input 3\n\n```text\ntoiyeuquangtri\n```\n\n## Sample Output 3\n\n```text\n0\n```\n\n## Subtask\n\n- Có ~40\\%~ số điểm: Xâu ~S~ dài không quá ~200~ và chỉ chứa ~3~ loại kí tự là `a`, `b`, `c`;\n- Có ~20\\%~ số điểm: Xâu ~S~ dài không quá ~2000~;\n- Có ~20\\%~ số điểm: Xâu ~S~ dài không quá ~200000~ và chỉ chứa ~2~ loại kí tự là `a`, `b`;\n- Có ~20\\%~ số điểm: Xâu ~S~ dài không quá ~2000000~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_quangtri2027_b3"
+}

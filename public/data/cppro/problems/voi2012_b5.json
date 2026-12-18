@@ -1,0 +1,13 @@
+{
+  "id": 2080,
+  "slug": "voi2012_b5",
+  "problem_code": "voi2012_b5",
+  "title": "VOI 12 Bài 5: Robocon",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cuộc thi vòng loại Robocon năm nay có chủ đề *\"Gặp gỡ\"*. Các Robot sẽ tranh tài trên một lưới ô vuông gồm $n$ hàng $n$ cột. Các hàng của lưới được đánh số từ $1$ đến $n$, từ trên xuống dưới. Các cột của lưới được đánh số từ $1$ đến $n$, từ trái sang phải. Trên $k$ ô vuông của lưới có đặt chướng ngại vật. Ở phần thi Robot tự động, mỗi đội sẽ phải sử dụng đồng thời hai con Robot. Tại thời điểm xuất phát, Robot thứ nhất được đặt tại ô $(1, 1)$, mỗi bước chỉ được phép di chuyển sang ô kề cạnh bên phải hoặc xuống ô kề cạnh bên dưới hoặc xuống ô kề đỉnh phía dưới bên phải. Robot thứ hai được đặt tại ô $(1, n)$, mỗi bước chỉ được phép di chuyển sang ô kề cạnh bên trái hoặc xuống ô kề cạnh bên dưới hoặc xuống ô kề đỉnh phía dưới bên trái. Bắt đầu từ thời điểm xuất phát được tính là $0$, hai Robot phải di chuyển liên tục theo qui tắc đã nêu. Thời gian di chuyển từ một ô sang ô kế tiếp được tính là $1$ giây. Nhiệm vụ của đội chơi là phải lập trình điều khiển hai Robot xuất phát cùng lúc, di chuyển tránh chướng ngại vật để gặp nhau tại một ô không có chướng ngại vật. Hai Robot gặp nhau càng sớm đội chơi càng được nhiều điểm. Lưới ô vuông được thiết kế đảm bảo là luôn có cách đi để hai Robot gặp được nhau.\n\n**Yêu cầu.** Hãy tìm cách điều khiển sao cho hai Robot gặp nhau ở thời điểm sớm nhất.\n\n## Input\n\nVào từ file văn bản `ROBOCON.INP`:\n\n- Dòng thứ nhất chứa hai số nguyên dương $n, k$ ($n \\le 500, k \\le 10000$).\n- Dòng thứ $i$ trong số $k$ dòng tiếp theo chứa 2 số nguyên dương $u_i, v_i$ tương ứng là toạ độ hàng và cột của ô có đặt chướng ngại vật ($i = 1, 2, \\ldots, k$).\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `ROBOCON.OUT` một số nguyên dương là thời điểm sớm nhất tìm được.\n\n## Sample Input\n\n```text\n5 5\n2 2\n1 4\n2 3\n3 5\n4 2\n```\n\n## Sample Output\n\n```text\n3\n```\n\n#### Note\n![hinh1_vidu.png](/martor/bc646caa-1a91-4284-823a-c58a381686e3.png)\n*Minh họa cho ví dụ*\n\n## Subtask\n\n- 50% số tests ứng với 50% số điểm của bài có $n \\le 100$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2012_b5"
+}

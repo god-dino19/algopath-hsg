@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5172,
+    "problem_code": "hsg9_tayninh2026_b1",
+    "title": "HSG9 Tây Ninh 2026 - Bài 1: Chia quả",
+    "points": 70.0,
+    "public_slug": "hsg9_tayninh2026_b1",
+    "problem_url": "/problems/hsg9_tayninh2026_b1"
+  },
+  {
+    "id": 5173,
+    "problem_code": "hsg9_tayninh2026_b2",
+    "title": "HSG9 Tây Ninh 2026 - Bài 2: Chuỗi lễ hội",
+    "points": 70.0,
+    "public_slug": "hsg9_tayninh2026_b2",
+    "problem_url": "/problems/hsg9_tayninh2026_b2"
+  },
+  {
+    "id": 5174,
+    "problem_code": "hsg9_tayninh2026_b3",
+    "title": "HSG9 Tây Ninh 2026 - Bài 3: Nguyên tố đặc biệt",
+    "points": 60.0,
+    "public_slug": "hsg9_tayninh2026_b3",
+    "problem_url": "/problems/hsg9_tayninh2026_b3"
+  }
+]

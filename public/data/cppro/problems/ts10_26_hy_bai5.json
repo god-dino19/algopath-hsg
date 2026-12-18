@@ -1,0 +1,13 @@
+{
+  "id": 34,
+  "slug": "ts10_26_hy_bai5",
+  "problem_code": "ts10_26_hy_bai5",
+  "title": "TS10 Hưng Yên 2026 – Bài 5: Trạm tín hiệu",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một dãy phố nằm trên một trục đường thẳng có ~n~ ngôi nhà và ~m~ trạm tín hiệu dùng để phát thông tin nội bộ cho cả dãy phố. Ngôi nhà thứ ~i~ (~1 \\le i \\le n~) ở vị trí ~a_i~ và trạm tín hiệu thứ ~j~ (~1 \\le j \\le m~) đặt ở vị trí ~b_j~.\n\nMột trạm có cường độ tín hiệu là ~x~ (~x > 0~) sẽ phát tín hiệu đến tất cả các ngôi nhà có khoảng cách đến trạm đó không quá ~x~. Tức là trạm thứ ~j~ có thể cung cấp thông tin cho ngôi nhà thứ ~i~ nếu ~|a_i - b_j| \\le x~. Tất cả các trạm đều được thiết lập cùng một cường độ tín hiệu.\n\nVì cường độ tín hiệu càng lớn thì chi phí vận hành càng cao nên đơn vị quản lý muốn điều chỉnh cường độ tín hiệu nhỏ nhất có thể mà vẫn đảm bảo tất cả các ngôi nhà đều nhận được tín hiệu.\n\n**Yêu cầu:** Hãy giúp đơn vị quản lý tìm cường độ tín hiệu ~x~ nhỏ nhất cho các trạm.\n\n## Input\n- Dòng đầu tiên chứa hai số nguyên dương ~n, m~ (~1 \\le n, m \\le 10^5~).\n- Dòng thứ hai chứa dãy số tự nhiên ~a_1, a_2, \\dots, a_n~ (~a_1 < a_2 < a_3 < \\dots < a_n \\le 10^9~).\n- Dòng thứ ba chứa dãy số tự nhiên ~b_1, b_2, \\dots, b_m~ (~b_1 < b_2 < b_3 < \\dots < b_m \\le 10^9~).\n- Dữ liệu đảm bảo ~a_i \\ne b_j~ với mọi ~1 \\le i \\le n~, ~1 \\le j \\le m~.\n\n## Output\nSố nguyên dương ~x~ nhỏ nhất tìm được.\n\n## Constraints\n- Subtask 1 (20% số điểm): ~m = 1~; ~n \\le 100~.\n- Subtask 2 (35% số điểm): ~m, n \\le 100~; ~a_n \\le 1000~; ~b_m \\le 1000~.\n- Subtask 3 (45% số điểm): Không có ràng buộc bổ sung.\n\n## Sample Input\n```text\n5 3\n1 5 10 14 17\n4 11 15\n```\n## Sample Output\n```text\n3\n```\n**Giải thích:**\nVới ~x = 3~:\n- Trạm ~1~ có thể cấp thông tin cho ngôi nhà ~1, 2~.\n- Trạm ~2~ có thể cấp thông tin cho ngôi nhà ~3, 4~.\n- Trạm ~3~ có thể cấp thông tin cho ngôi nhà ~4, 5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_hy_bai5"
+}

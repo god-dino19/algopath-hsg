@@ -1,0 +1,13 @@
+{
+  "id": 1098,
+  "slug": "dtqg_bacninh2026_bai2",
+  "problem_code": "dtqg_bacninh2026_bai2",
+  "title": "ĐTQG Bắc Ninh 2026 - Bài 2: So khớp bản đồ",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một dự án nghiên cứu địa lý, các nhà khoa học đang so sánh hai bức ảnh $A$ và $B$ được chụp từ vệ tinh vào hai thời điểm khác nhau. Cả hai bức ảnh đều được biểu diễn dưới dạng một bảng ký tự kích thước $M \\times N$, các hàng được đánh số từ 1 đến $M$, các cột được đánh số từ 1 đến $N$. Ô $(i,j)$ là giao giữa hàng $i$ và cột $j$ chứa một trong các ký tự từ `a`...`z` - trong đó mỗi ký tự đại diện cho một loại địa hình (ví dụ: `a` là rừng, `b` là nước, `c` là đô thị,...).\n\nDo sự xê dịch của vệ tinh và các yếu tố khác, hai bức ảnh không khớp nhau hoàn toàn. Tuy nhiên, các nhà khoa học tin rằng có những vùng ký tự hình chữ nhật cùng kích thước xuất hiện ở cả hai ảnh giống nhau, vùng hình chữ nhật như thế được gọi là hình chữ nhật chung mẫu. Diện tích của hình chữ nhật chung mẫu là số lượng ký tự trong hình chữ nhật đó.\n\n**Yêu cầu:** Cho hai bảng $A$ và $B$, hãy tìm diện tích lớn nhất của hình chữ nhật chung mẫu.\n\n## Input\n\nĐọc vào từ tệp văn bản `MAP.INP` gồm:\n\n- Dòng đầu chứa $T$ ($T \\le 10$) - số lượng testcase. $T$ nhóm dòng, mỗi nhóm miêu tả 1 testcase.\n- Dòng thứ nhất của mỗi testcase chứa 2 số nguyên dương $M,N$ ($M,N \\le 100$);\n- $M$ dòng tiếp theo, mỗi dòng chứa một xâu gồm $N$ kí tự chỉ gồm các chữ cái Latinh thường mô tả bảng $A$;\n- $M$ dòng tiếp theo, mỗi dòng chứa một xâu gồm $N$ kí tự chỉ gồm các chữ cái Latinh thường mô tả bảng $B$.\n\n## Output\n\nGhi ra tệp văn bản `MAP.OUT` gồm $T$ dòng, dòng thứ $i$ ghi một số nguyên tìm được tương ứng với testcase thứ $i$.\n\n## Sample Input 1\n\n```text\n1\n5 6\nbanana\norange\napplep\ngrapes\ncherry\npqpqpq\nwxange\nwxplep\nwxapes\nzzzzzz\n```\n\n## Sample Output 1\n\n```text\n12\n```\n\n## Sample Input 2\n\n```text\n1\n1 5\nacbcb\ncacbc\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n## Note\n\nTrong ví dụ thứ nhất, hình chữ nhật chung lớn nhất là khối $3 \\times 4$ sau:\n\n```text\nange\nplep\napes\n```\n\n- Ở bảng $A$ tại hàng 2-4, cột 3-6;\n- Ở bảng $B$ tại hàng 2-4, cột 3-6.\n\nDiện tích lớn nhất là $3 \\times 4 = 12$.\n\n## Subtask\n\n- Subtask 1: 25% số test có $M,N \\le 10$;\n- Subtask 2: 25% số test có $M=1,N\\le100$;\n- Subtask 3: 25% số test có $10<M,N\\le50$;\n- Subtask 4: 25% số test không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_bacninh2026_bai2"
+}

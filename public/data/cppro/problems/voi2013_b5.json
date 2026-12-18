@@ -1,0 +1,13 @@
+{
+  "id": 2074,
+  "slug": "voi2013_b5",
+  "problem_code": "voi2013_b5",
+  "title": "VOI 13 Bài 5: Hành trình du lịch",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty du lịch X có dự án tổ chức các hành trình du lịch trong vùng lãnh thổ gồm $n$ điểm du lịch trọng điểm, được đánh số từ $1$ đến $n$. Hệ thống giao thông trong vùng gồm $m$ tuyến đường một chiều khác nhau, tuyến đường thứ $j$ ($j = 1, 2, \\ldots, m$) cho phép đi từ địa điểm $u_j$ đến địa điểm $v_j$ với chi phí đi lại là số nguyên dương $c(u_j, v_j)$. Vấn đề đặt ra cho công ty là xây dựng các hành trình du lịch cho mỗi điểm du lịch. Một hành trình du lịch cho địa điểm du lịch $i$ phải được xây dựng sao cho xuất phát từ địa điểm $i$ đi qua một số địa điểm khác rồi phải quay lại địa điểm xuất phát $i$ với tổng chi phí (được tính như là tổng chi phí của các tuyến đường mà hành trình đi qua) nhỏ nhất.\n\n**Yêu cầu.** Với mỗi địa điểm du lịch $i$ ($i = 1, 2, \\ldots, n$), hãy tính chi phí của hành trình du lịch cho địa điểm $i$ thoả mãn các điều kiện đã nêu.\n\n## Input\n\nVào từ file văn bản `TOURS.INP`:\n\nDòng đầu tiên chứa $T$ là số lượng bộ dữ liệu. Tiếp đến là $T$ nhóm dòng, mỗi nhóm cho thông tin về một bộ dữ liệu theo khuôn dạng sau:\n\n- Dòng thứ nhất chứa hai số nguyên dương $n$ và $m$;\n- Dòng thứ $j$ trong số $m$ dòng tiếp theo chứa ba số nguyên dương $u_j, v_j, c(u_j, v_j)$ cho biết thông tin về tuyến đường thứ $j$. Giả thiết là $u_j \\ne v_j$, $c(u_j, v_j) < 10^6$, $j = 1, 2, \\ldots, m$.\n\n## Output\n\nGhi ra file văn bản `TOURS.OUT` gồm $T$ nhóm dòng tương ứng với $T$ bộ dữ liệu vào, mỗi nhóm gồm $n$ dòng, dòng thứ $i$ ghi chi phí của hành trình du lịch cho địa điểm $i$. Qui ước: Ghi số `-1` trên dòng $i$ nếu không tìm được hành trình du lịch cho địa điểm $i$ thoả mãn yêu cầu đặt ra.\n\n## Sample Input\n\n```text\n1\n6 8\n1 2 4\n2 4 2\n4 3 3\n3 1 4\n4 1 5\n3 5 5\n5 3 1\n5 6 7\n```\n\n## Sample Output\n\n```text\n11\n11\n6\n11\n6\n-1\n```\n\n#### Note\n![hinh1_vidu.png](/martor/0b583267-488c-44a3-a04d-e9a31eb0826d.png)\n*Đồ thị ứng với ví dụ*\n\n## Subtask\n\n- Có 30% số test ứng với 30% số điểm của bài có $n \\le 20$.\n- Có 30% số test ứng với 30% số điểm của bài có $20 < n \\le 100$, $m \\le 10^4$.\n- Có 40% số test ứng với 40% số điểm của bài có $100 < n \\le 10^3$, $m \\le 10^5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2013_b5"
+}

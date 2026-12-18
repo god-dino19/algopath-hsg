@@ -1,0 +1,13 @@
+{
+  "id": 273,
+  "slug": "ts10_hochiminh2026_bai1",
+  "problem_code": "ts10_hochiminh2026_bai1",
+  "title": "TS10 TP. Hồ Chí Minh - 2026 - Bài 1: Thí nghiệm",
+  "difficulty": "easy",
+  "full_score": "950.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho 5 số nguyên dương ~a, b, c, d~ và ~k~. Hãy tìm một cặp số nguyên ~(x, y)~ thỏa mãn đồng thời các điều kiện sau:\n\n- ~a \\le x \\le b~\n- ~c \\le y \\le d~\n- ~x + y~ là một bội số của ~k~ (tức là ~x + y~ chia hết cho ~k~).\n\n## Dữ liệu vào\n\nTừ tập tin **THINGHIEM.INP** gồm một dòng duy nhất chứa 5 số nguyên ~a, b, c, d, k~ (~1 \\le a \\le b \\le 10^{12}; 1 \\le c \\le d \\le 10^{12}; 1 \\le k \\le 10^{12}~), mỗi số cách nhau bởi một khoảng trắng.\n\n## Dữ liệu ra\n\nGhi ra file **THINGHIEM.OUT** một dòng duy nhất chứa hai số nguyên ~x~ và ~y~ hợp lệ **bất kì** tìm được cách nhau một khoảng trắng. Nếu không có cặp số nào thỏa mãn, in ra ~-1~.\n\n## Đầu vào mẫu\n\n```\n1 10 1 7 3\n```\n\n## Đầu ra mẫu\n\n```\n8 7\n```\n\n## Giải thích\n\nVới ~x = 8~ (thỏa mãn ~1 \\le 8 \\le 10~) và ~y = 7~ (thỏa mãn ~1 \\le 7 \\le 7~), ta có tổng ~x + y = 8 + 7 = 15~ là một bội số của 3.\n\n## Ràng buộc\n\n- 60%: ~a, b, c, d, k \\le 5000~.\n- 20%: ~a = b~, ~a~ là bội của ~k~.\n- 20%: Không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_hochiminh2026_bai1"
+}

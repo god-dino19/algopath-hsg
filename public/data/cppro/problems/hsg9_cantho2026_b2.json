@@ -1,0 +1,13 @@
+{
+  "id": 1807,
+  "slug": "hsg9_cantho2026_b2",
+  "problem_code": "hsg9_cantho2026_b2",
+  "title": "HSG9 Cần Thơ 2026 - Bài 2: Đơn hàng",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Hôm nay là sinh nhật lần thứ ~T~ của cô chủ cửa hàng online OShop. Nhân dịp này, cửa hàng đã áp dụng chính sách khuyến mãi như sau: Nếu các đơn hàng có giá trị lớn hơn ~K~ và đồng thời giá trị đó chia hết cho ~T~ thì sẽ được miễn phí giao hàng. Trong ngày, cửa hàng nhận được ~N~ đơn hàng có giá trị lần lượt là ~a_1, a_2, \\ldots, a_N~.\n\n**Yêu cầu:** Hãy giúp cửa hàng liệt kê giá trị của các đơn hàng được miễn phí giao hàng và số lượng các đơn hàng được áp dụng chính sách đó.\n\n## Input\n\nĐọc từ tệp văn bản `DHANG.INP`,\n- Dòng đầu gồm ba số nguyên dương ~N, K, T~ ~(N \\le 1000;\\ K \\le 10^8;\\ T \\le 50)~;\n- Dòng thứ hai gồm ~N~ số nguyên ~a_i~ ~(1 \\le a_i \\le 10^8;\\ i = 1..N)~, cho biết giá trị từng đơn hàng.\n\n## Output\n\nGhi ra tệp văn bản `DHANG.OUT`,\n- Dòng đầu: Ghi giá trị các đơn hàng được miễn phí giao hàng theo thứ tự xuất hiện trong danh sách ban đầu, nếu không có đơn nào thỏa mãn điều kiện thì in ra từ “KHONG”;\n- Dòng thứ hai: Ghi một số nguyên cho biết số lượng các đơn hàng được miễn phí giao hàng.\n\n## Sample Input 1\n\n```text\n6 90 20\n50 120 80 200 90 95\n```\n\n## Sample Output 1\n\n```text\n120 200\n2\n```\n\n## Sample Input 2\n\n```text\n6 50 27\n50 30 90 80 60 70\n```\n\n## Sample Output 2\n\n```text\nKHONG\n0\n```\n\n## Note\n\n**Ví dụ 1:** Có 2 giá trị đơn hàng lớn hơn 90 và chia hết cho 20 là 120, 200.\n\n**Ví dụ 2:** Không có đơn hàng nào thỏa mãn điều kiện khuyến mãi.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_cantho2026_b2"
+}

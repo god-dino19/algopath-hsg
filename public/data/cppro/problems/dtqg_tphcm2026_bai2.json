@@ -1,0 +1,13 @@
+{
+  "id": 1170,
+  "slug": "dtqg_tphcm2026_bai2",
+  "problem_code": "dtqg_tphcm2026_bai2",
+  "title": "ĐTQG TPHCM 2026 - Bài 2: SKYBRIDGE",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Nguồn: [user:___hazelh]\n\nCó $N$ tòa nhà và $M$ cây cầu hai chiều.\n\nCác cây cầu tạo thành một đồ thị không có khuyên và không có hai cạnh trùng nhau. Đảm bảo rằng mọi tòa nhà đều có thể đi tới mọi tòa nhà khác.\n\nCó thể di chuyển giữa các tầng của một tòa nhà bằng thang máy hoặc di chuyển qua cầu.\n\n- Khi đi từ tầng $x$ tới tầng $y$ trong cùng một tòa nhà bằng thang máy, độ dài đường đi bằng $|x-y|$.\n- Khi đi qua cầu, độ dài đường đi bằng $0$.\n\nCó $M$ cây cầu. Mỗi cây cầu được mô tả bởi ba số $u, v, c$, nghĩa là tầng $c$ của tòa nhà $u$ được nối với tầng $c$ của tòa nhà $v$.\n\nCho điểm xuất phát là tầng $h_s$ của tòa nhà $s$ và điểm đích là tầng $h_t$ của tòa nhà $t$.\n\nHãy tìm độ dài đường đi ngắn nhất từ điểm xuất phát tới điểm đích.\n\n## Input\n\nDòng đầu chứa hai số nguyên $N, M$.\n\nDòng thứ hai chứa bốn số nguyên $s, t, h_s, h_t$.\n\n$M$ dòng tiếp theo, dòng thứ $i$ chứa ba số nguyên $u_i, v_i, c_i$, mô tả một cây cầu nối tầng $c_i$ của tòa nhà $u_i$ với tầng $c_i$ của tòa nhà $v_i$.\n\n## Output\n\nIn ra độ dài đường đi ngắn nhất.\n\n## Sample Input\n\n```\n4 4\n1 4 2 8\n1 2 5\n2 4 9\n1 3 3\n3 4 7\n```\n\n## Sample Output\n\n```\n6\n```\n\n## Note\n\nTòa 1 tầng 2 -> Tòa 1 tầng 3 (tốn 1) -> Tòa 3 tầng 3 -> Tòa 3 tầng 7 (tốn 4) -> Tòa 4 tầng 7 -> Tòa 4 tầng 8 (tốn 1).\n\nĐộ dài đường đi ngắn nhất là $1 + 4 + 1 = 6$.\n\n## Subtask\n\n- Subtask 1 (20%): $M \\le 100$.\n- Subtask 2 (40%): $M \\le 1000$.\n- Subtask 3 (40%): Không có giới hạn bổ sung.\n\nRàng buộc chung:\n\n- $1 \\le N \\le 2 \\cdot 10^5$.\n- $N - 1 \\le M \\le 2 \\cdot 10^5$.\n- $1 \\le c, h_s, h_t \\le 10^9$.\n- $1 \\le u, v, s, t \\le N$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2026_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1171,
+  "slug": "dtqg_tphcm2026_bai3",
+  "problem_code": "dtqg_tphcm2026_bai3",
+  "title": "ĐTQG TPHCM 2026 - Bài 3: DATACENTER",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Nguồn: [user:___hazelh]\n\nCó $N$ trạm được nối với nhau bởi $N-1$ đường đi. Đồ thị tạo thành một cây.\n\nTa chọn ra $j$ trạm, với\n\n$$\n1 \\le j \\le N.\n$$\n\nVới một tập có $j$ trạm được chọn, có thể chọn một trong $N$ trạm bất kỳ làm hub. Tổng độ trễ, là tổng số trạm đi qua, bằng tổng khoảng cách ngắn nhất từ mỗi trạm trong $j$ trạm đã chọn tới hub.\n\nNếu có nhiều hub cho cùng một tổng độ trễ nhỏ nhất thì gọi số lượng này là chỉ số linh hoạt.\n\nVới mỗi\n\n$$\nj = 1, 2, \\ldots, N\n$$\n\nhãy in ra chỉ số linh hoạt lớn nhất.\n\n## Input\n\nDòng đầu chứa số nguyên $N (N \\le 200000)$.\n\n$N-1$ dòng tiếp theo, dòng thứ $i$ chứa hai số nguyên $u_i, v_i$, biểu diễn một cạnh nối trạm $u_i$ và trạm $v_i$.\n\n## Output\n\nIn ra $N$ dòng.\n\nDòng thứ $j$ ($1 \\le j \\le N$) chứa chỉ số linh hoạt lớn nhất khi chọn ra $j$ trạm.\n\n## Sample Input\n\n```\n4\n1 2\n2 3\n3 4\n```\n\n## Sample Output\n\n```\n1\n4\n1\n2\n```\n\n## Note\n\nCác trạm được nối: $1 - 2 - 3 - 4$.\n\nVới $j = 1$: Tổng độ trễ bằng $0$. Trạm được chọn nhận hub là chính nó.\n\nVới $j = 2$: Chọn $\\{1, 4\\}$ với tổng độ trễ bằng $3$, cả $4$ trạm đều có thể là hub.\n\nKhông chọn $\\{1, 2\\}$ vì nó có chỉ số linh hoạt bằng $2$, ít hơn $4$.\n\nVới $j = 3$: Chọn $\\{2, 3, 4\\}$ nhận hub là $3$.\n\nVới $j = 4$: Chọn $\\{1, 2, 3, 4\\}$ nhận hub là $2, 3$.\n\n## Subtask\n\n- Subtask 1 (20%): $N \\le 16$.\n- Subtask 2 (30%): $N \\le 4000$.\n- Subtask 3 (50%): Không có giới hạn bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2026_bai3"
+}

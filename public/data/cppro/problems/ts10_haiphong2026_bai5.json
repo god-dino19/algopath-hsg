@@ -1,0 +1,13 @@
+{
+  "id": 135,
+  "slug": "ts10_haiphong2026_bai5",
+  "problem_code": "ts10_haiphong2026_bai5",
+  "title": "TS10 Hải Phòng 2026 - Bài 5",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Dọc theo một con đường Quốc lộ có ~n~ địa điểm dân cư. Để đơn giản ta có thể coi các địa điểm này như là các điểm trên trục toạ độ Ox với các hoành độ lần lượt là ~x_1, x_2, \\dots, x_n~.\nCông ty viễn thông ABC có kế hoạch lắp ~k~ trạm BTS tại các vị trí trên đường (mỗi vị trí có thể xem như là một điểm trên trục toạ độ) với \"bán kính phủ sóng\" đều bằng số nguyên dương ~R~. Nếu một trạm BTS được đặt tại vị trí có hoành độ ~x~ thì nó có thể phủ sóng cho tất cả các điểm dân cư có vị trí nằm trong đoạn ~[x - R, x + R]~.\n\nYêu cầu: Tìm giá trị ~R~ nhỏ nhất để có thể bố trí cách lắp đặt ~k~ trạm BTS sao cho mỗi điểm dân cư đều nằm trong vùng phủ sóng của ít nhất một trạm.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm:\n- Dòng đầu chứa hai số nguyên dương ~n, k~ (~1 \\le k \\le n \\le 10^5~).\n- Dòng thứ hai chứa ~n~ số nguyên ~x_1, x_2, \\dots, x_n~ (~|x_i| \\le 10^9; x_i \\ne x_j~). Hai số liên tiếp trên cùng một dòng cách nhau bằng khoảng trắng.\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) một số nguyên dương duy nhất là giá trị nhỏ nhất của ~R~ tìm được.\n\n### Ràng buộc\n- Có 25% số tests ứng với 25% số điểm của bài có ~k = 1~;\n- Có 25% số tests tiếp theo ứng với 25% số điểm của bài có ~k = 2~;\n- Có 25% số tests tiếp theo ứng với 25% số điểm của bài có ~n \\le 300~;\n- Có 25% số tests còn lại không có ràng buộc bổ sung.\n\n### Input:\n```\n4 2\n1 3 8 12\n```\n\n### Output:\n```\n2\n```\n\n**Giải thích**: Với bán kính phủ sóng ~R = 2~ một phương án đặt 2 trạm BTS hợp lệ là đặt tại các điểm có hoành độ 3, 10. Ngoài ra không có cách nào đặt 2 trạm BTS có bán kính phủ sóng ~R = 1~ phủ sóng toàn bộ 4 điểm dân cư.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_haiphong2026_bai5"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 493,
+  "slug": "ts10_quangninh2026_bai2",
+  "problem_code": "ts10_quangninh2026_bai2",
+  "title": "TS10 Quảng Ninh 2026 - Bài 2: Vận chuyển hàng hóa",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cần xếp ~n~ kiện hàng lên các xe đẩy. Các kiện hàng có khối lượng được ghi bằng số nguyên theo đơn vị kilogram và được chia thành ~3~ loại tùy theo khối lượng:\n\n- Hàng nặng có khối lượng từ ~100~ kilogram trở lên;\n- Hàng trung bình có khối lượng từ ~50~ đến ~99~ kilogram;\n- Hàng nhẹ có khối lượng không quá ~49~ kilogram.\n\nTrên mỗi xe đẩy có thể chở:\n\n- Một kiện hàng bất kỳ;\n- Hai kiện hàng nhẹ;\n- Một kiện hàng nhẹ và một kiện hàng trung bình.\n\nHãy xác định số xe đẩy ít nhất cần thiết để xếp tất cả các kiện hàng.\n\n## Input\n\nVào từ tệp văn bản `carg.inp`. Dòng đầu tiên chứa số nguyên ~n~ ~(1 \\le n \\le 10^5)~ là số lượng kiện hàng. Mỗi dòng trong ~n~ dòng tiếp theo chứa một số nguyên từ ~1~ đến ~150~ là khối lượng của một kiện hàng.\n\n## Output\n\nGhi ra tệp văn bản `carg.out` một số nguyên là số xe đẩy ít nhất.\n\n## Sample Input \n```text\n4\n50\n40\n80\n120\n```\n\n## Sample Output \n```text\n3\n```\n\n## Subtask\n- ~20\\%~ số điểm: Chỉ có hàng nặng hoặc chỉ có hàng trung bình hoặc chỉ có hàng nhẹ;\n- ~20\\%~ số điểm: Có hàng nặng và trung bình, không có hàng nhẹ;\n- ~20\\%~ số điểm: Có hàng nặng và nhẹ, không có hàng trung bình;\n- ~20\\%~ số điểm: Có hàng trung bình và nhẹ, không có hàng nặng;\n- ~20\\%~ số điểm: Không có thêm ràng buộc nào.\n\n## Note\n\nTrong ví dụ trên có ~1~ kiện hàng nặng, ~2~ kiện hàng trung bình và ~1~ kiện hàng nhẹ. Cần ~3~ xe đẩy: ta đặt kiện hàng nặng lên ~1~ xe đẩy, ~1~ kiện hàng trung bình lên xe thứ hai và ~1~ kiện hàng trung bình còn lại cùng ~1~ kiện hàng nhẹ lên xe thứ ba.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangninh2026_bai2"
+}

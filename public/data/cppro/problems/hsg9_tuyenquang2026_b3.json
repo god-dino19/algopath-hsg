@@ -1,0 +1,13 @@
+{
+  "id": 1804,
+  "slug": "hsg9_tuyenquang2026_b3",
+  "problem_code": "hsg9_tuyenquang2026_b3",
+  "title": "HSG9 Tuyên Quang 2026 - Bài 3: Bình chọn",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhân dịp chào mừng ngày nhà giáo Việt Nam 20/11, Trường THCS X tổ chức cuộc thi làm video với chủ đề “Thầy cô trong mắt em”. Các tác phẩm dự thi sẽ được đăng tải trên fanpage của nhà trường để bình chọn bằng các lượt thích và chia sẻ. Mỗi lượt thích được tính 1 điểm, mỗi lượt chia sẻ được tính 2 điểm.\n\nKết thúc cuộc thi, ban tổ chức xuất được danh sách gồm ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~, trong đó ~a_i~ là số điểm bình chọn của tác phẩm thứ ~i~.\n\nBan tổ chức cần xử lí ~q~ truy vấn.\n\n**Yêu cầu:** Với mỗi truy vấn, hãy cho biết có bao nhiêu tác phẩm có đúng ~k~ điểm bình chọn.\n\n## Input\n\nCó cấu trúc như sau:\n\n+ Dòng 1: Hai số nguyên dương ~n~ và ~q~;\n+ Dòng 2: ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~;\n+ ~q~ dòng tiếp theo, mỗi dòng một số nguyên ~k~.\n\n## Output\n\nIn ra ~q~ dòng, dòng thứ ~i~ là số lượng tác phẩm có đúng ~k_i~ điểm bình chọn.\n\n## Sample Input\n\n```text\n7 3\n4 2 7 2 5 2 1\n2\n8\n1\n```\n\n## Sample Output\n\n```text\n3\n0\n1\n```\n\n## Note\n\n+ Có 3 tác phẩm có điểm bình chọn là 2.\n+ Không có tác phẩm nào có điểm bình chọn là 8.\n+ Có 1 tác phẩm có điểm bình chọn là 1.\n\n## Subtask\n\n- Subtask 1 (~30\\%~ số điểm): ~1 \\le n, q < 2.10^3~.\n- Subtask 2 (~30\\%~ số điểm): ~2.10^3 \\le n \\le 10^5~; ~1 \\le q \\le 10^5~; ~a_i, k \\le 10^6~.\n- Subtask 3 (~40\\%~ số điểm): ~2.10^3 \\le n \\le 10^5~; ~1 \\le q \\le 10^5~; ~a_i, k \\le 10^9~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_tuyenquang2026_b3"
+}

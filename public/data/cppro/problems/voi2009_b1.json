@@ -1,0 +1,13 @@
+{
+  "id": 1845,
+  "slug": "voi2009_b1",
+  "problem_code": "voi2009_b1",
+  "title": "VOI 09 Bài 1: Trò chơi với băng số",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nTrò chơi với băng số là một trò chơi có thưởng như sau. Có một băng hình chữ nhật được chia thành ~n~ ô vuông, đánh số từ trái sang phải bắt đầu từ ~1~. Trên ô thứ ~i~ ghi một số nguyên dương ~a_i~ ~(i = 1, 2, \\dots, n)~.\n\nỞ một lượt chơi, người chơi được chọn một số lượng tùy ý các ô trên băng số. Giả sử theo thứ tự từ trái sang phải, các ô được chọn là ~i_1, i_2, \\dots, i_k~. Khi đó điểm số người chơi đạt được là:\n\n~a_{i_1} - a_{i_2} + a_{i_3} - \\dots + (-1)^{k-1} a_{i_k}~\n\nYêu cầu: Hãy tính số điểm lớn nhất có thể đạt được trong một lượt chơi.\n\n## Input\n- Dòng đầu tiên chứa số nguyên dương ~n~ ~(n \\le 10^6)~ là số ô của băng số;\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, \\dots, a_n~ ~(a_i \\le 10^4)~ ghi trên băng số.\n- Các số liên tiếp trên cùng một dòng cách nhau bởi ít nhất một dấu cách.\n\n## Output\n- Một số nguyên duy nhất là số điểm lớn nhất có thể đạt được trong một lượt chơi.\n\n## Ví dụ\n\n### Input\n```\n7\n4 9 2 4 1 3 7\n```\n\n### Output\n```\n17\n```\n\n## Giải thích\n![](https://oj.vnoi.info/martor/22cfa0cdb134680c4f9e53cc2f7f5e2f5c8a8e9b.png)\n\nChọn các ô thứ ~2, 3, 4, 5, 7~ (ghi các số ~9, 2, 4, 1, 7~) được số điểm ~9 - 2 + 4 - 1 + 7 = 17~, đây là số điểm lớn nhất.\n\n## Giới hạn\n- **60%** số điểm tương ứng với số test có ~1 \\le n \\le 20~;\n- **40%** số điểm tương ứng với số test còn lại không ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/0b69bb4c-7fff-4193-a3e2-1e5ea97d4bc7.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2009_b1"
+}

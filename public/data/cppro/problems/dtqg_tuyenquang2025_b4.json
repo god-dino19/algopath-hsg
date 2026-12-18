@@ -1,0 +1,13 @@
+{
+  "id": 2119,
+  "slug": "dtqg_tuyenquang2025_b4",
+  "problem_code": "dtqg_tuyenquang2025_b4",
+  "title": "ĐTQG Tuyên Quang 2025 - Bài 4: Song ca",
+  "difficulty": "medium",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "Để chuẩn bị cho tiết mục hát song ca tại lễ khai mạc Thế vận hội lần này có tất cả ~n~ ca sĩ đã ghi âm giọng hát của mình và gửi cho ban tổ chức. Qua thiết bị đo, giọng hát của ca sĩ thứ ~i~ có độ cao là một số nguyên dương ~a_{i}~.\n\nBan tổ chức muốn chọn ra 2 ca sĩ có độ cao của giọng hát bằng nhau để thể hiện tiết mục song ca nói trên.\n\n**Yêu cầu:** Hãy lập trình cho biết có bao nhiêu cách chọn khác nhau.\n\n## Input\n\nVào từ tệp `SONGCA.INP` có cấu trúc như sau:\n\n- Dòng 1: Chứa một số nguyên dương ~n~ (~2 \\le  n \\le  10^{6}~).\n- Dòng 2: Chứa ~n~ số nguyên dương ~a_{1}, a_{2}, \\ldots , a_{n}~ (~a_{i} \\le  10^{9}~; ~1 \\le  i \\le  n~).\n\n## Output\n\nGhi ra tệp `SONGCA.OUT` một số nguyên dương duy nhất là số cách chọn tìm được.\n\n## Sample Input\n\n```text\n6\n2 7 7 3 7 2\n```\n\n## Sample Output\n\n```text\n4\n```\n\n## Note\n\nCách 1: Chọn ca sĩ thứ ~1, 6~\n\nCách 2: Chọn ca sĩ thứ ~2, 3~\n\nCách 3: Chọn ca sĩ thứ ~2, 5~\n\nCách 4: Chọn ca sĩ thứ ~3, 5~\n\n## Ràng buộc\n\n- *Có 60% số test tương ứng 60% số điểm của bài có ~n \\le  10^{3}~;*\n- *Có 20% số test tương ứng 20% số điểm của bài có ~n \\le  10^{6}~; ~a_{i} \\le  10^{6}~; ~1 \\le  i \\le  n~;*\n- *Có 20% số test tương ứng 20% số điểm của bài không có thêm ràng buộc gì.*",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2025_b4"
+}

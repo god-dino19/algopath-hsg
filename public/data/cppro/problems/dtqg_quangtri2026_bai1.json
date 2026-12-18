@@ -1,0 +1,13 @@
+{
+  "id": 1157,
+  "slug": "dtqg_quangtri2026_bai1",
+  "problem_code": "dtqg_quangtri2026_bai1",
+  "title": "ĐTQG Quảng Trị 2026 - Bài 1: ASYNC",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Sau một đợt thiên tai lớn, nhiều khu vực bị chia cắt và hệ thống thông tin liên lạc bị ảnh hưởng. Trung tâm điều hành cứu trợ triển khai một hệ thống hỗ trợ thông minh nhằm nhanh chóng đánh giá hiện trạng, duy trì liên lạc và tổ chức vận chuyển vật tư đến các khu vực cần thiết.\n\nTrước tiên, trung tâm muốn đánh giá mức độ ổn định của hệ thống hỗ trợ thông qua các tín hiệu được truyền về từ các thiết bị. Điểm ổn định của hệ thống càng cao thì việc truyền tin có độ tin cậy càng lớn.\n\nHệ thống gồm $N$ thiết bị được đánh số thứ tự từ $1$ đến $N$ và bố trí tại $N$ khu vực khác nhau, mỗi khu vực bố trí $1$ thiết bị. Thiết bị thứ $i$ truyền về cho trung tâm một tín hiệu mang giá trị là một số nguyên dương $A_i$, các giá trị này được lưu thành một dãy theo thứ tự từ $A_1$ đến $A_N$.\n\nVới một đoạn các giá trị liên tiếp trong dãy từ vị trí $L$ đến vị trí $R$, nhịp đồng bộ của đoạn được tính là\n\n$G(L,R)=gcd(A_L,A_{L+1},...,A_R)$,\n\ntrong đó $gcd(A_L,A_{L+1},...,A_R)$ là ước chung lớn nhất của các giá trị $A_L,A_{L+1},...,A_R$.\n\nĐiểm ổn định của đoạn được xác định bởi\n\n$F(L,R)=G(L,R)\\times(R-L+1)$.\n\nĐiểm ổn định của hệ thống là\n\n$\\max(F[L,R])$\n\nvới $1\\le L\\le R\\le N$.\n\n**Yêu cầu:** Hãy tìm điểm ổn định của hệ thống.\n\n## Input\n\n- Dòng 1 chứa số nguyên $N$ $(1\\le N\\le 2\\times10^5)$.\n- Dòng 2 chứa $N$ số nguyên dương $A_1,A_2,...,A_N$ $(1\\le A_i\\le10^9;\\ 1\\le i\\le N)$.\n\n## Output\n\nGhi ra một dòng chứa một số nguyên dương là điểm ổn định của hệ thống tìm được.\n\n## Sample Input\n\n```\n6\n12 17 14 18 18 3\n```\n\n## Sample Output\n\n```\n36\n```\n\n## Note\n\nĐoạn $(4,5)$ có $gcd(18,18)=18$ và độ dài $2$, nên $F(4,5)=36$ là giá trị lớn nhất.\n\n## Subtask\n\n- Subtask 1: 20% số tests tương ứng 20% số điểm có $N\\le300$.\n- Subtask 2: 25% số tests tương ứng 25% số điểm có $N\\le5000$.\n- Subtask 3: 25% số tests tương ứng 25% số điểm có $A_{i+1}$ chia hết cho $A_i$ với mọi $1\\le i<N$.\n- Subtask 4: 30% số tests tương ứng 30% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/5f5642fc-fa98-40bb-af19-9b41cb1d05f1.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangtri2026_bai1"
+}

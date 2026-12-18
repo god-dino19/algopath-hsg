@@ -1,0 +1,13 @@
+{
+  "id": 127,
+  "slug": "ts10_thanhhoa2026_bai1",
+  "problem_code": "ts10_thanhhoa2026_bai1",
+  "title": "TS10 Thanh Hoá 2026 - Bài 1: Sơn ghế",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Rạp chiếu phim nhà Lam có kích thước là ~N \\times N~ ô vuông. Trên mỗi ô vuông có 1 chiếc ghế.\nDo những chiếc ghế này đã cũ nên Lam muốn sơn lại theo quy luật sau:\n- Các ghế nằm trên đường chéo chính được sơn lại màu đỏ.\n- Các ghế nằm trên các đường chéo song song với đường chéo chính (hai bên) tiếp tục được sơn lại theo chu kỳ: xanh ~ \\rightarrow ~ vàng ~ \\rightarrow ~ đỏ ~ \\rightarrow ~ xanh ~ \\rightarrow ~ ...\n\nVí dụ: Rạp chiếu phim có kích thước ~6 \\times 6~ được thể hiện như hình bên. Đường gạch chéo gọi là đường chéo chính, trên mỗi ô thì số 1 là ghế cần sơn lại màu đỏ, số 2 là ghế cần sơn lại màu xanh, số 3 là ghế cần sơn lại màu vàng. Tổng số ghế sau khi sơn lại bằng màu đỏ là 12 ghế.\n\nYêu cầu: Bạn hãy giúp Lam tính tổng số ghế sau khi sơn lại bằng màu đỏ của rạp chiếu phim.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm một số nguyên ~N~ (~3 \\le N \\le 3 \\cdot 10^9~).\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) một số nguyên là tổng số ghế của rạp chiếu phim được sơn lại bằng màu đỏ (Kết quả luôn đảm bảo trong phạm vi long long đối với ngôn ngữ lập trình C++).\n\n### Ràng buộc\n- Có 50% số điểm ứng với 50% số test có ~N \\le 12~;\n- Có 30% số điểm ứng với 30% số test có ~12 < N \\le 10^3~;\n- Có 10% số điểm ứng với 10% số test có ~10^3 < N \\le 10^7~;\n- Có 10% số điểm ứng với 10% số test không có ràng buộc gì thêm.\n\n### Input:\n```\n6\n```\n\n### Output:\n```\n12\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thanhhoa2026_bai1"
+}

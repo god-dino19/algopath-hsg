@@ -1,0 +1,13 @@
+{
+  "id": 1819,
+  "slug": "hsg9_laocai2026_b1",
+  "problem_code": "hsg9_laocai2026_b1",
+  "title": "HSG9 Lào Cai 2026 - Bài 1",
+  "difficulty": "easy",
+  "full_score": "750.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong giờ toán học Minh được An đưa cho một con số với yêu cầu hãy biến đổi số đó thành\nsố tối giản. An đưa ra quy tắc tìm số tối giản như sau: Tính tổng các chữ số của nó cho\nđến khi thu được số có một chữ số. Hãy giúp Minh lập trình giải bài toán trên.</p>\n\n<p><em>Ví dụ:</em> Cho số 12, ta có: 12 biến đổi <code class=\"language-math math-inline\">1 + 2 = 3</code>. Vậy số tối giản của số 12 là 3.</p>\n\n<p><strong>Yêu cầu:</strong> Cho số nguyên dương N. Em hãy lập trình tìm số tối giản của N.</p>\n\n<p><strong>Dữ liệu vào:</strong> Một dòng duy nhất chứa số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">N \\le 10^{9}</code>).</p>\n\n<p><strong>Kết quả:</strong> Một số duy nhất là số tối giản của N.</p>\n\n## Sample Input\n\n```text\n5432\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\n<p>5432 biến đổi thành <code class=\"language-math math-inline\">5+4+3+2 = 14</code>; 14 biến đổi thành <code class=\"language-math math-inline\">1+4 = 5</code>.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_laocai2026_b1"
+}

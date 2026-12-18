@@ -1,0 +1,13 @@
+{
+  "id": 1163,
+  "slug": "dtqg_danang2026_bai1",
+  "problem_code": "dtqg_danang2026_bai1",
+  "title": "ĐTQG Đà Nẵng 2026 - Bài 1: Chọn cứ điểm",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong chiến dịch Điện Biên Phủ, ngày 30 tháng 3 năm 1954 quân ta đồng loạt tấn công các cứ điểm phía Đông phân khu trung tâm như đồi E1, D1, C1, C2, A1,... Ta chiếm phần lớn các cứ điểm của địch, tạo điều kiện để bao vây, chia cắt và khống chế địch. Sau đợt này, Mỹ khẩn cấp viện trợ cho Pháp tăng cường lực lượng để tái chiếm. Trước tình hình khẩn cấp, ban chỉ huy chiến dịch đã lên kế hoạch phòng thủ bằng cách đưa pháo lên các cứ điểm cao...\n\nSau giờ học, Tý say sưa trong bài giảng môn Lịch sử nên nghĩ ra bài toán nhờ các bạn tìm lời giải như sau:\n\nCho $n$ cứ điểm được đánh số từ $1$ đến $n$, cứ điểm thứ $i$ có độ cao $h_i$. Tý muốn chọn $3$ cứ điểm $x,y,z$ và đặt pháo tại đỉnh $y$ sao cho $1 \\le x < y < z \\le n$ và $h_x < h_y > h_z$. Tý muốn đặt pháo tại cứ điểm $y$ cao hơn hai bên để có thể phòng thủ được hai cứ điểm $x$ và $z$ thấp hơn.\n\n**Yêu cầu:** Hãy đếm có bao nhiêu cách chọn bộ cứ điểm $(x,y,z)$ thỏa mãn điều kiện trên.\n\n## Input\n\n- Dòng đầu tiên ghi số $n$ ($3 \\le n \\le 3 \\times 10^5$) là số cứ điểm.\n- Dòng tiếp theo chứa $n$ số nguyên không âm $h_1,h_2,\\ldots,h_n$ ($0 \\le h_i \\le 10^{18}$) lần lượt là độ cao của cứ điểm thứ $i$.\n\n## Output\n\nGhi ra một số nguyên duy nhất là số lượng cách chọn bộ cứ điểm $(x,y,z)$ thỏa mãn.\n\n## Sample Input 1\n```text\n5\n10 18 18 10 18\n```\n\n## Sample Output 1\n```text\n2\n```\n\n## Sample Input 2\n```text\n6\n15 2 60 0 60 7\n```\n\n## Sample Output 2\n```text\n7\n```\n\n## Note\n\n- Với ví dụ thứ nhất, các bộ cứ điểm: $(1,2,4)$ và $(1,3,4)$.\n- Với ví dụ thứ hai, các bộ cứ điểm: $(1,3,4)$, $(1,3,6)$, $(1,5,6)$, $(2,3,4)$, $(2,3,6)$, $(2,5,6)$ và $(4,5,6)$.\n\n## Subtask\n\n- 15% số điểm với $h_i$ không giảm, tức là $h_i \\le h_{i+1}$ với mọi $1 \\le i < n$.\n- 35% số điểm với $n \\le 500$.\n- 30% số điểm với $n \\le 10^4$.\n- 20% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/548147c1-8dc7-4abd-9c5c-6e06e14cbf82.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_danang2026_bai1"
+}

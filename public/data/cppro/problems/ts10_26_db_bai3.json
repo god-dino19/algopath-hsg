@@ -1,0 +1,13 @@
+{
+  "id": 28,
+  "slug": "ts10_26_db_bai3",
+  "problem_code": "ts10_26_db_bai3",
+  "title": "TS10 Điện Biên 2026 - Bài 3: Dãy con tăng dài nhất",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Dãy con tăng dài nhất của dãy ~a_1, a_2, \\dots, a_n~ là dãy ~1 \\le p_1 < p_2 < \\dots < p_k \\le n~ (trong đó ~k~ là số nguyên lớn nhất) sao cho ~a_{p_1} < a_{p_2} < \\dots < a_{p_k}~.\n\nSau khi được học về bài toán dãy con tăng dài nhất, là một học sinh thông minh, thích khám phá nhiều điều mới lạ nên An đã thay đổi một chút nội dung của bài toán này. Trước tiên, An chọn một đoạn con liên tiếp trong dãy ~a_1, a_2, \\dots, a_n~ và một số nguyên ~d~ (~-x \\le d \\le x~). An thực hiện tăng giá trị các phần tử trong đoạn con đó lên ~d~ (~d~ có thể bằng 0). Sau phép biến đổi, độ dài của dãy con tăng dài nhất sẽ dài hơn và An muốn biết độ dài này là bao nhiêu.\n\n**Yêu cầu:** Các bạn hãy viết chương trình giúp An nhé!\n\n## Input\nCó cấu trúc:\n- Dòng đầu gồm hai số nguyên ~n~ và ~x~ (~1 \\le n \\le 200000~; ~0 \\le x \\le 10^9~) lần lượt là số phần tử của dãy và giới hạn cho giá trị ~d~.\n- Dòng thứ hai gồm ~n~ số nguyên ~a_1, a_2, \\dots, a_n~ (~1 \\le a_i \\le 10^9~, ~i = 1 \\dots n~).\nCác số trên một dòng được ghi cách nhau bởi dấu cách.\n\n## Output\nMột số nguyên duy nhất là độ dài của dãy con tăng dài nhất sau phép biến đổi.\n\n## Constraints\n- Subtask 1 (30% số điểm): ~n \\le 1000~\n- Subtask 2 (40% số điểm): ~x = 0~\n- Subtask 3 (30% số điểm): Không có ràng buộc gì thêm\n\n## Sample Input\n```text\n8 10\n7 3 5 12 2 7 3 4\n```\n\n## Sample Output\n```text\n5\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_db_bai3"
+}

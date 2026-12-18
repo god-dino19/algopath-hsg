@@ -1,0 +1,13 @@
+{
+  "id": 2037,
+  "slug": "ts10_thanhhoa2025_bai1",
+  "problem_code": "ts10_thanhhoa2025_bai1",
+  "title": "TS10 Thanh Hóa 2025 - Bài 1: Thống kê",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một nhà máy ABC sản xuất hàng hóa theo dây chuyền tự động. Mỗi sản phẩm sau khi hoàn thiện sẽ gán một\nmã hiệu duy nhất là một số nguyên dương được đánh số liên tiếp từ <code class=\"language-math math-inline\">A</code> đến <code class=\"language-math math-inline\">B</code> theo thứ tự xuất xưởng.</p>\n\n<p>Tuy nhiên, do lỗi phần mềm trong quá khứ, các sản phẩm mà mã hiệu có số lượng ước dương là số lẻ thì\ncó khả năng bị lỗi và cần loại bỏ khỏi danh sách kiểm kê.</p>\n\n<p>Để phục vụ thống kê, kỹ sư trưởng yêu cầu bạn tính xem có bao nhiêu mã hiệu hợp lệ trong đoạn từ <code class=\"language-math math-inline\">A</code>\nđến B.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ tệp văn bản <code>CAU1.INP</code> một dòng duy nhất chứa hai số nguyên dương <code class=\"language-math math-inline\">A</code>, <code class=\"language-math math-inline\">B</code>\n(<code class=\"language-math math-inline\">A \\le B \\le 10^{18}</code>).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp văn bản <code>CAU1.OUT</code> số nguyên duy nhất là số lượng các mã hiệu hợp lệ.</p>\n\n## Sample Input\n\n```text\n1 3\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n<p>Số 1 là số có số lượng ước lẻ, 2 mã hiệu hợp lệ là số 2 và số 3</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 60% số test ứng với 60% số điểm có <code class=\"language-math math-inline\">A \\le B \\le 10^{3}</code>;</li>\n<li>Có 20% số test ứng với 20% số điểm có <code class=\"language-math math-inline\">A \\le B \\le 10^{6}</code>;</li>\n<li>Có 20% số test ứng với 20% số điểm có <code class=\"language-math math-inline\">A \\le B \\le 10^{18}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thanhhoa2025_bai1"
+}

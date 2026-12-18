@@ -1,0 +1,13 @@
+{
+  "id": 1036,
+  "slug": "dtqg_dhvinh2026_bai7",
+  "problem_code": "dtqg_dhvinh2026_bai7",
+  "title": "ĐTQG Đại học Vinh 2026 - Bài 7: HIỆU CHỈNH",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Một dây chuyền có $n$ thiết bị được xếp thành một hàng, đánh số từ $1$ đến $n$ theo thứ tự từ trái sang phải. Thiết bị thứ $i$ có hai thông số: kiểu thiết bị $c_i$ và mức sai lệch $a_i$.\n\nCần hiệu chỉnh và đưa toàn bộ thiết bị ra khỏi dây chuyền. Mỗi thao tác được thực hiện theo một trong hai cách:\n\n- Chọn một thiết bị đang còn trên dây chuyền, hiệu chỉnh riêng thiết bị đó với chi phí $a_i$, rồi đưa nó ra khỏi dây chuyền;\n- Chọn hai thiết bị đang đứng kề nhau và có cùng kiểu. Có thể hiệu chỉnh đồng thời hai thiết bị với chi phí $|a_i-a_j|$, rồi đưa cả hai ra khỏi dây chuyền.\n\nSau mỗi thao tác, các thiết bị còn lại được dồn lại thành một hàng và giữ nguyên thứ tự tương đối ban đầu.\n\nHãy xác định tổng chi phí nhỏ nhất để đưa toàn bộ thiết bị ra khỏi dây chuyền.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $n$.\n- Dòng thứ hai chứa $n$ số nguyên $c_1,c_2,\\ldots,c_n$.\n- Dòng thứ ba chứa $n$ số nguyên $a_1,a_2,\\ldots,a_n$.\n\n## Output\n\nIn ra một số nguyên là tổng chi phí nhỏ nhất.\n\nRàng buộc: $1\\le n\\le450$, $1\\le c_i\\le n$, $1\\le a_i\\le10^9$.\n\n## Sample Input 1\n\n```text\n3\n1 1 2\n5 2 4\n```\n\n## Sample Output 1\n\n```text\n7\n```\n\n## Sample Input 2\n\n```text\n4\n1 2 1 2\n100 1 100 1\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Note\n\nVới ví dụ thứ nhất, hiệu chỉnh đồng thời hai thiết bị đầu tiên. Hai thiết bị này đứng kề nhau, cùng có kiểu $1$, nên chi phí là $|5-2|=3$. Sau đó hiệu chỉnh riêng thiết bị còn lại với chi phí $4$. Tổng chi phí là $3+4=7$. Không có cách thực hiện nào có tổng chi phí nhỏ hơn.\n\nVới ví dụ thứ hai, ban đầu, thiết bị thứ $2$ được hiệu chỉnh riêng với chi phí $1$ rồi đưa ra khỏi dây chuyền. Khi đó, hai thiết bị ban đầu ở vị trí $1$ và $3$ trở nên kề nhau. Chúng cùng có kiểu $1$, nên có thể được hiệu chỉnh đồng thời với chi phí $|100-100|=0$. Cuối cùng, hiệu chỉnh riêng thiết bị còn lại với chi phí $1$. Tổng chi phí nhỏ nhất là $1+0+1=2$.\n\n## Subtask\n\n- Subtask 1 (10%): $c_1=c_2=\\cdots=c_n$ và $a_1=a_2=\\cdots=a_n$.\n- Subtask 2 (20%): $n\\le16$.\n- Subtask 3 (30%): Mỗi kiểu thiết bị xuất hiện không quá hai lần.\n- Subtask 4 (40%): Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dhvinh2026_bai7"
+}

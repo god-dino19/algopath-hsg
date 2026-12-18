@@ -1,0 +1,13 @@
+{
+  "id": 2151,
+  "slug": "dtqg_camau2025_b6",
+  "problem_code": "dtqg_camau2025_b6",
+  "title": "ĐTQG Cà Mau 2025 - Bài 6: Bảng điện tử",
+  "difficulty": "hard",
+  "full_score": "2750.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\n\nBảng điện tử của Alice là một hàng gồm ~n~ vị trí, đánh số từ ~1~ đến ~n~ từ trái sang phải. Ban đầu tất cả là dấu cách. Mỗi giây, kí tự ở vị trí ~i~ chuyển sang vị trí ~i-1~ (~2\\le i\\le n~), và kí tự tiếp theo của xâu dữ liệu được đưa vào vị trí ~n~.\n\nAlice chọn số nguyên ~k~ (~1\\le k\\le 10~). Xâu dữ liệu ~S~ được tạo bằng cách nối lần lượt các số tự nhiên chia hết cho ~k~ trong đoạn ~[1,10^{15}]~. Chẳng hạn, với ~k=2~, đoạn đầu đến số ~20~ là `2468101214161820`. Nếu ~n=5~, bảng ở giây thứ ~16~ trông như sau:\n\n![Năm ô trên bảng điện tử ở giây 16: 6, 1, 8, 2, 0](/martor/2c21c100-14d0-4356-9422-a95337e1358e.png)\n\nCho xâu ~T~ độ dài ~n~ chỉ gồm các chữ số. Tìm thời điểm đầu tiên bảng hiển thị ~T~, biết lúc bắt đầu là giây ~0~.\n\n## Input\n\nĐọc từ `TABLE.INP`:\n\n- Dòng đầu chứa hai số nguyên ~n,k~.\n- Dòng thứ hai chứa xâu ~T~ độ dài ~n~.\n\n## Output\n\nGhi ra `TABLE.OUT` thời điểm xuất hiện đầu tiên, hoặc ~-1~ nếu bảng không bao giờ hiển thị ~T~.\n\n## Sample Input\n\n```text\n5 2\n61820\n```\n\n## Sample Output\n\n```text\n16\n```\n\n## Subtask\n\n- ~20\\%~ số test: thời điểm xuất hiện đầu tiên của ~T~ nhỏ hơn ~10^6~.\n- ~40\\%~ số test: ~6<n\\le 30~.\n- ~40\\%~ số test: ~30<n\\le 150~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_camau2025_b6"
+}

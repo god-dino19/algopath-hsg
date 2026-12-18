@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5468,
+    "problem_code": "ts10_laocai2025_bai1",
+    "title": "TS10 Lào Cai 2025 - Bài 1: Chia hết cho 3 hoặc 5",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2025_bai1",
+    "problem_url": "/problems/ts10_laocai2025_bai1"
+  },
+  {
+    "id": 5469,
+    "problem_code": "ts10_laocai2025_bai2",
+    "title": "TS10 Lào Cai 2025 - Bài 2: Ký tự giống nhau",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2025_bai2",
+    "problem_url": "/problems/ts10_laocai2025_bai2"
+  },
+  {
+    "id": 5470,
+    "problem_code": "ts10_laocai2025_bai3",
+    "title": "TS10 Lào Cai 2025 - Bài 3: Tổng nhỏ nhất",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2025_bai3",
+    "problem_url": "/problems/ts10_laocai2025_bai3"
+  },
+  {
+    "id": 5471,
+    "problem_code": "ts10_laocai2025_bai4",
+    "title": "TS10 Lào Cai 2025 - Bài 4: Mua hàng tiết kiệm",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2025_bai4",
+    "problem_url": "/problems/ts10_laocai2025_bai4"
+  },
+  {
+    "id": 5472,
+    "problem_code": "ts10_laocai2025_bai5",
+    "title": "TS10 Lào Cai 2025 - Bài 5: Luyện tập",
+    "points": 20.0,
+    "public_slug": "ts10_laocai2025_bai5",
+    "problem_url": "/problems/ts10_laocai2025_bai5"
+  }
+]

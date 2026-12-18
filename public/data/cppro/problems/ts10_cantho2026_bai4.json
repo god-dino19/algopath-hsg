@@ -1,0 +1,13 @@
+{
+  "id": 499,
+  "slug": "ts10_cantho2026_bai4",
+  "problem_code": "ts10_cantho2026_bai4",
+  "title": "TS10 Cần Thơ 2026 - Bài 4: Trạm dừng chân",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên một tuyến đường đất có ~m~ xe khách đang lưu thông và ~n~ trạm dừng chân được xây dựng dọc theo tuyến đường. Tuyến đường này được biểu diễn trên một trục số, mỗi đơn vị trên trục số tương ứng với ~1~ km.\n\nHiện tại:\n\n- Xe thứ ~i~ ~(1 \\le i \\le m)~ đang ở vị trí ~a_i~.\n- Trạm dừng chân thứ ~j~ ~(1 \\le j \\le n)~ đặt ở vị trí ~b_j~.\n\nKhi cần nghỉ ngơi hoặc tiếp nhiên liệu, mỗi xe luôn tìm trạm dừng chân gần nhất để tối ưu quá trình di chuyển.\n\nHãy xác định quãng đường mà mỗi xe cần di chuyển để đến trạm dừng chân gần nhất.\n\n## Input\n\nVào từ tệp văn bản `TRAM.INP`, có cấu trúc như sau:\n\n- Dòng đầu chứa hai số nguyên dương ~m~ và ~n~.\n- Dòng thứ hai chứa ~m~ số nguyên dương ~a_1, a_2, \\ldots, a_m~, mỗi số có giá trị không vượt quá ~10^6~.\n- Dòng thứ ba chứa ~n~ số nguyên dương ~b_1, b_2, \\ldots, b_n~, mỗi số có giá trị không vượt quá ~10^6~.\n\n## Output\n\nGhi ra tệp văn bản `TRAM.OUT` một dòng gồm ~m~ số nguyên, số thứ ~i~ cho biết quãng đường xe thứ ~i~ di chuyển đến trạm dừng chân gần nhất tìm được.\n\n## Sample Input\n```text\n5 4\n12 25 40 50 70\n10 30 50 80\n```\n\n## Sample Output\n```text\n2 5 10 0 10\n```\n\n## Subtask\n- ~70\\%~ số điểm tương ứng với các test có ~m, n \\le 10^3~.\n- ~30\\%~ số điểm tương ứng với các test có ~m, n \\le 10^5~.\n\n## Note\n\n- Xe ở vị trí ~12~ di chuyển đến trạm ở vị trí ~10~, quãng đường di chuyển là ~2~ km.\n- Xe ở vị trí ~25~ di chuyển đến trạm ở vị trí ~30~, quãng đường di chuyển là ~5~ km.\n- Xe ở vị trí ~40~ di chuyển đến trạm ở vị trí ~50~, quãng đường di chuyển là ~10~ km.\n- Xe ở vị trí ~50~ di chuyển đến trạm ở vị trí ~50~, quãng đường di chuyển là ~0~ km.\n- Xe ở vị trí ~70~ di chuyển đến trạm ở vị trí ~80~, quãng đường di chuyển là ~10~ km.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_cantho2026_bai4"
+}

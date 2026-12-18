@@ -1,0 +1,13 @@
+{
+  "id": 108,
+  "slug": "ts10_khanhhoa2026_bai4",
+  "problem_code": "ts10_khanhhoa2026_bai4",
+  "title": "TS10 Khánh Hoà 2026 - Bài 4: Gom thẻ rinh quà",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "Trước thềm World Cup 2026, để tăng doanh số bán hàng, một hãng bánh quy triển khai chương trình khuyến mãi \"Gom thẻ rinh quà\" với thể lệ như sau: Trong mỗi hộp bánh có một thẻ chứa mã dự thưởng; hai thẻ có mã dự thưởng giống nhau sẽ đổi được một phần quà lưu niệm và mỗi thẻ dự thưởng chỉ được sử dụng một lần.\n\nMã dự thưởng là một chuỗi có độ dài không quá 15 ký tự, gồm: các ký tự chữ cái in hoa trong bảng chữ cái tiếng Anh (A-Z) hoặc các ký tự chữ số (0-9) hoặc cả ký tự chữ cái và chữ số. Ngay khi biết được chương trình khuyến mãi, Bo đã mua ~n~ hộp bánh, các hộp bánh được đánh số từ 1 đến ~n~. Hộp bánh thứ ~i~ ~(1 \\le i \\le n)~ có mã dự thưởng ~s_{i}~.\n\nYêu cầu: Cho ~n~ và dãy ~s_{1}, s_{2}, \\dots, s_{n}~. Hãy đếm số quà nhiều nhất mà Bo có thể đổi được từ chương trình khuyến mãi trên.\n\n## Input\n\nTừ tệp văn bản CAU4.INP:\n- Dòng 1 ghi số nguyên ~n~ ~(1 \\le n \\le 10^{5})~.\n- ~n~ dòng tiếp theo, dòng thứ ~i~ ~(1 \\le i \\le n)~ ghi mã dự thưởng ~s_{i}~.\n\n## Output\n\nGhi vào tệp văn bản CAU4.OUT một số nguyên là số quà nhiều nhất mà Bo có thể đổi được.\n\n## Sample Input 1\n\n```\n5\nWORLD2026\nD2026\nWORLD2026\nWORLD2026\nD2026\n```\n\n## Sample Output 1\n\n```\n2\n```\n\n## Sample Input 2\n\n```\n5\n29\n05\n2026\n29\nTS10\n```\n\n## Sample Output 2\n\n```\n1\n```\n\n## Note\n\n**Ràng buộc:**\n- Subtask 1 (10% số điểm): tất cả các mã dự thưởng giống nhau.\n- Subtask 2 (10% số điểm): ~n \\le 10^{3}~.\n- Subtask 3 (10% số điểm): mã dự thưởng có độ dài không quá 6 kí tự, gồm các kí tự chữ số (0-9) và không bắt đầu bằng kí tự 0.\n- Subtask 4 (70% số điểm): không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khanhhoa2026_bai4"
+}

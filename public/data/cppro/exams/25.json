@@ -1,0 +1,34 @@
+[
+  {
+    "id": 265,
+    "problem_code": "ts10_phutho2026_bai1",
+    "title": "TS10 Phú Thọ 2026 - Bài 1:  Tuyến xe buýt",
+    "points": 25.0,
+    "public_slug": "ts10_phutho2026_bai1",
+    "problem_url": "/problems/ts10_phutho2026_bai1"
+  },
+  {
+    "id": 266,
+    "problem_code": "ts10_phutho2026_bai2",
+    "title": "TS10 Phú Thọ 2026 - Bài 2: Số đẹp",
+    "points": 25.0,
+    "public_slug": "ts10_phutho2026_bai2",
+    "problem_url": "/problems/ts10_phutho2026_bai2"
+  },
+  {
+    "id": 267,
+    "problem_code": "ts10_phutho2026_bai3",
+    "title": "TS10 Phú Thọ 2026 - Bài 3: Phân tách mảng",
+    "points": 25.0,
+    "public_slug": "ts10_phutho2026_bai3",
+    "problem_url": "/problems/ts10_phutho2026_bai3"
+  },
+  {
+    "id": 268,
+    "problem_code": "ts10_phutho2026_bai4",
+    "title": "TS10 Phú Thọ 2026 - Bài 4: Ghép số",
+    "points": 25.0,
+    "public_slug": "ts10_phutho2026_bai4",
+    "problem_url": "/problems/ts10_phutho2026_bai4"
+  }
+]

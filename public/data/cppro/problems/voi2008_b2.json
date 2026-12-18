@@ -1,0 +1,13 @@
+{
+  "id": 1840,
+  "slug": "voi2008_b2",
+  "problem_code": "voi2008_b2",
+  "title": "VOI 08 Bài 2: Lò cò",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nNhảy lò cò là một trò chơi dân gian của Việt Nam. Người dân trên hành tinh X cũng rất thích trò chơi này và đã cải biên nó như sau.\n\nTrên mặt phẳng vẽ ~n~ vòng tròn, đánh số từ ~1~ đến ~n~. Trong vòng tròn thứ ~i~ ghi một số nguyên dương ~a_i~; các số ở hai vòng tròn khác nhau không nhất thiết phải khác nhau. Sau đó người ta vẽ các mũi tên, mỗi mũi tên đi từ một vòng tròn tới một vòng tròn khác, theo quy tắc: nếu có ba số ~a_i~, ~a_j~, ~a_k~ thỏa mãn ~a_k = a_i + a_j~ thì vẽ một mũi tên từ vòng tròn ~i~ đến vòng tròn ~k~ và một mũi tên từ vòng tròn ~j~ đến vòng tròn ~k~.\n\nNgười chơi chỉ được đi từ vòng tròn này sang vòng tròn khác theo đúng chiều của các mũi tên đã vẽ. Người thắng cuộc là người tìm được cách di chuyển đi qua nhiều vòng tròn nhất.\n\nVí dụ, với ~5~ vòng tròn ghi các số ~1, 2, 8, 3, 5~, trò chơi được minh họa như hình dưới đây:\n\n![](https://oj.vnoi.info/martor/37990d8d6e843020118e3048994c24fb0f552a13.png)\n\nKhi đó có thể di chuyển qua nhiều nhất ~4~ vòng tròn (đường đi được tô đậm trên hình).\n\nYêu cầu: Hãy xác định số vòng tròn nhiều nhất mà người chơi có thể di chuyển qua.\n\n## Input\n- Dòng đầu tiên chứa số nguyên ~n~ ~(3 \\le n \\le 1000)~;\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, \\dots, a_n~ ~(a_i \\le 10^9)~.\n- Các số trên một dòng cách nhau 1 khoảng trắng.\n\n## Output\n- Một số nguyên duy nhất là số lượng vòng tròn trên đường di chuyển tìm được.\n\n## Ví dụ\n\n### Input\n```\n5\n1 2 8 3 5\n```\n\n### Output\n```\n4\n```\n\n## Giải thích\nVì ~1 + 2 = 3~, ~2 + 3 = 5~, ~3 + 5 = 8~ nên có thể đi theo đường ~1 \\to 3 \\to 5 \\to 8~, qua ~4~ vòng tròn.\n\n## Giới hạn\n- **60%** số điểm tương ứng với số test có ~3 \\le n \\le 100~;\n- **40%** số điểm tương ứng với số test còn lại không ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2008_b2"
+}

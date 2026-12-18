@@ -1,0 +1,13 @@
+{
+  "id": 2141,
+  "slug": "dtqg_tphcm2025_b2",
+  "problem_code": "dtqg_tphcm2025_b2",
+  "title": "ĐTQG TP.HCM 2025 - Ngày 1 - Bài 2: Thao tác dãy số",
+  "difficulty": "hard",
+  "full_score": "1950.00",
+  "statement_format": "markdown",
+  "statement_md": "Bạn Minh được cho trước một dãy số nguyên dương gồm ~N~ phần tử ~a_1, a_2, \\ldots, a_N~. Bạn cần thực hiện ~Q~ truy vấn, trong đó mỗi truy vấn ứng với một đoạn con ~[L, R]~ của dãy trên với ~1 \\leq L \\leq R \\leq N~ và cần tính tổng của tất cả các giá trị ~a_i \\% a_j~ (~a_i~ chia lấy phần dư cho ~a_j~) với mọi cặp chỉ số ~(i, j)~ thỏa mãn ~L \\leq i, j \\leq R~.\n\n**Yêu cầu**: Hãy viết chương trình giúp Minh trả lời các truy vấn đó.\n\n## Input\n\nDữ liệu vào từ file THAOTAC.INP:\n\n- Dòng đầu tiên chứa hai số nguyên ~N, Q~ cho biết số phần tử trong dãy và số lượng truy vấn.\n- Dòng thứ hai chứa ~N~ số nguyên dương ~a_1, a_2, \\ldots, a_N~.\n- Trong ~Q~ dòng tiếp theo, mỗi dòng là một cặp số nguyên ~L, R~ (~1 \\leq L \\leq R \\leq N~).\n\n## Output\n\nGhi ra file THAOTAC.OUT gồm ~Q~ số trên các dòng khác nhau, mỗi dòng là câu trả lời các truy vấn đã cho theo thứ tự.\n\n## Ràng buộc\n\n- **Subtask 1 (~10\\%~):** ~N, Q \\leq 100~ và ~a_i \\leq 10^5~ ~(i = 1, 2, \\ldots, N)~.\n- **Subtask 2 (~25\\%~):** ~N \\leq 5 \\times 10^4~, ~Q \\leq 10^5~ và ~a_i \\leq 10~ ~(i = 1, 2, \\ldots, N)~.\n- **Subtask 3 (~25\\%~):** ~N \\leq 10^3~, ~Q \\leq 10^5~ và ~a_i \\leq 10^5~ ~(i = 1, 2, \\ldots, N)~.\n- **Subtask 4 (~40\\%~):** ~N, Q \\leq 10^4~ và ~a_i \\leq 10^3~ ~(i = 1, 2, \\ldots, N)~.\n\n## Sample Input\n\n```text\n3 2\n1 2 4\n1 3\n2 2\n```\n\n## Sample Output\n\n```text\n4\n0\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2025_b2"
+}

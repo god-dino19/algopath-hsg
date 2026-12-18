@@ -1,0 +1,13 @@
+{
+  "id": 1855,
+  "slug": "hsg12_khanhhoa2026_b1",
+  "problem_code": "hsg12_khanhhoa2026_b1",
+  "title": "HSG12 Khánh Hòa 2026 - Bài 1: Tổng phân số",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai phân số ~\\frac{x_1}{y_1}~ và ~\\frac{x_2}{y_2}~;\n\n**Yêu cầu:** Hãy tính tổng hai phân số đã cho?\n\n## Dữ liệu vào\n\n- Một dòng ghi lần lượt 4 số nguyên dương ~x_1,y_1,x_2,y_2~; ~(x_1,y_1,x_2,y_2\\le 10^9)~.\n\n## Kết quả\n\n- Một dòng ghi lần lượt 2 số ~n,m~ cho biết ~n~ là tử số, ~m~ là mẫu số của kết quả ~\\frac{x_1}{y_1}+\\frac{x_2}{y_2}~ sau khi tối giản.\n\n## Sample Input\n\n```text\n7 10 1 6\n```\n\n## Sample Output\n\n```text\n13 15\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_khanhhoa2026_b1"
+}

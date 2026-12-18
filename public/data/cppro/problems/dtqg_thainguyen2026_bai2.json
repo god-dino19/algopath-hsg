@@ -1,0 +1,13 @@
+{
+  "id": 1051,
+  "slug": "dtqg_thainguyen2026_bai2",
+  "problem_code": "dtqg_thainguyen2026_bai2",
+  "title": "ĐTQG Thái Nguyên 2026 - Bài 2: Hành trình an toàn",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "An đang tham quan Khu du lịch Hồ Núi Cốc. Khu vực được mô hình hóa bởi một đồ thị có hướng không chu trình gồm $N$ địa điểm và $M$ lối đi một chiều. Các địa điểm được đánh số từ $1$ đến $N$; lối đi thứ $i$ nối từ $u_i$ đến $v_i$ và có mức nguy hiểm $d_i$.\n\nAn bắt đầu tại địa điểm $1$ và muốn đi qua đúng $K$ lối đi. Mức nguy hiểm của một hành trình là giá trị lớn nhất trong các mức nguy hiểm của những lối đi thuộc hành trình đó.\n\nHãy tìm mức nguy hiểm nhỏ nhất có thể của một hành trình hợp lệ. Nếu không tồn tại hành trình đi qua đúng $K$ lối đi, hãy in ra $-1$.\n\n## Input\n\nDữ liệu vào từ file văn bản `SAFEJOUR.INP`:\n\n- Dòng đầu chứa ba số nguyên $N,M,K$ ($1\\le N,K\\le200000$, $1\\le M\\le500000$).\n- $M$ dòng tiếp theo, mỗi dòng chứa ba số nguyên $u_i,v_i,d_i$ ($1\\le u_i,v_i\\le N$, $1\\le d_i\\le10^9$), mô tả một lối đi một chiều. Dữ liệu bảo đảm đồ thị không có chu trình.\n\n## Output\n\nGhi ra file văn bản `SAFEJOUR.OUT`:\n\n- In ra mức nguy hiểm nhỏ nhất của một hành trình bắt đầu tại địa điểm $1$ và đi qua đúng $K$ lối đi, hoặc $-1$ nếu không có hành trình như vậy.\n\n## Sample Input 1\n\n```text\n8 12 3\n1 2 7\n1 3 4\n1 4 9\n2 5 6\n2 6 3\n3 5 5\n3 6 8\n4 6 2\n5 7 5\n6 7 4\n6 8 6\n7 8 3\n```\n\n## Sample Output 1\n\n```text\n5\n```\n\n## Sample Input 2\n\n```text\n6 6 4\n1 2 3\n1 3 6\n2 4 2\n3 4 1\n4 5 4\n2 6 5\n```\n\n## Sample Output 2\n\n```text\n-1\n```\n\n## Subtask\n\n- Subtask 1 (20% điểm): $N,K\\le20$, $M\\le70$.\n- Subtask 2 (30% điểm): $N,K\\le6000$, $M\\le15000$.\n- Subtask 3 (20% điểm): $d_i=1$ với mọi $1\\le i\\le M$.\n- Subtask 4 (30% điểm): Không có ràng buộc bổ sung.\n\n## Note\n\nTrong ví dụ thứ nhất, hành trình $1\\rightarrow3\\rightarrow5\\rightarrow7$ đi qua đúng ba lối đi và có mức nguy hiểm $\\max(4,5,5)=5$. Không có hành trình hợp lệ nào chỉ sử dụng các lối đi có mức nguy hiểm nhỏ hơn $5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thainguyen2026_bai2"
+}

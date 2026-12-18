@@ -1,0 +1,13 @@
+{
+  "id": 1063,
+  "slug": "dtqg_thanhhoa2026_bai2",
+  "problem_code": "dtqg_thanhhoa2026_bai2",
+  "title": "ĐTQG Thanh Hoá 2026 - Bài 2: CẠNH BẮT BUỘC",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một quốc gia có $n$ thành phố và $m$ tuyến đường hai chiều, tuyến đường thứ $i$ nối hai thành phố $u_i$, $v_i$ và có chi phí bảo trì $w_i$. Chính phủ muốn chọn một tập $n-1$ tuyến đường để mọi thành phố vẫn liên thông với nhau và tổng chi phí là nhỏ nhất, tức là một cây khung nhỏ nhất.\n\nTuy nhiên, vì lý do chiến lược, ở mỗi phương án phân tích người ta quan tâm đến từng tuyến đường riêng lẻ. Độ ưu tiên của tuyến đường thứ $i$ được định nghĩa là tổng chi phí nhỏ nhất của một cây khung bao trùm toàn bộ $n$ thành phố và bắt buộc phải chứa tuyến đường thứ $i$.\n\n**Yêu cầu:** Với mỗi tuyến đường, hãy tính độ ưu tiên của nó.\n\n## Input\n\nVào từ tệp văn bản `SPANEDGE.INP` gồm:\n\n- Dòng đầu chứa hai số nguyên $n,m$ $(2 \\le n \\le 2 \\times 10^5,\\ n-1 \\le m \\le 3 \\times 10^5)$.\n- $m$ dòng tiếp theo, dòng thứ $i$ chứa ba số nguyên $u_i,v_i,w_i$:\n  $(1 \\le u_i,v_i \\le n,\\ u_i \\ne v_i,\\ 1 \\le w_i \\le 10^9)$.\n- Dữ liệu đảm bảo đồ thị liên thông và không có hai cạnh nào trùng nhau hoàn toàn.\n\n## Output\n\nGhi ra tệp văn bản `SPANEDGE.OUT` gồm:\n\n- $m$ dòng, dòng thứ $i$ là độ ưu tiên của cạnh thứ $i$.\n\n## Sample Input\n\n```text\n4 5\n1 2 3\n1 3 1\n1 4 4\n2 3 5\n3 4 2\n```\n\n## Sample Output\n\n```text\n6\n6\n8\n8\n6\n```\n\n## Subtask\n\n- Subtask 1 (20%): $n \\le 200,\\ m \\le 500$.\n- Subtask 2 (20%): $m=n-1$.\n- Subtask 3 (20%): Mọi cạnh có cùng trọng số.\n- Subtask 4 (15%): Đồ thị là đồ thị đầy đủ trên không quá 2000 đỉnh.\n- Subtask 5 (25%): Không có ràng buộc gì thêm.\n\n## Note\n\n- Một cây khung nhỏ nhất của đồ thị có chi phí $6$, gồm các cạnh $(1,3)$, $(3,4)$, $(1,2)$. Vì vậy ba cạnh trên đều có độ ưu tiên bằng $6$.\n- Cạnh $(1,4)$ phải thay thế cạnh nặng nhất trên đường $1 \\rightarrow 3 \\rightarrow 4$ trong cây khung nhỏ nhất, nên độ ưu tiên là $8$. Cạnh $(2,3)$ cũng có độ ưu tiên là $8$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thanhhoa2026_bai2"
+}

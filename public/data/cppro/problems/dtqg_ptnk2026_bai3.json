@@ -1,0 +1,13 @@
+{
+  "id": 892,
+  "slug": "dtqg_ptnk2026_bai3",
+  "problem_code": "dtqg_ptnk2026_bai3",
+  "title": "ĐTQG PTNK 2026 - Bài 3: Woodlen",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho $n$ khúc gỗ có độ dài lần lượt là $a_1,a_2,\\ldots,a_n$. Tại mỗi thao tác ta được phép chọn một khúc gỗ và tách nó ra thành 02 khúc gỗ nhỏ hơn khác rỗng có độ dài bất kì. Vậy sau $k$ thao tác, ta sẽ có $n+k$ khúc gỗ.\n\nVới mỗi câu hỏi có $k=1,2,\\ldots,m$, hãy tìm cách thực hiện $k$ thao tác sao cho sau cùng, chênh lệch độ dài giữa khúc gỗ dài nhất và khúc gỗ ngắn nhất là nhỏ nhất. Lưu ý, mỗi câu hỏi $k$ độc lập với nhau.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $n,m$ $(1 \\le n \\le 10^5, 1 \\le m \\le 2 \\times 10^5)$.\n- Dòng tiếp theo chứa $n$ số nguyên $a_1,a_2,\\ldots,a_n$ $(1 \\le a_i \\le 10^9)$ là độ dài ban đầu của từng khúc gỗ.\n\n## Output\n\n- In ra $m$ số nguyên trên một dòng, cách nhau một khoảng trắng là kết quả của mỗi câu hỏi.\n\n## Sample Input\n\n```text\n3 3\n12 5 4\n```\n\n## Sample Output\n\n```text\n2 1 2\n```\n\n## Subtask\n\n- Subtask 1 (15% số điểm): $n \\le 5, m \\le 10, a_i \\le 10$.\n- Subtask 2 (15% số điểm): $n \\le 1000, m \\le 2000, a_i \\le 3$.\n- Subtask 3 (15% số điểm): $n \\le 1000, m \\le 2, a_i \\le 1000$.\n- Subtask 4 (20% số điểm): $n \\le 100, m \\le 200, a_i \\le 2000$.\n- Subtask 5 (20% số điểm): $n \\le 1000, m \\le 2000$.\n- Subtask 6 (15% số điểm): Không có ràng buộc gì thêm.\n\nNguồn: hungg261",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ptnk2026_bai3"
+}

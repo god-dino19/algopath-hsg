@@ -1,0 +1,13 @@
+{
+  "id": 270,
+  "slug": "ts10_danang2026_bai2",
+  "problem_code": "ts10_danang2026_bai2",
+  "title": "TS10 Đà Nẵng - 2026 - Bài 2: Hệ thống gợi ý",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Một nhóm kĩ sư phần mềm Z đang thử nghiệm ứng dụng gợi ý nhắn tin trên điện thoại với một bộ danh mục gồm ~n~ từ vựng, mỗi từ là một xâu chỉ gồm các kí tự latin in thường (từ ~a~ đến ~z~). Khi người dùng nhập vào một từ ~W~ (cũng chỉ gồm các kí tự latin in thường), ứng dụng gợi ý sẽ liệt kê tất cả các từ vựng trong danh mục nhận ~W~ làm tiền tố để người dùng có thể nhanh chóng lựa chọn.\n\nMột xâu ~A~ được gọi là tiền tố của xâu ~B~ nếu phần đầu của xâu ~B~ khớp với toàn bộ xâu ~A~, ví dụ: Xâu \"danang\" có các tiền tố là \"d\", \"da\", \"dan\", \"dana\", \"danan\" và \"danang\".\n\nYêu cầu: Cho danh mục ~n~ từ vựng và ~m~ câu hỏi, câu hỏi thứ ~i~ có dạng ~k_i~ và từ ~W_i~. Hãy tìm từ vựng thứ ~k~ theo thứ tự từ điển mà ứng dụng sẽ gợi ý khi người dùng nhập vào từ ~W~ và in ra chỉ số của từ vựng đó trong danh mục (chỉ số danh mục được đánh từ 1 đến ~n~).\n\nDữ liệu: Đọc từ tệp văn bản MESS.INP gồm:\n- Dòng thứ nhất chứa hai số nguyên dương ~n~ và ~m~;\n- Mỗi dòng trong ~n~ dòng tiếp theo chứa một từ vựng trong danh mục;\n- Dòng thứ ~i~ trong ~m~ dòng tiếp theo chứa số nguyên dương ~k_i~ và từ ~W_i~ thể hiện một câu hỏi (~|W_i| \\le 1000~).\n\nKết quả: Ghi ra tệp văn bản MESS.OUT gồm ~n~ dòng, dòng thứ ~i~ chứa một số nguyên là câu trả lời cho câu hỏi thứ ~i~, hoặc số nguyên -1 nếu không tồn tại một xâu như vậy. (Lưu ý: đề in ra file kết quả là gồm ~m~ dòng theo số lượng truy vấn).\n\nVí dụ:\n\n**MESS.INP**\n```\n10 3\ndab\nba\nab\ndaa\naa\naaa\naab\nabc\nac\ndadba\n4 a\n2 da\n4 da\n```\n\n**MESS.OUT**\n```\n3\n1\n-1\n```\n\n**GIẢI THÍCH**\n- Câu hỏi thứ nhất: Khi người dùng nhập ~a~, ứng dụng sẽ gợi ý các từ theo thứ tự từ điển là: {aa, aaa, aab, ab, abc, ac}. Từ thứ 4 là ~ab~, có chỉ số là 3 trong danh mục.\n- Câu hỏi thứ hai: Khi người dùng nhập ~da~, ứng dụng sẽ gợi ý các từ theo thứ tự từ điển là: {daa, dab, dadba}. Từ thứ 2 là ~dab~, có chỉ số là 1 trong danh mục.\n- Câu hỏi thứ ba: Khi người dùng nhập ~da~, ứng dụng sẽ gợi ý các từ theo thứ tự từ điển là: {daa, dab, dadba}. Từ thứ 4 không có trong danh sách gợi ý nên in ra -1.\n\nRàng buộc:\n- Có 50% số test ứng với 50% số điểm thoả mãn: ~n \\le 3000, m \\le 300~ và các từ có độ dài không quá 50;\n- Có 50% số test còn lại ứng với 50% số điểm thoả mãn: ~n \\le 3000, m \\le 10000~ và độ dài các từ không vượt quá ~10^6~. (Tổng độ dài các từ không vượt quá ~10^6~).",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_danang2026_bai2"
+}

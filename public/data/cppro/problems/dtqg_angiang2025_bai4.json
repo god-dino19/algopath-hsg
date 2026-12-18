@@ -1,0 +1,13 @@
+{
+  "id": 487,
+  "slug": "dtqg_angiang2025_bai4",
+  "problem_code": "dtqg_angiang2025_bai4",
+  "title": "ĐTQG An Giang 2025 - Bài 4",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ~M~ chương trình, mỗi chương trình gồm ~N~ thuộc tính và được biểu diễn bằng một chuỗi kí tự ~P~ gồm hai loại kí tự là `+` và `-`.\n\nNếu ~P_i~ là `+` thì chương trình tồn tại thuộc tính ~i~, ngược lại, nếu ~P_i~ là `-` thì chương trình không có thuộc tính ~i~.\n\nMột chương trình ~u~ được gọi là bao hàm chương trình ~v~ nếu như ~u~ sở hữu tất cả thuộc tính mà ~v~ có, và ~u~ có ít nhất một thuộc tính mà ~v~ không có.\n\nYêu cầu: đếm xem có bao nhiêu cặp ~(i, j)~ mà chương trình ~i~ bao hàm chương trình ~j~.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên ~M, N~.\n- ~M~ dòng tiếp theo, dòng thứ ~i~ chứa chuỗi kí tự ~P~ biểu diễn thuộc tính của chương trình ~i~.\n\nDữ liệu đảm bảo:\n\n- ~1 \\le M \\le 2 \\times 10^5~\n- ~1 \\le N \\le 20~\n- Chuỗi ~P~ chỉ gồm hai kí tự `+` và `-`.\n\n## Output\n\nIn ra một số nguyên duy nhất là kết quả của bài toán.\n\n## Sample Input\n```\n5 5\n----+\n+-+-+\n++---\n---+-\n++++-\n```\n\n## Sample Output\n```\n3\n```\n\n## Subtask\n\n- 25% số điểm: ~M \\le 200~ và ~N \\le 10~.\n- 25% số điểm: ~M \\le 2 \\times 10^5~ và ~N = 3~.\n- 50% số điểm còn lại không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2025_bai4"
+}

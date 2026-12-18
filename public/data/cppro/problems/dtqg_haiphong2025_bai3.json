@@ -1,0 +1,13 @@
+{
+  "id": 996,
+  "slug": "dtqg_haiphong2025_bai3",
+  "problem_code": "dtqg_haiphong2025_bai3",
+  "title": "ĐTQG Hải Phòng 2025 - Bài 3: DOMINO",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Hải có $n$ quân domino xếp thành một hàng ngang (đánh số từ trái sang phải từ $1$ đến $n$). Một mặt của domino thứ $i$ ghi số nguyên dương $a_i$, mặt còn lại ghi số nguyên dương $b_i$. Ban đầu, xếp các quân domino sao cho mặt ghi $a_i$ quay lên trên, mặt ghi $b_i$ quay xuống dưới.\n\nHải thực hiện thao tác sau $k$ lần: Cho một số nguyên dương $T$, lật tất cả những quân domino có số được ghi ở mặt trên nhỏ hơn hoặc bằng $T$.\n\nSau khi thực hiện đủ $k$ lần, hãy tính tổng $n$ số được ghi trên mặt đang quay lên trên.\n\n## Input\n\n- Dòng đầu tiên gồm hai số nguyên dương $n, k$ ($1 \\le n, k \\le 2 \\times 10^5$);\n- $n$ dòng sau, dòng thứ $i$ chứa hai số nguyên dương $a_i, b_i$ ($1 \\le a_i, b_i \\le 10^9$) là hai số được ghi trên quân domino thứ $i$. Ban đầu, mặt $a_i$ được quay lên trên, còn mặt $b_i$ quay xuống dưới;\n- $k$ dòng sau, dòng thứ $i$ gồm một số nguyên dương $T_i$ ($1 \\le T_i \\le 10^9$) là giá trị được chọn cho thao tác thứ $i$.\n\nCác số trên cùng một dòng của file dữ liệu vào được ghi cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra một số nguyên dương duy nhất là tổng $n$ số được ghi trên mặt quay lên trên của $n$ quân domino.\n\n## Sample Input\n\n```text\n5 3\n2 10\n1 9\n3 8\n7 7\n4 6\n8\n2\n9\n```\n\n## Sample Output\n\n```text\n25\n```\n\n## Note\n\nBan đầu, các domino được xếp như sau:\n\n![Screenshot 2026-09-06 at 23.52.27.png](/martor/bb57f860-98d6-4c53-9f8f-c12d6819ef1b.png)\n\nSau thao tác đầu tiên, tất cả các quân domino đều được lật.\n\n![Screenshot 2026-09-06 at 23.52.34.png](/martor/25ceea9f-fdd2-48d9-85dc-4cb39b4ee323.png)\n\nMặt quay lên trên của các domino ghi số lần lượt là $10, 9, 8, 7, 6$.\n\nSau thao tác thứ hai, không có domino nào được lật.\n\nSau thao tác thứ ba, các domino đánh số $2, 3, 4, 5$ được lật.\n\n![Screenshot 2026-09-06 at 23.52.37.png](/martor/b34c08d2-e86c-4e78-ad9e-b2be14c5632e.png)\n\nMặt quay lên trên của các domino ghi số lần lượt là $10, 1, 3, 7, 4$.\n\n## Subtask\n\n- 20% số điểm thỏa mãn: $n, k \\le 5000$;\n- 25% số điểm tiếp theo thỏa mãn: $k \\le 2 \\times 10^4$ và dãy $T_1, T_2, ..., T_k$ gồm không quá $100$ giá trị phân biệt;\n- 25% số điểm tiếp theo thỏa mãn $T_1 \\le T_2 \\le ... \\le T_k$;\n- 30% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2025_bai3"
+}

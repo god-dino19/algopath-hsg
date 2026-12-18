@@ -1,0 +1,13 @@
+{
+  "id": 1003,
+  "slug": "dtqg_khanhhoa2025_bai4",
+  "problem_code": "dtqg_khanhhoa2025_bai4",
+  "title": "ĐTQG Khánh Hoà 2025 - Bài 4: ROBOT AI",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giấc mơ của Bo, sau cuộc nổi loạn đòi quyền tự quyết của nhóm Robot AI bất thành, có $n$ con Robot trốn thoát được. Robot $i$ có kí hiệu $a_i$, với $a_i$ là một số nguyên cho biết thế hệ ra đời của Robot $i$.\n\nNhững Robot này đã tập trung lại với nhau để lên kế hoạch nổi loạn một lần nữa. Lần này chúng lên kế hoạch chọn một số Robot đi do thám trước. Ban đầu tất cả chúng đứng thành một hàng $a_1, a_2, ..., a_n$, sau đó chọn ra một nhóm là một đoạn con liên tiếp các Robot từ vị trí $l$ tới $r$ ($1 \\le l < r \\le n$) sao cho hai Robot ở vị trí $l$ và $r$ có thế hệ ra đời khác nhau và đồng thời cũng khác với bất kì Robot nào trong nhóm. Vì chúng cho rằng nếu chọn như vậy thì sẽ hạn chế được thiệt hại khi nhiệm vụ thất bại.\n\n**Yêu cầu:** Với kế hoạch đó, chúng có mấy cách chọn một nhóm đi làm do thám.\n\n## Input\n\n- Dòng đầu chứa số nguyên $n$ ($2 \\le n \\le 2 \\times 10^5$).\n- Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, ..., a_n$ ($1 \\le a_i \\le n$).\n\n## Output\n\nMột số nguyên duy nhất là đáp án của bài toán.\n\n## Sample Input\n\n```text\n5\n1 2 2 4 3\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\nNhững cách chọn nhóm: $\\{1,2\\}$, $\\{1,2,2,4\\}$, $\\{1,2,2,4,3\\}$, $\\{2,4\\}$, $\\{2,4,3\\}$, $\\{4,3\\}$.\n\n## Subtask\n\n- 20% số điểm thỏa mãn $n \\le 100$;\n- 30% số điểm tiếp theo thỏa mãn $n \\le 5000$;\n- 50% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2025_bai4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1164,
+  "slug": "dtqg_danang2026_bai2",
+  "problem_code": "dtqg_danang2026_bai2",
+  "title": "ĐTQG Đà Nẵng 2026 - Bài 2: Đếm hậu tố",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho $n$ xâu $s_1,s_2,s_3,\\ldots,s_n$ khác rỗng. Mỗi xâu chỉ gồm các chữ cái tiếng Anh in thường từ `a` .. `z`. Các xâu trong danh sách có thể giống nhau.\n\nCó $q$ truy vấn, mỗi truy vấn gồm một xâu $p$ khác rỗng và một số nguyên dương $k$, xét tất cả các xâu $s_i$ thỏa mãn:\n\n- $p$ là tiền tố của $s_i$, một xâu được coi là tiền tố của chính nó;\n- $|s_i| \\ge k$.\n\nTừ mỗi xâu thỏa mãn, lấy đúng $k$ ký tự cuối và đếm số lượng hậu tố phân biệt thu được.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n,q$ ($1 \\le n,q \\le 2 \\times 10^5$).\n- Trong $n$ dòng tiếp theo, dòng thứ $i$ chứa xâu $s_i$ (tổng độ dài của tất cả các xâu $s_i$ không vượt quá $5 \\times 10^5$).\n- Trong $q$ dòng tiếp theo, dòng thứ $j$ chứa xâu $p_j$ (tổng độ dài của tất cả các xâu $p_j$ không vượt quá $5 \\times 10^5$) và số nguyên $k_j$ ($1 \\le k_j \\le 5 \\times 10^5$).\n\n## Output\n\nGhi ra $q$ dòng tương ứng với kết quả mỗi truy vấn là số lượng hậu tố phân biệt thu được.\n\n## Sample Input\n```text\n6 6\nabc\naxbc\nabca\nabbc\nbc\nabc\na 2\nab 1\nabc 3\nb 2\nz 1\na 5\n```\n\n## Sample Output\n```text\n2\n2\n2\n1\n0\n0\n```\n\n## Note\n\n- Với truy vấn `a 2`, có năm xâu phù hợp tạo ra các hậu tố `bc`, `bc`, `ca`, `bc`, `bc`. Có hai hậu tố phân biệt là `bc` và `ca` nên đáp án bằng $2$.\n- Với truy vấn `abc 3`, có ba xâu phù hợp tạo ra các hậu tố `abc`, `bca`, `abc`. Có hai hậu tố phân biệt là `abc` và `bca` nên đáp án bằng $2$.\n- Với truy vấn `z 1`, không có xâu nào bắt đầu bằng `z` nên đáp án bằng $0$.\n- Với truy vấn `a 5`, không có xâu bắt đầu bằng `a` và dài ít nhất $5$ nên đáp án bằng $0$.\n\n## Subtask\n\n- 40% số điểm với $1 \\le n,q \\le 200$ và $|s_i|,|p_j| \\le 200$ với mọi $i,j$.\n- 15% số điểm với $k_j=1$ với mọi $1 \\le j \\le q$.\n- 15% số điểm với $p_1=p_2=p_3=\\ldots=p_q$.\n- 15% số điểm với $k_1=k_2=k_3=\\ldots=k_q$.\n- 15% số điểm còn lại không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_danang2026_bai2"
+}

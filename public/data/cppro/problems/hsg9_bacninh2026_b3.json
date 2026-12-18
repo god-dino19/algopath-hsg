@@ -1,0 +1,13 @@
+{
+  "id": 1787,
+  "slug": "hsg9_bacninh2026_b3",
+  "problem_code": "hsg9_bacninh2026_b3",
+  "title": "HSG9 Bắc Ninh 2026 - Bài 3: Đối xứng",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho xâu ký tự ~S~ chỉ gồm các kí tự in hoa, in thường, chữ số. Xâu con là xâu được lấy ra từ xâu ~S~ một số ký tự liên tiếp. Xâu ~S~ cũng được coi là xâu con của chính nó. Một xâu là đối xứng nếu đọc từ phải sang trái cũng thu được kết quả giống như đọc từ trái sang phải.\n\n*Ví dụ: Các xâu “madam”, “IOI”, “aba6aba” là các xâu đối xứng, các xâu “Caab”, “92328”, “abda” là các xâu không đối xứng.*\n\n**Yêu cầu:** Cho xâu ~S~ có độ dài không quá ~10^4~ kí tự chỉ gồm các kí tự in hoa, in thường, chữ số, tìm độ dài xâu con đối xứng dài nhất trong xâu ~S~.\n\n## Input\n\nĐọc từ tệp văn bản DOIXUNG.INP chứa xâu ký tự ~S~.\n\n## Output\n\nGhi ra tệp văn bản DOIXUNG.OUT một số là kết quả cần tìm.\n\n## Sample Input\n\n```text\nCaaba1ababa\n```\n\n## Sample Output\n\n```text\n7\n```\n\n## Note\n\nXâu con đối xứng dài nhất là xâu *aba1aba* có độ dài 7\n\n## Subtask\n\n- Subtask 1: có ~70\\%~ test với xâu ~S~ có không quá 500 kí tự;\n- Subtask 2: có ~30\\%~ test không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_bacninh2026_b3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1842,
+  "slug": "hsg9_tphochiminh2026_b1",
+  "problem_code": "hsg9_tphochiminh2026_b1",
+  "title": "HSG9 Thành phố Hồ Chí Minh 2026 - Bài 1: Trạm cảm biến",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một dự án nông nghiệp công nghệ cao, một công ty cần lắp đặt các trạm quan trắc để theo dõi điều kiện của môi trường. Công ty tiến hành chuẩn bị ~N~ thiết bị cảm biến độ ẩm đất và ~M~ thiết bị cảm biến nhiệt độ không khí. Sau đó công ty tiến hành chia tất cả vào các trạm thu thập dữ liệu đáp ứng ba yêu cầu sau:\n\n- Mỗi trạm thu thập có số lượng cảm biến độ ẩm bằng nhau;\n- Mỗi trạm thu thập có số lượng cảm biến nhiệt độ bằng nhau;\n- Phải sử dụng hết toàn bộ số cảm biến độ ẩm đất và nhiệt độ không khí.\n\n**Yêu cầu:** Tìm số lượng trạm nhiều nhất có thể thiết lập.\n\n## Input\n\nVào từ file văn bản TRAMCB.INP gồm hai số nguyên dương ~N~ là số cảm biến độ ẩm đất và ~M~ là số cảm biến nhiệt độ không khí ~(1 \\le N, M \\le 10^{18})~. Hai số cách nhau khoảng trắng.\n\n## Output\n\nGhi ra file văn bản TRAMCB.OUT gồm hai dòng:\n\n- Dòng 1 ghi số trạm tối đa thiết lập được;\n- Dòng 2 ghi số cảm biến độ ẩm trong mỗi trạm, cách một khoảng trắng là số cảm biến nhiệt độ trong mỗi trạm.\n\n## Subtask\n\n- 40% số điểm của bài có ~N, M \\le 10^7~;\n- 60% số điểm của bài có ~N, M \\le 10^{18}~.\n\n## Sample Input\n\n```text\n120 160\n```\n\n## Sample Output\n\n```text\n40\n3 4\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_tphochiminh2026_b1"
+}

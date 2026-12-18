@@ -1,0 +1,13 @@
+{
+  "id": 1172,
+  "slug": "dtqg_tphcm2026_bai4",
+  "problem_code": "dtqg_tphcm2026_bai4",
+  "title": "ĐTQG TPHCM 2026 - Bài 4: NEURON",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Nguồn: [user:___hazelh]\n\nCó một mạng lưới các neuron, mỗi neuron là một nút. Mỗi neuron có hai trạng thái: kích hoạt ($1$), không kích hoạt ($0$).\n\nMạng lưới có $L$ lớp. Lớp thứ $i$ có $N_i$ nút đánh số từ $1$ đến $N_i$. Lớp $1$ là lớp đầu vào, lớp $L$ là lớp đầu ra. Tín hiệu chỉ truyền từ lớp $i$ đến lớp $i+1$.\n\nGiữa mỗi cặp neuron $u$ ở lớp $i$ và $v$ ở lớp $i+1$ có một liên kết có trọng số $+1$ hoặc $-1$.\n\nBan đầu, được chọn một số nút ở lớp đầu vào để kích hoạt, những nút còn lại có trạng thái không kích hoạt.\n\nNeuron $v$ ở lớp $i+1$ với neuron $u$ ở lớp $i$:\n\n$$\nT(v)=\\sum_{u=1}^{N_i}\\operatorname{State}(u)\\cdot W_i(u,v)\n$$\n\nTrong đó $\\operatorname{State}(u)$ ($=0$ hoặc $1$) là trạng thái kích hoạt/không kích hoạt của nút $u$.\n\nNếu $T(v)\\le 0$ thì nút $v$ mang trạng thái không kích hoạt và nếu $T(v)\\ge 1$, nút $v$ mang trạng thái kích hoạt.\n\n![Screenshot 2026-09-24 at 19.57.14.png](/martor/ad02065f-8007-4aa4-a4bb-245aefbafce8.png)\n\nGiải thích ví dụ: Chọn nút $1$, cả $2$ nút ở đầu ra đều được kích hoạt.\n\nNếu chọn cả hai, nút $2$ ở đầu ra sẽ không được kích hoạt.\n\nCho cấu trúc mạng neuron và số $K$. Tìm số neuron ít nhất cần chọn kích hoạt ở lớp đầu vào để có ít nhất $K$ neuron ở lớp đầu ra được kích hoạt. Nếu không tồn tại, in $-1$.\n\n## Input\n\nDòng đầu chứa hai số nguyên $L,K$.\n\nDòng tiếp theo chứa $L$ số nguyên $N_1,N_2,\\ldots,N_L$.\n\nVới mỗi cặp lớp $i$ và $i+1$ theo thứ tự $i$ tăng dần, nhập $N_i$ dòng. Dòng $u$ ($1\\le u\\le N_i$) của ma trận chứa $N_{i+1}$ số $1$ hoặc $-1$, là trọng số liên kết của nút $u$ và nút $v$.\n\n## Output\n\nIn một số nguyên duy nhất.\n\n## Sample Input\n\n```\n2 3\n3 3\n1 1 -1\n1 -1 1\n-1 1 1\n```\n\n## Sample Output\n\n```\n3\n```\n\n## Sample Input\n\n```\n3 2\n3 2 2\n1 -1\n1 1\n1 1\n-1 1\n1 -1\n```\n\n## Sample Output\n\n```\n-1\n```\n\n## Subtask\n\n- Subtask 1 (30%): $L=2$, $K\\le3$.\n- Subtask 2 (30%): $N_1\\le10$.\n- Subtask 3 (40%): Không có giới hạn bổ sung.\n\nRàng buộc chung:\n\n- $2\\le L\\le10$.\n- $1\\le K\\le N_L$.\n- $1\\le N_i\\le20$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2026_bai4"
+}

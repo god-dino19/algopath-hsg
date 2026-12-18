@@ -1,0 +1,13 @@
+{
+  "id": 1883,
+  "slug": "hsg12_cantho2026_b2",
+  "problem_code": "hsg12_cantho2026_b2",
+  "title": "HSG12 Cần Thơ 2026 - Bài 2: Dãy đèn",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy gồm ~n~ bóng đèn, mỗi bóng đèn được điều khiển trạng thái bởi một công tắc riêng biệt là bật hoặc tắt. Nếu đèn đang ở trạng thái bật thì được ký hiệu là ~1~, ngược lại nếu tắt được ký hiệu là ~0~. Người điều khiển được phép thực hiện thao tác sau đúng một lần: chọn một đoạn các bóng đèn liên tiếp đang ở trạng thái tắt và chuyển tất cả chúng sang trạng thái bật.\n\n**Yêu cầu:** Hãy lập trình đưa ra số lượng lớn nhất các bóng đèn liên tiếp nhau ở trạng thái bật, sau khi người điều khiển thực hiện thao tác trên một cách tối ưu.\n\n## Input\n\nCho trong tập tin văn bản **DEN.INP** có cấu trúc như sau:\n\n- Dòng đầu tiên ghi số ~n~ ~(n\\le 2\\times10^5)~.\n- Dòng tiếp theo lần lượt ghi các trạng thái của bóng đèn là ~0~ hoặc ~1~, mỗi số cách nhau một dấu cách.\n\n## Output\n\nGhi ra tập tin văn bản **DEN.OUT** một số nguyên là kết quả tìm được, nếu không thể thao tác thì in ra ~-1~.\n\n## Sample Input 1\n\n```text\n5\n1 0 0 1 0\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n3\n1 1 1\n```\n\n## Sample Output 2\n\n```text\n-1\n```\n\n## Subtask\n\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_cantho2026_b2"
+}

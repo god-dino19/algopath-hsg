@@ -1,0 +1,26 @@
+[
+  {
+    "id": 498,
+    "problem_code": "ts10_hochiminh2026_bai1",
+    "title": "TS10 TP. Hồ Chí Minh - 2026 - Bài 1: Thí nghiệm",
+    "points": 40.0,
+    "public_slug": "ts10_hochiminh2026_bai1",
+    "problem_url": "/problems/ts10_hochiminh2026_bai1"
+  },
+  {
+    "id": 499,
+    "problem_code": "ts10_hochiminh2026_bai2",
+    "title": "TS10 TP. Hồ Chí Minh - 2026 - Bài 2: Robot",
+    "points": 30.0,
+    "public_slug": "ts10_hochiminh2026_bai2",
+    "problem_url": "/problems/ts10_hochiminh2026_bai2"
+  },
+  {
+    "id": 500,
+    "problem_code": "ts10_hochiminh2026_bai3",
+    "title": "TS10 TP. Hồ Chí Minh - 2026 - Bài 3: Phân loại",
+    "points": 30.0,
+    "public_slug": "ts10_hochiminh2026_bai3",
+    "problem_url": "/problems/ts10_hochiminh2026_bai3"
+  }
+]

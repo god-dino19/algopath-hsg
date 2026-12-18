@@ -1,0 +1,13 @@
+{
+  "id": 1835,
+  "slug": "hsg9_dienbien2026_b1",
+  "problem_code": "hsg9_dienbien2026_b1",
+  "title": "HSG9 Điện Biên 2026 - Bài 1: Giai thừa",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Người ta định nghĩa <code class=\"language-math math-inline\">N</code> giai thừa là tích <code class=\"language-math math-inline\">1 \\times 2 \\times \\ldots \\times N</code> và kí hiệu là <code class=\"language-math math-inline\">N!</code> Nhập từ bàn phím số\nnguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">1 \\le N \\le 10^{18}</code>). Hiện trên màn hình chữ số bằng 0 cuối cùng (bên phải) của <code class=\"language-math math-inline\">N!</code>\nVí dụ, nhập <code class=\"language-math math-inline\">N = 5</code> thì kết quả trên màn hình là 1 (vì <code class=\"language-math math-inline\">5! = 1 \\times 2 \\times 3 \\times 4 \\times 5 = 120</code>, chữ số 0\ncuối cùng bên phải của 5! là 1).</p>\n\n<p><strong>Yêu cầu:</strong> Hãy đếm số lượng chữ số 0 ở cuối của <code class=\"language-math math-inline\">N!</code> (giai thừa của <code class=\"language-math math-inline\">N</code>).</p>\n\n<p><strong>Dữ liệu vào:</strong> Vào từ thiết bị vào chuẩn (bàn phím) một dòng duy nhất chứa số nguyên dương <code class=\"language-math math-inline\">N</code>\n(<code class=\"language-math math-inline\">1 \\le N \\le 10^{18}</code>).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra thiết bị ra chuẩn (màn hình) một dòng duy nhất là kết quả bài toán.</p>\n\n## Sample Input\n\n```text\n5\n```\n\n## Sample Output\n\n```text\n1\n```\n\n## Note\n\n<p><code class=\"language-math math-inline\">5! = 120</code> → kết quả 1</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 80% số test ứng với 80% số điểm của câu: <code class=\"language-math math-inline\">1 \\le N \\le 10^{12}</code>;</li>\n<li>Có 20% số test ứng với 20% số điểm của câu: <code class=\"language-math math-inline\">10^{12} &lt; N \\le 10^{18}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_dienbien2026_b1"
+}

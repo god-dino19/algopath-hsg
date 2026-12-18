@@ -1,0 +1,13 @@
+{
+  "id": 1394,
+  "slug": "olympic_vnu2026_b1",
+  "problem_code": "olympic_vnu2026_b1",
+  "title": "Olympic ĐHQGHN 2026 - Bài 1: Tháp lũy thừa",
+  "difficulty": "hard_mid",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\n\nCho hai số nguyên dương ~n~ và ~h~. Tháp lũy thừa cơ số ~n~, chiều cao ~h~, ký hiệu là ~T(n,h)~, được định nghĩa như sau:\n\n- ~T(n,1)=n~;\n- ~T(n,h)=n^{T(n,h-1)}~ với mọi ~h \\ge 2~.\n\nNói cách khác, ~T(n,h)~ là một tháp gồm ~h~ tầng, mỗi tầng đều có cơ số ~n~; số mũ của mỗi tầng (trừ tầng trên cùng) chính là giá trị của toàn bộ phần tháp nằm phía trên nó. Ví dụ: ~T(2,1)=2~, ~T(2,2)=2^2=4~, ~T(2,3)=2^{T(2,2)}=2^4=16~, ~T(2,4)=2^{16}=65\\,536~.\n\nTháp lũy thừa lớn lên rất nhanh: ~T(2,5)=2^{65\\,536}~ đã có ~19\\,729~ chữ số, còn ~T(2,6)~ có số chữ số lớn hơn ~10^{19\\,727}~, không thể viết ra hết. Tuy vậy, chữ số tận cùng của nó vẫn tìm được.\n\nCho ~q~ truy vấn, mỗi truy vấn gồm ba số nguyên dương ~L,R,h~. Với mỗi truy vấn, hãy tính tổng các chữ số tận cùng của ~T(n,h)~ khi ~n~ chạy từ ~L~ đến ~R~.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên ~q~ (~1 \\le q \\le 10^5~) là số truy vấn.\n- ~q~ dòng tiếp theo, mỗi dòng chứa ba số nguyên ~L,R,h~ (~1 \\le L \\le R \\le 10^{18}; 1 \\le h \\le 10^{18}~).\n\n## Output\n\nVới mỗi truy vấn, in ra một số nguyên là tổng các chữ số tận cùng cần tìm, mỗi truy vấn trên một dòng.\n\n## Ví dụ\n\n### Input\n```text\n4\n1 5 1\n1 5 2\n1 5 3\n2 2 100\n```\n\n### Output\n```text\n15\n23\n25\n6\n```\n\n### Giải thích\n\n- Truy vấn 1: ~T(n,1)=n~ nên các chữ số tận cùng là ~1,2,3,4,5~, tổng bằng ~15~.\n- Truy vấn 2: ~T(n,2)=n^n~, lần lượt là ~1,4,27,256,3125~, các chữ số tận cùng là ~1,4,7,6,5~, tổng bằng ~23~.\n- Truy vấn 3: ~T(2,3)=2^4=16~, ~T(3,3)=3^{27}=7\\,625\\,597\\,484\\,987,\\ldots~. Các chữ số tận cùng là ~1,6,7,6,5~, tổng bằng ~25~.\n- Truy vấn 4: ~T(2,100)~ có chữ số tận cùng là ~6~.\n\n## Giới hạn\n\n- Giới hạn thời gian: 2 giây.\n- Giới hạn bộ nhớ: 256 MB.\n- 20% số điểm: ~q \\le 10, R \\le 10^5, h \\le 2~.\n- 20% số điểm: ~q \\le 10, R \\le 10^7, h \\le 2~.\n- 20% số điểm: ~h=1~.\n- 20% số điểm: ~h \\le 2~.\n- 20% số điểm còn lại không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/olympic_vnu2026_b1"
+}

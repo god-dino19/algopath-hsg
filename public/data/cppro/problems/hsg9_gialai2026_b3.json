@@ -1,0 +1,13 @@
+{
+  "id": 1345,
+  "slug": "hsg9_gialai2026_b3",
+  "problem_code": "hsg9_gialai2026_b3",
+  "title": "HSG9 Gia Lai 2026 - Bài 3: Đường đi",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho lưới ô vuông hình chữ nhật ~m\\times n~, mỗi ô chỉ chứa một giá trị 0 hoặc 1. Có bao nhiêu cách khác nhau để đi từ ô ~(1,1)~ đến ô ~(m,n)~. Biết rằng mỗi lần đi chỉ được đi xuống dưới (từ ô ~(i,j)~ đến ô ~(i+1,j)~) hoặc sang phải (từ ô ~(i,j)~ đến ô ~(i,j+1)~) và không được đi vào ô có giá trị 1 (kể cả ô xuất phát ~(1,1)~).\n\n![Lưới mẫu 3 hàng 4 cột, các ô có giá trị 1 là (1, 4) và (2, 2)](/martor/e60b89ba-ed73-44f6-b351-e576c3f3f49f.png)\n\n**Dữ liệu vào:** Từ tệp **DUONGDI.INP** theo định dạng:\n\n- Dòng đầu tiên là 2 số nguyên dương ~m~ và ~n~ ~(m,n\\le 50)~.\n- ~m~ dòng tiếp theo, mỗi dòng gồm ~n~ số (0 hoặc 1) viết liền nhau của một hàng trong bảng.\n\n**Dữ liệu ra:** Ghi ra tệp **DUONGDI.OUT** số đường đi khác nhau tìm được.\n\n## Sample Input\n\n```text\n3 4\n0001\n0100\n0000\n```\n\n## Sample Output\n\n```text\n3\n```\n\n**Ràng buộc**\n\n- Subtask 1: Có 60% số test ~n,m\\le 30~\n- Subtask 2: Có 40% số test ~n,m\\le 50~",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_gialai2026_b3"
+}

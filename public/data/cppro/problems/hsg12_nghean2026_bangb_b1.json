@@ -1,0 +1,13 @@
+{
+  "id": 1932,
+  "slug": "hsg12_nghean2026_bangb_b1",
+  "problem_code": "hsg12_nghean2026_bangb_b1",
+  "title": "HSG12 Nghệ An 2026 - Bài 1: CHÍNH PHƯƠNG (Bảng B)",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Dãy số <code class=\"language-math math-inline\">A_{1}</code>, <code class=\"language-math math-inline\">A_{2}</code>, <code class=\"language-math math-inline\">A_{3}</code>,… được gọi được gọi là dãy Chính phương khi tất cả các số trong dãy đều là bình phương của một số tự nhiên, trong đó:</p>\n\n<p><code class=\"language-math math-inline\">A_{1} = 1^{2}</code><br/><code class=\"language-math math-inline\">A_{2} = 2^{2}</code><br/><code class=\"language-math math-inline\">A_{3} = 3^{2}</code><br/>…<br/><code class=\"language-math math-inline\">A_{i} = i^{2}</code> với mọi i.</p>\n\n<p>Dãy <code class=\"language-math math-inline\">B</code> là dãy đơn vị của dãy <code class=\"language-math math-inline\">A</code>, mỗi phần tử của dãy <code class=\"language-math math-inline\">B</code> là chữ số hàng đơn vị của phần tử tương ứng trong dãy A. Ta có:</p>\n\n<p>Dãy <code class=\"language-math math-inline\">A</code>: 1, 4, 9, 16, 25,…</p>\n\n<p>Dãy <code class=\"language-math math-inline\">B</code>: 1, 4, 9, 6, 5,…</p>\n\n<p><strong>Yêu cầu:</strong> Cho 2 số nguyên dương <code class=\"language-math math-inline\">L</code>, <code class=\"language-math math-inline\">R</code> (<code class=\"language-math math-inline\">L &lt; R</code>) hãy tính tổng các phần tử của dãy <code class=\"language-math math-inline\">B</code> trong đoạn từ phần tử thứ <code class=\"language-math math-inline\">L</code> đến phần tử thứ R.</p>\n\n<p><strong>Dữ liệu vào:</strong> Từ tệp <code>CP.INP</code>, gồm một dòng duy nhất chứa 2 số nguyên dương <code class=\"language-math math-inline\">L</code>, <code class=\"language-math math-inline\">R</code> (<code class=\"language-math math-inline\">L, R \\le 10^{12}</code>).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp <code>CP.OUT</code>, in ra kết quả bài toán.</p>\n\n## Sample Input\n\n```text\n2 4\n```\n\n## Sample Output\n\n```text\n19\n```\n\n<p><strong>Giới hạn:</strong></p>\n\n<ul><li>70% số điểm có <code class=\"language-math math-inline\">L, R \\le 10^{4}</code>;</li><li>30% số điểm không có ràng buộc gì thêm.</li></ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_nghean2026_bangb_b1"
+}

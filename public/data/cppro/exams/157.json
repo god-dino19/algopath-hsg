@@ -1,0 +1,42 @@
+[
+  {
+    "id": 4251,
+    "problem_code": "hsg9_hanoi2026_b1",
+    "title": "HSG9 Hà Nội 2026 - Bài 1: Chợ xuân",
+    "points": 50.0,
+    "public_slug": "hsg9_hanoi2026_b1",
+    "problem_url": "/problems/hsg9_hanoi2026_b1"
+  },
+  {
+    "id": 4252,
+    "problem_code": "hsg9_hanoi2026_b2",
+    "title": "HSG9 Hà Nội 2026 - Bài 2: Cân bằng",
+    "points": 50.0,
+    "public_slug": "hsg9_hanoi2026_b2",
+    "problem_url": "/problems/hsg9_hanoi2026_b2"
+  },
+  {
+    "id": 4253,
+    "problem_code": "hsg9_hanoi2026_b3",
+    "title": "HSG9 Hà Nội 2026 - Bài 3: Khoảng cách",
+    "points": 40.0,
+    "public_slug": "hsg9_hanoi2026_b3",
+    "problem_url": "/problems/hsg9_hanoi2026_b3"
+  },
+  {
+    "id": 4254,
+    "problem_code": "hsg9_hanoi2026_b4",
+    "title": "HSG9 Hà Nội 2026 - Bài 4: Xóa đoạn",
+    "points": 30.0,
+    "public_slug": "hsg9_hanoi2026_b4",
+    "problem_url": "/problems/hsg9_hanoi2026_b4"
+  },
+  {
+    "id": 4255,
+    "problem_code": "hsg9_hanoi2026_b5",
+    "title": "HSG9 Hà Nội 2026 - Bài 5: Bắn súng",
+    "points": 30.0,
+    "public_slug": "hsg9_hanoi2026_b5",
+    "problem_url": "/problems/hsg9_hanoi2026_b5"
+  }
+]

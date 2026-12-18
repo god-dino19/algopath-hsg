@@ -1,0 +1,13 @@
+{
+  "id": 132,
+  "slug": "ts10_haiphong2026_bai2",
+  "problem_code": "ts10_haiphong2026_bai2",
+  "title": "TS10 Hải Phòng 2026 - Bài 2",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho xâu ký tự ~S~ độ dài không quá ~10^6~ chỉ chứa các ký tự số, ký tự tiếng Anh in thường. Dãy ký tự ~S~ thoả mãn có ít nhất một ký tự số. Có thể thấy trong xâu ~S~ sẽ xuất hiện các số nguyên khác nhau. Ví dụ: xâu ~S = \"a22b00de1\"~ xuất hiện ba số nguyên 22, 0, 1.\n\nYêu cầu: Hãy tính tổng tất cả các số nguyên xuất hiện trong xâu ~S~.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm một dòng duy nhất chứa xâu ký tự ~S~. Dữ liệu luôn đảm bảo có ít nhất một ký tự số.\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) in ra tổng các số nguyên xuất hiện trong xâu ~S~. Do con số này có thể rất lớn nên chỉ cần lấy phần dư của nó khi chia cho ~10^9 + 7~.\n\n### Ràng buộc\n- Có 50% số tests ứng với 50% số điểm của bài không có hai ký tự số liên tiếp;\n- 30% số tests tiếp theo ứng với 30% số điểm của bài có không quá 9 ký tự số liên tiếp;\n- 20% số tests còn lại không có ràng buộc bổ sung.\n\n### Input:\n```\na22bc00de1\n```\n\n### Output:\n```\n23\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_haiphong2026_bai2"
+}

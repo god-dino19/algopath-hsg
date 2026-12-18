@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5418,
+    "problem_code": "hsg12_hungyen2026_b1",
+    "title": "HSG12 Hưng Yên 2026 - Bài 1: Chia dư k",
+    "points": 60.0,
+    "public_slug": "hsg12_hungyen2026_b1",
+    "problem_url": "/problems/hsg12_hungyen2026_b1"
+  },
+  {
+    "id": 5419,
+    "problem_code": "hsg12_hungyen2026_b2",
+    "title": "HSG12 Hưng Yên 2026 - Bài 2: Lệch nhỏ nhất",
+    "points": 60.0,
+    "public_slug": "hsg12_hungyen2026_b2",
+    "problem_url": "/problems/hsg12_hungyen2026_b2"
+  },
+  {
+    "id": 5420,
+    "problem_code": "hsg12_hungyen2026_b3",
+    "title": "HSG12 Hưng Yên 2026 - Bài 3: Số lớn nhất",
+    "points": 50.0,
+    "public_slug": "hsg12_hungyen2026_b3",
+    "problem_url": "/problems/hsg12_hungyen2026_b3"
+  },
+  {
+    "id": 5421,
+    "problem_code": "hsg12_hungyen2026_b4",
+    "title": "HSG12 Hưng Yên 2026 - Bài 4: Xe cứu thương",
+    "points": 30.0,
+    "public_slug": "hsg12_hungyen2026_b4",
+    "problem_url": "/problems/hsg12_hungyen2026_b4"
+  }
+]

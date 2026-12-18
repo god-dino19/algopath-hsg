@@ -1,0 +1,13 @@
+{
+  "id": 483,
+  "slug": "ts10_gialai2026_bai4",
+  "problem_code": "ts10_gialai2026_bai4",
+  "title": "TS10 Gia Lai - 2026 - Bài 4: Thuỷ sản",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Để quản lý hoạt động khai thác và nuôi trồng thủy sản, mỗi lô thủy sản được gắn một mã nhận dạng gồm các chữ cái in thường và các chữ số.\n\nTrong mã nhận dạng, mỗi đoạn con liên tiếp cực đại chỉ gồm các chữ số được xem là một mã lô hàng. Biết rằng mỗi mã lô hàng có độ dài không quá $12$ chữ số.\n\nGiá trị của một mã lô hàng được hiểu là giá trị số nguyên của dãy chữ số tương ứng. Các chữ số $0$ ở đầu, nếu có, không làm thay đổi giá trị của mã lô hàng.\n\nHãy tìm mã lô hàng có giá trị là số nguyên tố lớn nhất xuất hiện trong mã nhận dạng.\n\n## Input\n\nGồm một dòng chứa xâu $S$ chỉ gồm các chữ cái in thường `a-z` và các chữ số `0-9`.\n\nDữ liệu đảm bảo $1 \\le |S| \\le 10^3$ và mỗi mã lô hàng có độ dài không quá $12$ chữ số.\n\n## Output\n\nIn ra một số nguyên duy nhất là số nguyên tố lớn nhất xuất hiện trong các mã lô hàng.\n\nNếu không tồn tại mã lô hàng nào có giá trị là số nguyên tố thì in ra `-1`.\n\n## Sample Input\n```\nfish123lobster97crab89\n```\n\n## Sample Output\n```\n97\n```\n\n## Note\n\nCác đoạn con liên tiếp cực đại chỉ gồm chữ số là: $123$, $97$, $89$.\n\nTrong đó, $123$ không phải số nguyên tố, còn $97$ và $89$ là số nguyên tố. Số nguyên tố lớn nhất là $97$.\n\nVí dụ khác:\n\nInput:\n```\nshrimp0246shell92\n```\n\nOutput:\n```\n-1\n```\n\nCác đoạn con liên tiếp cực đại chỉ gồm chữ số là: $0246$, $92$.\n\nGiá trị của $0246$ là $246$. Trong đó, $246$ và $92$ đều không phải số nguyên tố, nên kết quả là `-1`.\n\n## Subtask\n\n- 50% số điểm: mỗi mã lô hàng có giá trị không vượt quá $10^6$.\n- 50% số điểm còn lại: không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_gialai2026_bai4"
+}

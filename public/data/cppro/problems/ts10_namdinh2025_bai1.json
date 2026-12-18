@@ -1,0 +1,13 @@
+{
+  "id": 2004,
+  "slug": "ts10_namdinh2025_bai1",
+  "problem_code": "ts10_namdinh2025_bai1",
+  "title": "TS10 Nam Định 2025 - Bài 1: (2,0 điểm) BẰNG NHAU",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>An có 4 quả cam, mỗi quả có khối lượng lần lượt là <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>, <code class=\"language-math math-inline\">c</code> và d. An dự định cho hai em của mình cả\n4 quả cam. Khi chia cho hai em, An chia theo quả chứ không bổ cam để chia.</p>\n\n<p><strong>Yêu cầu:</strong> Em hãy cho biết An có thể chia cho hai em 4 quả cam để tổng khối lượng cam mỗi em nhận\nđược là bằng nhau hay không?</p>\n\n<p><strong>Dữ liệu</strong> vào cho trong tệp <code>BANGNHAU.INP</code> gồm một dòng chứa 4 số nguyên <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>, <code class=\"language-math math-inline\">c</code> và <code class=\"language-math math-inline\">d</code>\n(<code class=\"language-math math-inline\">0 &lt; a, b, c, d \\le 100</code>) lần lượt là khối lượng mỗi quả cam.</p>\n\n<p><strong>Kết quả</strong> đưa ra tệp <code>BANGNHAU.OUT</code> từ <code>CO</code> nếu chia cam được cho hai em có tổng khối lượng cam\nbằng nhau, ngược lại đưa ra từ <code>KHONG</code>.</p>\n\n## Sample Input 1\n\n```text\n1 2 3 4\n```\n\n## Sample Output 1\n\n```text\nCO\n```\n\n## Sample Input 2\n\n```text\n1 2 3 5\n```\n\n## Sample Output 2\n\n```text\nKHONG\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_namdinh2025_bai1"
+}

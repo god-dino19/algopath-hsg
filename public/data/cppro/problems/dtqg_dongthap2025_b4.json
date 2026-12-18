@@ -1,0 +1,13 @@
+{
+  "id": 2107,
+  "slug": "dtqg_dongthap2025_b4",
+  "problem_code": "dtqg_dongthap2025_b4",
+  "title": "ĐTQG Đồng Tháp 2025 - Bài 4: Hoán vị",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice tạo một hoán vị ~P~ là hoán vị của các số ~0,1,\\ldots,n-1~. Các phần tử của hoán vị được đánh chỉ số từ ~0~ đến ~n-1~. Alice định nghĩa một **vòng** trên hoán vị ~P~ là một dãy các chỉ số ~(i_1,i_2,\\ldots,i_k)~ sao cho: ~P(i_1)=i_2; P(i_2)=i_3; \\ldots; P(i_{k-1})=i_k; P(i_k)=i_1~.\n\nVí dụ, trên hoán vị ~(2,0,1,5,4,3)~ có ba vòng ~(0,2,1), (3,5), (4)~.\n\nTiếp theo, Alice tạo ra ~m~ kịch bản độc lập trên hoán vị ~P~, kịch bản thứ ~t~ (~1\\le t\\le m~) sẽ tráo đổi hai phần tử ở vị trí ~x_t,y_t~ (~0\\le x_t<y_t\\le n-1~) cho nhau và đố Bob biết trên hoán vị ~P~ sau khi tráo đổi có bao nhiêu vòng.\n\n**Yêu cầu:** Cho hoán vị ~P~ và ~m~ kịch bản độc lập, với mỗi kịch bản hãy giúp Bob đếm số vòng trên hoán vị sau khi tráo đổi.\n\n## Input\n\nVào từ file văn bản `CYCPER.INP`:\n\n- Dòng đầu chứa hai số nguyên dương ~n,m~ (~n,m\\le 3\\times10^5~);\n- Dòng thứ hai chứa ~n~ số nguyên ~P(0),P(1),\\ldots,P(n-1)~ mô tả hoán vị ~P~ ban đầu;\n- Dòng thứ ~t~ (~1\\le t\\le m~) trong ~m~ dòng tiếp theo chứa hai số ~x_t,y_t~ (~0\\le x_t<y_t\\le n-1~).\n\n## Output\n\nGhi ra file văn bản `CYCPER.OUT` gồm ~m~ dòng, mỗi dòng chứa một số là số vòng trong hoán vị sau khi tráo đổi tương ứng với từng kịch bản.\n\n## Ràng buộc\n\n- Có ~20\\%~ số test thỏa mãn: ~n\\le3~;\n- ~40\\%~ số test khác thỏa mãn: ~n,m\\le3000~;\n- ~40\\%~ số test còn lại không có ràng buộc nào thêm.\n\n## Sample Input\n\n```text\n5 3\n1 2 0 4 3\n0 4\n3 4\n0 1\n```\n\n## Sample Output\n\n```text\n1\n3\n3\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2025_b4"
+}

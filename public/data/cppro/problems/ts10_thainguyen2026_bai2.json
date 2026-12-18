@@ -1,0 +1,13 @@
+{
+  "id": 71,
+  "slug": "ts10_thainguyen2026_bai2",
+  "problem_code": "ts10_thainguyen2026_bai2",
+  "title": "TS10 Thái Nguyên 2026 - Bài 2: Xâu cân bằng",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Vẫn trong chương trình trải nghiệm của trường THCS Hoa Sen, tại khu du lịch Hồ Núi Cốc, Ban tổ chức thiết kế trò chơi \"Vượt chướng ngại vật\" gồm nhiều chặng được đặt tại các khu vui chơi. Những bạn học sinh vượt qua tất cả các chướng ngại vật sẽ nhận được phần quà từ Ban tổ chức. Tại mỗi chặng, chướng ngại vật là một xâu ký tự ~S~ chứa các ký tự tiếng Anh in thường (không chứa ký tự trắng), chỉ những bạn học sinh trả lời đúng câu hỏi: \"Có thể tạo được xâu cân bằng bằng cách xóa tối đa một kí tự trong xâu ~S~ hay không?\" mới được di chuyển tới chặng tiếp theo.\n\nMột xâu được gọi là **Xâu cân bằng** nếu số lần xuất hiện của tất cả các chữ cái trong xâu đều bằng nhau. \nVí dụ: \n- Xâu \"aabb\" là xâu cân bằng vì cả ký tự \"a\" và \"b\" đều xuất hiện ~02~ lần. \n- Xâu \"aaabb\" không phải là xâu cân bằng vì ký tự \"a\" xuất hiện ~03~ lần còn ký tự \"b\" xuất hiện ~02~ lần.\n\n**Yêu cầu:** Bạn hãy giúp các bạn học sinh trả lời câu hỏi: \"Có thể tạo được xâu cân bằng bằng cách xóa tối đa một kí tự trong xâu ~S~ hay không?\".\n\n## Dữ liệu vào\n- Dòng đầu tiên chứa số lượng truy vấn ~q~ (~1 \\le q < 10^2~).\n- ~q~ dòng tiếp theo, mỗi dòng chứa một xâu ký tự ~S~ chứa các ký tự tiếng Anh in thường.\n\n## Kết quả\nGhi ra ~q~ dòng, mỗi dòng ghi \"YES\" nếu có thể xóa tối đa một kí tự trong xâu ~S~ để ~S~ trở thành xâu cân bằng, ngược lại ghi \"NO\".\n\n## Giới hạn\n- ~q \\le 10^2~\n- Độ dài xâu ~S~ không vượt quá ~10^5~.\n\n### Điểm số (Subtasks)\n- **Subtask 1 (40% số điểm):** ~q = 1~, độ dài xâu ~S~ nhỏ hơn ~10^4~.\n- **Subtask 2 (60% số điểm):** ~1 < q \\le 10^2~ và độ dài xâu ~S~ nhỏ hơn ~10^5~.\n\n## Ví dụ\n\n### Input:\n\n```\n5\na\naabaa\nabc\nbaaccc\naacbccb\n```\n\n### Output:\n\n```\nYES\nYES\nYES\nNO\nYES\n```\n\n\n### Giải thích:\n- Xâu 'a', 'abc' đã là xâu cân bằng.\n- Xâu 'aabaa' là xâu cân bằng khi xóa đi một ký tự 'b'.\n- Không thể xóa tối đa một kí tự trong xâu 'baaccc' để tạo thành xâu cân bằng.\n- Xâu 'aacbccb' là xâu cân bằng khi xóa đi một kí tự 'c'.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thainguyen2026_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 86,
+  "slug": "ts10_langson2026_bai2",
+  "problem_code": "ts10_langson2026_bai2",
+  "title": "TS10 Lạng Sơn 2026 - Bài 2: Xâu kí tự",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "# Đề bài\n\nCho xâu kí tự S chỉ gồm các kí tự chữ cái tiếng Anh, chữ số và kí tự trống.\n\n**Yêu cầu:** Em hãy lần lượt thực hiện các thao tác xử lí sau:\n\n1. Đếm số lượng kí tự số có trong xâu S.\n2. Xóa tất cả các kí tự trống có trong xâu S để được xâu S1.\n3. Tìm xâu con gồm các kí tự liên tiếp trong xâu S1 thỏa mãn đồng thời các tính chất:\n   - Chỉ gồm các chữ cái in thường;\n   - Độ dài xâu con là lớn nhất.\n\n## Input\n\nGồm duy nhất một xâu kí tự S có độ dài không vượt quá 10^6 kí tự.\n\n## Output\n\n- Dòng 1: Ghi ra số lượng kí tự số có trong xâu S.\n- Dòng 2: Ghi ra xâu S1.\n- Dòng 3: Ghi xâu con tìm được. Nếu có nhiều xâu con cùng thỏa mãn thì ghi xâu con có chỉ số kí tự đầu tiên là bé nhất trong S1. Nếu không có xâu con nào thỏa mãn thì ghi NO.\n\n## Sample Input 1\n\n```text\nHoa dao Xu Lang 2026\n```\n\n## Sample Output 1\n\n```text\n4\nHoadaoXuLang2026\noadao\n```\n\n## Sample Input 2\n\n```text\nVIET NAM TUOI DEP\n```\n\n## Sample Output 2\n\n```text\n0\nVIETNAMTUOIDEP\nNO\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_langson2026_bai2"
+}

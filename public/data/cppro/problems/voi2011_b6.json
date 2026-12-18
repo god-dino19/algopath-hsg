@@ -1,0 +1,13 @@
+{
+  "id": 2293,
+  "slug": "voi2011_b6",
+  "problem_code": "voi2011_b6",
+  "title": "VOI 11 Bài 6: Nâng cấp mạng",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một hệ thống gồm $n$ máy tính đánh số từ $1$ tới $n$ được kết nối thành một mạng bởi $m$ đoạn cáp mạng đánh số từ $1$ tới $m$. Đoạn cáp mạng thứ $i$ có thông lượng $w_i$ kết nối hai máy $u_i, v_i$ cho phép truyền dữ liệu theo cả hai chiều giữa hai máy này.\n\nMột dãy các máy $x_1, x_2, \\ldots, x_p$, trong đó giữa hai máy $x_j$ và $x_{j+1}$ ($j = 1, 2, \\ldots, p - 1$) có đoạn cáp nối, được gọi là một đường truyền tin từ máy $x_1$ tới máy $x_p$. Thông lượng của đường truyền tin được xác định như là thông lượng nhỏ nhất trong số các thông lượng của các đoạn cáp mạng trên đường truyền. Giả thiết là mạng được kết nối sao cho có đường truyền tin giữa hai máy bất kỳ và giữa hai máy có không quá một đoạn cáp mạng nối chúng.\n\nNgười ta muốn nâng cấp mạng bằng cách tăng thông lượng của một số đoạn cáp nối trong mạng. Để tăng thông lượng của mỗi đoạn cáp mạng thêm một lượng $\\Delta$ ($\\Delta > 0$) ta phải trả một chi phí đúng bằng $\\Delta$. Việc nâng cấp mạng phải đảm bảo là sau khi hoàn tất, thông lượng của mỗi đoạn cáp $i$ đều bằng thông lượng của đường truyền tin có thông lượng lớn nhất từ máy $u_i$ tới máy $v_i$.\n\n**Yêu cầu:** Tìm phương án nâng cấp các đoạn cáp mạng sao cho tổng chi phí nâng cấp là nhỏ nhất.\n\n## Input\n\nVào từ file văn bản `UPGRANET.INP`\n\n- Dòng thứ nhất chứa hai số nguyên dương $n, m$ ($n, m \\le 10^5$);\n- Dòng thứ $i$ trong số $m$ dòng tiếp theo chứa ba số nguyên dương $u_i, v_i, w_i$ ($w_i \\le 10^6$), $i = 1, 2, \\ldots, m$.\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `UPGRANET.OUT` một số nguyên duy nhất là tổng chi phí nâng cấp theo phương án tìm được.\n\n## Sample Input\n```\n6 7\n1 2 6\n1 3 5\n2 4 3\n3 4 9\n4 5 4\n4 6 8\n5 6 7\n```\n\n## Sample Output\n```\n5\n```\n\n## Subtask\n\n- **Ràng buộc**: $50\\%$ số tests ứng với $50\\%$ số điểm của bài có $n \\le 100$.\n\n## Note\n\n![upgranet.png](/martor/ce70820a-dfa8-433c-ab3c-b4919d11c3f0.png)",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2011_b6"
+}

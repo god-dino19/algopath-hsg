@@ -1,0 +1,13 @@
+{
+  "id": 1341,
+  "slug": "hsg9_quangngai2026_b3",
+  "problem_code": "hsg9_quangngai2026_b3",
+  "title": "HSG9 Quảng Ngãi 2026 - Bài 3",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong chuyến thám hiểm đến hành tinh Golden, nhóm bạn Nô-bi-ta vô tình khám phá một căn hầm bí mật, họ buộc phải nhập mật mã mới mở được cánh cửa. Trên cửa có khắc một đoạn mật mã ~S~ chỉ gồm hai loại ký tự là 'A' và 'B'. Nô-bi-ta phát hiện thấy một phiến đá viết hướng dẫn cách duy nhất để mở cánh cửa, đó là phải tìm được độ dài của đoạn chữ cân bằng hoàn hảo dài nhất của ~S~. Một đoạn chữ liên tiếp được đánh giá là cân bằng hoàn hảo nếu số lượng ký tự 'A' trong đoạn đó bằng chính xác số lượng ký tự 'B'. Do đoạn mật mã rất dài nên các bạn giúp đỡ nhóm Nô-bi-ta hoàn thành nhiệm vụ trên.\n\n**Yêu cầu:** Hãy tìm và in ra độ dài của đoạn chữ cân bằng hoàn hảo dài nhất trong đoạn mật mã ~S~.\n\n**Dữ liệu vào:** Từ tệp văn bản **BAI3.INP** gồm một xâu ~S~ (chỉ gồm hai loại ký tự 'A' và 'B'). Độ dài của ~S~ không vượt quá ~10^6~.\n\n**Dữ liệu ra:** Ghi ra tệp văn bản **BAI3.OUT** số nguyên duy nhất là độ dài của đoạn chữ cân bằng hoàn hảo dài nhất tìm được. In ra 0 nếu ~S~ không có đoạn cân bằng hoàn hảo.\n\n## Sample Input 1\n\n```text\nAABABB\n```\n\n## Sample Output 1\n\n```text\n6\n```\n\n## Sample Input 2\n\n```text\nAAB\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Xâu 'AABABB' có 3 ký tự 'A' và 3 ký tự 'B', nên đoạn chữ cân bằng hoàn hảo dài nhất là 6.</p>\n\n<p><strong>Ví dụ 2:</strong> Đoạn chữ cân bằng hoàn hảo dài nhất là 'AB', có độ dài 2.</p>\n\n**Ràng buộc:**\n\n- Subtask 1 (50% số điểm): Độ dài xâu ~S\\le 10^3~;\n- Subtask 2 (50% số điểm): Độ dài xâu ~S\\le 10^6~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangngai2026_b3"
+}

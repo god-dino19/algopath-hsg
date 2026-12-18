@@ -1,0 +1,13 @@
+{
+  "id": 2173,
+  "slug": "voi2010_b1",
+  "problem_code": "voi2010_b1",
+  "title": "VOI 10 Bài 1: Dãy con chung không liền kề dài nhất",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Dãy $C = c_1, c_2, \\ldots, c_k$ được gọi là dãy con không liền kề của dãy $A = a_1, a_2, \\ldots, a_m$ nếu $C$ có thể nhận được bằng cách chọn một dãy các phần tử không liền kề của $A$, nghĩa là tìm được dãy các chỉ số $i_1, i_2, \\ldots, i_k$ sao cho:\n\n$$\n1 \\le i_1, i_2, \\ldots, i_k \\le m;\n$$\n\n$$\ni_1 < i_2 - 1,\\ i_2 < i_3 - 1,\\ \\ldots,\\ i_{k-1} < i_k - 1;\n$$\n\n$$\nc_1 = a_{i_1},\\ c_2 = a_{i_2},\\ \\ldots,\\ c_k = a_{i_k}.\n$$\n\nTa gọi độ dài của dãy là số phần tử của nó.\n\nCho hai dãy:\n\n$$\nA = a_1, a_2, \\ldots, a_m\n$$\n\nvà\n\n$$\nB = b_1, b_2, \\ldots, b_n\n$$\n\nDãy $C$ được gọi là dãy con chung không liền kề của hai dãy $A$ và $B$ nếu như nó vừa là dãy con không liền kề của $A$, vừa là dãy con không liền kề của $B$.\n\n**Yêu cầu:** Cho hai dãy số $A$ và $B$. Hãy tìm độ dài của dãy con chung không liền kề dài nhất của hai dãy đã cho.\n\n## Input\n\nVào từ file văn bản `LNACS.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên dương $m$ và $n$ $(2 \\le m, n \\le 10^3)$ được ghi cách nhau bởi dấu cách, lần lượt là số lượng phần tử của dãy $A$ và dãy $B$.\n- Dòng thứ $i$ trong $m$ dòng tiếp theo chứa số nguyên không âm $a_i$ $(a_i \\le 10^4)$, $i = 1, 2, \\ldots, m$.\n- Dòng thứ $j$ trong $n$ dòng tiếp theo chứa số nguyên không âm $b_j$ $(b_j \\le 10^4)$, $j = 1, 2, \\ldots, n$.\n\n## Output\n\nGhi ra trên một dòng của file văn bản `LNACS.OUT` độ dài của dãy con chung không liền kề dài nhất của hai dãy $A$ và $B$.\n\n## Sample Input\n```\n4 5\n4\n9\n2\n4\n1\n9\n7\n3\n4\n```\n\n## Sample Output\n```\n2\n```\n\n## Subtask\n\n- **Ràng buộc:** $50\\%$ số tests ứng với $50\\%$ số điểm của bài có $1 \\le n \\le 100$.",
+  "statement_pdf_url": "/pdf/d8e68a40-9b64-447c-a2a9-409b2e01685d.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2010_b1"
+}

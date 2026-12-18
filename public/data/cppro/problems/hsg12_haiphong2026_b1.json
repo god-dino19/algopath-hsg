@@ -1,0 +1,13 @@
+{
+  "id": 1877,
+  "slug": "hsg12_haiphong2026_b1",
+  "problem_code": "hsg12_haiphong2026_b1",
+  "title": "HSG12 Hải Phòng 2026 - Bài 1: Xâu đảo ngược",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho xâu kí tự chỉ gồm các chữ cái Latin viết in thường ‘a’ … ‘z’ và chữ số ‘0’ … ‘9’. Biết\nrằng xâu đảo ngược của một xâu là chuỗi các kí tự của xâu gốc nhưng viết theo thứ tự ngược lại từ\nphải qua trái, ví dụ xâu đảo ngược của xâu ‘abcd’ là ‘dcba’.</p>\n\n<p><strong>Yêu cầu:</strong> Tính tổng các chữ số có trong xâu kí tự và in ra xâu đảo ngược của xâu đã cho nhưng\nkhông bao gồm các kí tự chữ số.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ file văn bản chứa một xâu kí tự có độ dài không quá <code class=\"language-math math-inline\">10^{5}</code>.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra file kết quả thông tin sau:</p>\n\n<ul>\n<li>Dòng đầu tiên là tổng các chữ số có trong xâu kí tự;</li>\n<li>Dòng thứ hai là xâu đảo ngược của xâu đã cho không bao gồm các kí tự chữ số. Nếu không tồn tại\nxâu đảo ngược thì ghi ra <code class=\"language-math math-inline\">-1</code>.</li>\n</ul>\n\n## Sample Input 1\n\n```text\n12340\n```\n\n## Sample Output 1\n\n```text\n10\n-1\n```\n\n## Sample Input 2\n\n```text\na12b3c\n```\n\n## Sample Output 2\n\n```text\n6\ncba\n```\n\n<p><strong>Chấm điểm:</strong></p>\n\n<ul>\n<li>Subtask 1 (50% số điểm): Xâu chỉ có kí tự chữ số ‘0’ … ‘9’.</li>\n<li>Subtask 2 (50% số điểm): Không có ràng buộc nào thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_haiphong2026_b1"
+}

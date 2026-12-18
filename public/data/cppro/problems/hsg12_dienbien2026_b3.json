@@ -1,0 +1,13 @@
+{
+  "id": 1889,
+  "slug": "hsg12_dienbien2026_b3",
+  "problem_code": "hsg12_dienbien2026_b3",
+  "title": "HSG12 Điện Biên 2026 - Bài 3: Năng lượng",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "Người ta định nghĩa “Năng lượng” của hai số là ước chung lớn nhất của chúng.\n\nCho một dãy số gồm ~N~ số tự nhiên ~a_1,a_2,\\ldots,a_n~ ~(a_i\\le 10^9,\\ 2\\le N\\le 1000)~.\n\n**Yêu cầu:** Viết chương trình tìm hai số liên tiếp trong dãy có năng lượng lớn nhất.\n\n## Input\n\n- Dòng đầu tiên chứa một số nguyên duy nhất ~N~.\n- Dòng thứ hai gồm ~N~ số nguyên dương ~a_1,a_2,\\ldots,a_N~ là các phần tử của dãy.\n\n## Output\n\nGhi ra một số nguyên duy nhất là “năng lượng” lớn nhất tìm được.\n\n## Sample Input 1\n\n```text\n4\n2 5 4 2\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n6\n3 6 9 8 12 5\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n## Subtask\n\n- Có ~70\\%~ số test tương ứng với ~a_i\\le 32000~ và ~1\\le n\\le 300~.\n- Có ~30\\%~ số test tương ứng với các trường hợp còn lại.\n\n## Note\n\n**Ví dụ 1:** Cặp số tìm được là ~(4,2)~ có năng lượng là ~2~.\n\n**Ví dụ 2:** Cặp số tìm được là ~(8,12)~ có năng lượng là ~4~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dienbien2026_b3"
+}

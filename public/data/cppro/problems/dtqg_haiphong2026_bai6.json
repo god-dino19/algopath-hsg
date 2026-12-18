@@ -1,0 +1,13 @@
+{
+  "id": 1090,
+  "slug": "dtqg_haiphong2026_bai6",
+  "problem_code": "dtqg_haiphong2026_bai6",
+  "title": "ĐTQG Hải Phòng 2026 - Bài 6: SEQ – Dãy số",
+  "difficulty": "easy",
+  "full_score": "2500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy $a$ gồm $n$ số nguyên dương. Các số trong dãy được đánh số thứ tự từ $1$ đến $n$. Mỗi phần tử $i$ ($1 \\le i \\le n$) có giá trị trái $x_i$ và giá trị phải là $y_i$.\n\nCho $q$ truy vấn, mỗi truy vấn gồm hai số nguyên $l,r$ ($1 \\le l \\le r \\le n$), yêu cầu tìm hai phần tử $i,j$ thỏa mãn đồng thời các điều kiện sau:\n\n- $l \\le i < j \\le r$;\n- $x_i \\le |i-j| \\le y_i$;\n- $x_j \\le |j-i| \\le y_j$;\n- $|a_i-a_j|$ đạt giá trị lớn nhất.\n\n**Yêu cầu:** Với mỗi truy vấn, in ra giá trị $|a_i-a_j|$ lớn nhất có thể. Nếu không có hai phần tử nào thỏa mãn thì in ra $-1$.\n\n## Input\n\nVào từ file `SEQ.INP`:\n\n- Dòng đầu tiên chứa số nguyên dương $n$ ($1 \\le n \\le 2\\times10^5$) là số phần tử của dãy;\n- $n$ dòng tiếp theo, dòng thứ $i$ ($1 \\le i \\le n$) chứa ba số nguyên $a_i,x_i,y_i$ ($1 \\le a_i \\le 10^9$, $1 \\le x_i \\le y_i \\le n$) lần lượt là giá trị, giá trị trái, giá trị phải của số thứ $i$;\n- Dòng tiếp theo chứa số nguyên $q$ ($1 \\le q \\le 2\\times10^5$) là số truy vấn;\n- $q$ dòng tiếp theo, mỗi dòng gồm hai số nguyên $l,r$ mô tả một truy vấn.\n\n## Output\n\nGhi ra file `SEQ.OUT` gồm $q$ dòng. Dòng thứ $i$ ($1 \\le i \\le q$) ghi một số nguyên duy nhất là kết quả tìm được cho truy vấn thứ $i$.\n\n## Sample Input\n\n```text\n5\n8 3 5\n2 1 1\n4 1 2\n3 1 1\n70 1 2\n5\n3 5\n2 4\n1 5\n3 4\n1 4\n```\n\n## Sample Output\n\n```text\n67\n2\n67\n1\n2\n```\n\n## Subtask\n\n- $20\\%$ số điểm thỏa mãn $n,q \\le 500$;\n- $30\\%$ số điểm thỏa mãn $n,q \\le 2000$;\n- $50\\%$ số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2026_bai6"
+}

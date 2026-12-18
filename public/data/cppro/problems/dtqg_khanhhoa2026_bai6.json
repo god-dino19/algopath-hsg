@@ -1,0 +1,13 @@
+{
+  "id": 1132,
+  "slug": "dtqg_khanhhoa2026_bai6",
+  "problem_code": "dtqg_khanhhoa2026_bai6",
+  "title": "ĐTQG Khánh Hoà 2026 - Bài 6: Cây thần cổ đại",
+  "difficulty": "easy",
+  "full_score": "2500.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong khu rừng nhiệt đới ở xứ sở thần tiên có một cây thần cổ đại, với rất nhiều cành.\n\nHằng ngày có một chú Tắc kè hoa di chuyển trên cây nhằm hấp thụ năng lượng cây sinh ra để làm cho da của mình đẹp hơn. Cây thần cổ đại được biểu diễn như đồ thị dạng cây gồm $N$ đỉnh và $N - 1$ cạnh. Mỗi đỉnh thứ $i$ chứa hai loại năng lượng: Năng lượng màu đỏ có giá trị $r_i$, năng lượng màu xanh có giá trị $g_i$. Một đường đi ngắn nhất trên cây của chú Tắc kè hoa (mỗi đỉnh chỉ qua một lần) từ đỉnh xuất phát $u$ đến đỉnh kết thúc $v$, tại mỗi đỉnh trên đường đi chỉ chọn một màu và thu được giá trị tương ứng. Trong mọi thời điểm trên đường đi theo hướng từ đỉnh xuất phát đến đỉnh kết thúc, số lần chọn màu đỏ và màu xanh không được chênh lệch quá hai. Giá trị đường đi bằng tổng giá trị tương ứng với màu đã chọn tại các đỉnh.\n\n**Yêu cầu:** Hãy tìm giá trị lớn nhất với mỗi đường đi từ đỉnh $u$ đến đỉnh $v$ mà chú Tắc kè thu được.\n\n## Input\n\nDòng đầu tiên chứa số tự nhiên $N$ và $Q$ $(1 \\le N, Q \\le 10^5)$ là số đỉnh của cây và số truy vấn.\n\nDòng hai chứa $N$ số tự nhiên $r_i$ $(-10^9 \\le r_i \\le 10^9)$ giá trị của đỉnh thứ $i$ tương ứng với màu đỏ;\n\nDòng ba chứa $N$ số tự nhiên $g_i$ $(-10^9 \\le g_i \\le 10^9)$ giá trị của đỉnh thứ $i$ tương ứng với màu xanh;\n\n$N - 1$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $u, v$ $(1 \\le u, v \\le N, u \\ne v)$ biểu diễn một cạnh giữa hai đỉnh $u$ và $v$;\n\n$Q$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $u, v$ $(1 \\le u, v \\le N)$ với $u$ là đỉnh bắt đầu và $v$ là đỉnh kết thúc của đường đi.\n\n## Output\n\nVới mỗi truy vấn in ra một số nguyên tương ứng trên một dòng là giá trị lớn nhất của đường đi.\n\n## Sample Input\n\n```text\n4 2\n10 10 10 10\n-2 -2 -2 30\n1 2\n2 3\n3 4\n1 4\n4 1\n```\n\n## Sample Output\n\n```text\n48\n60\n```\n\n## Note\n\nĐi từ 1 đến 4: Thứ tự chọn là Đỏ, Đỏ, Xanh, Xanh. Không thể chọn Đỏ, Đỏ, Đỏ, Xanh vì tại thời điểm chọn ở đỉnh 3 có 3 Đỏ, không có Xanh.\n\nĐi từ 4 đến 1: Thứ tự chọn là Xanh, Đỏ, Đỏ, Đỏ.\n\n## Subtask\n\n- 30% số test ứng với 30% số điểm thỏa mãn: $N, Q \\le 15$;\n- 30% số test khác ứng với 30% số điểm thỏa mãn: $N, Q \\le 1000$;\n- 20% số test khác ứng với 20% số điểm thỏa mãn: $Q \\le 10000$;\n- 20% số test còn lại ứng với 20% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2026_bai6"
+}

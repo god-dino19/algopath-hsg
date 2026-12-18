@@ -1,0 +1,13 @@
+{
+  "id": 130,
+  "slug": "ts10_thanhhoa2026_bai4",
+  "problem_code": "ts10_thanhhoa2026_bai4",
+  "title": "TS10 Thanh Hoá 2026 - Bài 4: Mua quà",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong cửa hàng quà lưu niệm gần trường có ~N~ món quà được đánh số thứ tự từ 1 tới ~N~. Món quà thứ ~i~ (~i = 1..N~) có khối lượng là ~x_i~ (gram) và giá bán là ~y_i~ (đồng). Ngoài ra cửa hàng còn đưa ra chương trình khuyến mãi là với món quà thứ ~i~, cứ mỗi ~z_i~ voucher thì được giảm giá bán món quà đó đi 1 đồng (voucher chỉ có thể giúp giảm giá bán chứ không quy đổi được ra tiền). Lam đi vào cửa hàng với số tiền là ~a~ đồng và số voucher là ~b~ voucher.\n\nYêu cầu: Bạn hãy giúp Lam xác định phương án sử dụng tiền và voucher sao cho tổng khối lượng (gram) của các món quà mua được là lớn nhất.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm:\n- Dòng đầu tiên chứa ba số nguyên ~N, a, b~;\n- ~N~ dòng tiếp theo, dòng thứ ~i~ chứa ba số nguyên dương ~x_i, y_i, z_i~ (~x_i, y_i, z_i \\le 2000~).\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) một số nguyên duy nhất là tổng khối lượng (gram) lớn nhất của các món quà mua được.\n\n### Ràng buộc\n- Có 30% số điểm ứng với 30% số test có ~1 \\le N \\le 20; 0 \\le a \\le 2000; b = 0~;\n- Có 30% số điểm ứng với 30% số test có ~20 < N \\le 200; 0 \\le a \\le 2000; b = 0~;\n- Có 20% số điểm ứng với 20% số test có ~20 < N \\le 50; 0 \\le a, b \\le 50; x_i, y_i, z_i \\le 50~;\n- Có 20% số điểm ứng với 20% số test có ~50 < N \\le 200; 0 \\le a, b \\le 200; x_i, y_i, z_i \\le 200~.\n\n### Input:\n```\n3 10 0\n7 3 7\n6 7 8\n9 1 6\n```\n\n### Output:\n```\n16\n```\n\n**Giải thích**:",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thanhhoa2026_bai4"
+}

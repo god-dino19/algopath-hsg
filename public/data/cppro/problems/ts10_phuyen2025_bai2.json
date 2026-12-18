@@ -1,0 +1,13 @@
+{
+  "id": 2030,
+  "slug": "ts10_phuyen2025_bai2",
+  "problem_code": "ts10_phuyen2025_bai2",
+  "title": "TS10 Phú Yên 2025 - Bài 2: Chuẩn hóa xâu",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một câu trong văn bản thường sử dụng các dấu câu như: dấu phẩy (,), chấm (.), dấu hỏi (?) hoặc dấu\nchấm than (!). Đôi khi người dùng nhập liệu không đúng quy tắc soạn thảo văn bản dẫn đến có thể có\nnhiều dấu cách dư thừa giữa các từ hoặc trước các dấu câu.</p>\n\n<p><strong>Yêu cầu:</strong> Chuẩn hóa xâu văn bản theo quy tắc:</p>\n\n<ul>\n<li>Xóa bỏ tất cả các dấu cách thừa ở đầu và cuối xâu;</li>\n<li>Giữa hai từ bất kỳ chỉ có đúng một dấu cách;</li>\n<li>Trước mỗi dấu câu (’,’, ’.’, ’?’, ’!’) không có dấu cách nào;</li>\n<li>Sau mỗi dấu câu (’,’, ’.’, ’?’, ’!’) nếu nó không phải là ký tự cuối cùng của xâu thì phải có đúng\nmột dấu cách.</li>\n</ul>\n\n<p>Viết chương trình chuẩn hóa một đoạn văn gồm nhiều câu, mỗi câu (chiều dài tối đa 255 ký tự).</p>\n\n<p><strong>Dữ liệu vào</strong> cho từ file văn bản <code>BAI2.INP</code> gồm nhiều dòng, mỗi dòng là một xâu.</p>\n\n<p><strong>Dữ liệu ra</strong> ghi vào file văn bản <code>BAI2.OUT</code> gồm các dòng từ file dữ liệu vào đã được chuẩn hóa.</p>\n\n## Sample Input\n\n```text\n        Xin chao ! Toi la    Mary .\nCon   ban   ten   la gi  ?\nBan khoe     ,khong  ?\nCam on ban     !\n```\n\n## Sample Output\n\n```text\nXin chao! Toi la Mary.\nCon ban ten la gi?\nBan khoe, khong?\nCam on ban!\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_phuyen2025_bai2"
+}

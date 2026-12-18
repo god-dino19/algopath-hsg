@@ -1,0 +1,13 @@
+{
+  "id": 1134,
+  "slug": "dtqg_quangngai2026_bai5",
+  "problem_code": "dtqg_quangngai2026_bai5",
+  "title": "ĐTQG Quảng Ngãi 2026 - Bài 5: PHANKHU",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Một siêu thị có dãy $n$ gian hàng liên tiếp nhau. Gian hàng thứ $i$ chuyên bán sản phẩm loại $a_i$. Cần chia toàn bộ dãy gian hàng thành đúng $k$ phân khu liên tiếp nhau, mỗi phân khu phải chứa ít nhất một gian hàng. Trong một phân khu có thể bán nhiều loại sản phẩm. Nếu có hơn một gian hàng cùng loại sản phẩm trong một phân khu thì cần thuê người quản lý. Một phân khu có $c$ gian hàng cùng bán một loại sản phẩm, thì chi phí thuê người quản lý loại sản phẩm đó là $c(c-1)/2$. Chi phí thuê quản lý của một phân khu bằng tổng chi phí thuê quản lý từng loại sản phẩm của phân khu đó. Chi phí thuê quản lý của siêu thị bằng tổng chi phí thuê quản lý của tất cả các phân khu.\n\nYêu cầu: Hãy tìm cách chia các phân khu sao cho chi phí thuê quản lý của siêu thị là nhỏ nhất.\n\n## Input\n\nDữ liệu vào từ tệp văn bản PHANKHU.INP có cấu trúc:\n\n- Dòng thứ nhất: hai số nguyên $n$ và $k$ $(1 \\le n \\le 5 \\times 10^4; 1 \\le k \\le \\min(20,n))$;\n- Dòng thứ hai: $n$ số nguyên $a_1,\\ldots,a_n$ $(1 \\le i \\le n; 1 \\le a_i \\le n)$.\n\n## Output\n\nMột số nguyên duy nhất là chi phí nhỏ nhất có thể đạt được.\n\n## Sample Input\n\n```text\n9 2\n1 3 1 3 1 3 1 3 1\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\nMột cách chia 2 phân khu tối ưu là $[1,3,1,3]$ và $[1,3,1,3,1]$. Phân khu thứ nhất có hai gian hàng cùng bán loại sản phẩm 1 và hai gian hàng bán loại sản phẩm 3 nên tốn chi phí là $2(2-1)/2+2(2-1)/2=2$; phân khu thứ hai có ba gian hàng cùng bán loại sản phẩm 1 và hai gian hàng bán loại sản phẩm 3 nên tốn chi phí là $2(2-1)/2+3(3-1)/2=4$. Tổng chi phí 2 phân khu là $2+4=6$.\n\n## Subtask\n\n- Subtask 1: 40% số test có $n \\le 10^3$; $k \\le 10$;\n- Subtask 2: 30% số test có $n \\le 10^4$; $k \\le 20$;\n- Subtask 3: 30% số test có $n \\le 5 \\times 10^4$; $k \\le 20$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2026_bai5"
+}

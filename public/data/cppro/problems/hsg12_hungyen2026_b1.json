@@ -1,0 +1,13 @@
+{
+  "id": 1942,
+  "slug": "hsg12_hungyen2026_b1",
+  "problem_code": "hsg12_hungyen2026_b1",
+  "title": "HSG12 Hưng Yên 2026 - Bài 1: Chia dư k",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>An là cậu bé rất yêu thích môn Tin học. Một hôm thầy giáo giảng phần các phép toán trên một số\nkiểu dữ liệu, An rất thích thú với phép toán chia lấy phần nguyên và phép toán chia lấy phần\ndư. Hôm nay, thầy giáo cho An 3 số tự nhiên <code class=\"language-math math-inline\">n</code>, <code class=\"language-math math-inline\">m</code>, <code class=\"language-math math-inline\">k</code> (<code class=\"language-math math-inline\">k &lt; m \\le n</code>). Thầy yêu cầu An tính tổng giá\ntrị các số tự nhiên trong phạm vi từ 1 đến <code class=\"language-math math-inline\">n</code> có số dư là <code class=\"language-math math-inline\">k</code> trong phép chia cho m. An dễ dàng\ntính với các số nhỏ nhưng chưa thể giải được với trường hợp tổng quát. Hãy lập trình giúp An\ngiải bài toán trên.</p>\n\n<p><em><strong>Dữ liệu:</strong></em> Vào từ file <code>KTOTAL.INP</code> một dòng duy nhất chứa 3 số tự nhiên <code class=\"language-math math-inline\">n</code>, <code class=\"language-math math-inline\">m</code>, k.</p>\n\n<p><em><strong>Kết quả:</strong></em> Đưa ra file <code>KTOTAL.OUT</code> một số nguyên duy nhất là tổng các số tìm được.</p>\n\n## Sample Input 1\n\n```text\n10 3 2\n```\n\n## Sample Output 1\n\n```text\n15\n```\n\n## Sample Input 2\n\n```text\n3 1 0\n```\n\n## Sample Output 2\n\n```text\n6\n```\n\n<p><strong>Giải thích ví dụ 1:</strong> Các số đó là 2, 5, 8.</p>\n\n<p><strong>Giải thích ví dụ 2:</strong> Các số đó là 1, 2, 3.</p>\n\n<p><strong>Subtasks:</strong></p>\n\n<ul>\n<li>Subtask 1 (3.5 điểm): <code class=\"language-math math-inline\">n \\le 10^{5}</code></li>\n<li>Subtask 2 (1.0 điểm): <code class=\"language-math math-inline\">10^{5} \\le m, n \\le 2 \\times 10^{9}</code></li>\n<li>Subtask 3 (1.0 điểm): <code class=\"language-math math-inline\">n \\le 2 \\times 10^{9}</code></li>\n<li>Subtask 4 (0.5 điểm): <code class=\"language-math math-inline\">n \\le 5 \\times 10^{9}</code></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hungyen2026_b1"
+}

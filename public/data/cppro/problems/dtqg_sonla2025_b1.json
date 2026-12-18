@@ -1,0 +1,13 @@
+{
+  "id": 2092,
+  "slug": "dtqg_sonla2025_b1",
+  "problem_code": "dtqg_sonla2025_b1",
+  "title": "ĐTQG Sơn La 2025 - Bài 1: Số may mắn",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Tại một quốc gia nọ, người ta quan niệm số may mắn là những số chỉ có các chữ số thuộc tập “~6, 8~”. Ví dụ các số ~6, 8, 66, 668, 888~ là những số may mắn, còn các số ~678, 80, 608~ thì không phải số may mắn.\n\n**Yêu cầu:** Với ~n~ cho trước, hãy đếm số lượng số may mắn có không quá ~n~ chữ số.\n\n## Input\n\nNhập từ tệp văn bản `LUCKYID.INP` gồm một số nguyên dương ~n~ (~1 \\le  n \\le  10^{18}~).\n\n## Output\n\nGhi ra tệp văn bản `LUCKYID.OUT` một số nguyên duy nhất là số lượng số may mắn có không quá ~n~ chữ số. Do số lượng này có thể rất lớn nên chỉ ghi ra phần dư khi chia cho ~10^{9} + 7~.\n\n## Sample Input 1\n\n```text\n2\n```\n\n## Sample Output 1\n\n```text\n6\n```\n\n## Note 1\n\nCó 6 số may mắn là ~6, 8, 66, 68, 86, 88~.\n\n## Sample Input 2\n\n```text\n5\n```\n\n## Sample Output 2\n\n```text\n62\n```\n\n## Giới hạn\n\n- Subtask #1: ~50\\%~ số điểm của bài có ~1 \\le  n \\le  60~;\n- Subtask #2: ~30\\%~ số điểm tiếp theo có ~61 \\le  n \\le  10^{6}~;\n- Subtask #3: ~20\\%~ số điểm còn lại không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2025_b1"
+}

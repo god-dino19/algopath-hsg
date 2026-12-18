@@ -1,0 +1,13 @@
+{
+  "id": 620,
+  "slug": "dtqg_bacninh2025_bai2",
+  "problem_code": "dtqg_bacninh2025_bai2",
+  "title": "Chọn ĐTQG Bắc Ninh 2025 - Bài 2: Khóa",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Một hệ thống khóa gồm ~N~ ô. Các ô được đánh số từ ~1~ đến ~N~, mỗi ô có thể là 1 trong 3 trạng thái: ~0, 1, 2~. Ban đầu tất cả các ô đều ở trạng thái ~0~. NIGI thực hiện ~T~ lần thay đổi trạng thái của các ô, lần thay đổi thứ ~i~ (~i = 1, 2, 3, \\dots, T~) sẽ thay đổi trạng thái của tất cả các ô từ vị trí ~a_i~ đến ~b_i~ (~1 \\le a_i \\le b_i \\le N~). Nguyên tắc thay đổi như sau:\n\n- Nếu ô đang trạng thái ~0~ sẽ chuyển sang trạng thái ~1~.\n- Nếu ô đang trạng thái ~1~ sẽ chuyển sang trạng thái ~2~.\n- Nếu ô đang trạng thái ~2~ sẽ chuyển sang trạng thái ~0~.\n\nCho biết ~T~ lần thay đổi, lần thứ ~i~ thay đổi trạng thái của tất cả các ô từ vị trí ~a_i~ đến ~b_i~. Hãy cho biết, sau khi kết thúc ~T~ lần thì hệ thống có bao nhiêu ô ở trạng thái ~0~?\n\n## Input\n\n- Dòng đầu chứa hai số nguyên dương ~N~ và ~T~.\n- Dòng thứ ~i~ trong ~T~ dòng tiếp theo chứa hai số nguyên dương ~a_i, b_i~ (~1 \\le a_i \\le b_i \\le N~).\n\n## Output\n\n- Một số nguyên là số lượng ô có trạng thái ~0~ sau ~T~ lần thay đổi.\n\n## Subtask\n\n- **Subtask 1 (25% số điểm):** ~N \\le 10^6, T = 1~.\n- **Subtask 2 (25% số điểm):** ~N \\le 10^3, T \\le 10^5~.\n- **Subtask 3 (40% số điểm):** ~N \\le 10^6, T \\le 10^5~.\n- **Subtask 4 (10% số điểm):** ~N \\le 10^9, T \\le 10^5~.\n\n## Sample Input\n```text\n5 3\n2 4\n3 5\n3 5\n```\n\n## Sample Output\n```text\n3\n```\n\n## Note\n\n- Hệ thống gồm 5 ô ban đầu đều ở trạng thái ~0~.\n- Lần 1 (đoạn ~[2, 4]~): trạng thái trở thành ~[0, 1, 1, 1, 0]~.\n- Lần 2 (đoạn ~[3, 5]~): trạng thái trở thành ~[0, 1, 2, 2, 1]~.\n- Lần 3 (đoạn ~[3, 5]~): trạng thái trở thành ~[0, 1, 0, 0, 2]~.\n- Kết thúc 3 lần, các ô ở vị trí 1, 3, 4 có trạng thái ~0~. Vậy có 3 ô ở trạng thái ~0~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_bacninh2025_bai2"
+}

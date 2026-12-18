@@ -1,0 +1,13 @@
+{
+  "id": 271,
+  "slug": "ts10_danang2026_bai3",
+  "problem_code": "ts10_danang2026_bai3",
+  "title": "TS10 Đà Nẵng - 2026 - Bài 3: Giao thông",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong lộ trình xây dựng Đà Nẵng trở thành \"Thành phố thông minh\", thành phố triển khai một hệ thống camera AI để quản lí và tối ưu hóa dòng chảy giao thông tại các tuyến đường huyết mạch như Trần Phú, Bạch Đằng, Lê Duẩn...\n\nHệ thống ghi nhận lưu lượng xe tại ~n~ điểm kiểm soát liên tiếp, tạo thành một dãy số nguyên dương ~a_1, a_2, ..., a_n~. Vào những giờ cao điểm, việc tính toán lưu lượng và phân luồng cho các phương tiện giao thông là một trong những nhiệm vụ hết sức cần thiết đối với trung tâm điều hành.\n\nYêu cầu: Cho ~n~ điểm kiểm soát ~a_1, a_2, ..., a_n~ (~1 \\le a_i \\le 10^9, 1 \\le i \\le n~), điểm thứ ~i~ có lưu lượng ~a_i~ xe. Hãy tính tổng lưu lượng xe lớn nhất của ~n~ điểm kiểm soát trên nhưng phải thoả điều kiện không lấy 3 điểm liên tiếp?\n\nDữ liệu: Đọc từ tệp văn bản TRANS.INP gồm:\n- Dòng đầu tiên chứa số nguyên dương ~n~ (~1 \\le n \\le 10^6~) điểm kiểm soát;\n- Dòng thứ 2 chứa ~n~ số nguyên ~a_i~ là lưu lượng xe tại điểm kiểm soát thứ ~i~ (~1 \\le a_i \\le 10^9~).\n\nKết quả: Ghi ra tệp văn bản TRANS.OUT một số nguyên là giá trị lớn nhất tìm được.\n\nVí dụ:\n\n**TRANS.INP**\n```\n4\n9 3 5 4\n```\n\n**TRANS.OUT**\n```\n18\n```\n\n**GIẢI THÍCH**\nLưu lượng 3 điểm kiểm soát không liên tiếp lớn nhất là: 9+5+4 = 18.\n\n**TRANS.INP**\n```\n6\n6 10 13 9 8 1\n```\n\n**TRANS.OUT**\n```\n33\n```\n\n**GIẢI THÍCH**\nCó 6 điểm kiểm soát lưu lượng xe và xét các phương án (PA) tính tổng với 3 điểm kiểm soát không liên tiếp:\n- PA1: 6, 10, 9, 8 => tổng lưu lượng là: 33\n- PA2: 6, 13, 9, 1 => tổng lưu lượng là: 29\n- PA3: 10, 13, 8, 1 => tổng lưu lượng là: 32\n...\n=> Phương án 1 có tổng lớn nhất là 33.\n\nRàng buộc:\n- Có 30% số tests ứng với 30% số điểm thoả mãn: ~1 \\le n \\le 100; 1 \\le a_i \\le 10^5~;\n- Có 30% số tests ứng với 30% số điểm thoả mãn: ~100 < n \\le 10^5; 1 \\le a_i \\le 10^4~;\n- Có 40% số tests ứng với 40% số điểm thoả mãn: ~10^5 < n \\le 10^6; 10^4 < a_i \\le 10^9~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_danang2026_bai3"
+}

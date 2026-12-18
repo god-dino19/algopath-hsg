@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4712,
+    "problem_code": "dtqg_laocai2025_bai1",
+    "title": "Chọn ĐTQG Lào Cai 2025 - Bài 1: Chia đất",
+    "points": 70.0,
+    "public_slug": "dtqg_laocai2025_bai1",
+    "problem_url": "/problems/dtqg_laocai2025_bai1"
+  },
+  {
+    "id": 4713,
+    "problem_code": "dtqg_laocai2025_bai2",
+    "title": "Chọn ĐTQG Lào Cai 2025 - Bài 2: Cuộc đua kì thú",
+    "points": 70.0,
+    "public_slug": "dtqg_laocai2025_bai2",
+    "problem_url": "/problems/dtqg_laocai2025_bai2"
+  },
+  {
+    "id": 4714,
+    "problem_code": "dtqg_laocai2025_bai3",
+    "title": "Chọn ĐTQG Lào Cai 2025 - Bài 3: Kết nối",
+    "points": 60.0,
+    "public_slug": "dtqg_laocai2025_bai3",
+    "problem_url": "/problems/dtqg_laocai2025_bai3"
+  },
+  {
+    "id": 4715,
+    "problem_code": "dtqg_laocai2025_bai4",
+    "title": "Chọn ĐTQG Lào Cai 2025 - Bài 4:  Bán hàng",
+    "points": 70.0,
+    "public_slug": "dtqg_laocai2025_bai4",
+    "problem_url": "/problems/dtqg_laocai2025_bai4"
+  },
+  {
+    "id": 4716,
+    "problem_code": "dtqg_laocai2025_bai5",
+    "title": "Chọn ĐTQG Lào Cai 2025 - Bài 5: Tập số",
+    "points": 70.0,
+    "public_slug": "dtqg_laocai2025_bai5",
+    "problem_url": "/problems/dtqg_laocai2025_bai5"
+  },
+  {
+    "id": 4717,
+    "problem_code": "dtqg_laocai2025_bai6",
+    "title": "Chọn ĐTQG Lào Cai 2025 - Bài 6: Hành trình",
+    "points": 60.0,
+    "public_slug": "dtqg_laocai2025_bai6",
+    "problem_url": "/problems/dtqg_laocai2025_bai6"
+  }
+]

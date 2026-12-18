@@ -1,0 +1,13 @@
+{
+  "id": 1365,
+  "slug": "hsg9_ninhbinh2026_b2",
+  "problem_code": "hsg9_ninhbinh2026_b2",
+  "title": "HSG9 Ninh Bình 2026 - Bài 2: Số đặc biệt",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Số đặc biệt là số chia hết cho tích các chữ số của nó. Ví dụ, số 5 là số đặc biệt vì 5 chia hết cho 5; số 12 là số đặc biệt vì 12 chia hết cho 2 ~(1\\times 2=2)~; số 102 không phải là số đặc biệt vì tích các chữ số của nó bằng 0 ~(1\\times 0\\times 2=0)~.\n\n**Yêu cầu:** Cho dãy số ~A~ gồm ~n~ số nguyên dương ~a_1,a_2,\\ldots,a_n~ và 2 số nguyên dương ~l,r~. Hãy liệt kê các số đặc biệt theo đúng thứ tự xuất hiện trong đoạn ~a_l,a_{l+1},\\ldots,a_r~.\n\n**Dữ liệu vào:** trong tệp **SODB.INP**\n\n- Dòng đầu theo thứ tự gồm ba số nguyên dương ~n,l,r~ ~(1\\le n\\le 10^5;\\ 1\\le l\\le r\\le n)~.\n- Dòng thứ hai gồm ~n~ số nguyên dương ~a_1,a_2,\\ldots,a_n~ ~(a_i\\le 10^9;\\ 1\\le i\\le n)~.\n\n**Kết quả:** trong tệp **SODB.OUT** gồm duy nhất một dòng ghi các số đặc biệt tìm được, các số cách nhau một dấu cách. Nếu không tìm được số đặc biệt nào thì in ra -1.\n\n## Sample Input\n\n```text\n8 2 5\n2 12 15 20 5 28 36 39\n```\n\n## Sample Output\n\n```text\n12 15 5\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_ninhbinh2026_b2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2043,
+  "slug": "ts10_quangtri2025_bai3",
+  "problem_code": "ts10_quangtri2025_bai3",
+  "title": "TS10 Quảng Trị 2025 - Bài 3: Chia kẹo",
+  "difficulty": "hard_mid",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Tý có <code class=\"language-math math-inline\">A</code> cái kẹo chanh, <code class=\"language-math math-inline\">B</code> cái kẹo dừa và muốn chia tất cả cho vài người bạn. Tý nhẩm tính: nếu mỗi bạn\nnhận được số kẹo bằng nhau với mỗi loại thì sẽ có bao nhiêu cách để chia.</p>\n\n<p><em>Ví dụ:</em> Với <code class=\"language-math math-inline\">A = 4, B = 12</code>, có ba cách chia:</p>\n\n<ol>\n<li>Nếu chia cho một bạn thì bạn đó sẽ nhận 4 cái kẹo chanh và 12 cái kẹo dừa;</li>\n<li>Nếu chia cho hai bạn thì mỗi bạn sẽ nhận 2 cái kẹo chanh và 6 cái kẹo dừa;</li>\n<li>Và nếu chia cho bốn bạn thì mỗi bạn sẽ nhận 1 cái kẹo chanh và 3 cái kẹo dừa.</li>\n</ol>\n\n<p><strong>Yêu cầu:</strong> Hãy giúp Tý tìm và ghi ra tất cả các cách có thể chia hết số kẹo cho các bạn sao cho mỗi\nbạn luôn nhận được số kẹo bằng nhau mỗi loại. Giả sử Tý có vô số bạn bè để chia kẹo.</p>\n\n<p><strong>Dữ liệu vào</strong> từ tệp văn bản <code>CAU3.INP</code>: gồm một dòng chứa hai số nguyên <code class=\"language-math math-inline\">A</code>, <code class=\"language-math math-inline\">B</code> cách nhau dấu cách\n(<code class=\"language-math math-inline\">1 \\le A, B \\le 10^{17}</code>).</p>\n\n<p><strong>Kết quả</strong> ghi ra tệp văn bản <code>CAU3.OUT</code>: tương ứng với mỗi cách chia ghi ra ba số nguyên <code class=\"language-math math-inline\">n</code>, <code class=\"language-math math-inline\">x</code>, <code class=\"language-math math-inline\">y</code>\ncách nhau dấu cách. Số <code class=\"language-math math-inline\">n</code> là số bạn mà Tý có thể chia kẹo. Số <code class=\"language-math math-inline\">x</code> và <code class=\"language-math math-inline\">y</code> là số kẹo chanh và kẹo dừa mà mỗi\nbạn nhận được trong cách chia đó. Mỗi cách chia ghi ra đúng một lần và theo thứ tự tăng của n.</p>\n\n<p><strong>Chấm điểm:</strong></p>\n\n<ul>\n<li>30% số tests tương ứng 30% số điểm của bài có <code class=\"language-math math-inline\">A, B \\le 10^{7}</code>;</li>\n<li>30% số tests khác tương ứng 30% số điểm của bài có <code class=\"language-math math-inline\">A, B \\le 10^{12}</code>;</li>\n<li>40% số tests còn lại tương ứng 40% số điểm của bài không có ràng buộc gì thêm.</li>\n</ul>\n\n## Sample Input\n\n```text\n4 12\n```\n\n## Sample Output\n\n```text\n1 4 12\n2 2 6\n4 1 3\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangtri2025_bai3"
+}

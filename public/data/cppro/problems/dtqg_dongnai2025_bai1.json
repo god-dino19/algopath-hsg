@@ -1,0 +1,13 @@
+{
+  "id": 1543,
+  "slug": "dtqg_dongnai2025_bai1",
+  "problem_code": "dtqg_dongnai2025_bai1",
+  "title": "ĐTQG Đồng Nai 2025 - Bài 1: Trạm quan trắc",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một viện nghiên cứu khí tượng thuỷ văn đặt ~N~ trạm quan trắc dọc theo một con sông lớn để theo dõi mực nước và thu thập dữ liệu. Vị trí các trạm được biểu diễn trên một trục số. Trạm thứ ~i~ nằm ở vị trí ~x_i~, chứa ~g_i~ đơn vị dữ liệu và có ~r_i~ đơn vị đá dùng để làm kè chống lũ. Không có hai trạm nào cùng vị trí.\n\nĐể bảo vệ các trạm trong mùa mưa lũ, viện muốn xây tối đa ~K~ đoạn kè rời nhau dọc bờ sông. Mỗi đoạn kè có thể có độ dài khác nhau. Chi phí (số đơn vị đá) để xây một đoạn kè từ vị trí ~x_a~ đến ~x_b~ (~x_a < x_b~) bằng đúng ~x_b - x_a~ đơn vị, và số đá này chỉ được lấy từ các trạm có vị trí thuộc đoạn ~[x_a, x_b]~. Nói cách khác, nếu muốn xây một đoạn kè từ ~x_a~ đến ~x_b~ thì tổng số đơn vị đá ~r_i~ của tất cả các trạm nằm trong ~[x_a, x_b]~ phải không nhỏ hơn ~x_b - x_a~. Mỗi đoạn kè sẽ bảo vệ toàn bộ dữ liệu của các trạm nằm bên trong nó và mỗi trạm chỉ thuộc nhiều nhất một đoạn kè.\n\n**Yêu cầu.** Hãy chọn (tối đa) ~K~ đoạn kè sao cho tổng giá trị dữ liệu được bảo vệ là lớn nhất.\n\n## Input\n\nĐọc từ tệp `QUANTRAC.INP`:\n\n- Dòng đầu chứa hai số nguyên dương ~N~ và ~K~ (~1 \\le N \\le 2000~, ~1 \\le K \\le 10~).\n- ~N~ dòng tiếp theo, dòng thứ ~i~ gồm ba số nguyên ~x_i, g_i, r_i~ biểu thị vị trí, lượng dữ liệu và số đơn vị đá của trạm ~i~.\n\nRàng buộc: ~|x_i| \\le 10^9~, ~1 \\le g_i \\le 10^9~, ~1 \\le r_i \\le 10^6~.\n\n## Output\n\nGhi ra tệp `QUANTRAC.OUT` một số nguyên duy nhất là tổng giá trị dữ liệu lớn nhất có thể được bảo vệ.\n\n## Chấm điểm\n\n- 30% số test (ứng với 30% số điểm) có ~K = 1~.\n- 70% số test (ứng với 70% số điểm) không có ràng buộc gì thêm.\n\n## Ví dụ 1\n\n### Input\n```text\n6 2\n20 100 4\n0 100 3\n1 10 1\n9 10 1\n11 80 1\n12 80 4\n```\n\n### Output\n```text\n370\n```\n\n## Ví dụ 2\n\n### Input\n```text\n6 4\n20 100 4\n0 100 3\n1 10 1\n9 10 1\n11 80 1\n12 80 4\n```\n\n### Output\n```text\n380\n```\n\n## Giải thích\n\nVí dụ 1: Xây tối đa ~K = 2~ đoạn kè.\n\n- Đoạn kè thứ nhất ~[0,1]~ chứa trạm 2 và 3: tổng dữ liệu bảo vệ bằng 110.\n- Đoạn kè thứ hai ~[11,20]~ chứa trạm 1, 5, 6: tổng dữ liệu bảo vệ bằng 260.\n\nTổng là ~110 + 260 = 370~, là giá trị lớn nhất có thể.\n\nVí dụ 2: ~K = 4~. Chỉ cần 3 đoạn kè để bảo vệ toàn bộ dữ liệu:\n\n- ~[0,1]~ bảo vệ 110.\n- ~[9,10]~ bảo vệ 10.\n- ~[11,20]~ bảo vệ 260.\n\nTổng bằng 380, là lớn nhất có thể.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2025_bai1"
+}

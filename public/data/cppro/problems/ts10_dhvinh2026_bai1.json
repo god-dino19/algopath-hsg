@@ -1,0 +1,13 @@
+{
+  "id": 101,
+  "slug": "ts10_dhvinh2026_bai1",
+  "problem_code": "ts10_dhvinh2026_bai1",
+  "title": "TS10 Đại học Vinh 2026 - Bài 1: Mật mã thông minh",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Gia đình Phúc vừa lắp đặt một hệ thống khóa cửa thông minh cho ngôi nhà mới. Để đảm bảo an toàn, hệ thống khóa yêu cầu tạo một mật mã mở cửa là chuỗi các chữ số. Phúc đề xuất tạo ra một mật mã đặc biệt dựa vào thông tin tổng hợp từ bố và mẹ. Theo đó, mỗi người chọn ra bộ ba số nguyên dương nhỏ hơn ~10^{9}~, Phúc sẽ tạo mật mã mở cửa là số nguyên dương nhỏ nhất vừa chia hết cho tổng bộ số của bố và tổng bộ số của mẹ.\n\nHãy viết chương trình giúp Phúc tạo được mật mã mở cửa như mong muốn.\n\n## Input\n\n- Dòng 1 chứa bộ ba số nguyên dương mẹ chọn, cách nhau một dấu cách trống.\n- Dòng 2 chứa bộ ba số nguyên dương bố chọn, cách nhau một dấu cách trống.\n\n## Output\n\nIn ra một số nguyên duy nhất là mật mã mở cửa.\n\n## Sample Input \n\n```\n200 300 600\n110 220 330\n```\n\n## Sample Output \n\n```\n3300\n```\n\n## Note\n\nTổng bộ ba số của mẹ là: ~200+300+600=1100~.\nTổng bộ ba số của bố là: ~110+220+330=660~.\nSố nguyên dương nhỏ nhất vừa chia hết cho ~1100~ và ~660~ là ~3300~. Mật mã mở cửa được lựa chọn là: ~3300~.\n\n**Giới hạn:**\n- 50% số test ứng với bộ ba số của bố và mẹ thỏa mãn: ~0 <~ mỗi số ~\\le 10^{6}~.\n- 50% số test ứng với bộ ba số của bố và mẹ thỏa mãn: ~10^{6} <~ mỗi số ~\\le 10^{9}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhvinh2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1811,
+  "slug": "hsg12_tphochiminh2026_b1",
+  "problem_code": "hsg12_tphochiminh2026_b1",
+  "title": "HSG12 Thành phố Hồ Chí Minh 2026 - Bài 1: Biên độ",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số ~T_n(x_1,x_2,x_3,....,x_n)~ biết rằng biên độ nhiệt của ~T_n~ sẽ bằng nhiệt độ lớn nhất trừ đi nhiệt độ nhỏ nhất, hay nói cách khác:\n\n~B = \\max(T_n) - \\min(T_n)~\n\nVí dụ ~T_3(6,8,2)~ thì ~B = \\max - \\min = 8 - 2 = 6~\n\nYêu cầu: Tính **tổng** biên độ nhiệt của mọi đoạn con **liên tiếp** của dãy số cho trước.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên dương ~N~ ~(N \\le 10^6)~\n- Dòng tiếp theo chứa ~N~ số nguyên dương ~A_1,A_2,A_3,....,A_n~ ~(A_i \\le 10^6)~\n\n## Output\n\n- Một dòng duy nhất là tổng biên độ nhiệt của mọi đoạn con liên tiếp của dãy số trên.\n\n## Sample Input\n\n```text\n4\n6 6 8 2\n```\n\n## Sample Output\n\n```text\n22\n```\n\n## Subtask\n\n- Subtask 1 (20%): ~N \\le 100~\n- Subtask 2 (20%): ~N \\le 5000~\n- Subtask 3 (60%): ~N \\le 10^6~",
+  "statement_pdf_url": "/pdf/9dddd517-035d-434e-83a6-a114c09b7a06.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_tphochiminh2026_b1"
+}

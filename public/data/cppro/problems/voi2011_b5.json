@@ -1,0 +1,13 @@
+{
+  "id": 2292,
+  "slug": "voi2011_b5",
+  "problem_code": "voi2011_b5",
+  "title": "VOI 11 Bài 5: Trò chơi chẵn lẻ",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Trò chơi chẵn lẻ là trò chơi hai đối thủ được mô tả như sau: Xuất phát từ bảng trò chơi là một bảng vuông kích thước $n \\times n$ gồm $n$ dòng và $n$ cột. Các dòng của bảng được đánh số từ $1$ đến $n$, từ trên xuống dưới. Các cột của bảng được đánh số từ $1$ đến $n$, từ trái qua phải. Trên mỗi ô của bảng ghi một số nguyên. Hai đối thủ luân phiên thực hiện nước đi. Đối thủ đến lượt chơi của mình được phép xoá dòng cuối cùng nếu tổng các số trên dòng đó là số chẵn hoặc là cột cuối cùng nếu tổng các số trên cột đó là số chẵn.\n\nĐối thủ thắng cuộc là người xoá được ô cuối cùng của bảng hoặc sau khi thực hiện nước đi của mình thì tổng các số trên dòng cuối cùng và tổng các số trên cột cuối cùng của bảng đều là số lẻ.\n\n**Yêu cầu:** Cho biết bảng số của trò chơi, hãy xác định xem người đi trước có cách chơi giành phần thắng hay không?\n\n## Input\n\nVào từ file văn bản `PARIGAME.INP`:\n\n- Dòng thứ nhất chứa số nguyên dương $k$ là số lượng bộ dữ liệu;\n- Tiếp theo là $k$ nhóm dòng, mỗi nhóm dòng tương ứng với một bộ dữ liệu có dạng:\n  - Dòng thứ nhất chứa số nguyên dương $n$ ($n \\le 500$).\n  - Dòng thứ $i$ trong số $n$ dòng tiếp theo chứa $n$ số nguyên dương (mỗi số không vượt quá $10^9$) là các số trên dòng thứ $i$ của bảng trò chơi, $i = 1, 2, \\ldots, n$.\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `PARIGAME.OUT` gồm $k$ dòng, mỗi dòng là kết quả tương ứng với một bộ dữ liệu theo thứ tự xuất hiện trong file dữ liệu vào: ghi thông báo ‘YES’ nếu người đi trước có cách chơi giành phần thắng và ‘NO’ trong trường hợp ngược lại.\n\n## Sample Input\n```\n2\n3\n1 2 2\n1 2 3\n2 3 1\n4\n2 2 2 2\n2 2 2 2\n2 2 2 2\n2 2 2 2\n```\n\n## Sample Output\n```\nYES\nNO\n```\n\n## Subtask\n\n- **Ràng buộc**: $50\\%$ số tests ứng với $50\\%$ số điểm của bài có $n \\le 50$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2011_b5"
+}

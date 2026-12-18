@@ -1,0 +1,13 @@
+{
+  "id": 2112,
+  "slug": "dtqg_vinhlong2025_b3",
+  "problem_code": "dtqg_vinhlong2025_b3",
+  "title": "ĐTQG Vĩnh Long 2025 - Bài 3: Ghép đôi",
+  "difficulty": "hard",
+  "full_score": "2350.00",
+  "statement_format": "markdown",
+  "statement_md": "Đầu năm học mới, để tăng cường tình đoàn kết trong học sinh, nhà trường tổ chức trò chơi cho ~N~ học sinh tham gia. Mỗi học sinh được cấp một mã số là các số nguyên ~a_{1}, a_{2}, \\ldots , a_{N}~ (~0 \\le  a_{i} \\le  10^{9}~). Người quản trò yêu cầu các học sinh cần ghép đôi lại thành từng cặp với nhau để tham gia trò chơi, điều kiện là tổng mã số của từng cặp đôi một với các cặp khác không chênh lệch quá giá trị ~K~ do người quản trò đặt ra, để học sinh không mất quá nhiều thời gian tìm người ghép đôi, người quản trò quy ước ~K~ chỉ nhận giá trị 0 hoặc 1. Có thể có những học sinh sẽ không được ghép với bạn khác (những học sinh này sẽ hỗ trợ làm trọng tài) và mỗi học sinh nếu được ghép chỉ thuộc một cặp duy nhất.\n\n**Yêu cầu:** Cho biết số lượng cặp học sinh nhiều nhất tìm được mà tổng mã số của từng cặp đôi một với các cặp khác chênh lệch nhau không vượt quá ~K~.\n\n## Input\n\nVào từ file văn bản `CGHEPDOI.INP` gồm:\n\n- Dòng thứ nhất chứa hai số nguyên ~N, K~ (~0 < N \\le  2\\times 10^{3}, 0 \\le  K \\le  1~) lần lượt là số lượng học sinh tham gia và giá trị do người quản trò đặt ra;\n- Dòng thứ hai chứa ~N~ số nguyên ~a_{1}, a_{2}, \\ldots , a_{N}~ (~0 \\le  a_{i} \\le  10^{9}~) lần lượt là mã số của các học sinh.\n\nCác số trên cùng dòng cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `CGHEPDOI.OUT` gồm một số nguyên duy nhất là giá trị cần tìm.\n\n## Sample Input 1\n\n```text\n7 0\n2 4 1 3 5 6 1\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Note 1\n\n*Một trong các phương án ghép đôi là ~2-5, 4-3, 1-6~ (tổng mã số của các cặp đôi một chênh lệch là 0)*\n\n## Sample Input 2\n\n```text\n6 1\n1 2 3 10 30 3\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Note 2\n\n*Phương án ghép đôi là ~1-3, 2-3~ (tổng mã số của các cặp đôi một chênh lệch không quá 1)*\n\n## Ràng buộc\n\n- Subtask 1: Có ~4/12~ test có ~2 \\le  N \\le  10, K = 0~;\n- Subtask 2: Có ~4/12~ test có ~10 < N \\le  100, K = 1~;\n- Subtask 3: Số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2025_b3"
+}

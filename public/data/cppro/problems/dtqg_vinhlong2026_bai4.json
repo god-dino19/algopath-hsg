@@ -1,0 +1,13 @@
+{
+  "id": 1047,
+  "slug": "dtqg_vinhlong2026_bai4",
+  "problem_code": "dtqg_vinhlong2026_bai4",
+  "title": "ĐTQG Vĩnh Long 2026 - Bài 4: Mã hóa không gian - DZERO27",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Vào năm 2027, Chiến dịch Giám sát Không gian số Quốc gia triển khai Vệ tinh \"VNASAT-2027\" để thu thập dữ liệu định vị quỹ đạo. Để bảo mật đường truyền thông tin về Trung tâm Điều hành Mặt đất, hệ thống nén dữ liệu dưới dạng một khối mã hóa $N!$ ($N$ giai thừa) cực lớn.\n\nTuy nhiên, do ảnh hưởng của nhiễu bức xạ không gian, các bit dữ liệu tương ứng với các chữ số $0$ liên tiếp tính từ cuối của giá trị $N!$ bị suy hao tần số và biến dạng hoàn toàn. Để khôi phục chính xác cấu trúc khung truyền tín hiệu, hệ thống giải mã tự động cần xác định chính xác số lượng chữ số $0$ bị mất này.\n\nBiết rằng tham số nén $N$ có giá trị lên tới $10^{18}$. Nếu tính trực tiếp giá trị $N!$ thì bộ nhớ của vệ tinh sẽ bị tràn ngay lập tức. Do dung lượng của thanh ghi giải mã năm 2027 có giới hạn, Trung tâm Điều hành yêu cầu chương trình phải xuất ra kết quả là số lượng chữ số $0$ liên tiếp tính từ cuối của $N!$, được chia lấy dư cho $10^9+7$ (1000000007).\n\n**Yêu cầu:** Hãy viết chương trình xử lý nhanh tín hiệu không gian số này giúp Trung tâm Điều hành trước khi Vệ tinh di chuyển sang vùng khuất sóng.\n\n## Input\n\nDữ liệu vào từ file văn bản `DZERO27.INP`:\n\n- Một dòng duy nhất chứa một số nguyên dương $N$ ($1\\le N\\le10^{18}$).\n\n## Output\n\nGhi ra file văn bản `DZERO27.OUT`:\n\n- In ra một số nguyên duy nhất là số lượng chữ số $0$ liên tiếp tính từ cuối của $N!$ sau khi chia lấy dư cho $10^9+7$.\n\n## Sample Input\n\n```text\n10\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n$10! = 3628800$, có $2$ chữ số $0$ liên tiếp ở cuối.\n\n## Subtask\n\n- 40% số test ứng với 40% số điểm với $N\\le10$.\n- 25% số test ứng với 25% số điểm với $N\\le10^3$.\n- 35% số test ứng với 35% số điểm với $N\\le10^6$.",
+  "statement_pdf_url": "/pdf/3306e276-780e-4d91-a485-72fd46daf403.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2026_bai4"
+}

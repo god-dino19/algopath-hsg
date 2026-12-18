@@ -1,0 +1,13 @@
+{
+  "id": 1120,
+  "slug": "dtqg_daklak2025_bai6",
+  "problem_code": "dtqg_daklak2025_bai6",
+  "title": "ĐTQG Đăk Lăk 2025 - Bài 6: Nâng cấp thành phố",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Vương quốc Alpha nổi tiếng với hệ thống giao thông thần kỳ. Vương quốc có $N$ thành phố được đánh số từ $1$ đến $N$. Thành phố $i$ được gán một giá trị gọi là năng lượng đặc trưng $a_i$ $(1 \\le i \\le N)$. Giữa hai thành phố $u, v$ bất kỳ $(u \\ne v)$ đều có một con đường hai chiều nối trực tiếp với chi phí di chuyển là $a_u \\times a_v$.\n\nNhà vua muốn quản lý và cải tạo hệ thống giao thông này. Ông đã đưa ra danh sách gồm $M$ yêu cầu, thuộc hai loại:\n\n1. Nâng cấp thành phố: Thay đổi năng lượng của thành phố $u$ thành giá trị mới là $k$.\n2. Truy vấn hành trình: Tìm toán chi phí nhỏ nhất để đi từ thành phố $u$ đến thành phố $v$.\n\n**Yêu cầu:** Hãy thực hiện lần lượt $M$ yêu cầu của nhà vua, khi gặp loại truy vấn hành trình hãy đưa ra chi phí nhỏ nhất để đi từ thành phố $u$ đến thành phố $v$ trong truy vấn đó.\n\n## Input\n\nĐọc từ tệp **BAI6.INP** có cấu trúc:\n\n- Dòng đầu tiên chứa số nguyên dương $N, M$ $(N, M \\le 10^5)$;\n- Dòng thứ hai chứa $N$ số tự nhiên $a_1, a_2, \\ldots, a_N$ $(a_i \\le 10^6)$;\n- $M$ dòng tiếp theo, mỗi dòng thể hiện một trong hai loại yêu cầu có dạng:\n  - `1 u k`: Thay đổi năng lượng thành phố $u$ thành giá trị $k$ $(0 \\le k \\le 10^6)$;\n  - `2 u v`: Tìm chi phí nhỏ nhất để đi từ thành phố $u$ đến thành phố $v$ $(1 \\le u, v \\le N)$.\n\n## Output\n\nGhi ra tệp **BAI6.OUT** như sau:\n\nVới mỗi yêu cầu loại 2 (truy vấn hành trình) ghi ra một số nguyên duy nhất trên một dòng thể hiện chi phí nhỏ nhất để đi từ thành phố $u$ đến thành phố $v$.\n\n## Sample Input\n\n```text\n4 3\n2 6 3 4\n2 4 1\n1 2 1\n2 1 4\n```\n\n## Sample Output\n\n```text\n8\n6\n```\n\n## Subtask\n\n- Có 25% số test tương ứng 25% số điểm với $N, M \\le 200$;\n- Có 25% số test khác tương ứng 25% số điểm với $N, M \\le 700$;\n- Có 25% số test khác tương ứng 25% số điểm với $N \\le 100$ và có nhiều nhất $10$ truy vấn loại 1;\n- Có 25% số test khác tương ứng 25% số điểm không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_daklak2025_bai6"
+}

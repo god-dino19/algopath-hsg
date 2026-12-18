@@ -1,0 +1,34 @@
+[
+  {
+    "id": 122,
+    "problem_code": "ts10_bacninh2026_bai1",
+    "title": "TS10 Bắc Ninh 2026 - Bài 1: Cặp số đặc biệt",
+    "points": 30.0,
+    "public_slug": "ts10_bacninh2026_bai1",
+    "problem_url": "/problems/ts10_bacninh2026_bai1"
+  },
+  {
+    "id": 123,
+    "problem_code": "ts10_bacninh2026_bai2",
+    "title": "TS10 Bắc Ninh 2026 - Bài 2: Bức Tranh",
+    "points": 30.0,
+    "public_slug": "ts10_bacninh2026_bai2",
+    "problem_url": "/problems/ts10_bacninh2026_bai2"
+  },
+  {
+    "id": 124,
+    "problem_code": "ts10_bacninh2026_bai3",
+    "title": "TS10 Bắc Ninh 2026 - Bài 3: Hình vuông",
+    "points": 20.0,
+    "public_slug": "ts10_bacninh2026_bai3",
+    "problem_url": "/problems/ts10_bacninh2026_bai3"
+  },
+  {
+    "id": 125,
+    "problem_code": "ts10_bacninh2026_bai4",
+    "title": "TS10 Bắc Ninh 2026 - Bài 4: Trao thưởng",
+    "points": 20.0,
+    "public_slug": "ts10_bacninh2026_bai4",
+    "problem_url": "/problems/ts10_bacninh2026_bai4"
+  }
+]

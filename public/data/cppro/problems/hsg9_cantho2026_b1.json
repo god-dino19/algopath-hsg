@@ -1,0 +1,13 @@
+{
+  "id": 1806,
+  "slug": "hsg9_cantho2026_b1",
+  "problem_code": "hsg9_cantho2026_b1",
+  "title": "HSG9 Cần Thơ 2026 - Bài 1: Đáp án đúng",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho các số nguyên ~X, Y, a, b, c, d~, trong đó ~a, b, c, d~ là các giá trị khác nhau và một trong 4 số là kết quả của phép tính ~X + Y~.\n\n**Yêu cầu:** Đưa ra một trong 4 chữ cái ~A, B, C~ hoặc ~D~ ứng với kết quả đúng của phép tính ~X + Y~ là ~a, b, c~ hoặc ~d~.\n\n## Input\n\nĐọc từ tệp văn bản `DAPAN.INP`,\n- Dòng đầu gồm hai số nguyên ~X, Y~ ~(1 \\le X, Y \\le 10^6)~;\n- Dòng thứ hai gồm bốn số nguyên ~a, b, c, d~ ~(1 \\le a, b, c, d \\le 2\\times 10^6)~.\n\n## Output\n\nGhi ra tệp văn bản `DAPAN.OUT`, ghi đáp án như yêu cầu.\n\n## Sample Input\n\n```text\n5 3\n6 10 8 9\n```\n\n## Sample Output\n\n```text\nC\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_cantho2026_b1"
+}

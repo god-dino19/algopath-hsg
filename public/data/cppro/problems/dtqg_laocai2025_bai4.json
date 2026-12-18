@@ -1,0 +1,13 @@
+{
+  "id": 616,
+  "slug": "dtqg_laocai2025_bai4",
+  "problem_code": "dtqg_laocai2025_bai4",
+  "title": "Chọn ĐTQG Lào Cai 2025 - Bài 4:  Bán hàng",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Nông trại $X$ bày $N$ giỏ trái cây thành một hàng, đánh số từ $1$ đến $N$. Độ ngon của giỏ thứ $i$ là $A_i$ (có thể âm). Mỗi khách chỉ được mua các giỏ liên tiếp. Mỗi giỏ chỉ bán cho tối đa một khách (có thể không bán). Có $K$ khách hàng. Độ hài lòng của một khách là tổng độ ngon của các giỏ khách đó nhận được (nếu không nhận giỏ nào thì độ hài lòng bằng $0$).\n\n**Yêu cầu:** Tính tổng độ hài lòng lớn nhất có thể đạt được của $K$ khách hàng.\n\n## Input Format\nDữ liệu vào từ tệp văn bản **SCHESMAR.INP** gồm:\n\n- Dòng đầu chứa hai số nguyên dương $N, K$ ($K \\le N \\le 3 \\cdot 10^5$).\n- Dòng thứ hai chứa $N$ số nguyên $A_1, A_2, \\dots, A_N$ ($|A_i| \\le 10^9$).\n\nCác số trên một dòng cách nhau bởi dấu cách.\n\n## Output Format\nGhi ra tệp văn bản **SCHESMAR.OUT** một số nguyên duy nhất là tổng độ hài lòng lớn nhất.\n\n## Scoring\nCó các subtask sau:\n\n- 20\\% số test: tối đa một giỏ có độ ngon âm.\n- 20\\% số test: $K = 1$.\n- 20\\% số test: $1 \\le K \\le N \\le 80$.\n- 20\\% số test: $80 < K \\le N \\le 300$.\n- 20\\% số test: $300 < K \\le N \\le 2000$.\n\n## Sample Input\n```\n6 2\n-1 4 6 -1 8 9\n```\n\n## Sample Output\n```\n27\n```\n\n## Note\nKhách 1 nhận các giỏ $2$ và $3$ (tổng $4+6=10$), khách 2 nhận các giỏ $5$ và $6$ (tổng $8+9=17$). Tổng hai khách là $27$, đây là giá trị lớn nhất.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2025_bai4"
+}

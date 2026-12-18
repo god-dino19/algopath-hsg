@@ -1,0 +1,13 @@
+{
+  "id": 1852,
+  "slug": "hsg12_dongthap2026_b2",
+  "problem_code": "hsg12_dongthap2026_b2",
+  "title": "HSG12 Đồng Tháp 2026 - Bài 2: Bộ ba số nguyên",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho số nguyên dương ~n~ và dãy gồm ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~.\n\n**Yêu cầu:** Hãy đếm số lượng bộ ba phần tử có chỉ số khác nhau ~i,j,k~ ~(i<j<k)~ sao cho ~a_i<a_j<a_k~.\n\n## Dữ liệu vào\n\nCho từ tệp văn bản **COUNT.INP** có dạng:\n\n- Dòng đầu chứa số nguyên dương ~n~ ~(1\\le n\\le 10^5)~;\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ ~(1\\le a_i\\le 10^9)~, giữa các số cách nhau ít nhất một dấu cách.\n\n## Kết quả\n\nGhi ra tệp văn bản **COUNT.OUT** gồm một dòng chứa một số nguyên duy nhất là số lượng bộ ba số nguyên tìm được.\n\n## Sample Input\n\n```text\n6\n3 9 4 7 5 8\n```\n\n## Sample Output\n\n```text\n7\n```\n\n## Giới hạn dữ liệu\n\n- Có 40% số test ứng với 40% số điểm có giá trị ~n\\le 10^2~.\n- Có 40% số test ứng với 40% số điểm có giá trị ~n\\le 10^3~.\n- Có 20% số test ứng với 20% số điểm có giá trị ~n\\le 10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dongthap2026_b2"
+}

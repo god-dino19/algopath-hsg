@@ -1,0 +1,13 @@
+{
+  "id": 123,
+  "slug": "ts10_quangngai2026_bai1",
+  "problem_code": "ts10_quangngai2026_bai1",
+  "title": "TS10 Quảng Ngãi 2026 - Bài 1",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho 2 số nguyên dương ~a, b~ (~1 \\le a \\le b~).\n\n**Yêu cầu:** Đếm số lượng số nguyên ~x~ sao cho ~a \\le x \\le b~ và ~x~ chia hết cho cả ba số ~3~, ~4~ và ~5~.\n\n## Input\nMột dòng chỉ ra hai số nguyên dương lần lượt là ~a, b~ (~1 \\le a \\le b \\le 10^{18}~) cách nhau bởi dấu cách.\n\n## Output\nMột dòng ghi ra một số nguyên là số lượng số ~x~ thỏa mãn yêu cầu bài toán.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 80% | ~a \\le b \\le 10^6~ |\n| 2 | 20% | ~a \\le b \\le 10^{18}~ |\n\n## Sample Input 1\n```text\n1 50\n```\n\n## Sample Output 1\n```text\n0\n```\n\n## Sample Input 2\n```text\n60 65\n```\n\n## Sample Output 2\n```text\n1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangngai2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 512,
+  "slug": "ts10_lamdong2026_bai2",
+  "problem_code": "ts10_lamdong2026_bai2",
+  "title": "TS10 Lâm Đồng 2026 - Bài 2: Tổng các chữ số",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một số nguyên dương ~n~.\n\nYêu cầu: Viết chương trình tính tổng các chữ số của số nguyên dương ~n~.\n\n## Input\n\nNhập từ bàn phím số nguyên dương ~n~ ~(1 \\le n \\le 10^{12})~.\n\n## Output\n\nXuất ra màn hình giá trị tìm được là tổng các chữ số của số nguyên dương ~n~.\n\n## Sample Input \n```text\n123456\n```\n\n## Sample Output \n```text\n21\n```\n\n## Subtask\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_lamdong2026_bai2"
+}

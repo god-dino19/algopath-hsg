@@ -1,0 +1,13 @@
+{
+  "id": 2154,
+  "slug": "dtqg_quangtri2025_b3",
+  "problem_code": "dtqg_quangtri2025_b3",
+  "title": "ĐTQG Quảng Trị 2025 - Vòng 1 - Bài 3: Truy vấn tổng trên đoạn",
+  "difficulty": "hard_mid",
+  "full_score": "2500.00",
+  "statement_format": "markdown",
+  "statement_md": "An rất thích làm toán, đặc biệt các bài toán số học. Có bài toán như sau: Cho dãy số nguyên ~a_1,a_2,\\ldots,a_n~ gồm ~n~ phần tử được đánh số từ ~1~ đến ~n~, để tính tổng các số trong đoạn ~[i,j]~ cho trước thì ta tính ~a_i+a_{i+1}+\\cdots+a_j~. Ví dụ cho dãy số ~2,5,-3,7,-9~ thì tổng đoạn ~[2,4]~ là ~5-3+7=9~. Biết các bạn lớp 10I năm nay học toán rất tốt nên An mở rộng bài toán như sau:\n\nCó ~Q~ truy vấn, mỗi truy vấn có hai loại:\n\n- ~1\\,x\\,y~: gán lại ~a_x=y~.\n- ~2\\,l\\,r\\,k~: tính tổng ~(a_u+a_{u+1}+\\cdots+a_v)^k~, với tất cả ~u,v~: ~l\\le u\\le v\\le r~ và ~k=1~ hoặc ~k=2~.\n\n**Yêu cầu:** Cho dãy số nguyên ~a_1,a_2,\\ldots,a_n~ với ~Q~ truy vấn như trên, các bạn hãy viết chương trình giải bài toán trên.\n\n## Input\n\n- Dòng đầu tiên ghi số nguyên dương ~n,Q~ (~1\\le n,Q\\le 5\\cdot 10^5~).\n- Dòng tiếp theo ghi dãy số nguyên dương ~a_1,a_2,\\ldots,a_n~ (~1\\le a_i\\le 10^6~).\n- ~Q~ dòng tiếp theo mỗi dòng ghi lần lượt mỗi trong hai truy vấn sau:\n  - ~1\\,x\\,y~: ~1\\le x\\le n~, ~1\\le y\\le 10^9~.\n  - ~2\\,l\\,r\\,k~: ~1\\le l\\le r\\le n~, ~k=1~ hoặc ~k=2~.\n\n**Lưu ý:** Các số trên một dòng cách nhau dấu cách.\n\n## Output\n\nGhi ra kết quả với mỗi truy vấn loại 2 (~2\\,l\\,r\\,k~) in kết quả khi chia lấy dư cho ~10^9+7~.\n\n## Sample Input 1\n\n```text\n4 4\n1 2 3 4\n2 1 3 1\n1 2 1\n2 1 3 1\n2 1 3 2\n```\n\n## Sample Output 1\n\n```text\n20\n16\n56\n```\n\n## Sample Input 2\n\n```text\n2 4\n1 2\n2 1 2 2\n1 1 2\n2 1 2 1\n2 1 2 2\n```\n\n## Sample Output 2\n\n```text\n14\n8\n24\n```\n\n## Subtask\n\n- Subtask 1 (~17\\%~): ~n,Q\\le 500~.\n- Subtask 2 (~17\\%~): ~n,Q\\le 5000~.\n- Subtask 3 (~21\\%~): Không có truy vấn loại 1, ~a_i=1~.\n- Subtask 4 (~22\\%~): ~k=1~, ~n\\le 5\\cdot 10^5~.\n- Subtask 5 (~23\\%~): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangtri2025_b3"
+}

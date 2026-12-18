@@ -1,0 +1,13 @@
+{
+  "id": 1155,
+  "slug": "dtqg_tayninh2026_bai5",
+  "problem_code": "dtqg_tayninh2026_bai5",
+  "title": "ĐTQG Tây Ninh 2026 - Bài 5: Chọn không kề nhau",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Có $n$ món hàng xếp theo thứ tự. Món hàng thứ $i$ có chi phí là $c[i]$ và giá trị là $v[i]$. Cho ngân sách $B$. Mỗi món hàng chỉ có thể được chọn một lần, không được lấy hai món hàng kề nhau. Hãy tìm tổng giá trị lớn nhất của các món hàng được chọn sao cho tổng chi phí không vượt quá ngân sách $B$.\n\n## Input\n\nVào từ file văn bản `SELECT.INP`:\n\n- Dòng đầu chứa hai số nguyên $n, B$.\n- Dòng thứ $i$ trong $n$ dòng tiếp theo chứa hai số nguyên $c[i], v[i]$.\n\nRàng buộc:\n\n- $1 \\le n \\le 500$.\n- $1 \\le c[i], B \\le 10^{18}; 1 \\le i \\le n$.\n- $1 \\le v[i] \\le 100; 1 \\le i \\le n$.\n\n## Output\n\nGhi ra file văn bản `SELECT.OUT`:\n\n- In tổng giá trị lớn nhất có thể đạt được.\n\n## Sample Input\n\n```text\n5 10\n6 8\n4 7\n5 6\n4 8\n3 5\n```\n\n## Sample Output\n\n```text\n16\n```\n\n## Note\n\nChọn món $1$ và món $4$. Hai vị trí không kề nhau, tổng chi phí là $6+4=10$ và tổng giá trị là $8+8=16$.\n\n## Subtask\n\n- 20% số điểm: $n \\le 25$.\n- 20% số điểm: $B \\le 200000$.\n- 20% số điểm: $c[i]=1$ với mọi $i$.\n- 20% số điểm: $B \\ge c[1]+c[2]+...+c[n]$.\n- 20% số điểm: Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tayninh2026_bai5"
+}

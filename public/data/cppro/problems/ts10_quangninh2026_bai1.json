@@ -1,0 +1,13 @@
+{
+  "id": 492,
+  "slug": "ts10_quangninh2026_bai1",
+  "problem_code": "ts10_quangninh2026_bai1",
+  "title": "TS10 Quảng Ninh 2026 - Bài 1: Nén xâu",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một xâu gồm các chữ cái tiếng Anh thường. Hãy nén xâu này bằng cách thay thế mỗi đoạn gồm các ký tự giống nhau liên tiếp bằng:\n\n- Số lượng ký tự trong đoạn, theo sau là ký tự đó, nếu số lượng ký tự trong đoạn lớn hơn ~1~;\n- Chính ký tự đó, nếu số lượng ký tự trong đoạn bằng ~1~.\n\nNói cách khác, nếu một chữ cái xuất hiện liên tiếp nhiều lần, ta ghi số lần xuất hiện của nó rồi ghi chữ cái đó. Nếu chữ cái chỉ xuất hiện một lần, ta chỉ ghi chữ cái đó, không ghi số ~1~.\n\n## Input\n\nVào từ tệp văn bản `enco.inp`. Dòng đầu tiên chứa số nguyên ~n~ ~(1 \\le n \\le 10^5)~ là độ dài của xâu ban đầu. Dòng thứ hai chứa xâu gồm ~n~ chữ cái tiếng Anh thường.\n\n## Output\n\nGhi ra tệp văn bản `enco.out` một dòng duy nhất chứa xâu sau khi nén.\n\n## Sample Input \n```text\n12\naaaabbcddddd\n```\n\n## Sample Output \n```text\n4a2bc5d\n```\n\n## Subtask\n- ~30\\%~ số điểm: Xâu ban đầu không có hai ký tự giống nhau đứng cạnh nhau;\n- ~30\\%~ số điểm: Mỗi đoạn ký tự giống nhau liên tiếp có độ dài không quá ~2~;\n- ~20\\%~ số điểm: ~n \\le 1000~;\n- ~20\\%~ số điểm: Không có thêm ràng buộc nào.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangninh2026_bai1"
+}

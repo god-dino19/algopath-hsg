@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5372,
+    "problem_code": "hsg12_dongnai2026_bangb_b1",
+    "title": "HSG12 Đồng Nai 2026 - Bài 1: Số may mắn (Bảng B)",
+    "points": 40.0,
+    "public_slug": "hsg12_dongnai2026_bangb_b1",
+    "problem_url": "/problems/hsg12_dongnai2026_bangb_b1"
+  },
+  {
+    "id": 5373,
+    "problem_code": "hsg12_dongnai2026_bangb_b2",
+    "title": "HSG12 Đồng Nai 2026 - Bài 2: Hội trại (Bảng B)",
+    "points": 40.0,
+    "public_slug": "hsg12_dongnai2026_bangb_b2",
+    "problem_url": "/problems/hsg12_dongnai2026_bangb_b2"
+  },
+  {
+    "id": 5374,
+    "problem_code": "hsg12_dongnai2026_bangb_b3",
+    "title": "HSG12 Đồng Nai 2026 - Bài 3: Thiết bị bay (Bảng B)",
+    "points": 40.0,
+    "public_slug": "hsg12_dongnai2026_bangb_b3",
+    "problem_url": "/problems/hsg12_dongnai2026_bangb_b3"
+  },
+  {
+    "id": 5375,
+    "problem_code": "hsg12_dongnai2026_bangb_b4",
+    "title": "HSG12 Đồng Nai 2026 - Bài 4: Số nguyên tố (Bảng B)",
+    "points": 40.0,
+    "public_slug": "hsg12_dongnai2026_bangb_b4",
+    "problem_url": "/problems/hsg12_dongnai2026_bangb_b4"
+  },
+  {
+    "id": 5376,
+    "problem_code": "hsg12_dongnai2026_bangb_b5",
+    "title": "HSG12 Đồng Nai 2026 - Bài 5: Robot (Bảng B)",
+    "points": 40.0,
+    "public_slug": "hsg12_dongnai2026_bangb_b5",
+    "problem_url": "/problems/hsg12_dongnai2026_bangb_b5"
+  }
+]

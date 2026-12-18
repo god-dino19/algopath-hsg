@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5324,
+    "problem_code": "hsg12_hue2026_b1",
+    "title": "HSG12 Huế 2026 - Bài 1: Trò chơi với dãy số",
+    "points": 50.0,
+    "public_slug": "hsg12_hue2026_b1",
+    "problem_url": "/problems/hsg12_hue2026_b1"
+  },
+  {
+    "id": 5325,
+    "problem_code": "hsg12_hue2026_b2",
+    "title": "HSG12 Huế 2026 - Bài 2: Bảng số",
+    "points": 50.0,
+    "public_slug": "hsg12_hue2026_b2",
+    "problem_url": "/problems/hsg12_hue2026_b2"
+  },
+  {
+    "id": 5326,
+    "problem_code": "hsg12_hue2026_b3",
+    "title": "HSG12 Huế 2026 - Bài 3: Hàng rào",
+    "points": 50.0,
+    "public_slug": "hsg12_hue2026_b3",
+    "problem_url": "/problems/hsg12_hue2026_b3"
+  },
+  {
+    "id": 5327,
+    "problem_code": "hsg12_hue2026_b4",
+    "title": "HSG12 Huế 2026 - Bài 4: Trồng cây",
+    "points": 50.0,
+    "public_slug": "hsg12_hue2026_b4",
+    "problem_url": "/problems/hsg12_hue2026_b4"
+  }
+]

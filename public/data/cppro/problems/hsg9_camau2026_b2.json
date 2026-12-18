@@ -1,0 +1,13 @@
+{
+  "id": 1762,
+  "slug": "hsg9_camau2026_b2",
+  "problem_code": "hsg9_camau2026_b2",
+  "title": "HSG9 Cà Mau 2026 - Bài 2: Tham quan",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong quá trình tham gia hội trại, đoàn của An được đưa tới tham quan một khu di tích lịch sử. Tuy nhiên, do số lượng khách tham quan khá đông nên An phải xếp hàng chờ đến lượt vào cổng. Cũng may là có một số người soát vé riêng lẻ, nhưng cũng có nhóm soát vé chung lượt, vì vậy thời gian chờ cũng không quá lâu.\n\nAn nhận thấy là những người soát vé chung là cùng một đoàn và mặc áo nhóm với màu giống nhau, đứng liên tiếp trong hàng. Những người soát vé riêng có màu áo không giống người đứng trước (nếu có) và người đứng sau.\n\n**Yêu cầu:** Từ những quan sát trên An nhẩm tính được lượt thanh toán của mình. Hãy xác định lượt thanh toán của An.\n\n## Input\n\nVào từ tệp tin văn bản THAMQUAN.INP gồm:\n\n- Dòng đầu tiên chứa số nguyên ~N~ – số người trong hàng trước An ~(1 \\le N \\le 200)~;\n- Dòng thứ ~2~ chứa một xâu chữ cái la tinh in hoa xác định màu áo của ~i~ người trong hàng.\n\n## Output\n\nGhi ra tệp văn bản THAMQUAN.OUT một số nguyên xác định lượt soát vé của An.\n\n## Sample Input\n\n```text\n6\nCCPCZZ\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\nTa xác định lượt soát vé như sau:\n\n```text\nCC      P      C      ZZ\nLượt 1  Lượt 2 Lượt 3 Lượt 4\n```\n\nVậy An sẽ được soát vé ở lượt ~5~",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_camau2026_b2"
+}

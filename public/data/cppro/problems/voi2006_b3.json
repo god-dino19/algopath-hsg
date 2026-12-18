@@ -1,0 +1,13 @@
+{
+  "id": 2364,
+  "slug": "voi2006_b3",
+  "problem_code": "voi2006_b3",
+  "title": "VOI 06 Bảng A Bài 3: Mạng máy tính",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Một hệ thống $n$ máy tính (các máy tính được đánh số từ $1$ đến $n$) được nối lại thành một mạng bởi $m$ kênh nối, mỗi kênh nối hai máy nào đó và cho phép truyền tin một chiều từ máy này đến máy kia. Giả sử $s$ và $t$ là hai máy tính trong mạng. Ta gọi đường truyền tin từ máy $s$ đến máy $t$ là một dãy các máy tính và các kênh nối chúng có dạng:\n\n$$\ns = u_1, e_1, u_2, \\ldots, u_i, e_i, u_{i+1}, \\ldots, u_{k-1}, e_{k-1}, u_k = t,\n$$\n\ntrong đó $u_1, u_2, \\ldots, u_k$ là các máy tính trong mạng, $e_i$ – kênh truyền tin từ máy $u_i$ đến máy $u_{i+1}$ $(i = 1, 2, \\ldots, k-1)$.\n\nMạng máy tính được gọi là ***thông suốt*** nếu như đối với hai máy $u$, $v$ bất kỳ ta luôn có đường truyền tin từ $u$ đến $v$ và đường truyền tin từ $v$ đến $u$. Mạng máy tính được gọi là ***hầu như thông suốt*** nếu như đối với hai máy $u$, $v$ bất kỳ, hoặc là có đường truyền tin từ $u$ đến $v$ hoặc là có đường truyền tin từ $v$ đến $u$.\n\nBiết rằng mạng máy tính đã cho là hầu như thông suốt nhưng không là thông suốt.\n\n**Yêu cầu:** Hãy xác định xem có thể bổ sung đúng một kênh truyền tin để biến mạng đã cho trở thành thông suốt được hay không?\n\n## Input\n\nVào từ file văn bản `ONEARC.INP`:\n\n- Dòng đầu tiên chứa $2$ số nguyên dương $n$ và $m$.\n- Dòng thứ $i$ trong số $m$ dòng tiếp theo mô tả kênh nối thứ $i$ bao gồm hai số nguyên dương $u_i$, $v_i$ cho biết kênh nối thứ $i$ cho phép truyền tin từ máy $u_i$ đến máy $v_i$, $i=1,2,\\ldots,m$.\n\nCác số trên cùng một dòng được ghi cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `ONEARC.OUT`:\n\n- Dòng đầu tiên ghi ‘YES’ nếu câu trả lời là khẳng định, ghi ‘NO’ nếu câu trả lời là phủ định.\n- Nếu câu trả lời là khẳng định thì dòng thứ hai ghi hai số nguyên dương $u$, $v$ cách nhau bởi dấu cách cho biết cần bổ sung kênh truyền tin từ máy $u$ đến máy $v$ để biến mạng thành thông suốt.\n\n## Sample Input\n```\n3 2\n1 2\n2 3\n```\n\n## Sample Output\n```\nYES\n3 1\n```\n\n## Subtask\n\n- Trong tất cả các test: $n \\le 2000$, $m \\le 30000$.\n- Có $50\\%$ số lượng test với $n \\le 200$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2006_b3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1831,
+  "slug": "hsg9_vinhlong2026_b1",
+  "problem_code": "hsg9_vinhlong2026_b1",
+  "title": "HSG9 Vĩnh Long 2026 - Bài 1: Bài toán năng lượng",
+  "difficulty": "easy",
+  "full_score": "950.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Điện năng là nguồn năng lượng quan trọng của đời sống hiện đại. Để khuyến khích tiết kiệm\nđiện, Tập đoàn Điện lực Việt Nam (EVN) áp dụng cách tính tiền điện sinh hoạt theo phương\npháp lũy tiến 6 bậc:</p>\n\n<table><thead><tr><th>Bậc</th><th>Mức tiêu thụ (kWh)</th><th>Đơn giá (VND/kWh)</th></tr></thead><tbody><tr><td>1</td><td>0 – 50</td><td>1728</td></tr><tr><td>2</td><td>51 – 100</td><td>1786</td></tr><tr><td>3</td><td>101 – 200</td><td>2074</td></tr><tr><td>4</td><td>201 – 300</td><td>2612</td></tr><tr><td>5</td><td>301 – 400</td><td>2919</td></tr><tr><td>6</td><td>401 trở lên</td><td>3015</td></tr></tbody></table>\n\n<p>Ngoài tiền điện, người dùng phải trả thêm 10% thuế VAT.</p>\n\n<p><strong>Yêu cầu:</strong> Cho chỉ số công tơ điện tháng trước là <code class=\"language-math math-inline\">A</code> và tháng đang sử dụng là <code class=\"language-math math-inline\">B</code> (<code class=\"language-math math-inline\">A \\le B</code>).\nHãy tính và in ra:</p>\n\n<ol>\n<li>Số kWh điện tiêu thụ.</li>\n<li>Tiền điện trước thuế.</li>\n<li>Thuế VAT (10%).</li>\n<li>Tổng tiền phải trả.</li>\n</ol>\n\n<p><strong>Dữ liệu vào:</strong> Nhập một dòng duy nhất chứa hai số nguyên không âm: <code class=\"language-math math-inline\">A</code> B. Với <code class=\"language-math math-inline\">A</code>: chỉ số\ncông tơ điện của tháng trước, <code class=\"language-math math-inline\">B</code>: chỉ số công tơ điện của tháng đang sử dụng; <code class=\"language-math math-inline\">A</code>, <code class=\"language-math math-inline\">B</code> cách\nnhau một khoảng trắng (<code class=\"language-math math-inline\">0 \\le A \\le B \\le 10^{9}</code>).</p>\n\n<p><strong>Kết quả ra:</strong> Xuất ra màn hình đúng 4 dòng, mỗi giá trị làm tròn đến số nguyên gần nhất.</p>\n\n<p><strong>Lưu ý:</strong> Chương trình phải kiểm tra được tính hợp lý của dữ liệu đầu vào. Nếu dữ liệu\nkhông hợp lý thì hiện thông báo câu: “YEU CAU NHAP LAI DU LIEU”</p>\n\n## Sample Input 1\n\n```text\n100 145\n```\n\n## Sample Output 1\n\n```text\n45\n77760\n7776\n85536\n```\n\n## Sample Input 2\n\n```text\n-1 20\n```\n\n## Sample Output 2\n\n```text\nYEU CAU NHAP LAI DU LIEU\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_vinhlong2026_b1"
+}

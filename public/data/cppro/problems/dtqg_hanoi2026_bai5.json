@@ -1,0 +1,13 @@
+{
+  "id": 1075,
+  "slug": "dtqg_hanoi2026_bai5",
+  "problem_code": "dtqg_hanoi2026_bai5",
+  "title": "ĐTQG Hà Nội 2026 - Bài 5: Nâng cấp cổng",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Hệ thống quản lý mạng lưới gồm $N$ hành tinh được đánh số từ $1$ đến $N$ và $M$ cổng dịch chuyển hai chiều, cổng thứ $i$ nối hai hành tinh $u_i$ và $v_i$ có ngưỡng chịu tải $c_i$. Một tàu có mức năng lượng $W$ chỉ đi qua được cổng có $c_i \\ge W$.\n\nTrung tâm điều khiển cần xử lý $Q$ chuyến bay độc lập. Mỗi chuyến bay yêu cầu đưa một tàu có mức năng lượng $W$ từ hành tinh $s$ đến hành tinh $t$. Trong chuyến bay đó, trung tâm điều khiển có thể nâng cấp ngưỡng chịu tải tối đa của đúng một cổng bất kỳ lên vô hạn. Sự thay đổi không được giữ lại và không ảnh hưởng đến các chuyến bay khác.\n\n**Yêu cầu:** Với mỗi chuyến bay, hãy xác định tàu có thể đi từ hành tinh $s$ đến hành tinh $t$ hay không nếu lựa chọn tối ưu cổng được nâng cấp.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `NANGCAP.INP`:\n\n- Dòng đầu tiên chứa ba số nguyên $N,M,Q$ $(2 \\le N \\le 10^5; 1 \\le M \\le 2 \\times 10^5; 1 \\le Q \\le 10^5)$;\n- $M$ dòng tiếp theo, dòng thứ $i$ chứa ba số nguyên $u_i,v_i,c_i$ $(1 \\le u_i,v_i \\le N; 1 \\le c_i \\le 10^9)$;\n- $Q$ dòng cuối cùng, mỗi dòng chứa ba số nguyên $s,t,W$ $(1 \\le s,t \\le N; s \\ne t; 1 \\le W \\le 10^9)$.\n\nDữ liệu đảm bảo đồ thị không có khuyên và không có đa cạnh.\n\n## Output\n\nKết quả ghi ra tệp văn bản `NANGCAP.OUT`:\n\n- Với mỗi chuyến bay, in `YES` nếu tàu có thể đến đích; ngược lại in `NO`.\n\n## Sample Input\n\n```text\n7 5 4\n1 2 3\n2 4 5\n2 5 6\n1 3 7\n6 7 4\n1 4 2\n4 3 4\n5 3 7\n1 6 1\n```\n\n## Sample Output\n\n```text\nYES\nYES\nNO\nNO\n```\n\n## Note\n\n- Có thể đi từ hành tinh $1$ đến hành tinh $4$ với mức năng lượng $2$ mà không cần nâng ngưỡng chịu tải của cổng nào.\n- Có thể đi từ hành tinh $4$ đến hành tinh $3$ với mức năng lượng $4$ và cần nâng cấp cổng $1-2$.\n- Không thể đi từ hành tinh $5$ đến hành tinh $3$ với mức năng lượng $7$ vì có hai cổng có ngưỡng nhỏ hơn $7$.\n- Không thể thực hiện chuyến bay thứ tư, vì hành tinh $1$ và hành tinh $6$ không liên thông.\n\n## Subtask\n\n- Có $20\\%$ số test ứng với $20\\%$ số điểm có $c_i=1$ với mọi cổng và $W=1$ với mọi chuyến bay;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có $N \\le 1000; M \\le 2000; Q \\le 1000$;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có mọi chuyến bay có cùng mức năng lượng $W$;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có đồ thị là cây;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2026_bai5"
+}

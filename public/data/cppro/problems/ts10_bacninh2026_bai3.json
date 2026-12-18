@@ -1,0 +1,13 @@
+{
+  "id": 79,
+  "slug": "ts10_bacninh2026_bai3",
+  "problem_code": "ts10_bacninh2026_bai3",
+  "title": "TS10 Bắc Ninh 2026 - Bài 3: Hình vuông",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hình chữ nhật kích thước ~m \\times n~ (~m~ hàng, ~n~ cột) được chia thành lưới các ô vuông đơn vị. Các hàng được đánh số từ ~1~ đến ~m~, từ trên xuống dưới, các cột được đánh số từ ~1~ đến ~n~, từ trái qua phải. Ô nằm trên hàng ~i~, cột ~j~ gọi là ô ~(i, j)~ và chứa giá trị ~a_{i,j}~ (~1 \\le a_{i,j} \\le 10^6~, ~1 \\le i \\le m~, ~1 \\le j \\le n~). Gọi trọng số của một hình vuông con được tính bằng giá trị của số nhỏ nhất trong hình vuông con đó.\n\n**Yêu cầu:** Với số nguyên dương ~k~ cho trước, hãy tìm trọng số lớn nhất trong số các hình vuông con kích thước ~k \\times k~.\n\n## Dữ liệu vào\n- Dòng 1: Chứa ba số nguyên dương ~m, n, k~ (~1 \\le m, n \\le 1000~; ~k \\le m~; ~k \\le n~).\n- ~m~ dòng tiếp theo, mỗi dòng chứa ~n~ số nguyên dương ~a_{i,j}~ thể hiện lưới hình chữ nhật. Các số trên cùng dòng cách nhau ít nhất một dấu cách.\n\n## Kết quả\n- Một số nguyên duy nhất thoả mãn yêu cầu của bài toán (trọng số lớn nhất của hình vuông con kích thước ~k \\times k~).\n\n## Giới hạn\n- ~1 \\le m, n \\le 1000~\n- ~1 \\le k \\le \\min(m, n)~\n- ~1 \\le a_{i,j} \\le 10^6~\n\n### Điểm số (Subtasks)\n- **Subtask 1 (70% số điểm):** ~1 \\le m, n \\le 100~.\n- **Subtask 2 (30% số điểm):** ~100 < m, n \\le 1000~.\n\n## Ví dụ\n\n### Input:\n\n```\n4 6 2\n1 3 2 3 3 4\n2 2 2 2 2 3\n3 5 4 3 2 4\n4 5 6 5 3 5\n```\n\n### Output:\n\n```\n4\n```\n\n\n\n### Giải thích:\nTrọng số lớn nhất tìm được là ~4~ (đạt được ở hình vuông con cỡ ~2 \\times 2~ góc dưới bên trái có các ô là ~(3, 2), (3, 3), (4, 2), (4, 3)~ với các giá trị tương ứng là ~5, 4, 5, 6~ có số nhỏ nhất là ~4~).",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bacninh2026_bai3"
+}

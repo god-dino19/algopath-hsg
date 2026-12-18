@@ -1,0 +1,13 @@
+{
+  "id": 1038,
+  "slug": "dtqg_nghean2026_bai1",
+  "problem_code": "dtqg_nghean2026_bai1",
+  "title": "ĐTQG Nghệ An 2026 - Bài 1: Đu Dây Ở Hà Nội",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "An đang luyện tập đu dây giữa các nóc nhà ở Hà Nội. Thành phố có $N$ tòa nhà nằm trên cùng một đường thẳng, được đánh số từ $1$ đến $N$ từ trái sang phải. Chiều cao của tòa nhà thứ $i$ là $h_i$.\n\nAn có thể bắt đầu từ bất kỳ tòa nhà nào. Nếu hiện tại An đang ở tòa nhà $i$, An có thể đu sang tòa nhà $j$ ($i \\ne j$) khi và chỉ khi $h_j$ lớn hơn $h_i$ và cũng lớn hơn chiều cao của mọi tòa nhà nằm giữa $i$ và $j$.\n\nHãy tìm số lượng tòa nhà lớn nhất mà An có thể ghé thăm trong một buổi luyện tập.\n\n## Input\n\nDữ liệu vào từ file văn bản `DUDAY.INP`:\n\n- Dòng đầu tiên chứa số nguyên $N$ ($1 \\le N \\le 200000$): số tòa nhà.\n- Dòng thứ hai chứa $N$ số nguyên $h_1,h_2,\\ldots,h_N$ ($1 \\le h_i \\le 10^9$): chiều cao của các tòa nhà.\n\n## Output\n\nGhi ra file văn bản `DUDAY.OUT` một số nguyên duy nhất: số tòa nhà lớn nhất An có thể ghé thăm.\n\n## Sample Input\n\n```text\n11\n5 1 4 2 6 3 7 2 8 4 9\n```\n\n## Sample Output\n\n```text\n7\n```\n\n## Subtask\n\n- Subtask 1 (20 điểm): $N \\le 20$ và $h_i \\le 20$ với mọi $i$.\n- Subtask 2 (20 điểm): $N \\le 5000$ và $h_i \\le 5000$ với mọi $i$.\n- Subtask 3 (20 điểm): Không có hai tòa nhà nào có cùng chiều cao.\n- Subtask 4 (20 điểm): $h_i \\le 10^6$ với mọi $i$.\n- Subtask 5 (20 điểm): Không có ràng buộc thêm.\n\n## Note\n\nTrong ví dụ, An có thể lần lượt ghé các tòa nhà số $2,3,1,5,7,9,11$, có chiều cao tương ứng là $1,4,5,6,7,8,9$. Đây là một buổi luyện tập gồm $7$ tòa nhà, và không thể ghé được nhiều hơn.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_nghean2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1820,
+  "slug": "hsg9_laocai2026_b2",
+  "problem_code": "hsg9_laocai2026_b2",
+  "title": "HSG9 Lào Cai 2026 - Bài 2",
+  "difficulty": "medium",
+  "full_score": "1050.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Tại vương quốc Baza nhà vua thường xuyên phải chuyển thư cho các Quý tộc ở địa phương, để\nđảm bảo tính bảo mật các mật thư luôn có một dãy mật mã. Các Quý tộc ở địa phương muốn\nđọc được nội dung thư cần tìm ra khóa trong dãy mật mã. Khóa là số có giá trị lớn nhất có\ntrong dãy mật mã. Bạn hãy giúp các nhà Quý tộc địa phương tìm ra khóa.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy tìm khóa trong dãy mật mã. Dữ liệu vào đảm bảo luôn có khóa.</p>\n\n<p><strong>Dữ liệu vào:</strong> Cho xâu ký tự <code class=\"language-math math-inline\">S</code> với độ dài không quá 1000 ký tự gồm các ký tự chữ cái và\nký tự số; các ký tự số liền nhau sẽ tạo thành một số duy nhất.</p>\n\n<p><strong>Kết quả:</strong> Khóa tìm được thỏa mãn yêu cầu bài toán.</p>\n\n## Sample Input\n\n```text\nA12bcde543cec123\n```\n\n## Sample Output\n\n```text\n543\n```\n\n## Note\n\n<p>Các số trong dãy gồm: 12; 543; 123 trong đó số 543 là số lớn nhất.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 70% số test với các số có trong xâu có giá trị <code class=\"language-math math-inline\">\\le 10^{18}</code>.</li>\n<li>Có 30% số test với các số trong xâu có giá trị <code class=\"language-math math-inline\">&gt; 10^{18}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_laocai2026_b2"
+}

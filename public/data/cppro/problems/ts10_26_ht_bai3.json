@@ -1,0 +1,13 @@
+{
+  "id": 24,
+  "slug": "ts10_26_ht_bai3",
+  "problem_code": "ts10_26_ht_bai3",
+  "title": "TS10 Hà Tĩnh 2026 - Bài 3: Hệ thống tưới",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên một con đường thẳng người ta quy hoạch ~n~ vị trí để trồng cây, được đánh số từ 1 đến ~n~.\nCó ~m~ máy phun nước tự động được lắp đặt trên con đường này, máy phun thứ ~i~ (~1 \\le i \\le m~) được thiết lập để cung cấp nước cho các vị trí trong đoạn từ ~l_i~ đến ~r_i~ với lượng nước là ~v_i~ trên mỗi vị trí.\nTổng lượng nước tại một vị trí bằng tổng lượng nước của tất cả các máy phun có phạm vi hoạt động bao trùm vị trí đó.\nMột vị trí trồng cây được gọi là đạt chuẩn về độ ẩm nếu tổng lượng nước tại vị trí đó không thấp hơn ngưỡng giá trị ~d~ cho trước.\n\n**Yêu cầu:** Hãy đếm số lượng vị trí trồng cây đạt chuẩn về độ ẩm.\n\n## Input\nCó cấu trúc:\n- Dòng đầu tiên chứa ba số nguyên ~n, m, d~ (~1 \\le n \\le 10^9~, ~1 \\le m \\le 10^5~, ~1 \\le d \\le 10^{12}~);\n- Dòng thứ ~i~ trong ~m~ dòng tiếp theo, mỗi dòng chứa ba số nguyên ~l_i, r_i, v_i~ (~1 \\le l_i \\le r_i \\le n~, ~1 \\le v_i \\le 10^9~).\nCác số ghi trên một dòng cách nhau bởi một dấu cách.\n\n## Output\nMột số nguyên duy nhất là kết quả của bài toán.\n\n## Constraints\n- Có 50% số test ứng với 50% số điểm của bài thỏa mãn điều kiện: ~n, m \\le 10^3~;\n- Có 30% số test ứng với 30% số điểm của bài thỏa mãn điều kiện: ~n \\le 10^6~;\n- 20% số test còn lại ứng với 20% số điểm không có ràng buộc gì thêm.\n\n## Sample Input\n```text\n8 2 10\n1 5 7\n3 8 5\n```\n\n## Sample Output\n```text\n3\n```\n\n**Giải thích:**\n- Máy phun thứ nhất cung cấp nước cho các vị trí từ 1 đến 5 với lượng nước 7.\n- Máy phun thứ hai cung cấp nước cho các vị trí từ 3 đến 8 với lượng nước 5.\nTổng lượng nước ở các vị trí như sau:\n\n| Vị trí | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|\n| Lượng nước | 7 | 7 | 12 | 12 | 12 | 5 | 5 | 5 |\n\n~ \\rightarrow ~ Các vị trí 3, 4, 5 đạt chuẩn về độ ẩm (tổng lượng nước ~ \\ge 10 ~).",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_ht_bai3"
+}

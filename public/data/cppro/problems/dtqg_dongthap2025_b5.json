@@ -1,0 +1,13 @@
+{
+  "id": 2108,
+  "slug": "dtqg_dongthap2025_b5",
+  "problem_code": "dtqg_dongthap2025_b5",
+  "title": "ĐTQG Đồng Tháp 2025 - Bài 5: Cứu hộ",
+  "difficulty": "hard",
+  "full_score": "2450.00",
+  "statement_format": "markdown",
+  "statement_md": "Thành phố của Alice lên kế hoạch xây dựng một trạm cứu hộ để có thể phản ứng nhanh với các tình huống khẩn cấp. Vị trí dự kiến của trạm cứu hộ có tọa độ ~(x_0,y_0)~.\n\nCó ~n~ khu vực dân cư, khu vực thứ ~i~ (~1\\le i\\le n~) có tâm ở tọa độ ~(x_i,y_i)~. Để đánh giá mức độ hiệu quả và khả năng bao quát của vị trí trạm cứu hộ, Alice đưa ra khái niệm “tam giác hỗ trợ”. Một tam giác hỗ trợ được định nghĩa là khu vực nằm trong tam giác có ba đỉnh là tâm của ba khu vực dân cư. Một vị trí được coi là lý tưởng nếu nó nằm hoàn toàn bên trong (không tính nằm trên cạnh) nhiều tam giác hỗ trợ nhất, điều này cho thấy khả năng tiếp cận và phục vụ đến các khu vực dân cư.\n\n**Yêu cầu:** Cho thông tin ~(x_0,y_0), (x_1,y_1),\\ldots,(x_n,y_n)~, hãy giúp Alice đếm số lượng tam giác hỗ trợ chứa hoàn toàn vị trí của trạm cứu hộ.\n\n## Input\n\nVào từ file văn bản `RESHUB.INP`:\n\n- Dòng đầu chứa số nguyên dương ~n~ (~n\\le10^5~).\n- Dòng thứ hai chứa hai số nguyên là tọa độ vị trí dự kiến của trạm cứu hộ (~|x_0|,|y_0|\\le10^9~).\n- Tiếp theo là ~n~ dòng, mỗi dòng chứa hai số nguyên là tọa độ tâm của từng khu vực dân cư (~|x_i|,|y_i|\\le10^9; 1\\le i\\le n~). Dữ liệu bảo đảm tọa độ vị trí trạm cứu hộ và tọa độ tâm của các khu vực dân cư không trùng nhau.\n\n## Output\n\nGhi ra file văn bản `RESHUB.OUT` gồm một dòng chứa một số là số lượng tam giác hỗ trợ chứa vị trí của trạm cứu hộ.\n\n## Ràng buộc\n\n- Có ~10\\%~ số test của bài có ~n=3~.\n- Có ~30\\%~ số test khác của bài có tính chất: ~n\\le100~.\n- Có ~30\\%~ số test khác của bài có tính chất: ~n\\le2000~.\n- Có ~30\\%~ số test còn lại của bài không có ràng buộc nào thêm.\n\n## Sample Input 1\n\n```text\n3\n0 0\n0 1\n-1 0\n1 -1\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\n4\n0 0\n0 1\n-1 0\n1 0\n-1 -1\n```\n\n## Sample Output 2\n\n```text\n1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2025_b5"
+}

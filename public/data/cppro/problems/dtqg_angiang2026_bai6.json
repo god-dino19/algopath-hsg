@@ -1,0 +1,13 @@
+{
+  "id": 858,
+  "slug": "dtqg_angiang2026_bai6",
+  "problem_code": "dtqg_angiang2026_bai6",
+  "title": "ĐTQG An Giang 2026 - Vòng 2 - Bài 6: CROSS",
+  "difficulty": "easy",
+  "full_score": "2500.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice đang chơi trò chơi \"Thập tự giá\", ban đầu bạn được cung cấp một lưới kích thước ~R \\times C~, mỗi ô trong lưới chứa một trong ~2~ loại kí tự là `.` và `*`. Trong đó kí tự `.` biểu hiện đèn ở ô lưới này đang tắt, ngược lại kí hiệu `*` biểu hiện đèn ở ô này đang bật.\n\nÔ nằm giao ở hàng ~i~ ~(i \\le R)~ và cột ~j~ ~(j \\le C)~ là ô ~(i,j)~. Alice có thể chọn một ô ~(i,j)~ để đổi trạng thái đèn của các ô thuộc hàng ~i~ hoặc cột ~j~ (đổi trạng thái đèn nghĩa là đèn bật thành tắt, đèn tắt thành bật). Alice cần làm cho tất cả các bóng đèn bật lên với số thao tác là ít nhất.\n\nYêu cầu: Xác định số thao tác ít nhất để toàn bộ đèn được bật.\n\n## Input\n\n- Dòng đầu chứa ~2~ số nguyên ~R,C~ ~(R,C \\le 300)~.\n- ~R~ dòng tiếp theo, mỗi dòng chứa ~C~ kí tự biểu hiện trạng thái lưới.\n\n## Output\n\n- Dòng đầu tiên chứa số thao tác ít nhất để bật toàn bộ đèn, ta gọi số thao tác ít nhất là ~Cnt~.\n- ~Cnt~ dòng tiếp theo biểu diễn thao tác mà ta thực hiện, dòng thứ ~i~ ~(i \\le Cnt)~ đưa ra ~2~ số nguyên ~x~ và ~y~ là tọa độ mà ta chọn để thực hiện thao tác.\n- Trường hợp không có cách thì in ra ~-1~. Nếu có nhiều cách có số thao tác ít nhất, in ra bất kỳ cách nào trong đó.\n\n## Sample Input\n\n```\n2 2\n.*\n*.\n```\n\n## Sample Output\n\n```\n2\n1 1\n2 2\n```\n\n## Subtask\n\n- ~40\\%~ số điểm ứng với ~R,C \\le 5~.\n- ~30\\%~ số điểm ứng với ~R,C \\le 30~.\n- ~30\\%~ số điểm còn lại không bị giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2026_bai6"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 853,
+  "slug": "dtqg_angiang2026_bai1",
+  "problem_code": "dtqg_angiang2026_bai1",
+  "title": "ĐTQG An Giang 2026 - Vòng 2 - Bài 1: Light",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice có một sân khấu đèn dạng lưới có kích thước ~M \\times N~. Có ~M~ hàng được đánh số từ ~1~ tới ~M~ từ trên xuống và có ~N~ cột được đánh số từ trái sang phải. Ô giao nhau giữa hàng ~i~ ~(i \\le M)~ và cột ~j~ ~(j \\le N)~ gọi là ô ~(i,j)~, chứa một bóng đèn. Ban đầu tất cả bóng đèn đều tắt.\n\nCó ~Q~ truy vấn, mỗi truy vấn có dạng ~x, y, u, v~ tức là đổi trạng thái bóng đèn trong hình chữ nhật có góc trái trên tọa độ ~(x,y)~ và góc phải dưới tọa độ ~(u,v)~. Lưu ý: đổi trạng thái tức là tắt thành mở và mở thành tắt.\n\nYêu cầu: Sau ~Q~ truy vấn, hỏi có bao nhiêu bóng đèn đang bật.\n\n## Input\n\n- Dòng đầu gồm ~3~ số nguyên ~M, N, Q~.\n- Dòng thứ ~i~ ~(i \\le Q)~, mỗi dòng gồm ~4~ số nguyên ~x, y, u, v~.\n\n## Output\n\nMột số nguyên duy nhất là số đèn bật sau khi thực hiện các thao tác.\n\n## Sample Input\n\n```\n2 2 2\n1 1 2 2\n2 2 2 2\n```\n\n## Sample Output\n\n```\n3\n```\n\n## Subtask\n\n- ~30\\%~ số điểm cho ~M = 1~ và ~N,Q \\le 100~.\n- ~40\\%~ số điểm cho ~M = 1~.\n- ~30\\%~ số điểm còn lại không bị giới hạn gì thêm.\n\nGiới hạn chung:\n\n- ~M \\times N < 10^6~.\n- ~Q \\le 10^6~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2026_bai1"
+}

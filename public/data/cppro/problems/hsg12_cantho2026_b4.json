@@ -1,0 +1,13 @@
+{
+  "id": 1885,
+  "slug": "hsg12_cantho2026_b4",
+  "problem_code": "hsg12_cantho2026_b4",
+  "title": "HSG12 Cần Thơ 2026 - Bài 4: Vòng tròn",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Một nhóm khách mời gồm ~m~ nam, ~n~ nữ cùng đi dự tiệc. Nhóm khách mời này được xếp ngồi vào một bàn tròn sao cho giữa hai khách nam có ít nhất một khách nữ ngồi ở giữa.\n\nVí dụ: ~m=2~ gồm ~m_1,m_2~; ~n=2~ gồm ~n_1,n_2~, ta có hai cách xếp như sau:\n\n![Hai cách xếp bốn khách quanh bàn tròn](/martor/499da240-f534-4f62-8d7a-63a7ca514649.png)\n\nHai cách xếp ~A~ và ~B~ được xem là như nhau nếu xoay vòng cách xếp ~A~ trùng với cách xếp ~B~ và ngược lại.\n\n**Yêu cầu:** Hãy lập trình tìm số cách xếp sao cho giữa hai nam có ít nhất một nữ ngồi giữa.\n\n## Input\n\nCho trong tập tin văn bản **TRON.INP** gồm một dòng duy nhất ghi hai số nguyên dương ~m,n~ ~(m,n\\le 10^6)~, mỗi số cách nhau một dấu cách.\n\n## Output\n\nGhi ra tập tin văn bản **TRON.OUT** một số là phần dư của kết quả tìm được khi chia cho ~10^9+7~.\n\n## Sample Input 1\n\n```text\n2 2\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n3 3\n```\n\n## Sample Output 2\n\n```text\n12\n```\n\n## Sample Input 3\n\n```text\n3 2\n```\n\n## Sample Output 3\n\n```text\n0\n```\n\n## Subtask\n\n- ~30\\%~ số test tương ứng với số điểm có ~m=n~ và ~m,n\\le 20~.\n- ~70\\%~ số test còn lại không ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_cantho2026_b4"
+}

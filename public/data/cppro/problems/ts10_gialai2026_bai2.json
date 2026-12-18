@@ -1,0 +1,13 @@
+{
+  "id": 481,
+  "slug": "ts10_gialai2026_bai2",
+  "problem_code": "ts10_gialai2026_bai2",
+  "title": "TS10 Gia Lai - 2026 - Bài 2: Xếp sách",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhằm khuyến khích tinh thần đọc sách của mọi người, thư viện tỉnh đã trưng bày $N$ kệ sách được thiết kế theo quy luật: kệ thứ nhất có $A$ quyển sách, mỗi kệ sau nhiều hơn kệ liền kề trước nó $B$ quyển sách.\n\nHãy cho biết thư viện cần chuẩn bị bao nhiêu quyển sách để xếp đủ $N$ kệ sách đó.\n\n## Input\n\nGồm ba dòng:\n\n- Dòng 1 chứa số nguyên $N$.\n- Dòng 2 chứa số nguyên $A$.\n- Dòng 3 chứa số nguyên $B$.\n\nDữ liệu đảm bảo $1 \\le N \\le 10^9$, $1 \\le A \\le 20$, $1 \\le B \\le 20$.\n\n## Output\n\nIn ra một số nguyên duy nhất là kết quả của bài toán.\n\n## Sample Input\n```\n4\n2\n1\n```\n\n## Sample Output\n```\n14\n```\n\n## Note\n\nCó $4$ kệ sách, kệ thứ nhất có $2$ quyển, kệ thứ hai có $3$ quyển, kệ thứ ba có $4$ quyển, kệ thứ tư có $5$ quyển.\n\nVậy cần $14$ quyển sách.\n\n## Subtask\n\n- 50% số điểm: $1 \\le N \\le 10^5$.\n- 50% số điểm còn lại: không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_gialai2026_bai2"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 2428,
+    "problem_code": "hsg12_hanoi2027_b1",
+    "title": "HSG12 Hà Nội 2027 - Bài 1: Lát sàn",
+    "points": 60.0,
+    "public_slug": "hsg12_hanoi2027_b1",
+    "problem_url": "/problems/hsg12_hanoi2027_b1"
+  },
+  {
+    "id": 2429,
+    "problem_code": "hsg12_hanoi2027_b2",
+    "title": "HSG12 Hà Nội 2027 - Bài 2: Thanh kiếm",
+    "points": 50.0,
+    "public_slug": "hsg12_hanoi2027_b2",
+    "problem_url": "/problems/hsg12_hanoi2027_b2"
+  },
+  {
+    "id": 2430,
+    "problem_code": "hsg12_hanoi2027_b3",
+    "title": "HSG12 Hà Nội 2027 - Bài 3: Chuỗi đa dạng",
+    "points": 40.0,
+    "public_slug": "hsg12_hanoi2027_b3",
+    "problem_url": "/problems/hsg12_hanoi2027_b3"
+  },
+  {
+    "id": 2431,
+    "problem_code": "hsg12_hanoi2027_b4",
+    "title": "HSG12 Hà Nội 2027 - Bài 4: Xoá đoạn ngoặc",
+    "points": 30.0,
+    "public_slug": "hsg12_hanoi2027_b4",
+    "problem_url": "/problems/hsg12_hanoi2027_b4"
+  },
+  {
+    "id": 2432,
+    "problem_code": "hsg12_hanoi2027_b5",
+    "title": "HSG12 Hà Nội 2027 - Bài 5: Chia nhóm",
+    "points": 20.0,
+    "public_slug": "hsg12_hanoi2027_b5",
+    "problem_url": "/problems/hsg12_hanoi2027_b5"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 2032,
+  "slug": "ts10_phuyen2025_bai4",
+  "problem_code": "ts10_phuyen2025_bai4",
+  "title": "TS10 Phú Yên 2025 - Bài 4: Phân tích số",
+  "difficulty": "easy",
+  "full_score": "1150.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Bài toán: Cho số tự nhiên <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">N &gt; 2</code>), hãy cho biết có bao nhiêu cách phân tích số tự nhiên <code class=\"language-math math-inline\">N</code> thành\ntổng của các số tự nhiên liên tiếp. Trường hợp không tìm được ghi số 0.</p>\n\n<p><em>Ví dụ:</em></p>\n\n<table><thead><tr><th>Số N</th><th>Số cách phân tích</th><th>Giải thích</th></tr></thead><tbody><tr><td>3</td><td>1</td><td><code class=\"language-math math-inline\">3 = 1 + 2</code></td></tr><tr><td>4</td><td>0</td><td></td></tr><tr><td>5</td><td>1</td><td><code class=\"language-math math-inline\">5 = 2 + 3</code></td></tr><tr><td>6</td><td>1</td><td><code class=\"language-math math-inline\">6 = 1 + 2 + 3</code></td></tr><tr><td>8</td><td>0</td><td></td></tr><tr><td>9</td><td>2</td><td><code class=\"language-math math-inline\">9 = 4 + 5</code><br/><code class=\"language-math math-inline\">9 = 2 + 3 + 4</code></td></tr></tbody></table>\n\n<p><strong>Dữ liệu vào</strong> cho từ file văn bản <code>BAI4.INP</code> gồm số nguyên dương <code class=\"language-math math-inline\">N</code>, với <code class=\"language-math math-inline\">2 &lt; N \\le 10^{4}</code>.</p>\n\n<p><strong>Dữ liệu ra</strong> ghi vào file văn bản <code>BAI4.OUT</code> gồm số tự nhiên <code class=\"language-math math-inline\">d</code>, chỉ số cách phân tích thỏa bài\ntoán.</p>\n\n## Sample Input 1\n\n```text\n9\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n3\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Sample Input 3\n\n```text\n4\n```\n\n## Sample Output 3\n\n```text\n0\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 50% số test ứng với 50% số điểm của bài có <code class=\"language-math math-inline\">N \\le 100</code>.</li>\n<li>Có 50% số test ứng với 50% số điểm của bài có <code class=\"language-math math-inline\">100 &lt; N \\le 10^{4}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_phuyen2025_bai4"
+}

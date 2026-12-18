@@ -1,0 +1,13 @@
+{
+  "id": 1461,
+  "slug": "dtqg_hue2026_b1",
+  "problem_code": "dtqg_hue2026_b1",
+  "title": "Chọn ĐTQG Huế 2026 - Bài 1:  LIGHT — Đèn trang trí",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhằm tạo không gian sinh động và tăng tính thẩm mỹ cho tuyến phố vào ban đêm, thành phố A đã lắp đặt một hệ thống đèn trang trí thông minh trên tuyến đường mới. Hệ thống được lập trình để tự động thay đổi trạng thái các đèn theo những chu kỳ khác nhau, tạo nên các hiệu ứng ánh sáng đa dạng và độc đáo.\n\nTuyến đường có $N$ đèn được đánh số từ $1$ đến $N$. Ban đầu, tất cả các đèn đều tắt.\n\nHệ thống thực hiện $N$ lần kích hoạt, được đánh số từ $1$ đến $N$.\n\nỞ lần kích hoạt thứ $i$, hệ thống sẽ đổi trạng thái tất cả các đèn có số hiệu là bội của $i$. Nghĩa là: đèn đang tắt sẽ được bật và đèn đang bật sẽ bị tắt.\n\nVí dụ, ở lần kích hoạt thứ $3$, hệ thống sẽ đổi trạng thái các đèn: $3,6,9,12,\\ldots$ không vượt quá $N$.\n\nSau khi hoàn thành tất cả $N$ lần kích hoạt, trạng thái của các đèn được giữ nguyên. Khi đó, trung tâm điều khiển sẽ phân tích hiệu ứng ánh sáng bằng cách đưa ra $q$ truy vấn. Mỗi truy vấn xác định một đoạn đèn từ vị trí $L$ đến vị trí $R$.\n\n**Yêu cầu:** Với mỗi truy vấn, hãy thực hiện hai yêu cầu:\n\n- a) Đếm số lượng đèn đang bật trong đoạn $[L,R]$.\n- b) Tìm số hiệu lớn nhất của đèn đang bật trong đoạn $[L,R]$.\n\n## Input\n\nDữ liệu vào cho bởi file văn bản `LIGHT.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên $N,q$ ($1\\le N\\le 10^{18}$, $1\\le q\\le 10^5$).\n- $q$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $L,R$ mô tả một truy vấn ($1\\le L\\le R\\le N$).\n\n## Output\n\nGhi vào file văn bản `LIGHT.OUT` gồm $q$ dòng. Mỗi dòng chứa hai số nguyên, lần lượt là:\n\n- Số lượng đèn đang bật trong đoạn $[L,R]$.\n- Số hiệu lớn nhất của đèn đang bật trong đoạn $[L,R]$.\n\nNếu không có đèn nào đang bật trong đoạn, ghi: `0 0`.\n\n## Sample Input\n\n```\n10 3\n1 10\n2 7\n5 8\n```\n\n## Sample Output\n\n```\n3 9\n1 4\n0 0\n```\n\n## Subtask\n\n- Có 30% số điểm tương ứng với $N\\le 10^3$, $q\\le 100$.\n- Có 30% số điểm tương ứng với $N\\le 10^9$, $q\\le 10^4$.\n- Có 40% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/659541ae-76d9-472c-b848-01991ddb9e83.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hue2026_b1"
+}

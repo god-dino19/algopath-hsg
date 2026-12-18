@@ -1,0 +1,13 @@
+{
+  "id": 1952,
+  "slug": "hsg12_dongnai2026_banga_b2",
+  "problem_code": "hsg12_dongnai2026_banga_b2",
+  "title": "HSG12 Đồng Nai 2026 - Bài 2: Hàng rào (Bảng A)",
+  "difficulty": "medium",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trường THPT Sáng Tạo muốn sửa lại hệ thống hàng rào sắt của trường thành hàng rào gỗ. Hàng rào gỗ\nđược tạo nên bằng cách ghép <code class=\"language-math math-inline\">M</code> thanh gỗ có dạng hình vuông kích thước <code class=\"language-math math-inline\">N \\times N</code> liên tục, sát vào\nnhau.</p>\n\n<p>Để thể hiện tính “sáng tạo” của trường, nhà trường yêu cầu đội thi công phải tạo hàng rào gỗ mới\ncó chiều dài là một số chính phương và đội thi công chỉ được sử dụng không quá <code class=\"language-math math-inline\">K</code> thanh gỗ.</p>\n\n<p>Biết rằng: Số chính phương là bình phương của một số nguyên khác (ví dụ: 4, 9 là các số chính\nphương vì: <code class=\"language-math math-inline\">4 = 2^{2}, 9 = 3^{2}</code>).</p>\n\n<p><strong>Yêu cầu:</strong> Em hãy đếm xem có bao nhiêu giá trị của <code class=\"language-math math-inline\">M</code> mà đội thi công có thể sử dụng.</p>\n\n<p><strong>Input:</strong> Vào từ tệp <code>HANGRAO.INP</code> gồm hai dòng:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa số nguyên dương <code class=\"language-math math-inline\">K</code> là số thanh gỗ tối đa (<code class=\"language-math math-inline\">0 &lt; K \\le 10^{18}</code>).</li>\n<li>Dòng thứ hai chứa số nguyên dương <code class=\"language-math math-inline\">N</code> là chiều dài thanh gỗ (<code class=\"language-math math-inline\">0 &lt; N \\le 10^{9}</code>).</li>\n</ul>\n\n<p><strong>Output:</strong> Ghi ra tệp <code>HANGRAO.OUT</code> số lượng các số <code class=\"language-math math-inline\">M</code> thỏa mãn yêu cầu đề bài.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Subtask 1: <code class=\"language-math math-inline\">K \\le 10^{6}, N \\le 10^{3}</code>.</li>\n<li>Subtask 2: Không có ràng buộc gì thêm.</li>\n</ul>\n\n## Sample Input 1\n\n```text\n10\n2\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n28\n3\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Các số <code class=\"language-math math-inline\">M</code> có thể được chọn: 2, 8. Vì: <code class=\"language-math math-inline\">2 \\times 2 = 2^{2}, 2 \\times 8 = 4^{2}</code>.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dongnai2026_banga_b2"
+}

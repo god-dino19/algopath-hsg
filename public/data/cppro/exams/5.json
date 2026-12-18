@@ -1,0 +1,42 @@
+[
+  {
+    "id": 81,
+    "problem_code": "ts10_26_hy_bai1",
+    "title": "TS10 Hưng Yên – Bài 1: Thanh gỗ",
+    "points": 100.0,
+    "public_slug": "ts10_26_hy_bai1",
+    "problem_url": "/problems/ts10_26_hy_bai1"
+  },
+  {
+    "id": 82,
+    "problem_code": "ts10_26_hy_bai2",
+    "title": "TS10 Hưng Yên – Bài 2: Số 3",
+    "points": 100.0,
+    "public_slug": "ts10_26_hy_bai2",
+    "problem_url": "/problems/ts10_26_hy_bai2"
+  },
+  {
+    "id": 83,
+    "problem_code": "ts10_26_hy_bai3",
+    "title": "TS10 Hưng Yên – Bài 3: Du lịch",
+    "points": 100.0,
+    "public_slug": "ts10_26_hy_bai3",
+    "problem_url": "/problems/ts10_26_hy_bai3"
+  },
+  {
+    "id": 84,
+    "problem_code": "ts10_26_hy_bai4",
+    "title": "TS10 Hưng Yên – Bài 4: Số Fibonacci",
+    "points": 100.0,
+    "public_slug": "ts10_26_hy_bai4",
+    "problem_url": "/problems/ts10_26_hy_bai4"
+  },
+  {
+    "id": 85,
+    "problem_code": "ts10_26_hy_bai5",
+    "title": "TS10 Hưng Yên – Bài 5: Trạm tín hiệu",
+    "points": 100.0,
+    "public_slug": "ts10_26_hy_bai5",
+    "problem_url": "/problems/ts10_26_hy_bai5"
+  }
+]

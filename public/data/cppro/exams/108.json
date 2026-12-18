@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4589,
+    "problem_code": "dtqg_phutho2026_bai1",
+    "title": "ĐTQG Phú Thọ 2026 - Bài 1: Dãy con",
+    "points": 70.0,
+    "public_slug": "dtqg_phutho2026_bai1",
+    "problem_url": "/problems/dtqg_phutho2026_bai1"
+  },
+  {
+    "id": 4590,
+    "problem_code": "dtqg_phutho2026_bai2",
+    "title": "ĐTQG Phú Thọ 2026 - Bài 2: Quy hoạch",
+    "points": 70.0,
+    "public_slug": "dtqg_phutho2026_bai2",
+    "problem_url": "/problems/dtqg_phutho2026_bai2"
+  },
+  {
+    "id": 4591,
+    "problem_code": "dtqg_phutho2026_bai3",
+    "title": "ĐTQG Phú Thọ 2026 - Bài 3: Nới dãy",
+    "points": 60.0,
+    "public_slug": "dtqg_phutho2026_bai3",
+    "problem_url": "/problems/dtqg_phutho2026_bai3"
+  },
+  {
+    "id": 4592,
+    "problem_code": "dtqg_phutho2026_bai4",
+    "title": "ĐTQG Phú Thọ 2026 - Bài 4: Bàn tròn",
+    "points": 70.0,
+    "public_slug": "dtqg_phutho2026_bai4",
+    "problem_url": "/problems/dtqg_phutho2026_bai4"
+  },
+  {
+    "id": 4593,
+    "problem_code": "dtqg_phutho2026_bai5",
+    "title": "ĐTQG Phú Thọ 2026 - Bài 5: Thu hoạch",
+    "points": 70.0,
+    "public_slug": "dtqg_phutho2026_bai5",
+    "problem_url": "/problems/dtqg_phutho2026_bai5"
+  },
+  {
+    "id": 4594,
+    "problem_code": "dtqg_phutho2026_bai6",
+    "title": "ĐTQG Phú Thọ 2026 - Bài 6: Trò chơi",
+    "points": 60.0,
+    "public_slug": "dtqg_phutho2026_bai6",
+    "problem_url": "/problems/dtqg_phutho2026_bai6"
+  }
+]

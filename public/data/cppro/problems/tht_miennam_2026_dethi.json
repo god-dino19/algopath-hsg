@@ -1,0 +1,13 @@
+{
+  "id": 556,
+  "slug": "tht_miennam_2026_dethi",
+  "problem_code": "tht_miennam_2026_dethi",
+  "title": "THT KV Miền Nam 2026: Đề thi",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice đang xây dựng một đề thi và quyết định tham khảo các bài toán trong thư viện đề thi.\n\nThư viện có ~N~ quyển sách được đánh số từ ~1~ đến ~N~. Quyển sách thứ ~i~ chứa một bài toán có độ khó là ~a_i~.\n\nAlice cần chọn một số quyển sách sao cho trong mọi đoạn gồm ~K~ quyển sách liên tiếp đều có ít nhất một quyển sách được chọn.\n\nTrong số tất cả các cách chọn hợp lệ, Alice muốn trung bình cộng độ khó của các bài toán trong những quyển sách được chọn là lớn nhất.\n\nHãy tìm một cách chọn sách thỏa mãn yêu cầu trên.\n\nNếu có nhiều cách chọn cùng đạt trung bình cộng lớn nhất, có thể in ra bất kỳ cách nào.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên ~N~ và ~K~ — số lượng quyển sách và độ dài của mỗi đoạn liên tiếp cần xét.\n- Dòng thứ hai chứa ~N~ số nguyên ~a_1, a_2, \\ldots, a_N~, trong đó ~a_i~ là độ khó của bài toán trong quyển sách thứ ~i~.\n\n## Output\n\n- Dòng đầu tiên in ra số lượng quyển sách được chọn.\n- Dòng thứ hai in ra chỉ số của các quyển sách được chọn theo thứ tự tăng dần.\n\n## Sample Input\n```\n8 3\n1 2 3 4 5 6 7 8\n```\n\n## Sample Output\n```\n4\n3 6 7 8\n```\n\n## Subtask\n\n- 20% số điểm: ~1 \\le N \\le 20~.\n- 80% số điểm còn lại: ~1 \\le K \\le N \\le 10^5~, ~1 \\le a_i \\le 10^8~.\n\n## Note\n\nTrong ví dụ, Alice chọn các quyển sách có chỉ số ~3, 6, 7, 8~.\n\nMọi đoạn gồm ~3~ quyển sách liên tiếp đều chứa ít nhất một quyển sách được chọn.\n\nTrung bình cộng độ khó của các quyển sách được chọn là:\n\n$$\n\\frac{3+6+7+8}{4}=6.\n$$",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht_miennam_2026_dethi"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2018,
+  "slug": "ts10_haiduong2025_bai3",
+  "problem_code": "ts10_haiduong2025_bai3",
+  "title": "TS10 Hải Dương 2025 - Bài 3: Dãy con lớn nhất",
+  "difficulty": "easy",
+  "full_score": "1150.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho dãy <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code>. Hãy tìm dãy con gồm các số liên tiếp của dãy trên\n<code class=\"language-math math-inline\">a_{i}</code>, <code class=\"language-math math-inline\">a</code><sub><code class=\"language-math math-inline\">i+1</code></sub>, …, <code class=\"language-math math-inline\">a_{j}</code> (<code class=\"language-math math-inline\">1 \\le i \\le j \\le n</code>) sao cho tổng <code class=\"language-math math-inline\">a_{i} + a</code><sub><code class=\"language-math math-inline\">i+1</code></sub> + ⋯ + <code class=\"language-math math-inline\">a_{j}</code> đạt giá trị lớn nhất. Để đơn giản,\nchỉ cần tính giá trị lớn nhất này.</p>\n\n<p><strong>Dữ liệu:</strong> Nhập vào từ bàn phím:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">n \\le 10^{6}</code>).</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">|a_{i}| \\le 10^{3}</code>; ∀ <code class=\"language-math math-inline\">i = 1, 2, \\ldots , n</code>).</li>\n</ul>\n\n<p>Hai số liên tiếp trên cùng một dòng cách nhau bằng khoảng trống (space).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra màn hình duy nhất một số nguyên là kết quả tìm được.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 40% số tests ứng với 40% số điểm của bài có <code class=\"language-math math-inline\">n \\le 500</code>.</li>\n<li>40% số tests tiếp theo ứng với 40% số điểm của bài có <code class=\"language-math math-inline\">n \\le 5000</code>.</li>\n<li>20% số tests còn lại không có ràng buộc bổ sung.</li>\n</ul>\n\n## Sample Input\n\n```text\n5\n-5 2 -1 0 4\n```\n\n## Sample Output\n\n```text\n5\n```\n\n<p><em>Giải thích:</em> Dãy con có tổng lớn nhất là 2, -1, 0, 4.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_haiduong2025_bai3"
+}

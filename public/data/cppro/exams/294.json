@@ -1,0 +1,42 @@
+[
+  {
+    "id": 6685,
+    "problem_code": "hsg12_thanhhoa2027_b1",
+    "title": "HSG12 Thanh Hóa 2027 - Bài 1: Tổng ước",
+    "points": 60.0,
+    "public_slug": "hsg12_thanhhoa2027_b1",
+    "problem_url": "/problems/hsg12_thanhhoa2027_b1"
+  },
+  {
+    "id": 6686,
+    "problem_code": "hsg12_thanhhoa2027_b2",
+    "title": "HSG12 Thanh Hóa 2027 - Bài 2: Đội tình nguyện viên",
+    "points": 50.0,
+    "public_slug": "hsg12_thanhhoa2027_b2",
+    "problem_url": "/problems/hsg12_thanhhoa2027_b2"
+  },
+  {
+    "id": 6687,
+    "problem_code": "hsg12_thanhhoa2027_b3",
+    "title": "HSG12 Thanh Hóa 2027 - Bài 3: Nóng lên",
+    "points": 40.0,
+    "public_slug": "hsg12_thanhhoa2027_b3",
+    "problem_url": "/problems/hsg12_thanhhoa2027_b3"
+  },
+  {
+    "id": 6688,
+    "problem_code": "hsg12_thanhhoa2027_b4",
+    "title": "HSG12 Thanh Hóa 2027 - Bài 4: Leo bậc",
+    "points": 30.0,
+    "public_slug": "hsg12_thanhhoa2027_b4",
+    "problem_url": "/problems/hsg12_thanhhoa2027_b4"
+  },
+  {
+    "id": 6689,
+    "problem_code": "hsg12_thanhhoa2027_b5",
+    "title": "HSG12 Thanh Hóa 2027 - Bài 5: Đường huyết mạch",
+    "points": 20.0,
+    "public_slug": "hsg12_thanhhoa2027_b5",
+    "problem_url": "/problems/hsg12_thanhhoa2027_b5"
+  }
+]

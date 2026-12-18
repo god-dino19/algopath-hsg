@@ -1,0 +1,13 @@
+{
+  "id": 202,
+  "slug": "ts10_angiang2026_bai2",
+  "problem_code": "ts10_angiang2026_bai2",
+  "title": "TS10 An Giang 2026 - Bài 2: Dãy số",
+  "difficulty": "easy",
+  "full_score": "600.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy ~A~ gồm ~N~ số nguyên dương ~A_1, A_2, ..., A_N~.\n\nYêu cầu: Thực hiện các thao tác sau:\n\n- Đếm có bao nhiêu phần tử có giá trị là số chẵn trong dãy ~A~.\n- Tính tổng giá trị các phần tử trong dãy ~A~.\n\n## Input\n\nGồm ~2~ dòng:\n\n- Dòng thứ nhất chứa số nguyên dương ~N~ ~(1 \\le N \\le 1000)~.\n- Dòng thứ hai chứa ~N~ số nguyên dương ~A_1, A_2, ..., A_N~ ~(1 \\le A_i \\le 10000, 1 \\le i \\le N)~. Các số trên cùng một dòng cách nhau một khoảng trắng.\n\n## Output\n\nGồm ~2~ dòng:\n\n- Dòng thứ nhất ghi một số nguyên là số lượng phần tử có giá trị là số chẵn trong dãy ~A~.\n- Dòng thứ hai ghi một số nguyên là tổng giá trị các phần tử trong dãy ~A~.\n\n## Sample Input 1\n```\n5\n4 7 6 8 9\n```\n\n## Sample Output 1\n```\n3\n34\n```\n\n## Sample Input 2\n```\n6\n101 579 612 719 979 868\n```\n\n## Sample Output 2\n```\n2\n3858\n```\n\n## Explanation\n\nVới ví dụ ~1~, dãy ~A~ có ~3~ phần tử chẵn là ~4~, ~6~, ~8~. Tổng các phần tử là ~4 + 7 + 6 + 8 + 9 = 34~.\n\nVới ví dụ ~2~, dãy ~A~ có ~2~ phần tử chẵn là ~612~, ~868~. Tổng các phần tử là ~3858~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_angiang2026_bai2"
+}

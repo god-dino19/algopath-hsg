@@ -1,0 +1,13 @@
+{
+  "id": 911,
+  "slug": "dtqg_dongnai2026_bai1",
+  "problem_code": "dtqg_dongnai2026_bai1",
+  "title": "ĐTQG Đồng Nai 2026 - Bài 1: Lễ hội ánh sáng",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Trung tâm tổ chức sự kiện ABC đang chuẩn bị cho một lễ hội ánh sáng tại quảng trường trung tâm. Trên bản thiết kế có $n$ cột đèn đã được lắp tại $n$ vị trí phân biệt, mỗi vị trí được biểu diễn bởi một điểm có tọa độ nguyên $(x_i,y_i)$ trên mặt phẳng.\n\nBan tổ chức muốn toàn bộ hệ thống đèn có tâm đối xứng, nghĩa là tồn tại một điểm $O$ sao cho với mỗi cột đèn tại vị trí $A$, vị trí đối xứng của $A$ qua $O$ cũng có một cột đèn. Điểm $O$ có thể trùng với vị trí một cột đèn đã có hoặc là một vị trí không có cột đèn.\n\nCác cột đèn đã lắp không thể di chuyển, nhưng có thể lắp thêm cột đèn tại những vị trí mới, tọa độ của các vị trí được bổ sung không bắt buộc phải là số nguyên mà có thể là số thực.\n\nHãy xác định số cột đèn ít nhất cần lắp thêm để hệ thống đèn thu được có tâm đối xứng.\n\n## Input\n\n- Dòng đầu chứa số nguyên $n$ $(2\\le n\\le 1000)$ là số cột đèn đã được lắp.\n- $n$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $x_i,y_i$ là tọa độ vị trí của cột đèn thứ $i$ $(-20000\\le x_i,y_i\\le 20000)$.\n\n## Output\n\nMột số nguyên duy nhất là số cột đèn ít nhất cần lắp thêm.\n\n## Sample Input 1\n\n```\n2\n0 0\n2 2\n```\n\n## Sample Output 1\n\n```\n0\n```\n\n## Sample Input 2\n\n```\n6\n0 0\n4 0\n0 4\n4 4\n1 1\n1 2\n```\n\n## Sample Output 2\n\n```\n2\n```\n\n## Subtask\n\n- 40% số điểm có $n\\le 20$.\n- 30% số điểm có $n\\le 200$.\n- 30% số điểm không có ràng buộc gì thêm.\n\n## Note\n\nTrong ví dụ thứ nhất, hai điểm $(0,0)$ và $(2,2)$ có tâm đối xứng là điểm $(1,1)$, do đó không cần thêm bất kỳ điểm nào.\n\nTrong ví dụ thứ hai, cần thêm $2$ cột đèn tại các vị trí $(3,2)$ và $(3,3)$ để tập hợp có tâm đối xứng là điểm $(2,2)$.",
+  "statement_pdf_url": "/pdf/3201609f-4161-45a8-8331-077811207c08.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2026_bai1"
+}

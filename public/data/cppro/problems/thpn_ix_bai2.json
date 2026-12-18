@@ -1,0 +1,13 @@
+{
+  "id": 652,
+  "slug": "thpn_ix_bai2",
+  "problem_code": "thpn_ix_bai2",
+  "title": "Trại hè Phương Nam lần thứ IX - Bài 2: Tổng cách đều",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "An bắt đầu với một dãy $B$ rỗng và thực hiện lần lượt $n$ bước sau:\n\n- Ở bước thứ $i$ $(1 \\le i \\le n)$, thêm số $a_i$ vào dãy $B$.\n- Sau khi thêm, sắp xếp lại toàn bộ dãy $B$ theo thứ tự không giảm.\n- Tính tổng các phần tử nằm tại những vị trí:\n\n$$\n1,\\ k+1,\\ 2k+1,\\ 3k+1,\\ldots\n$$\n\ntrong dãy đã sắp xếp. Chỉ số các phần tử được đánh số bắt đầu từ $1$ và $k$ là một số nguyên dương được cho trước.\n\nHãy tính tổng thu được sau mỗi lần thêm phần tử.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n$ và $k$ $(1 \\le k \\le n \\le 10^5)$.\n- Dòng thứ hai chứa $n$ số nguyên $a_1,a_2,\\ldots,a_n$ $(1 \\le a_i \\le 10^9)$.\n\n## Output\n\nIn ra $n$ dòng. Dòng thứ $i$ chứa một số nguyên là tổng thu được sau khi thêm phần tử $a_i$ vào dãy.\n\n## Sample Input\n```\n6 3\n5 6 1 1 4 7\n```\n\n## Sample Output\n```\n5\n5\n1\n7\n6\n6\n```\n\n## Subtask\n\n- **Subtask 1 (10% số điểm):** $n \\le 100$.\n- **Subtask 2 (10% số điểm):** $n \\le 10^5$, $k=n$.\n- **Subtask 3 (30% số điểm):** $n \\le 10^5$, $k=2$.\n- **Subtask 4 (50% số điểm):** Không có ràng buộc bổ sung.\n\n## Note\n\nQuá trình thực hiện trong ví dụ:\n\n- Thêm $5$: dãy là $[5]$, chọn phần tử ở vị trí $1$, tổng bằng $5$.\n- Thêm $6$: dãy là $[5,6]$, chọn phần tử ở vị trí $1$, tổng bằng $5$.\n- Thêm $1$: dãy là $[1,5,6]$, chọn phần tử ở vị trí $1$, tổng bằng $1$.\n- Thêm $1$: dãy là $[1,1,5,6]$, chọn các phần tử ở vị trí $1$ và $4$, tổng bằng $1+6=7$.\n- Thêm $4$: dãy là $[1,1,4,5,6]$, chọn các phần tử ở vị trí $1$ và $4$, tổng bằng $1+5=6$.\n- Thêm $7$: dãy là $[1,1,4,5,6,7]$, chọn các phần tử ở vị trí $1$ và $4$, tổng bằng $1+5=6$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/thpn_ix_bai2"
+}

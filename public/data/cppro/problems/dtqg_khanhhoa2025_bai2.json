@@ -1,0 +1,13 @@
+{
+  "id": 1001,
+  "slug": "dtqg_khanhhoa2025_bai2",
+  "problem_code": "dtqg_khanhhoa2025_bai2",
+  "title": "ĐTQG Khánh Hoà 2025 - Bài 2: VẬN CHUYỂN",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Hôm nay, công ty LQDExpress đã nhận được $n$ kiện hàng và đang tạm lưu giữ trong kho, kiện hàng thứ $i$ có mã số vận chuyển là $a_i$ ($1 \\le i \\le n,\\ 1 \\le a_i \\le 10^9$; $a_i$ là số lẻ nếu đó là kiện hàng dễ vỡ, $a_i$ là số chẵn nếu đó là kiện hàng thông thường, các mã số vận chuyển là phân biệt).\n\nHiện tại, $n$ kiện hàng đã được xếp thành một dãy $a$ theo thứ tự $a_1, a_2, ..., a_n$. Để thuận lợi cho việc bốc xếp hàng lên xe thì công ty chọn các kiện hàng liên tiếp trong dãy $a$, trong đó phải có đúng $k$ kiện hàng dễ vỡ (sức chứa của xe tối đa là $n$ kiện hàng).\n\n**Yêu cầu:** Với $n$ kiện hàng đã được xếp thành một dãy $a$ theo thứ tự $a_1, a_2, ..., a_n$, hãy cho biết có mấy cách chọn một dãy con gồm các kiện hàng liên tiếp trong dãy, trong đó có đúng $k$ kiện hàng dễ vỡ để đưa lên xe.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n$ và $k$ ($1 \\le n \\le 10^6;\\ 1 \\le k \\le n$).\n- Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, ..., a_n$ ($1 \\le a_i \\le 10^9$).\n\n## Output\n\nGhi ra một số nguyên duy nhất là số cách chọn dãy con gồm các kiện hàng liên tiếp thỏa mãn yêu cầu bài toán.\n\n## Sample Input 1\n\n```text\n3 1\n2 6 4\n```\n\n## Sample Output 1\n\n```text\n0\n```\n\n## Sample Input 2\n\n```text\n6 3\n5 3 2 7 9 1\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n## Note\n\nVí dụ 1: Không có cách chọn nào.\n\nVí dụ 2: Các cách chọn là:\n\n- $\\{5, 3, 2, 7\\}$;\n- $\\{3, 2, 7, 9\\}$;\n- $\\{2, 7, 9, 1\\}$;\n- $\\{7, 9, 1\\}$.\n\n## Subtask\n\n- 40% số điểm thỏa mãn: $k \\le n \\le 100$.\n- 30% số điểm tiếp theo thỏa mãn: $k \\le n \\le 5000$.\n- 30% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2025_bai2"
+}

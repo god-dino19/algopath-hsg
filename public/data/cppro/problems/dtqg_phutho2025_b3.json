@@ -1,0 +1,13 @@
+{
+  "id": 2130,
+  "slug": "dtqg_phutho2025_b3",
+  "problem_code": "dtqg_phutho2025_b3",
+  "title": "ĐTQG Phú Thọ 2025 - Bài 3: Truy vấn OR",
+  "difficulty": "hard",
+  "full_score": "2600.00",
+  "statement_format": "markdown",
+  "statement_md": "Tuệ Minh có một mảng ~a_{1}, a_{2}, \\ldots , a_{n}~ gồm ~n~ số nguyên và hai số nguyên không âm ~x, y~. Cô ấy cần thực hiện ~m~ truy vấn thuộc hai loại sau:\n\n- `1 l r c`: thực hiện phép gán ~a_{i} = c~ với mọi ~i~ thỏa mãn ~(l \\le  i \\le  r)~, tức là thay các phần tử từ ~l~ đến ~r~ bằng giá trị ~c~.\n- `2 l r`: tìm số lượng cặp ~(L, R)~ thỏa mãn ~l \\le  L \\le  R \\le  r~ và phép OR bitwise của tất cả các phần tử trong đoạn ~[L, R]~ nằm trong đoạn ~[x, y]~. (lưu ý rằng ~x, y~ là hằng số cố định cho tất cả các truy vấn).\n\nHãy giúp Tuệ Minh thực hiện tất cả các truy vấn đã cho!\n\n*Giải thích về phép OR bitwise:* Phép OR bitwise được định nghĩa trên cặp số nguyên không âm. Để tính, ta viết cả hai số ở dạng nhị phân. Kết quả là một số nhị phân mà tại mỗi vị trí bit, nếu có ít nhất một số có bit bằng 1 thì kết quả tại vị trí đó là 1.\n\nVí dụ: ~10_{10}\\mathbin{\\mathrm{OR}}19_{10}=01010_2\\mathbin{\\mathrm{OR}}10011_2=11011_2=27~.\n\n## Input\n\n- Dòng đầu chứa bốn số nguyên ~n, m, x, y~ ~(1 \\le  n, m \\le  3\\times 10^{4}, 0 \\le  x \\le  y < 2^{20})~ – số phần tử, số truy vấn và hai hằng số ~x, y~.\n- Dòng thứ hai chứa ~n~ số nguyên ~a_{1}, a_{2}, \\ldots , a_{n}~ ~(0 \\le  a_{i} < 2^{20})~.\n- ~m~ dòng tiếp theo mô tả các truy vấn, có 2 dạng:\n  - `1 l r c` ~(1 \\le  l \\le  r \\le  n, 0 \\le  c < 2^{20})~: ~a_{i} = c~ với ~(l \\le  i \\le  r)~.\n  - `2 l r` ~(1 \\le  l \\le  r \\le  n)~: tìm số lượng đoạn con ~[L, R]~ với ~l \\le  L \\le  R \\le  r~ sao cho OR của tất cả các phần tử trong đoạn ~a_{L},\\ldots,a_{R}~ nằm trong đoạn ~[x, y]~.\n\n## Output\n\nVới mỗi truy vấn loại 2, in ra số lượng đoạn con thỏa mãn điều kiện, mỗi số trên một dòng.\n\n## Sample Input\n\n```text\n4 8 7 11\n0 3 6 1\n2 1 4\n2 3 4\n1 1 4 7\n2 1 4\n2 1 3\n2 1 1\n1 3 4 0\n2 1 4\n```\n\n## Sample Output\n\n```text\n5\n1\n10\n6\n1\n7\n```\n\n## Ràng buộc\n\n- Subtask 1 (15% số điểm): ~n,m\\le 10^2~;\n- Subtask 2 (15% số điểm): ~n,m\\le 10^3~;\n- Subtask 3 (15% số điểm): Không có truy vấn loại 1, ~n\\le 10^3~;\n- Subtask 4 (20% số điểm): ~y=2^{20}-1~, với truy vấn 1: ~l=r~;\n- Subtask 5 (15% số điểm): Với truy vấn 1: ~l=r~;\n- Subtask 6 (20% số điểm): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_phutho2025_b3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2288,
+  "slug": "voi2011_b1",
+  "problem_code": "voi2011_b1",
+  "title": "VOI 11 Bài 1: Phần thưởng",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Tuấn là người thắng cuộc trong một cuộc thi “Tìm hiểu kiến thức vũ trụ” và được nhận các phần thưởng do công ty XYZ tài trợ. Các phần thưởng được bố trí trên một bảng vuông kích thước $n \\times n$ có dạng một lưới ô vuông kích thước đơn vị. Các dòng của bảng được đánh số từ $1$ đến $n$, từ trên xuống dưới và các cột của bảng được đánh số từ $1$ đến $n$, từ trái qua phải. Ô nằm trên giao của dòng $i$ và cột $j$ được gọi là ô $(i, j)$ và trên ô đó chứa một món quà có giá trị là $a_{ij}$ ($1 \\le i, j \\le n$).\n\nĐể nhận phần thưởng, Tuấn được phép chọn một hình vuông kích thước $k \\times k$ chiếm trọn một số ô của bảng và nhận tất cả các phần quà trong các ô nằm trong hình vuông đó.\n\n**Yêu cầu:** Hãy xác định tổng giá trị lớn nhất của các món quà mà Tuấn có thể nhận được.\n\n## Input\n\nVào từ file văn bản `BONUS.INP`\n\n- Dòng thứ nhất chứa hai số nguyên dương $n, k$ ($n \\le 1000$; $\\frac{n}{3} \\le k \\le n$).\n- Dòng thứ $i$ trong số $n$ dòng tiếp theo chứa $n$ số nguyên dương, số thứ $j$ là $a_{ij}$ ($a_{ij} \\le 1000$).\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `BONUS.OUT` một số nguyên duy nhất là tổng giá trị lớn nhất của các món quà mà Tuấn có thể nhận được.\n\n## Sample Input\n```\n4 3\n1 9 1 1\n9 9 9 9\n1 9 9 9\n1 9 9 14\n```\n\n## Sample Output\n```\n86\n```\n\n## Subtask\n\n- **Ràng buộc**: $50\\%$ số tests ứng với $50\\%$ số điểm của bài có $n \\le 100$.\n\n## Note\n\n![bonus.png](/martor/a2f07069-5274-46f4-8656-65e98512a4bc.png)",
+  "statement_pdf_url": "/pdf/67a141ab-c965-4f67-a097-6e42557289fc.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2011_b1"
+}

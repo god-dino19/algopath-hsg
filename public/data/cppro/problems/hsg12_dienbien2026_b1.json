@@ -1,0 +1,13 @@
+{
+  "id": 1887,
+  "slug": "hsg12_dienbien2026_b1",
+  "problem_code": "hsg12_dienbien2026_b1",
+  "title": "HSG12 Điện Biên 2026 - Bài 1: Doanh thu",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Gia đình Tí có một cửa hàng tạp hoá tại trung tâm của huyện Đoan Hùng. Tí nhận thấy những ngày thường trong tuần doanh thu mỗi ngày thường là ~x~ đồng, riêng hai ngày cuối tuần là thứ 7 và chủ nhật doanh thu mỗi ngày là ~y~ đồng. Tí muốn biết nếu cửa hàng vẫn hoạt động ổn định như hiện nay thì sau ~n~ ngày doanh thu là bao nhiêu?\n\n**Yêu cầu:** Tính tổng doanh thu của ~n~ ngày liên tiếp. Biết ngày bắt đầu tính là ngày Chủ nhật.\n\n## Input\n\nGồm một dòng chứa ~3~ số nguyên dương ~x,y,n~ ~(1\\le x,y\\le 10^9)~.\n\n## Output\n\nLà một số nguyên dương duy nhất là tổng doanh thu của ~n~ ngày liên tiếp.\n\n## Sample Input 1\n\n```text\n2 3 4\n```\n\n## Sample Output 1\n\n```text\n9\n```\n\n## Sample Input 2\n\n```text\n2 3 8\n```\n\n## Sample Output 2\n\n```text\n19\n```\n\n## Subtask\n\n- Có ~50\\%~ số test ~n\\le 6~.\n- Có ~30\\%~ số test ~6<n\\le 100~.\n- Có ~20\\%~ số test ~100<n\\le 10^{12}~.\n\n## Note\n\n**Ví dụ 1:** Tổng doanh thu là ~3+2+2+2=9~.\n\n**Ví dụ 2:** Tổng doanh thu là ~3+2+2+2+2+2+3+3=19~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dienbien2026_b1"
+}

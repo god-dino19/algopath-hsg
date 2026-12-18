@@ -1,0 +1,13 @@
+{
+  "id": 1185,
+  "slug": "dtqg_laocai2026_bai5",
+  "problem_code": "dtqg_laocai2026_bai5",
+  "title": "ĐTQG Lào Cai 2026 - Bài 5: Cây con gốc v",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một cây có gốc là đỉnh $1$, gồm $n$ đỉnh, đỉnh $i$ mang giá trị $w[i]$. Có $Q$ truy vấn, truy vấn thứ $i$ cho một cặp số nguyên $(v,k)$ và yêu cầu: duyệt toàn bộ cây con gốc $v$, thu thập giá trị $w[i]$ của các đỉnh thuộc cây con gốc $v$ vào một mảng, sắp xếp thành dãy không giảm, rồi lấy phần tử ở vị trí thứ $k$ trong dãy đó.\n\n## Input\n\n- Dòng 1: chứa số nguyên dương $n$ ($n \\le 2 \\times 10^5$).\n- Dòng 2: chứa $n$ số nguyên dương $w[1],w[2],\\ldots,w[n]$ ($w[i] \\le 10^9$).\n- Dòng 3: chứa $n-1$ số nguyên $p[2],p[3],\\ldots,p[n]$, với $p[i]$ là cha của đỉnh $i$ ($2 \\le i \\le n$).\n- Dòng tiếp theo chứa số nguyên dương $Q$ là số lượng truy vấn ($Q \\le 2 \\times 10^5$).\n- $Q$ dòng sau đó, mỗi dòng chứa hai số nguyên dương $v$ và $k$ tương ứng với một truy vấn ($1 \\le v,k \\le n$).\n\n## Output\n\nVới mỗi truy vấn, in ra trên một dòng giá trị tìm được, hoặc $-1$ nếu cây con gốc $v$ có ít hơn $k$ đỉnh.\n\n## Sample Input\n\n```text\n6\n5 5 5 7 9 10\n1 1 2 2 3\n4\n1 1\n1 2\n3 3\n2 2\n```\n\n## Sample Output\n\n```text\n5\n5\n-1\n7\n```\n\n## Note\n\n![Screenshot 2026-09-25 at 14.56.50.png](/martor/772a3e1f-540e-4773-b453-08bfbc72739b.png)\n\nTruy vấn $(1\\ 1)$ có $v=1$, $k=1$: Duyệt cây con gốc $1$ được mảng $w[]$, sắp xếp thành dãy không giảm là $\\{5,5,5,7,9,10\\}$, phần tử ở vị trí thứ $k=1$ là $5$.\n\nTruy vấn $(2\\ 2)$ được mảng là $\\{5,7,9\\}$, phần tử thứ $2$ là $7$.\n\n## Subtask\n\n- Có 30% số test khác ứng với 30% số điểm của câu với $n,Q \\le 600$.\n- Có 20% số test khác ứng với 20% số điểm của câu với $n,Q \\le 3000$.\n- Có 50% số test khác ứng với 50% số điểm của câu không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2026_bai5"
+}

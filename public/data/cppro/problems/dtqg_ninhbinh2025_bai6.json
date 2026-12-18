@@ -1,0 +1,13 @@
+{
+  "id": 636,
+  "slug": "dtqg_ninhbinh2025_bai6",
+  "problem_code": "dtqg_ninhbinh2025_bai6",
+  "title": "Chọn ĐTQG Ninh Bình 2025 - Bài 6: TRUY VẤN",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nCho dãy số gồm ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~. **Độ đẹp** của một đoạn từ vị trí ~L~ đến vị trí ~R~ được tính bằng công thức:\n\n~~\\max_{L \\le u \\le R} \\{ (a_u - a_L)(a_R - a_u) \\}~~\n\nCó tất cả ~m~ truy vấn. Mỗi truy vấn thuộc một trong hai loại sau:\n\n- **~1~ ~u~ ~x~:** Gán giá trị ~a_u = x~ (~1 \\le u \\le n~);\n- **~2~ ~L~ ~R~:** Tính độ đẹp của đoạn từ vị trí ~L~ đến vị trí ~R~ (~1 \\le L \\le R \\le n~).\n\n**Yêu cầu:** Với mỗi truy vấn thuộc loại ~2~ hãy tính độ đẹp của đoạn ~[L, R]~ tương ứng.\n\n## Input\n- Dòng đầu tiên chứa hai số nguyên dương ~n, m~ (~1 \\le n, m \\le 5 \\times 10^4~);\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~ (~1 \\le a_i \\le 10^9~; ~1 \\le i \\le n~);\n- ~m~ dòng tiếp theo, mỗi dòng mô tả một truy vấn. Với truy vấn loại ~1~ ~u~ ~x~ thì ~1 \\le u \\le n~, ~1 \\le x \\le 10^9~; với truy vấn loại ~2~ ~L~ ~R~ thì ~1 \\le L \\le R \\le n~;\n- Các số trên một dòng cách nhau bởi dấu cách. Dữ liệu đảm bảo có ít nhất một truy vấn loại ~2~ ~L~ ~R~.\n\n## Output\n- Với mỗi truy vấn loại ~2~ ~L~ ~R~ in một số nguyên trên một dòng là độ đẹp của đoạn ~[L, R]~ tương ứng.\n\n## Ví dụ\n\n### Input\n```\n4 3\n2 1 4 3\n2 1 4\n1 2 3\n2 1 3\n```\n\n### Output\n```\n0\n1\n```\n\n## Giải thích\nDãy số ban đầu là ~\\{2, 1, 4, 3\\}~. Với truy vấn ~2~ ~1~ ~4~, độ đẹp của đoạn ~[1, 4]~ là:\n\n~~\\max_{1 \\le u \\le 4} \\{ (2-2)(3-2), (1-2)(3-1), (4-2)(3-4), (3-2)(3-3) \\} = 0~~\n\nVới truy vấn ~1~ ~2~ ~3~: gán giá trị ~a_2 = 3~, dãy số trở thành ~\\{2, 3, 4, 3\\}~.\n\nVới truy vấn ~2~ ~1~ ~3~, độ đẹp của đoạn ~[1, 3]~ là:\n\n~~\\max_{1 \\le u \\le 3} \\{ (2-2)(4-2), (3-2)(4-3), (4-2)(4-4) \\} = 1~~\n\n## Giới hạn\n- **20%** số điểm tương ứng với số test có ~1 \\le n, m \\le 5000~;\n- **40%** số điểm tiếp theo tương ứng với số test thỏa mãn điều kiện ~a_i \\le 100~ với ~1 \\le i \\le n~;\n- **40%** số điểm còn lại không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2025_bai6"
+}

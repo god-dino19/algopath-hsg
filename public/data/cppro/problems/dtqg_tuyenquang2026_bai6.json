@@ -1,0 +1,13 @@
+{
+  "id": 1180,
+  "slug": "dtqg_tuyenquang2026_bai6",
+  "problem_code": "dtqg_tuyenquang2026_bai6",
+  "title": "ĐTQG Tuyên Quang 2026 - Bài 6: Nguy hiểm",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Đất nước ABC có tất cả $n$ thôn được đánh số từ 1 đến $n$ và có $m$ con đường hai chiều nối các thôn với nhau. Sau đợt mưa lũ vừa qua, hầu hết các tuyến đường đều bị sạt, lở rất nguy hiểm. Tuyến đường thứ $i$ nối hai thôn $u_i$ và $v_i$ có mức độ nguy hiểm là $w_i$ $(i = 1,2,\\ldots,n)$. Sau kỳ nghỉ hè tại nhà ở thôn $s$, Nam chuẩn bị đến trường ở thôn $t$ để bắt đầu năm học mới.\n\nYêu cầu: Hãy giúp Nam tìm một hành trình từ nhà đến trường sao cho độ nguy hiểm của hành trình là nhỏ nhất có thể. Độ nguy hiểm của một hành trình được định nghĩa là độ nguy hiểm lớn nhất trong số các tuyến đường đi qua. Tuy nhiên, điều đáng chú ý ở đây là: Nam được thần Đèn cấp cho tối đa $k$ lệnh, mỗi lệnh được phép di chuyển tức thì giữa hai thôn có đường nối với nhau và lúc này độ nguy hiểm được coi bằng 0.\n\n## Input\n\nTừ tệp văn bản `NGUYHIEM.INP` có cấu trúc như sau:\n\n- Dòng thứ nhất gồm năm số nguyên $n,m,k,s,t$ $(n,m \\le 10^5; k \\le 20; 1 \\le s,t \\le n)$;\n- Dòng thứ $i$ trong $m$ dòng tiếp theo chứa ba số nguyên $u_i,v_i,w_i$ $(1 \\le u_i,v_i \\le n; w_i \\le 10^9)$.\n\nCác số ghi trên cùng một dòng được phân cách nhau bởi một dấu cách.\n\n## Output\n\nGhi ra tệp văn bản `NGUYHIEM.OUT` một số nguyên là độ nguy hiểm nhỏ nhất của hành trình tìm được; nếu không có đường đi thì in ra `-1`.\n\n## Sample Input\n\n```text\n5 6 1 1 5\n1 2 100\n1 3 4\n3 4 5\n4 2 3\n5 4 2\n2 5 4\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\n![Screenshot 2026-09-25 at 13.43.07.png](/martor/fd8f1ced-5b05-41c4-8d48-55ee14f8fee1.png)\n\nHành trình đi:\n\nDùng lệnh của thần Đèn từ thôn $1 \\rightarrow 2$ nên độ nguy hiểm là $\\max(3,2)=3$.\n\n## Subtask\n\n- Có 15% số test ứng với 15% số điểm của bài với $n,m \\le 100; k=0$;\n- Có 15% số test ứng với 15% số điểm của bài với $n,m \\le 1000; k=1$;\n- Có 20% số test ứng với 20% số điểm của bài với $n,m \\le 10^5$; đồ thị có dạng đường thẳng nối liên tiếp từ 1 đến $n$;\n- Có 20% số test ứng với 20% số điểm của bài với $n,m \\le 10^5; k=0$;\n- Có 30% số test ứng với 30% số điểm của bài không có thêm ràng buộc gì.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2026_bai6"
+}

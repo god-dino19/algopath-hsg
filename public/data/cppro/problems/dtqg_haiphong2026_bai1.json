@@ -1,0 +1,13 @@
+{
+  "id": 1085,
+  "slug": "dtqg_haiphong2026_bai1",
+  "problem_code": "dtqg_haiphong2026_bai1",
+  "title": "ĐTQG Hải Phòng 2026 - Bài 1: PUZZLE – Trò chơi xếp hình",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Tí có một bộ đồ chơi xếp hình gồm $n$ miếng ghép hình tam giác vuông cân được đánh số thứ tự từ $1$ đến $n$, với độ dài cạnh góc vuông là $1$ đơn vị. Mỗi miếng ghép có một màu xác định.\n\nHai miếng ghép cùng màu có thể ghép lại thành một hình vuông với độ dài cạnh là $1$ đơn vị.\n\nTí cần chọn ra một dãy liên tiếp $(2 \\times k) + 1$ ($k \\ge 0$) miếng ghép trong số $n$ miếng ghép đã cho, trong đó $2 \\times k$ miếng ghép được dùng để ghép thành $k$ hình vuông. Sau đó, Tí xếp chồng các hình vuông thành một tòa tháp nhiều tầng, miếng ghép cuối cùng dùng làm mái.\n\n**Yêu cầu:** Đếm số tầng nhiều nhất có thể của một tòa tháp hợp lệ mà Tí có thể xếp được.\n\n## Input\n\nVào từ file `PUZZLE.INP`:\n\nDòng đầu tiên chứa số nguyên dương $t$ ($1 \\le t \\le 100$) là số bộ dữ liệu. Tiếp theo là $t$ nhóm dòng, mỗi nhóm dòng mô tả một bộ dữ liệu với cấu trúc:\n\n- Dòng đầu tiên chứa số nguyên dương $n$ ($1 \\le n \\le 10^5$) là số lượng tam giác;\n- Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, \\ldots, a_n$ ($1 \\le a_i \\le 30$) với $a_i$ là màu của tam giác thứ $i$ ($1 \\le i \\le n$).\n\nDữ liệu luôn đảm bảo tổng tất cả các giá trị $n$ trong các bộ dữ liệu không vượt quá $5 \\times 10^5$.\n\n## Output\n\nGhi ra file văn bản `PUZZLE.OUT` trên $t$ dòng, dòng thứ $i$ in ra một số nguyên duy nhất là số tầng nhiều nhất của tòa tháp mà Tí xếp được của bộ dữ liệu thứ $i$ ($1 \\le i \\le t$).\n\n## Sample Input\n\n```text\n4\n5\n1 4 3 2 1\n15\n8 8 8 5 7 3 4 2 3 4 3 3 5 6 1\n3\n2 2 2\n3\n2 1 2\n```\n\n## Sample Output\n\n```text\n0\n3\n1\n1\n```\n\n## Note\n\nVới bộ dữ liệu thứ $2$, Tí chọn dãy liên tiếp $[3,4,2,3,4,3,3]$ và xếp thành tòa tháp $3$ tầng.\n\n## Subtask\n\n- $20\\%$ số điểm thỏa mãn $n \\le 200$;\n- $30\\%$ số điểm thỏa mãn $n \\le 10^5,\\ a_i \\le 20$;\n- $50\\%$ số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/4b57c202-f70d-4959-9f93-d560360fdf26.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1233,
+  "slug": "dtqg_gialai2026_bai5",
+  "problem_code": "dtqg_gialai2026_bai5",
+  "title": "ĐTQG Gia Lai 2026 - Bài 5: CHIA SẺ TÀI LIỆU",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một hội thảo nâng cao chất lượng giảng dạy các trường THPT, có $n$ đại biểu tham dự. Mỗi đại biểu mang theo một tài liệu là đề tài nghiên cứu của mình.\n\nĐể thẩm định chất lượng các tài liệu một cách khách quan, ban tổ chức thu lại toàn bộ $n$ tài liệu này và đánh số từ $1$ đến $n$ tương ứng với các đại biểu. Sau đó, các tài liệu được phát lại cho $n$ đại biểu, mỗi đại biểu nhận một tài liệu, sao cho không có bất kỳ đại biểu nào nhận lại tài liệu của chính mình.\n\n**Yêu cầu:** Hãy đếm tất cả số cách ban tổ chức có thể phân phát tài liệu thỏa mãn điều kiện trên.\n\nHai cách phân phát được coi là khác nhau nếu tồn tại ít nhất một đại biểu nhận được hai tài liệu khác nhau trong hai cách đó. Vì số cách phân phát có thể rất lớn nên kết quả được lấy là phần dư của số cách phân phát khi chia cho $10^9+7$.\n\n## Input\n\nĐọc từ tệp văn bản TAILIEU.INP chứa một số nguyên $n$ $(1 \\le n \\le 10^6)$ là số lượng đại biểu.\n\n## Output\n\nGhi ra tệp văn bản TAILIEU.OUT một số nguyên duy nhất là kết quả của bài toán.\n\n## Sample Input 1\n\n```text\n2\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Note 1\n\nChỉ có 1 cách phân phát: $(2,1)$.\n\n## Sample Input 2\n\n```text\n3\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Note 2\n\nCó 2 cách phân phát: $(2,3,1)$ và $(3,1,2)$.\n\n## Sample Input 3\n\n```text\n5\n```\n\n## Sample Output 3\n\n```text\n44\n```\n\n## Subtask\n\n- Có 30% số điểm tương ứng với $n \\le 10$.\n- Có 30% số điểm tương ứng với $n \\le 1000$.\n- 40% số điểm còn lại với $n \\le 10^6$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_gialai2026_bai5"
+}

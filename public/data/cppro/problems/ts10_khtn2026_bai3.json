@@ -1,0 +1,13 @@
+{
+  "id": 98,
+  "slug": "ts10_khtn2026_bai3",
+  "problem_code": "ts10_khtn2026_bai3",
+  "title": "TS10 KHTN 2026 - Bài 3: TILE",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Bạn cần lát dãy dài ô vuông kích thước ~1 \\times N~ bằng các viên gạch có độ dài ~1~, ~2~, hoặc ~3~.\n\n- Gạch có độ dài ~1~ có ~a~ màu khác nhau.\n- Gạch có độ dài ~2~ có ~b~ màu khác nhau.\n- Gạch có độ dài ~3~ có ~c~ màu khác nhau.\n\nHai cách lát được coi là khác nhau nếu chúng tồn tại ít nhất một ô vuông kích thước ~1 \\times 1~ mà viên gạch phủ trên đó khác nhau về độ dài hoặc màu sắc.\n\nHãy đếm số cách lát dãy dài ~1 \\times N~, kết quả lấy dư cho ~998244853~.\n\n## Input\n\nDòng duy nhất chứa bốn số nguyên dương ~N, a, b, c~ ~(1 \\le N \\le 10^5, 1 \\le a, b, c \\le 10^9)~.\n\n## Output\n\nIn ra một số nguyên duy nhất: số cách lát dãy, lấy dư cho ~998244853~.\n\n## Sample Input\n```\n3 2 1 1\n```\n\n## Sample Output\n```\n13\n```\n\n## Subtask\n\n- ~50\\%~ số test có ~N \\le 10^3~.\n- ~50\\%~ không có ràng buộc thêm.\n\n## Explanation\n\nVới ~N = 3, a = 2, b = 1, c = 1~:\n\n- Ba gạch độ dài ~1~: ~2^3 = 8~ cách.\n- Gạch độ dài ~1~ và gạch độ dài ~2~ theo thứ tự ~1 + 2~: ~2 \\times 1 = 2~ cách.\n- Gạch độ dài ~2~ và gạch độ dài ~1~ theo thứ tự ~2 + 1~: ~1 \\times 2 = 2~ cách.\n- Một gạch độ dài ~3~: ~1~ cách.\n\nTổng cộng: ~8 + 2 + 2 + 1 = 13~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khtn2026_bai3"
+}

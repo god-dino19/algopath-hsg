@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5551,
+    "problem_code": "ts10_thainguyen2025_bai1",
+    "title": "TS10 Thái Nguyên 2025 - Bài 1: Cặp số nguyên tố cùng nhau",
+    "points": 10.0,
+    "public_slug": "ts10_thainguyen2025_bai1",
+    "problem_url": "/problems/ts10_thainguyen2025_bai1"
+  },
+  {
+    "id": 5552,
+    "problem_code": "ts10_thainguyen2025_bai2",
+    "title": "TS10 Thái Nguyên 2025 - Bài 2: Tìm xâu ký tự",
+    "points": 20.0,
+    "public_slug": "ts10_thainguyen2025_bai2",
+    "problem_url": "/problems/ts10_thainguyen2025_bai2"
+  },
+  {
+    "id": 5553,
+    "problem_code": "ts10_thainguyen2025_bai3",
+    "title": "TS10 Thái Nguyên 2025 - Bài 3: Trò chơi dãy số",
+    "points": 20.0,
+    "public_slug": "ts10_thainguyen2025_bai3",
+    "problem_url": "/problems/ts10_thainguyen2025_bai3"
+  }
+]

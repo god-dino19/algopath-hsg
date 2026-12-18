@@ -1,0 +1,13 @@
+{
+  "id": 92,
+  "slug": "ts10_quangtri2026_bai1",
+  "problem_code": "ts10_quangtri2026_bai1",
+  "title": "TS10 Quảng Trị 2026 - Bài 1: Chia sân bóng",
+  "difficulty": "easy",
+  "full_score": "300.00",
+  "statement_format": "markdown",
+  "statement_md": "Một mảnh đất hình chữ nhật có độ dài các cạnh lần lượt là `a` và `b`.  \nNgười ta muốn xây dựng các sân bóng mini bằng cách chia mảnh đất đó thành các mảnh đất hình vuông có độ dài cạnh là `n`.\n\n### Yêu cầu\nTìm số lượng sân bóng mini nhiều nhất có thể tạo ra từ mảnh đất ban đầu đó.\n\n### Dữ liệu vào\n- Gồm một dòng chứa ba số nguyên dương `a`, `b`, `n`  \n- Điều kiện: `a, b, n < 10^6`  \n- Các số được ghi cách nhau bởi một dấu cách.\n\n### Kết quả\n- Gồm một dòng ghi một số nguyên là kết quả của bài toán.\n\n## Sample Input \n```\n3 6 2\n```\n\n## Sample Output \n```\n3\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangtri2026_bai1"
+}

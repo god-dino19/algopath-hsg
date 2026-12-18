@@ -1,0 +1,13 @@
+{
+  "id": 614,
+  "slug": "dtqg_laocai2025_bai2",
+  "problem_code": "dtqg_laocai2025_bai2",
+  "title": "Chọn ĐTQG Lào Cai 2025 - Bài 2: Cuộc đua kì thú",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhà phát hành XGAMING giới thiệu trò chơi \"Cuộc đua kì thú\". Người chơi phải mở khóa $T$ cánh cửa bí mật. Ở lượt thứ $i$, chương trình đưa ra số nguyên dương $n_i$. Mật khẩu mở cửa là số cách phân tích $n_i$ thành tổng các lũy thừa của $2$ (các lũy thừa có thể lặp lại, thứ tự không quan trọng).\n\nVí dụ, với $n=6$ có $6$ cách:\n$$(2^0,2^0,2^0,2^0,2^0,2^0), (2^0,2^0,2^0,2^0,2^1), (2^0,2^0,2^1,2^1), (2^1,2^1,2^1), (2^1,2^2), (2^0,2^0,2^2).$$\n\n**Yêu cầu:** Tính mật khẩu cho từng cánh cửa, kết quả lấy modulo $10^9+7$.\n\n## Input Format\nDữ liệu vào từ tệp văn bản **UNLOCK.INP** gồm:\n\n- Dòng đầu chứa số nguyên dương $T$ ($T \\le 100$).\n- $T$ dòng tiếp theo, mỗi dòng chứa một số nguyên dương $n_i$ ($1 \\le i \\le T$).\n\n## Output Format\nGhi ra tệp văn bản **UNLOCK.OUT** gồm $T$ dòng, dòng thứ $i$ ghi giá trị $S_i \\bmod (10^9+7)$, với $S_i$ là số cách phân tích $n_i$.\n\n## Scoring\nCó các subtask sau:\n\n- 20\\% số test: $n_i \\le 100$.\n- 30\\% số test: $n_i \\le 10^5$.\n- 30\\% số test: $n_i \\le 10^7$.\n- 20\\% số test: $n_i \\le 10^{18}$.\n\n## Sample Input\n```\n5\n6\n5\n12\n8\n11\n```\n\n## Sample Output\n```\n6\n4\n20\n10\n14\n```\n\n## Note\nVới $n=6$, số cách là $6$; $n=5$ có $4$ cách; $n=12$ có $20$ cách; $n=8$ có $10$ cách; $n=11$ có $14$ cách. Các kết quả đã được lấy modulo $10^9+7$ (các số này nhỏ hơn modulo nên giữ nguyên).",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2025_bai2"
+}

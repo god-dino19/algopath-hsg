@@ -1,0 +1,13 @@
+{
+  "id": 1782,
+  "slug": "hsg9_hatinh2026_b2",
+  "problem_code": "hsg9_hatinh2026_b2",
+  "title": "HSG9 Hà Tĩnh 2026 - Bài 2: Ước nguyên tố",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Số tự nhiên ~m~ được gọi là ước nguyên tố của số nguyên dương ~n~ nếu ~n~ chia hết cho ~m~ và ~m~ là số nguyên tố.\n\nVí dụ: Số 12 có 2 ước nguyên tố là 2 và 3; số 30 có 3 ước nguyên tố là 2, 3 và 5.\n\n**Yêu cầu:** Cho ~Q~ truy vấn, mỗi truy vấn gồm ba số nguyên ~a, b, k~.\n\nVới mỗi truy vấn, hãy xác định số lượng các số nguyên ~x~ thỏa mãn: ~a \\le x \\le b~ và có số lượng ước nguyên tố không nhỏ hơn ~k~.\n\n## Input\n\nVào từ tệp văn bản BAI2.INP có cấu trúc:\n\n- Dòng thứ nhất chứa số nguyên dương ~Q~ là số lượng truy vấn ~(1 \\le Q \\le 10^5)~.\n- ~Q~ dòng tiếp theo, mỗi dòng chứa ba số nguyên ~a, b, k~ ~(1 \\le a \\le b \\le 10^6; 0 \\le k \\le 7)~.\n\n## Output\n\nGhi ra tệp văn bản BAI2.OUT gồm ~Q~ dòng, mỗi dòng ghi một số nguyên duy nhất là kết quả tương ứng với mỗi truy vấn.\n\n## Subtask\n\n- Có ~60\\%~ số test ứng với ~60\\%~ số điểm của bài thỏa mãn: ~Q = 1; 1 \\le a \\le b \\le 10^3~.\n- Có ~20\\%~ số test khác ứng với ~20\\%~ số điểm của bài thỏa mãn: ~Q = 1; 10^3 < a \\le b \\le 10^6~.\n- ~20\\%~ số test còn lại ứng với ~20\\%~ số điểm của bài không có ràng buộc gì thêm.\n\n## Sample Input\n\n```text\n1\n25 30 2\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\nTừ 25 đến 30 có 3 số có từ 2 ước nguyên tố trở lên đó là 26, 28 và 30.\n\nCụ thể:\n\n26 có 2 ước nguyên tố là 2 và 13  \n28 có 2 ước nguyên tố là 2 và 7  \n30 có 3 ước nguyên tố là 2, 3 và 5",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hatinh2026_b2"
+}

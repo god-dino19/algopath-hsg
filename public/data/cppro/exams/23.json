@@ -1,0 +1,34 @@
+[
+  {
+    "id": 172,
+    "problem_code": "ts10_thanhhoa2026_bai1",
+    "title": "TS10 Thanh Hóa 2026 - Bài 1: Sơn ghế",
+    "points": 40.0,
+    "public_slug": "ts10_thanhhoa2026_bai1",
+    "problem_url": "/problems/ts10_thanhhoa2026_bai1"
+  },
+  {
+    "id": 173,
+    "problem_code": "ts10_thanhhoa2026_bai2",
+    "title": "TS10 Thanh Hóa 2026 - Bài 2: Số nguyên tố kỳ lạ",
+    "points": 30.0,
+    "public_slug": "ts10_thanhhoa2026_bai2",
+    "problem_url": "/problems/ts10_thanhhoa2026_bai2"
+  },
+  {
+    "id": 174,
+    "problem_code": "ts10_thanhhoa2026_bai3",
+    "title": "TS10 Thanh Hóa 2026 - Bài 3: Đoạn con đặc biệt",
+    "points": 20.0,
+    "public_slug": "ts10_thanhhoa2026_bai3",
+    "problem_url": "/problems/ts10_thanhhoa2026_bai3"
+  },
+  {
+    "id": 175,
+    "problem_code": "ts10_thanhhoa2026_bai4",
+    "title": "TS10 Thanh Hóa 2026 - Bài 4: Mua quà",
+    "points": 10.0,
+    "public_slug": "ts10_thanhhoa2026_bai4",
+    "problem_url": "/problems/ts10_thanhhoa2026_bai4"
+  }
+]

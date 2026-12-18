@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5260,
+    "problem_code": "hsg12_hanoi2026_b1",
+    "title": "HSG12 Hà Nội 2026 - Bài 1: Trí tuệ nhân tạo",
+    "points": 60.0,
+    "public_slug": "hsg12_hanoi2026_b1",
+    "problem_url": "/problems/hsg12_hanoi2026_b1"
+  },
+  {
+    "id": 5261,
+    "problem_code": "hsg12_hanoi2026_b2",
+    "title": "HSG12 Hà Nội 2026 - Bài 2: Đèn lồng",
+    "points": 50.0,
+    "public_slug": "hsg12_hanoi2026_b2",
+    "problem_url": "/problems/hsg12_hanoi2026_b2"
+  },
+  {
+    "id": 5262,
+    "problem_code": "hsg12_hanoi2026_b3",
+    "title": "HSG12 Hà Nội 2026 - Bài 3: Rừng cây",
+    "points": 40.0,
+    "public_slug": "hsg12_hanoi2026_b3",
+    "problem_url": "/problems/hsg12_hanoi2026_b3"
+  },
+  {
+    "id": 5263,
+    "problem_code": "hsg12_hanoi2026_b4",
+    "title": "HSG12 Hà Nội 2026 - Bài 4: Dãy F-Fibonacci",
+    "points": 30.0,
+    "public_slug": "hsg12_hanoi2026_b4",
+    "problem_url": "/problems/hsg12_hanoi2026_b4"
+  },
+  {
+    "id": 5264,
+    "problem_code": "hsg12_hanoi2026_b5",
+    "title": "HSG12 Hà Nội 2026 - Bài 5: Thông tin",
+    "points": 20.0,
+    "public_slug": "hsg12_hanoi2026_b5",
+    "problem_url": "/problems/hsg12_hanoi2026_b5"
+  }
+]

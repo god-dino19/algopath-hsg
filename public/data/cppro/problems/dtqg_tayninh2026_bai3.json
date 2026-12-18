@@ -1,0 +1,13 @@
+{
+  "id": 1153,
+  "slug": "dtqg_tayninh2026_bai3",
+  "problem_code": "dtqg_tayninh2026_bai3",
+  "title": "ĐTQG Tây Ninh 2026 - Bài 3: Đường đi ngắn nhất",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho đồ thị vô hướng, không có trọng số gồm $N$ đỉnh và $M$ cạnh.\n\nCó $K$ bộ ba đỉnh $(a,b,c)$ bị cấm, nghĩa là không thể đi theo lộ trình $a \\rightarrow b \\rightarrow c$; nói cách khác, nếu đi từ $a$ đến $b$ thì không thể đi tiếp sang $c$.\n\nYêu cầu: Hãy tìm đường đi ngắn nhất từ đỉnh $1$ đến đỉnh $N$ sao cho không đi qua bất kỳ bộ ba cấm nào.\n\n## Input\n\nVào từ tập tin văn bản `PATH.INP` gồm:\n\n- Dòng đầu tiên chứa ba số nguyên $N, M, K$ $(2 \\le N \\le 3000; 1 \\le M \\le 2 \\times 10^4; 0 \\le K \\le 10^5)$ lần lượt là số đỉnh, số cạnh của đồ thị và số bộ ba đỉnh bị cấm.\n- Trong $M$ dòng tiếp theo, mỗi dòng chứa $2$ số nguyên $x$ và $y$ biểu thị một cạnh vô hướng nối giữa hai đỉnh $x$ và đỉnh $y$ $(1 \\le x,y \\le N; x \\ne y)$. Đồ thị có thể có nhiều hơn một cạnh nối giữa hai đỉnh.\n- Trong $K$ dòng tiếp theo, mỗi dòng chứa ba số nguyên $a,b,c$ $(1 \\le a,b,c \\le N; a \\ne b, b \\ne c, a \\ne c)$ mô tả một lộ trình $a \\rightarrow b \\rightarrow c$ bị cấm. Dữ liệu đảm bảo các bộ ba bị cấm đều phân biệt.\n\nCác số trên cùng một dòng cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra tập tin văn bản `PATH.OUT` một số nguyên là độ dài đường đi ngắn nhất tìm được. Nếu không tìm được đường đi hợp lệ, in ra $-1$.\n\n## Sample Input\n\n```text\n4 4 2\n1 2\n2 3\n3 4\n1 3\n1 2 3\n1 3 4\n```\n\n## Sample Output\n\n```text\n4\n```\n\n## Note\n\nĐường đi ngắn nhất có độ dài $4$ với lộ trình $1 \\rightarrow 3 \\rightarrow 2 \\rightarrow 3 \\rightarrow 4$.\n\n## Subtask\n\n- 60% số điểm: $K = 0$.\n- 40% số điểm: Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tayninh2026_bai3"
+}

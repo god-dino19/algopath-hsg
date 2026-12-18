@@ -1,0 +1,13 @@
+{
+  "id": 1973,
+  "slug": "ts10_quangbinh2025_bai2",
+  "problem_code": "ts10_quangbinh2025_bai2",
+  "title": "TS10 Quảng Bình 2025 - Bài 2: Đếm kí tự",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho một xâu <code class=\"language-math math-inline\">S</code> chỉ bao gồm các kí tự chữ cái, chữ số và kí tự trắng.</p>\n\n<p><strong>Yêu cầu:</strong> Cho một ký tự <em>ch</em>, hãy đếm số lần xuất hiện của kí tự <em>ch</em> có trong xâu S.</p>\n\n<p><strong>Dữ liệu vào:</strong> Cho trong file văn bản <code>COUNT.INP</code> có cấu trúc như sau:</p>\n\n<ul>\n<li>Dòng 1: Chứa xâu kí tự <code class=\"language-math math-inline\">S</code> (khác rỗng) có độ dài tối đa <code class=\"language-math math-inline\">10^{6}</code> kí tự.</li>\n<li>Dòng 2: Chứa kí tự <em>ch</em>.</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra file văn bản <code>COUNT.OUT</code> theo cấu trúc như sau:</p>\n\n<ul>\n<li>Dòng 1: Ghi kết quả đếm được.</li>\n</ul>\n\n## Sample Input 1\n\n```text\nKy thi tuyen sinh trung hoc pho thong\nt\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\nKy thi tuyen sinh trung hoc pho thong\nH\n```\n\n## Sample Output 2\n\n```text\n0\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangbinh2025_bai2"
+}

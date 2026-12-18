@@ -1,0 +1,13 @@
+{
+  "id": 633,
+  "slug": "dtqg_ninhbinh2025_bai3",
+  "problem_code": "dtqg_ninhbinh2025_bai3",
+  "title": "Chọn ĐTQG Ninh Bình 2025 - Bài 3: TRI ÂN KHÁCH HÀNG",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nMột siêu thị khảo sát ~n~ khách hàng (đánh số từ ~1~ đến ~n~). Siêu thị có ~m~ hãng sữa khác nhau. Mỗi khách hàng ~i~ có hai hãng sữa yêu thích: ~f_i~ (yêu thích nhất) và ~s_i~ (yêu thích nhì), với ~1 \\le f_i, s_i \\le m~ và ~f_i \\ne s_i~.\n\nMỗi hãng sữa chỉ có đúng một hộp sữa để dùng thử nên mỗi hãng sữa chỉ có thể được thử bởi một người duy nhất.\n\nNhân viên gọi khách theo một hoán vị của ~\\{1, 2, \\ldots, n\\}~ và các khách sẽ được gọi lần lượt theo thứ tự này. Khi gọi đến khách ~i~ thì sẽ xảy ra các trường hợp như sau:\n\n- **TH1:** Còn hộp sữa của loại ~f_i~ thì người này sẽ lấy hộp sữa loại ~f_i~ rồi ra về;\n- **TH2:** Không còn hộp sữa loại ~f_i~ nhưng còn hộp sữa loại ~s_i~ thì người này sẽ lấy hộp sữa loại ~s_i~ rồi ra về;\n- **TH3:** Không còn hộp sữa loại ~f_i~ và không còn hộp sữa loại ~s_i~ thì người này ra về mà không được hộp sữa nào.\n\n**Yêu cầu:** Tìm cách sắp xếp hoán vị ~n~ người sao cho số khách hàng phải ra về mà không nhận được sữa là ít nhất.\n\n## Input\n- Dòng đầu chứa ~2~ số nguyên dương ~n, m~ (~1 \\le n \\le 10^5~; ~2 \\le m \\le 10^5~);\n- ~n~ dòng tiếp theo, mỗi dòng chứa ~2~ số ~f_i, s_i~ (~1 \\le f_i, s_i \\le m~; ~f_i \\ne s_i~), lần lượt là hãng sữa yêu thích nhất và nhì của khách ~i~.\n\n## Output\n- Dòng đầu chứa số nguyên ~k~, số khách tối thiểu không nhận được sữa;\n- ~n~ dòng tiếp theo, in ra các phần tử của hoán vị theo thứ tự, mỗi phần tử được in trên một dòng. Nếu có nhiều hoán vị thỏa mãn thì có thể in ra hoán vị bất kì.\n\n## Ví dụ\n\n### Input\n```\n8 10\n2 1\n3 4\n2 3\n6 5\n7 8\n6 7\n7 5\n5 8\n```\n\n### Output\n```\n1\n1\n3\n2\n8\n4\n6\n5\n7\n```\n\n## Giải thích\nCoi mỗi hãng sữa là một đỉnh, mỗi khách hàng là một cạnh nối hai hãng sữa yêu thích của người đó. Thành phần liên thông gồm các đỉnh ~\\{1, 2, 3, 4\\}~ có ~3~ cạnh nên phục vụ được cả ~3~ khách. Thành phần liên thông gồm các đỉnh ~\\{5, 6, 7, 8\\}~ có ~5~ cạnh nhưng chỉ có ~4~ đỉnh nên có đúng ~1~ khách phải ra về tay không.\n\n## Giới hạn\n- **30%** số điểm tương ứng với số test có ~n \\le 10~;\n- **30%** số điểm tiếp theo tương ứng với số test có ~n, m \\le 100~;\n- **40%** số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2025_bai3"
+}

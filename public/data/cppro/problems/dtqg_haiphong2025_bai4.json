@@ -1,0 +1,13 @@
+{
+  "id": 997,
+  "slug": "dtqg_haiphong2025_bai4",
+  "problem_code": "dtqg_haiphong2025_bai4",
+  "title": "ĐTQG Hải Phòng 2025 - Bài 4: SUBSEQ",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai dãy số nguyên $A = (a_1, a_2, ..., a_n)$ và $B = (b_1, b_2, ..., b_n)$. Ta định nghĩa giá trị của đoạn con $(i, j)$ với $1 \\le i \\le j \\le n$ bằng biểu thức:\n\n$$\na_i \\times b_j + a_{i+1} \\times b_{j-1} + ... + a_j \\times b_i\n= \\sum_{k=0}^{j-i} a_{i+k} \\times b_{j-k}.\n$$\n\nVí dụ: Nếu $A = (7, 2, 1, 4, 6)$ và $B = (4, 5, 0, -2, 3)$ thì giá trị đoạn con $(2, 4)$ bằng:\n\n$$\n2 \\times (-2) + 1 \\times 0 + 4 \\times 5 = 16.\n$$\n\n**Yêu cầu:** Tính giá trị lớn nhất của một đoạn con.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên dương $n$ ($1 \\le n \\le 5000$);\n- Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, ..., a_n$ ($|a_i| \\le 10^6$);\n- Dòng thứ ba chứa $n$ số nguyên $b_1, b_2, ..., b_n$ ($|b_i| \\le 10^6$).\n\nCác số trên cùng một dòng của file dữ liệu vào được ghi cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra một số nguyên duy nhất là giá trị lớn nhất của đoạn con tìm được.\n\n## Sample Input\n\n```text\n5\n7 2 1 4 6\n4 5 0 -2 3\n```\n\n## Sample Output\n\n```text\n61\n```\n\n## Note\n\nChọn đoạn $(i, j) = (1, 5)$ ta có:\n\n$$\na_1 \\times b_5 + a_2 \\times b_4 + a_3 \\times b_3 + a_4 \\times b_2 + a_5 \\times b_1\n$$\n\n$$\n= 7 \\times 3 + 2 \\times (-2) + 1 \\times 0 + 4 \\times 5 + 6 \\times 4\n$$\n\n$$\n= 61.\n$$\n\n## Subtask\n\n- 25% số điểm thỏa mãn: $n \\le 300$;\n- 75% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2025_bai4"
+}

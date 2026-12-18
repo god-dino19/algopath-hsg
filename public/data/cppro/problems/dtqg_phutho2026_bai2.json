@@ -1,0 +1,13 @@
+{
+  "id": 1140,
+  "slug": "dtqg_phutho2026_bai2",
+  "problem_code": "dtqg_phutho2026_bai2",
+  "title": "ĐTQG Phú Thọ 2026 - Bài 2: Quy hoạch",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Phòng quy hoạch đô thị sử dụng hệ trục tọa độ $Oxy$ để mô hình hóa phần đất quản lý. Hiện nay, phòng nhận được $n$ tờ trình, tờ trình thứ $i$ $(1 \\le i \\le n)$ xin cấp một khu đất hình chữ nhật có các cạnh song song với các trục tọa độ, xác định bởi tọa độ góc trái dưới $(x_1,y_1)$ và góc phải trên $(x_2,y_2)$. Các khu đất có thể chồng lấn nhau tùy ý.\n\nMột điểm trên mặt đất được gọi là điểm tranh chấp mức $K$ nếu nó nằm trong ít nhất $K$ khu đất được xin cấp phép. Lưu ý rằng điểm nằm trên biên của một khu đất cũng được tính là nằm trong khu đất đó.\n\nHãy tính tổng diện tích phần mặt đất gồm các điểm tranh chấp mức $K$.\n\n## Input\n\n- Dòng đầu chứa hai số nguyên $n,K$ $(1 \\le n \\le 10^5; 1 \\le K \\le 10)$ lần lượt là số lượng tờ trình, mức độ tranh chấp $K$;\n- Tiếp theo là $n$ dòng, mỗi dòng mô tả một khu đất được xin cấp gồm bốn số nguyên $x_1,y_1,x_2,y_2$ $(0 \\le x_1 < x_2 \\le 10^9; 0 \\le y_1 < y_2 \\le 10^9)$.\n\n## Output\n\nMột số nguyên duy nhất là diện tích cần tìm.\n\n## Sample Input\n\n```text\n3 2\n0 0 3 2\n1 1 4 3\n2 0 5 4\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\nPhần đất bị đúng hai khu phủ gồm ba mảnh có diện tích $1,1,3$; phần bị cả ba khu phủ có diện tích $1$ và cũng được tính. Tổng diện tích các điểm nằm trong ít nhất hai khu bằng $6$.\n\n## Subtask\n\n- Subtask 1 (25% số điểm): $n \\le 300$ và mọi tọa độ không vượt quá $300$;\n- Subtask 2 (20% số điểm): $K=1$;\n- Subtask 3 (20% số điểm): $n \\le 3000$;\n- Subtask 4 (35% số điểm): Không có thêm ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_phutho2026_bai2"
+}

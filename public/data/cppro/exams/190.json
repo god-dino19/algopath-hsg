@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5346,
+    "problem_code": "hsg12_nghean2026_banga_b1",
+    "title": "HSG12 Nghệ An 2026 - Bài 1: MÃ HÀNG HÓA (Bảng A)",
+    "points": 50.0,
+    "public_slug": "hsg12_nghean2026_banga_b1",
+    "problem_url": "/problems/hsg12_nghean2026_banga_b1"
+  },
+  {
+    "id": 5347,
+    "problem_code": "hsg12_nghean2026_banga_b2",
+    "title": "HSG12 Nghệ An 2026 - Bài 2: NHIÊN LIỆU (Bảng A)",
+    "points": 40.0,
+    "public_slug": "hsg12_nghean2026_banga_b2",
+    "problem_url": "/problems/hsg12_nghean2026_banga_b2"
+  },
+  {
+    "id": 5348,
+    "problem_code": "hsg12_nghean2026_banga_b3",
+    "title": "HSG12 Nghệ An 2026 - Bài 3: HOA ĐẸP (Bảng A)",
+    "points": 30.0,
+    "public_slug": "hsg12_nghean2026_banga_b3",
+    "problem_url": "/problems/hsg12_nghean2026_banga_b3"
+  }
+]

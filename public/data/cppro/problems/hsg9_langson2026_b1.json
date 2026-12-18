@@ -1,0 +1,13 @@
+{
+  "id": 1361,
+  "slug": "hsg9_langson2026_b1",
+  "problem_code": "hsg9_langson2026_b1",
+  "title": "HSG9 Lạng Sơn 2026 - Bài 1: Số may mắn",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một chương trình bốc thăm trúng thưởng của Điện máy xanh, Ban tổ chức đưa ra ~N~ mã dự thưởng. Theo quy định của chương trình, một mã dự thưởng được coi là số may mắn nếu mã dự thưởng đó là số chính phương chẵn.\n\nSố chính phương là số tự nhiên có thể viết dưới dạng bình phương của một số tự nhiên khác. Ví dụ 1, 4, 9, 16,… là các số chính phương. Trong đó, số chính phương chẵn là số chính phương được tạo bởi bình phương của một số nguyên chẵn. Ví dụ: 4, 16, 36, 64, … là các số chính phương chẵn.\n\nCho số nguyên ~N~.\n\n**Yêu cầu:** Hãy xác định số lượng các số là số may mắn trong đoạn từ 1 đến ~N~ và tính tổng các số may mắn đó.\n\n**Dữ liệu vào từ file: MAYMAN.INP**\n\n- Gồm một dòng chứa số nguyên ~N~ ~(1\\le N\\le 10^9)~\n\n**Kết quả ra ghi vào file: MAYMAN.OUT**\n\n- Dòng 1: Số lượng các số may mắn từ 1 đến ~n~.\n- Dòng 2: Tổng các số may mắn tìm được.\n\n## Sample Input\n\n```text\n10\n```\n\n## Sample Output\n\n```text\n1\n4\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_langson2026_b1"
+}

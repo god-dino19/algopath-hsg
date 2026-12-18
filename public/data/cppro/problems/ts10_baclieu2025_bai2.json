@@ -1,0 +1,13 @@
+{
+  "id": 1989,
+  "slug": "ts10_baclieu2025_bai2",
+  "problem_code": "ts10_baclieu2025_bai2",
+  "title": "TS10 Bạc Liêu 2025 - Bài 2: NGUYỆN VỌNG TỐI ƯU",
+  "difficulty": "easy",
+  "full_score": "650.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một học sinh đang cân nhắc lựa chọn giữa hai nguyện vọng tuyển sinh vào lớp chuyên Toán và lớp\nchuyên Tin. Mỗi nguyện vọng có một mức điểm xét tuyển riêng. Để tăng khả năng trúng tuyển, học\nsinh cần ưu tiên nguyện vọng có mức điểm xét tuyển thấp hơn.</p>\n\n<p><strong>Yêu cầu:</strong> Viết chương trình nhập vào hai số nguyên là điểm xét tuyển của hai nguyện vọng, sau\nđó xác định nguyện vọng nào nên được ưu tiên hơn (tức là có điểm xét tuyển thấp hơn) và in ra\nđiểm xét tuyển đó. Trong trường hợp hai nguyện vọng có cùng mức điểm xét tuyển, chỉ cần in ra\nmột trong hai giá trị.</p>\n\n<p><strong>Dữ liệu vào:</strong> Nhập hai số nguyên <code class=\"language-math math-inline\">a</code> và <code class=\"language-math math-inline\">b</code> (<code class=\"language-math math-inline\">20 \\le a, b \\le 100</code>) lần lượt là điểm xét tuyển của\nnguyện vọng vào lớp chuyên Toán và lớp chuyên Tin.</p>\n\n<p><strong>Dữ liệu ra:</strong> In ra màn hình số nguyên nhỏ hơn trong hai giá trị vừa nhập. Nếu hai giá trị\nbằng nhau thì in ra một trong hai số đó.</p>\n\n## Sample Input 1\n\n```text\n35 27\n```\n\n## Sample Output 1\n\n```text\n27\n```\n\n## Sample Input 2\n\n```text\n38 38\n```\n\n## Sample Output 2\n\n```text\n38\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_baclieu2025_bai2"
+}

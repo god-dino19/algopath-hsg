@@ -1,0 +1,42 @@
+[
+  {
+    "id": 141,
+    "problem_code": "ts10_khtn2026_bai1",
+    "title": "TS10 KHTN 2026 - Bài 1: SQRT",
+    "points": 25.0,
+    "public_slug": "ts10_khtn2026_bai1",
+    "problem_url": "/problems/ts10_khtn2026_bai1"
+  },
+  {
+    "id": 142,
+    "problem_code": "ts10_khtn2026_bai2",
+    "title": "TS10 KHTN 2026 - Bài 2: CARD",
+    "points": 25.0,
+    "public_slug": "ts10_khtn2026_bai2",
+    "problem_url": "/problems/ts10_khtn2026_bai2"
+  },
+  {
+    "id": 143,
+    "problem_code": "ts10_khtn2026_bai3",
+    "title": "TS10 KHTN 2026 - Bài 3: TILE",
+    "points": 100.0,
+    "public_slug": "ts10_khtn2026_bai3",
+    "problem_url": "/problems/ts10_khtn2026_bai3"
+  },
+  {
+    "id": 144,
+    "problem_code": "ts10_khtn2026_bai4",
+    "title": "TS10 KHTN 2026 - Bài 4: LOTO",
+    "points": 100.0,
+    "public_slug": "ts10_khtn2026_bai4",
+    "problem_url": "/problems/ts10_khtn2026_bai4"
+  },
+  {
+    "id": 145,
+    "problem_code": "ts10_khtn2026_bai5",
+    "title": "TS10 KHTN 2026 - Bài 5: NIGHT",
+    "points": 100.0,
+    "public_slug": "ts10_khtn2026_bai5",
+    "problem_url": "/problems/ts10_khtn2026_bai5"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 1109,
+  "slug": "dtqg_langson2026_bai1",
+  "problem_code": "dtqg_langson2026_bai1",
+  "title": "ĐTQG Lạng Sơn 2026 - Bài 1: SEE",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giờ tập trung, Thầy giáo chủ nhiệm yêu cầu cả lớp xếp thành một hàng ngang. Lớp học có $n$ học sinh, khi xếp thành hàng ngang các học sinh được đánh số từ $1$ tới $n$ theo thứ tự từ trái qua phải. Học sinh thứ $i$ có chiều cao là $h_i$.\n\nHai học sinh $i$ và $j$ có thể nhìn thấy nhau nếu mọi học sinh đứng giữa họ đều có chiều cao không lớn hơn chiều cao của cả hai học sinh $i$ và $j$. Cụ thể, hai học sinh $i$ và $j$ ($i < j$) nhìn thấy nhau nếu:\n\n$$\n\\begin{cases}\nh_k \\le h_i,\\\\\nh_k \\le h_j\n\\end{cases}\n\\qquad (\\forall k,\\ i < k < j).\n$$\n\n**Yêu cầu:** Với mỗi học sinh hãy cho biết học sinh đó có thể nhìn thấy bao nhiêu học sinh khác có cùng chiều cao với họ.\n\n## Input\n\nDòng đầu tiên chứa số nguyên dương $q$ ($1 \\le q \\le 10$) — số test.\n\nMỗi test gồm hai dòng:\n\n- Dòng thứ nhất chứa số nguyên dương $n$ ($1 \\le n \\le 100000$).\n- Dòng thứ hai chứa $n$ số nguyên dương $h_1, h_2, \\ldots, h_n$ ($1 \\le h_i \\le 10^9,\\ 1 \\le i \\le n$).\n\n## Output\n\nGhi ra $q$ dòng. Dòng thứ $i$ gồm $n$ số nguyên; số thứ $j$ là số học sinh có cùng chiều cao mà học sinh thứ $j$ có thể nhìn thấy trong test thứ $i$.\n\n## Sample Input\n\n```\n1\n5\n1 2 2 3 2\n```\n\n## Sample Output\n\n```\n0 1 1 0 0\n```\n\n## Note\n\n- Học sinh thứ $2$ có thể nhìn thấy học sinh $1$, $3$ và $4$ nhưng chỉ có học sinh $3$ có cùng chiều cao với học sinh $2$.\n- Học sinh thứ $3$ chỉ có thể nhìn thấy học sinh $2$ mà không thể nhìn thấy học sinh $5$ do có học sinh $4$ có chiều cao lớn hơn.\n\n## Subtask\n\n- **Subtask 1 (40% số điểm):** $n \\le 1000$.\n- **Subtask 2 (60% số điểm):** $n \\le 100000$.",
+  "statement_pdf_url": "/pdf/fe5eb7eb-0b04-485a-8505-47d591a76678.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_langson2026_bai1"
+}

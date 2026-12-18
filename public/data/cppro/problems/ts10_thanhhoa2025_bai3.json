@@ -1,0 +1,13 @@
+{
+  "id": 2039,
+  "slug": "ts10_thanhhoa2025_bai3",
+  "problem_code": "ts10_thanhhoa2025_bai3",
+  "title": "TS10 Thanh Hóa 2025 - Bài 3: Tính căn",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Thành là một học sinh giỏi Toán. Vì vậy những kiến thức cơ bản trong toán học như tính giai thừa, tìm\nước số, khai căn, … đối với cậu là các bài toán dễ. Nhưng hôm nay Thành nhận được bài toán là “tìm ước\nsố lớn nhất của <code class=\"language-math math-inline\">N!</code> sao cho căn bậc ba của nó là một số nguyên” và Thành cũng không phải mất nhiều thời\ngian để đưa ra kết quả. Để kiểm tra kết quả của Thành đưa ra có đúng hay không? Bạn hãy viết chương\ntrình giải bài toán trên để so sánh với kết quả mà Thành đưa ra.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ tệp văn bản <code>CAU3.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng đầu chứa số nguyên dương <code class=\"language-math math-inline\">T \\le 10</code> (là số lượng bài toán);</li>\n<li><code class=\"language-math math-inline\">T</code> dòng sau, mỗi dòng chứa một số nguyên dương <code class=\"language-math math-inline\">N</code> thể hiện câu hỏi tương ứng (<code class=\"language-math math-inline\">N \\le 10^{5}</code>).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp văn bản <code>CAU3.OUT</code> gồm <code class=\"language-math math-inline\">T</code> dòng, mỗi dòng là câu trả lời cho câu hỏi tương ứng.\nVì kết quả có thể rất lớn nên các bạn chỉ cần đưa ra phần dư của nó khi chia cho <code class=\"language-math math-inline\">10^{9} + 7</code>.</p>\n\n## Sample Input\n\n```text\n2\n1\n4\n```\n\n## Sample Output\n\n```text\n1\n8\n```\n\n## Note\n\n<p>Ta có <code class=\"language-math math-inline\">T = 2</code> <em>(tương ứng với 2 bài toán)</em>:<br/>Bài toán 1 có giá trị <code class=\"language-math math-inline\">N = 1</code>: Vì <code class=\"language-math math-inline\">1! = 1</code> <em>nên ước số lớn nhất có căn bậc ba là số nguyên cũng bằng 1.</em><br/>Bài toán 2 có giá trị <code class=\"language-math math-inline\">N = 4</code>. Vì <code class=\"language-math math-inline\">4! = 24</code>. <em>Trong các ước số của 24 thì số 8 là ước số lớn nhất có căn bậc ba là số nguyên (căn bậc ba của 8 bằng 2).</em></p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 60% số test ứng với 60% số điểm có <code class=\"language-math math-inline\">1 &lt; N \\le 20</code>;</li>\n<li>Có 40% số test ứng với 40% số điểm với các trường hợp còn lại.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thanhhoa2025_bai3"
+}

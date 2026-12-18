@@ -1,0 +1,13 @@
+{
+  "id": 2283,
+  "slug": "hsg9_hungyen2027_b3",
+  "problem_code": "hsg9_hungyen2027_b3",
+  "title": "HSG9 Hưng Yên 2027 - Bài 3: Cặp từ đảo chữ",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giờ thực hành Tin học, giáo viên đưa ra một xâu văn bản ~S~ (chỉ gồm các chữ cái Latin thường từ ~a~ đến ~z~ và dấu cách). Xâu văn bản ~S~ có độ dài không vượt quá ~3\\times10^5~ ký tự và chứa ít nhất một chữ cái. Một dãy liên tiếp tối đa các chữ cái thường (không tiếp giáp với chữ cái nào khác ở hai đầu) tạo thành một *từ*. Lưu ý rằng xâu ~S~ có thể có dấu cách ở đầu, ở cuối hoặc nhiều dấu cách liên tiếp giữa các từ.\n\nHai từ ở hai vị trí khác nhau trong xâu được gọi là *đảo chữ* của nhau nếu ta có thể sắp xếp lại các chữ cái của từ này để thu được từ kia. Hai từ giống hệt nhau ở hai vị trí khác nhau cũng được coi là đảo chữ của nhau.\n\n**Yêu cầu:** Đếm số lượng cặp từ ở hai vị trí khác nhau trong xâu ~S~ là đảo chữ của nhau.\n\n## Input\n\n**Dữ liệu vào từ tệp văn bản DAOCHU.INP gồm:**\n\n- Một dòng duy nhất chứa xâu ký tự ~S~.\n\n## Output\n\n**Kết quả ghi ra tệp văn bản DAOCHU.OUT gồm:**\n\n- Một số nguyên duy nhất là số cặp từ tìm được. Nếu không có cặp nào thì ghi 0.\n\n## Sample Input 1\n\n```text\nab ba abc bca cab xyz\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\nab abc def\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n## Sample Input 3\n\n```text\naa aa aa a\n```\n\n## Sample Output 3\n\n```text\n3\n```\n\n## Note\n\n**Ví dụ 1:** Nhóm {ab, ba} có 1 cặp; nhóm {abc, bca, cab} có 3 cặp. Tổng cộng có 4 cặp.\n\n**Ví dụ 2:** Không có hai từ nào là đảo chữ của nhau.\n\n**Ví dụ 3:** Ba từ aa tạo thành 3 cặp.\n\n## Subtask\n\n- Subtask 1: Có 40% số test ứng với 40% số điểm của bài có số lượng từ trong xâu ~S~ không vượt quá ~10^3~;\n- Subtask 2: Có 30% số test ứng với 30% số điểm của bài có xâu ~S~ chỉ gồm hai loại chữ cái ~a,b~ và dấu cách;\n- Subtask 3: Có 30% số test ứng với 30% số điểm của bài không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hungyen2027_b3"
+}

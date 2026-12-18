@@ -1,0 +1,13 @@
+{
+  "id": 1765,
+  "slug": "hsg9_nghean2026_b1",
+  "problem_code": "hsg9_nghean2026_b1",
+  "title": "HSG9 Nghệ An 2026 - Bài 1: Tích hai số nguyên tố khác nhau",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice và Bob đang cùng nhau ôn tập để chuẩn bị cho một kì thi lập trình. Bài toán lập trình mà hai bạn đang làm như sau:\n\nCho số nguyên dương ~n~ ~(n \\le 10^6)~, tìm số lượng các số nguyên dương ~x~ sao cho:\n\n- ~x~ là tích của hai số nguyên tố khác nhau, tức là ~x = p \\times q~ với ~p, q~ là hai số nguyên tố và ~p \\ne q~.\n- ~x~ không lớn hơn ~n~, tức là ~x \\le n~.\n\nBạn cũng đang tham gia kì thi lập trình đánh giá cấp tỉnh, hãy lập trình để đưa ra kết quả đúng của bài toán.\n\n## Input\n\nDữ liệu cho từ tệp văn bản TICHSO.INP gồm một số nguyên dương ~n~ ~(n \\le 10^6)~.\n\n## Output\n\nKết quả ghi ra tệp văn bản TICHSO.OUT gồm một số nguyên là kết quả đúng của bài toán trên.\n\n## Sample Input\n\n```text\n10\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\nCó ~2~ giá trị ~x~ thoả mãn đó là:\n\n- ~x = 6 = 2 \\times 3~\n- ~x = 10 = 2 \\times 5~\n\n## Subtask\n\n- Có ~80\\%~ số test với ~1 \\le n \\le 10^3~;\n- Có ~20\\%~ số test với ~10^3 < n \\le 10^6~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_nghean2026_b1"
+}

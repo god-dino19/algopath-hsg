@@ -1,0 +1,13 @@
+{
+  "id": 2011,
+  "slug": "ts10_khtn2025_bai3",
+  "problem_code": "ts10_khtn2025_bai3",
+  "title": "TS10 Chuyên KHTN Hà Nội 2025 - Bài 3: KCNN",
+  "difficulty": "easy",
+  "full_score": "1150.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho một dãy <code class=\"language-math math-inline\">N</code> số nguyên: <code class=\"language-math math-inline\">a_{0}</code>, <code class=\"language-math math-inline\">a_{1}</code>, …, <code class=\"language-math math-inline\">a_{N-1}</code>. Khoảng cách giữa hai số <code class=\"language-math math-inline\">a_{i}</code> và <code class=\"language-math math-inline\">a_{j}</code> (<code class=\"language-math math-inline\">0 \\le i, j \\le N - 1, i \\ne j</code>)\nđược định nghĩa là <code class=\"language-math math-inline\">|i-j|</code>. Tìm khoảng cách ngắn nhất giữa hai số bằng nhau trong dãy; nếu không có hai\nsố nào bằng nhau, in ra -1.</p>\n\n<p><strong>INPUT</strong></p>\n\n<ul>\n<li>Dòng đầu tiên ghi một số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">2 \\le N \\le 10^{5}</code>).</li>\n<li>Dòng thứ hai ghi <code class=\"language-math math-inline\">N</code> số nguyên <code class=\"language-math math-inline\">a_{0}</code>, <code class=\"language-math math-inline\">a_{1}</code>, …, <code class=\"language-math math-inline\">a_{N-1}</code> (<code class=\"language-math math-inline\">-10^{9} \\le a_{i} \\le 10^{9}</code>).</li>\n</ul>\n\n<p><strong>OUTPUT</strong></p>\n\n<p>In ra một số nguyên duy nhất là kết quả của bài toán.</p>\n\n<p><strong>GIỚI HẠN</strong></p>\n\n<ul>\n<li>80% số điểm: <code class=\"language-math math-inline\">N \\le 10^{3}</code> và <code class=\"language-math math-inline\">-10^{5} \\le a_{i} \\le 10^{5}</code> với <code class=\"language-math math-inline\">0 \\le i \\le N - 1</code>;</li>\n<li>20% số điểm: không có ràng buộc gì thêm.</li>\n</ul>\n\n## Sample Input\n\n```text\n5\n7 2 3 2 7\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n<p>Dãy [7 2 3 2 7] có hai cặp số bằng nhau:<br/>7 ở vị trí 0 và 4, khoảng cách 4<br/>2 ở vị trí 1 và 3, khoảng cách 2<br/>nên kết quả của bài toán là 2.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khtn2025_bai3"
+}

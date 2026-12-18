@@ -1,0 +1,13 @@
+{
+  "id": 504,
+  "slug": "ts10_vinhlong2026_bai4",
+  "problem_code": "ts10_vinhlong2026_bai4",
+  "title": "TS10 Vĩnh Long 2026 - Bài 4: Bài toán trợ lý số học",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giờ học Toán, Nam và các bạn đang đối mặt với một thử thách từ giáo viên: hãy đổi các số thập phân hữu hạn ~D~ ~(D > 0)~ xuất hiện trong sách giáo khoa thành các phân số tối giản để tính toán.\n\nHãy giúp Nam viết chương trình nhận vào phần nguyên ~A~ và phần thập phân ~B~ của một số thập phân hữu hạn ~D~, rồi trả về phân số tối giản bằng với số thập phân ~D~.\n\n## Input\n\nGồm ~2~ dòng:\n\n- Dòng 1: Phần nguyên ~A~ ~(0 \\le A \\le 10000000)~.\n- Dòng 2: Phần thập phân ~B~. ~B~ là chuỗi chữ số không quá ~8~ chữ số, giá trị số của ~B~ thỏa ~0 < B \\le 10000000~.\n\n## Output\n\nNếu dữ liệu hợp lệ, in số thập phân ~D~ và phân số tối giản bằng với ~D~, được nối với nhau bởi dấu `=`, theo dạng:\n\n`A,B = P/Q`\n\nTrong đó phần thập phân ~B~ được in lại đúng như dữ liệu nhập vào.\n\nNếu dữ liệu nhập không thỏa yêu cầu của bài toán, in:\n\n`DU LIEU NHAP KHONG THOA YEU CAU CUA BAI TOAN`\n\n## Sample Input 1\n```text\n4\n05\n```\n\n## Sample Output 1\n```text\n4,05 = 81/20\n```\n\n## Sample Input 2\n```text\n-3\n5\n```\n\n## Sample Output 2\n```text\nDU LIEU NHAP KHONG THOA YEU CAU CUA BAI TOAN\n```\n\n## Subtask\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.\n\n## Note\n\nVới ~A = 4~ và ~B = 05~, ta có ~D = 4,05 = 405/100 = 81/20~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_vinhlong2026_bai4"
+}

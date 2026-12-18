@@ -1,0 +1,13 @@
+{
+  "id": 1102,
+  "slug": "dtqg_bacninh2026_bai6",
+  "problem_code": "dtqg_bacninh2026_bai6",
+  "title": "ĐTQG Bắc Ninh 2026 - Bài 6: Vị trí trú ẩn",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Thành phố Z gồm $n$ địa điểm khác nhau, được đánh số từ $1$ đến $n$ và có $m$ tuyến đường hai chiều nối giữa các địa điểm này, hai địa điểm bất kỳ có duy nhất một tuyến đường. Hiện nay, cảnh sát đang tìm kiếm nơi trú ẩn của một tên tội phạm ở trong các địa điểm của thành phố.\n\nTheo thông tin từ người dân, cảnh sát biết được tên tội phạm đã di chuyển từ một địa điểm $x$ đến nơi trú ẩn là địa điểm $y$. Các nhân chứng có trông thấy tên tội phạm này xuất hiện ở $k$ địa điểm $u_1,u_2,\\ldots,u_k$ trên đường đi từ $x$ đến $y$ theo thứ tự bất kì mà cảnh sát chưa xác định. Lưu ý rằng tên tội phạm có thể di chuyển từ $x$ đến $y$ thông qua các địa điểm khác không có trong $k$ địa điểm mà các nhân chứng trông thấy.\n\nQua phân tích đặc điểm của tên tội phạm, cảnh sát đã xác định được tên tội phạm di chuyển theo đường đi ngắn nhất từ $x$ đến $y$. Lời khai của các nhân chứng có thể không đồng nhất dẫn đến không tìm thấy một địa điểm $y$ nào thỏa mãn.\n\n**Yêu cầu:** Hãy tìm các địa điểm có thể là $y$ để giúp cảnh sát tìm được tên tội phạm.\n\n## Input\n\nĐọc vào từ tệp văn bản `FPATH.INP` gồm:\n\n- Dòng thứ nhất chứa ba số nguyên $n,m,k$ $(1 \\le k \\le n \\le 2 \\times 10^5,\\ 1 \\le m \\le 2 \\times 10^5)$;\n- Dòng thứ hai chứa $k$ số nguyên $u_i$ mô tả những địa điểm tên tội phạm xuất hiện $(1 \\le u_i \\le n)$;\n- $m$ dòng tiếp theo, mỗi dòng chứa ba số nguyên $a,b,c$ cho biết tuyến đường nối hai địa điểm $a$ và $b$ có độ dài là $c$ $(1 \\le a \\ne b \\le n,\\ 1 \\le c \\le 10^9)$.\n\n## Output\n\nGhi ra tệp văn bản `FPATH.OUT` gồm:\n\n- Dòng thứ nhất ghi ra $p$ là số địa điểm có thể là $y$;\n- Dòng thứ hai ghi ra $p$ số nguyên là những địa điểm có thể là $y$ theo thứ tự giá trị tăng dần.\n\n## Note\n\nTrong trường hợp không tìm thấy điểm có thể là $y$ thì ghi ra số $0$ duy nhất.\n\n## Sample Input\n\n```text\n6 6 2\n1 5\n1 2 1\n2 3 1\n3 4 1\n4 5 1\n5 6 1\n6 1 1\n```\n\n## Sample Output\n\n```text\n4\n1 2 4 5\n```\n\n## Subtask\n\n- Subtask 1: 15% số test có $m=n-1$, và mỗi địa điểm nối trực tiếp với tối đa $2$ địa điểm khác;\n- Subtask 2: 15% số test có $m=n-1$;\n- Subtask 3: 15% số test có $n,m \\le 100$;\n- Subtask 4: 15% số test có $n,m \\le 1000$;\n- Subtask 5: 20% số test có $k \\le 5$;\n- Subtask 6: 20% số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_bacninh2026_bai6"
+}

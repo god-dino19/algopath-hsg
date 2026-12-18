@@ -1,0 +1,13 @@
+{
+  "id": 1117,
+  "slug": "dtqg_daklak2025_bai3",
+  "problem_code": "dtqg_daklak2025_bai3",
+  "title": "ĐTQG Đăk Lăk 2025 - Bài 3: Tham quan",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Sau sáp nhập, tỉnh mới trở nên rộng lớn hơn, với sự kết hợp giữa rừng và biển, các địa điểm tham quan cũng phong phú và đa dạng hơn, có những bãi biển trong xanh thơ mộng và cũng có những khu du lịch sinh thái mang bản sắc của núi rừng Tây Nguyên. Nhân dịp kỷ niệm 80 năm Quốc Khánh, nhà trường tổ chức cho các em học sinh giỏi môn Tin học đi tham quan các địa điểm du lịch đặc trưng của tỉnh nhà. Ban tổ chức chọn được $N$ địa điểm tham quan và đánh số từ $1$ đến $N$. Có $N-1$ con đường hai chiều nối trực tiếp các địa điểm với nhau. Con đường thứ $i$ nối hai địa điểm $u_i$ và $v_i$ $(1 \\le u_i, v_i \\le N; u_i \\ne v_i)$, các con đường này luôn đảm bảo sự đi lại giữa hai địa điểm tham quan bất kỳ.\n\nChuyến tham quan diễn ra trong $N-1$ ngày, ngày thứ $i$ đoàn tham quan xuất phát từ địa điểm $i$ và kết thúc tại địa điểm $i+1$, có thể đi qua các địa điểm trung gian khác sao cho lộ trình di chuyển là ngắn nhất. Mỗi ngày, đoàn tham quan di chuyển qua một địa điểm (tính cả địa điểm xuất phát và địa điểm kết thúc) sẽ được tặng một món quà lưu niệm đặc trưng của địa phương.\n\nHỏi sau khi kết thúc chuyến tham quan, đoàn đã nhận được bao nhiêu món quà của từng địa điểm?\n\n**Yêu cầu:** Tại mỗi địa điểm, hãy tính số lượng quà mà đoàn tham quan đã nhận được.\n\n## Input\n\nĐọc từ tệp văn bản **BAI3.INP** có cấu trúc:\n\n- Dòng đầu tiên chứa số nguyên dương $N$ $(N \\le 4 \\cdot 10^5)$;\n- $N-1$ dòng tiếp theo, dòng thứ $i$ chứa hai số nguyên dương $u_i$ và $v_i$ cách nhau một khoảng trắng thể hiện có con đường nối trực tiếp giữa hai điểm $u_i$ và $v_i$.\n\n## Output\n\nGhi ra tệp văn bản **BAI3.OUT** gồm $N$ dòng, dòng thứ $i$ ghi một số nguyên cho biết số lượng quà mà đoàn tham quan đã nhận được tại địa điểm thứ $i$.\n\n## Sample Input\n\n```text\n5\n5 4\n2 5\n1 3\n5 1\n```\n\n## Sample Output\n\n```text\n3\n2\n2\n2\n4\n```\n\n## Note\n\nLộ trình tham quan trong 4 ngày:\n\n- Ngày 1: $1 \\rightarrow 5 \\rightarrow 2$\n- Ngày 2: $2 \\rightarrow 5 \\rightarrow 1 \\rightarrow 3$\n- Ngày 3: $3 \\rightarrow 1 \\rightarrow 5 \\rightarrow 4$\n- Ngày 4: $4 \\rightarrow 5$\n\n<!-- Chèn hình minh họa tại đây -->\n\n## Subtask\n\n- Có 25% số test tương ứng 25% số điểm với $N \\le 10$;\n- Có 25% số test tương ứng 25% số điểm với $N \\le 10^4$;\n- Có 50% số test tương ứng 50% số điểm không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_daklak2025_bai3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1802,
+  "slug": "hsg9_tuyenquang2026_b1",
+  "problem_code": "hsg9_tuyenquang2026_b1",
+  "title": "HSG9 Tuyên Quang 2026 - Bài 1: Trò chơi",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Để chào mừng Xuân 2026, Trường THCS X tổ chức một buổi ngoại khoá chủ đề “Ngày xuân Hạnh phúc”. Trong buổi ngoại khoá, học sinh sẽ được tham gia các hoạt động: viết câu đối, gói bánh chưng, bày mâm ngũ quả và chơi các trò chơi. Trò chơi Đua thuyền trên cạn được rất nhiều học sinh hưởng ứng. Theo thể lệ, học sinh các lớp sẽ tham gia chơi với 2 nội dung:\n\nNội dung 1: mỗi đội có 5 học sinh.\n\nNội dung 2: mỗi đội có 3 học sinh.\n\nTrường có ~T~ lớp. Mỗi lớp có ~n~ học sinh tham gia chơi.\n\n**Yêu cầu:** Với từng lớp, hãy xác định số đội chơi ít nhất cần lập để đảm bảo có đúng ~n~ học sinh được tham gia.\n\n## Input\n\nCó cấu trúc như sau:\n\n+ Dòng 1: số nguyên dương ~T~ là số lượng lớp ~(1 \\le T \\le 10^5)~;\n+ ~T~ dòng tiếp theo, mỗi dòng chứa một số nguyên ~n~ ~(1 \\le N \\le 5000)~.\n\n## Output\n\nGồm ~T~ dòng, dòng thứ ~i~ in ra số đội chơi ít nhất cần lập để đảm bảo đúng ~n~ học sinh tham gia; In ra -1 nếu không thể lập đội chơi đúng yêu cầu.\n\n## Sample Input\n\n```text\n4\n1\n8\n11\n14\n```\n\n## Sample Output\n\n```text\n-1\n2\n3\n4\n```\n\n## Note\n\n1 học sinh: Không thể lập đội chơi.  \n8 học sinh: 5 + 3 → lập được 2 đội chơi.  \n11 học sinh: 5 + 3 + 3 → lập được 3 đội chơi.  \n14 học sinh: 5 + 3 + 3 + 3 → lập được 4 đội chơi.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_tuyenquang2026_b1"
+}

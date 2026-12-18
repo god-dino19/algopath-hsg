@@ -1,0 +1,50 @@
+[
+  {
+    "id": 5678,
+    "problem_code": "voi2012_b1",
+    "title": "VOI 12 Bài 1: Khoảng cách Hamming",
+    "points": 60.0,
+    "public_slug": "voi2012_b1",
+    "problem_url": "/problems/voi2012_b1"
+  },
+  {
+    "id": 5679,
+    "problem_code": "voi2012_b2",
+    "title": "VOI 12 Bài 2: Hành trình du lịch",
+    "points": 70.0,
+    "public_slug": "voi2012_b2",
+    "problem_url": "/problems/voi2012_b2"
+  },
+  {
+    "id": 5680,
+    "problem_code": "voi2012_b3",
+    "title": "VOI 12 Bài 3: Điều động",
+    "points": 70.0,
+    "public_slug": "voi2012_b3",
+    "problem_url": "/problems/voi2012_b3"
+  },
+  {
+    "id": 5681,
+    "problem_code": "voi2012_b4",
+    "title": "VOI 12 Bài 4: Bản vanxơ Fibonacci",
+    "points": 60.0,
+    "public_slug": "voi2012_b4",
+    "problem_url": "/problems/voi2012_b4"
+  },
+  {
+    "id": 5682,
+    "problem_code": "voi2012_b5",
+    "title": "VOI 12 Bài 5: Robocon",
+    "points": 70.0,
+    "public_slug": "voi2012_b5",
+    "problem_url": "/problems/voi2012_b5"
+  },
+  {
+    "id": 5683,
+    "problem_code": "voi2012_b6",
+    "title": "VOI 12 Bài 6: Qua cầu",
+    "points": 59.0,
+    "public_slug": "voi2012_b6",
+    "problem_url": "/problems/voi2012_b6"
+  }
+]

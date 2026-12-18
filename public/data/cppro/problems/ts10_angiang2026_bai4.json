@@ -1,0 +1,13 @@
+{
+  "id": 204,
+  "slug": "ts10_angiang2026_bai4",
+  "problem_code": "ts10_angiang2026_bai4",
+  "title": "TS10 An Giang 2026 - Bài 4: Cộng dãy",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một trung tâm nghiên cứu dữ liệu, các nhà khoa học đang theo dõi sự thay đổi năng lượng của một hệ thống theo thời gian.\n\nMỗi thời điểm, năng lượng tăng được biểu diễn bằng một số nguyên dương, năng lượng giảm được biểu diễn bằng một số nguyên âm, còn không tăng không giảm được biểu diễn bằng số ~0~.\n\nMột khoảng thời gian liên tiếp được xem là cân bằng hoàn toàn nếu tổng mức thay đổi năng lượng trong khoảng thời gian đó bằng ~0~.\n\nCho dãy số nguyên ~A~ gồm ~N~ phần tử ~A_1, A_2, ..., A_N~, trong đó ~A_i~ thể hiện mức tăng hoặc giảm năng lượng tại thời điểm thứ ~i~.\n\nYêu cầu: Đếm số đoạn con liên tiếp có tổng giá trị các phần tử trong đoạn con bằng ~0~.\n\n## Input\n\nGồm ~2~ dòng:\n\n- Dòng thứ nhất chứa số nguyên dương ~N~ ~(1 \\le N \\le 10^5)~.\n- Dòng thứ hai chứa ~N~ số nguyên ~A_1, A_2, ..., A_N~ ~(-10^9 \\le A_i \\le 10^9, 1 \\le i \\le N)~.\n\n## Output\n\nMột số nguyên duy nhất là số đoạn con liên tiếp có tổng bằng ~0~.\n\n## Sample Input 1\n```\n5\n2 1 -1 -2 0\n```\n\n## Sample Output 1\n```\n4\n```\n\n## Sample Input 2\n```\n4\n2 1 1 2\n```\n\n## Sample Output 2\n```\n0\n```\n\n## Subtask\n\n- ~20\\%~ số test có ~N \\le 10^2~.\n- ~40\\%~ số test có ~N \\le 10^4~.\n- ~40\\%~ không có ràng buộc gì thêm.\n\n## Explanation\n\nVới ví dụ ~1~, có ~4~ đoạn con có tổng bằng ~0~:\n\n- Đoạn từ vị trí ~1~ đến ~4~: ~2 + 1 - 1 - 2 = 0~.\n- Đoạn từ vị trí ~2~ đến ~3~: ~1 - 1 = 0~.\n- Đoạn từ vị trí ~5~ đến ~5~: ~0~.\n- Đoạn từ vị trí ~1~ đến ~5~: ~2 + 1 - 1 - 2 + 0 = 0~.\n\nVới ví dụ ~2~, không có đoạn con nào có tổng bằng ~0~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_angiang2026_bai4"
+}

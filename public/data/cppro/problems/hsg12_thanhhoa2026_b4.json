@@ -1,0 +1,13 @@
+{
+  "id": 1912,
+  "slug": "hsg12_thanhhoa2026_b4",
+  "problem_code": "hsg12_thanhhoa2026_b4",
+  "title": "HSG12 Thanh Hóa 2026 - Bài 4: Xâu con",
+  "difficulty": "hard_mid",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho xâu kí tự <code class=\"language-math math-inline\">S</code> chỉ gồm các chữ cái tiếng Anh in hoa.</p>\n\n<p><em><strong>Yêu cầu:</strong></em> Tìm xâu con liên tiếp dài nhất xuất hiện ít nhất <code class=\"language-math math-inline\">K</code> lần trong <code class=\"language-math math-inline\">S</code>, hai lần xuất\nhiện là khác nhau nếu vị trí bắt đầu của xâu con là khác nhau.</p>\n\n<p><em><strong>Dữ liệu:</strong></em> Vào từ tệp <code>CAU4.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng đầu ghi hai số nguyên dương <code class=\"language-math math-inline\">N</code> và <code class=\"language-math math-inline\">K</code> tương ứng là độ dài của xâu <code class=\"language-math math-inline\">S</code> và số lần xuất hiện ít\nnhất của xâu con cần tìm (<code class=\"language-math math-inline\">N, K \\le 10^{5}</code>).</li>\n<li>Dòng thứ hai ghi xâu kí tự S.</li>\n</ul>\n\n<p><em><strong>Kết quả:</strong></em> Ghi ra tệp <code>CAU4.OUT</code> một số nguyên là độ dài xâu con tìm được theo yêu cầu, nếu\nkhông tồn tại xâu con thì ghi -1.</p>\n\n## Sample Input 1\n\n```text\n3 2\nABC\n```\n\n## Sample Output 1\n\n```text\n-1\n```\n\n## Sample Input 2\n\n```text\n8 2\nAABCAABA\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n<p><em><strong>Ràng buộc:</strong></em></p>\n\n<ul>\n<li><em>Có 40% số điểm có <code class=\"language-math math-inline\">N \\le 10^{2}</code>;</em></li>\n<li><em>Có 30% số điểm tiếp theo có <code class=\"language-math math-inline\">N \\le 10^{4}</code>;</em></li>\n<li><em>30% số điểm còn lại không có ràng buộc gì thêm.</em></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_thanhhoa2026_b4"
+}

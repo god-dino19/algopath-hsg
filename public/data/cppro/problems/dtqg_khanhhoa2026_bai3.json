@@ -1,0 +1,13 @@
+{
+  "id": 1129,
+  "slug": "dtqg_khanhhoa2026_bai3",
+  "problem_code": "dtqg_khanhhoa2026_bai3",
+  "title": "ĐTQG Khánh Hoà 2026 - Bài 3: Hành trình",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Thực hiện nhiệm vụ cấp trên giao, đội A lên đường làm nhiệm vụ trong đêm. Đội xuất phát từ trạm dã chiến tới vị trí tập kết mới có tổng độ dài $N$ Km. Thời tiết về đêm rất lạnh nên trên tuyến đường này cần có $N-1$ trạm hậu cần dã chiến nằm ở các mốc $1$ Km, $2$ Km, ..., $(N-1)$ Km.\n\nBan đầu, đội xuất phát tại mốc $0$ Km và các thành viên trong đội được trang bị một lớp áo ấm. Để tránh bị hạ thân nhiệt trong suốt hành trình, đội không được phép đi số kilomet liên tiếp nhiều hơn số lớp áo đang mặc. Vì vậy, đội có thể ghé vào một số trạm hậu cần, khi ghé vào trạm hậu cần thứ $i$, đội trưởng bắt buộc chọn một trong 2 phương án:\n\n**Phương án 1:** Sưởi ấm tốn chi phí $1$ đồng. Sau đó, đội có thể tiếp tục đi được số kilomet bằng số lớp áo được trang bị trước đó;\n\n**Phương án 2:** Sưởi ấm và trang bị thêm một lớp áo thì chi phí tại trạm là $1+c_i$ đồng. Sau đó, đội có thể tiếp tục đi được số kilomet bằng số lớp áo được trang bị tới thời điểm hiện tại.\n\n**Yêu cầu:** Hãy tính tổng chi phí hậu cần ít nhất để đội A vượt qua tuyến đường trên.\n\n## Input\n\n- Dòng thứ nhất chứa số nguyên $N$ $(2 \\le N \\le 10^5)$ là độ dài tuyến đường hành quân (Km).\n- Dòng thứ hai chứa $N-1$ số nguyên không âm $c_1, c_2, ..., c_{N-1}$ $(1 \\le c_i \\le 10^9)$ lần lượt là giá một lớp áo ấm tại các trạm từ $1$ đến $N-1$.\n\n## Output\n\nGhi ra một số nguyên duy nhất là tổng chi phí hậu cần ít nhất.\n\n## Sample Input\n\n```text\n8\n5 1 9 1 9 9 9\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\n- Mốc $0$ Km: Các thành viên được trang bị một lớp áo.\n- Ghé trạm $1$ sưởi ấm tốn chi phí $1$ đồng.\n- Ghé trạm $2$ sưởi ấm và trang bị thêm một lớp áo tốn chi phí thêm $2$ đồng (số áo hiện tại là $2$).\n- Đi tiếp $2$ km, ghé trạm $4$ sưởi ấm tốn chi phí thêm $1$ đồng.\n- Đi tiếp $2$ km, ghé trạm $6$ sưởi ấm tốn thêm chi phí $1$ đồng.\n- Đi tiếp $2$ km, tới vị trí khảo sát mới (mốc $8$ Km).\n\nTổng chi phí: $1 + 2 + 1 + 1 = 5$.\n\n## Subtask\n\n- Subtask 1 (30%): $2 \\le N \\le 20$.\n- Subtask 2 (30%): $20 < N \\le 2000$.\n- Subtask 3 (40%): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2026_bai3"
+}

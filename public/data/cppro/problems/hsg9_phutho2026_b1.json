@@ -1,0 +1,13 @@
+{
+  "id": 1798,
+  "slug": "hsg9_phutho2026_b1",
+  "problem_code": "hsg9_phutho2026_b1",
+  "title": "HSG9 Phú Thọ 2026 - Bài 1: Lát sàn",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhà trường dự định lát sàn gỗ cho thư viện mới. Mặt sàn thư viện là một hình chữ nhật có kích thước ~M \\ast N~ (đơn vị độ dài).\n\nLoại gỗ được chọn là các tấm gỗ hình vuông cao cấp, mỗi tấm có kích thước ~A \\ast A~ (đơn vị độ dài). Để đảm bảo tính thẩm mỹ, các tấm gỗ được lát song song với các cạnh của căn phòng và phải giữ nguyên vẹn (không được ghép từ các mảnh vụn). Tuy nhiên, ở các mép tường, nếu tấm gỗ bị thừa ra thì thợ sẽ cắt bỏ phần thừa đó đi (nhưng nhà trường vẫn phải mua nguyên cả tấm).\n\n**Yêu cầu:** Hãy tính số lượng tấm gỗ tối thiểu cần phải mua để lát kín mặt sàn thư viện.\n\n## Input\n\n- Một dòng duy nhất chứa 3 số nguyên dương ~M, N, A~. ~(1 \\le M, N, A \\le 10^9)~.\n\n## Output\n\n- Ghi ra một số nguyên duy nhất là số lượng tấm gỗ cần mua.\n\n## Sample Input 1\n\n```text\n6 6 4\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n13 10 3\n```\n\n## Sample Output 2\n\n```text\n20\n```\n\n## Note\n\n**Ví dụ 1:**\n\nSàn ~6 \\ast 6~, gỗ ~4 \\ast 4~.\n\n- Theo chiều dài 6 cần 2 tấm (vì ~4 + 4 > 6~ nên phải dùng đến tấm thứ 2).\n- Tương tự theo chiều rộng 6 cần 2 tấm.\n\nTổng số tấm: ~2 \\ast 2 = 4~ tấm.\n\n**Ví dụ 2:**\n\n- Theo chiều dài 13 cần 5 tấm (vì ~3 \\ast 4 = 12 < 13~, nên phải dùng tấm thứ 5).\n- Theo chiều rộng 10 cần 4 tấm (~3 \\ast 3 = 9 < 10~, phải dùng tấm thứ 4).\n\nTổng: ~5 \\ast 4 = 20~ tấm.\n\n## Subtask\n\n- Subtask 1 (~50\\%~ số điểm): ~M, N, A \\le 1000~;\n- Subtask 2 (~50\\%~ số điểm): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_phutho2026_b1"
+}

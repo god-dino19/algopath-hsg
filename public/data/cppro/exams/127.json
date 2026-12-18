@@ -1,0 +1,42 @@
+[
+  {
+    "id": 3150,
+    "problem_code": "hsg9_daklak2026_b1",
+    "title": "HSG9 Đắk Lắk 2026 - Bài 1: Hình chữ nhật",
+    "points": 30.0,
+    "public_slug": "hsg9_daklak2026_b1",
+    "problem_url": "/problems/hsg9_daklak2026_b1"
+  },
+  {
+    "id": 3151,
+    "problem_code": "hsg9_daklak2026_b2",
+    "title": "HSG9 Đắk Lắk 2026 - Bài 2: Số nguyên tố",
+    "points": 30.0,
+    "public_slug": "hsg9_daklak2026_b2",
+    "problem_url": "/problems/hsg9_daklak2026_b2"
+  },
+  {
+    "id": 3152,
+    "problem_code": "hsg9_daklak2026_b3",
+    "title": "HSG9 Đắk Lắk 2026 - Bài 3: Phần thưởng",
+    "points": 40.0,
+    "public_slug": "hsg9_daklak2026_b3",
+    "problem_url": "/problems/hsg9_daklak2026_b3"
+  },
+  {
+    "id": 3153,
+    "problem_code": "hsg9_daklak2026_b4",
+    "title": "HSG9 Đắk Lắk 2026 - Bài 4: Truy vấn xâu đối xứng",
+    "points": 50.0,
+    "public_slug": "hsg9_daklak2026_b4",
+    "problem_url": "/problems/hsg9_daklak2026_b4"
+  },
+  {
+    "id": 3154,
+    "problem_code": "hsg9_daklak2026_b5",
+    "title": "HSG9 Đắk Lắk 2026 - Bài 5: Trò chơi",
+    "points": 50.0,
+    "public_slug": "hsg9_daklak2026_b5",
+    "problem_url": "/problems/hsg9_daklak2026_b5"
+  }
+]

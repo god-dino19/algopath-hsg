@@ -1,0 +1,13 @@
+{
+  "id": 912,
+  "slug": "dtqg_dongnai2026_bai2",
+  "problem_code": "dtqg_dongnai2026_bai2",
+  "title": "ĐTQG Đồng Nai 2026 - Bài 2: Ổ khóa số",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Nam có một ổ khóa số gồm $n$ vòng số. Mỗi vòng số gồm các chữ số theo thứ tự từ $0$ đến $9$. Một cấu hình của ổ khóa được biểu diễn bởi một xâu gồm $n$ chữ số, trong đó chữ số thứ $i$ trong xâu cho biết số đang hiển thị của vòng số $i$.\n\nBan đầu, ổ khóa ở cấu hình $00\\ldots0$ ($n$ chữ số $0$). Mỗi giây, Nam có thể xoay một vòng số đúng $1$ đơn vị theo một trong hai chiều:\n\n- Xoay theo chiều xuôi sẽ tăng chữ số hiển thị lên $1$ đơn vị. Nếu chữ số đang là $9$ thì sau khi tăng sẽ trở thành $0$.\n- Xoay theo chiều ngược sẽ giảm chữ số hiển thị xuống $1$ đơn vị. Nếu chữ số đang là $0$ thì sau khi giảm sẽ trở thành $9$.\n\nVí dụ:\n\n- $3\\rightarrow4$: xoay theo chiều xuôi mất $1$ giây.\n- $3\\rightarrow2$: xoay theo chiều ngược mất $1$ giây.\n- $9\\rightarrow0$: xoay theo chiều xuôi mất $1$ giây.\n- $0\\rightarrow9$: xoay theo chiều ngược mất $1$ giây.\n- $2\\rightarrow8$: xoay theo chiều ngược $2\\rightarrow1\\rightarrow0\\rightarrow9\\rightarrow8$, mất $4$ giây.\n- $2\\rightarrow8$: xoay theo chiều xuôi $2\\rightarrow3\\rightarrow4\\rightarrow5\\rightarrow6\\rightarrow7\\rightarrow8$, mất $6$ giây.\n\nNam được cho một danh sách gồm $m$ cấu hình và muốn xoay ổ khóa đến mỗi cấu hình xuất hiện trong danh sách. Các cấu hình có thể xuất hiện theo thứ tự bất kỳ, nhưng cấu hình xuất hiện cuối cùng phải là cấu hình thứ $m$ trong danh sách.\n\nHãy xác định thời gian nhỏ nhất để thực hiện.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n,m$ $(1\\le n\\le1000;\\ 1\\le m\\le18)$.\n- $m$ dòng tiếp theo, mỗi dòng chứa một xâu gồm $n$ chữ số biểu diễn một cấu hình. Các cấu hình đôi một khác nhau.\n\n## Output\n\nMột số nguyên duy nhất là thời gian nhỏ nhất cần để thực hiện yêu cầu.\n\n## Sample Input\n\n```\n4 3\n1234\n5678\n9012\n```\n\n## Sample Output\n\n```\n38\n```\n\n## Subtask\n\n- 10% số điểm có $m=3$.\n- 30% số điểm có $m\\le8$.\n- 60% số điểm không có ràng buộc gì thêm.\n\n## Note\n\nTa xoay các vòng khóa để các cấu hình hiển thị theo thứ tự\n\n$$0000\\rightarrow5678\\rightarrow1234\\rightarrow9012.$$\n\nThời gian xoay từ `0000` đến `5678` là\n\n$$5+4+3+2=14.$$\n\nThời gian xoay từ `5678` đến `1234` là\n\n$$4+4+4+4=16.$$\n\nThời gian xoay từ `1234` đến `9012` là\n\n$$2+2+2+2=8.$$\n\nTổng thời gian là $38$. Đây là cách xoay có thời gian ít nhất.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2026_bai2"
+}

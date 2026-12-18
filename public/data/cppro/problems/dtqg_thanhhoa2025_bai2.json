@@ -1,0 +1,13 @@
+{
+  "id": 588,
+  "slug": "dtqg_thanhhoa2025_bai2",
+  "problem_code": "dtqg_thanhhoa2025_bai2",
+  "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 2: ZEN",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Công viên Thiền nằm trên một lưới ô vuông, mỗi ô vuông là cát hoặc đá. Kiến trúc sư nhận thấy công viên còn rất bừa bộn.\n\nMột khu vườn Thiền đẹp phải có dạng hình chữ nhật, mọi ô bên trong hình chữ nhật đều là cát và nếu có các ô giáp cạnh với hình chữ nhật này thì các ô đó phải là đá.\n\nBạn được yêu cầu loại bỏ càng ít ô đá càng tốt để có được những khu vườn Thiền đẹp. Khi một ô đá được loại bỏ, ô đó sẽ trở thành ô cát.\n\nTrong mô tả, ký tự `.` biểu diễn một ô cát và ký tự `#` biểu diễn một ô đá.\n\nHãy loại bỏ ít ô đá nhất để làm cho khu vườn Thiền trở nên đẹp và in ra trạng thái của khu vườn sau khi thực hiện.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên ~N~ và ~M~, lần lượt là số hàng và số cột của công viên Thiền ~(1 \\le N,M \\le 10^3)~.\n- Mỗi dòng trong ~N~ dòng tiếp theo chứa một chuỗi gồm ~M~ ký tự. Ký tự `.` biểu diễn một ô cát và ký tự `#` biểu diễn một ô đá.\n\n## Output\n\nIn ra một ma trận kích thước ~N \\times M~ mô tả khu vườn Thiền sau khi loại bỏ số lượng ô đá nhỏ nhất.\n\nGiải pháp bị coi là không hợp lệ nếu vẫn tồn tại một vùng các ô cát liên thông theo cạnh mà không phải là một khu vườn Thiền đẹp.\n\n## Sample Input 1\n\n```text\n6 6\n###...\n#.#...\n..#...\n..#.##\n..##.#\n###..#\n```\n\n## Sample Output 1\n\n```text\n###...\n..#...\n..#...\n..#...\n..#...\n###...\n```\n\n## Sample Input 2\n\n```text\n3 3\n###\n###\n###\n```\n\n## Sample Output 2\n\n```text\n###\n###\n###\n```\n\n## Subtask\n\n- Subtask 1 — 25% số điểm: ~M=2~.\n- Subtask 2 — 25% số điểm: Số lượng vùng ô cát liên thông trong input và output bằng nhau.\n- Subtask 3 — 25% số điểm: ~1 \\le N,M \\le 100~.\n- Subtask 4 — 25% số điểm: Không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thanhhoa2025_bai2"
+}

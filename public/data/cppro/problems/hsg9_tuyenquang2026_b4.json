@@ -1,0 +1,13 @@
+{
+  "id": 1805,
+  "slug": "hsg9_tuyenquang2026_b4",
+  "problem_code": "hsg9_tuyenquang2026_b4",
+  "title": "HSG9 Tuyên Quang 2026 - Bài 4: Chụp ảnh",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Dọc theo con đường dẫn vào nhà ông bà BiBo được trang trí bởi ~n~ chậu hoa, mỗi chậu hoa trồng một loại hoa khác nhau. Chậu hoa thứ ~i~ có ~a_i~ bông hoa. BiBo quyết định chọn một dãy các chậu hoa liên tiếp dọc theo lối đi để bố trí khu vực chụp ảnh cho khách đến chơi nhà. Để khu vực chụp ảnh không quá đơn điệu, BiBo muốn dãy các chậu hoa được chọn có đúng ~k~ chậu hoa có số bông hoa là số lẻ. Vì có quá nhiều cách chọn, BiBo đang phân vân không biết chọn như thế nào.\n\n**Yêu cầu:** Em hãy giúp BiBo đếm số cách chọn dãy các chậu hoa thoả mãn điều kiện đưa ra.\n\n## Input\n\nCó cấu trúc như sau:\n\n+ Dòng 1: Hai số nguyên ~n, k~ ~(0 \\le k \\le n)~;\n+ Dòng 2: ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~.\n\n## Output\n\nIn ra một số nguyên duy nhất thỏa mãn yêu cầu bài toán.\n\n## Sample Input\n\n```text\n4 2\n1 3 2 3\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\nCó 3 cách chọn thoả mãn ở các vị trí bắt đầu và kết thúc là (1,2), (1,3) và (2,4).\n\n## Subtask\n\n- Subtask 1 (~30\\%~ số điểm): ~1 \\le n < 100~;\n- Subtask 2 (~30\\%~ số điểm): ~100 \\le n \\le 5.10^3~.\n- Subtask 3 (~40\\%~ số điểm): không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_tuyenquang2026_b4"
+}

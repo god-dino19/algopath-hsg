@@ -1,0 +1,74 @@
+[
+  {
+    "id": 4679,
+    "problem_code": "dtqg_hanoi2026_bai1",
+    "title": "ĐTQG Hà Nội 2026 - Bài 1: Phóng ảnh",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2026_bai1",
+    "problem_url": "/problems/dtqg_hanoi2026_bai1"
+  },
+  {
+    "id": 4680,
+    "problem_code": "dtqg_hanoi2026_bai2",
+    "title": "ĐTQG Hà Nội 2026 - Bài 2: Dãy hoàn hảo",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2026_bai2",
+    "problem_url": "/problems/dtqg_hanoi2026_bai2"
+  },
+  {
+    "id": 4681,
+    "problem_code": "dtqg_hanoi2026_bai3",
+    "title": "ĐTQG Hà Nội 2026 - Bài 3: Chuỗi cân bằng",
+    "points": 40.0,
+    "public_slug": "dtqg_hanoi2026_bai3",
+    "problem_url": "/problems/dtqg_hanoi2026_bai3"
+  },
+  {
+    "id": 4682,
+    "problem_code": "dtqg_hanoi2026_bai4",
+    "title": "ĐTQG Hà Nội 2026 - Bài 4: Siêu máy tính",
+    "points": 30.0,
+    "public_slug": "dtqg_hanoi2026_bai4",
+    "problem_url": "/problems/dtqg_hanoi2026_bai4"
+  },
+  {
+    "id": 4683,
+    "problem_code": "dtqg_hanoi2026_bai5",
+    "title": "ĐTQG Hà Nội 2026 - Bài 5: Nâng cấp cổng",
+    "points": 30.0,
+    "public_slug": "dtqg_hanoi2026_bai5",
+    "problem_url": "/problems/dtqg_hanoi2026_bai5"
+  },
+  {
+    "id": 4684,
+    "problem_code": "dtqg_hanoi2026_bai6",
+    "title": "ĐTQG Hà Nội 2026 - Bài 6: Chính phương",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2026_bai6",
+    "problem_url": "/problems/dtqg_hanoi2026_bai6"
+  },
+  {
+    "id": 4685,
+    "problem_code": "dtqg_hanoi2026_bai7",
+    "title": "ĐTQG Hà Nội 2026 - Bài 7: San lấp mặt bằng",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2026_bai7",
+    "problem_url": "/problems/dtqg_hanoi2026_bai7"
+  },
+  {
+    "id": 4686,
+    "problem_code": "dtqg_hanoi2026_bai8",
+    "title": "ĐTQG Hà Nội 2026 - Bài 8: Cộng hưởng",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2026_bai8",
+    "problem_url": "/problems/dtqg_hanoi2026_bai8"
+  },
+  {
+    "id": 4687,
+    "problem_code": "dtqg_hanoi2026_bai9",
+    "title": "ĐTQG Hà Nội 2026 - Bài 9: Tuyến xe",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2026_bai9",
+    "problem_url": "/problems/dtqg_hanoi2026_bai9"
+  }
+]

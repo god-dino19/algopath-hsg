@@ -1,0 +1,13 @@
+{
+  "id": 1034,
+  "slug": "dtqg_dhvinh2026_bai5",
+  "problem_code": "dtqg_dhvinh2026_bai5",
+  "title": "ĐTQG Đại học Vinh 2026 - Bài 5: ĐOẠN ĐẠI DIỆN",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy gồm $n$ số nguyên không âm $a_1,a_2,\\ldots,a_n$.\n\nMột đoạn liên tiếp $a_l,a_{l+1},\\ldots,a_r$ được gọi là **đoạn đại diện** nếu trung bình cộng của các phần tử trong đoạn bằng trung bình cộng của toàn bộ dãy, tức là\n\n$$\n\\frac{a_l+a_{l+1}+\\cdots+a_r}{r-l+1}\n=\n\\frac{a_1+a_2+\\cdots+a_n}{n}.\n$$\n\nHãy xác định độ dài nhỏ nhất của một đoạn đại diện.\n\nĐoạn gồm toàn bộ dãy luôn là một đoạn đại diện, vì vậy đáp án luôn tồn tại.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên dương $n$.\n- Dòng thứ hai chứa $n$ số nguyên không âm $a_1,a_2,\\ldots,a_n$.\n\n## Output\n\nIn ra một số nguyên duy nhất là độ dài nhỏ nhất của một đoạn đại diện.\n\nRàng buộc: $1 \\le n \\le 2\\cdot 10^5$, $0 \\le a_i \\le 10^6$.\n\n## Sample Input 1\n\n```text\n4\n1 4 2 5\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n5\n2 5 1 4 3\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Sample Input 3\n\n```text\n2\n1 2\n```\n\n## Sample Output 3\n\n```text\n2\n```\n\n## Note\n\n- Với ví dụ thứ nhất, trung bình cộng của toàn bộ dãy bằng $3$. Đoạn gồm hai phần tử $4,2$ cũng có trung bình cộng bằng $3$. Không có đoạn gồm một phần tử nào thỏa mãn.\n- Với ví dụ thứ hai, phần tử cuối cùng có giá trị bằng trung bình cộng của toàn bộ dãy.\n- Với ví dụ thứ ba, không có đoạn gồm một phần tử nào có trung bình cộng bằng $\\frac{3}{2}$, vì vậy đoạn đại diện ngắn nhất là toàn bộ dãy.\n\n## Subtask\n\n- Subtask 1 (20% điểm): $n \\le 500$.\n- Subtask 2 (20% điểm): $a_1+a_2+\\cdots+a_n$ chia hết cho $n$.\n- Subtask 3 (60% điểm): Không có ràng buộc bổ sung.",
+  "statement_pdf_url": "/pdf/32d2f68e-8fe7-4abc-94c8-d107d0f7f8ca.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dhvinh2026_bai5"
+}

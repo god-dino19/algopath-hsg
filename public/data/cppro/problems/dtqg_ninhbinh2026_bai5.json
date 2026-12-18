@@ -1,0 +1,13 @@
+{
+  "id": 1107,
+  "slug": "dtqg_ninhbinh2026_bai5",
+  "problem_code": "dtqg_ninhbinh2026_bai5",
+  "title": "ĐTQG Ninh Bình 2026 - Bài 5: CIRCUIT",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong hệ trục tọa độ Decartes vuông góc $Oxy$, xét góc phần tư thứ I.\n\nVới bốn điểm $A,B,C,D$ nằm trên trục $Ox$, nửa đường tròn đường kính $AB$ gọi là giao với nửa đường tròn đường kính $CD$ khi và chỉ khi\n\n$$x_A < x_C < x_B < x_D$$\n\nhoặc\n\n$$x_C < x_A < x_D < x_B.$$\n\nCho $N+1$ điểm nằm trên trục $Ox$. Điểm thứ $i$ $(0 \\le i \\le n)$ có hoành độ $x_i$ và cố định $x_0=0$.\n\nVới mỗi cặp điểm thứ $i$ và thứ $i+1$ $(0 \\le i<n)$, hãy vẽ nửa đường tròn có đường kính đi qua hai điểm này và chiều dài của đường kính là $|x_i-x_{i+1}|$.\n\nLưu ý rằng các nửa đường tròn này không được giao nhau. Để thực hiện được công việc trên bạn có thể di chuyển một số điểm đến vị trí mới có hoành độ là số thực dương bất kì.\n\n**Yêu cầu:** Hãy tìm số lượng điểm tối thiểu cần di chuyển để vẽ được các nửa đường tròn theo yêu cầu trên.\n\n## Input\n\n- Dòng thứ nhất chứa số nguyên dương $n$ $(1 \\le n \\le 2 \\times 10^5)$ là số lượng điểm.\n- Dòng thứ hai chứa $n$ số nguyên dương đôi một khác nhau $x_1,x_2,\\ldots,x_n$, trong đó $x_i$ là tọa độ ban đầu của điểm thứ $i$ $(1 \\le i \\le n,\\ 1 \\le x_i \\le 10^9)$.\n\n## Output\n\nIn ra trên một dòng duy nhất một số nguyên là số lượng điểm tối thiểu cần di chuyển.\n\n## Sample Input 1\n\n```text\n5\n1 3 2 4 6\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Note\n\nCách 1. Di chuyển điểm thứ $2$ có hoành độ bằng $3$ sang vị trí mới có hoành độ dương và nằm trong khoảng $(1,2)$, chẳng hạn như $1.5$.\n\nCách 2. Di chuyển điểm thứ $3$ có hoành độ bằng $2$ sang vị trí mới có hoành độ dương và nằm trong khoảng $(3,4)$, chẳng hạn như $3.5$.\n\n**[Chèn hình minh họa ví dụ 1 tại đây]**\n\n## Sample Input 2\n\n```text\n5\n1 3 6 4 5\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n## Note\n\nKhông cần di chuyển bất cứ điểm nào vẫn đảm bảo các nửa đường tròn không giao nhau.\n\n**[Chèn hình minh họa ví dụ 2 tại đây]**\n\n## Subtask\n\n- Subtask 1 (30%): $n \\le 20$.\n- Subtask 2 (30%): $n \\le 5000$.\n- Subtask 3 (40%): Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2026_bai5"
+}

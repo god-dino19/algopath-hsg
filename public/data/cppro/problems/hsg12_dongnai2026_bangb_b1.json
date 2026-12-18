@@ -1,0 +1,13 @@
+{
+  "id": 1919,
+  "slug": "hsg12_dongnai2026_bangb_b1",
+  "problem_code": "hsg12_dongnai2026_bangb_b1",
+  "title": "HSG12 Đồng Nai 2026 - Bài 1: Số may mắn (Bảng B)",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một số tự nhiên <code class=\"language-math math-inline\">N</code> được xem là số may mắn nếu chữ số hàng đơn vị của nó là số 9.</p>\n\n<p><strong>Yêu cầu:</strong> Kiểm tra xem số tự nhiên <code class=\"language-math math-inline\">N</code> có phải là số may mắn hay không?</p>\n\n<p><strong>Input:</strong> Đọc dữ liệu từ tệp <code>SOMM.INP</code> gồm một số nguyên <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">1 \\le N \\le 10^{6}</code>).</p>\n\n<p><strong>Output:</strong> Ghi ra tệp <code>SOMM.OUT</code> số <strong>1</strong> nếu <code class=\"language-math math-inline\">N</code> là số may mắn, ngược lại ghi số <strong>0</strong>.</p>\n\n## Sample Input 1\n\n```text\n2029\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\n2026\n```\n\n## Sample Output 2\n\n```text\n0\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dongnai2026_bangb_b1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 129,
+  "slug": "ts10_thanhhoa2026_bai3",
+  "problem_code": "ts10_thanhhoa2026_bai3",
+  "title": "TS10 Thanh Hoá 2026 - Bài 3: Đoạn con đặc biệt",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên ~A~ gồm ~N~ phần tử ~A_1, A_2, \\dots, A_N~. Lam định nghĩa một đoạn con liên tiếp ~A_i, A_{i+1}, \\dots, A_j~ (với ~1 \\le i \\le j \\le N~) là đoạn con đặc biệt nếu thỏa mãn đồng thời các điều kiện sau:\n- Tất cả các phần tử trong đoạn đôi một khác nhau (không có số nào lặp lại);\n- Hiệu giữa phần tử lớn nhất và nhỏ nhất trong đoạn không vượt quá ~X~. Nghĩa là:\n~\\max\\{A_i, A_{i+1}, \\dots, A_j\\} - \\min\\{A_i, A_{i+1}, \\dots, A_j\\} \\le X~.\n\nYêu cầu: Bạn hãy giúp Lam đếm số lượng đoạn con đặc biệt trong dãy ~A~.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm:\n- Dòng đầu tiên chứa hai số nguyên ~N, X~ (~1 \\le N \\le 5 \\cdot 10^5; 0 \\le X \\le 2 \\cdot 10^6~);\n- Dòng thứ hai chứa ~N~ số nguyên ~A_1, A_2, \\dots, A_N~ (~|A_i| \\le 10^6~ cho ~i = 1 \\dots N~).\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) một số nguyên duy nhất là số lượng đoạn con đặc biệt.\n\n### Ràng buộc\n- Có 20% số điểm ứng với 20% số test có ~1 \\le N \\le 5 \\cdot 10^2~ và các phần tử của dãy ~A~ đôi một khác nhau;\n- Có 20% số điểm ứng với 20% số test có ~5 \\cdot 10^2 < N \\le 5 \\cdot 10^3~;\n- Có 40% số điểm ứng với 40% số test có ~5 \\cdot 10^3 < N \\le 5 \\cdot 10^5~;\n- Có 20% số điểm ứng với 20% số test không có ràng buộc gì thêm.\n\n### Input:\n```\n4 3\n2 -3 2 1\n```\n\n### Output:\n```\n5\n```\n\n**Giải thích**: \nCó 5 đoạn con thỏa mãn là: ~\\{2\\}~; ~\\{-3\\}~; ~\\{2\\}~; ~\\{1\\}~; ~\\{2, 1\\}~.\n(Đoạn ~\\{-3, 2\\}~ có hiệu ~2 - (-3) = 5 > 3~ nên không hợp lệ. Đoạn ~\\{2, -3, 2\\}~ có phần tử lặp lại nên không hợp lệ).",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thanhhoa2026_bai3"
+}

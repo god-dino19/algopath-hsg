@@ -1,0 +1,13 @@
+{
+  "id": 1068,
+  "slug": "dtqg_sonla2026_bai4",
+  "problem_code": "dtqg_sonla2026_bai4",
+  "title": "ĐTQG Sơn La 2026 - Bài 4: Tủ sách học đường",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong chương trình \"Tủ sách học đường cho em\", Sở Giáo dục và Đào tạo tỉnh Sơn La chuyển giao $n$ cuốn sách cho một trường phổ thông dân tộc bán trú xã vùng biên. Cuốn sách thứ $i$ có độ dày $a_i$ trang. Toàn bộ những cuốn sách này sẽ được giữ nguyên thứ tự và chia thành $K$ nhóm gồm các cuốn sách liên tiếp để giao cho $K$ nhóm học sinh cùng đọc.\n\nVới một cách chia cụ thể, ta gọi $t_1, t_2, \\ldots, t_K$ là tổng số trang của những cuốn sách trong mỗi nhóm, đặt\n\n$$\nt_{\\max} = \\max_{1 \\le j \\le K} t_j.\n$$\n\nNhà trường mong muốn tìm cách chia tối ưu với $t_{\\max}$ đạt giá trị nhỏ nhất. Hãy giúp nhà trường tính toán giá trị $t_{\\max}$ trong cách chia tối ưu đó.\n\n## Input\n\nDữ liệu nhập từ tệp `BOOKS.inp` có cấu trúc như sau:\n\n- Dòng đầu chứa hai số nguyên dương $n$ và $K$ $(1 \\le K \\le n \\le 10^5)$;\n- Dòng thứ hai chứa $n$ số nguyên dương $a_1, a_2, \\ldots, a_n$ $(1 \\le a_i \\le 10^9)$.\n\n## Output\n\nKết quả ghi ra tệp `BOOKS.out`:\n\n- Một số nguyên là giá trị $t_{\\max}$ của cách chia tối ưu.\n\n## Sample Input\n\n```text\n4 2\n12 34 67 90\n```\n\n## Sample Output\n\n```text\n113\n```\n\n## Note\n\nCó 3 cách chia, cách tối ưu là $[12,34,67],[90]$ với tổng số trang tương ứng là $113$ và $90$.\n\n## Subtask\n\n- **Subtask #1 (30% số điểm):** $n \\le 20$, $K \\le 5$, $a_i \\le 100$;\n- **Subtask #2 (30% số điểm):** $n \\le 1000$, $\\sum a_i \\le 10^6$;\n- **Subtask #3 (40% số điểm):** Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2026_bai4"
+}

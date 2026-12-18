@@ -1,0 +1,74 @@
+[
+  {
+    "id": 5280,
+    "problem_code": "dtqg_hanoi2025_bangb_b1",
+    "title": "ĐTQG Hà Nội 2025 - Bài 1: Số báo danh (Bảng B)",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b1",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b1"
+  },
+  {
+    "id": 5281,
+    "problem_code": "dtqg_hanoi2025_bangb_b2",
+    "title": "ĐTQG Hà Nội 2025 - Bài 2: Chất hữu cơ (Bảng B)",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b2",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b2"
+  },
+  {
+    "id": 5282,
+    "problem_code": "dtqg_hanoi2025_bangb_b3",
+    "title": "ĐTQG Hà Nội 2025 - Bài 3: Đếm đoạn con (Bảng B)",
+    "points": 40.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b3",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b3"
+  },
+  {
+    "id": 5283,
+    "problem_code": "dtqg_hanoi2025_bangb_b4",
+    "title": "ĐTQG Hà Nội 2025 - Bài 4: Xâu đặc biệt (Bảng B)",
+    "points": 30.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b4",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b4"
+  },
+  {
+    "id": 5284,
+    "problem_code": "dtqg_hanoi2025_bangb_b5",
+    "title": "ĐTQG Hà Nội 2025 - Bài 5: Tìm kho báu (Bảng B)",
+    "points": 30.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b5",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b5"
+  },
+  {
+    "id": 5714,
+    "problem_code": "dtqg_hanoi2025_bangb_b6",
+    "title": "ĐTQG Hà Nội 2025 - Bài 6: Nguyên tố (Bảng B)",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b6",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b6"
+  },
+  {
+    "id": 5715,
+    "problem_code": "dtqg_hanoi2025_bangb_b7",
+    "title": "ĐTQG Hà Nội 2025 - Bài 7: Búp bê (Bảng B)",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b7",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b7"
+  },
+  {
+    "id": 5716,
+    "problem_code": "dtqg_hanoi2025_bangb_b8",
+    "title": "ĐTQG Hà Nội 2025 - Bài 8: Chia kẹo (Bảng B)",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b8",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b8"
+  },
+  {
+    "id": 5717,
+    "problem_code": "dtqg_hanoi2025_bangb_b9",
+    "title": "ĐTQG Hà Nội 2025 - Bài 9: Xóa cạnh (Bảng B)",
+    "points": 50.0,
+    "public_slug": "dtqg_hanoi2025_bangb_b9",
+    "problem_url": "/problems/dtqg_hanoi2025_bangb_b9"
+  }
+]

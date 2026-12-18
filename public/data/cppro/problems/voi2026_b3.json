@@ -1,0 +1,13 @@
+{
+  "id": 1501,
+  "slug": "voi2026_b3",
+  "problem_code": "voi2026_b3",
+  "title": "VOI 26 Bài 3: Bài đăng",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice là kỹ sư phát triển nền tảng mạng xã hội VOI giúp cho cộng đồng lập trình viên tương tác với nhau. Có $N$ bài đăng được đánh số từ $1$ đến $N$ theo trình tự thời gian đăng bài. Alice phân loại các bài đăng theo chủ đề, bài đăng thứ $i$ ($1 \\le i \\le N$) có chủ đề là $A_i$.\n\nAlice định nghĩa một đoạn $[L,R]$ gồm các bài đăng liên tiếp từ chỉ số $L$ đến chỉ số $R$ ($1 \\le L \\le R \\le N$) là toàn vẹn nếu với mỗi chủ đề $t$, hoặc không có bài nào có chủ đề $t$ nằm trong đoạn $[L,R]$ hoặc tất cả các bài có chủ đề $t$ đều nằm trong đoạn này.\n\n**Yêu cầu:** Vào dịp Noel, Alice công bố dữ liệu chủ đề của $N$ bài đăng và mở cuộc thi trên VOI cho các lập trình viên tham gia. Alice lần lượt đưa ra $Q$ truy vấn, mỗi truy vấn cho biết một cặp số nguyên $U,V$ ($1 \\le U \\le V \\le N$) và yêu cầu thí sinh đếm số đoạn $[L,R]$ là toàn vẹn với $U \\le L \\le R \\le V$.\n\nCụ thể, với mỗi truy vấn, cần đếm xem có bao nhiêu cặp $L,R$ thỏa mãn:\n\n- $U \\le L \\le R \\le V$;\n- Không tồn tại hai giá trị $i,j$ nào sao cho:\n  - $(1 \\le i < L)$ hoặc $(R < i \\le N)$;\n  - $L \\le j \\le R$;\n  - $A_i = A_j$.\n\n## Input\n\nVào từ file văn bản `POST.INP`:\n\n- Dòng đầu chứa hai số nguyên $N$ và $Q$ ($1 \\le N,Q \\le 3 \\times 10^5$).\n- Dòng thứ hai chứa $N$ số nguyên dương $A_1,A_2,\\ldots,A_N$ ($1 \\le A_1,A_2,\\ldots,A_N \\le 10^9$).\n- Mỗi dòng trong số $Q$ dòng tiếp theo chứa hai số nguyên dương $U$ và $V$.\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `POST.OUT`:\n\n- Gồm $Q$ dòng, mỗi dòng một số là đáp án cho truy vấn tương ứng.\n\n## Sample Input\n```\n7 2\n1 2 2 3 1 6 3\n1 7\n2 6\n```\n\n## Sample Output\n```\n3\n2\n```\n\n## Note\n\n- Truy vấn 1, có $3$ đoạn toàn vẹn: $[1,7]$, $[2,3]$, $[6,6]$.\n- Truy vấn 2, có $2$ đoạn toàn vẹn: $[2,3]$, $[6,6]$.\n\n## Subtask\n\n- **Subtask 1 (15%):** $N,Q \\le 50$.\n- **Subtask 2 (15%):** $N \\le 500$.\n- **Subtask 3 (10%):** $N \\le 5000$.\n- **Subtask 4 (20%):** $Q=1$; $U=1$; $V=N$.\n- **Subtask 5 (20%):** $Q \\le 30000$.\n- **Subtask 6 (20%):** Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2026_b3"
+}

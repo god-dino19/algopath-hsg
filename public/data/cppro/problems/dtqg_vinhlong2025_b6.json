@@ -1,0 +1,13 @@
+{
+  "id": 2115,
+  "slug": "dtqg_vinhlong2025_b6",
+  "problem_code": "dtqg_vinhlong2025_b6",
+  "title": "ĐTQG Vĩnh Long 2025 - Bài 6: Vùng liên thông",
+  "difficulty": "hard",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho đồ thị ~G~ vô hướng, liên thông gồm ~N~ đỉnh (đánh số hiệu từ 1 đến ~N~) và ~M~ cạnh (đánh số hiệu từ 1 đến ~M~). Giữa hai đỉnh khác nhau của ~G~ có không quá một cạnh nối hai đỉnh đó.\n\nCho ~K~ là số hiệu của một đỉnh trong đồ thị (~1 \\le  K \\le  N~). Gọi ~H~ là đồ thị con của đồ thị ~G~. Xét đồ thị con ~H(K)~: ~H(K)~ gồm các đỉnh có số hiệu từ 1 đến ~K~ và các cạnh (~x, y~) nối 2 đỉnh nằm trọn trong khoảng từ 1 đến ~K~ (~1 \\le  x, y \\le  K~).\n\n**Yêu cầu:** Với mỗi cặp giá trị ~K~ và ~V~ (~1 \\le  V \\le  K \\le  N~), liệt kê các đỉnh thuộc vùng liên thông chứa đỉnh ~V~ của đồ thị con ~H(K)~.\n\n## Input\n\nVào từ file văn bản `FVLT.INP`:\n\n- Dòng thứ nhất chứa hai số nguyên dương ~N, M~ (~1 \\le  N \\le  10^{5}~; ~1 \\le  M \\le  2\\times 10^{5}~) lần lượt là số đỉnh và số cạnh của đồ thị ~G~;\n- Dòng thứ hai chứa ~M~ giá trị ~x_{i}~;\n- Dòng thứ ba chứa ~M~ giá trị ~y_{i}~; Trong đó: (~x_{i}, y_{i}~) là cạnh thứ ~i~ (~1 \\le  i \\le  M~) của đồ thị liên thông ~G~;\n- Dòng thứ tư chứa số nguyên dương ~Q~ (~1 \\le  Q \\le  10^{5}~) là số bộ dữ liệu;\n- ~Q~ dòng tiếp theo, mỗi dòng chứa hai số ~K, V~ (~1 \\le  V \\le  K \\le  N~) lần lượt là số đỉnh của đồ thị con và đỉnh mà vùng liên thông sẽ chứa.\n\nCác số trên cùng dòng cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `FVLT.OUT` gồm ~Q~ dòng, mỗi dòng liệt kê các đỉnh của vùng liên thông chứa đỉnh ~V~ (các đỉnh có thứ tự từ nhỏ đến lớn).\n\n## Sample Input\n\n```text\n8 7\n1 1 4 4 3 7 5\n6 5 1 8 5 3 2\n2\n4 1\n8 3\n```\n\n## Sample Output\n\n```text\n1 4\n1 2 3 4 5 6 7 8\n```\n\n**Giải thích:** Đồ thị liên thông có 8 đỉnh, 7 cạnh: (~1, 6~), (~1, 5~), (~4, 1~), (~4, 8~), (~3, 5~), (~7, 3~), (~5, 2~). ~Q = 2~ bộ dữ liệu. Với trường hợp bộ dữ liệu 1: ~K = 4, V = 1~, vùng liên thông của đồ thị con chứa đỉnh ~V~ có các đỉnh: 1 4.\n\n![Đồ thị G của ví dụ và đồ thị con H(4) với cạnh 1–4](/martor/d71169ae-d525-4f98-b22a-dd8115d8cf09.png)\n\n## Ràng buộc\n\n- Subtask 1: Có ~6/12~ test có ~N \\le  10^{2}, M \\le  10^{2}~;\n- Subtask 2: Số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2025_b6"
+}

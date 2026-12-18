@@ -1,0 +1,13 @@
+{
+  "id": 1119,
+  "slug": "dtqg_daklak2025_bai5",
+  "problem_code": "dtqg_daklak2025_bai5",
+  "title": "ĐTQG Đăk Lăk 2025 - Bài 5: Trang sức",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Nữ hoàng Elizabeth của vương quốc Alpha rất thích sưu tầm các loại trang sức, trong đó nổi bật nhất là bộ sưu tập gồm $N$ viên đá quý, được đánh số từ $1$ đến $N$. Vào bữa tiệc sinh nhật của mình, Nữ hoàng dự định sẽ mang một bộ trang sức thật lộng lẫy gồm có một chiếc vòng cổ và $X$ chiếc nhẫn. Các chiếc nhẫn được đánh số từ $1$ đến $X$. Vì vậy Nữ hoàng đã thuê một thợ kim hoàn chọn $X$ viên đá quý trong số này để đính vào các chiếc nhẫn (mỗi nhẫn được đính một viên đá quý) và chọn $Y$ viên đá quý để đính vào chiếc vòng cổ. Biết rằng viên đá quý $i$ nếu được đính vào chiếc nhẫn $j$ sẽ có độ lộng lẫy là $a_{i,j}$, còn nếu được đính vào chiếc vòng cổ sẽ có độ lộng lẫy là $b_i$.\n\nNgười thợ kim hoàn rất phân vân chưa biết chọn và đính những viên đá quý như thế nào để bộ trang sức Nữ hoàng mang là lộng lẫy nhất vào ngày hôm ấy.\n\n**Yêu cầu:** Hãy tính độ lộng lẫy tối đa của bộ trang sức được Nữ hoàng mang vào bữa tiệc sinh nhật.\n\n## Input\n\nĐọc từ tệp **BAI5.INP** có cấu trúc:\n\n- Dòng đầu tiên chứa ba số nguyên dương $N, X, Y$ $(2 \\le N \\le 10^5;\\ X \\le 7;\\ Y,\\ X+Y \\le N)$;\n- Dòng thứ hai chứa $N$ số nguyên dương $b_1, b_2, \\ldots, b_N$ lần lượt là độ lộng lẫy của viên đá quý thứ $i$ nếu được gắn vào chiếc vòng cổ $(b_i \\le 10^9)$;\n- Dòng thứ $i$ trong $N$ dòng tiếp theo chứa $X$ số nguyên dương $a_{ij}$ mô tả độ lộng lẫy của viên đá quý $i$ nếu được đính vào chiếc nhẫn $j$ $(1 \\le i \\le N;\\ 1 \\le j \\le X;\\ a_{ij} \\le 10^9)$.\n\n## Output\n\nGhi ra tệp **BAI5.OUT** một số nguyên duy nhất là độ lộng lẫy tối đa của bộ trang sức.\n\n## Sample Input\n\n```text\n4 1 2\n6 3 5 2\n3\n2\n4\n3\n```\n\n## Sample Output\n\n```text\n14\n```\n\n## Note\n\nViên đá thứ tư được đính vào nhẫn, hai viên đá thứ nhất và thứ ba được đính vào vòng cổ. Tổng độ lộng lẫy là:\n\n$3 + 6 + 5 = 14$\n\n## Subtask\n\n- Có 25% số test tương ứng 25% số điểm với $N \\le 7$;\n- Có 25% số test tương ứng 25% số điểm với $X = 1$;\n- Có 25% số test tương ứng 25% số điểm với $b_1 = b_2 = \\cdots = b_N$;\n- Có 25% số test tương ứng 25% số điểm không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_daklak2025_bai5"
+}

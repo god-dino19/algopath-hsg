@@ -1,0 +1,13 @@
+{
+  "id": 1368,
+  "slug": "hsg9_ninhbinh2026_b5",
+  "problem_code": "hsg9_ninhbinh2026_b5",
+  "title": "HSG9 Ninh Bình 2026 - Bài 5: Số gần chính phương",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số tự nhiên được gọi là “Số gần chính phương” nếu số đó thỏa mãn đồng thời ba điều kiện sau:\n\n- Có từ 3 chữ số trở lên.\n- Chữ số ở hàng cao nhất (hàng đầu tiên bên trái) là một số chính phương.\n- Tổng của hai chữ số cuối cùng (hàng chục và hàng đơn vị) là một số chính phương.\n\n**Yêu cầu:** Cho số nguyên dương ~M~, hãy đếm xem có bao nhiêu số “Số gần chính phương” trong đoạn từ 1 đến ~M~.\n\n**Dữ liệu vào:** trong tệp **GCP.INP** gồm một số nguyên dương ~M~.\n\n**Kết quả:** đưa ra tệp **GCP.OUT** gồm một số nguyên duy nhất là số lượng số “Số gần chính phương” tìm được.\n\n## Sample Input\n\n```text\n105\n```\n\n## Sample Output\n\n```text\n3\n```\n\n**Giải thích:** Có 3 số từ 1 đến 105 là số gần chính phương gồm: 100; 101; 104.\n\n**Ràng buộc:**\n\n- Subtask 1: 50% số test có ~100\\le M\\le 999~;\n- Subtask 2: 25% số test ~M~ có ~1000\\le M\\le 10^6~;\n- Subtask 3: 25% số test ~M~ có dạng ~10^K~ với ~6<K<18~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_ninhbinh2026_b5"
+}

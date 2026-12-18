@@ -1,0 +1,13 @@
+{
+  "id": 2273,
+  "slug": "hsg9_nghean2027_banga_b1",
+  "problem_code": "hsg9_nghean2027_banga_b1",
+  "title": "HSG9 Nghệ An 2027 - Bảng A - Bài 1: Phép chia có dư",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai số nguyên ~n~ và ~k~. Tìm số lượng các số nguyên dương ~x~ sao cho:\n\n- ~x~ chia cho ~2026~ có số dư không lớn hơn ~k~. Trong bài tập này, nếu ~x~ chia hết cho ~2026~ thì được xem là ~x~ chia cho ~2026~ có số dư bằng ~0~.\n- ~x~ không lớn hơn ~n~, tức là ~1 \\le x \\le n~.\n\n## Input\n\n**Dữ liệu** cho từ tệp văn bản SODU.INP gồm hai số nguyên ~n,k~ ~(1 \\le n \\le 2 \\times 10^9, 0 \\le k < 2026)~.\n\n## Output\n\n**Kết quả** ghi ra tệp văn bản SODU.OUT gồm một số nguyên là số lượng số nguyên dương ~x~ thoả mãn điều kiện trên.\n\n## Sample Input 1\n\n```text\n16 12\n```\n\n## Sample Output 1\n\n```text\n12\n```\n\n## Sample Input 2\n\n```text\n16 0\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n## Sample Input 3\n\n```text\n2027 1000\n```\n\n## Sample Output 3\n\n```text\n1002\n```\n\n## Note\n\n- ~n = 16, k = 12~.  \n  → Có 12 số thoả mãn: ~x = 1,2,3,\\ldots,12~.\n- ~n = 16, k = 0~.  \n  → Không có số nguyên dương ~x~ nào thoả mãn: ~1 \\le x \\le 16~ và ~x~ chia hết cho ~2026~.\n- ~n = 2027, k = 1000~.  \n  → Có 1002 số thoả mãn: ~x = 1,2,3,\\ldots,1000~ và ~x = 2026,2027~.\n\n## Subtask\n\n- Có ~80\\%~ số test ứng với ~1 \\le n \\le 10^6~.\n- Có ~10\\%~ số test ứng với ~k = 0~.\n- Có ~10\\%~ số test còn lại không có giới hạn gì thêm.",
+  "statement_pdf_url": "/pdf/f5717e2e-b0c2-4995-b1f1-af19a296b08f.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_nghean2027_banga_b1"
+}

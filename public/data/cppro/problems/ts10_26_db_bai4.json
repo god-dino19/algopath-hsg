@@ -1,0 +1,13 @@
+{
+  "id": 29,
+  "slug": "ts10_26_db_bai4",
+  "problem_code": "ts10_26_db_bai4",
+  "title": "TS10 Điện Biên 2026 - Bài 4: Đếm cặp",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Gắn kết hai số nguyên là việc được thể hiện bởi chuỗi công việc sau:\n- Đầu tiên, chuyển cả hai số nguyên đó thành chuỗi.\n- Tiếp theo, gắn kết hai chuỗi đó thành một.\n- Cuối cùng, chuyển chuỗi mới thành một số nguyên.\n\nVí dụ, gắn kết hai số 123 và 45 là ~CONCAT(123, 45) = 12345~, gắn kết hai số 1 và 3 là ~CONCAT(1, 3) = 13~.\n\nBạn được cho một dãy gồm ~N~ số nguyên ~a_1, a_2, \\dots, a_N~ và hai số ~L, R~.\n\n**Yêu cầu:** Hãy đếm xem có bao nhiêu cặp số ~(i, j)~ trong đó (~1 \\le i, j \\le N~) mà ~L \\le CONCAT(a_i, a_j) \\le R~.\n\n## Input\nDòng thứ nhất chứa một số nguyên ~T~ (~1 \\le T \\le 10^4~) - số lượng test. Mỗi test được mô tả như sau:\n- Dòng đầu tiên chứa ba số nguyên ~N, L, R~ (~2 \\le N \\le 10^5~, ~1 \\le L \\le R \\le 10^{15}~).\n- Dòng tiếp theo chứa ~N~ số nguyên, số thứ ~i~ có giá trị ~a_i~ (~1 \\le a_i \\le 10^9~).\n\nTổng của ~N~ trong các test không vượt quá ~10^6~. \n\n## Output\nGồm ~T~ dòng,  Mỗi dòng in ra một số nguyên duy nhất là số lượng cặp ~(i, j)~ thỏa mãn yêu cầu trên.\n\n## Constraints\n- Subtask 1 (30% số điểm): ~1 \\le T \\le 10^2~; ~2 \\le N \\le 10^2~; ~1 \\le L \\le R \\le 10^{10}~.\n- Subtask 2 (70% số điểm): ~1 \\le T \\le 10^4~; ~2 \\le N \\le 10^5~; ~1 \\le L \\le R \\le 10^{15}~.\n\n## Sample Input\n```text\n3\n3 10 52\n3 5 7\n3 58 100\n4 2 3\n5 28 102\n3 2 1 9 10\n```\n\n## Sample Output\n```text\n3\n0\n11\n```\n\n**Giải thích:**\nỞ ví dụ thứ nhất:\n- ~(i=1, j=1): CONCAT(a_1, a_1) = 33~ và ~10 \\le 33 \\le 52~.\n- ~(i=1, j=2): CONCAT(a_1, a_2) = 35~ và ~10 \\le 35 \\le 52~.\n- ~(i=1, j=3): CONCAT(a_1, a_3) = 37~ và ~10 \\le 37 \\le 52~.\n\n(Vậy có 3 cặp thỏa mãn)",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_db_bai4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 82,
+  "slug": "ts10_dongthap2026_bai2",
+  "problem_code": "ts10_dongthap2026_bai2",
+  "title": "TS10 Đồng Tháp 2026 - Bài 2: Chiếc giày thất lạc",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giờ hoạt động trải nghiệm hướng nghiệp, các bạn học sinh lớp 6A đã để những đôi giày của mình lên kệ giày. Bạn Nam là một học sinh hiếu động đã lén giấu đi một chiếc giày. Hiện tại trên kệ giày có ~N~ chiếc giày (~N~ là số lẻ), chiếc giày thứ ~i~ được gán một giá trị ~a_i~ cho biết kích cỡ của chiếc giày đó (~1 \\le i \\le N~). Một đôi giày gồm hai chiếc có cùng kích cỡ.\n\n**Yêu cầu:** Dựa vào kích cỡ của những chiếc giày hiện đang có trên kệ, hãy xác định chiếc giày bị giấu có kích cỡ là bao nhiêu?\n\n## Input\nDòng thứ nhất ghi số nguyên dương ~N~ (~1 \\le N \\le 10^5~, ~N~ lẻ).\nDòng thứ hai ghi ~N~ số nguyên ~a_1, a_2, ..., a_N~ là kích cỡ của các chiếc giày đang có trên kệ (~0 < a_i \\le 10^9~). Các số trên cùng một dòng ghi cách nhau một dấu cách.\n\n## Output\nMột dòng chứa một số nguyên duy nhất là kích cỡ của chiếc giày bị giấu.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 80% | ~1 \\le N \\le 10^5, 0 < a_i \\le 10^6~ |\n| 2 | 20% | ~1 \\le N \\le 10^5, 0 < a_i \\le 10^9~ |\n\n## Sample Input 1\n```text\n7\n37 41 38 37 37 41 37\n```\n\n## Sample Output 1\n```text\n38\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dongthap2026_bai2"
+}

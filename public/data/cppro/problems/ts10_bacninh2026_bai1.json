@@ -1,0 +1,13 @@
+{
+  "id": 77,
+  "slug": "ts10_bacninh2026_bai1",
+  "problem_code": "ts10_bacninh2026_bai1",
+  "title": "TS10 Bắc Ninh 2026 - Bài 1: Cặp số đặc biệt",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Tài là học sinh giỏi toán và ham học hỏi. Tài rất thích thú với những cặp số đặc biệt. Cặp số đặc biệt là những cặp số có tổng chia hết cho ~3~.\n\nCho một dãy ~a~ gồm ~n~ số nguyên dương. Tài muốn biết trong dãy ~a~, có bao nhiêu cặp chỉ số ~(i, j)~ với (~1 \\le i < j \\le n~) sao cho tổng ~a_i + a_j~ chia hết cho ~3~.\n\n**Yêu cầu:** Bạn hãy giúp bạn Tài đếm xem có bao nhiêu cặp số này nhé.\n\n## Dữ liệu vào\n- Dòng đầu tiên chứa số nguyên dương ~n~ (~1 < n \\le 10^6~).\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, \\dots, a_n~ (~1 \\le a_i \\le 10^6~). Các số cách nhau ít nhất một dấu cách.\n\n## Kết quả\n- Một số nguyên duy nhất là số lượng cặp số của dãy ~a~ có tổng chia hết cho ~3~.\n\n## Giới hạn\n- ~1 < n \\le 10^6~\n- ~1 \\le a_i \\le 10^6~\n\n### Điểm số (Subtasks)\n- **Subtask 1 (60% số điểm):** ~1 < n \\le 10^3~.\n- **Subtask 2 (40% số điểm):** ~10^3 < n \\le 10^6~.\n\n## Ví dụ\n\n### Ví dụ 1\n\n### Input:\n\n```\n7\n3 6 8 5 3 5 7\n```\n\n### Output:\n\n```\n6\n```\n\n### Ví dụ 2\n\n### Input:\n\n```\n5\n5 6 8 4 3\n```\n\n### Output:\n\n```\n3\n```\n\n\n\n### Giải thích:\n- Ở ví dụ 1, ~6~ cặp số tìm được có chỉ số là: ~(1,2)~, ~(1,5)~, ~(2,5)~, ~(3,7)~, ~(4,7)~, ~(6,7)~.\n- Ở ví dụ 2, ~3~ cặp số tìm được có chỉ số là: ~(1,4)~, ~(2,5)~, ~(3,4)~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bacninh2026_bai1"
+}

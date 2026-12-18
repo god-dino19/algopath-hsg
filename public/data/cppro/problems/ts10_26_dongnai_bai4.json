@@ -1,0 +1,13 @@
+{
+  "id": 59,
+  "slug": "ts10_26_dongnai_bai4",
+  "problem_code": "ts10_26_dongnai_bai4",
+  "title": "TS10 Đồng Nai 2026 - Phần II - Bài 3: Ăn nấm",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Trò chơi **Ăn nấm** có ~n~ cây nấm, cây nấm thứ ~i~ mang giá trị ~a_i~.\n\nNếu ~a_i~ là số chẵn thì đây là cây nấm tốt, khi ăn vào sẽ tăng thêm ~a_i~ năng lượng.\n\nNếu ~a_i~ là số lẻ thì đây là cây nấm độc, khi ăn vào sẽ giảm đi ~a_i~ năng lượng.\n\nBan đầu nhân vật Mario có mức năng lượng là ~0~ và phải thực hiện lần lượt như sau:\n\n- Lần đầu ăn một cây nấm tốt.\n- Lần thứ hai ăn một cây nấm độc.\n- Lần thứ ba ăn một cây nấm tốt.\n- Cứ tiếp tục như vậy.\n\nTrò chơi dừng lại khi mức năng lượng của Mario nhỏ hơn ~0~ hoặc không còn cây nấm phù hợp để ăn.\n\nHãy tính số ~x~ là số lượng cây nấm nhiều nhất Mario có thể ăn được và mức năng lượng lớn nhất có thể đạt được sau khi ăn ~x~ cây nấm.\n\n## Input\n\nDòng đầu ghi số nguyên dương ~n~ ~(2 \\le n \\le 20)~.\n\n~n~ dòng sau, mỗi dòng ghi một số nguyên dương ~a_i~ là giá trị cây nấm thứ ~i~ ~(1 \\le a_i \\le 100)~.\n\n## Output\n\nGhi hai số nguyên trên một dòng, cách nhau một khoảng trắng:\n\n- Số đầu là ~x~, số lượng cây nấm nhiều nhất Mario có thể ăn được.\n- Số thứ hai là mức năng lượng lớn nhất có thể đạt được sau khi ăn ~x~ cây nấm.\n\n## Sample Input 1\n```\n5\n4\n1\n11\n6\n2\n```\n\n\n## Sample Output 1\n```\n4 -2\n```\n\n## Sample Input 2\n```\n2\n2\n4\n```\n\n## Sample Output 2\n```\n1 4\n```\n\n## Sample Input 3\n```\n2\n1\n3\n```\n\n## Sample Output 3\n```\n0 0\n```\n\n## Subtask\n\n- ~40\\%~ số test có ~n = 2~.\n- ~60\\%~ số test còn lại không có giới hạn gì thêm.\n\n## Note\n\nỞ ví dụ thứ nhất, Mario có thể ăn được nhiều nhất ~4~ cây nấm.\n\nMột cách ăn là:\n\n- Ăn cây nấm có giá trị ~6~, năng lượng thành ~6~.\n- Ăn cây nấm có giá trị ~1~, năng lượng thành ~5~.\n- Ăn cây nấm có giá trị ~4~, năng lượng thành ~9~.\n- Ăn cây nấm có giá trị ~11~, năng lượng thành ~-2~.\n\nSau đó mức năng lượng nhỏ hơn ~0~ nên trò chơi dừng lại.\n\nỞ ví dụ thứ hai, Mario ăn cây nấm tốt có giá trị ~4~. Sau đó không còn cây nấm độc phù hợp để ăn nên trò chơi dừng lại.\n\nỞ ví dụ thứ ba, không có cây nấm tốt để ăn trong lần đầu tiên nên Mario không ăn được cây nấm nào.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_dongnai_bai4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1803,
+  "slug": "hsg9_tuyenquang2026_b2",
+  "problem_code": "hsg9_tuyenquang2026_b2",
+  "title": "HSG9 Tuyên Quang 2026 - Bài 2: Bội số đặc biệt",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Bo đang luyện thi vào lớp 10 chuyên Tin của trường THPT chuyên A. Chủ đề thầy giáo giao cho Bo tuần này là số học, trong quá trình học tập Bo phát hiện ra một điều thú vị về bội của một số và đặt tên là Bội số đặc biệt. Với một số nguyên dương ~P~ không chia hết cho 2 và 5. Số ~X~ được gọi là một bội số đặc biệt của ~P~ nếu ~X~ chia hết cho ~P~ và ~X~ chỉ chứa toàn chữ số 9.\n\nVí dụ: Với ~P = 7~ thì ~X = 999999~ là một bội số đặc biệt của số ~P~.\n\nCho trước hai số nguyên dương ~P~ và ~M~.\n\n**Yêu cầu:** Cho biết có bao nhiêu số ~X~ là bội số đặc biệt của ~P~ và ~X~ có số chữ số không vượt quá ~M~.\n\n## Input\n\nGồm hai số nguyên ~P~ và ~M~ trên cùng một dòng.\n\n## Output\n\nIn ra một số duy nhất là số lượng các số ~X~ thoả mãn yêu cầu.\n\n## Sample Input\n\n```text\n7 7\n```\n\n## Sample Output\n\n```text\n1\n```\n\n## Note\n\nVới ~P = 7~ và ~M = 7~: có duy nhất một số ~X = 999999~ thoả mãn.\n\n## Subtask\n\n- Subtask 1 (~60\\%~ số điểm): ~P < 10^4~; ~M \\le 18~.\n- Subtask 3 (~40\\%~ số điểm): ~10^4 \\le P < 10^6~; ~M \\le 10^7~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_tuyenquang2026_b2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 110,
+  "slug": "ts10_laocai2026_bai1",
+  "problem_code": "ts10_laocai2026_bai1",
+  "title": "TS10 Lào Cai 2026 - Bài 1: Tứ giác đặc biệt",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một tứ giác có 4 góc vuông, với kích thước hai cạnh kề lần lượt là ~A~ và ~B~.\n\n**Yêu cầu:** Hãy kiểm tra tứ giác đã cho là hình vuông hay hình chữ nhật.\n\n## Dữ liệu vào\nHai số nguyên dương ~A~ và ~B~ (~A, B \\le 10^6~) tương ứng là kích thước hai cạnh kề của hình tứ giác.\n\n## Kết quả\nNếu tứ giác là hình vuông thì ghi ra diện tích của nó, ngược lại nếu tứ giác là hình chữ nhật thì ghi ra chu vi của nó.\n\n## Ví dụ\n\n### Ví dụ 1\n\n### Input:\n\n```\n2 3\n```\n\n### Output:\n\n```\n10\n```\n\n### Ví dụ 2\n\n### Input:\n\n```\n4 4\n```\n\n### Output:\n\n```\n16\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_laocai2026_bai1"
+}

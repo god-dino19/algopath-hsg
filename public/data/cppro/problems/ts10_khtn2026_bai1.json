@@ -1,0 +1,13 @@
+{
+  "id": 96,
+  "slug": "ts10_khtn2026_bai1",
+  "problem_code": "ts10_khtn2026_bai1",
+  "title": "TS10 KHTN 2026 - Bài 1: SQRT",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy gồm ~N~ số nguyên dương ~a_1, a_2, ..., a_N~.\n\nHãy in ra số lượng phần tử trong dãy là số chính phương.\n\nMột số nguyên dương ~x~ được gọi là số chính phương nếu tồn tại một số nguyên dương ~k~ sao cho: ~k^2 = x~\n\n\n## Input\n\nGồm ~2~ dòng:\n\n- Dòng đầu tiên chứa một số nguyên dương ~N~ ~(1 \\le N \\le 10^5)~.\n- Dòng thứ hai chứa ~N~ số nguyên dương ~a_1, a_2, ..., a_N~ ~(1 \\le a_i \\le 10^9, 1 \\le i \\le N)~.\n\n## Output\n\nIn ra số lượng số chính phương trong dãy.\n\n## Sample Input\n```\n5\n1 4 7 16 10\n```\n\n## Sample Output\n```\n3\n```\n\n## Subtask\n\n- ~40\\%~ số test có ~N \\le 100~, ~a_i \\le 100~.\n- ~60\\%~ không có ràng buộc thêm.\n\n## Explanation\n\nCó ~3~ số chính phương: ~1 = 1^2~, ~4 = 2^2~, ~16 = 4^2~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khtn2026_bai1"
+}

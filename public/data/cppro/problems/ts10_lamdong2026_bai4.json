@@ -1,0 +1,13 @@
+{
+  "id": 514,
+  "slug": "ts10_lamdong2026_bai4",
+  "problem_code": "ts10_lamdong2026_bai4",
+  "title": "TS10 Lâm Đồng 2026 - Bài 4: Đếm số",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy ~a~ gồm ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~ và dãy ~b~ gồm ~m~ số nguyên dương ~b_1, b_2, \\ldots, b_m~.\n\nYêu cầu: Với mỗi số nguyên dương ~b_j~ ~(1 \\le j \\le m)~, hãy đếm xem có bao nhiêu số nguyên dương nhỏ hơn ~b_j~ không xuất hiện trong dãy ~a~.\n\n## Input\n\nVào từ tệp văn bản `CAU4.INP` gồm ~3~ dòng:\n\n- Dòng đầu tiên ghi hai số nguyên dương ~n~, ~m~ ~(1 \\le n \\le 10^5; 1 \\le m \\le 10^6)~ tương ứng là số lượng phần tử của dãy ~a~ và dãy ~b~;\n- Dòng thứ hai ghi ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~ ~(1 \\le a_i \\le 10^9)~;\n- Dòng thứ ba ghi ~m~ số nguyên dương ~b_1, b_2, \\ldots, b_m~ ~(1 \\le b_j \\le 10^9)~.\n\n## Output\n\nGhi ra tệp văn bản `CAU4.OUT` gồm ~m~ dòng, dòng thứ ~j~ ghi một số nguyên duy nhất là số lượng số nguyên dương nhỏ hơn ~b_j~ không xuất hiện trong dãy ~a~.\n\n## Sample Input \n```text\n5 2\n1 4 2 7 8\n6 8\n```\n\n## Sample Output \n```text\n2\n3\n```\n\n## Subtask\n- ~30\\%~ số test có ~m = 1~; ~a_i \\le 10^5~;\n- ~30\\%~ số test có ~m = 1~; ~a_i \\le 10^9~;\n- ~40\\%~ số test còn lại không có ràng buộc gì thêm.\n\n## Note\n\nVới ~b_1 = 6~, các số nguyên dương nhỏ hơn ~6~ không xuất hiện trong dãy ~a~ là ~3~ và ~5~.\n\nVới ~b_2 = 8~, các số nguyên dương nhỏ hơn ~8~ không xuất hiện trong dãy ~a~ là ~3~, ~5~ và ~6~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_lamdong2026_bai4"
+}

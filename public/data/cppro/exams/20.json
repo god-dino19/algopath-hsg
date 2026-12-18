@@ -1,0 +1,34 @@
+[
+  {
+    "id": 160,
+    "problem_code": "ts10_dhsphn2026_bai1",
+    "title": "TS10 ĐHSP Hà Nội 2026 - Bài 1:  Phân số tối giản",
+    "points": 30.0,
+    "public_slug": "ts10_dhsphn2026_bai1",
+    "problem_url": "/problems/ts10_dhsphn2026_bai1"
+  },
+  {
+    "id": 161,
+    "problem_code": "ts10_dhsphn2026_bai2",
+    "title": "TS10 ĐHSP Hà Nội 2026 - Bài 2: Cuộc thi",
+    "points": 25.0,
+    "public_slug": "ts10_dhsphn2026_bai2",
+    "problem_url": "/problems/ts10_dhsphn2026_bai2"
+  },
+  {
+    "id": 162,
+    "problem_code": "ts10_dhsphn2026_bai3",
+    "title": "TS10 ĐHSP Hà Nội 2026 - Bài 3: Mua sách",
+    "points": 25.0,
+    "public_slug": "ts10_dhsphn2026_bai3",
+    "problem_url": "/problems/ts10_dhsphn2026_bai3"
+  },
+  {
+    "id": 163,
+    "problem_code": "ts10_dhsphn2026_bai4",
+    "title": "TS10 ĐHSP Hà Nội 2026 - Bài 4: Phòng thủ bầu trời",
+    "points": 20.0,
+    "public_slug": "ts10_dhsphn2026_bai4",
+    "problem_url": "/problems/ts10_dhsphn2026_bai4"
+  }
+]

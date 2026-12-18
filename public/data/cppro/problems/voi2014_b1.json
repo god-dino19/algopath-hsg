@@ -1,0 +1,13 @@
+{
+  "id": 2162,
+  "slug": "voi2014_b1",
+  "problem_code": "voi2014_b1",
+  "title": "VOI 14 Bài 1: Con đường Tùng-Trúc",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "## Bài toán\n\nĐịa điểm du lịch Dailai nổi tiếng với con đường Tùng-Trúc. Đó là một con đường dài và thẳng, dọc bên đường người ta trồng rất nhiều cây tùng và cây trúc. Với mục đích tạo điểm nhấn cho con đường, Ban quản lý khu du lịch muốn chọn một đoạn đường mà dọc theo nó có ít nhất $a$ cây tùng và có ít nhất $b$ cây trúc để trang trí. Sau khi khảo sát, Ban quản lý ghi nhận được vị trí của từng cây tùng và cây trúc. Trên con đường có tất cả $n$ cây, không có hai cây nào ở cùng một vị trí. Cây thứ $i$ ở vị trí có khoảng cách đến vị trí bắt đầu của con đường là $d_i$ ($i = 1, 2, \\ldots, n$). Với kinh phí có hạn, Ban quản lý muốn chọn một đoạn đường thỏa mãn điều kiện đã nêu với độ dài là ngắn nhất.\n\n**Yêu cầu:** Cho $a$, $b$ và vị trí của $n$ cây. Hãy tìm đoạn đường có độ dài ngắn nhất mà dọc theo đó có ít nhất $a$ cây tùng và có ít nhất $b$ cây trúc.\n\n## Input\n\nVào từ file văn bản `MINROAD.INP`:\n\n- Dòng đầu chứa 3 số nguyên dương $n$, $a$, $b$ ($a+b\\le n$).\n- Dòng thứ $i$ trong $n$ dòng tiếp theo chứa hai số nguyên dương $d_i$ ($d_i\\le 10^9$) và $k_i$, trong đó $d_i$ là khoảng cách của cây tính từ vị trí bắt đầu của con đường, $k_i=1$ nếu là cây tùng, $k_i=2$ nếu là cây trúc.\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `MINROAD.OUT` một số nguyên là độ dài đoạn đường ngắn nhất tìm được, quy ước ghi số $-1$ nếu không tồn tại đoạn đường nào thỏa mãn điều kiện đặt ra.\n\n## Sample Input\n\n```text\n7 2 2\n20 2\n30 1\n25 1\n35 1\n60 2\n65 2\n10 1\n```\n\n## Sample Output\n\n```text\n35\n```\n\n## Subtask\n\n- Có 30% số test ứng với 30% số điểm của bài có $n\\le300$.\n- Có 30% số test khác ứng với 30% số điểm của bài có $n\\le3000$.\n- Có 40% số test còn lại ứng với 40% số điểm của bài có $n\\le300000$.",
+  "statement_pdf_url": "/pdf/41f2d7b5-3d53-49e7-b102-1f9c0571796a.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2014_b1"
+}

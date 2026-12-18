@@ -1,0 +1,13 @@
+{
+  "id": 2103,
+  "slug": "dtqg_thainguyen2025_b3",
+  "problem_code": "dtqg_thainguyen2025_b3",
+  "title": "ĐTQG Thái Nguyên 2025 - Bài 3: Sắp xếp nhân sự",
+  "difficulty": "hard",
+  "full_score": "2750.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty của Alice có ~n~ nhân viên được tổ chức vào ~m~ phòng ban. Nhân viên ~i~ (~1 \\le  i \\le  n~) đang thuộc phòng ban ~d_i~, mỗi phòng ban có ít nhất ~2~ người.\n\nCó ~s~ sự phản đối, sự phản đối thứ ~k~ là ~i_k, j_k~ cho biết nhân viên ~i_k~ phản đổi nhân viên ~j_k~. Một lần sắp xếp lại nhân sự, lãnh đạo công ty sẽ chọn từ mỗi phòng ban một nhân viên và chuyển nhân viên đó sang phòng ban khác, mỗi phòng ban sau khi chuyển một nhân viên đi sẽ chỉ nhận lại một nhân viên. Nhân viên ~i~ có thể xếp vào phòng ban ~d~, nếu những người ở lại phòng ban ~d~ phản đối nhân viên ~i~ không quá bán (cụ thể, nếu còn lại ~x~ người thì số người phản đối nhỏ hơn hoặc bằng ~\\frac {x}{2}~).\n\n**Yêu cầu:** Đếm số lượng cách sắp xếp nhân sự.\n\n## Input\n\nDòng đầu chứa ba số nguyên không âm ~n~, ~m~, ~s~ (~1 \\le n \\le 200~, ~1 \\le m \\le 10~, ~s \\le \\frac {n \\times (n - 1)}{2}~).\n\nDòng thứ hai gồm ~n~ số nguyên ~d_1, d_2, ..., d_n~ (~1 \\le d_i \\le m~).\n\nDòng thứ ~k~ (~1 \\le  k \\le  s~) trong ~s~ dòng sau chứa hai số nguyên ~i_k, j_k~.\n\n## Output\n\nSố cách sắp xếp, chia dư cho ~10^9 + 7~.\n\n## Sample Input 1\n\n```text\n4 2 0\n1 1 2 2\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n4 2 1\n1 1 2 2\n3 1\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Subtasks\n\n| Subtask | Điểm | Ràng buộc |\n| --- | --- | --- |\n| 1 | ~20~ | ~n \\le 50~, ~m \\le 5~, ~s = 0~. |\n| 2 | ~30~ | ~n \\le 50~, ~m \\le 5~. |\n| 3 | ~30~ | ~n \\le 50~, ~m \\le 10~. |\n| 4 | ~20~ | Không có ràng buộc gì thêm. |",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thainguyen2025_b3"
+}

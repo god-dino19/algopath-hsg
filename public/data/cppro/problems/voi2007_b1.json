@@ -1,0 +1,13 @@
+{
+  "id": 2348,
+  "slug": "voi2007_b1",
+  "problem_code": "voi2007_b1",
+  "title": "VOI 07 Bài 1: Dãy con không giảm dài nhất",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên dương $a_1, a_2, \\ldots, a_n$.\n\nDãy số\n\n$$\na_i, a_{i+1}, \\ldots, a_j \\text{ thỏa mãn } a_i \\le a_{i+1} \\le \\ldots \\le a_j,\n$$\n\nvới $1 \\le i \\le j \\le n$ được gọi là *dãy con không giảm* của dãy số đã cho và khi đó số $j-i+1$ được gọi là *độ dài* của dãy con này.\n\n**Yêu cầu:** Trong số các dãy con không giảm của dãy số đã cho mà các phần tử của nó đều thuộc dãy số $\\{u_k\\}$ xác định bởi $u_1 = 1$, $u_k = u_{k-1} + k$ $(k \\ge 2)$, hãy tìm dãy con có độ dài lớn nhất.\n\n## Input\n\nVào từ file văn bản `MAXISEQ.INP`:\n\n- Dòng đầu tiên chứa một số nguyên dương $n$ $(n \\le 10^4)$;\n- Dòng thứ $i$ trong $n$ dòng tiếp theo chứa một số nguyên dương $a_i$ $(a_i \\le 10^8)$ là số hạng thứ $i$ của dãy số đã cho, $i = 1, 2, \\ldots, n$.\n\n## Output\n\nGhi ra file văn bản `MAXISEQ.OUT` số nguyên $d$ là độ dài của dãy con không giảm tìm được (quy ước rằng nếu không có dãy con nào thỏa mãn điều kiện đặt ra thì $d = 0$).\n\n## Sample Input\n```\n8\n2\n2007\n6\n6\n15\n16\n3\n21\n```\n\n## Sample Output\n```\n3\n```\n\n## Note\n\nCho dãy số có $8$ phần tử: $2, 2007, 6, 6, 15, 16, 3, 21$. Các dãy con không giảm của dãy số đã cho mà các phần tử của nó đều thuộc dãy $\\{u_k\\}$ là: $6, 6, 15$ và $3, 21$ (vì $u_2 = 3$, $u_3 = 6$, $u_5 = 15$, $u_6 = 21$). Dãy cần tìm là $6, 6, 15$ có độ dài là $3$.",
+  "statement_pdf_url": "/pdf/15850172-ad93-4d11-8804-df41e4b719bf.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2007_b1"
+}

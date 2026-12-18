@@ -1,0 +1,13 @@
+{
+  "id": 2084,
+  "slug": "dtqg_hanoi2025_bangb_b8",
+  "problem_code": "dtqg_hanoi2025_bangb_b8",
+  "title": "ĐTQG Hà Nội 2025 - Bài 8: Chia kẹo (Bảng B)",
+  "difficulty": "hard",
+  "full_score": "2350.00",
+  "statement_format": "markdown",
+  "statement_md": "An có ~N~ chiếc kẹo dự định chia cho ~M~ bạn được đánh số từ ~1~ đến ~M~. Bạn nào cũng sẽ nhận được tối thiểu ~1~ chiếc kẹo. An biết rằng, bạn thứ ~i~ ~(1 \\le i \\le M)~ có mức độ thích đồ ngọt là ~D_i~.\n\nGọi ~S_i~ là số lượng bạn nhận được nhiều kẹo hơn bạn thứ ~i~. Khi đó, độ vui vẻ của bạn thứ ~i~ sẽ bị giảm đi ~D_i \\times S_i~.\n\n**Yêu cầu:** Cho ~T~ truy vấn ~N_1, N_2, \\ldots, N_T~ tương ứng với số kẹo mà An có. Với mỗi truy vấn, hãy giúp An tìm cách chia kẹo để tổng độ vui vẻ bị giảm đi của ~M~ bạn là nhỏ nhất.\n\n## Input\n\n**Dữ liệu vào từ tệp văn bản CK.INP:**\n\n- Dòng đầu tiên gồm hai số nguyên ~M,T~ ~(1 \\le M \\le 100; 1 \\le T \\le 10^5)~ là số lượng bạn của An và số truy vấn;\n- Dòng thứ hai gồm ~M~ số nguyên ~D_1,D_2,\\ldots,D_M~ ~(0 \\le D_i \\le 10^5; 1 \\le i \\le M)~ là mức độ thích đồ ngọt của ~M~ bạn;\n- Dòng thứ ba gồm ~T~ số nguyên mô tả các truy vấn tương ứng là số kẹo mà An có: ~N_1,N_2,\\ldots,N_T~ ~(1 \\le i \\le T; M \\le N_i \\le 10^9)~.\n\n## Output\n\n**Kết quả ghi ra tệp văn bản CK.OUT:**\n\n- Gồm một dòng chứa ~T~ số, số thứ ~i~ ~(1 \\le i \\le T)~ là tổng độ vui vẻ bị giảm đi nhỏ nhất trong trường hợp An có ~N_i~ chiếc kẹo.\n\n## Sample Input\n\n```text\n3 2\n100 200 300\n5 6\n```\n\n## Sample Output\n\n```text\n200 0\n```\n\n## Note\n\n- Truy vấn 1: có thể chia số kẹo như sau: ~1,2,2~.\n- Truy vấn 2: có thể chia đều số kẹo cho mỗi bạn là ~2,2,2~.\n\n## Ràng buộc\n\n- Có ~30\\%~ số test ứng với ~30\\%~ số điểm có ~M \\le 3; N_i \\le 100; T \\le 3~;\n- ~20\\%~ số test khác ứng với ~20\\%~ số điểm có ~M \\le 5; N_i \\le 100; T \\le 3~;\n- ~20\\%~ số test khác ứng với ~20\\%~ số điểm có ~M \\le 10; N_i \\le 100~;\n- ~20\\%~ số test khác ứng với ~20\\%~ số điểm có ~N_i \\le 5000~;\n- ~10\\%~ số test còn lại ứng với ~10\\%~ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2025_bangb_b8"
+}

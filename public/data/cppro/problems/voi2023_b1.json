@@ -1,0 +1,13 @@
+{
+  "id": 1516,
+  "slug": "voi2023_b1",
+  "problem_code": "voi2023_b1",
+  "title": "VOI 23 Bài 1: Chuỗi ADN",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Tiến sĩ Tuấn là một nhà sinh học phân tử có rất nhiều công trình nghiên cứu về sự đa dạng của các chuỗi ADN. Chuỗi ADN là một dãy các nuclêôtít được biểu diễn bằng một xâu kí tự chỉ chứa bốn loại kí tự `A`, `T`, `G`, `X` tương ứng với bốn loại nuclêôtít khác nhau. Ông đang nghiên cứu một chuỗi ADN được biểu diễn bởi một xâu $N$ phần tử $S_1S_2\\dots S_N$.\n\nMột đoạn con $[i,j]$ được xác định bởi vị trí phần tử bắt đầu $i$ và vị trí phần tử kết thúc $j$ ($1\\le i\\le j\\le N$) trong xâu là một dãy gồm các phần tử liên tiếp nhau $S_iS_{i+1}\\dots S_j$.\n\nTiến sĩ Tuấn định nghĩa một đoạn con là **phức tạp** nếu như đoạn đó chứa ít nhất hai kí tự khác nhau. Ví dụ, $[1,3]$ là một đoạn con phức tạp trong xâu `ATTTG`. Tiếp theo, ông định nghĩa **độ đa dạng** của một chuỗi ADN là số lượng đoạn con phức tạp trong xâu tương ứng. Hai đoạn con gọi là khác nhau nếu có ít nhất một trong hai vị trí bắt đầu và kết thúc của chúng là khác nhau.\n\nDo sơ suất, tiến sĩ Tuấn làm mất thông tin một số phần tử trong chuỗi ADN đang nghiên cứu. Vì vậy, ông biểu diễn một kí tự chấm hỏi (`?`) cho mỗi phần tử bị mất thông tin.\n\n**Yêu cầu:** Hãy giúp tiến sĩ Tuấn tính độ đa dạng nhỏ nhất của chuỗi ADN nêu trên khi thay mỗi kí tự chấm hỏi (`?`) bởi một trong bốn kí tự `A`, `T`, `G`, `X`.\n\n## Input\n\nVào từ file văn bản `ADN.INP` gồm một dòng duy nhất chỉ chứa $N$ kí tự thuộc tập $\\{A,T,G,X,?\\}$ viết liên tiếp nhau không có dấu cách ($1\\le N\\le 10^6$).\n\n## Output\n\nGhi ra file văn bản `ADN.OUT` một số nguyên là độ đa dạng nhỏ nhất tìm được.\n\n## Sample Input\n\n```\nA?T?G\n```\n\n## Sample Output\n\n```\n7\n```\n\n## Note\n\n`ATTTG` là một chuỗi ADN có độ đa dạng ít nhất sau khi đã thay thế mỗi kí tự `?` bởi một trong bốn kí tự `A`, `T`, `G`, `X`. Các đoạn con phức tạp bao gồm: $[1,2]$, $[1,3]$, $[1,4]$, $[1,5]$, $[2,5]$, $[3,5]$, $[4,5]$.\n\n## Subtask\n\n- **20%** số điểm: $N\\le 10$.\n- **20%** số điểm: $N\\le 20$.\n- **24%** số điểm: $N\\le 5000$.\n- **16%** số điểm: $N\\le 10^5$.\n- **20%** số điểm: $N\\le 10^6$.",
+  "statement_pdf_url": "/pdf/20c481ff-6050-4352-abdd-7aeb89bb379d.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2023_b1"
+}

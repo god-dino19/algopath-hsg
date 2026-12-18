@@ -1,0 +1,13 @@
+{
+  "id": 1755,
+  "slug": "voi2005_b7",
+  "problem_code": "voi2005_b7",
+  "title": "VOI 05 Bảng B Bài 3: Đổi đất",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Hai bộ lạc Anpha và Bêta sống rất hoà thuận với nhau. Một phần ranh giới của hai bộ lạc là một đường gấp khúc không tự cắt. Đường gấp khúc nhận được bằng cách lần lượt nối $$N$$ điểm đôi một khác nhau $$A_1, A_2, \\ldots, A_N$$. Điểm $$A_i$$ được xác định bởi hoành độ $$x_i$$ và tung độ $$y_i$$ ($$x_i$$ là các số nguyên thoả mãn điều kiện: $$x_i \\le x_{i+1}$$). Phần đất của bộ lạc Anpha nằm ở phía trên đường gấp khúc.\n\nNhân dịp năm mới, tù trưởng hai bộ lạc quyết định thay đổi đường ranh giới cũ bằng cách xây dựng một đường cao tốc là đường nối thẳng từ $$A_1$$ tới $$A_N$$ và lấy đường cao tốc này làm ranh giới mới. Dĩ nhiên, sự thay đổi này sẽ chuyển một số phần đất của bộ lạc Anpha cho bộ lạc Bêta và ngược lại. Hai tù trưởng thoả thuận phần diện tích chênh lệch do việc thay đổi đường ranh giới sẽ được điều chỉnh trong tương lai bằng một cách khác.\n\n![land_hinh.png](/martor/f6f5bc30-4546-49d2-b35d-f3d5b0b7342d.png)\n\n**Yêu cầu:** Hãy tính diện tích phần đất $$S_A$$ của bộ lạc Anpha trở thành đất của bộ lạc Bêta và diện tích phần đất $$S_B$$ của bộ lạc Bêta trở thành đất của bộ lạc Anpha sau khi thay đổi đường ranh giới giữa hai bộ lạc.\n\n## Input\n\nVào từ file văn bản `LAND.INP` trong đó:\n\n- Dòng đầu chứa số $$N$$ ($$N \\le 10000$$);\n- Dòng thứ $$i$$ trong $$N$$ dòng tiếp theo chứa hai số nguyên $$x_i$$ và $$y_i$$ đặt cách nhau ít nhất 1 dấu cách ($$-32000 \\le x_i, y_i \\le 32000$$).\n\n## Output\n\nĐưa ra file văn bản `LAND.OUT` trong đó dòng thứ nhất chứa $$S_A$$, dòng thứ hai chứa $$S_B$$. Kết quả được lấy chính xác với 4 chữ số sau dấu chấm thập phân.\n\n## Sample Input\n```\n6\n0 0\n2 4\n5 1\n7 11\n10 8\n11 11\n```\n\n## Sample Output\n```\n8.0000\n9.0000\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2005_b7"
+}

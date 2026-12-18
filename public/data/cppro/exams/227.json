@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5654,
+    "problem_code": "ts10_dhsp2025_bai1",
+    "title": "TS10 Chuyên ĐHSP Hà Nội 2025 - Bài 1: UOCNT - Ước nguyên tố",
+    "points": 30.0,
+    "public_slug": "ts10_dhsp2025_bai1",
+    "problem_url": "/problems/ts10_dhsp2025_bai1"
+  },
+  {
+    "id": 5655,
+    "problem_code": "ts10_dhsp2025_bai2",
+    "title": "TS10 Chuyên ĐHSP Hà Nội 2025 - Bài 2: TIEPSUC - Chạy tiếp sức",
+    "points": 25.0,
+    "public_slug": "ts10_dhsp2025_bai2",
+    "problem_url": "/problems/ts10_dhsp2025_bai2"
+  },
+  {
+    "id": 5656,
+    "problem_code": "ts10_dhsp2025_bai3",
+    "title": "TS10 Chuyên ĐHSP Hà Nội 2025 - Bài 3: GOIKEO - Những gói kẹo",
+    "points": 25.0,
+    "public_slug": "ts10_dhsp2025_bai3",
+    "problem_url": "/problems/ts10_dhsp2025_bai3"
+  },
+  {
+    "id": 5657,
+    "problem_code": "ts10_dhsp2025_bai4",
+    "title": "TS10 Chuyên ĐHSP Hà Nội 2025 - Bài 4: LOICHAO - Lời chào",
+    "points": 20.0,
+    "public_slug": "ts10_dhsp2025_bai4",
+    "problem_url": "/problems/ts10_dhsp2025_bai4"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 1890,
+  "slug": "hsg12_dienbien2026_b4",
+  "problem_code": "hsg12_dienbien2026_b4",
+  "title": "HSG12 Điện Biên 2026 - Bài 4: Số mũ",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "**Yêu cầu:** Cho hai số nguyên ~a,n~. Tính ~a^n\\mathbin{\\%}(10^9+7)~.\n\n## Input\n\nMột dòng duy nhất là số nguyên dương ~a,n~.\n\n## Output\n\nIn ra kết quả là ~a^n\\mathbin{\\%}(10^9+7)~.\n\n## Sample Input 1\n\n```text\n2 3\n```\n\n## Sample Output 1\n\n```text\n8\n```\n\n## Sample Input 2\n\n```text\n71 59\n```\n\n## Sample Output 2\n\n```text\n955408714\n```\n\n## Subtask\n\n- Có ~50\\%~ số test tương ứng với ~1\\le a,n\\le 10^2~.\n- Có ~50\\%~ số test tương ứng với ~10^2<a,n\\le 10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dienbien2026_b4"
+}

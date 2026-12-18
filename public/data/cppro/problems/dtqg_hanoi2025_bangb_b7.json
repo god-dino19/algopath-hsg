@@ -1,0 +1,13 @@
+{
+  "id": 2083,
+  "slug": "dtqg_hanoi2025_bangb_b7",
+  "problem_code": "dtqg_hanoi2025_bangb_b7",
+  "title": "ĐTQG Hà Nội 2025 - Bài 7: Búp bê (Bảng B)",
+  "difficulty": "hard",
+  "full_score": "1950.00",
+  "statement_format": "markdown",
+  "statement_md": "Có ~N~ búp bê Matryoshka rỗng ruột được đánh số từ ~1~ đến ~N~. Búp bê thứ ~i~ ~(1 \\le i \\le N)~ có đường kính ~D_i~, chiều cao ~H_i~ và nó có thể đặt vào bên trong búp bê khác nếu cả đường kính và chiều cao đều nhỏ hơn. Các búp bê đặt được vào bên trong nhau được gọi là một nhóm.\n\nCó ~Q~ truy vấn, mỗi truy vấn cho hai số nguyên dương ~A, B~ với ý nghĩa như sau:\n\n- Chỉ xét những búp bê có kích thước đường kính ~D~ và chiều cao ~H~ thỏa mãn: ~D \\ge A~ và ~H \\le B~;\n- Tìm cách đặt các búp bê vào bên trong nhau sao cho số nhóm búp bê tạo thành nhỏ nhất.\n\n**Yêu cầu:** Với mỗi truy vấn, hãy tính số nhóm búp bê nhỏ nhất có thể.\n\n## Input\n\n**Dữ liệu vào từ tệp văn bản BB.INP:**\n\n- Dòng đầu tiên gồm số nguyên ~N~ ~(1 \\le N \\le 2 \\times 10^5)~ là số lượng búp bê;\n- ~N~ dòng tiếp theo, dòng thứ ~i~ gồm hai số nguyên ~D_i~ và ~H_i~ mô tả đường kính và chiều cao của búp bê thứ ~i~ ~(1 \\le i \\le N; 1 \\le D_i, H_i \\le 10^9)~;\n- Dòng tiếp theo gồm số nguyên ~Q~ ~(1 \\le Q \\le 2 \\times 10^5)~ là số lượng truy vấn;\n- ~Q~ dòng tiếp theo, mỗi dòng gồm hai số nguyên ~A, B~ ~(1 \\le A,B \\le 10^9)~ mô tả truy vấn.\n\n## Output\n\n**Kết quả ghi ra tệp văn bản BB.OUT:**\n\n- Gồm ~Q~ dòng, mỗi dòng là kết quả của truy vấn tương ứng.\n\n## Sample Input\n\n```text\n6\n4 1\n2 2\n6 4\n6 1\n1 3\n5 2\n1\n3 5\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n- Xét các búp bê có ~D \\ge 3~ và ~H \\le 5~, đó là búp bê có thứ tự ~1,3,4,6~ có kích thước tương ứng: ~(4,1),(6,4),(6,1),(5,2)~.\n- Một cách đặt các búp bê vào bên trong nhau sao cho số nhóm tạo thành nhỏ nhất là:\n  - Nhóm 1: Gồm ba búp bê đặt bên trong nhau theo thứ tự là ~(6,4),(5,2),(4,1)~;\n  - Nhóm 2: Gồm duy nhất một búp bê ~(6,1)~;\n\nVậy kết quả là ~2~.\n\n## Ràng buộc\n\n- Có ~40\\%~ số test ứng với ~40\\%~ số điểm có ~N \\le 10; Q = 1~;\n- ~30\\%~ số test khác ứng với ~30\\%~ số điểm có ~N \\le 2000; Q \\le 2000~;\n- ~30\\%~ số test còn lại ứng với ~30\\%~ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2025_bangb_b7"
+}

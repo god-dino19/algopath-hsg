@@ -1,0 +1,13 @@
+{
+  "id": 1099,
+  "slug": "dtqg_bacninh2026_bai3",
+  "problem_code": "dtqg_bacninh2026_bai3",
+  "title": "ĐTQG Bắc Ninh 2026 - Bài 3: Sửa chữa mạng",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Thời gian vừa qua, mưa bão lũ quét và sạt lở đã làm hư hỏng, đứt rất nhiều tuyến cáp quang nối giữa các trạm thu phát sóng trong thành phố.\n\nTheo khảo sát, có $n$ trạm (được đánh số từ 1 đến $n$) và $m$ tuyến cáp (được đánh số thứ tự từ 1 đến $m$) hư hỏng nặng cần phải sửa chữa gấp. Chi phí để sửa chữa tuyến cáp thứ $i$ nối giữa trạm $u_i$ và trạm $v_i$ là $w_i$.\n\nChính quyền thành phố hiện có hai phương án ưu tiên sửa chữa độc lập, cả hai đều nhằm đến mục tiêu tối ưu hóa tổng chi phí:\n\n- Dự án loại 1: Sửa chữa một số tuyến cáp sao cho $k$ trạm trọng điểm $i_1,i_2,\\ldots,i_k$ liên lạc được với nhau (tức là có liên lạc giữa bất kỳ trạm $i_u$ và $i_v$ nào thuộc nhóm này).\n- Dự án loại 2: Sửa chữa một số tuyến cáp sao cho $n-k$ trạm dân sự còn lại (các trạm không nằm trong danh sách ở trạm trọng điểm ở trên) có thể liên lạc được với nhau.\n\n**Yêu cầu:** Viết chương trình tính toán tổng chi phí tối thiểu để hoàn thành một trong hai loại dự án trên.\n\n## Input\n\nĐọc vào từ tệp văn bản `NETWORK.INP` gồm:\n\n- Dòng đầu ghi 4 số $n,k,m,t$ trong đó $n$ ($n \\le 100$) là tổng số trạm thu phát sóng, $k$ là số lượng trạm trọng điểm, $m$ ($m \\le 1000$) là số tuyến cáp quang, $t=1$ là dự án loại 1 hoặc $t=2$ là dự án loại 2;\n- Dòng tiếp theo ghi $k$ số nguyên dương $i_1,i_2,\\ldots,i_k$ (các số đôi một khác nhau);\n- $m$ dòng tiếp theo, dòng thứ $i$ chứa ba số nguyên $u_i,v_i,w_i$ thể hiện có tuyến cáp nối giữa trạm $u_i$ và trạm $v_i$ với chi phí sửa chữa là $w_i$ ($w_i \\le 10^9$).\n\n## Output\n\nGhi ra tệp văn bản `NETWORK.OUT` một số nguyên duy nhất là tổng chi phí tối thiểu để thực hiện dự án được yêu cầu.\n\n**Lưu ý:** Dữ liệu đảm bảo luôn có đáp án.\n\n## Sample Input 1\n\n```text\n5 3 5 1\n1 2 3\n1 2 1\n1 3 1\n1 5 1\n2 4 2\n4 1 5\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n5 3 5 2\n1 2 3\n1 2 1\n1 3 1\n1 5 1\n2 4 2\n4 1 5\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n## Subtask\n\n- Subtask 1: 30% số test có $t=1; k=n$;\n- Subtask 2: 30% số test có $t=1; k=2$;\n- Subtask 3: 20% số test có $t=1; 2<k\\le10$;\n- Subtask 4: 20% số test có $t=2; 2<k\\le10$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_bacninh2026_bai3"
+}

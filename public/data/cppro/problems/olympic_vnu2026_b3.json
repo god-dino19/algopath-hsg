@@ -1,0 +1,13 @@
+{
+  "id": 1396,
+  "slug": "olympic_vnu2026_b3",
+  "problem_code": "olympic_vnu2026_b3",
+  "title": "Olympic ĐHQGHN 2026 - Bài 3: Chia nhóm ôn tập",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\n\nLớp của Minh có ~n~ học sinh đứng thành một hàng, đánh số từ ~1~ đến ~n~ theo thứ tự từ đầu hàng. Học sinh thứ ~i~ có mức học lực là số nguyên dương ~a_i~. Một số học sinh trong lớp là cán sự lớp.\n\nCô giáo chủ nhiệm chia cả hàng thành các nhóm ôn tập. Mỗi nhóm gồm những học sinh đứng liên tiếp nhau trong hàng, và mỗi học sinh thuộc đúng một nhóm. Một nhóm được gọi là hợp lệ nếu thỏa mãn đồng thời hai điều kiện:\n\n- Trong nhóm có không quá ~K~ mức học lực khác nhau, để các bạn trong nhóm còn kèm cặp được nhau.\n- Trong nhóm có ít nhất một cán sự lớp, để nhóm có người điều hành.\n\nMột cách chia được gọi là hợp lệ nếu mọi nhóm trong cách chia đó đều hợp lệ. Hai cách chia được coi là khác nhau nếu tồn tại hai học sinh thuộc cùng một nhóm ở cách chia này nhưng thuộc hai nhóm khác nhau ở cách chia kia.\n\nHãy đếm số cách chia hợp lệ. Do kết quả có thể rất lớn, hãy in ra số dư khi lấy kết quả chia cho ~10^9+7~.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên ~n,K~ (~1 \\le n \\le 2\\times 10^5; 1 \\le K \\le 10^9~).\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ (~1 \\le a_i \\le 10^9~) là mức học lực của từng học sinh.\n- Dòng thứ ba chứa một xâu gồm ~n~ ký tự `0` hoặc `1`; ký tự thứ ~i~ bằng `1` nếu học sinh thứ ~i~ là cán sự lớp, bằng `0` nếu ngược lại.\n\n## Output\n\nIn ra một số nguyên là số cách chia hợp lệ, modulo ~10^9+7~. Nếu không có cách chia hợp lệ nào thì in ra ~0~.\n\n## Ví dụ\n\n### Input\n```text\n5 2\n1 2 1 3 3\n10101\n```\n\n### Output\n```text\n5\n```\n\n### Giải thích\n\nCác cán sự lớp là học sinh 1, 3 và 5. Dưới đây là 5 cách chia hợp lệ (dấu `|` ngăn cách hai nhóm liền nhau):\n\n- `1 2 | 3 4 5`\n- `1 2 3 | 4 5`\n- `1 | 2 3 | 4 5`\n- `1 2 | 3 | 4 5`\n- `1 2 | 3 4 | 5`\n\nCách chia `1 | 2 3 4 5` không hợp lệ vì nhóm `2 3 4 5` có ba mức học lực khác nhau là ~2,1,3~, nhiều hơn ~K=2~.\n\n## Giới hạn\n\n- Giới hạn thời gian: 2 giây.\n- Giới hạn bộ nhớ: 256 MB.\n- 20% số điểm: ~n \\le 20~.\n- 20% số điểm: ~n \\le 2000~.\n- 20% số điểm: ~K \\ge n~.\n- 20% số điểm: mọi học sinh đều là cán sự lớp.\n- 20% số điểm còn lại không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/olympic_vnu2026_b3"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4796,
+    "problem_code": "dtqg_tuyenquang2026_bai1",
+    "title": "ĐTQG Tuyên Quang 2026 - Bài 1: Chẵn - lẻ",
+    "points": 70.0,
+    "public_slug": "dtqg_tuyenquang2026_bai1",
+    "problem_url": "/problems/dtqg_tuyenquang2026_bai1"
+  },
+  {
+    "id": 4797,
+    "problem_code": "dtqg_tuyenquang2026_bai2",
+    "title": "ĐTQG Tuyên Quang 2026 - Bài 2: Dãy con",
+    "points": 70.0,
+    "public_slug": "dtqg_tuyenquang2026_bai2",
+    "problem_url": "/problems/dtqg_tuyenquang2026_bai2"
+  },
+  {
+    "id": 4798,
+    "problem_code": "dtqg_tuyenquang2026_bai3",
+    "title": "ĐTQG Tuyên Quang 2026 - Bài 3: Độ dài",
+    "points": 60.0,
+    "public_slug": "dtqg_tuyenquang2026_bai3",
+    "problem_url": "/problems/dtqg_tuyenquang2026_bai3"
+  },
+  {
+    "id": 4799,
+    "problem_code": "dtqg_tuyenquang2026_bai4",
+    "title": "ĐTQG Tuyên Quang 2026 - Bài 4: Rô bốt",
+    "points": 70.0,
+    "public_slug": "dtqg_tuyenquang2026_bai4",
+    "problem_url": "/problems/dtqg_tuyenquang2026_bai4"
+  },
+  {
+    "id": 4800,
+    "problem_code": "dtqg_tuyenquang2026_bai5",
+    "title": "ĐTQG Tuyên Quang 2026 - Bài 5: Xếp thẻ",
+    "points": 70.0,
+    "public_slug": "dtqg_tuyenquang2026_bai5",
+    "problem_url": "/problems/dtqg_tuyenquang2026_bai5"
+  },
+  {
+    "id": 4801,
+    "problem_code": "dtqg_tuyenquang2026_bai6",
+    "title": "ĐTQG Tuyên Quang 2026 - Bài 6: Nguy hiểm",
+    "points": 60.0,
+    "public_slug": "dtqg_tuyenquang2026_bai6",
+    "problem_url": "/problems/dtqg_tuyenquang2026_bai6"
+  }
+]

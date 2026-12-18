@@ -1,0 +1,13 @@
+{
+  "id": 197,
+  "slug": "ts10_dhkhhue2026_bai1",
+  "problem_code": "ts10_dhkhhue2026_bai1",
+  "title": "TS10 ĐHKH Huế 2026 - Bài 1: Tiền tiết kiệm",
+  "difficulty": "easy",
+  "full_score": "213.00",
+  "statement_format": "markdown",
+  "statement_md": "Tiết kiệm là một trong những thói quen quan trọng giúp chúng ta bảo vệ tài chính cá nhân và đạt được mục tiêu lâu dài. Việc tiết kiệm bằng heo đất là cách đơn giản để hình thành thói quen tiết kiệm ngay từ khi còn nhỏ. Hiểu được ý nghĩa đó, Ngân quyết định dành tiền ăn quà vặt bỏ vào heo đất để tiết kiệm. Ngày đầu Ngân bỏ vào heo đất 2.000 đồng, cứ ngày sau bỏ hơn ngày trước 1.000 đồng. Hỏi sau N ngày, heo đất tiết kiệm của Ngân có bao nhiêu tiền?\n\n## Yêu cầu\n\nHãy tính số tiền tiết kiệm mà Ngân có được sau N ngày.\n\n## Dữ liệu vào\n\nNhập từ bàn phím số nguyên dương N (N < 361).\n\n## Dữ liệu ra\n\nThông báo ra màn hình một số nguyên là số tiền tiết kiệm mà Ngân có được sau N ngày.\n\n## Ví dụ\n\n### Input\n```\n4\n```\n\n### Output\n```\n14000\n```\n\n### Giải thích\n\nNgày 1: 2000\n\nNgày 2: 2000 + 1000 = 3000\n\nNgày 3: 3000 + 1000 = 4000\n\nNgày 4: 4000 + 1000 = 5000\n\nTổng: 2000 + 3000 + 4000 + 5000 = 14000",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhkhhue2026_bai1"
+}

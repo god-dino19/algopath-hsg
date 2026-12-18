@@ -1,0 +1,13 @@
+{
+  "id": 1100,
+  "slug": "dtqg_bacninh2026_bai4",
+  "problem_code": "dtqg_bacninh2026_bai4",
+  "title": "ĐTQG Bắc Ninh 2026 - Bài 4: Dãy đặc biệt",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên $A$ gồm $n$ số nguyên: $a_1, a_2, \\ldots, a_n$.\n\nMột đoạn con gồm các phần tử liên tiếp của $A$ từ vị trí $s$ đến vị trí $t$ $(s \\le t)$ được gọi là đoạn con đặc biệt nếu thỏa mãn điều kiện:\n\n$$\na_s \\times a_{s+1} \\times \\ldots \\times a_t\n=\n\\operatorname{lcm}(a_s,a_{s+1},\\ldots,a_t)\n$$\n\nvới $\\operatorname{lcm}(a_s,a_{s+1},\\ldots,a_t)$ là bội chung nhỏ nhất của $a_s,a_{s+1},\\ldots,a_t$.\n\nCó $q$ truy vấn, truy vấn thứ $i$ là: cho hai số nguyên $l_i$ và $r_i$, hãy chia đoạn $a_{l_i},a_{l_i+1},\\ldots,a_{r_i}$ thành ít nhất các đoạn con đặc biệt.\n\n**Yêu cầu:** Với mỗi truy vấn, hãy tìm số đoạn con đặc biệt ít nhất.\n\n## Input\n\nĐọc vào từ tệp văn bản `SEQ.INP` gồm:\n\n- Dòng thứ nhất chứa hai số nguyên dương $n$ và $q$ $(1 \\le n,q \\le 10^5)$;\n- Dòng thứ hai chứa $n$ số nguyên dương $a_1,a_2,\\ldots,a_n$ $(1 \\le a_i \\le 10^5)$;\n- $q$ dòng tiếp theo, dòng thứ $i$ chứa hai số nguyên $l_i$ và $r_i$ $(1 \\le l_i \\le r_i \\le n)$.\n\n## Output\n\nGhi ra tệp văn bản `SEQ.OUT` gồm $q$ dòng, dòng thứ $i$ ghi kết quả của truy vấn thứ $i$.\n\n## Sample Input\n\n```text\n5 2\n2 3 10 7 5\n2 4\n3 5\n```\n\n## Sample Output\n\n```text\n1\n2\n```\n\n## Note\n\nTruy vấn 1: các phần tử $3,10,7$ có tích và bội chung nhỏ nhất cùng bằng $210$, nên chia thành số đoạn con đặc biệt ít nhất là $1$.\n\nTruy vấn 2: các phần tử $10,7,5$ có thể chia thành ít nhất $2$ đoạn con đặc biệt thỏa mãn.\n\n## Subtask\n\n- Subtask 1: 50% số test có $1 \\le n,q \\le 1000$;\n- Subtask 2: 25% số test có tất cả $a_i$ đều là số nguyên tố;\n- Subtask 3: 25% số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/3af256a0-3e41-45e1-9538-b30285c4a5f2.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_bacninh2026_bai4"
+}

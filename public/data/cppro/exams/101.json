@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4631,
+    "problem_code": "dtqg_daklak2026_bai1",
+    "title": "ĐTQG Đăk Lăk 2026 - Bài 1: Bảo mật",
+    "points": 60.0,
+    "public_slug": "dtqg_daklak2026_bai1",
+    "problem_url": "/problems/dtqg_daklak2026_bai1"
+  },
+  {
+    "id": 4632,
+    "problem_code": "dtqg_daklak2026_bai2",
+    "title": "ĐTQG Đăk Lăk 2026 - Bài 2: Lợi nhuận",
+    "points": 70.0,
+    "public_slug": "dtqg_daklak2026_bai2",
+    "problem_url": "/problems/dtqg_daklak2026_bai2"
+  },
+  {
+    "id": 4633,
+    "problem_code": "dtqg_daklak2026_bai3",
+    "title": "ĐTQG Đăk Lăk 2026 - Bài 3: Tuyến xe bus",
+    "points": 70.0,
+    "public_slug": "dtqg_daklak2026_bai3",
+    "problem_url": "/problems/dtqg_daklak2026_bai3"
+  },
+  {
+    "id": 4634,
+    "problem_code": "dtqg_daklak2026_bai4",
+    "title": "ĐTQG Đăk Lăk 2026 - Bài 4: TẬP THUẦN KHIẾT",
+    "points": 60.0,
+    "public_slug": "dtqg_daklak2026_bai4",
+    "problem_url": "/problems/dtqg_daklak2026_bai4"
+  },
+  {
+    "id": 4635,
+    "problem_code": "dtqg_daklak2026_bai5",
+    "title": "ĐTQG Đăk Lăk 2026 - Bài 5: HỆ THỐNG MẠNG",
+    "points": 70.0,
+    "public_slug": "dtqg_daklak2026_bai5",
+    "problem_url": "/problems/dtqg_daklak2026_bai5"
+  },
+  {
+    "id": 4636,
+    "problem_code": "dtqg_daklak2026_bai6",
+    "title": "ĐTQG Đăk Lăk 2026 - Bài 6: MÊ CUNG",
+    "points": 70.0,
+    "public_slug": "dtqg_daklak2026_bai6",
+    "problem_url": "/problems/dtqg_daklak2026_bai6"
+  }
+]

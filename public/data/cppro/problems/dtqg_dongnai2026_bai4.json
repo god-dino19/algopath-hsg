@@ -1,0 +1,13 @@
+{
+  "id": 918,
+  "slug": "dtqg_dongnai2026_bai4",
+  "problem_code": "dtqg_dongnai2026_bai4",
+  "title": "ĐTQG Đồng Nai 2026 - Bài 4: Xếp hàng",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhân dịp lễ khai giảng năm học 2026–2027, trường THPT XYZ lên kế hoạch tổ chức cho học sinh đón chào đại biểu tham dự lễ.\n\nHiện tại thầy phụ trách đang sắp xếp $n$ học sinh đứng thành một hàng ngang từ trái sang phải, học sinh thứ $i$ mặc áo màu $a_i$. Để hàng học sinh được đẹp mắt, thầy phụ trách cần điều chỉnh sao cho dãy màu áo của các học sinh tạo thành một dãy đối xứng. Một dãy được gọi là đối xứng nếu giống nhau khi đọc từ trái sang phải và từ phải sang trái. Ví dụ: dãy $1\\ 2\\ 2\\ 1$ là một dãy đối xứng trong khi dãy $1\\ 2\\ 3\\ 1$ thì không.\n\nĐể điều chỉnh, thầy phụ trách có thể thực hiện một số thao tác, mỗi thao tác sẽ thực hiện một trong hai công việc:\n\n- Loại một học sinh bất kỳ ra khỏi hàng.\n- Đổi màu áo của một học sinh bất kỳ trong hàng sang một màu khác.\n\n**Yêu cầu:** Hãy giúp thầy phụ trách thực hiện ít thao tác nhất để dãy màu áo của các học sinh trong hàng trở thành dãy đối xứng, trong các phương án cùng thực hiện ít thao tác nhất, hãy đưa ra phương án sao cho độ dài dãy đối xứng là dài nhất.\n\n## Input\n\n- Dòng đầu chứa số nguyên dương $n$ $(1\\le n\\le3000)$.\n- Dòng tiếp theo chứa $n$ số nguyên dương $a_1,a_2,\\ldots,a_n$ $(1\\le a_i\\le3000)$ là số biểu thị màu áo của học sinh.\n\n## Output\n\n- Dòng đầu ghi số nguyên $x$ là số thao tác ít nhất cần thực hiện.\n- Dòng thứ hai ghi số nguyên $y$ là độ dài lớn nhất của dãy đối xứng tìm được khi thực hiện $x$ thao tác.\n\n## Sample Input\n\n```\n7\n5 4 3 3 1 5 2\n```\n\n## Sample Output\n\n```\n2\n6\n```\n\n## Subtask\n\n- 30% số điểm có $n\\le10$.\n- 30% số điểm có $n\\le300$.\n- 40% số điểm không có ràng buộc gì thêm.\n\n## Note\n\nMột phương án tối ưu là đổi màu áo của học sinh thứ $2$ thành màu $1$, sau đó loại học sinh thứ $7$ ra khỏi hàng. Lúc này màu áo của các học sinh trong hàng lần lượt là $5\\ 1\\ 3\\ 3\\ 1\\ 5$, đây là dãy đối xứng cần tìm.",
+  "statement_pdf_url": "/pdf/683b1f83-161c-4bff-8f4c-07bcee1d9781.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2026_bai4"
+}

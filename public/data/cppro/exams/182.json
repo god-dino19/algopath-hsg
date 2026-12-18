@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5270,
+    "problem_code": "hsg12_haiphong2026_b1",
+    "title": "HSG12 Hải Phòng 2026 - Bài 1: Xâu đảo ngược",
+    "points": 50.0,
+    "public_slug": "hsg12_haiphong2026_b1",
+    "problem_url": "/problems/hsg12_haiphong2026_b1"
+  },
+  {
+    "id": 5271,
+    "problem_code": "hsg12_haiphong2026_b2",
+    "title": "HSG12 Hải Phòng 2026 - Bài 2: Số nguyên tố đặc biệt",
+    "points": 50.0,
+    "public_slug": "hsg12_haiphong2026_b2",
+    "problem_url": "/problems/hsg12_haiphong2026_b2"
+  },
+  {
+    "id": 5272,
+    "problem_code": "hsg12_haiphong2026_b3",
+    "title": "HSG12 Hải Phòng 2026 - Bài 3: Tìm cặp số",
+    "points": 60.0,
+    "public_slug": "hsg12_haiphong2026_b3",
+    "problem_url": "/problems/hsg12_haiphong2026_b3"
+  },
+  {
+    "id": 5273,
+    "problem_code": "hsg12_haiphong2026_b4",
+    "title": "HSG12 Hải Phòng 2026 - Bài 4: Xóa xâu",
+    "points": 60.0,
+    "public_slug": "hsg12_haiphong2026_b4",
+    "problem_url": "/problems/hsg12_haiphong2026_b4"
+  },
+  {
+    "id": 5274,
+    "problem_code": "hsg12_haiphong2026_b5",
+    "title": "HSG12 Hải Phòng 2026 - Bài 5: Tìm kiếm",
+    "points": 80.0,
+    "public_slug": "hsg12_haiphong2026_b5",
+    "problem_url": "/problems/hsg12_haiphong2026_b5"
+  }
+]

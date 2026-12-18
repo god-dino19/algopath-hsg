@@ -1,0 +1,13 @@
+{
+  "id": 73,
+  "slug": "ts10_nghean2026_bai1",
+  "problem_code": "ts10_nghean2026_bai1",
+  "title": "TS10 Nghệ An 2026 - Bài 1: Số đặc biệt",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong tiết học môn Toán, lớp của bạn An được tìm hiểu về các số có tính chất đặc biệt.\n\nGiáo viên gọi số nguyên dương ~X~ là \"Số đặc biệt\" nếu khi chia ~X~ cho 10 có số dư đúng bằng khi chia ~X~ cho 7.\n\n> Ví dụ: ~X = 74~ là \"Số đặc biệt\" vì khi chia 74 cho 10 và 74 cho 7 có cùng số dư là 4.\n\nGiáo viên yêu cầu đếm các \"Số đặc biệt\" trong đoạn ~[L; R]~ cho trước.\n\nRất nhanh chóng An đã tìm ra kết quả của bài toán. Em hãy viết chương trình để đối sánh với kết quả mà bạn An đã tìm được.\n\n**Yêu cầu:** Với mỗi đoạn ~[L; R]~, hãy đếm xem có bao nhiêu \"Số đặc biệt\" nằm trong đoạn đó.\n\n## Input\nDòng đầu tiên chứa số nguyên dương ~T~ là số lượng đoạn truy vấn (~1 \\le T \\le 10^5~). \n\n~T~ dòng tiếp theo, mỗi dòng chứa hai số nguyên dương ~L~, ~R~ (~1 \\le L \\le R \\le 10^{18}~).\n\n## Output\n~T~ dòng, mỗi dòng ghi một số nguyên là kết quả tương ứng với mỗi đoạn được truy vấn.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 70% | ~T \\le 10, R \\le 10^6~ |\n| 2 | 20% | ~T \\le 10^3, R \\le 10^6~ |\n| 3 | 10% | ~T \\le 10^5, 10^6 < R \\le 10^{18}~ |\n\n## Sample Input 1\n```text\n2\n1 20\n74 200\n```\n\n## Sample Output 1\n```text\n6\n10\n```\n\n## Notes\n- Trong đoạn ~[1; 20]~ có 6 số là \"Số đặc biệt\" đó là: 1, 2, 3, 4, 5, 6.\n- Trong đoạn ~[74; 200]~ có 10 số là \"Số đặc biệt\" đó là: 74, 75, 76, 140, 141, 142, 143, 144, 145, 146.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_nghean2026_bai1"
+}

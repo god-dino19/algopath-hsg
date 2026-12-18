@@ -1,0 +1,13 @@
+{
+  "id": 250,
+  "slug": "ts10_quangninh2025_bai3",
+  "problem_code": "ts10_quangninh2025_bai3",
+  "title": "TS10 Quảng Ninh 2025 – Bài 3: Trung vị",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nDãy ~A~ gồm ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ được gọi là **dãy không giảm** nếu thỏa mãn: ~a_1 \\le a_2 \\le \\cdots \\le a_n~.\n\n**Trung vị** của dãy các số nguyên ~a_1, a_2, \\ldots, a_n~ là phần tử xuất hiện ở vị trí ~\\lfloor \\frac{n+1}{2} \\rfloor~ sau khi dãy đó được sắp xếp lại thành **dãy không giảm**.\n\nVí dụ: dãy ~(2, 3, 4, 2, 8)~ sau khi sắp xếp thành ~(2, 2, 3, 4, 8)~, trung vị là phần tử thứ ~3~ bằng ~3~. Dãy ~(3, 5, 7, 6)~ sau khi sắp xếp thành ~(3, 5, 6, 7)~, trung vị là phần tử thứ ~2~ bằng ~5~.\n\n**Yêu cầu:** Cho dãy ~A~ gồm ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ và số nguyên ~k~. Hãy xác định **trung vị lớn nhất** của mọi dãy con gồm ít nhất ~k~ phần tử **liên tiếp** trong dãy đã cho.\n\n## Input\n- Dòng đầu chứa hai số nguyên ~n, k~ (~1 \\le k \\le n \\le 10^5~);\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ (~1 \\le a_i \\le n~; ~i = 1, 2, \\ldots, n~).\n\n## Output\n- Một số nguyên duy nhất là trung vị lớn nhất đạt được.\n\n## Ví dụ 1\n\n### Input\n```\n4 2\n1 3 2 4\n```\n\n### Output\n```\n3\n```\n\n## Giải thích 1\nTrung vị lớn nhất đạt được là ~3~ từ dãy con ~(3, 2, 4)~.\n\n## Ví dụ 2\n\n### Input\n```\n4 1\n1 2 2 4\n```\n\n### Output\n```\n4\n```\n\n## Ví dụ 3\n\n### Input\n```\n11 2\n3 2 3 2 11 5 2 3 9 10 11\n```\n\n### Output\n```\n10\n```\n\n## Giới hạn\n- **20%** số điểm tương ứng với số test có ~k = 2~; ~n = 3~;\n- **20%** số điểm khác tương ứng với số test có ~k = 1~;\n- **30%** số điểm khác tương ứng với số test có ~n \\le 100~;\n- **30%** số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangninh2025_bai3"
+}

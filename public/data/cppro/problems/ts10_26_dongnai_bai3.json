@@ -1,0 +1,13 @@
+{
+  "id": 58,
+  "slug": "ts10_26_dongnai_bai3",
+  "problem_code": "ts10_26_dongnai_bai3",
+  "title": "TS10 Đồng Nai 2026 - Phần II - Bài 2: Thi đấu cờ vua",
+  "difficulty": "easy",
+  "full_score": "450.00",
+  "statement_format": "markdown",
+  "statement_md": "Hai bạn Dũng và Nam rất yêu thích môn cờ vua và đã thi đấu với nhau nhiều ván. Các bạn dùng một xâu kí tự ~s~ để ghi lại kết quả các ván đấu.\n\nKết quả ván đấu thứ ~i~ được biểu diễn bằng kí tự thứ ~i~ trong xâu ~s~:\n\n- Nếu Dũng thắng thì ghi kí tự `D`.\n- Nếu Nam thắng thì ghi kí tự `N`.\n- Nếu hòa nhau thì ghi kí tự `H`.\n\nHãy cho biết bạn nào có số ván thắng nhiều hơn hay hai bạn có số ván thắng bằng nhau.\n\n## Input\n\nGồm ~1~ dòng chứa xâu kí tự ~s~ có độ dài không quá ~255~ kí tự.\n\nCác kí tự trong xâu chỉ nhận một trong ba giá trị: `D`, `N`, `H`.\n\n## Output\n\nGhi một kí tự:\n\n- Ghi `D`, nếu Dũng có nhiều ván thắng hơn.\n- Ghi `N`, nếu Nam có nhiều ván thắng hơn.\n- Ghi `H`, nếu số ván thắng của hai bạn bằng nhau.\n\n## Sample Input 1\n``` \nDHNDD\n```\n\n## Sample Output 1\n```\nD\n```\n\n## Sample Input 2\n```\nNNDNN\n```\n\n## Sample Output 2\n```\nN\n```\n\n## Sample Input 3\n```\nNDHDN\n```\n\n## Sample Output 3\n```\nH\n```\n\n## Note\n\nỞ ví dụ thứ nhất:\n\n- Dũng thắng ~3~ ván.\n- Nam thắng ~1~ ván.\n\nVì Dũng thắng nhiều ván hơn nên kết quả là `D`.\n\nỞ ví dụ thứ hai:\n\n- Dũng thắng ~1~ ván.\n- Nam thắng ~4~ ván.\n\nVì Nam thắng nhiều ván hơn nên kết quả là `N`.\n\nỞ ví dụ thứ ba:\n\n- Dũng thắng ~2~ ván.\n- Nam thắng ~2~ ván.\n\nVì số ván thắng của hai bạn bằng nhau nên kết quả là `H`.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_dongnai_bai3"
+}

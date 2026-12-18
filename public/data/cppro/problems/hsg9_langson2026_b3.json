@@ -1,0 +1,13 @@
+{
+  "id": 1363,
+  "slug": "hsg9_langson2026_b3",
+  "problem_code": "hsg9_langson2026_b3",
+  "title": "HSG9 Lạng Sơn 2026 - Bài 3: Trạm phát sóng",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một khu vực A, có ~M\\times N~ địa điểm có thể đặt trạm phát sóng. Tùy vào địa hình và số lượng hộ dân tại mỗi địa điểm mà mỗi trạm phát sóng có thể phát tín hiệu cho số lượng hộ dân khác nhau. Cho ma trận ~A~ kích thước ~M\\times N~ biểu diễn các trạm phát sóng, ~A_{ij}~ thể hiện số hộ dân mà mỗi trạm phát tại vị trí ~(i,j)~ có thể truyền tín hiệu đến.\n\n**Yêu cầu:** Tìm 2 trạm phát sóng ở 2 cột khác nhau sao cho tổng số hộ dân nhận được tín hiệu là lớn nhất.\n\n**Dữ liệu vào từ file: TRAMPHAT.INP**\n\n- Dòng 1 ghi hai số nguyên dương ~M,N~ ~(1\\le M,N\\le 100)~.\n- ~M~ dòng tiếp theo, mỗi dòng chứa ~N~ số nguyên là số lượng hộ dân tại mỗi trạm phát sóng nhận được tín hiệu ~(0\\le A_{ij}\\le 10^5)~.\n\n**Kết quả ra ghi vào file: TRAMPHAT.OUT**\n\n- Dòng 1: In ra một số nguyên dương là tổng số hộ dân nhận được tín hiệu từ 2 trạm phát sóng từ 2 cột khác nhau là lớn nhất.\n- Dòng 2: In ra chỉ số cột của 2 trạm phát sóng ở 2 cột khác nhau có tổng hộ dân nhận được tín hiệu lớn nhất, mỗi giá trị cách nhau một khoảng trắng, nếu có nhiều cột cùng giá trị lớn nhất thì in ra chỉ số cột nhỏ hơn.\n\n## Sample Input\n\n```text\n3 3\n10 1 2\n5 20 2\n2 12 10\n```\n\n## Sample Output\n\n```text\n30\n0 1\n```\n\n## Note\n\n<p>Tổng lớn nhất: 10 + 20 = 30<br/>Chỉ số cột của 10 là 0 (lấy chỉ số cột nhỏ hơn), của 20 là 1.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_langson2026_b3"
+}

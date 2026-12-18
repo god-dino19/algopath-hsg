@@ -1,0 +1,13 @@
+{
+  "id": 507,
+  "slug": "dtqg_gialai2025_bai3",
+  "problem_code": "dtqg_gialai2025_bai3",
+  "title": "ĐTQG Gia Lai 2025 - Bài 3: Vòng ngọc cổ",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong quá trình khảo cổ, nhà nghiên cứu Henry đã phát hiện một chuỗi gồm ~N~ hạt ngọc được xâu lại thành một vòng tròn khép kín. Henry đã đánh số các viên ngọc liên tiếp từ ~1~ đến ~N~, viên ngọc thứ ~i~ ~(1 \\le i < N)~ nằm liền kề với viên ngọc thứ ~i + 1~, viên ngọc thứ ~N~ nằm liền kề với viên ngọc thứ ~1~. Viên ngọc thứ ~i~ mang giá trị là một số nguyên dương ~A_i~.\n\nĐể phục vụ cho quá trình nghiên cứu, Henry bắt buộc phải tách chuỗi ngọc này thành ~K~ đoạn liên tiếp nhau để phân tích. Chi phí để tách một đoạn liên tiếp các chuỗi ngọc được tính bằng bình phương tổng giá trị các viên ngọc nằm trong đoạn đó.\n\nCụ thể, nếu một đoạn ngọc có ~m~ viên ngọc với giá trị các viên ngọc lần lượt là ~A_1, A_2, A_3, \\ldots, A_m~, chi phí để tách đoạn này là: ~(A_1 + A_2 + \\ldots + A_m)^2~.\n\nTổng chi phí của quá trình tách thành ~K~ đoạn chính là tổng chi phí của ~K~ đoạn ngọc được tạo thành. Nhiệm vụ của Henry là tìm cách cắt chuỗi ngọc sao cho tổng chi phí để cắt là nhỏ nhất.\n\n## Input\n\nĐọc từ tệp văn bản `PEARL.INP` có cấu trúc:\n\n- Dòng đầu tiên chứa hai số nguyên dương ~N, K~ ~(2 \\le K \\le N \\le 1000)~ - ~N~ là số lượng viên ngọc của chuỗi ngọc, ~K~ là số đoạn ngọc cần tách.\n- Dòng thứ hai chứa ~N~ số nguyên dương ~A_1, A_2, A_3, \\ldots, A_N~ ~(1 \\le A_i \\le 10^5)~ - giá trị của các viên ngọc.\n\n## Output\n\nGhi ra tệp văn bản `PEARL.OUT` gồm:\n\n- Một số nguyên duy nhất là tổng chi phí nhỏ nhất để chia chuỗi ngọc thành ~K~ đoạn.\n\n## Sample Input\n```\n6 2\n2 6 5 2 1 4\n```\n\n## Sample Output\n```\n202\n```\n\n## Note\n\nChia chuỗi ngọc với thứ tự các chỉ số như sau:\n\n- Chuỗi ngọc 1: ~(2, 3)~\n- Chuỗi ngọc 2: ~(4, 5, 6, 1)~\n- Tổng chi phí: ~(6 + 5)^2 + (2 + 1 + 4 + 2)^2 = 202~.\n\n## Subtask\n\n- Có ~20\\%~ số điểm tương ứng với ~K = 2, 2 \\le N \\le 10^3~.\n- Có ~20\\%~ số điểm tương ứng với ~2 \\le K \\le N \\le 20~.\n- Có ~20\\%~ số điểm tương ứng với ~2 \\le K \\le N \\le 100~.\n- Có ~20\\%~ số điểm tương ứng với ~2 \\le K \\le N \\le 250~.\n- Có ~20\\%~ số điểm tương ứng với ~2 \\le K \\le N \\le 500~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_gialai2025_bai3"
+}

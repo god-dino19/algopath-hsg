@@ -1,0 +1,13 @@
+{
+  "id": 201,
+  "slug": "ts10_angiang2026_bai1",
+  "problem_code": "ts10_angiang2026_bai1",
+  "title": "TS10 An Giang 2026 - Bài 1: Số lớn nhất",
+  "difficulty": "easy",
+  "full_score": "300.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhập vào ba số nguyên ~A~, ~B~, ~C~ khác nhau.\n\nYêu cầu: Tìm và in ra số lớn nhất trong ba số nguyên ~A~, ~B~, ~C~.\n\n## Input\n\nGồm ~3~ dòng:\n\n- Dòng thứ nhất chứa số nguyên ~A~ ~(0 \\le A \\le 100)~.\n- Dòng thứ hai chứa số nguyên ~B~ ~(0 \\le B \\le 100)~.\n- Dòng thứ ba chứa số nguyên ~C~ ~(0 \\le C \\le 100)~.\n\nDữ liệu đảm bảo ~A~, ~B~, ~C~ đôi một khác nhau.\n\n## Output\n\nMột số nguyên duy nhất là số lớn nhất trong ba số ~A~, ~B~, ~C~.\n\n## Sample Input 1\n```\n7\n3\n9\n```\n\n## Sample Output 1\n```\n9\n```\n\n## Sample Input 2\n```\n15\n10\n12\n```\n\n## Sample Output 2\n```\n15\n```\n\n## Sample Input 3\n```\n20\n25\n24\n```\n\n## Sample Output 3\n```\n25\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_angiang2026_bai1"
+}

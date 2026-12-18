@@ -1,0 +1,13 @@
+{
+  "id": 634,
+  "slug": "dtqg_ninhbinh2025_bai4",
+  "problem_code": "dtqg_ninhbinh2025_bai4",
+  "title": "Chọn ĐTQG Ninh Bình 2025 - Bài 4: DÃY SỐ ĐẶC BIỆT",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nHoàng Hải muốn trở thành học sinh xuất sắc của lớp chuyên Tin học nên cậu cần luyện tập nhiều bài tập lập trình. Trong quá trình học dạng số học, cậu gặp một bài toán rất hay như sau:\n\nMột dãy số ~A~ được gọi là **đặc biệt** nếu thỏa mãn các điều kiện sau:\n\n1. Giá trị tất cả các phần tử của dãy ~A~ thuộc tập hợp ~\\{0, 1, \\ldots, n\\}~, với ~n~ là số tự nhiên;\n2. Dãy ~A~ gồm ít nhất ~1~ phần tử. Nếu ~A~ có từ ~2~ phần tử trở lên thì kể từ phần tử thứ ~2~, giá trị của mỗi phần tử bằng giá trị của phần tử liền trước nó cộng với một số nguyên dương không đổi ~d~.\n\n**Yêu cầu:** Cho ~q~ số tự nhiên ~n~, với mỗi số ~n~ hãy đếm xem có bao nhiêu dãy số đặc biệt.\n\n## Input\n- Dòng đầu chứa một số nguyên dương ~q~ (~1 \\le q \\le 10~) là số lượng số tự nhiên ~n~;\n- Mỗi dòng trong số ~q~ dòng tiếp theo chứa duy nhất một số nguyên ~n~ (~1 \\le n \\le 10^{12}~).\n\n## Output\n- In ra ~q~ dòng, mỗi dòng một số nguyên là câu trả lời tương ứng.\n\n## Ví dụ\n\n### Input\n```\n6\n2\n4\n1\n5\n7\n8\n```\n\n### Output\n```\n7\n22\n3\n33\n65\n86\n```\n\n## Giải thích\nVới ~n = 2~, ta có ~7~ dãy số đặc biệt: ~\\{0\\}~; ~\\{1\\}~; ~\\{2\\}~; ~\\{0, 1\\}~; ~\\{0, 2\\}~; ~\\{1, 2\\}~; ~\\{0, 1, 2\\}~.\n\n## Giới hạn\n- **40%** số điểm tương ứng với số test có ~n \\le 10^3~;\n- **20%** số điểm tiếp theo tương ứng với số test có ~n \\le 10^6~;\n- **40%** số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2025_bai4"
+}

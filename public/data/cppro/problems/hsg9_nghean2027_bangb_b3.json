@@ -1,0 +1,13 @@
+{
+  "id": 2279,
+  "slug": "hsg9_nghean2027_bangb_b3",
+  "problem_code": "hsg9_nghean2027_bangb_b3",
+  "title": "HSG9 Nghệ An 2027 - Bảng B - Bài 3: Bội số đặc biệt",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong tiết học Toán về chủ đề ước và bội của một số tự nhiên, An đưa ra một quy ước về “bội số đặc biệt” như sau:\n\nCho bốn số nguyên dương ~L, R, a, b~ ~(a \\ne b)~. Một số nguyên ~x~ được gọi là bội số đặc biệt nếu ~x~ chia hết cho đúng một trong hai số ~a~ hoặc ~b~ (không đồng thời chia hết cho cả hai).\n\nVí dụ: Với bộ ~L = 1, R = 10, a = 2, b = 5~. Có 5 bội của 2 là: ~2, 4, 6, 8, 10~; Có 2 bội của 5 là: ~5, 10~; Có 1 bội chung là: ~10~. Nên có 5 số đặc biệt là: ~2, 4, 5, 6, 8~.\n\n**Yêu cầu:** Hãy đếm các bội số đặc biệt thuộc đoạn ~[L, R]~.\n\n## Input\n\n**Dữ liệu** cho từ tệp văn bản DACBIET.INP gồm một dòng chứa 4 số nguyên dương ~L, R, a, b~ ~(1 \\le L \\le R \\le 10^{18}; 1 \\le a, b \\le 10^9, a \\ne b)~.\n\n## Output\n\n**Kết quả** ghi ra tệp văn bản DACBIET.OUT một số nguyên là số lượng bội số đặc biệt thuộc đoạn ~[L, R]~.\n\n## Sample Input 1\n\n```text\n1 20 2 3\n```\n\n## Sample Output 1\n\n```text\n10\n```\n\n## Subtask\n\n- ~60\\%~ số test ứng với ~1 \\le R \\le 10^4~.\n- ~30\\%~ số test ứng với ~10^4 < R \\le 10^9~.\n- ~10\\%~ số test còn lại không có giới hạn nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_nghean2027_bangb_b3"
+}

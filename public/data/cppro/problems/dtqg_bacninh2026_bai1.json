@@ -1,0 +1,13 @@
+{
+  "id": 1097,
+  "slug": "dtqg_bacninh2026_bai1",
+  "problem_code": "dtqg_bacninh2026_bai1",
+  "title": "ĐTQG Bắc Ninh 2026 - Bài 1: Xử lí công việc",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Một công ty công nghệ cần xử lý lần lượt $n$ tác vụ theo thứ tự đã cho. Tác vụ thứ $i$ yêu cầu ít nhất $a_i$ GB bộ nhớ trong (RAM) và $b_i$ GB dung lượng lưu trữ (Disk).\n\nCác tác vụ phải được chia thành đúng $k$ lô gồm các tác vụ liên tiếp. Mỗi lô được xử lý trên một máy chủ có cấu hình cố định là $(x, y)$, trong đó $x$ là dung lượng bộ nhớ trong và $y$ là dung lượng lưu trữ. Máy chủ có thể xử lý tác vụ thứ $i$ nếu $a_i \\le x$ và $b_i \\le y$.\n\nChi phí thuê một máy chủ cấu hình $(x, y)$ để xử lý một lô là $x+y$ không phụ thuộc vào số lượng tác vụ trong lô. Sau khi hoàn thành lô, máy chủ được trả lại; nếu cần sử dụng cùng cấu hình cho một lô khác, công ty phải thuê lại từ đầu.\n\n**Yêu cầu:** Hãy chia $n$ tác vụ thành đúng $k$ lô liên tiếp và lựa chọn cấu hình máy chủ cho từng lô sao cho tất cả các tác vụ đều được xử lý, đồng thời tổng chi phí thuê là nhỏ nhất.\n\n## Input\n\nDữ liệu đọc từ tệp văn bản `TASK.INP` gồm:\n\n- Dòng 1 chứa hai số nguyên dương $n, k$ ($n \\le 10^5$; $k \\le \\min(n,100)$; $n \\times k \\le 10^6$) cho biết số tác vụ và số lô;\n- Dòng 2 chứa $n$ số nguyên dương $a_1,a_2,\\ldots,a_n$ ($a_i \\le 10^9$);\n- Dòng 3 chứa $n$ số nguyên dương $b_1,b_2,\\ldots,b_n$ ($b_i \\le 10^9$).\n\n## Output\n\nGhi ra tệp văn bản `TASK.OUT` gồm một số nguyên duy nhất là chi phí thuê nhỏ nhất tìm được.\n\n## Sample Input 1\n\n```text\n6 3\n4 4 2 3 1 1\n2 1 3 3 7 6\n```\n\n## Sample Output 1\n\n```text\n20\n```\n\n## Sample Input 2\n\n```text\n6 3\n8 3 3 1 7 6\n3 9 6 9 7 7\n```\n\n## Sample Output 2\n\n```text\n37\n```\n\n## Sample Input 3\n\n```text\n4 2\n1 4 5 1\n1 1 1 1\n```\n\n## Sample Output 3\n\n```text\n8\n```\n\n## Note\n\n- Với ví dụ 1, chia 6 tác vụ thành 3 lô liên tiếp là $[1,2]$, $[3,4]$, $[5,6]$. Chi phí thuê nhỏ nhất bằng $(4+2)+(3+3)+(1+7)=20$.\n- Với ví dụ 2, chia 6 tác vụ thành 3 lô liên tiếp là $[1]$, $[2,3,4]$, $[5,6]$. Chi phí thuê nhỏ nhất bằng $(8+3)+(3+9)+(7+7)=37$.\n- Với ví dụ 3, có 2 cách chia 4 tác vụ thành 2 lô đạt chi phí thuê nhỏ nhất là 8:\n  - Cách 1: $[1]$, $[2,3,4]$;\n  - Cách 2: $[1,2,3]$, $[4]$.\n\n## Subtask\n\n- Subtask 1: 10% số test có $k=2$;\n- Subtask 2: 20% số test có $n \\le 100$;\n- Subtask 3: 20% số test có $100<n\\le1000$;\n- Subtask 4: 25% số test có $b_1=b_2=\\ldots=b_n=1$;\n- Subtask 5: 25% số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/ddde5708-921d-482d-9d6c-486d0839b532.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_bacninh2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 115,
+  "slug": "ts10_dhsphn2026_bai1",
+  "problem_code": "ts10_dhsphn2026_bai1",
+  "title": "TS10 ĐHSP Hà Nội 2026 - Bài 1:  Phân số tối giản",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một số nguyên dương ~n~. Yêu cầu tìm phân số tối giản ~\\dfrac{a}{b}~ có giá trị **lớn nhất** sao cho thỏa mãn điều kiện ~1 \\le a \\le b~ và ~a + b = n~.\n\n## Dữ liệu vào\n\n- Dòng đầu tiên chứa số nguyên ~T~ (~T \\le 100~) là số lượng bộ test.\n- ~T~ dòng tiếp theo, mỗi dòng chứa một số nguyên dương ~n~ (~2 \\le n \\le 10^{18}~).\n\n## Kết quả\n\nGồm ~T~ dòng, mỗi dòng in ra hai số nguyên ~a~ và ~b~ cách nhau bởi khoảng trắng tương ứng với tử số và mẫu số của phân số tìm được.\n\n### Điểm số (Subtasks)\n\n- **Subtask 1 (50% số điểm):** Tất cả các bộ dữ liệu có ~n~ là số lẻ.\n- **Subtask 2 (50% số điểm):** Không có ràng buộc gì thêm.\n\n## Ví dụ\n\n### Input:\n```\n2\n5\n6\n```\n\n### Output:\n```\n2 3\n1 5\n```\n\n### Giải thích:\n\n- Với ~n = 5~: Các cặp ~(a, b)~ thỏa mãn ~a + b = 5~ và ~1 \\le a \\le b~ là ~(1, 4)~ và ~(2, 3)~. Cả hai phân số ~\\dfrac{1}{4}~ và ~\\dfrac{2}{3}~ đều tối giản, trong đó ~\\dfrac{2}{3}~ có giá trị lớn nhất. Kết quả là `2 3`.\n- Với ~n = 6~: Các cặp thỏa mãn là ~(1, 5)~, ~(2, 4)~, ~(3, 3)~. Trong đó chỉ có ~\\dfrac{1}{5}~ là tối giản. Kết quả là `1 5`.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhsphn2026_bai1"
+}

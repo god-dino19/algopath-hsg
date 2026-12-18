@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5194,
+    "problem_code": "hsg9_dienbien2026_b1",
+    "title": "HSG9 Điện Biên 2026 - Bài 1: Giai thừa",
+    "points": 50.0,
+    "public_slug": "hsg9_dienbien2026_b1",
+    "problem_url": "/problems/hsg9_dienbien2026_b1"
+  },
+  {
+    "id": 5195,
+    "problem_code": "hsg9_dienbien2026_b2",
+    "title": "HSG9 Điện Biên 2026 - Bài 2: Số đẹp",
+    "points": 60.0,
+    "public_slug": "hsg9_dienbien2026_b2",
+    "problem_url": "/problems/hsg9_dienbien2026_b2"
+  },
+  {
+    "id": 5196,
+    "problem_code": "hsg9_dienbien2026_b3",
+    "title": "HSG9 Điện Biên 2026 - Bài 3: Xoá số",
+    "points": 60.0,
+    "public_slug": "hsg9_dienbien2026_b3",
+    "problem_url": "/problems/hsg9_dienbien2026_b3"
+  },
+  {
+    "id": 5197,
+    "problem_code": "hsg9_dienbien2026_b4",
+    "title": "HSG9 Điện Biên 2026 - Bài 4: Đếm cặp",
+    "points": 30.0,
+    "public_slug": "hsg9_dienbien2026_b4",
+    "problem_url": "/problems/hsg9_dienbien2026_b4"
+  }
+]

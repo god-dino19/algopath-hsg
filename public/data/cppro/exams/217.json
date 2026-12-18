@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5570,
+    "problem_code": "ts10_haiduong2025_bai1",
+    "title": "TS10 Hải Dương 2025 - Bài 1: Hành trình ngắn nhất",
+    "points": 20.0,
+    "public_slug": "ts10_haiduong2025_bai1",
+    "problem_url": "/problems/ts10_haiduong2025_bai1"
+  },
+  {
+    "id": 5571,
+    "problem_code": "ts10_haiduong2025_bai2",
+    "title": "TS10 Hải Dương 2025 - Bài 2: Máy rút tiền",
+    "points": 20.0,
+    "public_slug": "ts10_haiduong2025_bai2",
+    "problem_url": "/problems/ts10_haiduong2025_bai2"
+  },
+  {
+    "id": 5572,
+    "problem_code": "ts10_haiduong2025_bai3",
+    "title": "TS10 Hải Dương 2025 - Bài 3: Dãy con lớn nhất",
+    "points": 20.0,
+    "public_slug": "ts10_haiduong2025_bai3",
+    "problem_url": "/problems/ts10_haiduong2025_bai3"
+  },
+  {
+    "id": 5573,
+    "problem_code": "ts10_haiduong2025_bai4",
+    "title": "TS10 Hải Dương 2025 - Bài 4: Lát gạch",
+    "points": 20.0,
+    "public_slug": "ts10_haiduong2025_bai4",
+    "problem_url": "/problems/ts10_haiduong2025_bai4"
+  },
+  {
+    "id": 5574,
+    "problem_code": "ts10_haiduong2025_bai5",
+    "title": "TS10 Hải Dương 2025 - Bài 5: Số đẹp",
+    "points": 20.0,
+    "public_slug": "ts10_haiduong2025_bai5",
+    "problem_url": "/problems/ts10_haiduong2025_bai5"
+  }
+]

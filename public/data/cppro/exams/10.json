@@ -1,0 +1,34 @@
+[
+  {
+    "id": 118,
+    "problem_code": "ts10_nghean2026_bai1",
+    "title": "TS10 Nghệ An 2026 - Bài 1: Số đặc biệt",
+    "points": 60.0,
+    "public_slug": "ts10_nghean2026_bai1",
+    "problem_url": "/problems/ts10_nghean2026_bai1"
+  },
+  {
+    "id": 119,
+    "problem_code": "ts10_nghean2026_bai2",
+    "title": "TS10 Nghệ An 2026 - Bài 2: Giải mã mật thư",
+    "points": 50.0,
+    "public_slug": "ts10_nghean2026_bai2",
+    "problem_url": "/problems/ts10_nghean2026_bai2"
+  },
+  {
+    "id": 120,
+    "problem_code": "ts10_nghean2026_bai3",
+    "title": "TS10 Nghệ An 2026 - Bài 3: Chia hàng ủng hộ",
+    "points": 50.0,
+    "public_slug": "ts10_nghean2026_bai3",
+    "problem_url": "/problems/ts10_nghean2026_bai3"
+  },
+  {
+    "id": 121,
+    "problem_code": "ts10_nghean2026_bai4",
+    "title": "TS10 Nghệ An 2026 - Bài 4: Đầu tư chứng khoán",
+    "points": 40.0,
+    "public_slug": "ts10_nghean2026_bai4",
+    "problem_url": "/problems/ts10_nghean2026_bai4"
+  }
+]

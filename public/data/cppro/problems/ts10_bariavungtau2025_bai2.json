@@ -1,0 +1,13 @@
+{
+  "id": 2001,
+  "slug": "ts10_bariavungtau2025_bai2",
+  "problem_code": "ts10_bariavungtau2025_bai2",
+  "title": "TS10 Bà Rịa - Vũng Tàu 2025 - Bài 2: Số siêu nguyên tố",
+  "difficulty": "medium",
+  "full_score": "1250.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một số nguyên dương được gọi là số siêu nguyên tố nếu thoả mãn các điều kiện sau:</p>\n\n<ul>\n<li>Bản thân nó là một số nguyên tố.</li>\n<li>Tổng các chữ số của nó cũng là một số nguyên tố.</li>\n<li>Tất cả các chữ số của nó đều là số nguyên tố.</li>\n</ul>\n\n<p><em>Ví dụ:</em> số 23 là số siêu nguyên tố vì 23 là số nguyên tố, <code class=\"language-math math-inline\">2 + 3 = 5</code> là số nguyên tố, số 2 và\n3 đều là số nguyên tố.</p>\n\n<p><strong>Yêu cầu:</strong> Cho hai số nguyên <code class=\"language-math math-inline\">a</code> và b. Hãy viết chương trình để tìm tất cả các số siêu nguyên tố\n<code class=\"language-math math-inline\">X</code> (<code class=\"language-math math-inline\">a \\le X \\le b</code>).</p>\n\n<p><strong>Dữ liệu vào từ file <code>BAI2.INP</code>:</strong> Hai số nguyên <code class=\"language-math math-inline\">a</code> và <code class=\"language-math math-inline\">b</code> (<code class=\"language-math math-inline\">1 \\le a &lt; b \\le 10^{8}</code>).</p>\n\n<p><strong>Kết quả ghi ra file <code>BAI2.OUT</code>:</strong> Lần lượt các số siêu nguyên tố <code class=\"language-math math-inline\">X</code> tìm được theo thứ tự từ nhỏ\nđến lớn, <strong>mỗi số</strong> cách nhau 1 <strong>khoảng trắng</strong>; nếu không có số siêu nguyên tố nào thì ghi 0.</p>\n\n## Sample Input\n\n```text\n23 300\n```\n\n## Sample Output\n\n```text\n23 223 227\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>60% số test có <code class=\"language-math math-inline\">1 \\le b \\le 10^{5}</code>.</li>\n<li>40% số test còn lại không có ràng buộc gì thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bariavungtau2025_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 25,
+  "slug": "ts10_26_ht_bai4",
+  "problem_code": "ts10_26_ht_bai4",
+  "title": "TS10 Hà Tĩnh 2026 - Bài 4: Thu năng lượng",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một trò chơi điện tử, bạn An cần đi qua một con đường gồm ~n~ trạm năng lượng được đánh số từ 1 đến ~n~. Tại trạm thứ ~i~, An có thể nhận được ~a_i~ đơn vị năng lượng.\n\nTuy nhiên, để tránh quá tải, An phải tuân theo các quy tắc sau:\n- An có thể chọn hoặc bỏ qua mỗi trạm;\n- Không được chọn quá ~k~ trạm liên tiếp;\n- An có thể không chọn trạm nào.\n\n**Yêu cầu:** Hãy tính tổng năng lượng lớn nhất mà An có thể nhận được.\n\n## Input\nCó cấu trúc:\n- Dòng đầu tiên chứa hai số nguyên ~n~ và ~k~ (~1 \\le n \\le 10^5~, ~1 \\le k \\le 20~, ~k \\le n~);\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, \\dots, a_n~ (~|a_i| \\le 10^6~, ~1 \\le i \\le n~).\nCác số ghi trên một dòng cách nhau bởi một dấu cách.\n\n## Output\nMột số nguyên duy nhất là tổng năng lượng lớn nhất có thể nhận được.\n\n## Constraints\n- Có 30% số test ứng với 30% số điểm thỏa mãn: ~k = 1~; ~1 \\le a_1 < a_2 < \\dots < a_n~;\n- Có 30% số test ứng với 30% số điểm thỏa mãn: ~k \\le 2~;\n- Có 20% số test ứng với 20% số điểm thỏa mãn: ~a_i > 0~ với mọi ~i~;\n- 20% số test còn lại không có ràng buộc gì thêm.\n\n## Sample Input\n```text\n5 1\n2 3 5 7 8\n```\n\n## Sample Output\n```text\n15\n```\n- **Giải thích:** Chọn các trạm 1, 3, 5 được tổng năng lượng ~2 + 5 + 8 = 15~.\n\n---\n\n## Sample Input\n```text\n6 2\n5 8 4 10 3 7\n```\n\n## Sample Output\n```text\n30\n```\n- **Giải thích:** Chọn các trạm 1, 2, 4, 6 được tổng năng lượng ~5 + 8 + 10 + 7 = 30~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_ht_bai4"
+}

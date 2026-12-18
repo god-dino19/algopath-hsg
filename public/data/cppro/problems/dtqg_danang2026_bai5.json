@@ -1,0 +1,13 @@
+{
+  "id": 1167,
+  "slug": "dtqg_danang2026_bai5",
+  "problem_code": "dtqg_danang2026_bai5",
+  "title": "ĐTQG Đà Nẵng 2026 - Bài 5: Trọng yếu",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong chiến lược phát triển kinh tế của Việt Nam, chính phủ có những chính sách phát triển thành phố Đà Nẵng trở thành một trong những trung tâm tài chính kinh tế và logistics lớn nhất cả nước. Đối với logistics, hạ tầng giao thông là vấn đề quan trọng cần đầu tư xây dựng để kết nối giữa các khu công nghiệp.\n\nThành phố hiện có $n$ khu công nghiệp được đánh số từ $1$ đến $n$ và $m$ con đường hai chiều được đánh số từ $1$ đến $m$. Mỗi con đường nối hai khu công nghiệp khác nhau. Hai khu công nghiệp bất kì có thể được nối với nhau bằng một (trực tiếp) hoặc nhiều (gián tiếp) con đường.\n\nĐường trọng yếu là con đường duy nhất vận chuyển hàng hóa giữa hai khu công nghiệp, nếu không tồn tại thì việc vận chuyển không được thông suốt.\n\n**Yêu cầu:** Hãy cho biết việc vận chuyển hàng hóa từ khu công nghiệp $x$ đến khu công nghiệp $y$ qua bao nhiêu tuyến đường trọng yếu.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n,m$ ($2 \\le n \\le 10^5$, $1 \\le m \\le 10^5$) là số khu công nghiệp và số con đường.\n- Dòng thứ $i$ trong $m$ dòng tiếp theo chứa hai số nguyên $u_i,v_i$ ($1 \\le u_i,v_i \\le n$; $u_i \\ne v_i$) mô tả một con đường nối khu công nghiệp $u_i$ và $v_i$.\n- Dòng tiếp theo chứa một số nguyên $k$ ($1 \\le k \\le 10^5$) là số lượng yêu cầu.\n- Dòng thứ $i$ trong $k$ dòng tiếp theo chứa hai số nguyên $s_i,l_i$ ($1 \\le s_i,l_i \\le n$) là việc vận chuyển hàng hóa từ khu công nghiệp $s_i$ đến khu công nghiệp $l_i$.\n\n## Output\n\nGhi ra $k$ dòng, dòng thứ $i$ chứa số nguyên $d_i$ ($d_i \\ge 0$) là số đường trọng yếu tương ứng yêu cầu thứ $i$.\n\n## Sample Input\n```text\n7 7\n1 2\n2 3\n3 4\n4 5\n5 6\n5 7\n4 7\n4\n1 5\n2 4\n2 6\n4 7\n```\n\n## Sample Output\n```text\n3\n2\n3\n0\n```\n\n## Note\n\nHình vẽ dưới đây minh họa đường trọng yếu từ khu công nghiệp số $2$ đến số $6$.\n\n![Screenshot 2026-09-24 at 15.48.46.png](/martor/c988dbc8-46ff-4001-ba49-6bbda08d99b8.png)\n\nTrong hình này, nếu một trong ba con đường $(2,3)$; $(3,4)$ hoặc $(5,6)$ gặp sự cố thì việc vận chuyển hàng hóa sẽ bị gián đoạn. Các con đường còn lại nếu có sự cố thì vẫn không ảnh hưởng đến việc vận chuyển giữa khu công nghiệp $2$ và $6$. Vì vậy số đường trọng yếu từ khu công nghiệp số $2$ đến số $6$ là $3$.\n\n## Subtask\n\n- 25% số điểm với $1 \\le n,m,k \\le 200$.\n- 25% số điểm với $1 \\le n,m,k \\le 2000$.\n- 25% số điểm với $m=n-1$.\n- 25% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_danang2026_bai5"
+}

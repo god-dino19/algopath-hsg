@@ -1,0 +1,13 @@
+{
+  "id": 1173,
+  "slug": "dtqg_tphcm2026_bai5",
+  "problem_code": "dtqg_tphcm2026_bai5",
+  "title": "ĐTQG TPHCM 2026 - Bài 5: BLOCKAGE",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Nguồn: [user:___hazelh]\n\nMột bảng có $N$ hàng và $M$ cột, được đánh số từ $1$ đến $N$ từ trên xuống dưới và từ $1$ đến $M$ từ trái sang phải.\n\nBảng có hai loại giá trị:\n\n- Ô có giá trị $A_{i,j}=-1$ là vật cản.\n- Các ô còn lại có giá trị $1\\le A_{i,j}\\le10^9$.\n\nElsa bắt đầu tại ô $(1,1)$ và cần đi đến ô $(N,M)$. Từ một ô $(i,j)$, Elsa chỉ được phép di chuyển:\n\n- sang phải đến ô $(i,j+1)$;\n- hoặc xuống dưới đến ô $(i+1,j)$.\n\nElsa không được đi vào các ô là vật cản.\n\nTrong số tất cả các đường đi hợp lệ từ $(1,1)$ đến $(N,M)$, Elsa sẽ chọn đường đi có tổng giá trị các ô đi qua lớn nhất.\n\nNgười chơi phải chọn đúng $2$ trong số $K$ vị trí cho trước để đặt thêm vật cản vào bảng, tức là gán giá trị của hai ô được chọn thành $-1$.\n\nHãy chọn hai vị trí sao cho giá trị lớn nhất của đường đi mà Elsa có thể đạt được từ $(1,1)$ đến $(N,M)$ là nhỏ nhất có thể.\n\n## Input\n\nDòng đầu chứa hai số nguyên $N,M$.\n\n$N$ dòng tiếp theo, mỗi dòng chứa $M$ số nguyên, mô tả ma trận $A$ kích thước $N\\times M$.\n\nDòng tiếp theo chứa số nguyên $K$.\n\n$K$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $r,c$, biểu thị vị trí $(r,c)$ của một ô có thể được chọn để đặt thêm vật cản.\n\n## Output\n\nIn ra một số nguyên duy nhất là giá trị lớn nhất của đường đi mà Elsa có thể đạt được sau khi người chơi chọn tối ưu hai vị trí để đặt thêm vật cản.\n\n## Sample Input\n\n```\n5 6\n3 39 8 48 50 98\n39 87 10 -1 98 86\n78 34 51 -1 96 44\n59 33 27 44 1 62\n92 90 33 40 43 81\n5\n4 6\n5 1\n3 2\n3 5\n2 2\n```\n\n## Sample Output\n\n```\n499\n```\n\n## Note\n\nChọn $(4,6)$ và $(5,1)$ để đặt thêm vật cản.\n\nMột đường đi có tổng giá trị lớn nhất sau khi đặt hai vật cản là:\n\n$(1,1)\\rightarrow(2,1)\\rightarrow(3,1)\\rightarrow(4,1)\\rightarrow(4,2)\\rightarrow(5,2)\\rightarrow(5,3)\\rightarrow(5,4)\\rightarrow(5,5)\\rightarrow(5,6)$.\n\nTổng giá trị của đường đi này là $499$.\n\n## Subtask\n\n- Subtask 1 (30%): $N,M\\le20$.\n- Subtask 2 (30%): $N,M\\le90$.\n- Subtask 3 (40%): $N,M\\le300$.\n\nRàng buộc chung:\n\n- $2\\le K\\le N\\cdot M$.\n- $2\\le N,M$.\n- $A_{i,j}=-1$ hoặc $1\\le A_{i,j}\\le10^9$.\n- $1\\le r_i\\le N$.\n- $1\\le c_i\\le M$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2026_bai5"
+}

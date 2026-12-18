@@ -1,0 +1,13 @@
+{
+  "id": 67,
+  "slug": "ts10_ninhbinh2026_bai3",
+  "problem_code": "ts10_ninhbinh2026_bai3",
+  "title": "TS10 Ninh Bình 2026 – Bài 3: Số đẹp",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số nguyên dương ~n~ được gọi là số đẹp nếu nó có đúng bốn ước nguyên dương. Ví dụ: ~10~ là số đẹp vì nó có bốn ước nguyên dương ~1, 2, 5~ và ~10~.\n\n**Yêu cầu:** Cho hai số nguyên dương ~a~ và ~b~. Đếm số lượng số đẹp trong đoạn từ ~a~ đến ~b~.\n\n## Input\nGồm một dòng chứa hai số nguyên dương ~a~ và ~b~ (~1 \\le a \\le b \\le 10^7~).\n\n## Output\nGhi một số nguyên là kết quả tìm được theo yêu cầu.\n\n## Constraints\n- Subtask 1 (50% số điểm): ~b \\le 10^3~.\n- Subtask 2 (50% số điểm): Không có ràng buộc gì thêm.\n\n## Sample Input\n```text\n2 10\n```\n## Sample Output\n```text\n3\n```\n**Giải thích:**\nTừ ~2~ đến ~10~ có ba số đẹp là: ~6, 8~ và ~10~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ninhbinh2026_bai3"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5352,
+    "problem_code": "hsg12_thanhhoa2026_b1",
+    "title": "HSG12 Thanh Hóa 2026 - Bài 1: Cặp số",
+    "points": 60.0,
+    "public_slug": "hsg12_thanhhoa2026_b1",
+    "problem_url": "/problems/hsg12_thanhhoa2026_b1"
+  },
+  {
+    "id": 5353,
+    "problem_code": "hsg12_thanhhoa2026_b2",
+    "title": "HSG12 Thanh Hóa 2026 - Bài 2: Ô tô bay",
+    "points": 50.0,
+    "public_slug": "hsg12_thanhhoa2026_b2",
+    "problem_url": "/problems/hsg12_thanhhoa2026_b2"
+  },
+  {
+    "id": 5354,
+    "problem_code": "hsg12_thanhhoa2026_b3",
+    "title": "HSG12 Thanh Hóa 2026 - Bài 3: Nguyên tố cùng nhau",
+    "points": 40.0,
+    "public_slug": "hsg12_thanhhoa2026_b3",
+    "problem_url": "/problems/hsg12_thanhhoa2026_b3"
+  },
+  {
+    "id": 5355,
+    "problem_code": "hsg12_thanhhoa2026_b4",
+    "title": "HSG12 Thanh Hóa 2026 - Bài 4: Xâu con",
+    "points": 30.0,
+    "public_slug": "hsg12_thanhhoa2026_b4",
+    "problem_url": "/problems/hsg12_thanhhoa2026_b4"
+  },
+  {
+    "id": 5356,
+    "problem_code": "hsg12_thanhhoa2026_b5",
+    "title": "HSG12 Thanh Hóa 2026 - Bài 5: Bó hoa",
+    "points": 20.0,
+    "public_slug": "hsg12_thanhhoa2026_b5",
+    "problem_url": "/problems/hsg12_thanhhoa2026_b5"
+  }
+]

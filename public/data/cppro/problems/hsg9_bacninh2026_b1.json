@@ -1,0 +1,13 @@
+{
+  "id": 1785,
+  "slug": "hsg9_bacninh2026_b1",
+  "problem_code": "hsg9_bacninh2026_b1",
+  "title": "HSG9 Bắc Ninh 2026 - Bài 1: Tổng ước",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho 3 số nguyên dương ~a,b,c~ ~(a,b,c \\le 10^{12})~. Gọi ~T_a~ là tổng các ước số dương của số ~a~; ~T_b~ là tổng các ước số dương của số ~b~; ~T_c~ là tổng các ước số dương của số ~c~.\n\n**Yêu cầu:** Tìm giá trị lớn nhất trong 3 số ~T_a,T_b,T_c~.\n\n## Input\n\nĐọc từ tệp văn bản TONGUOC.INP gồm 3 số ~a,b,c~ ~(a,b,c \\le 10^{12})~ cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra tệp văn bản TONGUOC.OUT một số duy nhất là kết quả tìm được.\n\n## Sample Input\n\n```text\n8 13 10\n```\n\n## Sample Output\n\n```text\n18\n```\n\n## Note\n\nTổng các ước dương của 8 là 15  \nTổng các ước dương của 13 là 14  \nTổng các ước dương của 10 là 18  \n→ **Tổng ước lớn nhất là 18**\n\n## Subtask\n\n- Subtask 1: có ~70\\%~ test với ~a,b,c \\le 10^6~;\n- Subtask 2: có ~30\\%~ test với ~, b,c \\le 10^{12}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_bacninh2026_b1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 894,
+  "slug": "dtqg_cantho2026_bai2",
+  "problem_code": "dtqg_cantho2026_bai2",
+  "title": "ĐTQG Cần Thơ 2026 - Bài 2: Chia cụm dự án",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Một công ty phát triển đô thị đang lập kế hoạch quản lý $n$ dự án xây dựng dọc trên một trục quốc lộ, các dự án được đánh số thứ tự từ $1$ đến $n$, dự án thứ $i$ nằm kề bên dự án thứ $i+1$ $(1 \\le i < n)$. Dự án thứ $i$ có chỉ số phản ánh lợi nhuận là $a_i$.\n\nĐể tăng khả năng quản lý và tối ưu hóa lợi nhuận, công ty tiến hành phân chia toàn bộ $n$ dự án này thành một số **cụm dự án**. Mỗi cụm phải gồm các dự án **liên tiếp** và có **không quá $k$ dự án**. Mỗi dự án phải thuộc **đúng một cụm**. Chi phí để thành lập bộ máy quản lý cho mỗi cụm dự án là $c$.\n\nLợi nhuận của cụm gồm các dự án từ $l$ đến $r$ $(1 \\le l \\le r \\le n)$ được tính bằng công thức sau:\n\n$$\nP(l,r)=\\left(\\sum_{i=l}^{r}a_i\\right)^2-c\n$$\n\nHãy tìm cách phân chia $n$ dự án thành các cụm sao cho tổng lợi nhuận của tất cả các cụm là lớn nhất.\n\n## Input\n\n- Dòng đầu tiên chứa ba số nguyên dương $n$, $c$ và $k$, lần lượt là số lượng dự án, chi phí quản lý cho mỗi cụm và số dự án tối đa có thể có ở mỗi cụm.\n- Dòng thứ hai chứa $n$ số nguyên $a_1,a_2,\\ldots,a_n$ cho biết chỉ số phản ánh lợi nhuận của từng dự án.\n\n## Output\n\nMột số nguyên duy nhất là tổng lợi nhuận lớn nhất tìm được.\n\n## Sample Input 1\n\n```\n4 5 2\n10 -20 10 10\n```\n\n## Sample Output 1\n\n```\n885\n```\n\n## Sample Input 2\n\n```\n4 5 1\n10 -20 10 10\n```\n\n## Sample Output 2\n\n```\n680\n```\n\n## Subtask\n\n- Ràng buộc chung: $n \\le 10^4$; $c \\le 10^9$; $k \\le n$; $|a_i| \\le 10^4$.\n- Có $60\\%$ số test tương ứng $60\\%$ số điểm có $n \\le 20$.\n- Có $20\\%$ số test khác tương ứng $20\\%$ số điểm có $k=n$ và $a_i \\ge 0$ $(1 \\le i \\le n)$.\n- Có $10\\%$ số test khác tương ứng $10\\%$ số điểm có $n \\le 10^2$.\n- Có $10\\%$ số test khác tương ứng $10\\%$ số điểm không có ràng buộc gì thêm.\n\n## Note\n\n**Giải thích test 1:** Phân thành $3$ cụm dự án:\n\n- Cụm $1$ gồm dự án $1$ với lợi nhuận là $10^2-5=95$.\n- Cụm $2$ gồm dự án $2$ với lợi nhuận là $(-20)^2-5=395$.\n- Cụm $3$ gồm dự án $3$ và $4$ với lợi nhuận là $(10+10)^2-5=395$.\n\nTổng lợi nhuận là $95+395+395=885$.\n\n**Giải thích test 2:** Mỗi cụm chỉ bao gồm $1$ dự án, tổng lợi nhuận là\n\n$$(10^2-5)+((-20)^2-5)+(10^2-5)+(10^2-5)=680.$$",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_cantho2026_bai2"
+}

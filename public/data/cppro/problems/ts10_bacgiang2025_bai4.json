@@ -1,0 +1,13 @@
+{
+  "id": 2048,
+  "slug": "ts10_bacgiang2025_bai4",
+  "problem_code": "ts10_bacgiang2025_bai4",
+  "title": "TS10 Bắc Giang 2025 - Bài 4: Trò chơi xóa số",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một ngày rảnh rỗi, Nam chơi trò chơi với những con số. Nam lấy một số tự nhiên <code class=\"language-math math-inline\">N</code> rồi thực hiện\nbiến đổi thành số mới. Với mỗi cách biến đổi Nam xóa đi một số chữ số liên tiếp của <code class=\"language-math math-inline\">N</code> (nhưng\nkhông xóa hết) Nam nhận được một số mới, nếu số <code class=\"language-math math-inline\">N</code> được chia thành 2 phần thì số mới được ghép từ\nhai phần này và giữ nguyên thứ tự.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy đếm các cách biến đổi như trên để số <code class=\"language-math math-inline\">N</code> mới sau khi biến đổi chia hết cho 3.</p>\n\n<p><em>Lưu ý:</em> Thao tác xóa tại hai vị trí khác nhau sẽ tạo ra hai cách biến đổi khác nhau. Số <code class=\"language-math math-inline\">N</code> giữ\nnguyên được coi là một cách biến đổi.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ file <code>NDEL.INP</code> chứa số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">N</code> có không quá <code class=\"language-math math-inline\">10^{5}</code> chữ số).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra file <code>NDEL.OUT</code> một số nguyên là số cách xóa tìm được.</p>\n\n## Sample Input 1\n\n```text\n2001\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n160300\n```\n\n## Sample Output 2\n\n```text\n5\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Các số mới là: 2001; 201; 201; 21</p>\n\n<p><strong>Ví dụ 2:</strong> Các số mới là: 60300; 0300; 300; 00; 0</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li><em>Subtask 1:</em> Có 50% số test có số các chữ số của <code class=\"language-math math-inline\">N \\le 300</code>;</li>\n<li><em>Subtask 2:</em> Có 25% số test có số các chữ số của <code class=\"language-math math-inline\">N \\le 10^{4}</code>;</li>\n<li><em>Subtask 3:</em> Có 25% số test có số các chữ số của <code class=\"language-math math-inline\">N \\le 10^{5}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bacgiang2025_bai4"
+}

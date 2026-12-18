@@ -1,0 +1,13 @@
+{
+  "id": 88,
+  "slug": "ts10_ptnk2026_bai1",
+  "problem_code": "ts10_ptnk2026_bai1",
+  "title": "TS10 PTNK 2026 - Bài 1: STRING",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho xâu ~S~ gồm các chữ cái Latin thường từ ~a~ tới ~z~.\n\nTa được phép xáo trộn tùy ý vị trí các ký tự trong xâu ~S~, sau đó cắt xâu thành các đoạn con sao cho tất cả các đoạn con thu được đều là xâu đối xứng.\n\nMục tiêu là thực hiện việc cắt sao cho số lượng đoạn con tạo thành là ít nhất có thể.\n\n## Input\n\nGồm ~1~ dòng duy nhất chứa xâu ký tự ~S~ ~(1 \\le |S| \\le 10^6)~, chỉ gồm các chữ cái Latin in thường.\n\n## Output\n\nGhi ra một số nguyên duy nhất là số lượng đoạn con đối xứng ít nhất có thể chia được sau khi đã xáo trộn các ký tự.\n\n## Sample Input\n```\nabacdd\n```\n\n## Sample Output\n```\n2\n```\n\n## Subtask\n\n- ~20\\%~ số test có ~|S| \\le 9~, ~S~ chỉ gồm các ký tự ~a~ và ~b~.\n- ~30\\%~ số test có ~|S| \\le 9~.\n- ~50\\%~ không có ràng buộc thêm.\n\n## Explanation\n\nMột cách sắp xếp và cắt thỏa mãn số xâu đối xứng cắt nhỏ nhất: `cadbda` -> `c | adbda`.\n\nCó thể thấy cần ít nhất ~2~ đoạn con đối xứng.",
+  "statement_pdf_url": "/pdf/af0ffb82-8ac7-4e72-98bf-6f1742a97afa.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ptnk2026_bai1"
+}

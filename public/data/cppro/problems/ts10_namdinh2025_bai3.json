@@ -1,0 +1,13 @@
+{
+  "id": 2006,
+  "slug": "ts10_namdinh2025_bai3",
+  "problem_code": "ts10_namdinh2025_bai3",
+  "title": "TS10 Nam Định 2025 - Bài 3: (2,0 điểm) CẮT DÂY",
+  "difficulty": "medium",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>An có một sợi dây có độ dài n. An thực hiện <code class=\"language-math math-inline\">k</code> lần cắt dây như sau:</p>\n\n<ol>\n<li>Mỗi lần, chọn đoạn dây dài nhất trong các đoạn hiện có.</li>\n<li>Cắt thành 2 đoạn dây theo cách sau:\n<ul>\n<li>Nếu đoạn dây có độ dài chẵn là 2u cắt thành hai đoạn có độ dài u.</li>\n<li>Nếu đoạn dây có độ dài lẻ là 2u + 1 cắt thành hai đoạn có độ dài là <code class=\"language-math math-inline\">u</code> và <code class=\"language-math math-inline\">u + 1</code>.</li>\n</ul>\n</li>\n</ol>\n\n<p>Sau <code class=\"language-math math-inline\">k</code> lần, An có tổng cộng <code class=\"language-math math-inline\">k + 1</code> đoạn dây.</p>\n\n<p><strong>Yêu cầu:</strong> Em hãy cho biết, sau <code class=\"language-math math-inline\">k</code> lần cắt độ dài đoạn dây dài nhất và số lượng đoạn dài nhất An có\nlà bao nhiêu?</p>\n\n<p><strong>Dữ liệu</strong> vào cho trong tệp <code>CATDAY.INP</code>:</p>\n\n<ul>\n<li>Dòng 1: Số nguyên <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">2 \\le n \\le 10^{18}</code>);</li>\n<li>Dòng 2: Số nguyên <code class=\"language-math math-inline\">k</code> (<code class=\"language-math math-inline\">1 \\le k \\le n - 1</code>).</li>\n</ul>\n\n<p><strong>Kết quả</strong> đưa ra tệp <code>CATDAY.OUT</code> gồm hai số là độ dài đoạn dây dài nhất và số lượng đoạn dài nhất\nmà An có sau <code class=\"language-math math-inline\">k</code> lần cắt.</p>\n\n## Sample Input\n\n```text\n100\n5\n```\n\n## Sample Output\n\n```text\n25 2\n```\n\n## Note\n\n<p><em>Lần cắt 1 có 2 đoạn: 50, 50</em><br/><em>Lần cắt 2 có 3 đoạn: 25, 25, 50</em><br/><em>Lần cắt 3 có 4 đoạn: 25, 25, 25, 25</em><br/><em>Lần cắt 4 có 5 đoạn: 12, 13, 25, 25, 25</em><br/><em>Lần cắt 5 có 6 đoạn: 12, 13, 12, 13, 25, 25</em></p>\n\n<p><strong>Giới hạn:</strong></p>\n\n<ul>\n<li>75% số test ứng 75% số điểm có <code class=\"language-math math-inline\">n, k \\le 10^{4}</code>;</li>\n<li>25% số test ứng 25% số điểm không có ràng buộc gì thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_namdinh2025_bai3"
+}

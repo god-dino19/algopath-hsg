@@ -1,0 +1,13 @@
+{
+  "id": 2281,
+  "slug": "hsg9_hungyen2027_b1",
+  "problem_code": "hsg9_hungyen2027_b1",
+  "title": "HSG9 Hưng Yên 2027 - Bài 1: Lát gạch",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một sân trường hình chữ nhật được chia thành ~a~ hàng và ~b~ cột ô vuông bằng nhau. Các ô ở hàng đầu, hàng cuối, cột đầu, cột cuối được lát gạch đỏ; các ô còn lại lát gạch xanh.\n\n![Screenshot 2026-12-09 at 16.49.05.png](/martor/e49cb740-d108-4d8f-8443-4f588ee2d827.png)\n\n**Yêu cầu:** Tính số ô gạch đỏ và số ô gạch xanh.\n\n## Input\n\n**Dữ liệu vào từ tệp văn bản LATGACH.INP gồm:**\n\n- Một dòng gồm hai số nguyên ~a, b~ ~(1 \\le a,b \\le 10^9)~.\n\n## Output\n\n**Kết quả ghi ra tệp văn bản LATGACH.OUT gồm:**\n\n- Hai số nguyên lần lượt là số ô gạch đỏ và số ô gạch xanh.\n\n## Sample Input 1\n\n```text\n4 5\n```\n\n## Sample Output 1\n\n```text\n14 6\n```\n\n## Sample Input 2\n\n```text\n1 7\n```\n\n## Sample Output 2\n\n```text\n7 0\n```\n\n## Note\n\n**Ví dụ 1:** Sân có 20 ô: 6 ô bên trong màu xanh và 14 ô ở biên màu đỏ.\n\n**Ví dụ 2:** Chỉ có một hàng nên cả 7 ô đều màu đỏ.\n\n## Subtask\n\n- Subtask 1: Có 25% số test ứng với 25% số điểm của bài có ~3 \\le a,b \\le 100~;\n- Subtask 2: Có 25% số test ứng với 25% số điểm của bài có ~1 \\le a,b \\le 1000~;\n- Subtask 3: Có 50% số test ứng với 50% số điểm của bài không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/dd0872ae-4833-4170-9c46-db1145943321.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hungyen2027_b1"
+}

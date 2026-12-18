@@ -1,0 +1,13 @@
+{
+  "id": 2081,
+  "slug": "voi2012_b6",
+  "problem_code": "voi2012_b6",
+  "title": "VOI 12 Bài 6: Qua cầu",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Một nhóm $n$ bạn đi tập văn nghệ về khuya. Cả nhóm chỉ có một chiếc đèn pin và phải qua một cây cầu gồm $m$ đoạn, các đoạn được đánh số từ $1$ đến $m$ kể từ vị trí bờ đang đứng sang bờ bên kia. Coi vị trí $n$ bạn đang đứng là đoạn thứ $0$ và đầu cầu bên kia là vị trí $m + 1$. Cây cầu đã cũ, do đó có một số đoạn của cầu đã hỏng và không thể đi vào được, hơn nữa cầu chỉ chịu được sức nặng của không quá hai người. Để qua cầu an toàn các bạn phải tổ chức qua cầu theo cách thức sau: Mỗi lượt chỉ có hai người cầm đèn pin để cùng nhau qua cầu và không được đi vào những vị trí đoạn cầu bị hỏng. Sau khi hai người qua đến đầu cầu bên kia thì những người đã qua cầu phải cử một người đem đèn pin trở lại đầu cầu bên này để các bạn khác tiếp tục qua cầu $\\ldots$ Mỗi đơn vị thời gian, bạn thứ $i$ có thể bước không quá $r_i$ đoạn, nghĩa là nếu bạn $i$ đang ở đoạn thứ $s$ của cây cầu thì bạn có thể di chuyển vào một trong các đoạn thứ $s + 1, s + 2, \\ldots, s + r_i$ nếu đoạn đó không bị hỏng. Việc thực hiện một bước đi đòi hỏi $1$ đơn vị thời gian. Do đó có thể có người qua cầu nhanh hơn, có người qua cầu chậm hơn. Nếu hai bạn đi cùng nhau qua cầu thì họ phải di chuyển qua cầu với thời gian của bạn chậm hơn. Vì đã quá khuya nên cả nhóm bàn nhau tìm cách qua cầu sớm nhất có thể được.\n\n**Yêu cầu.** Cho biết vị trí các đoạn cầu bị hỏng và khả năng di chuyển của từng bạn (được mô tả bởi các số $r_1, r_2, \\ldots, r_n$), hãy tính khoảng thời gian ngắn nhất để $n$ bạn qua được cầu. Giả thiết rằng luôn có cách để cả nhóm vượt qua cầu.\n\n## Input\n\nVào từ file văn bản `CROSS.INP`:\n\n- Dòng thứ nhất chứa hai số nguyên dương $n$ và $m$ tương ứng là số bạn trong nhóm và số đoạn của cây cầu ($n \\le 10000$; $m \\le 100000$);\n- Dòng thứ hai chứa $n$ số nguyên dương $r_1, r_2, \\ldots, r_n$ ($r_i \\le 100$, $i = 1, 2, \\ldots, n$);\n- Dòng thứ ba chứa một xâu gồm $m$ ký tự `'0'` hoặc `'1'` mô tả trạng thái của cây cầu. Ký tự thứ $i$ của xâu là `'0'` nếu đoạn cầu thứ $i$ không bị hỏng có thể đi vào được, là `'1'` nếu đoạn cầu thứ $i$ bị hỏng không thể đi vào được.\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `CROSS.OUT` một số nguyên là khoảng thời gian ngắn nhất để $n$ bạn vượt qua được cây cầu.\n\n## Sample Input\n\n```text\n3 5\n2 2 4\n00100\n```\n\n## Sample Output\n\n```text\n8\n```\n\n## Subtask\n\n- 50% số tests ứng với 50% số điểm của bài có $n \\le 10$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2012_b6"
+}

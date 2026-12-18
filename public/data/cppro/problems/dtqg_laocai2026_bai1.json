@@ -1,0 +1,13 @@
+{
+  "id": 1181,
+  "slug": "dtqg_laocai2026_bai1",
+  "problem_code": "dtqg_laocai2026_bai1",
+  "title": "ĐTQG Lào Cai 2026 - Bài 1: Đếm số phần tử",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho mảng $A$ gồm $n$ số nguyên $A[1], A[2], \\ldots, A[n]$. Có $Q$ truy vấn độc lập, truy vấn thứ $i$ cho ba số nguyên $L, R, K$.\n\nYêu cầu: với mỗi truy vấn $(L,R,K)$, hãy đếm số phần tử của đoạn $A[L..R]$ có giá trị không vượt quá $K$ (nghĩa là đếm số chỉ số $j$ thỏa $L \\le j \\le R$ và $A[j] \\le K$).\n\n## Input\n\n- Dòng 1: chứa hai số nguyên dương $n,Q$ ($n,Q \\le 2 \\times 10^5$).\n- Dòng 2: chứa $n$ số nguyên dương $A[1], A[2], \\ldots, A[n]$ ($A[i] \\le 10^9$, $1 \\le i \\le n$).\n- $Q$ dòng tiếp theo, dòng thứ $t$ chứa ba số nguyên dương $L,R,K$ tương ứng truy vấn thứ $t$ ($L \\le R \\le n$, $K \\le 10^9$, $1 \\le t \\le Q$).\n\nCác số ghi trên cùng dòng cách nhau bởi một dấu cách.\n\n## Output\n\nGồm $Q$ dòng, dòng thứ $t$ ghi một số nguyên duy nhất là số lượng phần tử của đoạn $A[L..R]$ có giá trị không vượt quá $K$ của truy vấn thứ $t$.\n\n## Sample Input\n\n```text\n6 2\n1 2 3 6 5 3\n2 5 3\n3 3 2\n```\n\n## Sample Output\n\n```text\n2\n0\n```\n\n## Subtask\n\n- Có 30% số test khác ứng với 30% số điểm của câu với $1 \\le n,Q \\le 10^3$.\n- Có 30% số test khác ứng với 30% số điểm của câu với $1 \\le n,Q \\le 10^5$.\n- Có 40% số test khác ứng với 40% số điểm của câu không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/4074d50e-2c55-4914-86c1-f8c3f8ff63d8.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2026_bai1"
+}

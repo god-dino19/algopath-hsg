@@ -1,0 +1,13 @@
+{
+  "id": 2109,
+  "slug": "dtqg_dongthap2025_b6",
+  "problem_code": "dtqg_dongthap2025_b6",
+  "title": "ĐTQG Đồng Tháp 2025 - Bài 6: Tạo đồ thị",
+  "difficulty": "hard",
+  "full_score": "2500.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice cần tạo một đồ thị gồm ~n~ đỉnh, các đỉnh được đánh số từ ~1~ đến ~n~, có các tính chất: Vô hướng; Không có khuyên (không có cạnh nối chính nó); Không có cạnh bội (giữa hai đỉnh chỉ có nhiều nhất một cạnh); Liên thông (từ một đỉnh bất kì đều có đường đi tới một đỉnh bất kì khác); Đỉnh ~i~ (~1\\le i\\le n~) có bậc là ~d_i~.\n\n![Đồ thị dãy bậc (2, 1, 1) và đồ thị dãy bậc (2, 2, 2)](/martor/173fc722-ff5b-4510-839b-63a31d41f4bf.png)\n\n**Yêu cầu:** Cho dãy số nguyên dương ~d_1,d_2,\\ldots,d_n~, hãy giúp Alice xây dựng đồ thị thỏa mãn.\n\n## Input\n\nVào từ file văn bản `MKGRAPH.INP`:\n\n- Dòng đầu chứa số nguyên ~n~ (~n\\le10^4~);\n- Dòng thứ hai chứa ~n~ số nguyên dương ~d_1,d_2,\\ldots,d_n~ (~0<d_i<n; d_1+d_2+\\cdots+d_n\\le10^5~). Dữ liệu bảo đảm tồn tại đồ thị thỏa mãn.\n\n## Output\n\nGhi ra file văn bản `MKGRAPH.OUT` gồm một số dòng, mỗi dòng chứa hai số ~i,j~ mô tả một cạnh của đồ thị.\n\n## Ràng buộc\n\n- Có ~30\\%~ số test của bài có ~n\\le5~;\n- Có ~20\\%~ số test khác của bài có tính chất: ~n\\le100~ và đồ thị cần xây dựng có dạng cây;\n- Có ~10\\%~ số test khác của bài có tính chất: Đồ thị cần xây dựng có dạng cây;\n- Có ~20\\%~ số test khác của bài có tính chất: ~n\\le100~;\n- Có ~20\\%~ số test còn lại của bài không có ràng buộc nào thêm.\n\n## Sample Input 1\n\n```text\n3\n2 1 1\n```\n\n## Sample Output 1\n\n```text\n1 2\n1 3\n```\n\n## Sample Input 2\n\n```text\n3\n2 2 2\n```\n\n## Sample Output 2\n\n```text\n1 2\n1 3\n2 3\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2025_b6"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5636,
+    "problem_code": "ts10_kiengiang2025_bai1",
+    "title": "TS10 Kiên Giang 2025 - Bài 1: Tính tiền Taxi",
+    "points": 25.0,
+    "public_slug": "ts10_kiengiang2025_bai1",
+    "problem_url": "/problems/ts10_kiengiang2025_bai1"
+  },
+  {
+    "id": 5637,
+    "problem_code": "ts10_kiengiang2025_bai2",
+    "title": "TS10 Kiên Giang 2025 - Bài 2: Bộ ba số",
+    "points": 25.0,
+    "public_slug": "ts10_kiengiang2025_bai2",
+    "problem_url": "/problems/ts10_kiengiang2025_bai2"
+  },
+  {
+    "id": 5638,
+    "problem_code": "ts10_kiengiang2025_bai3",
+    "title": "TS10 Kiên Giang 2025 - Bài 3: Bội số nguyên tố",
+    "points": 25.0,
+    "public_slug": "ts10_kiengiang2025_bai3",
+    "problem_url": "/problems/ts10_kiengiang2025_bai3"
+  },
+  {
+    "id": 5639,
+    "problem_code": "ts10_kiengiang2025_bai4",
+    "title": "TS10 Kiên Giang 2025 - Bài 4: Căn hộ",
+    "points": 25.0,
+    "public_slug": "ts10_kiengiang2025_bai4",
+    "problem_url": "/problems/ts10_kiengiang2025_bai4"
+  }
+]

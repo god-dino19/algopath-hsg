@@ -1,0 +1,179 @@
+[
+  {
+    "id": 1,
+    "name": "HSG Quốc gia",
+    "description": "Học sinh giỏi cấp Quốc gia",
+    "icon": "Trophy",
+    "color_config": {
+      "banner": "#F59E0B",
+      "iconBox": "#D97706",
+      "progress": "#F59E0B",
+      "iconBorder": "#92400E"
+    },
+    "order": 0,
+    "is_default": false,
+    "paper_count": 40,
+    "created_at": "2026-05-15T23:57:02.505603+07:00",
+    "updated_at": "2026-05-15T23:57:02.505622+07:00"
+  },
+  {
+    "id": 2,
+    "name": "HSG Quốc tế",
+    "description": "IOI, APIO và các kỳ thi quốc tế",
+    "icon": "Globe",
+    "color_config": {
+      "banner": "#F97316",
+      "iconBox": "#EA580C",
+      "progress": "#F97316",
+      "iconBorder": "#9A3412"
+    },
+    "order": 1,
+    "is_default": false,
+    "paper_count": 0,
+    "created_at": "2026-05-15T23:57:02.509692+07:00",
+    "updated_at": "2026-05-15T23:57:02.509705+07:00"
+  },
+  {
+    "id": 3,
+    "name": "HSG THCS",
+    "description": "Học sinh giỏi THCS cấp Tỉnh / Thành phố",
+    "icon": "MapPin",
+    "color_config": {
+      "banner": "#2563EB",
+      "iconBox": "#1D4ED8",
+      "progress": "#2563EB",
+      "iconBorder": "#1E3A8A"
+    },
+    "order": 2,
+    "is_default": false,
+    "paper_count": 30,
+    "created_at": "2026-05-15T23:57:02.511243+07:00",
+    "updated_at": "2026-07-29T15:05:51.537526+07:00"
+  },
+  {
+    "id": 4,
+    "name": "HSG THPT",
+    "description": "Học sinh giỏi cấp THPT",
+    "icon": "School",
+    "color_config": {
+      "banner": "#8B5CF6",
+      "iconBox": "#7C3AED",
+      "progress": "#8B5CF6",
+      "iconBorder": "#5B21B6"
+    },
+    "order": 3,
+    "is_default": false,
+    "paper_count": 33,
+    "created_at": "2026-05-15T23:57:02.512790+07:00",
+    "updated_at": "2026-05-15T23:57:02.512800+07:00"
+  },
+  {
+    "id": 5,
+    "name": "Tuyển sinh 10 Chuyên",
+    "description": "Đề thi vào lớp 10 chuyên Tin",
+    "icon": "GraduationCap",
+    "color_config": {
+      "banner": "#10B981",
+      "iconBox": "#059669",
+      "progress": "#10B981",
+      "iconBorder": "#065F46"
+    },
+    "order": 4,
+    "is_default": false,
+    "paper_count": 60,
+    "created_at": "2026-05-15T23:57:02.514742+07:00",
+    "updated_at": "2026-05-15T23:57:02.514752+07:00"
+  },
+  {
+    "id": 6,
+    "name": "Olympic 30/4",
+    "description": "Olympic truyền thống 30 tháng 4",
+    "icon": "Flame",
+    "color_config": {
+      "banner": "#F43F5E",
+      "iconBox": "#E11D48",
+      "progress": "#F43F5E",
+      "iconBorder": "#9F1239"
+    },
+    "order": 5,
+    "is_default": false,
+    "paper_count": 0,
+    "created_at": "2026-05-15T23:57:02.516336+07:00",
+    "updated_at": "2026-05-15T23:57:02.516345+07:00"
+  },
+  {
+    "id": 7,
+    "name": "ICPC",
+    "description": "Lập trình thi đấu đồng đội",
+    "icon": "Code2",
+    "color_config": {
+      "banner": "#6366F1",
+      "iconBox": "#4F46E5",
+      "progress": "#6366F1",
+      "iconBorder": "#3730A3"
+    },
+    "order": 6,
+    "is_default": false,
+    "paper_count": 0,
+    "created_at": "2026-05-15T23:57:02.517811+07:00",
+    "updated_at": "2026-05-15T23:57:02.517819+07:00"
+  },
+  {
+    "id": 8,
+    "name": "Olympic Sinh viên",
+    "description": "Tin học sinh viên toàn quốc",
+    "icon": "Users",
+    "color_config": {
+      "banner": "#06B6D4",
+      "iconBox": "#0891B2",
+      "progress": "#06B6D4",
+      "iconBorder": "#0E7490"
+    },
+    "order": 7,
+    "is_default": false,
+    "paper_count": 0,
+    "created_at": "2026-05-15T23:57:02.519175+07:00",
+    "updated_at": "2026-05-15T23:57:02.519185+07:00"
+  },
+  {
+    "id": 9,
+    "name": "Khác",
+    "description": "Các đề thi khác",
+    "icon": "FileText",
+    "color_config": {
+      "banner": "#64748B",
+      "iconBox": "#475569",
+      "progress": "#64748B",
+      "iconBorder": "#334155"
+    },
+    "order": 999,
+    "is_default": true,
+    "paper_count": 6,
+    "created_at": "2026-05-15T23:57:02.520714+07:00",
+    "updated_at": "2026-12-18T17:52:16.523624+07:00"
+  },
+  {
+    "id": 10,
+    "name": "Tin học trẻ",
+    "description": "Kỳ thi tin học trẻ",
+    "icon": "Trophy",
+    "color_config": {},
+    "order": 8,
+    "is_default": false,
+    "paper_count": 4,
+    "created_at": "2026-06-10T23:01:07.980056+07:00",
+    "updated_at": "2026-06-16T18:10:30.724151+07:00"
+  },
+  {
+    "id": 11,
+    "name": "Chọn đội tuyển HSGQG",
+    "description": "Tổng hợp các đề chọn ĐTQG các tỉnh",
+    "icon": "School",
+    "color_config": {},
+    "order": 0,
+    "is_default": false,
+    "paper_count": 107,
+    "created_at": "2026-06-29T23:15:23.686818+07:00",
+    "updated_at": "2026-06-29T23:15:23.686839+07:00"
+  }
+]

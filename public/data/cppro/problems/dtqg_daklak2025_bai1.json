@@ -1,0 +1,13 @@
+{
+  "id": 1115,
+  "slug": "dtqg_daklak2025_bai1",
+  "problem_code": "dtqg_daklak2025_bai1",
+  "title": "ĐTQG Đăk Lăk 2025 - Bài 1: Số học",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "An là một học sinh giỏi Toán, đặc biệt rất đam mê các bài toán số học. Trong bài tập lần này, thầy giáo giao cho An một bài toán tưởng chừng như rất dễ nhưng lại mang đến cho An một thử thách mới. An nhận được một dãy $A$ gồm $N$ số nguyên $a_1, a_2, \\ldots, a_N$. Bài toán đặt ra là với mỗi $a_i$ $(1 \\le i \\le N)$, hãy tìm số nguyên $x$ $(1 \\le x \\le a_i)$ có số lượng ước nguyên dương lớn nhất. Nếu có nhiều số $x$ thỏa mãn yêu cầu thì chọn số có giá trị nhỏ nhất. Mặc dù đã giải xong, nhưng An muốn kiểm tra lại kết quả có đúng chính xác hay chưa.\n\n**Yêu cầu:** Là một học sinh giỏi môn Tin học, em hãy lập trình tính kết quả bài toán để giúp An đối chiếu.\n\n## Input\n\nĐọc từ tệp **BAI1.INP** có cấu trúc:\n\n- Dòng đầu tiên chứa số nguyên dương $N$ $(N \\le 10^5)$;\n- $N$ dòng tiếp theo, dòng thứ $i$ chứa số nguyên dương $a_i$ $(a_i \\le 10^{18})$.\n\n## Output\n\nGhi ra tệp **BAI1.OUT** gồm $N$ dòng:\n\n- Dòng thứ $i$ ghi hai số nguyên dương, số thứ nhất là số $x$ tìm được ứng với số $a_i$, số thứ hai là số lượng ước nguyên dương của $x$. Hai số cách nhau một khoảng trắng.\n\n## Sample Input\n\n```text\n2\n19\n200\n```\n\n## Sample Output\n\n```text\n12 6\n180 18\n```\n\n## Note\n\nVới $a_1 = 19$, trong các số từ $1$ đến $19$, ta tìm được số $12$ và $18$ đều có số lượng ước nhiều nhất là $6$ ước.\n\n## Subtask\n\n- Có 25% số test tương ứng 25% số điểm với $N \\le 10^2,\\ a_i \\le 10^3$;\n- Có 25% số test tương ứng 25% số điểm với $N,\\ a_i \\le 10^3$;\n- Có 30% số test tương ứng 30% số điểm với $a_i \\le 10^6$;\n- Có 20% số test tương ứng 20% số điểm không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_daklak2025_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2155,
+  "slug": "dtqg_quangtri2025_b4",
+  "problem_code": "dtqg_quangtri2025_b4",
+  "title": "ĐTQG Quảng Trị 2025 - Vòng 2 - Bài 1: Ghép cặp",
+  "difficulty": "medium",
+  "full_score": "1850.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một buổi sinh hoạt tập thể có ~N~ bạn nam và ~N~ bạn nữ tham gia. Để thực hiện một trò chơi, mỗi bạn nam sẽ ghép với một bạn nữ thành một cặp. Các bạn nữ xếp thành một hàng ngang, bạn đầu tiên có số hiệu là ~1~, bạn thứ hai có số hiệu là ~2~, ..., bạn cuối cùng có số hiệu là ~N~. Các bạn nam cũng được gán số hiệu từ ~1~ đến ~N~. Mỗi lượt chơi tương ứng, với một cách ghép cặp là cách mỗi bạn nam tìm cho mình một bạn nữ để ghép thành một cặp.\n\n**Yêu cầu:** Cho hai số nguyên không âm ~A,B~. Có bao nhiêu cách ghép cặp mà số lượng các cặp ghép có số hiệu của bạn nam trùng với số hiệu của bạn nữ nằm trong khoảng từ ~A~ đến ~B~.\n\n## Input\n\nGồm một dòng ba số nguyên ~N,A,B~ (~1\\le N\\le 4\\cdot 10^6~, ~0\\le A,B\\le N~) các số cách nhau một dấu cách.\n\n## Output\n\nGồm một dòng ghi một số là số dư của số lượng cách ghép cặp thỏa mãn yêu cầu khi chia cho ~10^9+7~.\n\n## Sample Input\n\n```text\n3 0 3\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\nMô tả cách ghép tương ứng với các bạn nam trên ví dụ như sau:\n\nVới ~N=3~, ~A=0~ và ~B=3~:\n\n- Có hai cách ghép sao cho không có cặp nào có số hiệu trùng nhau: ~2,3,1~; ~3,1,2~.\n- Có ba cách ghép sao cho có đúng 1 cặp có số hiệu trùng nhau: ~1,3,2~; ~3,2,1~; ~2,1,3~.\n- Không có cách ghép nào sao cho có đúng 2 cặp có số hiệu trùng nhau, nếu có hai cặp có số hiệu trùng nhau thì cặp còn lại sẽ luôn có số hiệu trùng nhau.\n- Chỉ có một cách ghép sao cho có 3 cặp có số hiệu trùng nhau: ~1,2,3~.\n\nVậy có tất cả: ~2+3+0+1=6~ cách ghép thỏa mãn yêu cầu.\n\n## Subtask\n\n- Subtask 1 (~15\\%~): ~N\\le 10~.\n- Subtask 2 (~15\\%~): ~N\\le 14~.\n- Subtask 3 (~22\\%~): ~A=B=0~.\n- Subtask 4 (~17\\%~): ~N\\le 1000~.\n- Subtask 5 (~20\\%~): ~N\\le 4\\cdot 10^5~.\n- Subtask 6 (~11\\%~): Không còn ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangtri2025_b4"
+}

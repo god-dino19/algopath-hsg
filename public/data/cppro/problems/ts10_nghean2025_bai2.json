@@ -1,0 +1,13 @@
+{
+  "id": 2063,
+  "slug": "ts10_nghean2025_bai2",
+  "problem_code": "ts10_nghean2025_bai2",
+  "title": "TS10 Nghệ An 2025 - Bài 2: HỘP QUÀ MAY MẮN",
+  "difficulty": "hard_mid",
+  "full_score": "1450.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong một buổi ngoại khóa của Câu lạc bộ Tin học, giáo viên tổ chức trò chơi tìm “Hộp quà may mắn”.\nCác đội chơi sẽ nhận được một xâu <code class=\"language-math math-inline\">S</code> chỉ gồm các ký tự số. Mỗi đội phải tìm được mã số của hộp quà\nmay mắn. Mã số cần tìm là số lượng xâu con trong xâu <code class=\"language-math math-inline\">S</code> tạo thành số đặc biệt. Số đặc biệt là số chia\nhết cho 97 và có tổng các chữ số chia hết cho 3. Chấp nhận các số có chữ số 0 đứng đầu.</p>\n\n<p>Em hãy viết chương trình tìm ra mã số của hộp quà may mắn.</p>\n\n<p><strong>Yêu cầu:</strong> Đưa ra số lượng xâu con trong xâu <code class=\"language-math math-inline\">S</code> tạo thành số đặc biệt là mã số của hộp quà may mắn\ncần tìm.</p>\n\n<p><strong>Dữ liệu vào:</strong> Từ tệp văn bản <code>LUCKY.INP</code> gồm một dòng là xâu ký tự <code class=\"language-math math-inline\">S</code> có độ dài xâu <code class=\"language-math math-inline\">|S| \\le 10^{5}</code>.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp văn bản <code>LUCKY.OUT</code> gồm một dòng ghi số lượng xâu con trong xâu <code class=\"language-math math-inline\">S</code> tạo thành\nsố đặc biệt.</p>\n\n## Sample Input\n\n```text\n2910\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\n<p>Có 3 số đặc biệt là 291, 2910, 0.</p>\n\n<p><strong>Giới hạn:</strong></p>\n\n<ul>\n<li>50% số test ứng với độ dài xâu <code class=\"language-math math-inline\">|S| \\le 300</code>;</li>\n<li>30% số test ứng với độ dài xâu <code class=\"language-math math-inline\">|S| \\le 10^{3}</code>;</li>\n<li>20% số test ứng với độ dài xâu <code class=\"language-math math-inline\">|S| \\le 10^{5}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_nghean2025_bai2"
+}

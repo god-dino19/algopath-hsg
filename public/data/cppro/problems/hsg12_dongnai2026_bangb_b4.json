@@ -1,0 +1,13 @@
+{
+  "id": 1922,
+  "slug": "hsg12_dongnai2026_bangb_b4",
+  "problem_code": "hsg12_dongnai2026_bangb_b4",
+  "title": "HSG12 Đồng Nai 2026 - Bài 4: Số nguyên tố (Bảng B)",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong giờ học toán tại lớp, cô giáo muốn kiểm tra các bạn ai nhanh trí hơn và tính toán nhanh\nhơn. Cô cho các bạn hai số nguyên dương <code class=\"language-math math-inline\">N</code> và <code class=\"language-math math-inline\">M</code>, các bạn có nhiệm vụ tìm tất cả các số nguyên tố\ntừ <code class=\"language-math math-inline\">N</code> đến M. Sau đó <strong>cộng tất cả các chữ số của các số nguyên tố</strong> đó lại. Bạn nào làm nhanh và\nchính xác nhất cô sẽ tặng cho một bông hoa điểm 10.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy tính tổng các chữ số của các số nguyên tố tìm được từ <code class=\"language-math math-inline\">N</code> đến M.</p>\n\n<p><strong>Input:</strong> Đọc dữ liệu từ tệp <code>NGUYENTO.INP</code> gồm hai số nguyên dương <code class=\"language-math math-inline\">N</code>, <code class=\"language-math math-inline\">M</code> (<code class=\"language-math math-inline\">1 \\le N &lt; M \\le 10^{5}</code>)</p>\n\n<p><strong>Output:</strong> Ghi ra tệp <code>NGUYENTO.OUT</code> tổng các chữ số của tất cả các số nguyên tố tìm được.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Subtask 1: <code class=\"language-math math-inline\">1 \\le N &lt; M \\le 10^{3}</code></li>\n<li>Subtask 2: Không ràng buộc gì thêm</li>\n</ul>\n\n## Sample Input\n\n```text\n3 20\n```\n\n## Sample Output\n\n```text\n39\n```\n\n## Note\n\n<p>Các số nguyên tố: 3, 5, 7, 11, 13, 17, 19.<br/>Tổng các chữ số: <code class=\"language-math math-inline\">3 + 5 + 7 + 1 + 1 + 1 + 3 + 1 + 7 + 1 + 9 = 39</code></p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dongnai2026_bangb_b4"
+}

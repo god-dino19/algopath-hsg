@@ -1,0 +1,13 @@
+{
+  "id": 1860,
+  "slug": "hsg12_phutho2026_b2",
+  "problem_code": "hsg12_phutho2026_b2",
+  "title": "HSG12 Phú Thọ 2026 - Bài 2: Đếm số nguyên tố",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ba số nguyên dương ~L,R,k~. Hãy đếm số lượng các số nguyên tố trong đoạn ~[L;R]~ mà có tổng chữ số chia hết cho ~k~.\n\n## Dữ liệu\n\n- Gồm một dòng chứa ba số nguyên dương ~L,R,k~ ~(1\\le L\\le R\\le 10^7,\\ 1\\le k\\le 100)~.\n\n## Kết quả\n\n- Ghi ra một số nguyên là kết quả tìm được.\n\n## Sample Input 1\n\n```text\n1 10 2\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\n19 88 8\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n### Giải thích\n\n1. Trong đoạn ~[1;10]~ có các số nguyên tố là 2,3,5,7. Trong đó chỉ có số 2 có tổng chữ số chia hết cho 2.\n2. Các số thỏa mãn điều kiện là: 53, 71, 79.\n\n## Ràng buộc\n\n- **Subtask 1:** 35% điểm, ~1\\le L,R\\le 10~;\n- **Subtask 2:** 20% điểm, ~1\\le L\\le R\\le 100~;\n- **Subtask 3:** 45% điểm còn lại không có thêm ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_phutho2026_b2"
+}

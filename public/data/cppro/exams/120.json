@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4718,
+    "problem_code": "dtqg_laocai2026_bai1",
+    "title": "ĐTQG Lào Cai 2026 - Bài 1: Đếm số phần tử",
+    "points": 70.0,
+    "public_slug": "dtqg_laocai2026_bai1",
+    "problem_url": "/problems/dtqg_laocai2026_bai1"
+  },
+  {
+    "id": 4719,
+    "problem_code": "dtqg_laocai2026_bai2",
+    "title": "ĐTQG Lào Cai 2026 - Bài 2: Du lịch",
+    "points": 70.0,
+    "public_slug": "dtqg_laocai2026_bai2",
+    "problem_url": "/problems/dtqg_laocai2026_bai2"
+  },
+  {
+    "id": 4720,
+    "problem_code": "dtqg_laocai2026_bai3",
+    "title": "ĐTQG Lào Cai 2026 - Bài 3: Trạm cứu hộ",
+    "points": 60.0,
+    "public_slug": "dtqg_laocai2026_bai3",
+    "problem_url": "/problems/dtqg_laocai2026_bai3"
+  },
+  {
+    "id": 4721,
+    "problem_code": "dtqg_laocai2026_bai4",
+    "title": "ĐTQG Lào Cai 2026 - Bài 4: Đường đua",
+    "points": 70.0,
+    "public_slug": "dtqg_laocai2026_bai4",
+    "problem_url": "/problems/dtqg_laocai2026_bai4"
+  },
+  {
+    "id": 4722,
+    "problem_code": "dtqg_laocai2026_bai5",
+    "title": "ĐTQG Lào Cai 2026 - Bài 5: Cây con gốc v",
+    "points": 70.0,
+    "public_slug": "dtqg_laocai2026_bai5",
+    "problem_url": "/problems/dtqg_laocai2026_bai5"
+  },
+  {
+    "id": 4723,
+    "problem_code": "dtqg_laocai2026_bai6",
+    "title": "ĐTQG Lào Cai 2026 - Bài 6: Du lịch",
+    "points": 60.0,
+    "public_slug": "dtqg_laocai2026_bai6",
+    "problem_url": "/problems/dtqg_laocai2026_bai6"
+  }
+]

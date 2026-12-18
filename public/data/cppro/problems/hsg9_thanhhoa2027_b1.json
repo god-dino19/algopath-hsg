@@ -1,0 +1,13 @@
+{
+  "id": 2344,
+  "slug": "hsg9_thanhhoa2027_b1",
+  "problem_code": "hsg9_thanhhoa2027_b1",
+  "title": "HSG9 Thanh Hóa 2027 - Bài 1: Nhật ký trạm đo",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một trạm quan trắc ghi nhận độ biến thiên của một đại lượng trong ~n~ ngày liên tiếp. Mỗi ngày có một số nguyên ~a_i~: số dương biểu thị tăng, số âm biểu thị giảm, số 0 biểu thị không đổi.\n\n**Yêu cầu:** Hãy tính ba chỉ số sau:\n\n- ~P~: Tổng tất cả các giá trị ~a_i~ dương (ngày có ~a_i \\le 0~ không đóng góp vào tổng).\n- ~R~: Số ngày lập kỷ lục, tức là ngày có ~a_i~ lớn hơn nghiêm ngặt tất cả các giá trị của những ngày trước đó. Ngày đầu tiên luôn được tính là một ngày lập kỷ lục.\n- ~L~: Số ngày nhiều nhất trong một đoạn liên tiếp có các giá trị không giảm, tức ~a_k \\le a_{k+1}~ với mọi cặp ngày kề nhau trong đoạn.\n\n**Dữ liệu vào từ file văn bản NHATKY.INP:**\n\n- Dòng đầu tiên chứa số nguyên dương ~n~ (~1 \\le n \\le 3 \\times 10^5~).\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ (~-10^9 \\le a_i \\le 10^9~), cách nhau bởi dấu cách.\n\n**Kết quả ghi ra file văn bản NHATKY.OUT:** Một dòng duy nhất gồm ba số nguyên ~P~ ~R~ ~L~, cách nhau bởi một dấu cách.\n\n## Ví dụ\n\n### NHATKY.INP\n```\n7\n-2 3 3 -1 5 5 1\n```\n\n### NHATKY.OUT\n```\n17 3 3\n```\n\n**Giải thích**\n\nTổng các giá trị dương là ~3+3+5+5+1=17~. Các ngày lập kỷ lục là ngày 1 (~-2~), ngày 2 (3) và ngày 5 (5) → ~R=3~. Đoạn liên tiếp không giảm dài nhất là ~[-2,3,3]~ và ~[-1,5,5]~, đều có độ dài ~L=3~.\n\n**Ràng buộc:**\n\n- Có 30% số test ứng với 30% số điểm có ~n \\le 2000~ và ~0 \\le a_i \\le 10^4~.\n- 20% số test tiếp theo ứng với 20% số điểm có ~n \\le 2000~.\n- 50% số test còn lại ứng với 50% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thanhhoa2027_b1"
+}

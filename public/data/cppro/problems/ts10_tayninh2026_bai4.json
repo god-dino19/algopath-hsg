@@ -1,0 +1,13 @@
+{
+  "id": 122,
+  "slug": "ts10_tayninh2026_bai4",
+  "problem_code": "ts10_tayninh2026_bai4",
+  "title": "TS10 Tây Ninh 2026 - Bài 4: Phạm vi",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một nhà khoa học đã ghi lại dữ liệu đo lường vào một dãy ~A~ gồm ~N~ giá trị, với mỗi phần tử ~A[l]~ là kết quả đo ở vị trí thứ ~l~.\n\nDo tính chất của thí nghiệm, bạn sẽ nhận được ~Q~ lần yêu cầu truy vấn. Mỗi truy vấn bao gồm hai ngưỡng giá trị ~L~ và ~R~.\n\n**Yêu cầu:** Hãy đếm số lượng phần tử của dãy ~A~ thỏa mãn ~L \\le A[i] \\le R~.\n\n## Dữ liệu vào\n\n- Dòng đầu tiên chứa hai số nguyên dương ~N~ và ~Q~ (~1 \\le N \\le 10^5~, ~1 \\le Q \\le 10^5~).\n- Dòng thứ hai chứa ~N~ số nguyên ~A[1], A[2], \\ldots, A[N]~ (~-10^9 \\le A[i] \\le 10^9~).\n- ~Q~ dòng tiếp theo, mỗi dòng chứa hai số nguyên ~L~ và ~R~ (~-10^9 \\le L \\le R \\le 10^9~).\n\n## Kết quả\n\nIn ~Q~ dòng, mỗi dòng chứa số lượng phần tử trong dãy ~A~ thỏa mãn điều kiện phạm vi của truy vấn tương ứng.\n\n### Điểm số (Subtasks)\n\n- **Subtask 1 (40% số điểm):** ~N, Q \\le 1000~.\n- **Subtask 2 (30% số điểm):** ~N, Q \\le 10^5~; dãy ~A~ đã được sắp xếp tăng.\n- **Subtask 3 (30% số điểm):** ~N, Q \\le 10^5~.\n\n## Ví dụ\n\n### Input:\n```\n6 3\n10 3 5 8 3 5\n3 5\n10 12\n3 3\n```\n\n### Output:\n```\n4\n1\n2\n```\n\n### Giải thích:\n\n- Truy vấn 1 ~(3, 5)~: Có 4 phần tử thỏa mãn là ~\\{3, 5, 3, 5\\}~.\n- Truy vấn 2 ~(10, 12)~: Có 1 phần tử thỏa mãn là ~\\{10\\}~.\n- Truy vấn 3 ~(3, 3)~: Có 2 phần tử thỏa mãn là ~\\{3, 3\\}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_tayninh2026_bai4"
+}

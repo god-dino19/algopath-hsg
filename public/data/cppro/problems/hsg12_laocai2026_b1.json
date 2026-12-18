@@ -1,0 +1,13 @@
+{
+  "id": 1946,
+  "slug": "hsg12_laocai2026_b1",
+  "problem_code": "hsg12_laocai2026_b1",
+  "title": "HSG12 Lào Cai 2026 - Bài 1: Ước số",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho hai số nguyên dương <code class=\"language-math math-inline\">a</code> và b. Hãy đếm số lượng ước nguyên dương của tích <code class=\"language-math math-inline\">a</code> và b.</p>\n\n<p><strong>Dữ liệu vào từ bàn phím gồm:</strong></p>\n\n<ul>\n<li>Dòng 1: chứa số nguyên dương <code class=\"language-math math-inline\">T</code> (<code class=\"language-math math-inline\">T \\le 10^{4}</code>) là số lượng bộ số (<code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>).</li>\n<li><code class=\"language-math math-inline\">T</code> dòng tiếp theo, mỗi dòng chứa một bộ số nguyên dương <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code> (<code class=\"language-math math-inline\">a, b \\le 10^{6}</code>).</li>\n</ul>\n\n<p><strong>Kết quả ghi ra màn hình:</strong></p>\n\n<ul>\n<li>Gồm <code class=\"language-math math-inline\">T</code> dòng, mỗi dòng chứa một số nguyên là số lượng ước nguyên dương của tích <code class=\"language-math math-inline\">a</code> và <code class=\"language-math math-inline\">b</code> tương\nứng với dữ liệu vào.</li>\n</ul>\n\n## Sample Input\n\n```text\n2\n2 4\n6 7\n```\n\n## Sample Output\n\n```text\n4\n8\n```\n\n## Note\n\n<p>- Tích của <code class=\"language-math math-inline\">2 \\times 4 = 8</code>, số 8 có 4 ước nguyên dương.<br/>- Tích của <code class=\"language-math math-inline\">6 \\times 7 = 42</code>, số 42 có 8 ước nguyên dương.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 80% số test có <code class=\"language-math math-inline\">T = 1</code>; <code class=\"language-math math-inline\">a, b \\le 10^{3}</code>.</li>\n<li>Có 20% số test còn lại có <code class=\"language-math math-inline\">T = 10^{4}</code>; <code class=\"language-math math-inline\">a, b \\le 10^{6}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_laocai2026_b1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1983,
+  "slug": "ts10_bentre2025_bai4",
+  "problem_code": "ts10_bentre2025_bai4",
+  "title": "TS10 Bến Tre 2025 - Bài 4: XÂU ĐỐI XỨNG",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong giờ Tin học, khi được giới thiệu về dữ liệu xâu Tí rất ấn tượng với xâu đối xứng\n(Palindrome - xâu đọc xuôi và đọc ngược đều giống nhau). “aba”, “Ab121bA” là những xâu đối xứng.</p>\n\n<p><strong>Yêu cầu:</strong> Cho xâu <code class=\"language-math math-inline\">S</code> độ dài <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">0 &lt; n &lt; 100</code>), tìm xâu đối xứng ngắn nhất có thể tạo ra từ <code class=\"language-math math-inline\">S</code>\nbằng cách chèn thêm các ký tự vào vị trí bất kỳ. Kết quả là độ dài của xâu đối xứng ngắn nhất\nnày.</p>\n\n<p><strong>Dữ liệu vào:</strong> Đọc từ tệp văn bản <code>PALIN.INP</code> một xâu S.</p>\n\n<p><strong>Dữ liệu ra:</strong> Ghi vào tệp văn bản <code>PALIN.OUT</code> một số nguyên duy nhất là độ dài của xâu đối xứng\nngắn nhất tìm được.</p>\n\n## Sample Input 1\n\n```text\naa\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\nAb2bd\n```\n\n## Sample Output 2\n\n```text\n7\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> “aa” đã là xâu đối xứng</p>\n\n<p><strong>Ví dụ 2:</strong> “Ab2bd” chèn thêm 2 ký tự để trở thành xâu đối xứng “dAb2bAd”</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bentre2025_bai4"
+}

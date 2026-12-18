@@ -1,0 +1,13 @@
+{
+  "id": 1548,
+  "slug": "dtqg_dongnai2025_bai6",
+  "problem_code": "dtqg_dongnai2025_bai6",
+  "title": "ĐTQG Đồng Nai 2025 - Bài 6: Hình vuông",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên mặt phẳng với hệ toạ độ ~Oxy~ có ~n~ điểm. Các điểm được đánh số từ ~1~ tới ~n~, điểm thứ ~i~ có toạ độ ~(x_i,y_i)~. Ta nói một điểm được phủ bởi một hình vuông nếu điểm đó nằm ở miền trong của hình vuông hoặc nằm trên cạnh hình vuông (các cạnh song song với trục toạ độ).\n\n**Câu hỏi 1.** Tìm hai hình vuông có cạnh song song với trục toạ độ, kích thước ~k\\times k~, được phép giao nhau, sao cho phủ hết tất cả ~n~ điểm đã cho.\n\n**Câu hỏi 2.** Tìm hai hình vuông có cạnh song song với trục toạ độ, kích thước ~k\\times k~, không có điểm chung, sao cho phủ hết tất cả ~n~ điểm đã cho.\n\nVới loại câu hỏi đã cho, hãy tìm giá trị ~k~ nhỏ nhất để hai hình vuông thoả mãn.\n\n## Input\n\nĐọc từ tệp `HV.INP`:\n\n- Dòng đầu chứa hai số nguyên dương ~C,q~ (~C\\le100~, ~q\\in\\{1,2\\}~) — số bộ dữ liệu và loại câu hỏi.\n- Mỗi bộ dữ liệu gồm một dòng chứa ~n~ (~1\\le n\\le10^5~), sau đó là ~n~ dòng chứa ~x_i,y_i~ (~-10^9\\le x_i,y_i\\le10^9~).\n\n## Output\n\nGhi ra tệp `HV.OUT`: ứng với mỗi bộ dữ liệu, in ra một số nguyên duy nhất là giá trị nhỏ nhất của ~k~ thoả mãn câu hỏi kiểu ~q~.\n\n## Scoring\n\n- Subtask 1 (50%): ~1 \\le n \\le 1000~.\n- Subtask 2 (50%): ~1000 < n \\le 10^5~.\n\n## Sample 1\n\n### Input\n\n```text\n2 2\n6\n2 2\n3 3\n2 4\n4 5\n5 5\n6 7\n7\n1 1\n4 2\n6 3\n1 4\n3 5\n5 5\n6 6\n```\n\n### Output\n\n```text\n2\n4\n```\n\n## Sample 2\n\n### Input\n\n```text\n1 1\n5\n2 2\n3 3\n2 4\n4 5\n5 5\n```\n\n### Output\n\n```text\n2\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2025_bai6"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2054,
+  "slug": "ts10_khanhhoa2025_bai2",
+  "problem_code": "ts10_khanhhoa2025_bai2",
+  "title": "TS10 Khánh Hòa 2025 - Bài 2",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Có <code class=\"language-math math-inline\">n</code> thẻ bài trên bàn, trên tấm thẻ thứ <code class=\"language-math math-inline\">i</code> (<code class=\"language-math math-inline\">1 \\le i \\le n</code>) ghi số <code class=\"language-math math-inline\">a_{i}</code>. Mặt có ghi số của tấm thẻ được\nđặt úp xuống mặt bàn.</p>\n\n<p>Có <code class=\"language-math math-inline\">m</code> học sinh lần lượt tham gia lật thẻ, mỗi học sinh được chọn hai tấm thẻ bất kỳ, sau đó để tấm\nthẻ có số nhỏ hơn lại trên bàn và mang tấm thẻ có số lớn hơn về, nếu hai tấm thẻ có số bằng nhau\nthì học sinh có thể chọn mang về một tấm thẻ bất kì trong hai tấm thẻ đó.</p>\n\n<p><strong>Yêu cầu:</strong> Gọi <code class=\"language-math math-inline\">s</code> là tổng các số trên thẻ mà các học sinh mang về. Hãy cho biết giá trị lớn nhất\ncủa <code class=\"language-math math-inline\">s</code> có thể là bao nhiêu?</p>\n\n<p><strong>Dữ liệu vào:</strong> Từ tệp văn bản <code>CAU2.INP</code>:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa lần lượt hai số nguyên dương <code class=\"language-math math-inline\">n</code>, <code class=\"language-math math-inline\">m</code> (<code class=\"language-math math-inline\">1 \\le m &lt; n \\le 10^{5}</code>);</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">1 \\le a_{i} \\le 10^{9}</code>; <code class=\"language-math math-inline\">1 \\le i \\le n</code>).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi vào tệp văn bản <code>CAU2.OUT</code> một số nguyên duy nhất cho biết kết quả bài toán.</p>\n\n## Sample Input 1\n\n```text\n6 4\n5 3 7 8 1 4\n```\n\n## Sample Output 1\n\n```text\n24\n```\n\n## Sample Input 2\n\n```text\n6 1\n5 3 7 8 1 4\n```\n\n## Sample Output 2\n\n```text\n8\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 50% số test tương ứng 50% số điểm có <code class=\"language-math math-inline\">m = 1</code>;</li>\n<li>Có 50% số test còn lại tương ứng 50% số điểm không có ràng buộc gì thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khanhhoa2025_bai2"
+}

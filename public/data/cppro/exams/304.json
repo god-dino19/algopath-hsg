@@ -1,0 +1,66 @@
+[
+  {
+    "id": 6863,
+    "problem_code": "voi2006_b1",
+    "title": "VOI 06 Bảng A Bài 1: Dãy con dài nhất",
+    "points": 50.0,
+    "public_slug": "voi2006_b1",
+    "problem_url": "/problems/voi2006_b1"
+  },
+  {
+    "id": 6864,
+    "problem_code": "voi2006_b2",
+    "title": "VOI 06 Bảng A Bài 2: Đường đi trên lưới",
+    "points": 50.0,
+    "public_slug": "voi2006_b2",
+    "problem_url": "/problems/voi2006_b2"
+  },
+  {
+    "id": 6865,
+    "problem_code": "voi2006_b3",
+    "title": "VOI 06 Bảng A Bài 3: Mạng máy tính",
+    "points": 50.0,
+    "public_slug": "voi2006_b3",
+    "problem_url": "/problems/voi2006_b3"
+  },
+  {
+    "id": 6866,
+    "problem_code": "voi2006_b4",
+    "title": "VOI 06 Bảng A Bài 4: Xoá cặp ô",
+    "points": 50.0,
+    "public_slug": "voi2006_b4",
+    "problem_url": "/problems/voi2006_b4"
+  },
+  {
+    "id": 6867,
+    "problem_code": "voi2006_b5",
+    "title": "VOI 06 Bảng B Bài 1: Chọn ô",
+    "points": 50.0,
+    "public_slug": "voi2006_b5",
+    "problem_url": "/problems/voi2006_b5"
+  },
+  {
+    "id": 6868,
+    "problem_code": "voi2006_b6",
+    "title": "VOI 06 Bảng B Bài 2: Quân tượng",
+    "points": 50.0,
+    "public_slug": "voi2006_b6",
+    "problem_url": "/problems/voi2006_b6"
+  },
+  {
+    "id": 6869,
+    "problem_code": "voi2006_b7",
+    "title": "VOI 06 Bảng B Bài 3: Kênh xung yếu",
+    "points": 50.0,
+    "public_slug": "voi2006_b7",
+    "problem_url": "/problems/voi2006_b7"
+  },
+  {
+    "id": 6870,
+    "problem_code": "voi2006_b8",
+    "title": "VOI 06 Bảng B Bài 4: Biến đổi bảng",
+    "points": 50.0,
+    "public_slug": "voi2006_b8",
+    "problem_url": "/problems/voi2006_b8"
+  }
+]

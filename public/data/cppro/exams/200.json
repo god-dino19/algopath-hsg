@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5426,
+    "problem_code": "hsg12_laocai2026_b1",
+    "title": "HSG12 Lào Cai 2026 - Bài 1: Ước số",
+    "points": 50.0,
+    "public_slug": "hsg12_laocai2026_b1",
+    "problem_url": "/problems/hsg12_laocai2026_b1"
+  },
+  {
+    "id": 5427,
+    "problem_code": "hsg12_laocai2026_b2",
+    "title": "HSG12 Lào Cai 2026 - Bài 2: Tìm chuỗi kí tự",
+    "points": 40.0,
+    "public_slug": "hsg12_laocai2026_b2",
+    "problem_url": "/problems/hsg12_laocai2026_b2"
+  },
+  {
+    "id": 5428,
+    "problem_code": "hsg12_laocai2026_b3",
+    "title": "HSG12 Lào Cai 2026 - Bài 3: Chọn số",
+    "points": 40.0,
+    "public_slug": "hsg12_laocai2026_b3",
+    "problem_url": "/problems/hsg12_laocai2026_b3"
+  },
+  {
+    "id": 5429,
+    "problem_code": "hsg12_laocai2026_b4",
+    "title": "HSG12 Lào Cai 2026 - Bài 4: Trung vị của dãy số",
+    "points": 40.0,
+    "public_slug": "hsg12_laocai2026_b4",
+    "problem_url": "/problems/hsg12_laocai2026_b4"
+  },
+  {
+    "id": 5430,
+    "problem_code": "hsg12_laocai2026_b5",
+    "title": "HSG12 Lào Cai 2026 - Bài 5: Gặp gỡ",
+    "points": 30.0,
+    "public_slug": "hsg12_laocai2026_b5",
+    "problem_url": "/problems/hsg12_laocai2026_b5"
+  }
+]

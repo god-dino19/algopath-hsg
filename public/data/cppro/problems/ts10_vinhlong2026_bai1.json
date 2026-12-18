@@ -1,0 +1,13 @@
+{
+  "id": 501,
+  "slug": "ts10_vinhlong2026_bai1",
+  "problem_code": "ts10_vinhlong2026_bai1",
+  "title": "TS10  Vĩnh Long 2026 - Bài 1: Bài toán tính tiền nước",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Bạn là chủ của một dãy phòng trọ cho thuê. Hằng tháng, bên cạnh tiền phòng cố định, việc tính tiền nước luôn là vấn đề cần chính xác vì giá nước được tính theo bậc thang để khuyến khích tiết kiệm, kèm theo các khoản thuế, phí.\n\nVới ~V~ là số khối ~(m^3)~ nước đã dùng trong tháng, chương trình cần kiểm tra ~0 \\le V \\le 50000~ rồi tính:\n\n- Tiền nước tiêu thụ theo bậc: từ ~10m^3~ trở xuống tính ~8500~ đồng/~m^3~; từ trên ~10m^3~ đến ~20m^3~ phần này tính ~9900~ đồng/~m^3~; từ trên ~20m^3~ đến ~30m^3~ phần này tính ~16000~ đồng/~m^3~; trên ~30m^3~ phần này tính ~27000~ đồng/~m^3~.\n- Thuế VAT bằng ~5\\%~ tiền nước tiêu thụ theo bậc.\n- Phí bảo vệ môi trường bằng ~10\\%~ tiền nước tiêu thụ theo bậc.\n- Tổng tiền phải trả bằng tổng của ba khoản trên.\n\nNếu dữ liệu không hợp lý, chương trình chỉ in thông báo lỗi.\n\n## Input\n\nMột dòng chứa số nguyên ~V~, là số khối ~(m^3)~ nước tiêu thụ trong tháng.\n\n## Output\n\nNếu dữ liệu hợp lệ, in đúng ~4~ dòng theo thứ tự:\n\n- `TIEN NUOC TIEU THU THEO BAC: x`\n- `THUE VAT: y`\n- `PHI BAO VE MOI TRUONG: z`\n- `TONG TIEN PHAI TRA: t`\n\nNếu dữ liệu không hợp lý, in:\n\n`DU LIEU KHONG HOP LY`\n\n## Sample Input 1\n```text\n40\n```\n\n## Sample Output 1\n```text\nTIEN NUOC TIEU THU THEO BAC: 614000\nTHUE VAT: 30700\nPHI BAO VE MOI TRUONG: 61400\nTONG TIEN PHAI TRA: 706100\n```\n\n## Sample Input 2\n```text\n-5\n```\n\n## Sample Output 2\n```text\nDU LIEU KHONG HOP LY\n```\n\n## Subtask\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.\n\n## Note\n\nChương trình phải kiểm tra tính hợp lý của dữ liệu đầu vào. Với ví dụ ~V = 40~, tiền nước theo bậc là ~10 \\cdot 8500 + 10 \\cdot 9900 + 10 \\cdot 16000 + 10 \\cdot 27000 = 614000~.",
+  "statement_pdf_url": "/pdf/f4ef82e1-fe85-4799-ad5a-349bcf7ff3b6.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_vinhlong2026_bai1"
+}

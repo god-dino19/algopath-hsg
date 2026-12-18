@@ -1,0 +1,13 @@
+{
+  "id": 1756,
+  "slug": "voi2005_b8",
+  "problem_code": "voi2005_b8",
+  "title": "VOI 05 Bảng B Bài 4: Bộ sưu tập",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Một bộ sưu tập tiền xu cổ được coi là có giá trị phải gồm không ít hơn $$Z_0$$ đồng tiền vàng, $$S_0$$ đồng tiền bạc và $$M_0$$ đồng tiền đồng. Bộ sưu tập ban đầu của Alibaba có một số lượng nhất định các đồng tiền vàng, bạc và đồng nhưng chưa phải là một bộ sưu tập có giá trị. Tại Trụ sở của Hiệp hội những người sưu tầm tiền cổ có đặt một máy đổi tiền để giúp hội viên đổi được các bộ sưu tập có giá trị. Tuy nhiên, máy đổi chỉ hỗ trợ việc đổi tiền trọn gói theo quy tắc đổi gói $$(Z_1, S_1, M_1)$$ lấy gói $$(Z_2, S_2, M_2)$$ đồng tiền. Các quy tắc đổi tiền khác nhau từng đôi một, được gán số hiệu tuần tự $$1, 2, 3, \\ldots$$ và được công bố trước. Hội viên có thể tạo gói tiền thích hợp từ bộ sưu tập của mình để thực hiện việc đổi tiền. Số lần đổi tiền là không hạn chế, tuy nhiên, để ngăn chặn việc đầu cơ, Hiệp hội quy định mỗi hội viên không được giữ quá 4 đồng tiền mỗi loại. Các đồng tiền nhận được sau mỗi lần đổi được gộp lại với các đồng tiền mà hội viên đang có để thành một bộ sưu tập mới và có thể được sử dụng để đổi trong những lần sau nếu cần.\n\n**Yêu cầu:** Cho biết số lượng $$Z, S, M$$ các đồng tiền vàng, bạc, đồng mà Alibaba có ban đầu và các quy tắc đổi tiền. Hãy chỉ ra một phương án đổi tiền nào đó để Alibaba có được bộ sưu tập có giá trị. Dữ liệu vào đảm bảo luôn có phương án.\n\n## Input\n\nVào từ file văn bản `COLLECT.INP`:\n\n- Dòng đầu ghi 6 số nguyên không âm $$Z, S, M, Z_0, S_0, M_0$$ ($$0 \\le Z, S, M, Z_0, S_0, M_0 \\le 4$$);\n- Các dòng tiếp theo mỗi dòng ghi 6 số nguyên không âm $$Z_1, S_1, M_1, Z_2, S_2, M_2$$ xác định một quy tắc đổi tiền.\n\n## Output\n\nĐưa ra file văn bản `COLLECT.OUT` một dòng ghi dãy số hiệu các quy tắc theo thứ tự đã sử dụng trong phương án đổi tiền.\n\nCác số trên một dòng của file dữ liệu và file kết quả đặt cách nhau ít nhất một dấu cách.\n\n## Sample Input\n```\n4 0 1 3 3 3\n1 0 1 0 2 2\n0 1 1 0 0 3\n2 0 1 1 2 3\n1 0 0 1 1 0\n```\n\n## Sample Output\n```\n3 4\n```\n\n## Note\n\nNếu có nhiều phương án, in ra phương án bất kỳ.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2005_b8"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1788,
+  "slug": "hsg9_bacninh2026_b4",
+  "problem_code": "hsg9_bacninh2026_b4",
+  "title": "HSG9 Bắc Ninh 2026 - Bài 4: Xa nhất",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cuộc thi Robocon 2030 dự kiến tổ chức cuộc thi nhảy xa trên cọc cho các chiến binh rô bốt. Ban tổ chức cuộc thi quy định luật chơi được mô tả như sau:\n\nTrên sa bàn có ~N~ cọc được sắp xếp trên một đường thẳng, các cọc được đánh số từ trái sang phải theo thứ tự từ 1 đến ~N~. Khoảng cách giữa các cọc là bằng nhau. Cọc thứ ~i~ có chiều cao là ~A_i~. Ban tổ chức cho trước một số nguyên ~P~ không âm làm điều kiện ràng buộc giữa chiều cao của cọc đích và chiều cao của cọc xuất phát trong luật chơi. Mỗi Rô bốt khi tham gia cuộc thi được thực hiện một bước nhảy.\n\nBước nhảy của rô bốt là 1 lần nhảy từ cọc xuất phát ~i~ bất kì đến cọc đích ~j~ thỏa mãn các điều kiện:\n\n- ~1 \\le i \\le j \\le N~;\n- ~A_j-A_i \\ge P~;\n\nKhi đó ~j-i~ gọi là độ dài của bước nhảy. Bước nhảy xa nhất là bước nhảy có độ dài lớn nhất. Các rô bốt có bước nhảy xa nhất được tham gia vòng chung kết của cuộc thi.\n\n*Ví dụ: Sa bàn với 6 cọc có chiều cao các cọc tương ứng ~A=(4,3,7. 2,6,4)~, với ~P=3~ ta có các bước nhảy thỏa mãn là:*\n\n- Rô bốt nhảy từ cọc 1 sang cọc 3 có độ dài bước nhảy bằng 2;\n- Rô bốt nhảy từ cọc 2 sang cọc 3 có độ dài bước nhảy bằng 1;\n- Rô bốt nhảy từ cọc 2 sang cọc 5 có độ dài bước nhảy bằng 3;\n\n→ *Bước nhảy xa nhất có độ dài là 3.*\n\n**Yêu cầu:** Tìm độ dài bước nhảy xa nhất mà rô bốt có thể đạt được trong cuộc thi trên.\n\n## Input\n\nĐọc từ tệp văn bản XANHAT.INP có cấu trúc như sau:\n\n- Dòng 1: Ghi 2 số nguyên ~N~ và ~P~ ~(1 \\le N \\le 10^6; 0 \\le P \\le 10^9)~;\n- Dòng 2: Ghi ~N~ số nguyên ~A_1,A_2,\\ldots,A_N~ ~(0 \\le A_i \\le 10^9; i=1,2,\\ldots,N)~.\n\n## Output\n\nGhi ra tệp văn bản XANHAT.OUT gồm một số nguyên dương duy nhất là độ dài bước nhảy xa nhất tìm được. Nếu không có bước nhảy nào thỏa mãn thì ghi kết quả bằng 0.\n\n## Sample Input 1\n\n```text\n6 3\n4 3 7 2 6 4\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n7 2\n15 2 7 10 1 8 3\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n## Subtask\n\n- Subtask 1: có ~60\\%~ test với ~N \\le 2000~;\n- Subtask 2: có ~40\\%~ test với ~N \\le 10^6~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_bacninh2026_b4"
+}

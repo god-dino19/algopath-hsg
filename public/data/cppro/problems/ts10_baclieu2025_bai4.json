@@ -1,0 +1,13 @@
+{
+  "id": 1991,
+  "slug": "ts10_baclieu2025_bai4",
+  "problem_code": "ts10_baclieu2025_bai4",
+  "title": "TS10 Bạc Liêu 2025 - Bài 4: ƯỚC CHUNG LỚN NHẤT CỦA DÃY SỐ",
+  "difficulty": "easy",
+  "full_score": "950.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong thời đại dữ liệu lớn, khả năng xử lý nhanh và chính xác khối lượng thông tin khổng lồ là\nmột yêu cầu thiết yếu. Với công cụ là lập trình và thuật toán, Tin học cho phép chúng ta tiếp cận\nvà giải quyết những bài toán tưởng chừng đơn giản nhưng trở nên đầy thử thách khi dữ liệu tăng\nđột biến.</p>\n\n<p>Trong kỳ thi tuyển sinh nhằm đánh giá kỹ năng lập trình của thí sinh, mỗi thí sinh được cung cấp\nmột dãy gồm <code class=\"language-math math-inline\">n</code> số nguyên. Nhiệm vụ của thí sinh là viết một chương trình để tìm ước chung lớn nhất\n(ƯCLN) của toàn bộ dãy số này. Dãy có thể chứa các số nguyên âm hoặc dương và có kích thước rất\nlớn, vì vậy thuật toán cần được tối ưu để xử lý hiệu quả với dữ liệu lớn.</p>\n\n<p><strong>Dữ liệu vào:</strong></p>\n\n<ul>\n<li>Dòng đầu tiên nhập số nguyên <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{5}</code>) - số phần tử trong dãy.</li>\n<li>Dòng thứ hai nhập <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">-10^{6} \\le a_{i} \\le 10^{6}</code>), cách nhau ít nhất một dấu cách.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> In ra màn hình một số nguyên duy nhất - là ƯCLN của tất cả các phần tử trong dãy.</p>\n\n## Sample Input\n\n```text\n5\n12 -24 36 -60 48\n```\n\n## Sample Output\n\n```text\n12\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_baclieu2025_bai4"
+}

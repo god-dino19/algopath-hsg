@@ -1,0 +1,13 @@
+{
+  "id": 1865,
+  "slug": "hsg12_tuyenquang2026_b3",
+  "problem_code": "hsg12_tuyenquang2026_b3",
+  "title": "HSG12 Tuyên Quang 2026 - Bài 3: Tương phản",
+  "difficulty": "hard",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong tiết học Mỹ thuật, Zin được cô giáo giao cho bài tập phối màu cho các đỉnh của ~p~ hình tam giác như sau: Zin được cung cấp ~n~ hình tròn được đánh số lần lượt từ 1 đến ~n~. Hình tròn thứ ~i~ có màu sắc được mã hóa thành một số nguyên ~a_i~.\n\nĐầu tiên Zin chọn ra 3 hình tròn để dán lên 3 đỉnh của tam giác thứ nhất, giả sử chọn các hình tròn có số thứ tự ~i,j,k~ ~(i<j<k)~ khi đó độ tương phản của tam giác thứ nhất bằng ~\\max(a_i,a_j,a_k)-\\min(a_i,a_j,a_k)~.\n\nSau đó, Zin chọn 3 hình tròn tiếp theo (từ hình tròn có số thứ tự lớn hơn ~k~) để trang trí cho tam giác thứ 2.\n\nLặp đi lặp lại các thao tác trên cho đến khi trang trí đủ ~p~ hình tam giác. Độ tương phản của ~p~ hình tam giác là độ tương phản của hình tam giác có độ tương phản lớn nhất.\n\n**Yêu cầu:** Hãy giúp Zin trang trí cho ~p~ hình tam giác để có độ tương phản là nhỏ nhất có thể.\n\n## Dữ liệu\n\nVào từ tệp **TUONGPHAN.INP** có cấu trúc như sau:\n\n- Dòng 1: Chứa hai số nguyên ~n,p~ ~(3\\le n\\le 500;\\ 3\\le 3\\times p\\le n)~;\n- Dòng 2: Chứa ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ ~(\\lvert a_i\\rvert\\le 10^9;\\ 1\\le i\\le n)~.\n\n## Kết quả\n\nGhi ra tệp **TUONGPHAN.OUT** một số nguyên duy nhất là độ tương phản nhỏ nhất có thể tìm được.\n\n## Sample Input\n\n```text\n10 2\n3 9 4 4 -7 13 -6 4 -5 1\n```\n\n## Sample Output\n\n```text\n2\n```\n\n### Hình minh họa\n\n![Hai tam giác trong ví dụ, với các đỉnh mang giá trị 3, 4, 4 và −7, −6, −5.](/martor/a1761e97-b1fa-4cc5-98f5-69298e5ac03d.png)\n\nĐộ tương phản bằng 1; độ tương phản bằng 2.\n\n## Ràng buộc\n\n- Có 40% số test ứng với 40% số điểm của bài có ~3\\times p=n~;\n- Có 30% số test ứng với 30% số điểm của bài có ~p=1~;\n- 30% số test còn lại ứng với 30% số điểm của bài không có thêm ràng buộc.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_tuyenquang2026_b3"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5222,
+    "problem_code": "hsg12_angiang2026_b1",
+    "title": "HSG12 An Giang 2026 - Bài 1: Biến đổi",
+    "points": 60.0,
+    "public_slug": "hsg12_angiang2026_b1",
+    "problem_url": "/problems/hsg12_angiang2026_b1"
+  },
+  {
+    "id": 5223,
+    "problem_code": "hsg12_angiang2026_b2",
+    "title": "HSG12 An Giang 2026 - Bài 2: Số đẹp",
+    "points": 70.0,
+    "public_slug": "hsg12_angiang2026_b2",
+    "problem_url": "/problems/hsg12_angiang2026_b2"
+  },
+  {
+    "id": 5224,
+    "problem_code": "hsg12_angiang2026_b3",
+    "title": "HSG12 An Giang 2026 - Bài 3: Dãy con",
+    "points": 70.0,
+    "public_slug": "hsg12_angiang2026_b3",
+    "problem_url": "/problems/hsg12_angiang2026_b3"
+  }
+]

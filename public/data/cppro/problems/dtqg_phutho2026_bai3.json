@@ -1,0 +1,13 @@
+{
+  "id": 1141,
+  "slug": "dtqg_phutho2026_bai3",
+  "problem_code": "dtqg_phutho2026_bai3",
+  "title": "ĐTQG Phú Thọ 2026 - Bài 3: Nới dãy",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Với một dãy $b$ gồm các số nguyên dương, ta định nghĩa \"chi phí nới\" của $b$ là số lần ít nhất phải thực hiện thao tác sau để dãy trở thành không giảm:\n\n- Chọn một chỉ số $i$ $(1 \\le i \\le |b|$, với $|b|$ là độ dài hiện tại của dãy), rồi thay phần tử $b_i$ bằng hai số nguyên dương $x$ và $y$ thỏa mãn $x+y=b_i$. Sau thao tác, độ dài dãy tăng thêm $1$ và thao tác kế tiếp thực hiện trên dãy mới.\n\nChẳng hạn với dãy $b=\\{2,4,3\\}$, chọn $i=2$ có thể biến dãy thành $\\{2,1,3,3\\}$ hoặc $\\{2,2,2,3\\}$ hoặc $\\{2,3,1,3\\}$; chỉ cần một thao tác $\\{2,4,3\\}\\rightarrow\\{2,2,2,3\\}$ là dãy đã trở thành không giảm, nên chi phí nới của nó bằng $1$. Có thể chứng minh mọi dãy số nguyên dương đều có thể làm cho không giảm theo cách này.\n\nCho dãy $a$ gồm $n$ số nguyên. Hãy tính tổng chi phí nới của tất cả các dãy con liên tiếp khác rỗng của $a$, lấy theo mô-đun $998244353$. Một dãy con liên tiếp là dãy thu được bằng cách bỏ đi một số phần tử ở đầu và ở cuối của dãy ban đầu; nếu một dãy con xuất hiện nhiều lần thì chi phí nới của nó được cộng đúng bằng số lần nó xuất hiện.\n\n## Input\n\n- Dòng đầu chứa số nguyên $t$ $(1 \\le t \\le 10^4)$ là số truy vấn cần trả lời;\n- Mỗi truy vấn gồm hai dòng:\n  - Dòng đầu truy vấn chứa số nguyên $n$ $(1 \\le n \\le 10^5)$;\n  - Dòng thứ hai của truy vấn chứa $n$ số nguyên $a_1,a_2,\\ldots,a_n$ $(1 \\le a_i \\le 10^5)$.\n- Dữ liệu bảo đảm tổng của các $n$ trên tất cả các truy vấn không vượt quá $10^5$.\n\n## Output\n\nVới mỗi truy vấn, in ra trên một dòng tổng chi phí nới của mọi dãy con liên tiếp, lấy theo mô-đun $998244353$.\n\n## Sample Input\n\n```text\n3\n3\n5 4 3\n1\n69\n4\n3 2 1 4\n```\n\n## Sample Output\n\n```text\n5\n0\n9\n```\n\n## Note\n\nTruy vấn thứ nhất, dãy $\\{5,4,3\\}$:\n\n- Chi phí nới của $\\{5,4,3\\}$ là $3$, của $\\{5,4\\}$ là $1$, của $\\{4,3\\}$ là $1$, còn ba dãy một phần tử đều có chi phí nới là $0$;\n- Tổng chi phí nới là: $3+1+1+0+0+0=5$.\n\nTruy vấn thứ hai: chỉ có một phần tử nên tổng chi phí nới bằng $0$.\n\nTruy vấn thứ ba, tổng chi phí nới là $9$.\n\n## Subtask\n\n- Subtask 1 (20% số điểm): $n \\le 80$;\n- Subtask 2 (35% số điểm): $n \\le 5000$;\n- Subtask 3 (45% số điểm): Không có thêm ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_phutho2026_bai3"
+}

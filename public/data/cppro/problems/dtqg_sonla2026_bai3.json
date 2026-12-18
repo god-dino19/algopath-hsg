@@ -1,0 +1,13 @@
+{
+  "id": 1055,
+  "slug": "dtqg_sonla2026_bai3",
+  "problem_code": "dtqg_sonla2026_bai3",
+  "title": "ĐTQG Sơn La 2026 - Bài 3: Dãy con dài nhất",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy gồm $N$ số nguyên $a_1,a_2,\\ldots,a_N$. Dãy con gồm các phần tử liên tiếp kề nhau thuộc dãy đã cho có dạng $a_i,a_{i+1},a_{i+2},\\ldots,a_{j-1},a_j$ $(1 \\le i \\le j \\le N)$, độ dài của dãy con gồm các phần tử liên tiếp kề nhau bằng số lượng phần tử của dãy.\n\nYêu cầu: Tính tổng các phần tử của dãy con liên tiếp tăng nghiêm ngặt và dài nhất, nếu 2 dãy có độ dài bằng nhau thì đưa ra tổng lớn hơn.\n\n## Input\n\nVào từ tệp `SEQ.INP` có cấu trúc như sau:\n\n- Dòng đầu gồm một số nguyên dương $N$ $(N \\le 10^6)$;\n- Dòng thứ hai chứa $N$ số nguyên $a_1,a_2,\\ldots,a_N$ $(|a_i| \\le 10^6,\\ 1 \\le i \\le N)$.\n\n## Output\n\nGhi ra tệp `SEQ.OUT` một số duy nhất là kết quả tìm được của bài toán.\n\n## Sample Input 1\n\n```text\n6\n1 2 3 1 5 7\n```\n\n## Sample Output 1\n\n```text\n13\n```\n\n## Sample Input 2\n\n```text\n8\n-1 -2 3 4 -5 1 2 3\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Subtask\n\n- Subtask 1: 40% số điểm của bài có $N \\le 100$;\n- Subtask 2: 30% số điểm của bài có $N \\le 5000$;\n- Subtask 3: 30% số điểm của bài không có ràng buộc nào thêm.\n\n## Note\n\nỞ ví dụ thứ nhất, dãy được chọn là: $1\\ 5\\ 7$.\n\nỞ ví dụ thứ hai, dãy được chọn là: $-5\\ 1\\ 2\\ 3$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2026_bai3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 72,
+  "slug": "ts10_thainguyen2026_bai3",
+  "problem_code": "ts10_thainguyen2026_bai3",
+  "title": "TS10 Thái Nguyên 2026 - Bài 3: Đoạn con",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Địa điểm tiếp theo trong chương trình trải nghiệm của trường THCS Hoa Sen là Di tích ATK (xã Phú Đình), Ban tổ chức đã chuẩn bị một thử thách như sau: Tại gian hàng trưng bày đồ lưu niệm có ~n~ món đồ có giá trị lần lượt từ ~1~ đến ~n~ được trưng bày theo thứ tự từ trái sang phải. Thử thách Ban tổ chức đưa ra như sau: Xác định số lượng các cặp ~(i, j)~ sao cho tổng các món đồ lưu niệm liên tiếp từ ~i~ đến ~j~ (~1 \\le i \\le j \\le n~) chia hết cho ~K~. Mỗi bạn học sinh hoàn thành thử thách sẽ nhận được phần quà có giá trị ~K~.\n\n**Yêu cầu:** Hãy viết chương trình giúp các bạn học sinh vượt qua thử thách của Ban tổ chức.\n\n## Dữ liệu vào\n- Một dòng duy nhất chứa hai số nguyên dương ~n~ và ~K~ cách nhau một ký tự trắng (~1 \\le n \\le 10^9~, ~1 \\le K \\le 10^5~).\n\n## Kết quả\n- Một dòng duy nhất ghi ra số nguyên duy nhất là số lượng cặp ~(i, j)~ thỏa mãn yêu cầu.\n\n## Giới hạn\n- ~1 \\le n \\le 10^9~\n- ~1 \\le K \\le 10^5~\n\n### Điểm số (Subtasks)\n- **Subtask 1 (40% số điểm):** ~1 \\le n \\le 10^3~.\n- **Subtask 2 (30% số điểm):** ~10^3 \\le n \\le 10^5~.\n- **Subtask 3 (30% số điểm):** ~10^5 \\le n \\le 10^9~.\n\n## Ví dụ\n\n### Input:\n\n```\n5 4\n```\n\n### Output:\n\n```\n2\n```\n\n\n\n### Giải thích:\nVới ~n = 5, K = 4~, có ~2~ cặp số ~(i, j)~ là ~(4, 4)~ và ~(3, 5)~ có tổng chia hết cho ~K~:\n- Với ~(i, j) = (4, 4)~: tổng các số trong đoạn ~[4, 4]~ là ~4~ (chia hết cho ~K = 4~).\n- Với ~(i, j) = (3, 5)~: tổng các số trong đoạn ~[3, 5]~ là ~3 + 4 + 5 = 12~ (chia hết cho ~K = 4~).",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thainguyen2026_bai3"
+}

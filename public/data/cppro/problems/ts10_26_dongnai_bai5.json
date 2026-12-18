@@ -1,0 +1,13 @@
+{
+  "id": 60,
+  "slug": "ts10_26_dongnai_bai5",
+  "problem_code": "ts10_26_dongnai_bai5",
+  "title": "TS10 Đồng Nai 2026 - Phần II - Bài 4: Dãy chữ số",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai số nguyên ~x~ và ~k~. Ta ghép liên tiếp ~k + 1~ số:\n\n~x^2, (x + 2)^2, (x + 4)^2, \\ldots, (x + 2k)^2~\n\nđể được một dãy ~A~ gồm các chữ số.\n\nVí dụ: Với ~x = 4~ và ~k = 3~, ta có:\n\n~4^2 = 16~\n\n~6^2 = 36~\n\n~8^2 = 64~\n\n~10^2 = 100~\n\nKhi ghép lại, ta được dãy ~A = 163664100~ có tất cả ~9~ chữ số.\n\nHãy xác định số lượng chữ số của dãy ~A~.\n\n## Input\n\nGồm ~2~ dòng:\n\n- Dòng đầu ghi số nguyên ~x~ ~(1 \\le x \\le 10^6)~.\n- Dòng thứ hai ghi số nguyên ~k~ ~(0 \\le k \\le 10^9)~.\n\n## Output\n\nGhi một số nguyên là số lượng các chữ số của dãy ~A~.\n\n## Sample Input 1\n```\n4\n3\n```\n\n## Sample Output 1\n```\n9\n```\n\n## Sample Input 2\n```\n100\n0\n```\n\n## Sample Output 2\n```\n5\n```\n\n## Subtask\n\n- ~20\\%~ số test có ~k = 0~.\n- ~50\\%~ số test có ~0 < k \\le 100~.\n- ~30\\%~ số test còn lại không có giới hạn gì thêm.\n\n## Note\n\nỞ ví dụ thứ nhất:\n\nTa cần ghép các số:\n\n~4^2, 6^2, 8^2, 10^2~\n\ntức là:\n\n~16, 36, 64, 100~\n\nTổng số chữ số là:\n\n~2 + 2 + 2 + 3 = 9~\n\nỞ ví dụ thứ hai:\n\nChỉ có một số là:\n\n~100^2 = 10000~\n\nSố này có ~5~ chữ số.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_dongnai_bai5"
+}

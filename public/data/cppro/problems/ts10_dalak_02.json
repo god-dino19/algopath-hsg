@@ -1,0 +1,13 @@
+{
+  "id": 18,
+  "slug": "ts10_dalak_02",
+  "problem_code": "ts10_dalak_02",
+  "title": "TS10 Đăk Lăk 2026 - Bài 2: Lễ hội sầu riêng",
+  "difficulty": "easy",
+  "full_score": "293.00",
+  "statement_format": "markdown",
+  "statement_md": "Để chuẩn bị cho Lễ hội sầu riêng tỉnh Đắk Lắk năm 2026, công ty ABC đã trồng một số cây xanh trên con đường MK để trang trí, mỗi loại cây được kí hiệu bằng một kí tự chữ cái tiếng Anh in thường. Dãy cây xanh liên tiếp đã trồng được mô tả thành một xâu kí tự $S$.\nVí dụ, $S = \\text{\"fabacb\"}$, có 2 cây loại a, 2 cây loại b, 1 cây loại c và 1 cây loại f.\n\nYêu cầu: Đếm số lượng từng loại cây xanh đã trồng.\n\n## Input\n- Một dòng duy nhất chứa xâu $S$, kí hiệu $|S|$ là độ dài xâu ($1 \\le |S| \\le 10^3$).\n\n## Output\n- Xuất ra màn hình một số dòng, mỗi dòng gồm ba phần: phần thứ nhất một kí tự chữ cái kí hiệu cho mỗi loại cây, phần thứ hai dấu hai chấm, phần thứ ba số lượng cây tương ứng từng loại và giữa các phần không có khoảng trắng. Các loại cây được xuất ra theo thứ tự từ điển bảng chữ cái.\n\n## Ví dụ\n\n### Input\n```\nfabacb\n```\n\n### Output\n```\na:2\nb:2\nc:1\nf:1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dalak_02"
+}

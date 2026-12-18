@@ -1,0 +1,13 @@
+{
+  "id": 134,
+  "slug": "ts10_haiphong2026_bai4",
+  "problem_code": "ts10_haiphong2026_bai4",
+  "title": "TS10 Hải Phòng 2026 - Bài 4",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Hành trình khám phá du lịch của các bạn lớp 9A lần lượt đi qua ~n~ địa điểm đánh số 1, 2, ..., ~n~. Sau khi hoàn thành chuyến du lịch, lớp trưởng Dũng lấy phiếu thăm dò ý kiến cả lớp và đưa ra tổng kết: Địa điểm thứ ~i~ (~1 \\le i \\le n~) có mức độ hấp dẫn (thú vị) là ~a_i~ và độ khó khi di chuyển đến vị trí này là ~b_i~. Là học sinh giỏi toán nên Dũng rất thích các số nguyên tố. Vì vậy Dũng định nghĩa đoạn hành trình từ điểm ~i~ đến điểm ~j~ (~i \\le j \\le n~) là đoạn hành trình đẹp nếu như ~b_i = b_j~ và ~b_i~ là số nguyên tố. Mức độ thú vị của một đoạn hành trình đẹp là tổng mức độ thú vị của các địa điểm đi qua (tức là tổng ~a_k~ với ~i \\le k \\le j~).\n\nYêu cầu: Hãy tìm mức độ thú vị lớn nhất của một đoạn hành trình đẹp.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm:\n- Dòng đầu chứa số nguyên dương ~n~ (~n \\le 2 \\times 10^5~).\n- Tiếp theo là ~n~ dòng, dòng thứ ~i~ (~1 \\le i \\le n~) chứa hai số nguyên ~a_i, b_i~ lần lượt là mức độ thú vị và độ khó khi di chuyển đến địa điểm ~i~ (~|a_i| \\le 10^9; 1 \\le b_i \\le 10^5~). Hai số cách nhau bởi khoảng trắng.\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) một số nguyên duy nhất là mức độ thú vị lớn nhất của một đoạn hành trình đẹp. Nếu không tồn tại đoạn hành trình đẹp nào ghi \"KHONG\" (không có dấu nháy kép).\n\n### Ràng buộc\n- Có 40% số tests ứng với 40% số điểm của bài có ~n \\le 1000~;\n- Có 30% số tests tiếp theo ứng với 30% số điểm của bài có ~b_i = 3~ với mọi ~i = 1, 2, ..., n~;\n- Có 30% số tests còn lại không có ràng buộc bổ sung.\n\n### Input:\n```\n7\n2 3\n-3 3\n0 4\n4 2\n10 2\n0 1\n1 3\n```\n\n### Output:\n```\n14\n```\n\n**Giải thích**:\nĐoạn đẹp là [1,1] có độ thú vị là 2; đoạn đẹp [1,2] có độ thú vị là 2+(-3)=-1; đoạn đẹp [1,7] có độ thú vị là 2+(-3)+0+4+10+0+1=14; đoạn đẹp [2,2] có độ thú vị là -3; đoạn đẹp [2,7] có độ thú vị là (-3)+0+4+10+0+1=12; đoạn đẹp [4,4] có độ thú vị là 4; đoạn đẹp [4,5] có độ thú vị là 4+10=14; đoạn đẹp [5,5] có độ thú vị là 10; đoạn đẹp [7,7] có độ thú vị là 1. Do vậy giá trị lớn nhất tìm được là 14.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_haiphong2026_bai4"
+}

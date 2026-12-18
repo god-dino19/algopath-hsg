@@ -1,0 +1,13 @@
+{
+  "id": 1184,
+  "slug": "dtqg_laocai2026_bai4",
+  "problem_code": "dtqg_laocai2026_bai4",
+  "title": "ĐTQG Lào Cai 2026 - Bài 4: Đường đua",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Vương quốc ABC có $n$ đoạn đường liên tiếp để làm đường đua ngựa, được đánh chỉ số từ $1$ đến $n$. Biết rằng, sửa chữa đoạn đường thứ $i$ tốn chi phí $c_i$. Có $m$ cuộc đua ngựa, cuộc đua thứ $j$ sẽ diễn ra trên các đoạn đường có chỉ số thuộc đoạn $[l_j,r_j]$. Nếu tất cả các đoạn đường có chỉ số thuộc đoạn $[l_j,r_j]$ đều được sửa chữa, bạn sẽ thu về lợi nhuận từ tổ chức đua ngựa trên đoạn đường này là $p_j$.\n\nBạn có thể chọn sửa chữa một số đoạn đường tùy ý sao cho lợi nhuận ròng (được tính bằng tổng lợi nhuận trừ tổng chi phí sửa đường) là lớn nhất.\n\n## Input\n\n- Dòng 1: chứa hai số nguyên dương $n,m$ ($n,m \\le 2 \\times 10^5$).\n- Dòng 2: chứa $n$ số nguyên $c_1,c_2,\\ldots,c_n$ là chi phí sửa từng đoạn đường ($0 \\le c_i \\le 10^9$).\n- $m$ dòng tiếp theo, dòng thứ $j$ chứa 3 số nguyên dương $l_j,r_j,p_j$ mô tả cuộc đua ngựa thứ $j$ ($l_j \\le r_j \\le n$; $p_j \\le 10^9$).\n\n## Output\n\nMột số nguyên duy nhất là lợi nhuận ròng lớn nhất đạt được.\n\n## Sample Input\n\n```text\n7 4\n3 2 3 2 1 2 3\n1 2 5\n2 3 5\n3 5 3\n7 7 5\n```\n\n## Sample Output\n\n```text\n4\n```\n\n## Note\n\nChọn sửa các đoạn đường thứ $1,2,3$ và $7$; chi phí sửa chữa các đoạn đường này là:\n\n$$\n3+2+3+3=11.\n$$\n\nTổ chức các cuộc đua thứ $1,2$ và $4$; lợi nhuận thu được là:\n\n$$\n5+5+5=15.\n$$\n\nLợi nhuận ròng thu được:\n\n$$\n15-11=4.\n$$\n\n## Subtask\n\n- Có 30% số test ứng với 30% số điểm của câu với $n,m \\le 20$.\n- Có 30% số test khác ứng với 30% số điểm của câu với $n,m \\le 500$.\n- Có 20% số test khác ứng với 20% số điểm của câu với $n,m \\le 2000$.\n- Có 20% số test khác ứng với 20% số điểm của câu với $n,m \\le 2 \\times 10^5$.",
+  "statement_pdf_url": "/pdf/4b4b1b5d-1d0b-4dfc-9424-75e877459b6b.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2026_bai4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2077,
+  "slug": "voi2012_b2",
+  "problem_code": "voi2012_b2",
+  "title": "VOI 12 Bài 2: Hành trình du lịch",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty du lịch tư nhân Travel chuyên tổ chức các tour du lịch nội địa. Có $n$ thành phố nằm trong phạm vi khai thác của công ty. Các thành phố được đánh số từ $1$ đến $n$. Có $m$ cặp thành phố có đoạn đường hai chiều trực tiếp nối chúng. Để đáp ứng yêu cầu của khách hàng trong các kỳ nghỉ ngắn hạn, công ty chỉ khai thác các tour đi vòng quanh 4 thành phố theo các đoạn đường trực tiếp nối chúng. Để chắc chắn có thể khai thác những tour như vậy, công ty tiến hành khảo sát xem liệu có 4 thành phố nào tạo thành một hành trình khép kín xuất phát từ một thành phố đi qua 3 thành phố còn lại, mỗi thành phố đúng một lần và quay về thành phố xuất phát hay không.\n\n**Yêu cầu.** Hãy giúp công ty kiểm tra xem có tồn tại hành trình nào như vậy hay không.\n\n## Input\n\nVào từ file văn bản `TRAVEL.INP`:\n\n- Dòng thứ nhất chứa hai số nguyên dương $n, m$ ($n \\le 10000$; $m \\le 200000$);\n- Dòng thứ $i$ trong số $m$ dòng tiếp theo chứa 2 số là chỉ số 2 thành phố có đoạn đường trực tiếp nối chúng;\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `TRAVEL.OUT` 4 số nguyên dương theo thứ tự là 4 thành phố trên một hành trình tìm được hoặc ghi số `-1` nếu câu trả lời là phủ định.\n\n## Sample Input\n\n```text\n5 6\n1 2\n1 5\n2 3\n2 5\n3 4\n4 5\n```\n\n## Sample Output\n\n```text\n4 5 2 3\n```\n\n#### Note\n![hinh1_vidu.png](/martor/d4590481-0f29-450d-9655-f1c3ca496c63.png)\n*Minh họa cho ví dụ*\n\n## Subtask\n\n- 50% số tests ứng với 50% số điểm của bài có $n \\le 500$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2012_b2"
+}

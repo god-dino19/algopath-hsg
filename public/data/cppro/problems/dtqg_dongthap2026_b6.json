@@ -1,0 +1,13 @@
+{
+  "id": 630,
+  "slug": "dtqg_dongthap2026_b6",
+  "problem_code": "dtqg_dongthap2026_b6",
+  "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 6",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Bạn có một quả bóng bowling với bán kính cần được lựa chọn và $n$ cái ki. Cái ki thứ $i$ được biểu diễn bởi một hình tròn có tâm tại $(x_i,y_i)$ và bán kính $r_i$. Vị trí đặt quả bóng là $(X,Y)$.\n\nBạn chỉ được ném quả bóng một lần và quả bóng sẽ di chuyển theo một đường thẳng. Một cái ki được xem là bị đổ nếu trong suốt quá trình di chuyển, quả bóng và cái ki có ít nhất một điểm chung.\n\nHãy tìm bán kính nhỏ nhất của quả bóng sao cho có thể ném một lần và làm đổ tất cả $n$ cái ki.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên dương $n$ $(n\\le10^5)$.\n- $n$ dòng tiếp theo, dòng thứ $i$ chứa ba số nguyên $x_i,y_i,r_i$ $(1\\le |x_i|,|y_i|,r_i\\le10^9)$.\n- Dòng cuối cùng chứa hai số nguyên $X,Y$ $(1\\le |X|,|Y|\\le10^9)$.\n\n## Output\n\nIn ra một số thực duy nhất là bán kính nhỏ nhất của quả bóng. Kết quả được chấp nhận nếu sai số không quá $10^{-4}$.\n\n## Sample Input 1\n\n```text\n2\n-4 8 4\n8 15 1\n9 17\n```\n\n## Sample Output 1\n\n```text\n0.00000\n```\n\n## Sample Input 2\n\n```text\n2\n1 -25 1\n-3 -19 1\n5 -19\n```\n\n## Sample Output 2\n\n```text\n2.57771\n```\n\n## Subtask\n\n- Subtask 1 (26% số điểm): $n\\le2$.\n- Subtask 2 (14% số điểm): $n\\le1000$.\n- Subtask 3 (60% số điểm): $n\\le10^5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2026_b6"
+}

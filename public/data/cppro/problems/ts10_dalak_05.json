@@ -1,0 +1,13 @@
+{
+  "id": 21,
+  "slug": "ts10_dalak_05",
+  "problem_code": "ts10_dalak_05",
+  "title": "TS10 Đăk Lăk 2026 - Bài 5: Dãy số đẹp",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nCho trước số nguyên dương $n$ và dãy số nguyên $a_1, a_2, \\dots, a_n$. Một dãy con liên tiếp $a_l, a_{l+1}, \\dots, a_r$ ($1 \\le l \\le r \\le n$) được gọi là dãy số đẹp nếu mỗi phần tử trong dãy đều có số lần xuất hiện không vượt quá 2.\n\nVí dụ: $\\{1; 5; 2; 4; 3\\}$, $\\{6; 10; 10; 6\\}$ và $\\{9\\}$ là các dãy số đẹp; $\\{3; 3; 4; 4; 4\\}$, $\\{7; 7; 8; 7\\}$ và $\\{100; 100; 100\\}$ không phải là dãy số đẹp vì mỗi dãy đều có ít nhất một phần tử có số lần xuất hiện lớn hơn 2.\n\nYêu cầu: Hãy đếm số lượng cặp chỉ số $(l, r)$ ($1 \\le l \\le r \\le n$) sao cho dãy con $a_l, a_{l+1}, \\dots, a_r$ là dãy số đẹp.\n\n## Input\n- Dòng thứ nhất chứa số nguyên $n$ ($1 \\le n \\le 5 \\cdot 10^5$), số lượng phần tử của dãy;\n- Dòng thứ hai gồm $n$ số nguyên $a_1, a_2, \\dots, a_n$ ($1 \\le a_i \\le 5 \\cdot 10^5, 1 \\le i \\le n$) lần lượt là các giá trị của dãy, mỗi số cách nhau 1 khoảng trắng.\n\n## Output\n- Xuất ra màn hình một số nguyên duy nhất là số lượng cặp chỉ số $(l, r)$ thỏa mãn yêu cầu đề bài.\n\n## Ví dụ\n\n### Input\n```\n4\n1 2 1 1\n```\n\n### Output\n```\n9\n```\n\n## Giải thích\nCó 9 cặp chỉ số $(l, r)$ thỏa mãn yêu cầu đề bài:\n$l= 1, r= 1$ (dãy $\\{1\\}$)\n$l= 1, r= 2$ (dãy $\\{1; 2\\}$)\n$l= 1, r= 3$ (dãy $\\{1; 2; 1\\}$)\n$l= 2, r= 2$ (dãy $\\{2\\}$)\n$l= 2, r= 3$ (dãy $\\{2; 1\\}$)\n$l= 2, r= 4$ (dãy $\\{2; 1; 1\\}$)\n$l= 3, r= 3$ (dãy $\\{1\\}$)\n$l= 3, r= 4$ (dãy $\\{1; 1\\}$)\n$l= 4, r= 4$ (dãy $\\{1\\}$)\n\n## Giới hạn\n- **20%** số điểm tương ứng với số test có: $n \\le 50, a_i \\le 50$;\n- **15%** số điểm tương ứng với số test có: $n \\le 500, a_i \\le 500$;\n- **15%** số điểm tương ứng với số test có: $n \\le 5000, a_i \\le 5000$;\n- **50%** số điểm tương ứng với số test còn lại không ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dalak_05"
+}

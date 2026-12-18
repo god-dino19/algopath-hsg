@@ -1,0 +1,13 @@
+{
+  "id": 2093,
+  "slug": "dtqg_sonla2025_b2",
+  "problem_code": "dtqg_sonla2025_b2",
+  "title": "ĐTQG Sơn La 2025 - Bài 2: Rút gọn tên",
+  "difficulty": "hard",
+  "full_score": "2550.00",
+  "statement_format": "markdown",
+  "statement_md": "Tại một thời điểm trong tương lai, người ta nhận thấy việc đặt tên “**dư thừa dữ liệu**” khiến cho việc lưu trữ rất tốn kém. Một tên được cho là “**dư thừa dữ liệu**” nếu có tiền tố của nó xuất hiện bên trong nó (mà không phải vị trí đầu tiên). Ví dụ “abcabd” là tên dư thừa dữ liệu còn “cba” thì không. Với mỗi tên là một chuỗi ký tự ~s~, người ta tiến hành “**rút gọn**” để trở thành tên không dư thừa dữ liệu theo quy tắc sau:\n\nTa tìm tiền tố dài nhất của ~s~ xuất hiện trong ~s~ (không phải vị trí đầu tiên), nếu tìm thấy thì sẽ xóa toàn bộ tiền tố đó, quá trình này lặp lại cho tới khi không còn tiền tố nào của ~s~ xuất hiện trong ~s~ (trừ vị trí đầu tiên).\n\n*Ví dụ:* “abaabcba” → “aabcba” → “abcba” → “bcba” → “cba”.\n\n**Yêu cầu:** Bạn được cho một tên là một chuỗi kí tự ~s~ khác rỗng, chỉ gồm các kí tự la-tin in thường, hãy rút gọn ~s~ để được tên không dư thừa dữ liệu.\n\n## Input\n\nNhập từ tệp văn bản `RENAME.INP` gồm một dòng duy nhất chứa chuỗi kí tự ~s~, khác rỗng, chỉ gồm các kí tự la-tin thường, độ dài không quá ~10^{6}~.\n\n## Output\n\nGhi ra tệp văn bản `RENAME.OUT` một dòng duy nhất chứa chuỗi kết quả.\n\n## Sample Input 1\n\n```text\nabcabc\n```\n\n## Sample Output 1\n\n```text\nabc\n```\n\n## Note 1\n\nabcabc → abc\n\n## Sample Input 2\n\n```text\nabaabcba\n```\n\n## Sample Output 2\n\n```text\ncba\n```\n\n## Note 2\n\nabaabcba → aabcba → abcba → bcba → cba\n\n## Giới hạn\n\n- Subtask 1: ~50\\%~ số điểm của bài có ~|s| \\le  500~;\n- Subtask 2: ~30\\%~ số điểm khác có ~|s| \\le  5000~;\n- Subtask 3: ~20\\%~ số điểm còn lại không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2025_b2"
+}

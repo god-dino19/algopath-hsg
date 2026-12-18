@@ -1,0 +1,13 @@
+{
+  "id": 1767,
+  "slug": "hsg9_nghean2026_b3",
+  "problem_code": "hsg9_nghean2026_b3",
+  "title": "HSG9 Nghệ An 2026 - Bài 3: Đóng gói sản phẩm",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty của gia đình Alice có ~n~ sản phẩm với khối lượng lần lượt là ~a_1, a_2, \\ldots, a_n~. Công ty sẽ đóng gói thành các kiện hàng để gửi cho khách. Mỗi kiện hàng có đúng ~k~ sản phẩm và khối lượng của các kiện hàng đều bằng nhau. Khối lượng của một kiện hàng bằng tổng khối lượng của ~k~ sản phẩm trong kiện hàng đó. Chú ý là, một sản phẩm thuộc nhiều nhất một kiện hàng.\n\nAlice muốn biết Công ty của gia đình mình có thể đóng gói được nhiều nhất bao nhiêu kiện hàng.\n\n## Input\n\nDữ liệu cho từ tệp văn bản SANPHAM.INP gồm:\n\n- Dòng đầu tiên ghi hai số nguyên dương ~n, k~ ~(1 \\le k \\le 3; 1 \\le n \\le 10^5)~.\n- Dòng thứ hai ghi ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ ~(1 \\le a_i \\le 1000)~.\n\n## Output\n\nKết quả ghi ra tệp văn bản SANPHAM.OUT gồm một số nguyên là số lượng kiện hàng nhiều nhất có thể đóng gói được.\n\n## Sample Input 1\n\n```text\n5 1\n1 6 6 4 6\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n5 2\n1 6 6 4 6\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Sample Input 3\n\n```text\n10 3\n1 2 3 3 2 2 2 1 1 1\n```\n\n## Sample Output 3\n\n```text\n3\n```\n\n## Note\n\n**Ví dụ 1:** Đóng gói được nhiều nhất ~3~ kiện hàng, mỗi kiện hàng gồm ~1~ sản phẩm. Đó là các sản phẩm thứ ~2, 3, 5~. Các sản phẩm này đều có khối lượng bằng ~6~.\n\n**Ví dụ 2:** Đóng gói được nhiều nhất một kiện hàng gồm ~2~ sản phẩm. Có thể lấy hai sản phẩm bất kì để đóng gói thành ~1~ kiện hàng.\n\n**Ví dụ 3:** Đóng gói được nhiều nhất ~3~ kiện hàng, mỗi kiện hàng gồm ~3~ sản phẩm. Cụ thể, ~3~ kiện hàng, mỗi kiện hàng gồm ~3~ sản phẩm có khối lượng như sau:\n\n- ~\\{1, 2, 2\\} \\to~ tổng khối lượng bằng ~5~.\n- ~\\{1, 2, 2\\} \\to~ tổng khối lượng bằng ~5~.\n- ~\\{1, 1, 3\\} \\to~ tổng khối lượng bằng ~5~.\n\n## Subtask\n\n- Có ~40\\%~ số test ứng với ~k = 1, n \\le 1000~;\n- Có ~40\\%~ số test ứng với ~k = 2~;\n- Có ~20\\%~ số test ứng với ~k = 3, 1 \\le a_i \\le 3~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_nghean2026_b3"
+}

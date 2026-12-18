@@ -1,0 +1,13 @@
+{
+  "id": 1813,
+  "slug": "hsg12_tphochiminh2026_b3",
+  "problem_code": "hsg12_tphochiminh2026_b3",
+  "title": "HSG12 Thành phố Hồ Chí Minh 2026 - Bài 3: Tiếp sức",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Hội thao trường tổ chức giải chạy tiếp sức trên một hệ thống gồm ~N~ trạm dừng chân. Các trạm này được kết nối với nhau theo cấu trúc dạng cây (có ~N-1~ con đường hai chiều, giữa hai trạm bất kỳ luôn có duy nhất một lộ trình di chuyển ngắn nhất).\n\nĐể hoàn thành nội dung này, ban tổ chức huy động ~N-1~ vận động viên.\n\n- Vận động viên thứ 1 chạy từ trạm 1 đến trạm 2\n- Vận động viên thứ 2 chạy từ trạm 2 đến trạm 3\n- ……\n- Vận động viên thứ ~i~ chạy từ trạm ~i~ đến trạm ~i+1~\n- ……\n- Vận động viên cuối cùng ~(N-1)~ chạy từ trạm ~N-1~ đến trạm ~N~\n\nTại mỗi chặng, vận động viên luôn di chuyển theo **lộ trình ngắn nhất**. Quy định của ban tổ chức là: mỗi vận động viên khi bắt đầu chạy, kết thúc chạy hoặc đi ngang qua một trạm nào đó trên lộ trình của mình đều sẽ được nhận 01 chai nước tại trạm đó.\n\n**Yêu cầu:** Hãy tính tổng số lượng chai nước đã được phát ra tại mỗi trạm từ 1 đến ~N~ sau khi tất cả ~N-1~ vận động viên hoàn thành chặng đua của mình.\n\n## Input\n\n- Dòng đầu tiên: Chứa một số nguyên dương ~N~ ~(2 \\le N \\le 10^5)~ - số lượng trạm dừng chân.\n- ~N-1~ dòng tiếp theo: Mỗi dòng chứa hai số nguyên dương ~u~ và ~v~ ~(1 \\le u,v \\le n)~ mô tả một con đường nối trực tiếp giữa trạm ~u~ và trạm ~v~. Dữ liệu đảm bảo các con đường tạo thành một cấu trúc cây.\n\n## Output\n\n- Một dòng duy nhất chứa ~N~ số nguyên dương: ~(C_1,C_2,\\ldots,C_n)~\n- Trong đó ~C_i~ là tổng số chai nước mà trạm thứ ~i~ nhận được sau khi tất cả ~N-1~ vận động viên hoàn thành chặng đua của mình.\n\n## Sample Input\n\n```text\n6\n1 3\n3 2\n3 5\n5 4\n5 6\n```\n\n## Sample Output\n\n```text\n1\n2\n3\n2\n3\n1\n```\n\n## Note\n\nTrạm 1 : 1 → 3 → 2\n\nTrạm 2 : 2 → 3\n\nTrạm 3 : 3 → 5 → 4\n\nTrạm 4 : 4 → 5\n\nTrạm 5 : 5 → 6\n\n![Sơ đồ cây trong ví dụ: hàng trên là 1–3–2, hàng dưới là 4–5–6, nối trạm 3 với trạm 5.](/martor/390ed5ad-fc4f-4b62-b821-642750f33141.png)\n\n## Subtask\n\n- Subtask 1 (20%): ~N \\le 20~\n- Subtask 2 (20%): ~N \\le 5000~\n- Subtask 3 (20%): ~N \\le 10^5~ và trạm ~i~ có đường nối trực tiếp với trạm ~i+1~ với mọi ~(1 \\le i < N)~\n- Subtask 4 (40%): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_tphochiminh2026_b3"
+}

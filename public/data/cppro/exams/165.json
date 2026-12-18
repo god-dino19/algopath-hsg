@@ -1,0 +1,42 @@
+[
+  {
+    "id": 4329,
+    "problem_code": "hsg9_cantho2026_b1",
+    "title": "HSG9 Cần Thơ 2026 - Bài 1: Đáp án đúng",
+    "points": 40.0,
+    "public_slug": "hsg9_cantho2026_b1",
+    "problem_url": "/problems/hsg9_cantho2026_b1"
+  },
+  {
+    "id": 4330,
+    "problem_code": "hsg9_cantho2026_b2",
+    "title": "HSG9 Cần Thơ 2026 - Bài 2: Đơn hàng",
+    "points": 40.0,
+    "public_slug": "hsg9_cantho2026_b2",
+    "problem_url": "/problems/hsg9_cantho2026_b2"
+  },
+  {
+    "id": 4331,
+    "problem_code": "hsg9_cantho2026_b3",
+    "title": "HSG9 Cần Thơ 2026 - Bài 3: Quà tri ân",
+    "points": 40.0,
+    "public_slug": "hsg9_cantho2026_b3",
+    "problem_url": "/problems/hsg9_cantho2026_b3"
+  },
+  {
+    "id": 4332,
+    "problem_code": "hsg9_cantho2026_b4",
+    "title": "HSG9 Cần Thơ 2026 - Bài 4: Tưới cây",
+    "points": 40.0,
+    "public_slug": "hsg9_cantho2026_b4",
+    "problem_url": "/problems/hsg9_cantho2026_b4"
+  },
+  {
+    "id": 4333,
+    "problem_code": "hsg9_cantho2026_b5",
+    "title": "HSG9 Cần Thơ 2026 - Bài 5: Tiết kiệm",
+    "points": 40.0,
+    "public_slug": "hsg9_cantho2026_b5",
+    "problem_url": "/problems/hsg9_cantho2026_b5"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 1536,
+  "slug": "voi2014_b6",
+  "problem_code": "voi2014_b6",
+  "title": "VOI 14 Bài 6: Chọn Công Việc",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty xây dựng SVI phải lựa chọn các dự án cần thực hiện để lợi nhuận đem lại là nhiều nhất. Công ty có một danh sách gồm $n$ dự án đánh số từ $1$ đến $n$. Sau khi công ty rà soát năng lực thực hiện các dự án, công ty đưa ra bảng đánh giá hiệu quả (có thể là lợi nhuận hoặc thua lỗ) từ việc thực hiện dự án $i$ là $p_i$ (nếu $p_i > 0$ đó là lợi nhuận, ngược lại nếu $p_i < 0$ thì đó là thua lỗ phải chịu từ việc thực hiện dự án $i$, $|p_i| < 10^6$).\n\nViệc lựa chọn các dự án cần thực hiện để lợi nhuận đem lại là lớn nhất không phải là đơn giản bởi vì công ty không thể chỉ lựa chọn các công việc đem lại lợi nhuận để thực hiện. Có một danh sách gồm $m$ điều kiện liên quan đến việc lựa chọn thực hiện các dự án. Điều kiện thứ $j$ yêu cầu: \"Nếu thực hiện dự án $u_j$ thì phải thực hiện dự án $v_j$\", $j = 1, 2, \\ldots, m$. Một tập con các dự án được gọi là lựa chọn được nếu mỗi dự án trong nó luôn thỏa mãn các điều kiện trong danh sách.\n\nHãy giúp công ty tìm tập các dự án lựa chọn được mà việc thực hiện chúng đem lại tổng hiệu quả lớn nhất.\n\n## Input\n\n- Dòng đầu ghi một số nguyên dương $n$\n- Dòng thứ hai ghi $n$ số nguyên tương ứng là tính hiệu quả của từng công việc.\n- Dòng thứ bai ghi một số nguyên dương $m$ ($m \\le 10^4$).\n- Dòng thứ $j$ trong số $m$ dòng tiếp theo ghi hai số nguyên dương $u_j$ và $v_j$ chỉ sự ràng buộc rằng nếu thực hiện công việc $u_j$ thì phải thực hiện công việc $v_j$.\n\n## Output\n\nGhi ra một số nguyên là tổng hiệu quả của tập các dự có thể án thực hiện tìm được. Ghi ra số 0 nếu như không chọn dự án nào cả.\n\n## Sample Input\n\n```\n6\n10 4 -5 3 -1 -2\n4\n2 3\n2 5\n6 5\n4 3\n```\n\n## Sample Output\n\n```\n11\n```\n\n## Subtask\n\n- 30% số test có $n \\le 20$.\n- 30% số test khác có $n \\le 100$.\n- 40% số test còn lại có $n \\le 500$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2014_b6"
+}

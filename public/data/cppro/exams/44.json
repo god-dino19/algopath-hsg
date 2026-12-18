@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4778,
+    "problem_code": "dtqg_thanhhoa2025_bai1",
+    "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 1: WONDERFUL",
+    "points": 70.0,
+    "public_slug": "dtqg_thanhhoa2025_bai1",
+    "problem_url": "/problems/dtqg_thanhhoa2025_bai1"
+  },
+  {
+    "id": 4779,
+    "problem_code": "dtqg_thanhhoa2025_bai2",
+    "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 2: ZEN",
+    "points": 70.0,
+    "public_slug": "dtqg_thanhhoa2025_bai2",
+    "problem_url": "/problems/dtqg_thanhhoa2025_bai2"
+  },
+  {
+    "id": 4780,
+    "problem_code": "dtqg_thanhhoa2025_bai3",
+    "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 3: RALLY",
+    "points": 60.0,
+    "public_slug": "dtqg_thanhhoa2025_bai3",
+    "problem_url": "/problems/dtqg_thanhhoa2025_bai3"
+  },
+  {
+    "id": 4781,
+    "problem_code": "dtqg_thanhhoa2025_bai4",
+    "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 4: RING",
+    "points": 70.0,
+    "public_slug": "dtqg_thanhhoa2025_bai4",
+    "problem_url": "/problems/dtqg_thanhhoa2025_bai4"
+  },
+  {
+    "id": 4782,
+    "problem_code": "dtqg_thanhhoa2025_bai5",
+    "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 5: SUPERIOR",
+    "points": 70.0,
+    "public_slug": "dtqg_thanhhoa2025_bai5",
+    "problem_url": "/problems/dtqg_thanhhoa2025_bai5"
+  },
+  {
+    "id": 4783,
+    "problem_code": "dtqg_thanhhoa2025_bai6",
+    "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 6: ARRAY",
+    "points": 60.0,
+    "public_slug": "dtqg_thanhhoa2025_bai6",
+    "problem_url": "/problems/dtqg_thanhhoa2025_bai6"
+  }
+]

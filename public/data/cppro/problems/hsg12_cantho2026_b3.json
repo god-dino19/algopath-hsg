@@ -1,0 +1,13 @@
+{
+  "id": 1884,
+  "slug": "hsg12_cantho2026_b3",
+  "problem_code": "hsg12_cantho2026_b3",
+  "title": "HSG12 Cần Thơ 2026 - Bài 3: Dãy số",
+  "difficulty": "hard_mid",
+  "full_score": "1450.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy số ~A~ gồm ~n~ phần tử số nguyên có dạng ~a_1,a_2,\\ldots,a_n~. Gọi ~W~ là tổng giá trị của ~n-1~ phần tử được chọn ra trong ~A~. Mỗi lần chọn một phần tử trong hai phần tử đầu tiên và thực hiện theo quy tắc sau:\n\n- Nếu chọn ~a_1~ thì ~W=W+a_1~, sau đó lấy ~a_1~ ra khỏi dãy thì phần tử ~a_2~ lúc này là ~a_1~, phần tử ~a_3~ là ~a_2~, …\n- Ngược lại, nếu chọn ~a_2~ thì ~W=W-a_2~, sau đó lấy ~a_2~ ra khỏi dãy thì phần tử ~a_3~ lúc này là ~a_2~, …\n\n**Yêu cầu:** Hãy lặp lại quy tắc trên một cách tối ưu, xác định giá trị ~W~ lớn nhất khi chọn ra đúng ~n-1~ phần tử.\n\n## Input\n\nCho trong tập tin văn bản **DAY.INP** có cấu trúc như sau:\n\n- Dòng đầu tiên ghi số ~n~ ~(2\\le n\\le 10^5)~.\n- Dòng tiếp theo ghi các số ~a_i~ ~(\\lvert a_i\\rvert\\le 10^4)~, mỗi số cách nhau bởi một dấu cách.\n\n## Output\n\nGhi ra tập tin văn bản **DAY.OUT** một số nguyên là kết quả tìm được.\n\n## Sample Input\n\n```text\n4\n1 2 -3 2\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Subtask\n\n- ~30\\%~ số test tương ứng với số điểm có ~a_i>0~.\n- ~20\\%~ số test tương ứng với số điểm có ~n\\le 15~.\n- ~50\\%~ số test còn lại không ràng buộc gì thêm.\n\n## Note\n\nThứ tự chọn tối ưu như sau: ~W=1-(-3)+2=6~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_cantho2026_b3"
+}

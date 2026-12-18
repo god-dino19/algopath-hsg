@@ -1,0 +1,13 @@
+{
+  "id": 2134,
+  "slug": "dtqg_quangngai2025_b1",
+  "problem_code": "dtqg_quangngai2025_b1",
+  "title": "ĐTQG Quảng Ngãi 2025 - Bài 1: Số đặc biệt",
+  "difficulty": "hard",
+  "full_score": "1850.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số nguyên dương ~x~ bất kỳ luôn phân tích được ra thành tích các thừa số nguyên tố. Nghĩa là ta sẽ có ~x=p_1^{k_1}\\times p_2^{k_2}\\times\\cdots\\times p_{z}^{k_{z}}~ với ~p_{i}~ ~(1 \\le  i \\le  z)~ là số nguyên tố.\n\nSố ~x~ được gọi là đặc biệt nếu ~\\gcd(k_1,k_2,\\ldots,k_{z})=1~, với ~\\gcd(k_1,k_2,\\ldots,k_{z})~ là ước chung lớn nhất của ~k_1,k_2,\\ldots,k_{z}~.\n\n**Yêu cầu:** Cho ~M~ truy vấn, với mỗi truy vấn, cho số nguyên ~N~, tính số lượng các số đặc biệt trong phạm vi từ 2 đến ~N~.\n\n## Input\n\nvào từ file văn bản `SDB.INP` có cấu trúc:\n\n- Dòng thứ nhất chứa số nguyên ~M~ ~(M \\le  10^{4})~.\n- ~M~ dòng tiếp theo, mỗi dòng chứa số nguyên ~N~ ~(2 \\le  N \\le  10^{18})~.\n\n## Output\n\nghi ra file văn bản `SDB.OUT` có cấu trúc:\n\n- In ra trên ~M~ dòng, mỗi dòng ghi một số nguyên là số lượng số đặc biệt trong phạm vi từ 2 đến ~N~ ứng với truy vấn tương ứng.\n\n## Sample Input\n\n```text\n2\n10\n6\n```\n\n## Sample Output\n\n```text\n6\n4\n```\n\n## Ràng buộc\n\n- Subtask 1: 40% số test có ~M = 1, N \\le  10^{4}~.\n- Subtask 2: 30% số test có ~M \\le  10^{4}, N \\le  10^{6}~.\n- Subtask 3: 30% số test có ~M \\le  10^{4}, N \\le  10^{18}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2025_b1"
+}

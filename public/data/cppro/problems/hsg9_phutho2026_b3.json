@@ -1,0 +1,13 @@
+{
+  "id": 1800,
+  "slug": "hsg9_phutho2026_b3",
+  "problem_code": "hsg9_phutho2026_b3",
+  "title": "HSG9 Phú Thọ 2026 - Bài 3: Đếm số cặp nghiệm",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho số nguyên dương ~n~, hãy đếm số cặp nghiệm nguyên dương ~(x, y)~ của phương trình thỏa mãn:\n\n~\\displaystyle\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{n!}~\n\nKý hiệu ~n! = 1 \\times 2 \\times 3 \\times \\ldots \\times (n - 1) \\times n~.\n\n## Input\n\n- Một dòng duy nhất chứa số nguyên dương ~n~ ~(n \\le 10^6)~.\n\n## Output\n\n- Số cặp nghiệm nguyên dương ~(x, y)~ thỏa mãn đề bài chia dư cho 20252026.\n\n## Sample Input\n\n```text\n2\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\nVới ~n = 2~ ta có 3 cặp nghiệm thỏa mãn là: ~(3, 6)~; ~(4, 4)~; ~(6, 3)~.\n\n## Subtask\n\n- Subtask 1 (~50\\%~ số điểm): ~n \\le 10~;\n- Subtask 2 (~50\\%~ số điểm): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_phutho2026_b3"
+}

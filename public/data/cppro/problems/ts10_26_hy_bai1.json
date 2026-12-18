@@ -1,0 +1,13 @@
+{
+  "id": 30,
+  "slug": "ts10_26_hy_bai1",
+  "problem_code": "ts10_26_hy_bai1",
+  "title": "TS10 Hưng Yên 2026 – Bài 1: Thanh gỗ",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một công ty sản xuất nội thất có ~n~ đội, đội thứ ~i~ đang cần các đoạn gỗ độ dài ~a_i~ để lắp ghép. Công ty sẽ đặt hàng các thanh gỗ dài cùng kích thước để có thể phù hợp với tất cả các đội. Thanh gỗ dài phù hợp với đội ~i~ nếu có thể cắt thanh gỗ dài đó thành các đoạn có độ dài bằng ~a_i~ để sử dụng mà không thừa bất cứ khúc nào. Để dễ dàng vận chuyển, giám đốc công ty muốn độ dài thanh gỗ đặt hàng về là ngắn nhất có thể.\n\n**Yêu cầu:** Cho biết ~n~ và các giá trị ~a_1, a_2, \\dots, a_n~. Hãy tính độ dài ngắn nhất của thanh gỗ phù hợp với tất cả các đội được công ty đặt hàng về.\n\n## Input\n- Dòng đầu tiên chứa số nguyên dương ~n~ (~2 \\le n \\le 6~).\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, \\dots, a_n~ (~a_i \\le 1000~).\n\n## Output\nMột số nguyên duy nhất là độ dài thanh gỗ tìm được.\n\n## Constraints\n- Subtask 1 (40% số điểm): ~n = 2~.\n- Subtask 2 (40% số điểm): ~n \\le 3~; ~a_i \\le 2~.\n- Subtask 3 (20% số điểm): Không có ràng buộc bổ sung.\n\n## Sample Input 1\n```text\n2\n5 6\n```\n## Sample Output 1\n```text\n30\n```\n## Sample Input 2\n```text\n3\n2 10 4\n```\n## Sample Output 2\n```text\n20\n```\n**Giải thích:**\nỞ ví dụ thứ nhất: có ~2~ đội, đội thứ nhất cần các đoạn gỗ độ dài ~5~, đội thứ hai cần các đoạn gỗ độ dài ~6~. Độ dài thanh gỗ thích hợp là ~30~. Một thanh gỗ đội thứ nhất có thể cắt thành ~6~ đoạn, đội thứ hai có thể cắt thành ~5~ đoạn mà không dư thừa bất cứ khúc gỗ nào.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_hy_bai1"
+}

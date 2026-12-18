@@ -1,0 +1,13 @@
+{
+  "id": 1031,
+  "slug": "dtqg_dhvinh2026_bai2",
+  "problem_code": "dtqg_dhvinh2026_bai2",
+  "title": "ĐTQG Đại học Vinh 2026 - Bài 2: CÂN BẰNG XÂU",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một xâu ký tự $S$ chỉ gồm hai ký tự `'a'` và `'b'`, có độ dài $N$. Bạn được phép thực hiện thao tác: Chọn hai ký tự kề nhau trong xâu rồi đổi chỗ chúng. Mỗi lần đổi chỗ có chi phí bằng $1$.\n\nMột xâu được gọi là cân bằng nếu thỏa mãn đồng thời hai điều kiện:\n\n1. Số lượng ký tự `'a'` bằng số lượng ký tự `'b'`;\n2. Với mọi tiền tố của xâu, số lượng ký tự `'a'` không nhỏ hơn số lượng ký tự `'b'`.\n\nNói cách khác, xét từ trái sang phải, nếu mỗi ký tự `'a'` được xem là một bước tiến lên $(+1)$, mỗi ký tự `'b'` là một bước lùi $(-1)$, thì một xâu cân bằng phải thỏa mãn:\n\n- Tổng giá trị của toàn xâu bằng $0$;\n- Tổng giá trị của mọi tiền tố của xâu đều không âm.\n\nYêu cầu: Hãy tìm số phép đổi chỗ kề nhau ít nhất cần thực hiện để biến $S$ thành một xâu cân bằng. Nếu không thể biến đổi thành xâu cân bằng, in ra $-1$.\n\n## Input\n\nTừ tệp văn bản `SWAP.INP` gồm:\n\n- Dòng 1: Chứa số nguyên dương $N$ là độ dài của xâu $S$ $(N \\le 10^5)$;\n- Dòng 2: Chứa xâu ký tự $S$ gồm đúng $N$ ký tự, mỗi ký tự chỉ là `'a'` hoặc `'b'`.\n\n## Output\n\nGhi ra tệp văn bản `SWAP.OUT` một số nguyên duy nhất là số phép đổi chỗ kề nhau ít nhất tìm được (hoặc $-1$ nếu không thể biến đổi thành xâu cân bằng).\n\n## Sample Input 1\n\n```text\n6\naaabbb\n```\n\n## Sample Output 1\n\n```text\n0\n```\n\n## Sample Input 2\n\n```text\n8\nbbaaabab\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Sample Input 3\n\n```text\n5\naabab\n```\n\n## Sample Output 3\n\n```text\n-1\n```\n\n## Note\n\n- Xâu `aaabbb` đã thỏa mãn tính cân bằng nên số phép đổi chỗ bằng $0$.\n- Ta thực hiện ít nhất $3$ phép đổi chỗ kề nhau để được xâu cân bằng:\n\n  `bbaaabab` $\\rightarrow$ `babaabab` $\\rightarrow$ `abbaabab` $\\rightarrow$ `abababab`.\n\n- Không tồn tại phương án biến đổi xâu `aabab` thành xâu cân bằng.\n\n## Subtask\n\n- 30% số test với $N \\le 12$;\n- 30% số test với $N \\le 2000$;\n- 40% số test với $N \\le 10^5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dhvinh2026_bai2"
+}

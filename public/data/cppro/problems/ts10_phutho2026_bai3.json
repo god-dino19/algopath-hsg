@@ -1,0 +1,13 @@
+{
+  "id": 195,
+  "slug": "ts10_phutho2026_bai3",
+  "problem_code": "ts10_phutho2026_bai3",
+  "title": "TS10 Phú Thọ 2026 - Bài 3: Phân tách mảng",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy gồm ~n~ số nguyên ~a_1, a_2, ..., a_n~.\n\nBạn cần thực hiện các bước sau theo đúng thứ tự:\n\n1. Chọn một chỉ số ~k~ ~(1 \\le k \\le n - 1)~.\n2. Chia dãy số trên thành hai phần: ~a_1, a_2, ..., a_k~ và ~a_{k+1}, a_{k+2}, ..., a_n~.\n3. Loại bỏ một phần tử duy nhất từ mỗi phần.\n\nGọi ~c~ là tổng các phần tử của phần kết quả thứ nhất sau khi loại bỏ, và ~d~ là tổng các phần tử của phần kết quả thứ hai sau khi loại bỏ.\n\nNhiệm vụ của bạn là tìm giá trị lớn nhất có thể của ~|c - d|~.\n\nBạn có thể coi tổng của phần rỗng bằng ~0~, nếu sau khi loại bỏ phần tử thì phần đó trở nên rỗng.\n\n## Input\n\nGồm ~2~ dòng:\n\n- Dòng đầu tiên chứa một số nguyên ~n~ ~(2 \\le n \\le 10^5)~ là số phần tử của dãy.\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, ..., a_n~ ~(-10^3 \\le a_i \\le 10^3)~.\n\n## Output\n\nMột số nguyên duy nhất là giá trị lớn nhất có thể của ~|c - d|~ sau khi thực hiện các bước như mô tả.\n\n## Sample Input 1\n```\n2\n-1 2\n```\n\n## Sample Output 1\n```\n0\n```\n\n## Sample Input 2\n```\n4\n2 5 4 -7\n```\n\n## Sample Output 2\n```\n12\n```\n\n## Subtask\n\n- ~10\\%~ số điểm có ~n \\le 3~.\n- ~30\\%~ số điểm có ~a_i = a_j~ với mọi ~1 \\le i, j \\le n~.\n- ~30\\%~ số điểm có ~n \\le 300~.\n- ~30\\%~ không có ràng buộc gì thêm.\n\n## Explanation\n\nVới ví dụ ~1~, chọn ~k = 1~, hai phần lần lượt là ~[-1]~ và ~[2]~. Sau khi loại bỏ một phần tử từ mỗi phần, cả hai phần đều rỗng nên ~c = d = 0~.\n\nVới ví dụ ~2~, có thể chọn ~k = 2~. Phần thứ nhất là ~[2, 5]~, loại bỏ ~2~ thì tổng còn ~5~. Phần thứ hai là ~[4, -7]~, loại bỏ ~4~ thì tổng còn ~-7~.\n\nKhi đó ~|c - d| = |5 - (-7)| = 12~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_phutho2026_bai3"
+}

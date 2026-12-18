@@ -1,0 +1,13 @@
+{
+  "id": 2096,
+  "slug": "dtqg_sonla2025_b5",
+  "problem_code": "dtqg_sonla2025_b5",
+  "title": "ĐTQG Sơn La 2025 - Bài 5: Ánh sáng và hoa",
+  "difficulty": "hard",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Theo kế hoạch kỷ niệm 130 năm thành lập Tỉnh (1895-2025), Sơn La đang tiến hành trang trí đô thị bằng cách, dọc tuyến đường quốc lộ 6 lên Sơn La, công ty đô thị đề xuất ~n~ địa điểm trang trí, tại địa điểm thứ ~i~ sẽ trồng một bồn hoa với độ đẹp là ~b_{i}~ và lắp đèn chiếu sáng với độ sáng ~l_{i}~. Các địa điểm được đánh số từ 1 đến ~n~.\n\nĐể tuyến đường được lung linh rực rỡ, tập thể lãnh đạo tỉnh muốn lựa chọn một danh sách các địa điểm (trong danh sách ~n~ địa điểm đã được đề xuất) sao cho với danh sách này thì độ sáng của các đèn chiếu sáng tăng dần và tổng độ đẹp của các bồn hoa là lớn nhất. Cụ thể, nếu ta chọn danh sách ~k~ địa điểm ~1\\le i_1<i_2<\\cdots<i_k\\le n~ thì ~l(i_1)<l(i_2)<\\cdots<l(i_k)~ và ~b(i_1)+b(i_2)+\\cdots+b(i_k)~ đạt giá trị lớn nhất.\n\n**Yêu cầu:** Hãy giúp lãnh đạo tỉnh lựa chọn được một danh sách địa điểm thỏa mãn điều kiện yêu cầu. Tính tổng độ đẹp của các bồn hoa trong danh sách được lựa chọn.\n\n## Input\n\nNhập từ tệp văn bản `FLIGHT.INP` có cấu trúc như sau:\n\n- Dòng đầu chứa số nguyên dương ~n~ (~1 \\le  n \\le  2 \\times  10^{5}~) là số vị trí được đề xuất;\n- Dòng thứ hai chứa ~n~ số nguyên ~b_{1}, b_{2}, \\ldots, b_{n}~ (~1 \\le  b_{i} \\le  10^{9}~, ~\\forall i=1,\\ldots,n~);\n- Dòng thứ ba chứa ~n~ số nguyên ~l_{1}, l_{2}, \\ldots, l_{n}~ (~1 \\le  l_{i} \\le  10^{9}~, ~\\forall i=1,\\ldots,n~).\n\n## Output\n\nGhi ra tệp văn bản `FLIGHT.OUT` một dòng duy nhất chứa số nguyên là tổng độ đẹp của các bồn hoa trong danh sách được lựa chọn thỏa mãn điều kiện yêu cầu.\n\n## Sample Input 1\n\n```text\n5\n1 1 1 1 2\n1 3 2 5 4\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Note 1\n\nDanh sách các vị trí tối ưu là ~1, 2, 5~ (hoặc ~1, 3, 5~). Tổng độ đẹp của các bồn hoa là 4 (lớn nhất).\n\n## Sample Input 2\n\n```text\n3\n3 1 1\n3 1 2\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Note 2\n\nDanh sách các vị trí tối ưu là 1. Tổng độ đẹp của các bồn hoa là 3 (nếu ta chọn danh sách địa điểm ~2, 3~ thì chỉ đạt được tổng độ đẹp các bồn hoa là 2).\n\n## Giới hạn\n\n- Subtask #1: ~50\\%~ số điểm của bài có ~1 \\le  n \\le  2000~;\n- Subtask #2: ~30\\%~ số điểm khác có ~1 \\le  l_{i} \\le  10^{6}~, ~\\forall i=1,\\ldots,n~;\n- Subtask #3: ~20\\%~ số điểm còn lại không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2025_b5"
+}

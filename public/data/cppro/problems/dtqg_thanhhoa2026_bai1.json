@@ -1,0 +1,13 @@
+{
+  "id": 1062,
+  "slug": "dtqg_thanhhoa2026_bai1",
+  "problem_code": "dtqg_thanhhoa2026_bai1",
+  "title": "ĐTQG Thanh Hoá 2026 - Bài 1: ĐƯỜNG ĐI",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Bản đồ thành phố XYZ được biểu diễn dưới dạng hệ tọa độ Oxy. Mỗi địa điểm trong thành phố là một điểm nguyên trên bản đồ. Người ta xây dựng các con đường theo nguyên tắc sau: Với mỗi địa điểm ở ô $(x,y)$, $(x,y \\in \\mathbb{Z})$ trên bản đồ:\n\n- Có đúng $A$ con đường 1 chiều dẫn đến địa điểm có tọa độ $(x+1,y)$.\n- Có đúng $B$ con đường 1 chiều dẫn đến địa điểm có tọa độ $(x,y+1)$.\n- Có đúng $C$ con đường 1 chiều dẫn đến địa điểm có tọa độ $(x+1,y+1)$.\n\nBạn đang ở địa điểm nằm trên tọa độ $(0,0)$ và muốn đi đến địa điểm nằm trên tọa độ $(N,M)$. Đếm xem có bao nhiêu đường đi từ điểm $(0,0)$ đến điểm $(N,M)$.\n\n## Input\n\nVào từ tệp văn bản `NUMPATHS.INP` gồm 5 số nguyên:\n\n$N,M,A,B,C$ $(0 \\le N,M \\le 5 \\times 10^6;\\ 0 \\le A,B,C \\le 10^9)$.\n\n## Output\n\nGhi ra tệp văn bản `NUMPATHS.OUT` một số duy nhất là số lượng đường đi tìm được. Vì kết quả có thể rất lớn nên hãy modulo $10^9+7$.\n\n## Sample Input\n\n```text\n1 1 1 1 1\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Subtask\n\n- Subtask 1 (20%): $N,M \\le 5000$.\n- Subtask 2 (20%): $N,M \\le 10^5$; $A=B=1$; $C=0$.\n- Subtask 3 (20%): $N,M \\le 10^5$; $C=0$.\n- Subtask 4 (30%): $N,M \\le 10^5$.\n- Subtask 5 (10%): Không có điều kiện gì thêm.\n\n## Note\n\nCó 3 đường đi:\n\n- $(0,0) \\rightarrow (0,1) \\rightarrow (1,1)$.\n- $(0,0) \\rightarrow (1,0) \\rightarrow (1,1)$.\n- $(0,0) \\rightarrow (1,1)$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thanhhoa2026_bai1"
+}

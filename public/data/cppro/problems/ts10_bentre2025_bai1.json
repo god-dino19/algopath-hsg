@@ -1,0 +1,13 @@
+{
+  "id": 1980,
+  "slug": "ts10_bentre2025_bai1",
+  "problem_code": "ts10_bentre2025_bai1",
+  "title": "TS10 Bến Tre 2025 - Bài 1: HÌNH VUÔNG",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong hệ trục tọa độ Oxy, cho một hình vuông có các cạnh song song với các trục tọa độ. Cho biết\ntọa độ ba đỉnh của hình vuông là các số nguyên (<code class=\"language-math math-inline\">x</code> là hoành độ, <code class=\"language-math math-inline\">y</code> là tung độ), hãy xác định tọa độ\ncủa đỉnh còn lại.</p>\n\n<p><strong>Dữ liệu vào:</strong> Đọc từ tệp văn bản <code>HVUONG.INP</code> gồm ba dòng, mỗi dòng chứa hai số nguyên <code class=\"language-math math-inline\">x</code> và <code class=\"language-math math-inline\">y</code>\n(<code class=\"language-math math-inline\">|x| \\le 10^{3}, |y| \\le 10^{3}</code>) cách nhau dấu cách, lần lượt là tọa độ của ba đỉnh đã biết.</p>\n\n<p>Dữ liệu vào đảm bảo luôn tồn tại đúng một hình vuông thỏa mãn điều kiện.</p>\n\n<p><strong>Dữ liệu ra:</strong> Ghi vào tệp <code>HVUONG.OUT</code> tọa độ đỉnh còn lại dưới dạng hai số nguyên cách nhau\ndấu cách.</p>\n\n## Sample Input\n\n```text\n1 4\n3 4\n1 2\n```\n\n## Sample Output\n\n```text\n3 2\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bentre2025_bai1"
+}

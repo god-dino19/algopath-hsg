@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4661,
+    "problem_code": "dtqg_gialai2025_bai1",
+    "title": "ĐTQG Gia Lai 2025 - Bài 1: Doraemon truyền năng lượng",
+    "points": 60.0,
+    "public_slug": "dtqg_gialai2025_bai1",
+    "problem_url": "/problems/dtqg_gialai2025_bai1"
+  },
+  {
+    "id": 4662,
+    "problem_code": "dtqg_gialai2025_bai2",
+    "title": "ĐTQG Gia Lai 2025 - Bài 2: Xây dựng tuyến đường giao thông",
+    "points": 70.0,
+    "public_slug": "dtqg_gialai2025_bai2",
+    "problem_url": "/problems/dtqg_gialai2025_bai2"
+  },
+  {
+    "id": 4663,
+    "problem_code": "dtqg_gialai2025_bai3",
+    "title": "ĐTQG Gia Lai 2025 - Bài 3: Vòng ngọc cổ",
+    "points": 70.0,
+    "public_slug": "dtqg_gialai2025_bai3",
+    "problem_url": "/problems/dtqg_gialai2025_bai3"
+  },
+  {
+    "id": 4664,
+    "problem_code": "dtqg_gialai2025_bai4",
+    "title": "ĐTQG Gia Lai 2025 - Bài 4: Phần tử giữa",
+    "points": 60.0,
+    "public_slug": "dtqg_gialai2025_bai4",
+    "problem_url": "/problems/dtqg_gialai2025_bai4"
+  },
+  {
+    "id": 4665,
+    "problem_code": "dtqg_gialai2025_bai5",
+    "title": "ĐTQG Gia Lai 2025 - Bài 5: Chuyển hàng",
+    "points": 70.0,
+    "public_slug": "dtqg_gialai2025_bai5",
+    "problem_url": "/problems/dtqg_gialai2025_bai5"
+  },
+  {
+    "id": 4666,
+    "problem_code": "dtqg_gialai2025_bai6",
+    "title": "ĐTQG Gia Lai 2025 - Bài 6: Robot và trò chơi thu kẹo",
+    "points": 70.0,
+    "public_slug": "dtqg_gialai2025_bai6",
+    "problem_url": "/problems/dtqg_gialai2025_bai6"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 2034,
+  "slug": "ts10_danang2025_bai2",
+  "problem_code": "ts10_danang2025_bai2",
+  "title": "TS10 Đà Nẵng 2025 - Bài 2: Mã hóa",
+  "difficulty": "easy",
+  "full_score": "1150.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Để trao đổi thông tin giữa các trung tâm an ninh mạng trên địa bàn thành phố Đà Nẵng, người ta\nthực hiện công tác mã hóa dữ liệu trước khi gửi đi.</p>\n\n<p>Dữ liệu là xâu ký tự <code class=\"language-math math-inline\">X</code> gồm các chữ cái in thường từ ‘a’ đến ‘z’, độ dài xâu <code class=\"language-math math-inline\">X</code> không quá <code class=\"language-math math-inline\">10^{6}</code>. Lần\nlượt thực hiện mã hóa:</p>\n\n<ul>\n<li>Ban đầu xâu <code class=\"language-math math-inline\">Y</code> rỗng.</li>\n<li>Đưa ra một ký tự xâu <code class=\"language-math math-inline\">X</code> vào cuối xâu <code class=\"language-math math-inline\">Y</code> và đảo ngược xâu Y. Các ký tự của xâu <code class=\"language-math math-inline\">X</code> đưa ra lần lượt vào\nxâu <code class=\"language-math math-inline\">Y</code> như vậy.</li>\n</ul>\n\n<p><strong>Yêu cầu:</strong> In ra xâu <code class=\"language-math math-inline\">Y</code> cuối cùng nhận được khi đã đưa ra hết ký tự của <code class=\"language-math math-inline\">X</code> vào.</p>\n\n<p><strong>Dữ liệu vào:</strong> Đọc từ file <code>MAHOA.INP</code> gồm một dòng duy nhất chứa xâu X.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra file <code>MAHOA.OUT</code> xâu <code class=\"language-math math-inline\">Y</code> tìm được.</p>\n\n## Sample Input\n\n```text\nagh\n```\n\n## Sample Output\n\n```text\nhag\n```\n\n## Note\n\n<p>Bước 1: đưa ‘a’ và đảo ngược <code class=\"language-math math-inline\">Y</code> được <code class=\"language-math math-inline\">Y</code> = ‘a’<br/>Bước 2: đưa ‘g’ và đảo ngược <code class=\"language-math math-inline\">Y</code> được <code class=\"language-math math-inline\">Y</code> = ‘ga’<br/>Bước 3: đưa ‘h’ và đảo ngược <code class=\"language-math math-inline\">Y</code> được <code class=\"language-math math-inline\">Y</code> = ‘hag’</p>\n\n<p><strong>Ràng buộc:</strong> Có 55% số test độ dài xâu <code class=\"language-math math-inline\">X</code> không quá 255; 20% số test độ dài xâu <code class=\"language-math math-inline\">X</code> không quá <code class=\"language-math math-inline\">10^{4}</code>;\n25% số test độ dài xâu <code class=\"language-math math-inline\">X</code> không quá <code class=\"language-math math-inline\">10^{6}</code>.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_danang2025_bai2"
+}

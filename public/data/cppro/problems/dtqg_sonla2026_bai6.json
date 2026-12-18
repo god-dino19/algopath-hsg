@@ -1,0 +1,13 @@
+{
+  "id": 1070,
+  "slug": "dtqg_sonla2026_bai6",
+  "problem_code": "dtqg_sonla2026_bai6",
+  "title": "ĐTQG Sơn La 2026 - Bài 6: Kiểm tra chất lượng",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Tại trung tâm sơ chế và đóng gói nông sản xoài tròn Yên Châu, các kiện hàng xoài xuất khẩu được đánh số từ $1$ đến $N$ theo thứ tự vận chuyển trên băng chuyền thông minh. Mỗi kiện hàng $i$ $(1 \\le i \\le N)$ có một chỉ số tiêu chuẩn chất lượng là số nguyên dương $A_i$.\n\nĐể kiểm soát sự sai lệch trình tự đóng gói trong quá trình phân loại tự động, hệ thống quản lý logistics cần thực hiện $Q$ đợt kiểm tra độc lập. Mỗi đợt kiểm tra được xác định bởi hai mốc vị trí $L$ và $R$ $(1 \\le L \\le R \\le N)$. Trong đoạn từ kiện hàng thứ $L$ đến kiện hàng thứ $R$, hệ thống cần xác định độ xáo trộn của chuỗi cung ứng bằng cách đếm số lượng cặp kiện hàng $(i,j)$ xảy ra hiện tượng **đảo ngược chất lượng**, tức là:\n\n$$\nL \\le i < j \\le R\n$$\n\nvà\n\n$$\nA_i > A_j.\n$$\n\nHãy giúp ban quản lý tính toán số cặp đảo ngược chất lượng cho từng đợt kiểm tra.\n\n## Input\n\nDữ liệu nhập từ tệp `CHECKINV.inp` có cấu trúc như sau:\n\n- Dòng đầu tiên chứa hai số nguyên dương $N$ và $Q$ $(1 \\le N,Q \\le 5 \\cdot 10^4)$;\n- Dòng thứ hai chứa $N$ số nguyên dương $A_1,A_2,\\ldots,A_N$ $(1 \\le A_i \\le 10^9)$;\n- $Q$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $L$ và $R$ $(1 \\le L \\le R \\le N)$ mô tả một truy vấn.\n\n## Output\n\nKết quả ghi ra tệp `CHECKINV.out`:\n\n- Gồm $Q$ dòng, mỗi dòng một số nguyên là số cặp đảo ngược chất lượng tìm được trong đoạn tương ứng.\n\n## Sample Input\n\n```text\n5 3\n3 1 4 2 5\n1 4\n2 5\n1 5\n```\n\n## Sample Output\n\n```text\n3\n1\n3\n```\n\n## Note\n\n- Truy vấn 1 $(L=1,R=4)$: Dãy chỉ số tiêu chuẩn chất lượng là $[3,1,4,2]$. Có $3$ cặp đảo ngược chất lượng;\n- Truy vấn 2 $(L=2,R=5)$: Dãy chỉ số tiêu chuẩn chất lượng là $[1,4,2,5]$. Có $1$ cặp đảo ngược chất lượng;\n- Truy vấn 3 $(L=1,R=5)$: Dãy chỉ số tiêu chuẩn chất lượng là $[3,1,4,2,5]$. Có $3$ cặp đảo ngược chất lượng.\n\n## Subtask\n\n- **Subtask #1 (30% số điểm):** $N \\le 1000$, $Q \\le 100$;\n- **Subtask #2 (40% số điểm):** $N \\le 10000$, $Q \\le 1000$, $A_i \\le 10^6$;\n- **Subtask #3 (30% số điểm):** Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2026_bai6"
+}

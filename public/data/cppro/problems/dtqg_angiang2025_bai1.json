@@ -1,0 +1,13 @@
+{
+  "id": 484,
+  "slug": "dtqg_angiang2025_bai1",
+  "problem_code": "dtqg_angiang2025_bai1",
+  "title": "ĐTQG An Giang 2025 - Bài 1",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên ~a~ gồm ~N~ phần tử và ~Q~ truy vấn.\n\nMỗi truy vấn gồm hai số nguyên ~l, r~. Với mỗi truy vấn, hãy tìm giá trị lớn nhất của biểu thức:\n\n~a_i \\times a_j \\times a_k~\n\nvới ~l \\le i < j < k \\le r~.\n\n## Input\n\n- Dòng đầu tiên gồm hai số nguyên ~N, Q~.\n- Dòng thứ hai gồm ~N~ số nguyên ~a_1, a_2, \\ldots, a_N~.\n- ~Q~ dòng tiếp theo, mỗi dòng gồm hai số nguyên ~l, r~.\n\nDữ liệu đảm bảo:\n\n- ~1 \\le N \\le 3 \\times 10^5~\n- ~1 \\le Q \\le 10^5~\n- ~|a_i| \\le 3 \\times 10^5~\n- ~1 \\le l < r \\le N~\n- ~r - l + 1 \\ge 3~\n\n## Output\n\nIn ra ~Q~ dòng, dòng thứ ~i~ là kết quả của truy vấn thứ ~i~.\n\n## Sample Input\n```\n5 2\n1 -2 3 -4 5\n1 3\n1 5\n```\n\n## Sample Output\n```\n-6\n40\n```\n\n## Subtask\n\n- 30% số điểm: ~N \\le 100~ và ~Q = 1~.\n- 30% số điểm: ~N \\le 3 \\times 10^5~ và ~Q = 100~.\n- 40% số điểm: ~N \\le 3 \\times 10^5~ và ~Q \\le 10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2025_bai1"
+}

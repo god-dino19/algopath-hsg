@@ -1,0 +1,34 @@
+[
+  {
+    "id": 3258,
+    "problem_code": "hsg9_angiang2026_b1",
+    "title": "HSG9 An Giang 2026 - Bài 1: Ngôi nhà",
+    "points": 30.0,
+    "public_slug": "hsg9_angiang2026_b1",
+    "problem_url": "/problems/hsg9_angiang2026_b1"
+  },
+  {
+    "id": 3259,
+    "problem_code": "hsg9_angiang2026_b2",
+    "title": "HSG9 An Giang 2026 - Bài 2: Vị trí",
+    "points": 60.0,
+    "public_slug": "hsg9_angiang2026_b2",
+    "problem_url": "/problems/hsg9_angiang2026_b2"
+  },
+  {
+    "id": 3260,
+    "problem_code": "hsg9_angiang2026_b3",
+    "title": "HSG9 An Giang 2026 - Bài 3: Chuẩn hoá",
+    "points": 60.0,
+    "public_slug": "hsg9_angiang2026_b3",
+    "problem_url": "/problems/hsg9_angiang2026_b3"
+  },
+  {
+    "id": 3261,
+    "problem_code": "hsg9_angiang2026_b4",
+    "title": "HSG9 An Giang 2026 - Bài 4: Độ dài đoạn",
+    "points": 50.0,
+    "public_slug": "hsg9_angiang2026_b4",
+    "problem_url": "/problems/hsg9_angiang2026_b4"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 489,
+  "slug": "dtqg_angiang2025_bai6",
+  "problem_code": "dtqg_angiang2025_bai6",
+  "title": "ĐTQG An Giang 2025 - Bài 6",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice đang mô phỏng một hệ thống rất phức tạp gồm ~N~ đoạn ~[L_i, R_i]~.\n\nMỗi giây hệ thống tiêu thụ lượng năng lượng được tính bằng công thức:\n\n~S = \\sum_{x_1 = L_1}^{R_1} \\sum_{x_2 = L_2}^{R_2} \\cdots \\sum_{x_N = L_N}^{R_N} \\max(x_1, x_2, \\ldots, x_N)~\n\nYêu cầu: Tính ~S \\bmod (10^9 + 9999)~.\n\n## Input\n\n- Dòng đầu gồm một số nguyên ~N~.\n- ~N~ dòng tiếp theo, dòng thứ ~i~ gồm hai số nguyên ~L_i~ và ~R_i~.\n\nDữ liệu đảm bảo:\n\n- ~1 \\le N \\le 1111~\n- ~1 \\le L_i \\le R_i \\le 10^9~\n\n## Output\n\nIn ra kết quả của bài toán sau khi chia lấy dư cho ~10^9 + 9999~.\n\n## Sample Input\n```\n2\n1 2\n2 3\n```\n\n## Sample Output\n```\n10\n```\n\n## Note\n\nCác cặp ~(x_1, x_2)~ và giá trị lớn nhất tương ứng là:\n\n- ~(1, 2) \\rightarrow 2~\n- ~(2, 2) \\rightarrow 2~\n- ~(1, 3) \\rightarrow 3~\n- ~(2, 3) \\rightarrow 3~\n\nVậy kết quả là ~2 + 2 + 3 + 3 = 10~.\n\n## Subtask\n\n- 10% số điểm: Tích của các giá trị ~R_i - L_i + 1 \\le 11111~.\n- 10% số điểm: ~R_i \\le 511~.\n- 15% số điểm: ~N \\le 411~.\n- 15% số điểm: Có không quá ~555~ đoạn ~[L_i, R_i]~ khác nhau.\n- 15% số điểm: Tất cả các đoạn ~[L_i, R_i]~ giống nhau.\n- 15% số điểm: ~N \\le 999~.\n- 20% số điểm: Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2025_bai6"
+}

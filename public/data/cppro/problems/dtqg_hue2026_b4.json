@@ -1,0 +1,13 @@
+{
+  "id": 1464,
+  "slug": "dtqg_hue2026_b4",
+  "problem_code": "dtqg_hue2026_b4",
+  "title": "Chọn ĐTQG Huế 2026 - Bài 4: FULLPATH – Hành trình đầy đủ",
+  "difficulty": "easy",
+  "full_score": "2500.00",
+  "statement_format": "markdown",
+  "statement_md": "Thành phố A đang chuẩn bị tổ chức một hội chợ lớn gồm $N$ gian hàng được đánh số từ $1$ đến $N$. Giữa các gian hàng có đúng $N-1$ con đường hai chiều kết nối trực tiếp, được thiết kế sao cho từ một gian hàng bất kỳ luôn tồn tại duy nhất một đường đi đơn đến một gian hàng khác mà không tạo thành chu trình.\n\nTrên mỗi đường đi trực tiếp, ban tổ chức sẽ phát cho du khách một miếng dán lưu niệm loại $1,2,\\ldots,M$. Khi di chuyển qua một con đường, du khách sẽ thu thập được miếng dán trên con đường đó.\n\nMột hành trình từ $u_0=s$, đi qua các gian hàng trung gian $u_1,u_2,\\ldots,u_{m-1}$, đến $t=u_m$ được gọi là hành trình đầy đủ nếu thoả mãn các điều kiện sau:\n\n- Hành trình đi qua đúng $M+1$ gian hàng, $M$ con đường và mỗi gian hàng đi qua đúng một lần;\n- Trên hành trình đó, du khách phải thu thập đầy đủ $M$ loại miếng dán lưu niệm, mỗi loại thu thập đúng một lần.\n\n**Yêu cầu:** Hãy đếm xem có bao nhiêu hành trình đầy đủ như trên. Lưu ý: ta xem hành trình từ $s$ đến $t$ và từ $t$ đến $s$ là cùng một hành trình.\n\n## Input\n\nDữ liệu vào cho bởi file văn bản `FULLPATH.INP`:\n\n- Dòng 1: gồm hai số nguyên $N$ và $M$ ($1\\le M<N\\le 10^5$).\n- Từ dòng 2 đến dòng $N$: mỗi dòng gồm ba số nguyên dương $u_j,v_j,c_j$ mô tả một con đường hai chiều kết nối gian hàng $u_j$ và $v_j$, và trên con đường này ban tổ chức phát cho du khách miếng dán loại $c_j$.\n\n## Output\n\nGhi vào file văn bản `FULLPATH.OUT` một dòng duy nhất là số lượng hành trình đầy đủ.\n\n## Sample Input\n\n```\n6 3\n1 2 1\n2 3 2\n2 4 2\n3 5 3\n2 6 1\n```\n\n## Sample Output\n\n```\n2\n```\n\n## Note\n\nHai hành trình đầy đủ là:\n\n- $1-2-3-5$ (các miếng dán thu thập được lần lượt là $1,2,3$).\n- $5-3-2-6$ (các miếng dán thu thập được lần lượt là $3,2,1$).\n\n## Subtask\n\n- Có 20% số điểm thỏa mãn: $N\\le 1000$.\n- Có 20% số điểm thỏa mãn: $M=2$.\n- Có 20% số điểm thỏa mãn: $M=3$.\n- Có 20% số điểm thỏa mãn: tồn tại một đường đi đi qua tất cả các gian hàng.\n- 20% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hue2026_b4"
+}

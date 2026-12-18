@@ -1,0 +1,13 @@
+{
+  "id": 1816,
+  "slug": "hsg9_thainguyen2026_b3",
+  "problem_code": "hsg9_thainguyen2026_b3",
+  "title": "HSG9 Thái Nguyên 2026 - Bài 3: Mật mã Hội xuân",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "## Bài 2. MẬT MÃ HỘI XUÂN\n\nTrong trò chơi “Đi tìm kho báu” tại Hội xuân, Tí tìm thấy một mẩu giấy ghi một dãy các ký tự bao gồm cả chữ cái và chữ số. Để mở được hòm kho báu, Tí cần trích xuất tất cả các số tự nhiên xuất hiện trong dãy đó và tìm số lớn nhất. Biết rằng các số trong dãy được phân cách nhau bởi các ký tự chữ cái.\n\n**Yêu cầu:** Hãy giúp Tí tìm số tự nhiên lớn nhất có trong xâu ký tự cho trước.\n\n**Dữ liệu vào:** Đọc từ bàn phím (thiết bị vào chuẩn):\n\n- Một xâu ký tự ~S~ có độ dài không quá ~10^5~ chỉ chứa các chữ cái tiếng Anh (hoa, thường) và các chữ số từ 0 đến 9.\n\n**Kết quả:** Ghi ra màn hình (thiết bị ra chuẩn):\n\n- Số tự nhiên lớn nhất tìm được. Nếu trong xâu không có số nào, ghi -1.\n\n## Sample Input 1\n\n```text\nThaiNguyenNo1\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\nHoi28Xuan12ThaiNguyen2026\n```\n\n## Sample Output 2\n\n```text\n2026\n```\n\n## Sample Input 3\n\n```text\nXuanBinhNgo\n```\n\n## Sample Output 3\n\n```text\n-1\n```\n\n## Note\n\n**Ví dụ 1:** Chỉ có một số tự nhiên duy nhất là 1.\n\n**Ví dụ 2:** Có ba số tự nhiên là 28, 12, 2026. Số lớn nhất là 2026.\n\n**Ví dụ 3:** Không có số tự nhiên nào xuất hiện trong xâu.\n\n**Ràng buộc:**\n\n- Có 20% số điểm tương ứng với xâu ~S~ chỉ xuất hiện một số tự nhiên.\n- Có 30% số điểm tương ứng với xâu ~S~ có độ dài < 100, các số xuất hiện đều nhỏ hơn ~10^6~.\n- Có 30% số điểm tương ứng với xâu ~S~ có độ dài ~\\le 10^4~, các số xuất hiện đều nhỏ hơn ~10^9~.\n- Có 20% số điểm còn lại tương ứng với xâu ~S~ có độ dài ~\\le 10^5~, các số xuất hiện có tối đa 4000 chữ số.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thainguyen2026_b3"
+}

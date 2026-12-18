@@ -1,0 +1,13 @@
+{
+  "id": 2278,
+  "slug": "hsg9_nghean2027_bangb_b2",
+  "problem_code": "hsg9_nghean2027_bangb_b2",
+  "title": "HSG9 Nghệ An 2027 - Bảng B - Bài 2: Bộ sưu tập thẻ",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong bộ sưu tập của Minh có ~n~ thẻ được đánh số từ ~1, 2, 3, \\ldots, n~. Trên tấm thẻ thứ ~i~ ~(1 \\le i \\le n)~ ghi giá trị mã là một số nguyên dương ~a_i~. Minh muốn biết có bao nhiêu loại thẻ có giá trị mã khác nhau trong bộ sưu tập của mình.\n\n## Input\n\n**Dữ liệu** cho tệp văn bản SUUTAP.INP gồm:\n\n- Dòng 1 ghi một số nguyên dương ~n~ ~(1 \\le n \\le 10^5)~.\n- Dòng 2 ghi ~n~ số nguyên dương ~a_1,a_2,\\ldots,a_n~ ~(1 \\le a_i \\le 10^6)~.\n\n## Output\n\n**Kết quả** ghi ra tệp văn bản SUUTAP.OUT gồm một giá trị duy nhất là số lượng loại thẻ có giá trị mã khác nhau.\n\n## Sample Input 1\n\n```text\n10\n8 3 8 5 3 7 5 8 3 9\n```\n\n## Sample Output 1\n\n```text\n5\n```\n\n## Note\n\nCó ~5~ loại thẻ có giá trị mã khác nhau là: ~8, 3, 5, 7, 9~.\n\n## Subtask\n\n- ~80\\%~ số test ứng với ~1 \\le n \\le 10^3~.\n- ~20\\%~ số test còn lại không có giới hạn nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_nghean2027_bangb_b2"
+}

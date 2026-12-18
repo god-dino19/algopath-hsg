@@ -1,0 +1,13 @@
+{
+  "id": 1969,
+  "slug": "ts10_laocai2025_bai3",
+  "problem_code": "ts10_laocai2025_bai3",
+  "title": "TS10 Lào Cai 2025 - Bài 3: Tổng nhỏ nhất",
+  "difficulty": "easy",
+  "full_score": "1150.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Tìm hai số tự nhiên <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code> có tổng nhỏ nhất sao cho ước chung lớn nhất của chúng là <code class=\"language-math math-inline\">c</code> và bội chung\nnhỏ nhất của chúng là d. Nếu không tồn tại <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code> thỏa mãn thì in ra <code class=\"language-math math-inline\">-1</code>.</p>\n\n<p><strong>Dữ liệu vào:</strong> Một dòng ghi hai số nguyên <code class=\"language-math math-inline\">c</code>, <code class=\"language-math math-inline\">d</code> (<code class=\"language-math math-inline\">1 \\le c, d \\le 10^{9}</code>).</p>\n\n<p><strong>Dữ liệu ra:</strong> Tổng nhỏ nhất có thể của <code class=\"language-math math-inline\">a</code> và b.</p>\n\n## Sample Input 1\n\n```text\n2 4\n```\n\n## Sample Output 1\n\n```text\n6\n```\n\n## Sample Input 2\n\n```text\n2 12\n```\n\n## Sample Output 2\n\n```text\n10\n```\n\n## Sample Input 3\n\n```text\n3 7\n```\n\n## Sample Output 3\n\n```text\n-1\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Chỉ có cặp (2, 4) thỏa mãn, tổng là 6</p>\n\n<p><strong>Ví dụ 2:</strong> Có các cặp thỏa mãn là: (2, 12), (4, 6). Cặp (4, 6) có tổng nhỏ nhất là 10.</p>\n\n<p><strong>Ví dụ 3:</strong> Không có cặp (<code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>) nào thỏa mãn.</p>\n\n<ul>\n<li>Subtask 1: 50% số test có <code class=\"language-math math-inline\">1 \\le c, d \\le 10^{9}, c \\times d \\le 10^{9}</code>;</li>\n<li>Subtask 2: 50% số test có <code class=\"language-math math-inline\">1 \\le c, d \\le 10^{9}, c \\times d \\le 10^{18}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_laocai2025_bai3"
+}

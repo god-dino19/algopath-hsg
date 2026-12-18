@@ -1,0 +1,13 @@
+{
+  "id": 1165,
+  "slug": "dtqg_danang2026_bai3",
+  "problem_code": "dtqg_danang2026_bai3",
+  "title": "ĐTQG Đà Nẵng 2026 - Bài 3: Tổng trọng số",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một đồ thị dạng cây gồm có $n$ đỉnh (đánh số từ $0$ đến $n-1$) được kết nối bởi $n-1$ cạnh, cạnh thứ $i$ có trọng số $w_i$. Lần lượt các cạnh được đánh số từ $1$ đến $n-1$ theo thứ tự xuất hiện trong dữ liệu vào.\n\nThực hiện $m$ thao tác thuộc một trong ba dạng sau:\n\n- `C i x`: Thay đổi trọng số của cạnh thứ $i$ thành giá trị $x$;\n- `N u v`: Đổi dấu trọng số trên tất cả các cạnh thuộc đường đi đơn từ đỉnh $u$ đến đỉnh $v$ (giá trị trọng số $w \\rightarrow -w$ và ngược lại từ $-w \\rightarrow w$);\n- `Sum u v`: Tính tổng trọng số các cạnh trên đường đi từ đỉnh $u$ đến đỉnh $v$.\n\n## Input\n\n- Dòng đầu chứa số nguyên $n$ ($1 \\le n \\le 2 \\times 10^4$), là số lượng đỉnh của đồ thị;\n- $n-1$ dòng tiếp theo, dòng thứ $i$ chứa ba số nguyên $u_i,v_i,w_i$ ($0 \\le u_i,v_i < n$, $|w_i| \\le 1000$) là cạnh thứ $i$ nối giữa đỉnh $u_i$ và đỉnh $v_i$ có trọng số $w_i$.\n- Dòng tiếp theo chứa số nguyên $m$ ($1 \\le m \\le 2 \\times 10^4$) là số thao tác thực hiện.\n- $m$ dòng tiếp theo, mỗi dòng chứa thao tác thuộc một trong ba dạng: `C i x`; `N u v`; `Sum u v`.\n\n## Output\n\nGhi ra tổng trọng số tính được của thao tác `Sum`, mỗi kết quả ghi trên một dòng.\n\n## Sample Input\n```text\n3\n0 1 1\n1 2 -2\n5\nSUM 0 2\nN 0 2\nSUM 0 2\nC 1 3\nSUM 0 2\n```\n\n## Sample Output\n```text\n-1\n1\n5\n```\n\n## Subtask\n\n- 30% số điểm với $n,m \\le 10^3$.\n- 30% số điểm với đồ thị có dạng đường thẳng.\n- 40% số điểm còn lại không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_danang2026_bai3"
+}

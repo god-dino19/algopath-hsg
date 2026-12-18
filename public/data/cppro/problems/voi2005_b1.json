@@ -1,0 +1,13 @@
+{
+  "id": 1749,
+  "slug": "voi2005_b1",
+  "problem_code": "voi2005_b1",
+  "title": "VOI 05 Bảng A Bài 1: Phân đoạn",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên $$a_1, a_2, \\ldots, a_n$$ và số nguyên dương $$k$$. Ta gọi $$k$$-phân đoạn của dãy số đã cho là cách chia dãy số đã cho ra thành $$k$$ đoạn, mỗi đoạn là một dãy con gồm các phần tử liên tiếp của dãy. Chính xác hơn, một $$k$$-phân đoạn được xác định bởi dãy chỉ số\n\n$$1 \\le n_1 < n_2 < \\ldots < n_k = n.$$\n\nĐoạn thứ $$i$$ là dãy con $$a_{n_{i-1}+1}, a_{n_{i-1}+2}, \\ldots, a_{n_i}$$, $$i = 1, 2, \\ldots, k$$. Ở đây quy ước $$n_0 = 0$$.\n\n**Yêu cầu:** Hãy xác định số $$M$$ nhỏ nhất để tồn tại $$k$$-phân đoạn sao cho tổng các phần tử trong mỗi đoạn đều không vượt quá $$M$$.\n\n## Input\n\nVào từ file văn bản `SEGPAR.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên $$n$$ và $$k$$ ($$1 \\le k \\le n \\le 15000$$);\n- Dòng thứ $$i$$ trong số $$n$$ dòng tiếp theo chứa số nguyên $$a_i$$ ($$|a_i| \\le 30000$$), $$i = 1, 2, \\ldots, n$$.\n\nCác số cạnh nhau trên một dòng trong file dữ liệu cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file `SEGPAR.OUT` một số nguyên duy nhất là giá trị $$M$$ tìm được.\n\n## Sample Input\n```\n9 4\n1\n1\n1\n3\n2\n2\n1\n3\n1\n```\n\n## Sample Output\n```\n5\n```",
+  "statement_pdf_url": "/pdf/1610f85d-1b49-4856-85ea-426fac24d3c2.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2005_b1"
+}

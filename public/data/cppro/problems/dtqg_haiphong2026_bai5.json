@@ -1,0 +1,13 @@
+{
+  "id": 1089,
+  "slug": "dtqg_haiphong2026_bai5",
+  "problem_code": "dtqg_haiphong2026_bai5",
+  "title": "ĐTQG Hải Phòng 2026 - Bài 5: CAR – Ô tô tự động",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cuộc thi lập trình điều khiển robot do thành phố H đăng cai được tổ chức hàng năm. Năm nay, các đội tham gia dự thi phải thiết kế một chiếc ô tô tự động sử dụng cảm biến màu sắc để di chuyển trên một sa hình điện tử cho trước.\n\nSa hình gồm $n$ trạm và $m$ con đường nối hai chiều. Các trạm được đánh số thứ tự từ $1$ đến $n$. Các con đường được đánh số thứ tự từ $1$ đến $m$ và ban đầu có màu $c_i$ ($1 \\le i \\le m$). Giữa hai trạm chỉ có duy nhất một con đường.\n\nÔ tô xuất phát từ trạm $1$ và di chuyển đến trạm $n$. Tại mỗi trạm, ô tô sẽ chọn một màu và di chuyển theo con đường có màu đó để tới trạm kế tiếp. Tuy nhiên, ô tô sẽ dừng lại khi có nhiều hơn một con đường kề với trạm ô tô đang đứng mà cùng màu với màu đã chọn.\n\nBan tổ chức cho phép các đội thay đổi màu của một số con đường để xử lý tình huống này. Chi phí để đổi màu con đường thứ $i$ ($1 \\le i \\le m$) là $a_i$. Các màu sau khi đổi vẫn đảm bảo là một số nguyên từ $1$ đến $m$.\n\n**Yêu cầu:** Xác định chi phí đổi màu ít nhất để ô tô có thể di chuyển từ trạm $1$ đến trạm $n$. Nếu không có cách di chuyển nào thì in ra $-1$.\n\n## Input\n\nVào từ file `CAR.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên $n,m$ ($2 \\le n \\le 10^5,\\ 1 \\le m \\le 2\\times10^5$) lần lượt là số trạm và số con đường trên sa hình;\n- $m$ dòng tiếp theo, dòng thứ $i$ ($1 \\le i \\le m$) gồm bốn số nguyên dương $u_i,v_i,c_i,a_i$\n  ($1 \\le u_i < v_i \\le n,\\ 1 \\le c_i \\le m,\\ 1 \\le a_i \\le 10^9$)\n  mô tả con đường nối hai trạm $u_i,v_i$ có màu $c_i$ và chi phí đổi màu là $a_i$.\n\n## Output\n\nGhi ra file `CAR.OUT` một số nguyên duy nhất là chi phí đổi màu ít nhất. Nếu không có cách di chuyển nào thì in ra $-1$.\n\n## Sample Input\n\n```text\n4 6\n1 2 1 3\n1 3 1 6\n1 4 1 10\n2 3 3 1\n2 4 3 5\n3 4 6 2\n```\n\n## Sample Output\n\n```text\n4\n```\n\n## Note\n\n- Đổi cạnh $(1,2)$ thành màu $2$ với chi phí $3$.\n- Đổi cạnh $(2,3)$ thành màu $4$ với chi phí $1$.\n\nTổng chi phí đổi màu $= 3 + 1 = 4$.\n\nKhi đó ô tô có thể di chuyển theo con đường:\n\n$1 \\rightarrow 2 \\rightarrow 3 \\rightarrow 4$\n\nhoặc\n\n$1 \\rightarrow 2 \\rightarrow 4$.\n\n## Subtask\n\n- $30\\%$ số điểm thỏa mãn $n \\le 20,\\ m \\le 40$;\n- $30\\%$ số điểm thỏa mãn $a_i = 1$ ($1 \\le i \\le m$);\n- $40\\%$ số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2026_bai5"
+}

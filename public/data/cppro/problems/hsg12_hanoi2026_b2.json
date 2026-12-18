@@ -1,0 +1,13 @@
+{
+  "id": 1868,
+  "slug": "hsg12_hanoi2026_b2",
+  "problem_code": "hsg12_hanoi2026_b2",
+  "title": "HSG12 Hà Nội 2026 - Bài 2: Đèn lồng",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Nhân dịp Tết Trung thu, khu phố đã treo <code class=\"language-math math-inline\">N</code> chiếc đèn lồng có màu vàng và màu đỏ, từ trái sang\nphải. Một dãy đèn lồng liên tiếp được gọi là “đẹp” nếu số lượng đèn màu vàng gấp đôi số lượng đèn\nmàu đỏ.</p>\n\n<p><em><strong>Yêu cầu:</strong></em> Cho một xâu <code class=\"language-math math-inline\">S</code> chỉ gồm các ký tự ‘V’ và ‘D’ mô tả dãy đèn lồng, ký tự ‘V’ mô tả đèn\nlồng màu vàng và ký tự ‘D’ mô tả đèn lồng màu đỏ. Hãy tìm độ dài của dãy đèn lồng “đẹp” dài nhất.</p>\n\n<p><em><strong>Dữ liệu vào từ tệp văn bản <code>DL.INP</code>:</strong></em></p>\n\n<ul>\n<li>Một xâu <code class=\"language-math math-inline\">S</code> chỉ gồm các ký tự ‘V’ và ‘D’ mô tả dãy đèn có độ dài không vượt quá <code class=\"language-math math-inline\">10^{5}</code>.</li>\n</ul>\n\n<p><em><strong>Kết quả ghi ra tệp văn bản <code>DL.OUT</code>:</strong></em></p>\n\n<ul>\n<li>Một số nguyên duy nhất là kết quả của bài toán.</li>\n</ul>\n\n## Sample Input\n\n```text\nVDVVDDVVD\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\n<p>Dãy đèn lồng “đẹp” dài nhất được in đậm: VDV<strong>VDDVVD</strong>.</p>\n\n<p><em><strong>Ràng buộc:</strong></em></p>\n\n<ul>\n<li>Có 60% số test ứng với 60% số điểm có độ dài xâu <code class=\"language-math math-inline\">S</code> không vượt quá 100;</li>\n<li>20% số test khác ứng với 20% số điểm có độ dài xâu <code class=\"language-math math-inline\">S</code> không vượt quá 1000;</li>\n<li>20% số test còn lại ứng với 20% số điểm không có ràng buộc thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hanoi2026_b2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2138,
+  "slug": "dtqg_quangngai2025_b5",
+  "problem_code": "dtqg_quangngai2025_b5",
+  "title": "ĐTQG Quảng Ngãi 2025 - Bài 5",
+  "difficulty": "hard",
+  "full_score": "2050.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên sân hình vuông có ~n \\times  n~ ô vuông, các dòng và cột được đánh số từ 1 đến ~n~. Tại mỗi ô ~(i, j)~ hoặc chứa chướng ngại vật hoặc ghi số nguyên ~a_{i,j}~ (~1 \\le  i, j \\le  n~; ~-1\\le a_{i,j}\\le10^6~). Nếu ~a_{i,j}=-1~ thì ô đó là chướng ngại vật. Robot nhận nhiệm vụ di chuyển từ ô ~(1, 1)~ đến ô ~(n, n)~. Tại ô ~(i, j)~ robot chỉ được di chuyển sang ô ~(i, j + 1)~ hoặc ~(i + 1, j)~, không được di chuyển ra khỏi sân, không được di chuyển vào ô có chướng ngại vật. Nếu đến được đích thì điểm thưởng sẽ được tính bằng tích của tất cả các số ghi trên các ô mà nó đi qua. Để tăng độ khó, người ta yêu cầu điểm thưởng phải là bội của một số nguyên ~k~ cho trước.\n\n**Yêu cầu:** Đếm số đường đi mà robot đi đến được đích sao cho điểm thưởng là bội số của một số nguyên ~k~ cho trước, kết quả lấy modulo 998244353.\n\n## Input\n\nVào từ file văn bản `ROBOT.INP` có cấu trúc:\n\n- Dòng thứ nhất chứa 2 số nguyên ~n, k~ (~1 \\le  n \\le  500~; ~1 \\le  k \\le  10^{6}~).\n- ~n~ dòng tiếp theo, dòng thứ ~i~ chứa ~n~ số nguyên ~a_{i,j}~ ~(1 \\le  i, j \\le  n)~.\n\nCác số trên một dòng cách nhau bởi một dấu cách.\n\n## Output\n\nGhi ra file văn bản `ROBOT.OUT` có cấu trúc:\n\n- Ghi số lượng đường đi thỏa mãn yêu cầu sau khi modulo 998244353.\n\n## Sample Input 1\n\n```text\n2 2\n3 6\n3 2\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n4 3\n2 6 -1 6\n7 -1 3 5\n7 1 5 1\n2 3 3 5\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Ràng buộc\n\n- Subtask 1 (40% số điểm): ~n \\le  500~; ~k = 1~.\n- Subtask 2 (15% số điểm): ~n \\le  500~; ~k = 2~.\n- Subtask 3 (15% số điểm): ~n \\le  100~; ~k \\le  20~.\n- Subtask 4 (30% số điểm): Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2025_b5"
+}

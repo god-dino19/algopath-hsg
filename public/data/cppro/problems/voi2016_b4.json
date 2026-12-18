@@ -1,0 +1,13 @@
+{
+  "id": 2354,
+  "slug": "voi2016_b4",
+  "problem_code": "voi2016_b4",
+  "title": "VOI 16 Bài 4: Trại bò tót",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Ông Bảo là chủ của một trang trại, đang nuôi một đàn bò tót trên khu đất hình chữ nhật chia thành lưới $m \\times n$ ô vuông đơn vị. Các hàng của lưới được đánh số từ $1$ tới $m$ từ trên xuống dưới và các cột của lưới được đánh số từ $1$ tới $n$ từ trái qua phải. Ô nằm trên giao điểm của hàng $i$ và cột $j$ được gọi là ô $(i, j)$. Tại tâm một số ô đã cắm cọc, mỗi cọc để buộc một con bò. Để bảo vệ đàn bò tót quý giá của mình khỏi những tên trộm, ông Bảo thuê Hùng tìm một thửa đất có dạng hình thoi (mà theo quan niệm của ông Bảo là biểu tượng cho may mắn) trong khu đất để nhốt đàn bò của mình. Một thửa đất hình thoi có tâm tại ô $(x_0, y_0)$ và bán kính $r$ là tập hợp tất cả các ô có tọa độ $(x, y)$ thỏa mãn: $|x - x_0| + |y - y_0| \\le r$ (xem Hình 1). Do bò tót là các con vật rất hung dữ, nên ông Bảo yêu cầu trong thửa đất tìm được không có hai ô có cọc nào lại có cạnh chung.\n\n![rbull.png](/martor/286776d8-8bb2-49d9-9e83-c85cf6577db9.png)\n\n*Hình 1. Thửa đất dạng hình thoi có tâm ở ô $(3,3)$ và bán kính $2$*\n\n**Yêu cầu:** Giúp Hùng xác định thửa đất có dạng hình thoi nằm trọn vẹn trong khu đất với số cọc để cột bò là nhiều nhất đáp ứng yêu cầu của ông Bảo.\n\n## Input\n\nVào từ file văn bản `RBULL.INP`:\n\n- Dòng đầu tiên chứa $2$ số nguyên $m$ và $n$ xác định kích thước của khu đất của ông Bảo.\n- Dòng thứ $i$ trong $m$ dòng sau chứa $n$ kí tự liền nhau, mỗi kí tự xác định trạng thái của một ô đất: '`*`' nếu ô đất đó có cắm cọc và '`.`' nếu ô đất đó không cắm cọc.\n\n## Output\n\nĐưa ra file văn bản `RBULL.OUT` $4$ số nguyên $S, x_0, y_0, r$ được ghi cách nhau một dấu cách, trong đó: $S$ là tổng số cọc trong thửa đất được chọn; $x_0, y_0$ là toạ độ tâm và $r$ là bán kính xác định thửa đất đó. Nếu có nhiều lời giải hãy đưa ra một lời giải bất kỳ.\n\n## Sample Input 1\n```\n2 3\n...\n..*\n```\n\n## Sample Output 1\n```\n1 2 3 0\n```\n\n## Sample Input 2\n```\n3 3\n*.*\n...\n*.*\n```\n\n## Sample Output 2\n```\n1 1 1 0\n```\n\n## Sample Input 3\n```\n3 3\n.*.\n*.*\n.*.\n```\n\n## Sample Output 3\n```\n4 2 2 1\n```\n\n## Subtask\n\n- Có $40\\%$ số test ứng với $40\\%$ số điểm của bài có $1 \\le m, n \\le 100$.\n- Có $40\\%$ số test khác ứng với $40\\%$ số điểm của bài có $1 \\le m, n \\le 500$.\n- Có $20\\%$ số test còn lại ứng với $20\\%$ số điểm của bài có $1 \\le m, n \\le 1000$.",
+  "statement_pdf_url": "/pdf/81412743-2ba1-4e9b-9ba2-b199f62b868c.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2016_b4"
+}

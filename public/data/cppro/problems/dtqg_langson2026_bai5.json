@@ -1,0 +1,13 @@
+{
+  "id": 1113,
+  "slug": "dtqg_langson2026_bai5",
+  "problem_code": "dtqg_langson2026_bai5",
+  "title": "ĐTQG Lạng Sơn 2026 - Bài 5: Đồng bộ TEMIS",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Hệ thống quản lý nội bộ gồm $N$ máy chủ được kết nối dạng cây. Máy chủ $i$ đang xử lý $W_i$ luồng dữ liệu. Có $Q$ thao tác gồm hai loại: loại $1$ cập nhật máy chủ $U$ lên $X$ luồng dữ liệu; loại $2$ yêu cầu tìm số lượng luồng dữ liệu lớn nhất trong toàn bộ cây con gốc $U$.\n\n**Yêu cầu:** Cho biết sơ đồ kết nối của $N$ máy chủ và tải lượng ban đầu, hãy viết chương trình thực hiện $Q$ thao tác: cập nhật số luồng dữ liệu của một máy chủ và tìm số luồng dữ liệu lớn nhất trong một cây con.\n\n## Input\n\nDòng đầu tiên chứa hai số nguyên dương $N, Q$ ($1 \\le N, Q \\le 2 \\times 10^5$). Gốc của cây là máy chủ $1$.\n\nDòng thứ hai chứa $N$ số nguyên $W_i$ ($0 \\le W_i \\le 10^9$) là tải lượng ban đầu của các máy chủ từ $1$ đến $N$.\n\n$N-1$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $u, v$ ($1 \\le u, v \\le N$) mô tả một kết nối giữa máy chủ $u$ và máy chủ $v$.\n\n$Q$ dòng cuối cùng, mỗi dòng mô tả một truy vấn thuộc một trong hai loại sau:\n\n- `1 U X`: Cập nhật máy chủ $U$ lên $X$ luồng dữ liệu ($1 \\le U \\le N,\\ 0 \\le X \\le 10^9$).\n- `2 U`: Yêu cầu tìm số lượng luồng dữ liệu lớn nhất trong toàn bộ cây con gốc $U$ ($1 \\le U \\le N$).\n\n## Output\n\nGhi ra kết quả cho các truy vấn loại `2`.\n\n## Sample Input\n\n```\n5 4\n5 2 8 3 1\n1 2\n1 3\n2 4\n2 5\n2 1\n2 2\n1 4 10\n2 2\n```\n\n## Sample Output\n\n```\n8\n3\n10\n```\n\n## Note\n\nHệ thống có $5$ máy chủ, $4$ truy vấn.\n\nTải lượng ban đầu:\n\n$$\nW = [5, 2, 8, 3, 1].\n$$\n\n- Truy vấn 1 (`2 1`): Tìm Max cây con gốc $1$ (gồm các máy $1, 2, 3, 4, 5$). Các giá trị là $\\{5, 2, 8, 3, 1\\}$. Lớn nhất là $8$.\n- Truy vấn 2 (`2 2`): Tìm Max cây con gốc $2$ (gồm các máy $2, 4, 5$). Các giá trị tương ứng là $\\{2, 3, 1\\}$. Lớn nhất là $3$.\n- Truy vấn 3 (`1 4 10`): Cập nhật máy $4$ thành $10$. Mảng $W$ lúc này trở thành $W = [5, 2, 8, 10, 1]$. Không in ra kết quả.\n- Truy vấn 4 (`2 2`): Tìm Max cây con gốc $2$ sau cập nhật. Cây con gốc $2$ vẫn gồm $(2, 4, 5)$, nhưng các giá trị lúc này là $\\{2, 10, 1\\}$. Lớn nhất là $10$.\n\n## Subtask\n\n- **Subtask 1 (50% số điểm):** Đồ thị là đường thẳng.\n- **Subtask 2 (50% số điểm):** Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_langson2026_bai5"
+}

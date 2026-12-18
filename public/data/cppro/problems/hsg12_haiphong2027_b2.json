@@ -1,0 +1,13 @@
+{
+  "id": 1457,
+  "slug": "hsg12_haiphong2027_b2",
+  "problem_code": "hsg12_haiphong2027_b2",
+  "title": "HSG12 Hải Phòng 2027 - Bài 2: Số may mắn",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "An rất yêu thích môn Toán học, đặc biệt là kiến thức về số học. Khi làm bài tập về bội số, An gọi một số nguyên dương là \"số may mắn\" nếu nó là bội của đúng bốn số nguyên dương khác nhau. Ví dụ ~2026~ là \"số may mắn\" vì là bội của ~1,2,1013,2026~. Với đam mê của mình, An rất muốn tìm tất cả các \"số may mắn\" trong đoạn bất kỳ.\n\n**Yêu cầu:** Cho ~Q~ đoạn ~[A,B]~, đếm số lượng các \"số may mắn\" trong từng đoạn.\n\n## Input\n\nTừ tệp `CBAI2.INP`:\n\n- Dòng đầu tiên có một số nguyên dương ~Q~ ~(Q \\le 10^5)~;\n- ~Q~ dòng tiếp theo, mỗi dòng có ~2~ số nguyên dương ~A,B~ ~(A \\le B \\le 10^8)~;\n- Dữ liệu đảm bảo ~\\max\\{B_1,\\ldots,B_Q\\}-\\min\\{A_1,\\ldots,A_Q\\}\\le 10^6~.\n\n## Output\n\nGhi ra tệp `CBAI2.OUT` gồm ~Q~ dòng, mỗi dòng là số lượng \"số may mắn\" trong đoạn ~[A,B]~ tương ứng.\n\n## Scoring\n\n- Subtask 1 (60%): ~Q\\le 10^2; A\\le B\\le 10^4~.\n- Subtask 2 (20%): ~Q\\le 10^5; A\\le B\\le 10^6~.\n- Subtask 3 (20%): Không có ràng buộc nào thêm.\n\n## Sample Input\n\n```text\n2\n1 10\n100 1000\n```\n\n## Sample Output\n\n```text\n3\n260\n```\n\n## Note\n\nĐoạn ~[1,10]~ có ~3~ \"số may mắn\" là: ~6,8,10~. Đoạn ~[100,1000]~ có ~260~ \"số may mắn\".",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_haiphong2027_b2"
+}

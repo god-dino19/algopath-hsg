@@ -1,0 +1,13 @@
+{
+  "id": 1812,
+  "slug": "hsg12_tphochiminh2026_b2",
+  "problem_code": "hsg12_tphochiminh2026_b2",
+  "title": "HSG12 Thành phố Hồ Chí Minh 2026 - Bài 2: Lễ hội",
+  "difficulty": "hard_mid",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Có một cửa hàng cho thuê ~N~ thiết bị âm thanh. Để thuê hết ~N~ thiết bị, khách hàng có thể chia chúng thành nhiều nhóm, mỗi nhóm được tính tiền theo một trong hai chính sách sau:\n\n- Nếu thuê từ 3 thiết bị trở lên thì sẽ được miễn phí **“1 thiết bị”** có giá nhỏ nhất.\n- Nếu thuê ít hơn 3 thiết bị thì tất cả thiết bị đều được giảm ~q\\%~.\n\n## Input\n\n- Dòng đầu tiên chứa 2 số nguyên dương ~N,q~ ~(N \\le 10^6,q < 100)~ lần lượt là số lượng thiết bị và mức giảm giá.\n- Dòng tiếp theo chứa ~N~ số nguyên dương ~A_1,A_2,A_3,....,A_n~ ~(A_i \\le 10^6,A_i : 100)~ lần lượt là số tiền cần phải bỏ ra để thuê của các thiết bị.\n\n## Output\n\n- Tổng số tiền ít nhất để thuê hết ~N~ thiết bị.\n\n## Sample Input\n\n```text\n5 10\n1000 100 100 100 900\n```\n\n## Sample Output\n\n```text\n1910\n```\n\n## Subtask\n\n- Subtask 1 (20%): ~N \\le 3,100 \\le A_i \\le 1000~\n- Subtask 2 (20%): ~q = 0~\n- Subtask 3 (20%): ~q = 40~\n- Subtask 4 (40%): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_tphochiminh2026_b2"
+}

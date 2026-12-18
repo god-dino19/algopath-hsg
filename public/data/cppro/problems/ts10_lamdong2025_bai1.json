@@ -1,0 +1,13 @@
+{
+  "id": 2025,
+  "slug": "ts10_lamdong2025_bai1",
+  "problem_code": "ts10_lamdong2025_bai1",
+  "title": "TS10 Lâm Đồng 2025 - Bài 1: Chia hết",
+  "difficulty": "easy",
+  "full_score": "750.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho hai số tự nhiên <code class=\"language-math math-inline\">m</code> và n. Viết chương trình tìm số tự nhiên <code class=\"language-math math-inline\">k</code> lớn nhất, sao cho <code class=\"language-math math-inline\">k</code> nhỏ hơn <code class=\"language-math math-inline\">m</code> và\nchia hết cho n.</p>\n\n<p><strong>Dữ liệu vào:</strong> Nhập từ bàn phím hai số tự nhiên, mỗi số trên một dòng theo thứ tự <code class=\"language-math math-inline\">m</code> và <code class=\"language-math math-inline\">n</code>\n(<code class=\"language-math math-inline\">1 \\le m, n \\le 10^{9}</code>).</p>\n\n<p><strong>Dữ liệu ra:</strong> Xuất ra màn hình giá trị <code class=\"language-math math-inline\">k</code> tìm được.</p>\n\n## Sample Input\n\n```text\n7\n2\n```\n\n## Sample Output\n\n```text\n6\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_lamdong2025_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2008,
+  "slug": "ts10_namdinh2025_bai5",
+  "problem_code": "ts10_namdinh2025_bai5",
+  "title": "TS10 Nam Định 2025 - Bài 5: (2,0 điểm) CHỤP ẢNH",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Bất chấp cái nắng gay gắt ở thành phố ND, các bạn học sinh vẫn muốn chụp ảnh lưu niệm để lưu giữ kỉ\nniệm. Sau khi bàn bạc chiến thuật chụp ảnh, các bạn thống nhất như sau:</p>\n\n<ol>\n<li>Tất cả học sinh sẽ đứng thành một hàng ngang, theo thứ tự từ trái sang phải.</li>\n<li>Để bức ảnh đẹp, các bạn học sinh nam và nữ xếp xen kẽ nhau (không tồn tại hai học sinh nam hoặc\nhai học sinh nữ đứng cạnh nhau).</li>\n<li>Hai bức ảnh được coi là khác nhau nếu tồn tại hai học sinh tại cùng một vị trí <code class=\"language-math math-inline\">x</code> trong hai bức\nảnh là khác nhau.</li>\n</ol>\n\n<p><strong>Yêu cầu:</strong> Cho số lượng học sinh nam, học sinh nữ. Đếm số bức ảnh có thể tạo ra. Vì kết quả có thể\nrất lớn, in phần dư khi chia kết quả cho <code class=\"language-math math-inline\">10^{9} + 7</code>.</p>\n\n<p><strong>Dữ liệu</strong> cho trong tệp <code>CHUPANH.INP</code> chứa hai số nguyên dương <code class=\"language-math math-inline\">N_{1}</code>, <code class=\"language-math math-inline\">N_{2}</code> lần lượt là số học sinh nam,\nsố học sinh nữ (<code class=\"language-math math-inline\">1 \\le N_{1}, N_{2} \\le 100</code>).</p>\n\n<p><strong>Kết quả</strong> đưa ra tệp <code>CHUPANH.OUT</code> đưa ra phần dư khi chia số lượng bức ảnh có thể tạo được cho\n<code class=\"language-math math-inline\">10^{9} + 7</code>.</p>\n\n## Sample Input\n\n```text\n3 2\n```\n\n## Sample Output\n\n```text\n12\n```\n\n<p><strong>Giới hạn:</strong></p>\n\n<ul>\n<li>50% số test ứng 50% số điểm có <code class=\"language-math math-inline\">N_{1} + N_{2} \\le 20</code>;</li>\n<li>50% số test ứng 50% số điểm còn lại không có ràng buộc gì thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_namdinh2025_bai5"
+}

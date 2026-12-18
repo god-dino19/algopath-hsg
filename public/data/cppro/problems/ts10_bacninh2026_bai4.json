@@ -1,0 +1,13 @@
+{
+  "id": 80,
+  "slug": "ts10_bacninh2026_bai4",
+  "problem_code": "ts10_bacninh2026_bai4",
+  "title": "TS10 Bắc Ninh 2026 - Bài 4: Trao thưởng",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhân dịp kỷ niệm 100 năm ngày thành lập công ty, để ghi nhận sự cống hiến của các thành viên, công ty tổ chức chương trình trao thưởng cho tất cả các nhân viên. Ban tổ chức chuẩn bị sẵn ~n~ hộp phần thưởng, mỗi hộp được đặt trên một bàn, các bàn đánh số từ ~1~ đến ~n~. Trên hộp phần thưởng thứ ~i~ (~i=1 \\dots n~) có dán nhãn là ~a_i~ và trong đó có phần thưởng trị giá ~w_i~.\n\nNhân viên có thể chọn một hay nhiều hộp phần thưởng liên tiếp hay không liên tiếp từ hộp phần thưởng ở bàn ~1~ đến bàn ~n~, hộp phần thưởng chọn sau phải có nhãn lớn hơn nhãn trên hộp phần thưởng chọn trước, tức là chọn các chỉ số ~1 \\le i_1 < i_2 < \\dots < i_k \\le n~ sao cho:\n~a_{i_1} < a_{i_2} < \\dots < a_{i_k}~\n\n**Yêu cầu:** Bạn hãy giúp nhân viên chọn cho mình các hộp phần thưởng để có tổng trị giá là lớn nhất.\n\n## Dữ liệu vào\n- Dòng 1: Chứa số nguyên dương ~n~ (~n \\le 5 \\cdot 10^5~).\n- ~n~ dòng tiếp theo, dòng thứ ~i~ chứa hai số nguyên dương ~a_i~ (~a_i \\le 10^9~) và ~w_i~ (~w_i \\le 10^6~). Các số trên cùng dòng cách nhau ít nhất một dấu cách.\n\n## Kết quả\n- Một số nguyên duy nhất thoả mãn yêu cầu bài toán (tổng trị giá lớn nhất tìm được).\n\n## Giới hạn\n- ~1 \\le n \\le 5 \\cdot 10^5~\n- ~1 \\le a_i \\le 10^9~\n- ~1 \\le w_i \\le 10^6~\n\n### Điểm số (Subtasks)\n- Subtask 1 (60% số điểm): ~n \\le 10^3~.\n- Subtask 2 (40% số điểm): ~10^3 < n \\le 5 \\cdot 10^5~.\n\n## Ví dụ\n\n###Input\n```\n4\n1 5\n1 3\n5 6\n5 7\n```\n###Output\n```\n12\n```\n\n\n### Giải thích:\nChọn hộp phần thưởng thứ ~1~ (~a_1=1, w_1=5~) và thứ ~4~ (~a_4=5, w_4=7~) có tổng trị giá bằng ~12~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bacninh2026_bai4"
+}

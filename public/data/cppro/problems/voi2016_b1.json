@@ -1,0 +1,13 @@
+{
+  "id": 2351,
+  "slug": "voi2016_b1",
+  "problem_code": "voi2016_b1",
+  "title": "VOI 16 Bài 1: SEQ198",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Con số $198$ có gợi cho bạn điều gì không? Khi học lịch sử Việt Nam, Vinh biết rằng ngày $19$-$8$-$1945$ là ngày Tổng khởi nghĩa, ngày nhân dân cả nước ta nhất tề đứng lên làm nên cuộc Cách mạng Tháng Tám vĩ đại. Hiện nay, $198$ được đặt tên cho nhiều bệnh viện, công viên, đường phố trong cả nước. Con số này đã gợi ý cho Vinh khảo sát dãy số SEQ198 sau đây: Dãy số nguyên không âm $a_1, a_2, \\ldots, a_n$ được gọi là dãy SEQ198 nếu không tồn tại hai chỉ số $i$ và $j$ $(1 \\le i, j \\le n)$ mà $a_i - a_j$ hoặc là bằng $1$ hoặc là bằng $8$ hoặc là bằng $9$.\n\n***Ví dụ:***\n\n- Dãy số nguyên $1, 3, 5, 7$ là dãy SEQ198.\n- Dãy số nguyên $7, 3, 5, 1, 9, 21$ không phải là dãy SEQ198 bởi vì có hai phần tử $1$ và $9$ có hiệu $9 - 1 = 8$. Tuy nhiên, sau khi xoá bớt phần tử $1$, ta thu được dãy $7, 3, 5, 9, 21$ là một dãy SEQ198.\n\nVinh quan tâm đến bài toán sau đây: Cho dãy số nguyên không âm $b_1, b_2, \\ldots, b_m$, hãy tìm cách loại bỏ một số ít nhất phần tử của dãy để dãy còn lại là SEQ198.\n\n**Yêu cầu:** Hãy giúp Vinh giải quyết bài toán đặt ra.\n\n## Input\n\nVào từ file văn bản `SEQ198.INP`:\n\n- Dòng đầu chứa số nguyên dương $m$;\n- Dòng thứ hai chứa $m$ số nguyên không âm $b_1, b_2, \\ldots, b_m$ $(b_i \\le 10^9)$.\n\n## Output\n\nGhi ra file văn bản `SEQ198.OUT` số nguyên $k$ là số phần tử bị loại bỏ. Ghi số $0$ nếu dãy đã cho là dãy SEQ198.\n\n## Sample Input\n```\n6\n7 3 1 5 9 21\n```\n\n## Sample Output\n```\n1\n```\n\n## Subtask\n\n- Có $50\\%$ số test ứng với $50\\%$ số điểm của bài có $m \\le 20$.\n- Có $50\\%$ số test còn lại ứng với $50\\%$ số điểm của bài có $m \\le 2000$.",
+  "statement_pdf_url": "/pdf/6aafeb6a-4d11-45f3-9a38-4db098924e31.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2016_b1"
+}

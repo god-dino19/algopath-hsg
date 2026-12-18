@@ -1,0 +1,13 @@
+{
+  "id": 1778,
+  "slug": "hsg9_haiphong2026_b3",
+  "problem_code": "hsg9_haiphong2026_b3",
+  "title": "HSG9 Hải Phòng 2026 - Bài 3",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ và số nguyên dương ~M~. Hãy đếm số lượng cặp ~(i, j)~ với ~1 \\le i < j \\le n~ sao cho ~a_i + a_j~ chia hết cho ~M~.\n\n## Input\n\nNhập từ bàn phím\n\n- Dòng đầu chứa hai số nguyên dương ~n, M~ ~(n \\le 3 \\times 10^5; M \\le 10^{18})~\n- Dòng thứ hai chứa ~n~ số nguyên lần lượt là ~a_1, a_2, \\ldots, a_n~ ~(|a_i| \\le 10^{18} \\quad \\forall i = 1, 2, \\ldots, n)~\n\nHai số liên tiếp trên cùng một dòng cách nhau bằng khoảng trống (space)\n\n## Output\n\nGhi ra màn hình một số nguyên duy nhất là số cặp tìm được.\n\n## Subtask\n\n- Có ~40\\%~ số tests ứng với ~40\\%~ số điểm của bài có ~n \\le 5000~\n- ~20\\%~ số tests tiếp theo ứng với ~20\\%~ số điểm của bài có ~M \\le 10^6~\n- Các tests còn lại không có ràng buộc bổ sung\n\n## Sample Input\n\n```text\n5 4\n1 3 2 6 2\n```\n\n## Sample Output\n\n```text\n4\n```\n\n## Note\n\nCác cặp ~(i, j)~ tìm được là ~(1,2), (3,4), (3,5), (4,5)~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_haiphong2026_b3"
+}

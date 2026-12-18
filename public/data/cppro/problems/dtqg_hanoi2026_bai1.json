@@ -1,0 +1,13 @@
+{
+  "id": 1071,
+  "slug": "dtqg_hanoi2026_bai1",
+  "problem_code": "dtqg_hanoi2026_bai1",
+  "title": "ĐTQG Hà Nội 2026 - Bài 1: Phóng ảnh",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Có một bức ảnh kỹ thuật số với chiều rộng $W$ và chiều cao $H$. Ta cần hiển thị bức ảnh trên một màn hình có chiều rộng $A$ và chiều cao $B$.\n\nBức ảnh có các cạnh song song với màn hình. Màn hình có chức năng phóng ảnh theo một hệ số nguyên dương $k$, ảnh sau khi phóng sẽ có kích thước $kW \\times kH$. Ảnh có thể xoay $90$ độ trước khi phóng, khi đó chiều rộng và chiều cao của ảnh đổi chỗ cho nhau.\n\n**Yêu cầu:** Hãy tìm hệ số $k$ nguyên dương lớn nhất có thể để toàn bộ ảnh sau khi phóng phải nằm trọn trong màn hình.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `PHONGANH.INP`:\n\n- Gồm bốn dòng chứa lần lượt bốn số nguyên dương $W,H,A,B$ $(1 \\le W,H,A,B \\le 10^9)$;\n- Dữ liệu bảo đảm ảnh đặt vừa màn hình theo ít nhất một hướng khi $k=1$.\n\n## Output\n\nKết quả ghi ra tệp văn bản `PHONGANH.OUT`:\n\n- Một số nguyên là kết quả của bài toán.\n\n## Sample Input 1\n\n```text\n2\n5\n4\n6\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Note 1\n\nKhông xoay và không phóng ảnh.\n\n## Sample Input 2\n\n```text\n5\n3\n8\n10\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Note 2\n\nXoay ảnh $90$ độ và phóng ảnh gấp $2$ lần.\n\n## Subtask\n\n- Có $80\\%$ số test ứng với $80\\%$ số điểm có $W,H,A,B \\le 1000$;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": "/pdf/50613198-1d8d-4c58-9116-799012dcd60f.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2026_bai1"
+}

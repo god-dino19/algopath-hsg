@@ -1,0 +1,13 @@
+{
+  "id": 1859,
+  "slug": "hsg12_phutho2026_b1",
+  "problem_code": "hsg12_phutho2026_b1",
+  "title": "HSG12 Phú Thọ 2026 - Bài 1: Dãy số",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy gồm tám số nguyên là một hoán vị của tập ~\\{1;2;3;4;5;6;7;8\\}~. Hãy xác định xem dãy đã cho là dãy đơn điệu tăng, đơn điệu giảm hay không đơn điệu.\n\n## Dữ liệu\n\n- Một dòng gồm 8 số nguyên dương là một hoán vị của tập ~\\{1;2;3;4;5;6;7;8\\}~.\n\n## Kết quả\n\n- Kết quả ghi trên một dòng:\n  - “ascending” nếu dãy đơn điệu tăng;\n  - “descending” nếu dãy đơn điệu giảm;\n  - “mixed” nếu dãy không đơn điệu.\n\n## Sample Input 1\n\n```text\n1 2 3 4 5 6 7 8\n```\n\n## Sample Output 1\n\n```text\nascending\n```\n\n## Sample Input 2\n\n```text\n8 7 6 5 4 3 2 1\n```\n\n## Sample Output 2\n\n```text\ndescending\n```\n\n## Sample Input 3\n\n```text\n5 8 4 3 1 6 7 2\n```\n\n## Sample Output 3\n\n```text\nmixed\n```\n\n### Giải thích\n\n1. Dãy đơn điệu tăng.\n2. Dãy đơn điệu giảm.\n3. Dãy không đơn điệu.\n\n## Ràng buộc\n\n- **Subtask 1:** 25% điểm, số thứ ~i~ ~(1\\le i\\le 8)~ có giá trị đúng bằng ~i~;\n- **Subtask 2:** 25% điểm, số thứ ~i~ ~(1\\le i\\le 8)~ có giá trị bằng ~8-i+1~;\n- **Subtask 3:** 50% điểm còn lại không có thêm ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_phutho2026_b1"
+}

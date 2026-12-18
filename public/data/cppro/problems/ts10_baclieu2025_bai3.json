@@ -1,0 +1,13 @@
+{
+  "id": 1990,
+  "slug": "ts10_baclieu2025_bai3",
+  "problem_code": "ts10_baclieu2025_bai3",
+  "title": "TS10 Bạc Liêu 2025 - Bài 3: NHẬN DIỆN SỐ CHÍNH PHƯƠNG",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong toán học, số chính phương là số tự nhiên có thể viết được dưới dạng bình phương của một số\ntự nhiên nào đó, tức là tồn tại số tự nhiên <code class=\"language-math math-inline\">k</code> sao cho <code class=\"language-math math-inline\">a = k^{2}</code>.</p>\n\n<p><em>Ví dụ:</em></p>\n\n<ul>\n<li><code class=\"language-math math-inline\">1 = 1^{2}</code> nên 1 là số chính phương.</li>\n<li><code class=\"language-math math-inline\">9 = 3^{2}</code> nên 9 là số chính phương.</li>\n<li>10 không phải là số chính phương vì không tồn tại số tự nhiên nào mà bình phương bằng 10.</li>\n</ul>\n\n<p><strong>Yêu cầu:</strong> Trong kỳ tuyển sinh năm nay, để đánh giá khả năng xử lý dữ liệu và tư duy lập trình\ncủa thí sinh, hãy viết chương trình nhập vào một dãy gồm <code class=\"language-math math-inline\">n</code> số tự nhiên và cho biết có bao nhiêu\nsố trong dãy đó là số chính phương?</p>\n\n<p><strong>Dữ liệu vào:</strong></p>\n\n<ul>\n<li>Dòng đầu tiên nhập số nguyên <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{5}</code>) - biểu thị số lượng phần tử trong dãy.</li>\n<li>Dòng thứ hai nhập <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">0 \\le a_{i} \\le 10^{6}</code>), cách nhau bởi ít nhất một dấu\ncách.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> In ra màn hình một số nguyên duy nhất - là số lượng số chính phương trong dãy đã\ncho.</p>\n\n## Sample Input 1\n\n```text\n5\n49 6 9 5 2\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n6\n18 26 19 5 2 3\n```\n\n## Sample Output 2\n\n```text\n0\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_baclieu2025_bai3"
+}

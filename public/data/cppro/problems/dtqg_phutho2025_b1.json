@@ -1,0 +1,13 @@
+{
+  "id": 2128,
+  "slug": "dtqg_phutho2025_b1",
+  "problem_code": "dtqg_phutho2025_b1",
+  "title": "ĐTQG Phú Thọ 2025 - Bài 1: Tích số",
+  "difficulty": "hard",
+  "full_score": "2350.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai số nguyên ~k~ và ~n~. Với mỗi số nguyên ~x~ từ 1 đến ~k~, hãy đếm số lượng mảng số nguyên ~a~ sao cho tất cả các điều kiện sau được thỏa mãn:\n\n- ~1 \\le  |a| \\le  n~, với ~|a|~ là độ dài của mảng ~a~.\n- ~1 \\le  a_{i} \\le  k~ với mọi ~1 \\le  i \\le  |a|~.\n- ~a_1\\times a_2\\times\\cdots\\times a_{|a|}=x~ (tức là tích của tất cả các phần tử trong mảng ~a~ bằng ~x~).\n\nLưu ý: hai mảng ~b~ và ~c~ được coi là khác nhau nếu độ dài của chúng khác nhau, hoặc nếu tồn tại chỉ số ~1 \\le  i \\le  |b|~ (độ dài mảng ~b~) sao cho ~b_{i} \\ne  c_{i}~.\n\nKết quả cần được in ra theo modulo 998244353.\n\n## Input\n\n- Dòng duy nhất chứa hai số nguyên ~k~ và ~n~ ~(1 \\le  k \\le  10^{5}, 1 \\le  n \\le  9\\times 10^{8})~.\n\n## Output\n\n- In ra ~k~ số nguyên, các số cách nhau bởi dấu cách trên một dòng - số lượng mảng ứng với ~x = 1, 2, \\ldots , k~, theo modulo 998244353.\n\n## Sample Input\n\n```text\n2 2\n```\n\n## Sample Output\n\n```text\n2 3\n```\n\n## Note\n\nVới ~x = 1~ có 2 dãy thỏa mãn là: [1], ~[1, 1]~.\n\nVới ~x = 2~ có 3 dãy thỏa mãn là: [2], ~[1, 2]~, ~[2, 1]~.\n\n## Ràng buộc\n\n- Subtask 1 (20% số điểm): ~n = 1~;\n- Subtask 2 (15% số điểm): ~n \\le  10, k \\le  6~;\n- Subtask 3 (30% số điểm): ~n \\le  10^{5}~;\n- Subtask 4 (35% số điểm): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_phutho2025_b1"
+}

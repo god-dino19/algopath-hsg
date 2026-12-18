@@ -1,0 +1,42 @@
+[
+  {
+    "id": 3172,
+    "problem_code": "hsg9_ninhbinh2026_b1",
+    "title": "HSG9 Ninh Bình 2026 - Bài 1: Hình chữ nhật",
+    "points": 40.0,
+    "public_slug": "hsg9_ninhbinh2026_b1",
+    "problem_url": "/problems/hsg9_ninhbinh2026_b1"
+  },
+  {
+    "id": 3173,
+    "problem_code": "hsg9_ninhbinh2026_b2",
+    "title": "HSG9 Ninh Bình 2026 - Bài 2: Số đặc biệt",
+    "points": 40.0,
+    "public_slug": "hsg9_ninhbinh2026_b2",
+    "problem_url": "/problems/hsg9_ninhbinh2026_b2"
+  },
+  {
+    "id": 3174,
+    "problem_code": "hsg9_ninhbinh2026_b3",
+    "title": "HSG9 Ninh Bình 2026 - Bài 3: Đếm số nguyên tố",
+    "points": 40.0,
+    "public_slug": "hsg9_ninhbinh2026_b3",
+    "problem_url": "/problems/hsg9_ninhbinh2026_b3"
+  },
+  {
+    "id": 3175,
+    "problem_code": "hsg9_ninhbinh2026_b4",
+    "title": "HSG9 Ninh Bình 2026 - Bài 4: Chia dãy",
+    "points": 40.0,
+    "public_slug": "hsg9_ninhbinh2026_b4",
+    "problem_url": "/problems/hsg9_ninhbinh2026_b4"
+  },
+  {
+    "id": 3176,
+    "problem_code": "hsg9_ninhbinh2026_b5",
+    "title": "HSG9 Ninh Bình 2026 - Bài 5: Số gần chính phương",
+    "points": 40.0,
+    "public_slug": "hsg9_ninhbinh2026_b5",
+    "problem_url": "/problems/hsg9_ninhbinh2026_b5"
+  }
+]

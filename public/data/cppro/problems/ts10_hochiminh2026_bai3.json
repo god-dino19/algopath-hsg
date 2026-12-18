@@ -1,0 +1,13 @@
+{
+  "id": 275,
+  "slug": "ts10_hochiminh2026_bai3",
+  "problem_code": "ts10_hochiminh2026_bai3",
+  "title": "TS10 TP. Hồ Chí Minh - 2026 - Bài 3: Phân loại",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một xâu kí tự ~S~ chỉ gồm các kí tự thuộc tập ~T, R, M~. Ta được phép thực hiện thao tác sau một số lần (có thể không thực hiện lần nào): Chọn hai vị trí phân biệt ~x, y~ (~1 \\le x, y \\le |S|~), rồi hoán đổi hai kí tự ở hai vị trí này cho nhau.\n\nMột xâu được gọi là hợp lệ nếu các kí tự giống nhau luôn nằm liền tiếp nhau. Nói cách khác, mỗi loại kí tự xuất hiện trong nhiều nhất một đoạn liên tục duy nhất trên xâu.\n\n**Yêu cầu:** Tính số thao tác hoán đổi ít nhất cần thực hiện để biến xâu ~S~ thành một xâu hợp lệ.\n\n## Dữ liệu vào\n\nTừ tập tin **PHANLOAI.INP** gồm\n\n- Dòng đầu tiên chứa ~n~ - độ dài xâu kí tự (~1 \\le n \\le 5 \\times 10^5~).\n- Dòng thứ hai chứa xâu kí tự ~S~ chỉ gồm các kí tự thuộc tập ~T, R, M~.\n\n## Dữ liệu ra\n\nGhi ra tập tin **PHANLOAI.OUT** một số nguyên duy nhất là số thao tác hoán đổi ít nhất cần thực hiện.\n\n## Đầu vào mẫu 1\n\n```\n6\nTRTTMM\n```\n\n## Đầu ra mẫu 1\n\n```\n1\n```\n\n## Giải thích ví dụ 1\n\nHoán đổi vị trí 2 và 4 ta được xâu ~TTTRMM~ thỏa mãn: ~TTT | R | MM~.\n\n## Đầu vào mẫu 2\n\n```\n4\nTTRR\n```\n\n## Đầu ra mẫu 2\n\n```\n0\n```\n\n## Ràng buộc\n\n- 30%: Chỉ có ký tự ~T~ và ~R~, ~n \\le 1000~.\n- 30%: Chỉ có ký tự ~T~ và ~R~, ~n \\le 5 \\times 10^5~.\n- 40%: Không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_hochiminh2026_bai3"
+}

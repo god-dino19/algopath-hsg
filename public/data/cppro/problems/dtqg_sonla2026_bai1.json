@@ -1,0 +1,13 @@
+{
+  "id": 1053,
+  "slug": "dtqg_sonla2026_bai1",
+  "problem_code": "dtqg_sonla2026_bai1",
+  "title": "ĐTQG Sơn La 2026 - Bài 1: Số chính phương",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho $T$ đoạn số nguyên dương $[A; B]$. Trong mỗi đoạn, hãy tính tổng các số chính phương và đếm số lượng các số chính phương có tổng các ước là số nguyên tố.\n\n## Input\n\nVào từ tệp `CPNT.INP` có cấu trúc như sau:\n\n- Dòng đầu ghi số nguyên dương $T$ $(1 \\le T \\le 10^6)$ là số đoạn;\n- $T$ dòng tiếp theo, mỗi dòng ghi $2$ số nguyên dương $A, B$ $(1 \\le A \\le B \\le 10^6)$.\n\n## Output\n\nGhi ra tệp `CPNT.OUT` gồm $T$ dòng, mỗi dòng ghi tổng các số chính phương và số lượng số chính phương có tổng ước là số nguyên tố trong đoạn $[A; B]$ tương ứng.\n\n## Sample Input 1\n\n```text\n1\n1 20\n```\n\n## Sample Output 1\n\n```text\n30 3\n```\n\n## Sample Input 2\n\n```text\n2\n20 40\n2 10\n```\n\n## Sample Output 2\n\n```text\n61 1\n13 2\n```\n\n## Subtask\n\n- Subtask 1: 80% số điểm của bài với $T \\le 10^3$ và $A \\le B \\le 10^3$.\n- Subtask 2: 20% số điểm của bài không có ràng buộc nào thêm.\n\n## Note\n\nỞ ví dụ thứ nhất, đoạn $[1;20]$ gồm các số chính phương là: $1,4,9,16$ nên tổng là $30$.\n\nSố $1$ có tổng ước là $1$, số $4$ có tổng ước là $7$, số $9$ có tổng ước là $13$, số $16$ có tổng ước là $31$ nên ta có $3$ số chính phương có tổng các ước là số nguyên tố.\n\nỞ ví dụ thứ hai:\n\n- Đoạn $[20;40]$ gồm các số chính phương là: $25,36$ nên tổng là $61$. Số $25$ có tổng ước là $31$, số $36$ có tổng ước là $91$ nên ta có $1$ số thỏa mãn điều kiện.\n- Đoạn $[2;10]$ gồm các số chính phương là: $4,9$ nên tổng là $13$. Số $4$ có tổng ước là $7$, số $9$ có tổng ước là $13$ nên ta có $2$ số thỏa mãn điều kiện.\n\nTệp `CPNT.OUT` cần ghi đủ $T$ dòng, mỗi dòng đủ $2$ giá trị.\n\nCách chấm:\n\n- Nếu tất cả các giá trị thứ nhất đúng: được 50% số điểm của test;\n- Nếu tất cả các giá trị thứ hai đúng: được 50% số điểm của test.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2291,
+  "slug": "voi2011_b4",
+  "problem_code": "voi2011_b4",
+  "title": "VOI 11 Bài 4: Nối điểm đen trắng",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên trục số thực cho $n$ điểm đen và $n$ điểm trắng hoàn toàn phân biệt. Các điểm đen có toạ độ nguyên $a_1, a_2, \\ldots, a_n$ còn các điểm trắng có toạ độ nguyên $b_1, b_2, \\ldots, b_n$. Người ta muốn chọn ra $k$ điểm đen và $k$ điểm trắng để nối mỗi một điểm đen với một điểm trắng sao cho $k$ đoạn thẳng tạo được đôi một không có điểm chung.\n\n**Yêu cầu:** Cho toạ độ của $n$ điểm đen $a_1, a_2, \\ldots, a_n$ và toạ độ của $n$ điểm trắng $b_1, b_2, \\ldots, b_n$, hãy tìm giá trị $k$ lớn nhất thoả mãn yêu cầu nêu trên.\n\n## Input\n\nVào từ file văn bản `BWPOINTS.INP`:\n\n- Dòng thứ nhất chứa số nguyên dương $n$ ($n \\le 10^5$);\n- Dòng thứ hai chứa các số $a_1, a_2, \\ldots, a_n$ ($|a_i| \\le 10^9$, $i = 1, 2, \\ldots, n$);\n- Dòng thứ ba chứa các số $b_1, b_2, \\ldots, b_n$ ($|b_i| \\le 10^9$, $i = 1, 2, \\ldots, n$).\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `BWPOINTS.OUT` một số nguyên duy nhất là số $k$ lớn nhất tìm được.\n\n## Sample Input\n```\n3\n0 3 1\n-3 5 -1\n```\n\n## Sample Output\n```\n2\n```\n\n## Subtask\n\n- **Ràng buộc**: $50\\%$ số tests ứng với $50\\%$ số điểm của bài có $1 \\le n \\le 100$.\n\n## Note\n\n![bwpoints.png](/martor/8285f909-724d-4fb0-a394-43e6fc30edcd.png)",
+  "statement_pdf_url": "/pdf/3a4c7e71-f0c5-4671-8891-4e08184a58af.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2011_b4"
+}

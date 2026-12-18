@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5542,
+    "problem_code": "ts10_namdinh2025_bai1",
+    "title": "TS10 Nam Định 2025 - Bài 1: (2,0 điểm) BẰNG NHAU",
+    "points": 20.0,
+    "public_slug": "ts10_namdinh2025_bai1",
+    "problem_url": "/problems/ts10_namdinh2025_bai1"
+  },
+  {
+    "id": 5543,
+    "problem_code": "ts10_namdinh2025_bai2",
+    "title": "TS10 Nam Định 2025 - Bài 2: (2,0 điểm) KHÁC NHAU",
+    "points": 20.0,
+    "public_slug": "ts10_namdinh2025_bai2",
+    "problem_url": "/problems/ts10_namdinh2025_bai2"
+  },
+  {
+    "id": 5544,
+    "problem_code": "ts10_namdinh2025_bai3",
+    "title": "TS10 Nam Định 2025 - Bài 3: (2,0 điểm) CẮT DÂY",
+    "points": 20.0,
+    "public_slug": "ts10_namdinh2025_bai3",
+    "problem_url": "/problems/ts10_namdinh2025_bai3"
+  },
+  {
+    "id": 5545,
+    "problem_code": "ts10_namdinh2025_bai4",
+    "title": "TS10 Nam Định 2025 - Bài 4: (2,0 điểm) CHÍNH PHƯƠNG",
+    "points": 20.0,
+    "public_slug": "ts10_namdinh2025_bai4",
+    "problem_url": "/problems/ts10_namdinh2025_bai4"
+  },
+  {
+    "id": 5546,
+    "problem_code": "ts10_namdinh2025_bai5",
+    "title": "TS10 Nam Định 2025 - Bài 5: (2,0 điểm) CHỤP ẢNH",
+    "points": 20.0,
+    "public_slug": "ts10_namdinh2025_bai5",
+    "problem_url": "/problems/ts10_namdinh2025_bai5"
+  }
+]

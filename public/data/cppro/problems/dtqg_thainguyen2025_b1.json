@@ -1,0 +1,13 @@
+{
+  "id": 2101,
+  "slug": "dtqg_thainguyen2025_b1",
+  "problem_code": "dtqg_thainguyen2025_b1",
+  "title": "ĐTQG Thái Nguyên 2025 - Bài 1: Mật khẩu",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice định nghĩa một xâu kí tự được gọi là mật khẩu \"an toàn\" nếu xâu có độ dài ít nhất bằng 6 và xâu chứa ít nhất một chữ cái in hoa (`A..Z`), một chữ cái in thường (`a..z`), một chữ số (`0..9`).\n\nVí dụ: `a1B2C3`, `tinHoc6` là hai mật khẩu \"an toàn\", còn `a1B2C`, `a1b2c3`, `A1B2C3`, `tinHoc` đều không phải là mật khẩu \"an toàn\".\n\nAlice có một xâu kí tự ~S~ độ dài ~n~ và cần thực hiện ~q~ thao tác, mỗi thao tác thuộc một trong hai loại sau:\n\n- Thao tác loại 1 có dạng: ~1~ ~i~ ~j~, trong đó ~1 \\le  i, j \\le  n~, sẽ thực hiện tráo hai kí tự ở vị trí thứ ~i~ và thứ ~j~ cho nhau;\n- Thao tác loại 2 có dạng: ~2~ ~l~ ~r~, trong đó ~1 \\le  l \\le  r \\le  n~, yêu cầu kiểm tra xâu con của xâu ~S~ gồm các kí tự liên tiếp từ ~l~ đến ~r~ có phải là một mật khẩu \"an toàn\" hay không.\n\n**Yêu cầu:** Cho xâu ~S~ và ~q~ thao tác, hãy giúp Alice thực hiện các thao tác trên xâu ~S~.\n\n## Input\n\nDòng đầu tiên chứa hai số nguyên dương ~n, q~ (~n, q \\le  3 \\times 10^5~);\n\nDòng thứ hai chứa một xâu độ dài ~n~, mỗi kí tự là chữ cái in hoa (`A..Z`) hoặc chữ cái in thường (`a..z`) hoặc chữ số (`0..9`);\n\nDòng thứ ~t~ (~1 \\le  t \\le  q~) trong ~q~ dòng tiếp theo chứa ba số nguyên mô tả thao tác.\n\n## Output\n\nIn ra một số dòng ứng với thao tác loại 2, ghi số ~1~ nếu xâu con tương ứng là mật khẩu \"an toàn\", ngược lại ghi số ~0~.\n\n## Sample Input\n\n```text\n10 5\nAbba123456\n2 1 10\n2 1 5\n2 2 10\n1 1 5\n2 2 10\n```\n\n## Sample Output\n\n```text\n1\n0\n0\n1\n```\n\n## Subtasks\n\n| Subtask | Điểm | Ràng buộc |\n| --- | --- | --- |\n| 1 | ~40~ | ~n, q \\le 100~. |\n| 2 | ~30~ | Cả ~q~ thao tác đều là thao tác loại 2. |\n| 3 | ~30~ | Không có ràng buộc nào thêm. |",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thainguyen2025_b1"
+}

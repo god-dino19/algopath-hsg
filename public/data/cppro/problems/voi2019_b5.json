@@ -1,0 +1,13 @@
+{
+  "id": 1629,
+  "slug": "voi2019_b5",
+  "problem_code": "voi2019_b5",
+  "title": "VOI 19 Bài 5: Thử nghiệm robot",
+  "difficulty": "easy",
+  "full_score": "2500.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty LDK đang sản xuất robot vận chuyển hàng hóa tự động trên mặt phẳng. Để làm việc đó, công ty tiến hành huấn luyện các robot trên một địa hình phẳng được chia thành một lưới các ô vuông gồm $$3$$ dòng (đánh số từ $$1$$ đến $$3$$ theo chiều từ trên xuống dưới) và $$n$$ cột (đánh số từ $$1$$ đến $$n$$ theo chiều từ trái sang phải). Ô giao giữa dòng $$i$$, cột $$j$$ được gọi là ô $$(i,j)$$ và thuộc một trong 5 loại dưới đây:\n\n1) Ô xuất phát, kí hiệu là ‘S’;\n\n2) Ô kết thúc, kí hiệu là ‘T’;\n\n3) Ô trống, kí hiệu là ‘.’;\n\n4) Ô cấm, kí hiệu là ‘#’;\n\n5) Ô kém chất lượng, kí hiệu là ‘*’.\n\n![Screenshot 2026-11-18 213646.png](/martor/9d5b50f6-8c93-4465-80ec-f7a4f239662f.png)\n\nMột đường thử nghiệm cho robot là một dãy liên tiếp các ô chung cạnh, bắt đầu tại một ô ‘S’, kết thúc tại một ô ‘T’ và thỏa mãn các điều kiện sau:\n\n- Không chứa ô cấm;\n- Không chứa ô ‘S’, ‘T’ nào khác;\n- Số ô kém chất lượng không quá một ô.\n\n**Yêu cầu:** Cho biết thông tin các ô của lưới, hãy giúp công ty tìm phương án thiết kế có nhiều đường thử nghiệm nhất mà mỗi ô của lưới thuộc không quá một đường thử nghiệm.\n\n## Input\n\nVào từ file văn bản `ROBOT.INP`:\n\n- Dòng thứ nhất chứa một số nguyên dương $$n$$;\n- Dòng thứ $$i$$ trong số $$3$$ dòng tiếp theo chứa xâu mô tả thông tin các ô liên tiếp trên hàng thứ $$i$$ của lưới.\n\n## Output\n\nGhi ra file văn bản `ROBOT.OUT` một số nguyên là số đường thử nghiệm nhiều nhất tìm được.\n\n## Sample Input\n```\n10\nT.*S..##S#\n**###T#T.S\n.*S.*.##T#\n```\n\n## Sample Output\n```\n3\n```\n\n## Subtask\n\n- Có 30% số test ứng với 30% số điểm của bài thỏa mãn điều kiện: $$n\\le100$$, không có ô kém chất lượng và các ô thuộc hàng $$2$$ và hàng $$3$$ của địa hình đều là ô cấm;\n- 30% số test khác ứng với 30% số điểm của bài thỏa mãn điều kiện: $$n\\le100$$ và địa hình không có ô kém chất lượng;\n- 30% số test khác ứng với 30% số điểm của bài thỏa mãn điều kiện: $$n\\le10^5$$ và các ô thuộc hàng $$3$$ của địa hình đều là ô cấm;\n- 10% số test còn lại ứng với 10% số điểm của bài thỏa mãn điều kiện: $$n\\le10^5$$ và không có điều kiện gì thêm trên địa hình.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2019_b5"
+}

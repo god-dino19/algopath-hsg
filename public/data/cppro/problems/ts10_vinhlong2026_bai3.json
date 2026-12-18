@@ -1,0 +1,13 @@
+{
+  "id": 503,
+  "slug": "ts10_vinhlong2026_bai3",
+  "problem_code": "ts10_vinhlong2026_bai3",
+  "title": "TS10 Vĩnh Long 2026 - Bài 3: Bài toán bộ lọc thông minh",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong kỷ nguyên số, trường THCS A quyết định số hóa toàn bộ sổ sách và xây dựng một phần mềm quản lý thư viện. Khi học sinh đăng ký thẻ mượn sách, các bạn sẽ tự nhập họ tên của mình vào hệ thống thông qua một biểu mẫu trên máy tính.\n\nTrong quá trình nhập, đôi khi các em nhập chữ hoa, chữ thường lẫn lộn, thừa khoảng trắng ở đầu, cuối hoặc giữa các từ. Em hãy viết chương trình đóng vai trò là bộ lọc thông minh để chuẩn hóa họ tên học sinh theo các quy tắc:\n\n- Không còn khoảng trắng thừa ở đầu và cuối chuỗi.\n- Giữa các từ chỉ cách nhau đúng ~1~ khoảng trắng.\n- Viết hoa chữ cái đầu tiên của mỗi từ, các chữ cái còn lại trong từ đó viết thường.\n\n## Input\n\nMột dòng duy nhất chứa chuỗi ký tự ~S~ là họ và tên của học sinh. Chuỗi ~S~ không quá ~255~ ký tự, chỉ gồm các chữ cái Latin `a` đến `z`, `A` đến `Z` và khoảng trắng.\n\n## Output\n\nNếu dữ liệu hợp lệ, in ra ~2~ dòng:\n\n- Dòng 1: Chuỗi ~S~ sau khi đã được chuẩn hóa hoàn toàn.\n- Dòng 2: `SO TU TRONG CHUOI: k`, trong đó ~k~ là số từ trong chuỗi đã chuẩn hóa.\n\nNếu dữ liệu đầu vào không thỏa yêu cầu bài toán, in:\n\n`DU LIEU NHAP KHONG THOA YEU CAU`\n\n## Sample Input 1\n```text\n  lE  vAN     tHAnH   \n```\n\n## Sample Output 1\n```text\nLe Van Thanh\nSO TU TRONG CHUOI: 3\n```\n\n## Sample Input 2\n```text\n   l@    VaN#   tHAnh2   \n```\n\n## Sample Output 2\n```text\nDU LIEU NHAP KHONG THOA YEU CAU\n```\n\n## Subtask\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.\n\n## Note\n\nVới `_` đại diện cho một khoảng trắng trong đề gốc, ví dụ đầu vào có nhiều khoảng trắng thừa nhưng sau khi chuẩn hóa chỉ còn `Le Van Thanh`.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_vinhlong2026_bai3"
+}

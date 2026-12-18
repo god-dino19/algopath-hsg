@@ -1,0 +1,13 @@
+{
+  "id": 1074,
+  "slug": "dtqg_hanoi2026_bai4",
+  "problem_code": "dtqg_hanoi2026_bai4",
+  "title": "ĐTQG Hà Nội 2026 - Bài 4: Siêu máy tính",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một hệ thống siêu máy tính đang tiếp nhận danh sách gồm $N$ gói tác vụ từ các tổ chức cần lập lịch thực thi (có tối đa ba tổ chức). Gói tác vụ thứ $i$ của tổ chức $A_i$ yêu cầu $C_i$ lõi vi xử lý (CPU) và $R_i$ gigabyte bộ nhớ RAM.\n\nĐể bộ điều phối phần cứng có thể tối ưu hoá luồng xử lý, ta cần chọn chuỗi tác vụ sao cho nhu cầu tài nguyên CPU và RAM của tác vụ sau luôn lớn hơn tác vụ trước. Nói cách khác, chọn một chuỗi $K$ tác vụ $(i_1,i_2,\\ldots,i_K)$ thoả mãn quy tắc sau:\n\n$$\nC_{i_1} < C_{i_2} < \\cdots < C_{i_K}\n$$\n\nvà\n\n$$\nR_{i_1} < R_{i_2} < \\cdots < R_{i_K}.\n$$\n\nĐể giữ tính cân bằng giữa các tổ chức, chuỗi tác vụ được chọn đảm bảo không có ba tác vụ liên tiếp thuộc cùng một tổ chức.\n\n**Yêu cầu:** Hãy xác định độ dài chuỗi tác vụ hợp lệ dài nhất.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `MAYTINH.INP`:\n\n- Dòng đầu tiên gồm số nguyên dương $N$ $(1 \\le N \\le 10^5)$;\n- $N$ dòng sau, dòng thứ $i$ gồm ba số nguyên dương $C_i,R_i,A_i$ $(1 \\le C_i,R_i \\le 10^{18}; 1 \\le A_i \\le 3)$.\n\nDữ liệu đảm bảo không có $2$ bộ $C_i,R_i,A_i$ giống nhau.\n\n## Output\n\nKết quả ghi ra tệp văn bản `MAYTINH.OUT`:\n\n- Một số nguyên là kết quả của bài toán.\n\n## Sample Input\n\n```text\n8\n3 3 1\n4 3 2\n9 8 3\n1 1 1\n9 8 1\n5 6 1\n7 8 2\n7 7 1\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\nCó thể thực hiện các tác vụ như sau:\n\n```text\n[1,1,1]\n[4,3,2]\n[5,6,1]\n[7,7,1]\n[9,8,3]\n```\n\n## Subtask\n\n- Có $40\\%$ số test ứng với $40\\%$ số điểm có $1 \\le N \\le 20$;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có $1 \\le N \\le 1000; 1 \\le A_i \\le 2$;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có $1 \\le N \\le 1000$;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2026_bai4"
+}

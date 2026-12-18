@@ -1,0 +1,13 @@
+{
+  "id": 1076,
+  "slug": "hsg12_hanoi2027_b1",
+  "problem_code": "hsg12_hanoi2027_b1",
+  "title": "HSG12 Hà Nội 2027 - Bài 1: Lát sàn",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Có $X$ mặt sàn hình chữ nhật có cùng kích thước là $M$ mét (m) và $N$ mét (m). Chủ đầu tư muốn sử dụng nhiều nhất những viên gạch nguyên vẹn hình vuông có kích thước cạnh là $K$ xăng-ti-mét (cm) để lát toàn bộ mặt sàn. Phần mặt sàn còn lại, sẽ được dùng gạch thẻ để trang trí.\n\n**Yêu cầu:** Hãy tính số lượng viên gạch nguyên vẹn hình vuông nhiều nhất được sử dụng để lát tất cả các mặt sàn.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `LATSAN.INP`:\n\n- Dòng đầu tiên gồm một số nguyên dương $X$ $(1 \\le X \\le 100)$;\n- Dòng thứ hai gồm một số nguyên dương $M$ $(1 \\le M \\le 10^3)$;\n- Dòng thứ ba gồm một số nguyên dương $N$ $(1 \\le N \\le 10^3)$;\n- Dòng thứ tư gồm một số nguyên dương $K$ $(1 \\le K \\le 100)$.\n\n## Output\n\nKết quả ghi ra tệp văn bản `LATSAN.OUT`:\n\n- Một số nguyên dương là kết quả bài toán.\n\n## Sample Input\n\n```text\n2\n1\n2\n6\n```\n\n## Sample Output\n\n```text\n1056\n```\n\n## Note\n\nCó $2$ mặt sàn, mỗi mặt sàn có kích thước $1$ m $\\times$ $2$ m, tương ứng là $100$ cm $\\times$ $200$ cm.\n\nViên gạch vuông kích thước $6$ cm $\\times$ $6$ cm.\n\nSố viên gạch vuông nguyên vẹn tối đa được sử dụng trên $2$ mặt sàn là $528 \\times 2 = 1056$ viên.",
+  "statement_pdf_url": "/pdf/d9f64d3e-8597-4766-acd2-9f43699d7c49.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hanoi2027_b1"
+}

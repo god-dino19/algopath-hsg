@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4694,
+    "problem_code": "dtqg_khanhhoa2025_bai1",
+    "title": "ĐTQG Khánh Hoà 2025 - Bài 1: GỬI HÀNG",
+    "points": 70.0,
+    "public_slug": "dtqg_khanhhoa2025_bai1",
+    "problem_url": "/problems/dtqg_khanhhoa2025_bai1"
+  },
+  {
+    "id": 4695,
+    "problem_code": "dtqg_khanhhoa2025_bai2",
+    "title": "ĐTQG Khánh Hoà 2025 - Bài 2: VẬN CHUYỂN",
+    "points": 70.0,
+    "public_slug": "dtqg_khanhhoa2025_bai2",
+    "problem_url": "/problems/dtqg_khanhhoa2025_bai2"
+  },
+  {
+    "id": 4696,
+    "problem_code": "dtqg_khanhhoa2025_bai3",
+    "title": "ĐTQG Khánh Hoà 2025 - Bài 3: LIÊN HOAN",
+    "points": 60.0,
+    "public_slug": "dtqg_khanhhoa2025_bai3",
+    "problem_url": "/problems/dtqg_khanhhoa2025_bai3"
+  },
+  {
+    "id": 4697,
+    "problem_code": "dtqg_khanhhoa2025_bai4",
+    "title": "ĐTQG Khánh Hoà 2025 - Bài 4: ROBOT AI",
+    "points": 70.0,
+    "public_slug": "dtqg_khanhhoa2025_bai4",
+    "problem_url": "/problems/dtqg_khanhhoa2025_bai4"
+  },
+  {
+    "id": 4698,
+    "problem_code": "dtqg_khanhhoa2025_bai5",
+    "title": "ĐTQG Khánh Hoà 2025 - Bài 5: SƠ TÁN",
+    "points": 70.0,
+    "public_slug": "dtqg_khanhhoa2025_bai5",
+    "problem_url": "/problems/dtqg_khanhhoa2025_bai5"
+  },
+  {
+    "id": 4699,
+    "problem_code": "dtqg_khanhhoa2025_bai6",
+    "title": "ĐTQG Khánh Hoà 2025 - Bài 6: LÁT GẠCH",
+    "points": 60.0,
+    "public_slug": "dtqg_khanhhoa2025_bai6",
+    "problem_url": "/problems/dtqg_khanhhoa2025_bai6"
+  }
+]

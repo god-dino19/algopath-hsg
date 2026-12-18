@@ -1,0 +1,13 @@
+{
+  "id": 62,
+  "slug": "tht_bk_hcm_26_c2_bai2",
+  "problem_code": "tht_bk_hcm_26_c2_bai2",
+  "title": "Bài 2: HÒA NHỊP ÁNH SÁNG",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong chương trình nghệ thuật đặc biệt chào mừng 50 năm Thành phố Hồ Chí Minh mang tên Bác, ban tổ chức thực hiện một màn trình diễn ánh sáng quy mô lớn bên bờ sông Sài Gòn.\n\nHệ thống trình diễn sử dụng ~2~ dải hiệu ứng ánh sáng độc lập:\n\n- dải thứ nhất được mô tả bởi xâu ~S~;\n- dải thứ hai được mô tả bởi xâu ~T~.\n\nMỗi ký tự tiếng Anh in thường biểu diễn một loại hiệu ứng ánh sáng khác nhau.\n\nĐể tạo nên màn trình diễn hoàn chỉnh, kỹ thuật viên sẽ lần lượt chọn các hiệu ứng từ hai dải và ghép chúng lại thành một chuỗi mới. Trong quá trình ghép:\n\n- thứ tự xuất hiện của các hiệu ứng trong cùng một dải phải được giữ nguyên;\n- các hiệu ứng có thể được lấy xen kẽ giữa hai dải theo nhiều cách khác nhau.\n\nVí dụ, với ~u = \\text{\"ab\"}~ và ~v = \\text{\"cd\"}~, các cách ghép có thể tạo ra là:\n\n```text\nabcd, acbd, acdb, cabd, cadb, cdab\n```\n\nMột cách ghép được gọi là hợp lệ nếu trong chuỗi kết quả không tồn tại hai hiệu ứng liên tiếp giống nhau.\n\nXét mọi cặp xâu con không rỗng:\n\n- ~x~ là xâu con của ~S~;\n- ~y~ là xâu con của ~T~.\n\nHãy đếm tổng số cách ghép hợp lệ của tất cả các cặp ~(x, y)~.\n\nHai cách ghép được xem là khác nhau nếu:\n\n- vị trí bắt đầu hoặc kết thúc của ~x~ trong ~S~ khác nhau, hoặc của ~y~ trong ~T~ khác nhau;\n- hoặc tại bất kỳ bước nào trong quá trình ghép, lựa chọn lấy ký tự từ ~x~ hay từ ~y~ là khác nhau, kể cả khi chuỗi kết quả cuối cùng giống nhau.\n\nVì số lượng cách ghép có thể rất lớn, hãy in ra kết quả theo modulo ~998244353~.\n\n## Input\n\nDòng đầu tiên chứa xâu ~S~ ~(1 \\le |S| \\le 5000)~.\n\nDòng thứ hai chứa xâu ~T~ ~(1 \\le |T| \\le 5000)~.\n\nHai xâu chỉ gồm các chữ cái tiếng Anh in thường.\n\n## Output\n\nIn ra một số nguyên duy nhất là tổng số cách ghép hợp lệ của tất cả các cặp xâu con không rỗng, lấy modulo ~998244353~.\n\n## Sample Input \n```\na\nb\n```\n\n## Sample Output \n```\n2\n```\n\n## Sample Input \n```\nab\nab\n```\n\n## Sample Output \n```\n10\n```\n\n## Subtask\n\n- ~20\\%~ số test có ~1 \\le |S|, |T| \\le 50~\n- ~30\\%~ số test tiếp theo có ~1 \\le |S|, |T| \\le 200~\n- ~50\\%~ số test còn lại không có điều kiện gì thêm\n\n## Note\n\nỞ ví dụ thứ nhất, ta có ~S = \\text{\"a\"}~ và ~T = \\text{\"b\"}~.\n\nCó ~2~ cách ghép hợp lệ là:\n\n```text\nab\nba\n```\n\nVậy đáp án là ~2~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht_bk_hcm_26_c2_bai2"
+}

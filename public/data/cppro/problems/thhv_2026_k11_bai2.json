@@ -1,0 +1,13 @@
+{
+  "id": 756,
+  "slug": "thhv_2026_k11_bai2",
+  "problem_code": "thhv_2026_k11_bai2",
+  "title": "Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11 - Bài 2: Chọn đội",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Ở trường YYY có $N$ học sinh, được đánh số từ $1$ đến $N$. Học sinh thứ $i$ có kỹ năng chơi bóng chuyền là $S_i$ và độ nổi tiếng là $P_i$.\n\nThầy Minh muốn chọn hai đội bóng chuyền. Mỗi đội phải có ít nhất một học sinh, mỗi học sinh được chọn vào nhiều nhất một đội, và không bắt buộc phải chọn hết tất cả học sinh. Để trận đấu công bằng, tổng kỹ năng của hai đội phải bằng nhau.\n\nĐội trưởng của một đội là học sinh có độ nổi tiếng lớn nhất trong đội đó. Nếu có nhiều học sinh cùng đạt độ nổi tiếng lớn nhất thì chọn ai trong số họ làm đội trưởng cũng cho cùng một giá trị độ nổi tiếng của đội trưởng.\n\nĐộ hấp dẫn của trận đấu được định nghĩa là giá trị tuyệt đối của hiệu độ nổi tiếng giữa hai đội trưởng.\n\nHãy tìm độ hấp dẫn lớn nhất có thể của một trận đấu công bằng.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $N$ $(1 \\le N \\le 1000)$, là số học sinh.\n- Dòng thứ hai chứa $N$ số nguyên $S_1,S_2,\\ldots,S_N$ $(1 \\le S_i)$, là kỹ năng của các học sinh.\n- Dòng thứ ba chứa $N$ số nguyên $P_1,P_2,\\ldots,P_N$ $(1 \\le P_i \\le 10^9)$, là độ nổi tiếng của các học sinh.\n\nGọi\n\n$$\nT=S_1+S_2+\\cdots+S_N.\n$$\n\nDữ liệu đảm bảo $1<T<10^5$.\n\n## Output\n\nIn ra một số nguyên duy nhất là độ hấp dẫn lớn nhất có thể.\n\nDữ liệu đảm bảo luôn tồn tại cách chọn hai đội thỏa mãn điều kiện.\n\n## Sample Input\n```\n8\n4 7 3 8 5 6 9 2\n15 3 20 11 8 30 6 25\n```\n\n## Sample Output\n```\n24\n```\n\n## Subtask\n\n- **Subtask 1 (25 điểm):** $N\\le 12$.\n- **Subtask 2 (25 điểm):** $N\\le 30$ và $T\\le 1000$.\n- **Subtask 3 (25 điểm):** $N\\le 200$ và $T\\le 5000$.\n- **Subtask 4 (25 điểm):** Không có ràng buộc thêm.\n\n## Note\n\nCó thể chọn đội thứ nhất gồm học sinh $2$ và $7$, có tổng kỹ năng\n\n$$\n7+9=16\n$$\n\nvà độ nổi tiếng của đội trưởng là $6$.\n\nĐội thứ hai gồm các học sinh $3,5,6,8$, có tổng kỹ năng\n\n$$\n3+5+6+2=16\n$$\n\nvà độ nổi tiếng của đội trưởng là $30$.\n\nKhi đó, độ hấp dẫn của trận đấu là\n\n$$\n30-6=24,\n$$\n\nvà không thể đạt được giá trị lớn hơn.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/thhv_2026_k11_bai2"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5202,
+    "problem_code": "hsg9_tphochiminh2026_b1",
+    "title": "HSG9 Thành phố Hồ Chí Minh 2026 - Bài 1: Trạm cảm biến",
+    "points": 60.0,
+    "public_slug": "hsg9_tphochiminh2026_b1",
+    "problem_url": "/problems/hsg9_tphochiminh2026_b1"
+  },
+  {
+    "id": 5203,
+    "problem_code": "hsg9_tphochiminh2026_b2",
+    "title": "HSG9 Thành phố Hồ Chí Minh 2026 - Bài 2: Hệ thống đèn LED",
+    "points": 70.0,
+    "public_slug": "hsg9_tphochiminh2026_b2",
+    "problem_url": "/problems/hsg9_tphochiminh2026_b2"
+  },
+  {
+    "id": 5204,
+    "problem_code": "hsg9_tphochiminh2026_b3",
+    "title": "HSG9 Thành phố Hồ Chí Minh 2026 - Bài 3: Trò chơi LineDash",
+    "points": 70.0,
+    "public_slug": "hsg9_tphochiminh2026_b3",
+    "problem_url": "/problems/hsg9_tphochiminh2026_b3"
+  }
+]

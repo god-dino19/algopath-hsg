@@ -1,0 +1,13 @@
+{
+  "id": 78,
+  "slug": "ts10_bacninh2026_bai2",
+  "problem_code": "ts10_bacninh2026_bai2",
+  "title": "TS10 Bắc Ninh 2026 - Bài 2: Bức Tranh",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhân dịp chào mừng ngày thành lập Đoàn TNCS Hồ Chí Minh, Đoàn trường tổ chức vẽ một bức tranh khổng lồ trên tường rào. Bức tường được chia sẵn thành ~n~ phần liên tiếp nhau. Do độ khó khác nhau, phần tường thứ ~i~ cần thời gian là ~a_i~ phút để vẽ xong. Có ~K~ nhóm học sinh câu lạc bộ mỹ thuật được giao nhiệm vụ hoàn thiện bức tranh này.\n\nĐể hoàn thành bức tranh, thầy Bí thư Đoàn trường quyết định chia ~n~ phần tường này thành đúng ~K~ đoạn liên tiếp nhau (mỗi nhóm phụ trách vẽ một đoạn, mỗi đoạn có thể gồm nhiều phần liên tiếp). Thời gian vẽ xong một đoạn là tổng thời gian vẽ các phần trong đoạn đó. Thời gian để hoàn thành bức tranh bằng thời gian vẽ của đoạn lâu nhất trong một cách chia.\n\n**Yêu cầu:** Bạn hãy giúp thầy Bí thư Đoàn trường tìm thời gian hoàn thành bức tranh nhanh nhất.\n\n## Dữ liệu vào\n- Dòng 1: Chứa hai số nguyên dương ~n~ và ~K~.\n- Dòng 2: Chứa ~n~ số nguyên dương ~a_1, a_2, \\dots, a_n~ (~a_i \\le 10^9~). Các số cách nhau ít nhất một dấu cách.\n\n## Kết quả\n- Một số nguyên duy nhất thoả mãn yêu cầu của bài toán (thời gian hoàn thành bức tranh nhanh nhất).\n\n## Giới hạn\n- ~1 \\le K \\le n \\le 10^5~\n- ~1 \\le a_i \\le 10^9~\n\n### Điểm số (Subtasks)\n- **Subtask 1 (30% số điểm):** ~n \\le 10^3~ và ~K = 2~.\n- **Subtask 2 (40% số điểm):** ~n \\le 10^3~ và ~K = 3~.\n- **Subtask 3 (30% số điểm):** ~n \\le 10^5~ và ~K \\le n~.\n\n## Ví dụ\n\n### Input:\n\n```\n4 3\n1 2 3 4\n```\n\n### Output:\n\n```\n4\n```\n\n\n\n### Giải thích:\nCho bức tường có ~n = 4~, thời gian lần lượt vẽ các phần là ~1, 2, 3~ và ~4~ phút. Với ~K = 3~ thì có các cách chia như sau:\n- Cách 1: ~[1], [2], [3, 4]~: Thời gian hoàn thành bức tranh là ~7~ phút.\n- Cách 2: ~[1], [2, 3], [4]~: Thời gian hoàn thành bức tranh là ~5~ phút.\n- Cách 3: ~[1, 2], [3], [4]~: Thời gian hoàn thành bức tranh là ~4~ phút.\nVậy thời gian hoàn thành bức tranh nhanh nhất là ~4~ phút.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bacninh2026_bai2"
+}

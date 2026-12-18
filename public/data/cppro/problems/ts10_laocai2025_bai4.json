@@ -1,0 +1,13 @@
+{
+  "id": 1970,
+  "slug": "ts10_laocai2025_bai4",
+  "problem_code": "ts10_laocai2025_bai4",
+  "title": "TS10 Lào Cai 2025 - Bài 4: Mua hàng tiết kiệm",
+  "difficulty": "medium",
+  "full_score": "1250.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Thời gian gần đây, Mỹ áp thuế đối ứng với hầu hết mặt hàng nhập khẩu vào Mỹ từ các nước khác trên\nthế giới, do đó cùng một mặt hàng, có thể có giá khác nhau. Công ty sản xuất gà rán KFC cần mua <code class=\"language-math math-inline\">M</code>\nđùi gà để chế biến món gà rán siêu ngon từ <code class=\"language-math math-inline\">N</code> nhà cung cấp khác nhau, mỗi nhà cung cấp có thể cung\ncấp cho KFC số lượng đùi gà và giá bán nhất định. Nhà cung thứ <code class=\"language-math math-inline\">i</code> có thể cung cấp <code class=\"language-math math-inline\">a_{i}</code> đùi gà, mỗi đùi\ngà giá <code class=\"language-math math-inline\">b_{i}</code>.</p>\n\n<p>Cho biết KFC luôn mua được đủ số lượng đùi gà cần thiết. Hỏi số tiền ít nhất mà KFC cần bỏ ra để mua\nđủ lượng đùi gà là bao nhiêu.</p>\n\n<p><strong>Dữ liệu vào:</strong></p>\n\n<ul>\n<li>Dòng đầu ghi hai số <code class=\"language-math math-inline\">N</code>, <code class=\"language-math math-inline\">M</code> (<code class=\"language-math math-inline\">1 \\le N \\le 10^{5}, 1 \\le M \\le 10^{9}</code>) tương ứng với số nhà cung cấp và số lượng đùi\ngà cần mua.</li>\n<li>Trong <code class=\"language-math math-inline\">N</code> dòng tiếp theo, dòng thứ <code class=\"language-math math-inline\">i</code> ghi hai số nguyên <code class=\"language-math math-inline\">a_{i}</code>, <code class=\"language-math math-inline\">b_{i}</code> (<code class=\"language-math math-inline\">1 \\le a_{i}, b_{i} \\le 10^{9}</code>) lần lượt là số\nlượng đùi gà và giá bán mỗi đùi gà của nhà cung cấp thứ i.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> Tổng số tiền ít nhất để mua <code class=\"language-math math-inline\">M</code> đùi gà từ <code class=\"language-math math-inline\">N</code> nhà cung cấp.</p>\n\n## Sample Input\n\n```text\n3 10\n5 10\n5 15\n6 5\n```\n\n## Sample Output\n\n```text\n70\n```\n\n## Note\n\n<p>Cần mua 10 đùi gà. Có 3 nhà cung cấp. Mua 4 đùi gà của nhà cung cấp thứ 1 và mua 6 đùi gà của nhà cung cấp thứ 3. Số tiền cần dùng: <code class=\"language-math math-inline\">6 \\times 5 + 4 \\times 10 = 70</code>.</p>\n\n<ul>\n<li>Subtask 1: 50% số test có <code class=\"language-math math-inline\">N \\le 10^{3}</code>.</li>\n<li>Subtask 2: 50% số test có <code class=\"language-math math-inline\">N \\le 10^{5}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_laocai2025_bai4"
+}

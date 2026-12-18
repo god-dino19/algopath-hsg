@@ -1,0 +1,26 @@
+[
+  {
+    "id": 115,
+    "problem_code": "ts10_thainguyen2026_bai1",
+    "title": "TS10 Thái Nguyên 2026 – Bài 1: Mã số đặc biệt",
+    "points": 100.0,
+    "public_slug": "ts10_thainguyen2026_bai1",
+    "problem_url": "/problems/ts10_thainguyen2026_bai1"
+  },
+  {
+    "id": 116,
+    "problem_code": "ts10_thainguyen2026_bai2",
+    "title": "TS10 Thái Nguyên 2026 - Bài 2: Xâu cân bằng",
+    "points": 200.0,
+    "public_slug": "ts10_thainguyen2026_bai2",
+    "problem_url": "/problems/ts10_thainguyen2026_bai2"
+  },
+  {
+    "id": 117,
+    "problem_code": "ts10_thainguyen2026_bai3",
+    "title": "TS10 Thái Nguyên 2026 - Bài 3: Đoạn con",
+    "points": 200.0,
+    "public_slug": "ts10_thainguyen2026_bai3",
+    "problem_url": "/problems/ts10_thainguyen2026_bai3"
+  }
+]

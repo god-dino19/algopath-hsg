@@ -1,0 +1,13 @@
+{
+  "id": 2349,
+  "slug": "voi2007_b2",
+  "problem_code": "voi2007_b2",
+  "title": "VOI 07 Bài 2: Siêu thị may mắn",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "An được mời tham gia trò chơi “Siêu thị may mắn” do đài truyền hình ZTV tổ chức. Siêu thị được đặt trong trường quay truyền hình có $n$ mặt hàng được đánh số từ $1$ đến $n$ và mặt hàng thứ $i$ được niêm yết giá là $c_i$ đồng, $i = 1, 2, \\ldots, n$. Theo thể lệ của trò chơi, An được ban tổ chức tặng một thẻ mua hàng có giá trị là $s$ đồng và phải dùng hết số tiền trong thẻ này để mua hàng trong siêu thị với điều kiện mặt hàng thứ $i$ chỉ được mua với số lượng nhiều nhất là $m_i$, $i = 1, 2, \\ldots, n$. An sẽ là người thắng cuộc nếu tìm được tổng số cách mua hàng thỏa mãn yêu cầu đặt ra và chỉ ra một cách mua hàng nếu có.\n\n**Yêu cầu:** Hãy giúp An trở thành người thắng cuộc khi cho bạn biết trước các giá trị $n$, $s$, $c_i$ và $m_i$ $(1 \\le n \\le 500;\\ 1 \\le s \\le 10^5;\\ 1 \\le c_i \\le 10^4;\\ 1 \\le m_i \\le 100)$ với $i = 1, 2, \\ldots, n$.\n\n## Input\n\nVào từ file văn bản `SMARKET.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên dương $s$ và $n$;\n- Dòng thứ $i$ trong $n$ dòng tiếp theo chứa hai số nguyên dương $c_i$ và $m_i$ với $i = 1, 2, \\ldots, n$.\n\nHai số liên tiếp trên một dòng trong file dữ liệu và file kết quả cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `SMARKET.OUT`:\n\n- Dòng đầu tiên ghi số nguyên $d$ là tổng số cách mua hàng tìm được;\n- Nếu $d \\ge 1$ thì dòng thứ hai ghi một cách mua hàng tìm được là một dãy $n$ số nguyên, trong đó số hạng thứ $i$ là số lượng mặt hàng thứ $i$ mua được trong cách mua hàng này, $i = 1, 2, \\ldots, n$.\n\nDữ liệu đảm bảo $d \\le 10^{18}$.\n\n## Sample Input\n```\n12 3\n4 1\n6 2\n2 1\n```\n\n## Sample Output\n```\n2\n0 2 0\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2007_b2"
+}

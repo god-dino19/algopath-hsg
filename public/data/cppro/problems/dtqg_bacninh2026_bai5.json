@@ -1,0 +1,13 @@
+{
+  "id": 1101,
+  "slug": "dtqg_bacninh2026_bai5",
+  "problem_code": "dtqg_bacninh2026_bai5",
+  "title": "ĐTQG Bắc Ninh 2026 - Bài 5: Trò chơi",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice thiết kế một trò chơi trên một lưới vuông kích thước $n \\times n$. Các hàng được đánh số từ $1$ đến $n$ từ trên xuống dưới, các cột được đánh số từ $1$ đến $n$ từ trái sang phải. Ô $(i,j)$ là ô giao giữa hàng $i$ $(1 \\le i \\le n)$ và cột $j$ $(1 \\le j \\le n)$. Nhân vật chính của trò chơi là một chú ếch đang ở ô $(x,y)$ và cần nhảy về một trong bốn ô góc $(1,1)$, $(1,n)$, $(n,1)$, $(n,n)$ của lưới vuông.\n\nĐể trò chơi thêm hấp dẫn, Alice đã thiết kế thêm $k$ ô phát sáng trên lưới. Người chơi cần tìm cách điều khiển chú ếch để mất ít sức lực nhất theo quy tắc:\n\n- Nhảy sang ô không phát sáng chung cạnh mất $1$ đơn vị sức lực;\n- Nếu có ô phát sáng cùng hàng hoặc cùng cột với ô hiện tại của chú ếch thì chú ếch có thể nhảy tới ô đó mà không mất sức lực nào.\n\n**Yêu cầu:** Tìm cách nhảy để chú ếch mất tổng sức lực là nhỏ nhất.\n\n## Input\n\nĐọc vào từ tệp văn bản `GAME.INP` gồm:\n\n- Dòng thứ nhất chứa bốn số nguyên dương $n,k,x,y$ $(1 \\le x,y \\le n)$;\n- Dòng thứ $t$ $(1 \\le t \\le k)$ trong $k$ dòng sau chứa hai số $u_t,v_t$ $(1 \\le u_t,v_t \\le n)$ cho biết ô $(u_t,v_t)$ phát sáng.\n\n## Output\n\nGhi ra tệp văn bản `GAME.OUT` một số nguyên duy nhất theo yêu cầu bài toán.\n\n## Sample Input 1\n\n```text\n5 2 4 3\n1 4\n4 1\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\n5 1 4 2\n1 4\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Subtask\n\n- Subtask 1: 30% test có $n \\le 10^2$; $k \\le 10$;\n- Subtask 2: 20% test có $100 < n \\le 2 \\times 10^3$; $k \\le 10$;\n- Subtask 3: 30% test có $n \\le 10^9$; $10 < k \\le 10^3$;\n- Subtask 4: 20% test có $n \\le 10^9$; $10 < k \\le 10^5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_bacninh2026_bai5"
+}

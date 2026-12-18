@@ -1,0 +1,13 @@
+{
+  "id": 1110,
+  "slug": "dtqg_langson2026_bai2",
+  "problem_code": "dtqg_langson2026_bai2",
+  "title": "ĐTQG Lạng Sơn 2026 - Bài 2: CHICKEN",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Đàn gà trong trang trại của Tèo rất hay bị cáo đến bắt trộm và Tèo quyết định thả đàn chó của mình ra trông gà. Bản đồ trang trại có thể mô tả trên mặt phẳng tọa độ với hệ tọa độ trực chuẩn $Oxy$. Dựa trên ảnh chụp từ vệ tinh, vị trí mỗi con gà/chó trong trang trại là một điểm trên mặt phẳng này.\n\nMột con gà được gọi là an toàn nếu vị trí của nó nằm trong một tam giác không suy biến (diện tích $> 0$) có ba đỉnh nằm ở vị trí của ba con chó khác nhau. Ta cũng coi một con gà là an toàn nếu vị trí gà nằm trên cạnh của tam giác như trên.\n\n**Yêu cầu:** Cho biết vị trí của $n$ con chó và $k$ con gà, hãy cho biết số con gà an toàn.\n\n## Input\n\nDòng đầu tiên chứa số nguyên dương $n$ ($n \\le 10^5$) là số con chó.\n\n$n$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $x_i, y_i$ ($|x_i|, |y_i| \\le 10^9$) lần lượt là hoành độ và tung độ của vị trí con chó thứ $i$. Vị trí của $n$ con chó là $n$ điểm đôi một phân biệt.\n\nDòng tiếp theo chứa số nguyên dương $k$ ($k \\le 10^5$) là số con gà.\n\n$k$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $x_i, y_i$ ($|x_i|, |y_i| \\le 10^9$) lần lượt là hoành độ và tung độ của vị trí con gà thứ $i$.\n\n## Output\n\nGhi ra một số nguyên là số con gà an toàn.\n\n## Sample Input\n\n```\n6\n1 2\n1 5\n3 1\n3 3\n5 2\n5 3\n4\n2 2\n3 4\n4 2\n4 5\n```\n\n## Sample Output\n\n```\n3\n```\n\n## Note\n\n*[Chèn hình minh họa của đề gốc tại đây]*\n\n## Subtask\n\n- **Subtask 1 (40% số điểm):** $n, k \\le 1000$.\n- **Subtask 2 (60% số điểm):** $n, k \\le 100000$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_langson2026_bai2"
+}

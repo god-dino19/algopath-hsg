@@ -1,0 +1,13 @@
+{
+  "id": 69,
+  "slug": "ts10_ninhbinh2026_bai5",
+  "problem_code": "ts10_ninhbinh2026_bai5",
+  "title": "TS10 Ninh Bình 2026 – Bài 5: Xây tháp",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Có ~n~ khối đá hình hộp chữ nhật. Người ta muốn xây một cái tháp bằng cách chồng các khối đá này lên nhau. Để đảm bảo an toàn, các khối đá được đặt theo nguyên tắc:\n- Chiều cao của mỗi khối là kích thước nhỏ nhất trong ba kích thước.\n- Các cạnh đáy của các khối được đặt song song với nhau sao cho không có phần nào của khối nằm trên bị chìa ra ngoài so với khối nằm dưới.\n\n**Yêu cầu:** Cho biết thông tin của các khối đá. Hãy tìm phương án xây dựng để tháp đạt được độ cao lớn nhất.\n\n## Input\n- Dòng đầu tiên chứa số nguyên ~n~ (~n \\le 10^4~).\n- Trong ~n~ dòng tiếp theo, mỗi dòng chứa ~3~ số nguyên dương là kích thước của một khối đá (các kích thước không quá ~255~). Các khối đá được đánh số từ ~1~ theo trình tự xuất hiện.\n\n## Output\n- Dòng ~1~: Ghi số ~s~ là độ cao tháp đạt được.\n- Dòng ~2~: Ghi số ~m~ là số lượng khối đá dùng để xây tháp.\n- ~m~ dòng tiếp theo ghi thông tin các khối đá xếp từ đáy tháp lên đến đỉnh tháp, mỗi dòng chứa ~4~ số theo thứ tự ~k, a, b~ và ~c~ trong đó: ~k~ là số hiệu khối đá, ~a~ là kích thước chọn làm đáy nhỏ, ~b~ là kích thước chọn làm đáy lớn, ~c~ là kích thước chọn làm chiều cao.\n\n(Nếu chỉ đúng giá trị ~s~ ở dòng ~1~ thì được ~50\\%~ số điểm của test.)\n\n## Constraints\n- Subtask 1 (25% số điểm): Các khối đá đều có kích thước ~a = b = c~.\n- Subtask 2 (25% số điểm): Các khối đá đều có ~2~ trong ~3~ kích thước là ~1~.\n- Subtask 3 (50% số điểm): Không có ràng buộc gì thêm.\n\n## Sample Input\n```text\n6\n7 5 5\n4 4 8\n4 2 2\n5 1 5\n4 2 7\n5 5 5\n```\n## Sample Output\n```text\n13\n4\n1 5 7 5\n6 5 5 5\n4 5 5 1\n3 2 4 2\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ninhbinh2026_bai5"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2366,
+  "slug": "voi2006_b5",
+  "problem_code": "voi2006_b5",
+  "title": "VOI 06 Bảng B Bài 1: Chọn ô",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một bảng hình chữ nhật kích thước $4 \\times n$ ô vuông. Các dòng được đánh số từ $1$ đến $4$, từ trên xuống dưới, các cột được đánh số từ $1$ đến $n$ từ trái qua phải. Ô nằm trên giao của dòng $i$ và cột $j$ được gọi là ô $(i,j)$. Trên mỗi ô $(i,j)$ có ghi một số nguyên $a_{ij}$, $i = 1, 2, 3, 4$; $j = 1, 2, \\ldots, n$. Một cách chọn ô là việc xác định một tập con khác rỗng $S$ của tập tất cả các ô của bảng sao cho không có hai ô nào trong $S$ có chung cạnh. Các ô trong tập $S$ được gọi là ô được chọn, tổng các số trong các ô được chọn được gọi là trọng lượng của cách chọn.\n\n*Ví dụ:* Xét bảng với $n=3$ trong hình vẽ dưới đây\n\n![select.png](/martor/dcbf4838-1afb-4744-ba6c-c633876ce793.png)\n\nCách chọn cần tìm là tập các ô $S = \\{(3,1), (1,2), (4,2), (3,3)\\}$ với trọng lượng $32$.\n\n**Yêu cầu:** Hãy tìm cách chọn ô với trọng lượng lớn nhất.\n\n## Input\n\nVào từ file văn bản `SELECT.INP`:\n\n- Dòng đầu tiên chứa số nguyên dương $n$ là số cột của bảng.\n- Dòng thứ $j$ trong số $n$ dòng tiếp theo chứa $4$ số nguyên $a_{1j}, a_{2j}, a_{3j}, a_{4j}$, hai số liên tiếp cách nhau ít nhất một dấu cách, là $4$ số trên cột $j$ của bảng.\n\n## Output\n\nGhi ra file văn bản `SELECT.OUT` trọng lượng của cách chọn tìm được.\n\n## Sample Input 1\n```\n3\n-1 -4 7 9\n9 5 8 7\n3 -6 9 2\n```\n\n## Sample Output 1\n```\n32\n```\n\n## Sample Input 2\n```\n3\n5 5 5 5\n5 5 5 5\n5 5 5 5\n```\n\n## Sample Output 2\n```\n30\n```\n\n## Subtask\n\n- Trong tất cả các test: $n \\le 10000$, $|a_{ij}| \\le 30000$.\n- Có $50\\%$ số lượng test với $n \\le 1000$.",
+  "statement_pdf_url": "/pdf/d8b825ec-ae02-4e8a-9f96-eaa39a3fae58.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2006_b5"
+}

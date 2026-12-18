@@ -1,0 +1,13 @@
+{
+  "id": 27,
+  "slug": "ts10_26_db_bai2",
+  "problem_code": "ts10_26_db_bai2",
+  "title": "TS10 Điện Biên 2026 - Bài 2: Tổng nguyên tố",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho số nguyên dương ~T~ là các truy vấn. Mỗi truy vấn là một đoạn ~[L, R]~. Hãy tính tổng giá trị các số nguyên tố trong đoạn đó (~1 \\le L \\le R~).\n\n## Input\nCó cấu trúc:\n- Dòng đầu ghi số nguyên dương ~T~ (~1 \\le T \\le 10^4~).\n- ~T~ dòng tiếp theo, mỗi dòng gồm hai số ~L, R~ (~1 \\le L \\le R \\le 10^6~).\n\n## Output\nGồm ~T~ dòng, mỗi dòng in ra một số nguyên là tổng cần tìm tương ứng với mỗi truy vấn.\n\n## Constraints\n- Có 30% số test ứng với 30% số điểm thỏa mãn: ~1 \\le T \\le 10^2~; ~1 \\le L \\le R \\le 10^4~\n- Có 30% số test ứng với 30% số điểm thỏa mãn: ~1 \\le T \\le 10^3~; ~1 \\le L \\le R \\le 10^5~\n- 40% số test còn lại ứng với 40% số điểm thỏa mãn: ~1 \\le T \\le 10^4~; ~1 \\le L \\le R \\le 10^6~\n\n## Sample Input\n```text\n2\n1 5\n3 10\n```\n\n## Sample Output\n```text\n10\n15\n```\n\n**Giải thích:**\n- Trong khoảng ~[1, 5]~, các số nguyên tố là 2, 3, 5. Tổng = 10.\n- Trong khoảng ~[3, 10]~, các số nguyên tố là 3, 5, 7. Tổng = 15.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_db_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 193,
+  "slug": "ts10_phutho2026_bai1",
+  "problem_code": "ts10_phutho2026_bai1",
+  "title": "TS10 Phú Thọ 2026 - Bài 1:  Tuyến xe buýt",
+  "difficulty": "easy",
+  "full_score": "402.00",
+  "statement_format": "markdown",
+  "statement_md": "Một tỉnh có ~3~ bến xe buýt trung tâm ~A~, ~B~, ~C~.\n\nGiữa bến ~A~ và bến ~B~ có ~x~ tuyến xe buýt, giữa bến ~B~ và bến ~C~ có ~y~ tuyến xe buýt, giữa bến ~C~ và bến ~A~ có ~z~ tuyến xe buýt.\n\nBiết rằng để đi từ bến này đến bến kia, hành khách bắt buộc phải đi qua bến còn lại.\n\nHãy cho biết số cách đi nhiều nhất từ một bến đến một bến khác.\n\nVí dụ: Giữa bến ~A~ và bến ~B~ có ~4~ tuyến xe buýt, giữa bến ~B~ và bến ~C~ có ~3~ tuyến xe buýt, giữa bến ~C~ và bến ~A~ có ~2~ tuyến xe buýt.\n\n- Số cách đi từ bến ~A~ đến bến ~C~, bắt buộc đi qua bến ~B~, là ~4 \\times 3 = 12~ cách.\n- Số cách đi từ bến ~C~ đến bến ~B~, bắt buộc đi qua bến ~A~, là ~2 \\times 4 = 8~ cách.\n- Số cách đi từ bến ~B~ đến bến ~A~, bắt buộc đi qua bến ~C~, là ~3 \\times 2 = 6~ cách.\n\nVậy số cách đi nhiều nhất giữa hai bến là ~12~.\n\n## Input\n\nMột dòng chứa ba số nguyên ~x, y, z~ ~(1 \\le x, y, z \\le 10^6)~, mỗi số cách nhau bởi một dấu cách.\n\n## Output\n\nMột số nguyên duy nhất là số cách đi nhiều nhất.\n\n## Sample Input\n```\n4 3 2\n```\n\n## Sample Output\n```\n12\n```\n\n## Subtask\n\n- ~80\\%~ số test có ~1 \\le x, y, z \\le 1000~.\n- ~20\\%~ không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_phutho2026_bai1"
+}

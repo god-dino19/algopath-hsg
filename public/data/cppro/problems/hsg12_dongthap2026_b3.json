@@ -1,0 +1,13 @@
+{
+  "id": 1853,
+  "slug": "hsg12_dongthap2026_b3",
+  "problem_code": "hsg12_dongthap2026_b3",
+  "title": "HSG12 Đồng Tháp 2026 - Bài 3: Kế hoạch xây dựng",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Hệ thống giao thông trong một thành phố có ~n~ nút giao thông được đánh số từ 1 đến ~n~ và ~m~ tuyến đường hai chiều nối giữa các nút giao thông này. Công ty ABC đã xây dựng một hệ thống ~k~ cửa hàng đặt tại các nút giao thông. Công ty lên kế hoạch xây dựng một kho hàng đặt tại một nút giao thông sao cho khoảng cách từ nơi đặt kho đến cửa hàng xa kho nhất là nhỏ nhất.\n\n**Yêu cầu:** Xác định vị trí nút giao thông đặt kho hàng sao cho khoảng cách từ nơi đặt kho đến cửa hàng xa kho nhất là nhỏ nhất.\n\n## Dữ liệu vào\n\nCho từ tệp văn bản **PLAN.INP** có dạng:\n\n- Dòng thứ nhất chứa ba số nguyên dương ~n,k,m~ ~(1\\le k\\le n\\le 10^3,\\ 1\\le m\\le 10^4)~;\n- Dòng thứ hai chứa ~k~ số nguyên ~a_1,a_2,\\ldots,a_k~ tương ứng là vị trí các nút giao thông đặt ~k~ cửa hàng ~(1\\le a_i\\le n,\\ a_i\\ne a_j\\ \\forall i\\ne j)~;\n- Dòng thứ ~i~ trong ~m~ dòng tiếp theo chứa ba số nguyên ~u,v,c~ mô tả tuyến đường thứ ~i~ nối hai nút giao thông ~u~ và ~v~ có khoảng cách ~c~ ~(1\\le u,v\\le n,\\ u\\ne v,\\ 1\\le c\\le 10^6)~.\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\nDữ liệu vào luôn đảm bảo tìm được kết quả bài toán.\n\n## Kết quả\n\nGhi ra tệp văn bản **PLAN.OUT** gồm một dòng chứa một số nguyên duy nhất là khoảng cách nhỏ nhất từ nơi đặt kho đến cửa hàng xa kho nhất.\n\n## Sample Input\n\n```text\n6 4 7\n2 3 5 4\n1 2 2\n1 4 3\n1 6 2\n2 4 4\n2 5 3\n3 4 5\n4 6 4\n```\n\n## Sample Output\n\n```text\n7\n```\n\n### Giải thích\n\nĐặt nhà kho tại vị trí nút giao thông 4, khoảng cách xa nhất từ nhà kho đến cửa hàng tại vị trí 5 là 7.\n\nĐây là giá trị nhỏ nhất so với các phương án đặt nhà kho tại các vị trí khác.\n\n## Giới hạn dữ liệu\n\n- Có 40% số test ứng với 40% số điểm có giá trị ~n\\le 10^2~;\n- Có 60% số test ứng với 60% số điểm có giá trị ~n\\le 10^3~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dongthap2026_b3"
+}

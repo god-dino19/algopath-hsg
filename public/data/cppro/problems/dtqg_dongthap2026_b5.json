@@ -1,0 +1,13 @@
+{
+  "id": 629,
+  "slug": "dtqg_dongthap2026_b5",
+  "problem_code": "dtqg_dongthap2026_b5",
+  "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 5",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Bạn được cho một dãy gồm $n$ số nguyên $a_1,a_2,\\ldots,a_n$. Hãy in ra $k$ dãy con có thứ tự từ điển nhỏ nhất của dãy ban đầu.\n\nDo tổng độ dài của các dãy con có thể rất lớn, bạn chỉ cần in ra mã băm của mỗi dãy.\n\nGiá trị băm của một dãy $S=\\{s_1,s_2,\\ldots,s_t\\}$ được xác định bởi:\n\n$$\nh(S)=\\left(s_1\\cdot B^{t-1}+s_2\\cdot B^{t-2}+\\cdots+s_t\\right)\\bmod M.\n$$\n\nNhắc lại:\n\n- Dãy $\\alpha_1,\\alpha_2,\\ldots,\\alpha_\\mu$ được coi là đứng trước dãy $\\beta_1,\\beta_2,\\ldots,\\beta_\\nu$ theo thứ tự từ điển khi và chỉ khi:\n  - $\\mu<\\nu$ và $\\alpha_i=\\beta_i$ với mọi $1\\le i\\le\\mu$; hoặc\n  - Tồn tại vị trí $i$ sao cho $\\alpha_i<\\beta_i$ và $\\alpha_j=\\beta_j$ với mọi $1\\le j<i$.\n- Một dãy con của dãy ban đầu thu được bằng cách xóa một số phần tử và giữ nguyên thứ tự của các phần tử còn lại.\n\n## Input\n\n- Dòng đầu tiên chứa bốn số nguyên dương $n,k,B,M$ $(1\\le n,k\\le10^5,\\ 1\\le B,M\\le10^6,\\ k\\le2^n-1)$.\n- Dòng thứ hai chứa $n$ số nguyên $a_1,a_2,\\ldots,a_n$ $(1\\le a_i\\le10^5)$.\n\n## Output\n\nGồm $k$ dòng, dòng thứ $i$ là mã băm của dãy con có thứ tự từ điển nhỏ thứ $i$.\n\n## Sample Input\n\n```text\n5 2 7 574\n2 7 3 3 9\n```\n\n## Sample Output\n\n```text\n2\n17\n```\n\n## Subtask\n\n- Subtask 1 (16% số điểm): $n\\le15$.\n- Subtask 2 (24% số điểm): $n\\le2000$.\n- Subtask 3 (24% số điểm): $n\\le10000$.\n- Subtask 4 (36% số điểm): $n\\le100000$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2026_b5"
+}

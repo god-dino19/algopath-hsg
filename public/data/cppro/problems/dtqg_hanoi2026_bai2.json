@@ -1,0 +1,13 @@
+{
+  "id": 1072,
+  "slug": "dtqg_hanoi2026_bai2",
+  "problem_code": "dtqg_hanoi2026_bai2",
+  "title": "ĐTQG Hà Nội 2026 - Bài 2: Dãy hoàn hảo",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy số nguyên dương gồm $N$ số $a_1,a_2,\\ldots,a_N$. Dãy số được gọi là hoàn hảo nếu phần tử có giá trị $a_i$ xuất hiện đúng $a_i$ lần trong dãy số đó $(1 \\le i \\le N)$.\n\n**Yêu cầu:** Tìm cách xoá tối đa một phần tử của dãy số ban đầu để dãy số trở thành dãy số hoàn hảo.\n\n## Input\n\nDữ liệu vào từ file văn bản `HOANHAO.INP`:\n\n- Dòng đầu tiên chứa số nguyên dương $N$ $(1 \\le N \\le 10^5)$;\n- Dòng thứ hai chứa $N$ số nguyên dương $a_1,a_2,\\ldots,a_N$ $(1 \\le a_i \\le 10^5)$.\n\n## Output\n\nKết quả ghi ra file văn bản `HOANHAO.OUT`:\n\nMột số nguyên là một trong những trường hợp sau:\n\n- Nếu dãy ban đầu đã là dãy hoàn hảo, in ra `0`;\n- Nếu dãy ban đầu không là dãy hoàn hảo và cần xoá đi một phần tử để trở thành dãy hoàn hảo, in ra giá trị phần tử cần xoá;\n- Nếu không thể biến đổi thành dãy hoàn hảo, in ra `-1`.\n\n## Sample Input 1\n\n```text\n4\n3 1 3 3\n```\n\n## Sample Output 1\n\n```text\n0\n```\n\n## Note 1\n\nDãy đã cho là dãy hoàn hảo vì có $1$ phần tử có giá trị $1$ và $3$ phần tử có giá trị $3$.\n\n## Sample Input 2\n\n```text\n4\n3 2 3 3\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Note 2\n\nXoá một phần tử có giá trị $2$ thì dãy số trở thành: $[3,3,3]$ là dãy hoàn hảo.\n\n## Sample Input 3\n\n```text\n5\n3 1 1 3 3\n```\n\n## Sample Output 3\n\n```text\n1\n```\n\n## Note 3\n\nXoá một phần tử có giá trị $1$ thì dãy số trở thành: $[3,1,3,3]$ là dãy hoàn hảo.\n\n## Sample Input 4\n\n```text\n5\n3 4 3 3 3\n```\n\n## Sample Output 4\n\n```text\n-1\n```\n\n## Note 4\n\nKhông thể biến đổi thành dãy hoàn hảo.\n\n## Subtask\n\n- Có $80\\%$ số test ứng với $80\\%$ số điểm có $N \\le 1000$;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2026_bai2"
+}

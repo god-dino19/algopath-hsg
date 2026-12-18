@@ -1,0 +1,13 @@
+{
+  "id": 95,
+  "slug": "ts10_quangtri2026_bai4",
+  "problem_code": "ts10_quangtri2026_bai4",
+  "title": "TS10 Quảng Trị 2026 - Bài 4: Hành trình xe điện",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Để nâng cao hiệu suất vận hành cho một loại xe điện mới, các bạn trong nhóm START UP đã tiến hành thử nghiệm như sau:\n\nMột tuyến đường được chia làm ~N~ chặng đường liên tiếp. Khi xe điện chạy ở chặng thứ ~i~ của con đường:\n\n* Xe điện sẽ tiêu thụ một lượng ~a_i~ đơn vị năng lượng nếu ~a_i > 0~.\n* Xe điện sẽ được nạp thêm một lượng năng lượng nhờ hệ thống tái tạo năng lượng khi đi xuống dốc nếu ~a_i < 0~.\n\nMột hành trình liên tiếp xuất phát từ chặng thứ ~i~ và kết thúc tại chặng thứ ~j~ ~(1 \\le i \\le j \\le N)~ có tổng năng lượng là:\n\n~a_i + a_{i+1} + a_{i+2} + \\ldots + a_j~\n\nCác bạn mong muốn tìm một hành trình liên tiếp dài nhất để thử nghiệm. Tuy nhiên, để đảm bảo an toàn cho pin và các thiết bị khác trên xe, tổng năng lượng trên hành trình liên tiếp đó không được vượt quá giới hạn an toàn ~P~ của pin xe điện.\n\n## Yêu cầu\n\nCho số nguyên dương ~N~, số nguyên ~P~ và dãy số nguyên ~a_1, a_2, \\ldots, a_N~. Hãy xác định độ dài lớn nhất của một đoạn liên tiếp sao cho tổng các giá trị năng lượng trên đoạn đó không vượt quá ~P~.\n\n## Input\n\n* Dòng đầu tiên chứa hai số nguyên ~N~ và ~P~ ~(1 \\le N \\le 5 \\times 10^5, P \\le 10^9)~.\n* Dòng thứ hai chứa ~N~ số nguyên ~a_1, a_2, \\ldots, a_N~ ~(-10^6 \\le a_i \\le 10^6)~.\n\nCác số trên cùng một dòng được ghi cách nhau bởi một dấu cách.\n\n## Output\n\nGhi ra một số nguyên duy nhất là độ dài lớn nhất của đoạn liên tiếp thỏa mãn yêu cầu.\n\nDữ liệu đầu vào luôn đảm bảo tồn tại ít nhất một kết quả hợp lệ.\n\n## Sample Input\n\n```\n5 7\n8 2 2 4 1\n```\n\n## Sample Output\n\n```\n3\n```\n\n## Giải thích\n\nChặng đường thỏa mãn yêu cầu bài toán là:\n\n~2, 4, 1~\n\nTổng năng lượng của đoạn này là:\n\n~2 + 4 + 1 = 7~\n\nĐộ dài của đoạn là ~3~.\n\n## Subtask\n\n* Có ~\\frac{1}{3}~ số test tương ứng ~\\frac{1}{3}~ số điểm của bài với:\n\n  * ~N \\le 1000~\n  * ~-10^6 \\le a_i \\le 10^6~\n\n* Có ~\\frac{1}{3}~ số test tương ứng ~\\frac{1}{3}~ số điểm của bài với:\n\n  * ~N \\le 10^5~\n  * ~0 \\le a_i \\le 10^6~\n\n* Có ~\\frac{1}{3}~ số test tương ứng ~\\frac{1}{3}~ số điểm của bài với:\n\n  * ~N \\le 5 \\times 10^5~\n  * ~-10^6 \\le a_i \\le 10^6~",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangtri2026_bai4"
+}

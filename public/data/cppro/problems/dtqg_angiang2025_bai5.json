@@ -1,0 +1,13 @@
+{
+  "id": 488,
+  "slug": "dtqg_angiang2025_bai5",
+  "problem_code": "dtqg_angiang2025_bai5",
+  "title": "ĐTQG An Giang 2025 - Bài 5",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một mảnh đất có dạng hình chữ nhật kích thước ~n \\times m~. Mỗi ô đất ~(i, j)~ được công ty nhà đất niêm yết với giá ~a_{i,j}~.\n\nAlice đang muốn mua ~K~ mảnh đất hình vuông để xây biệt thự, hiện tại trong tay đang có ~t~ đồng. Hãy giúp Alice mua ~K~ mảnh đất hình vuông không giao nhau có tổng diện tích lớn nhất và chi phí không vượt quá ~t~.\n\n## Input\n\n- Dòng đầu chứa ba số nguyên ~n, m, k~.\n- Dòng tiếp theo chứa một số nguyên ~t~.\n- ~n~ dòng tiếp theo, mỗi dòng chứa ~m~ số nguyên dương.\n\n## Output\n\nIn ra một số nguyên duy nhất là kết quả của bài toán, nếu không thể mua mảnh đất nào thì in ra ~0~.\n\n## Sample Input\n```\n4 5 1\n30\n2 2 2 2 2\n2 1 1 1 2\n2 1 1 1 2\n2 2 2 2 2\n```\n\n## Sample Output\n```\n16\n```\n\n## Subtask\n\n- 25% số điểm: ~n, m \\le 10~ và ~k = 1~.\n- 25% số điểm: ~n, m \\le 1000~ và ~k = 1~.\n- 25% số điểm: ~n, m \\le 10~ và ~k = 2~.\n- 25% số điểm: ~n, m \\le 300~ và ~k = 2~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2025_bai5"
+}

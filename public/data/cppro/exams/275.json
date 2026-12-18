@@ -1,0 +1,50 @@
+[
+  {
+    "id": 5952,
+    "problem_code": "dtqg_camau2025_b1",
+    "title": "ĐTQG Cà Mau 2025 - Bài 1: Phản đối xứng",
+    "points": 70.0,
+    "public_slug": "dtqg_camau2025_b1",
+    "problem_url": "/problems/dtqg_camau2025_b1"
+  },
+  {
+    "id": 5953,
+    "problem_code": "dtqg_camau2025_b2",
+    "title": "ĐTQG Cà Mau 2025 - Bài 2: Mật mã di truyền",
+    "points": 70.0,
+    "public_slug": "dtqg_camau2025_b2",
+    "problem_url": "/problems/dtqg_camau2025_b2"
+  },
+  {
+    "id": 5954,
+    "problem_code": "dtqg_camau2025_b3",
+    "title": "ĐTQG Cà Mau 2025 - Bài 3: Trò chơi kinh doanh",
+    "points": 60.0,
+    "public_slug": "dtqg_camau2025_b3",
+    "problem_url": "/problems/dtqg_camau2025_b3"
+  },
+  {
+    "id": 5955,
+    "problem_code": "dtqg_camau2025_b4",
+    "title": "ĐTQG Cà Mau 2025 - Bài 4: Du lịch",
+    "points": 70.0,
+    "public_slug": "dtqg_camau2025_b4",
+    "problem_url": "/problems/dtqg_camau2025_b4"
+  },
+  {
+    "id": 5956,
+    "problem_code": "dtqg_camau2025_b5",
+    "title": "ĐTQG Cà Mau 2025 - Bài 5: Trò chơi",
+    "points": 70.0,
+    "public_slug": "dtqg_camau2025_b5",
+    "problem_url": "/problems/dtqg_camau2025_b5"
+  },
+  {
+    "id": 5957,
+    "problem_code": "dtqg_camau2025_b6",
+    "title": "ĐTQG Cà Mau 2025 - Bài 6: Bảng điện tử",
+    "points": 60.0,
+    "public_slug": "dtqg_camau2025_b6",
+    "problem_url": "/problems/dtqg_camau2025_b6"
+  }
+]

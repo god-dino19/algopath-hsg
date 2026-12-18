@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4655,
+    "problem_code": "dtqg_dongthap2026_b1",
+    "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 1",
+    "points": 70.0,
+    "public_slug": "dtqg_dongthap2026_b1",
+    "problem_url": "/problems/dtqg_dongthap2026_b1"
+  },
+  {
+    "id": 4656,
+    "problem_code": "dtqg_dongthap2026_b2",
+    "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 2",
+    "points": 70.0,
+    "public_slug": "dtqg_dongthap2026_b2",
+    "problem_url": "/problems/dtqg_dongthap2026_b2"
+  },
+  {
+    "id": 4657,
+    "problem_code": "dtqg_dongthap2026_b3",
+    "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 3",
+    "points": 60.0,
+    "public_slug": "dtqg_dongthap2026_b3",
+    "problem_url": "/problems/dtqg_dongthap2026_b3"
+  },
+  {
+    "id": 4658,
+    "problem_code": "dtqg_dongthap2026_b4",
+    "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 4",
+    "points": 70.0,
+    "public_slug": "dtqg_dongthap2026_b4",
+    "problem_url": "/problems/dtqg_dongthap2026_b4"
+  },
+  {
+    "id": 4659,
+    "problem_code": "dtqg_dongthap2026_b5",
+    "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 5",
+    "points": 70.0,
+    "public_slug": "dtqg_dongthap2026_b5",
+    "problem_url": "/problems/dtqg_dongthap2026_b5"
+  },
+  {
+    "id": 4660,
+    "problem_code": "dtqg_dongthap2026_b6",
+    "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 6",
+    "points": 60.0,
+    "public_slug": "dtqg_dongthap2026_b6",
+    "problem_url": "/problems/dtqg_dongthap2026_b6"
+  }
+]

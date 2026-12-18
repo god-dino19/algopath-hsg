@@ -1,0 +1,13 @@
+{
+  "id": 508,
+  "slug": "dtqg_gialai2025_bai4",
+  "problem_code": "dtqg_gialai2025_bai4",
+  "title": "ĐTQG Gia Lai 2025 - Bài 4: Phần tử giữa",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Phần tử giữa là phần tử nằm giữa của một tập hợp các số sau khi đã sắp xếp theo thứ tự không giảm. Nói cách khác, phần tử giữa chia dãy số thành hai phần sao cho:\n\n- Một nửa số phần tử nhỏ hơn hoặc bằng phần tử giữa.\n- Một nửa số phần tử lớn hơn hoặc bằng phần tử giữa.\n\nĐể tìm phần tử giữa của một dãy hữu hạn các số, ta sắp xếp theo thứ tự không giảm tất cả các số rồi lấy phần tử nằm giữa dãy số đó.\n\nCho bảng số nguyên không âm kích thước ~m \\times n~ (~m~ dòng, ~n~ cột) và hai số lẻ ~r, c~. Hãy tìm bảng con kích thước ~r \\times c~ để phần tử giữa của các số trong bảng là nhỏ nhất.\n\n## Input\n\nĐọc từ tệp văn bản `MEDIAN.INP` có cấu trúc:\n\n- Dòng đầu chứa bốn số nguyên ~m, n, r, c~ ~(1 \\le m, n \\le 1000; 1 \\le r \\le m; 1 \\le c \\le n)~.\n- ~m~ dòng tiếp theo, mỗi dòng chứa ~n~ số nguyên không âm mô tả bảng số (các số không vượt quá ~10^9~).\n\n## Output\n\nGhi ra tệp văn bản `MEDIAN.OUT` gồm:\n\n- Một số là phần tử giữa nhỏ nhất tìm được.\n\n## Sample Input\n```\n5 5 5 3\n9 10 11 12 8\n1 2 3 4 5\n13 14 1 10 1\n5 20 7 8 25\n13 15 6 8 9\n```\n\n## Sample Output\n```\n8\n```\n\n## Note\n\nBảng con kích thước ~5 \\times 3~ cần tìm là:\n\n~10\\ 11\\ 12~\n\n~2\\ 3\\ 4~\n\n~14\\ 1\\ 10~\n\n~20\\ 7\\ 8~\n\n~15\\ 6\\ 8~\n\n## Subtask\n\n- Có ~40\\%~ số điểm tương ứng với ~m, n \\le 100~.\n- Có ~30\\%~ số điểm tương ứng với ~m, n \\le 300~.\n- Có ~30\\%~ số điểm tương ứng với ~m, n \\le 1000~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_gialai2025_bai4"
+}

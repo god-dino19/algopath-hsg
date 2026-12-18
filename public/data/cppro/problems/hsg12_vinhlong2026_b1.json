@@ -1,0 +1,13 @@
+{
+  "id": 1903,
+  "slug": "hsg12_vinhlong2026_b1",
+  "problem_code": "hsg12_vinhlong2026_b1",
+  "title": "HSG12 Vĩnh Long 2026 - Bài 1: Xếp thẻ",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong một cuộc thi lập trình, Ban Tổ chức đưa ra <code class=\"language-math math-inline\">N</code> thẻ số, mỗi thẻ ghi một dãy chữ số (dãy gồm\ncác chữ số liên tiếp được tạo thành từ các chữ số 0, 1, 2, …, 9). Các thẻ số này được cắt ra\ntừ một số tự nhiên rất lớn được viết liên tiếp và đảm bảo tại ít nhất một thẻ có chữ số đầu\ntiên khác 0. Các thẻ được xáo trộn nhưng thứ tự các chữ số trên mỗi thẻ vẫn được giữ nguyên.\nBằng kỹ năng của mình, các thí sinh dự thi phải tìm cách sắp xếp lại thứ tự các thẻ sao cho tạo\nđược số theo yêu cầu trong thời gian cho phép.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy sắp xếp thứ tự các thẻ số sao cho số tự nhiên thu được có giá trị lớn nhất.</p>\n\n<p><strong>Dữ liệu vào:</strong> Từ tệp văn bản <code>B1XT.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">N \\le 10^{5}</code>) là số lượng thẻ số;</li>\n<li><code class=\"language-math math-inline\">N</code> dòng tiếp theo, mỗi dòng chứa một dãy liên tiếp các chữ số có độ dài tối đa 30, lần lượt\nlà các thẻ số.</li>\n</ul>\n\n<p><strong>Kết quả ra:</strong> Đưa ra tệp văn bản <code>B1XT.OUT</code> một số tự nhiên duy nhất theo yêu cầu.</p>\n\n## Sample Input 1\n\n```text\n3\n6\n1\n3\n```\n\n## Sample Output 1\n\n```text\n631\n```\n\n## Sample Input 2\n\n```text\n4\n67\n20\n2\n111\n```\n\n## Sample Output 2\n\n```text\n67220111\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Các số có thể tạo ra từ 3 thẻ là: 613, 631, 163, 136, 316, 361. Số lớn nhất là <strong>631</strong>.</p>\n\n<p><strong>Ví dụ 2:</strong> Trong các số tạo ra từ 4 thẻ, số lớn nhất là <strong>67220111</strong>.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Subtask 1: Có ít nhất 50% số test có <code class=\"language-math math-inline\">N \\le 10^{2}</code>, các thẻ đều có số chữ số là 1;</li>\n<li>Subtask 2: Có ít nhất 35% số test có <code class=\"language-math math-inline\">N \\le 10^{3}</code>, các thẻ đều có cùng số chữ số và số chữ số tối\nđa là 30;</li>\n<li>Subtask 3: Số test còn lại không có ràng buộc gì thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_vinhlong2026_b1"
+}

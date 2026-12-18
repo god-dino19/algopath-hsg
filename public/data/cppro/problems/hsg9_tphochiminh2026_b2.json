@@ -1,0 +1,13 @@
+{
+  "id": 1843,
+  "slug": "hsg9_tphochiminh2026_b2",
+  "problem_code": "hsg9_tphochiminh2026_b2",
+  "title": "HSG9 Thành phố Hồ Chí Minh 2026 - Bài 2: Hệ thống đèn LED",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy gồm ~N~ chiếc đèn LED, đèn thứ ~i~ có công suất là một số nguyên dương ~A_i~. Ngưỡng công suất ~K~ tiêu chuẩn sẽ giúp hệ thống hoạt động theo các tiêu chí. Các đèn trong hệ thống sẽ tự bật nếu tổng công suất là bội của ~K~. Tổng công suất càng lớn thì hiệu ứng sẽ càng đẹp. Người ta có thể chọn ra một tập hợp các đèn (không nhất thiết phải liên tiếp nhau) sao cho tổng công suất của các đèn được chọn là lớn nhất và thỏa mãn các điều kiện sau:\n\n- Tổng công suất chia hết cho một số nguyên dương ~K~;\n- Tổng công suất phải lớn hơn hoặc bằng ~K~.\n\n**Yêu cầu:** Với ngưỡng ~K~, hãy tìm tổng công suất để hệ thống tự động bật và đẹp mắt nhất.\n\n## Input\n\nVào từ file văn bản DENLED.INP gồm:\n\n- Dòng đầu tiên chứa hai số ~N~ ~(1 \\le N \\le 1000)~ và ~K~ ~(1 \\le K \\le 100)~;\n- Dòng tiếp theo chứa ~N~ số nguyên dương ~A_i~ ~(1 \\le A_i \\le 10^9)~ cách nhau khoảng trắng là công suất của đèn LED thứ ~i~.\n\n## Output\n\nGhi ra file văn bản DENLED.OUT một số nguyên là tổng công suất lớn nhất tìm được. Nếu không có tập đèn nào thỏa mãn, in ~0~.\n\n## Subtask\n\n- 30% số điểm bài thi: ~1 \\le N \\le 20~; ~1 \\le A_i \\le 50~;\n- 20% số điểm bài thi: ~1 \\le N \\le 1000~; ~K = 2~;\n- 20% số điểm bài thi: ~1 \\le N \\le 1000~; tổng công suất các đèn ~\\le 10^4~;\n- 30% số điểm còn lại không có giới hạn nào thêm.\n\n## Sample Input\n\n```text\n3 6\n10 2 4\n```\n\n## Sample Output\n\n```text\n12\n```\n\n## Note\n\nCác tập con có tổng chia hết cho ~6~ và lớn hơn hoặc bằng ~6~ là:\n\n- Chọn các đèn ~\\{10, 2\\}~: Tổng là ~10 + 2 = 12~ (thỏa mãn ~12~ chia hết cho ~6~ và ~12 \\ge 6~);\n- Chọn các đèn ~\\{2, 4\\}~: Tổng là ~2 + 4 = 6~ (thỏa mãn ~6~ chia hết cho ~6~ và ~6 \\ge 6~).\n\nTrong các phương án, tổng lớn nhất tìm được là ~12~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_tphochiminh2026_b2"
+}

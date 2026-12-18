@@ -1,0 +1,13 @@
+{
+  "id": 22,
+  "slug": "ts10_26_ht_bai1",
+  "problem_code": "ts10_26_ht_bai1",
+  "title": "TS10 Hà Tĩnh 2026 - Bài 1: Số chẵn kép",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số được gọi là số chẵn kép nếu nó là số chẵn và tổng các chữ số của nó cũng là một số chẵn, ví dụ số 4, 20, 26 là số chẵn kép còn 5, 12, 17 không phải là số chẵn kép.\n\n**Yêu cầu:** Cho hai số nguyên dương ~L~ và ~R~. Hãy cho biết từ ~L~ đến ~R~ có bao nhiêu số chẵn kép.\n\n## Input\nMột dòng duy nhất chứa hai số nguyên dương ~L~ và ~R~ (~1 \\le L \\le R \\le 10^{12}~), các số ghi cách nhau bởi một dấu cách.\n\n## Output\nMột số nguyên duy nhất là số lượng số chẵn kép đếm được.\n\n## Constraints\n- Có 70% số test ứng với 70% số điểm của bài thỏa mãn điều kiện: ~R \\le 10^6~;\n- 30% số test còn lại ứng với 30% số điểm không có ràng buộc gì thêm.\n\n## Sample Input\n```text\n1 22\n```\n\n## Sample Output\n```text\n6\n```\n\n**Giải thích:**\nCác số chẵn kép là: 2, 4, 6, 8, 20, 22.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_ht_bai1"
+}

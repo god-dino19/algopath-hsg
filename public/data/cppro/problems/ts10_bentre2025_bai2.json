@@ -1,0 +1,13 @@
+{
+  "id": 1981,
+  "slug": "ts10_bentre2025_bai2",
+  "problem_code": "ts10_bentre2025_bai2",
+  "title": "TS10 Bến Tre 2025 - Bài 2: TỔNG LỚN NHẤT",
+  "difficulty": "medium",
+  "full_score": "1250.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho số tự nhiên <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">3 \\le n \\le 10^{3}</code>) và dãy <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">A_{1}</code>, <code class=\"language-math math-inline\">A_{2}</code>, …, <code class=\"language-math math-inline\">A_{n}</code> (<code class=\"language-math math-inline\">A_{i} \\le 10^{3}, 1 \\le i \\le n</code>).</p>\n\n<p><strong>Yêu cầu:</strong> Cho <code class=\"language-math math-inline\">S=3A_i+2A_j+5A_k</code> (<code class=\"language-math math-inline\">1 \\le i &lt; j &lt; k \\le n</code>). Hãy tìm giá trị lớn nhất của S.</p>\n\n<p><strong>Dữ liệu vào:</strong> Đọc từ tệp văn bản <code>TONGMAX.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa số nguyên dương n.</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">A_{1}</code>, <code class=\"language-math math-inline\">A_{2}</code>, …, <code class=\"language-math math-inline\">A_{n}</code>, các số cách nhau dấu cách.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> Ghi vào tệp văn bản <code>TONGMAX.OUT</code> một giá trị <code class=\"language-math math-inline\">S</code> lớn nhất tìm được.</p>\n\n## Sample Input 1\n\n```text\n3\n3 2 1\n```\n\n## Sample Output 1\n\n```text\n18\n```\n\n## Sample Input 2\n\n```text\n7\n3 5 2 6 4 5 7\n```\n\n## Sample Output 2\n\n```text\n63\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bentre2025_bai2"
+}

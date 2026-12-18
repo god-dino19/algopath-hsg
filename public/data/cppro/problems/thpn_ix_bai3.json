@@ -1,0 +1,13 @@
+{
+  "id": 653,
+  "slug": "thpn_ix_bai3",
+  "problem_code": "thpn_ix_bai3",
+  "title": "Trại hè Phương Nam lần thứ IX - Bài 3: Đếm đường đi XOR",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một cây gồm $n$ đỉnh, được đánh số từ $1$ đến $n$. Mỗi cạnh của cây có một trọng số $w$.\n\nXét một đường đi đơn gồm các đỉnh phân biệt $u_1,u_2,\\ldots,u_k$ với $k \\ge 2$, trong đó mỗi cặp đỉnh liên tiếp $(u_i,u_{i+1})$ được nối trực tiếp bởi một cạnh của cây.\n\nVẻ đẹp của đường đi được định nghĩa là kết quả XOR của tất cả trọng số cạnh thuộc đường đi:\n\n$$\nw_{(u_1,u_2)} \\oplus w_{(u_2,u_3)} \\oplus \\cdots \\oplus w_{(u_{k-1},u_k)}.\n$$\n\nBạn được cho $q$ truy vấn, mỗi truy vấn chứa một giá trị $f$. Với mỗi truy vấn, hãy đếm số đường đi tương ứng với các cặp đỉnh không có thứ tự có vẻ đẹp đúng bằng $f$.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $n$ $(2 \\le n \\le 2\\cdot 10^5)$.\n- $n-1$ dòng tiếp theo, mỗi dòng chứa ba số nguyên $u,v,w$ $(0 \\le w < 2^{20})$, biểu diễn một cạnh nối hai đỉnh $u$ và $v$ có trọng số $w$.\n- Dòng tiếp theo chứa số nguyên $q$ $(1 \\le q \\le 2\\cdot 10^5)$.\n- $q$ dòng tiếp theo, mỗi dòng chứa một số nguyên $f$ $(0 \\le f < 2^{20})$.\n\n## Output\n\nIn ra $q$ dòng. Dòng thứ $i$ chứa số lượng đường đi có vẻ đẹp bằng $f_i$.\n\n## Sample Input 1\n```\n3\n1 2 0\n2 3 1\n3\n0\n1\n2\n```\n\n## Sample Output 1\n```\n1\n2\n0\n```\n\n## Sample Input 2\n```\n3\n1 2 10\n2 3 5\n3\n0\n5\n15\n```\n\n## Sample Output 2\n```\n0\n1\n1\n```\n\n## Subtask\n\n- **Subtask 1 (28% số điểm):** $n,q \\le 100$.\n- **Subtask 2 (20% số điểm):** $n,q \\le 1000$.\n- **Subtask 3 (52% số điểm):** Không có ràng buộc bổ sung.\n\n## Note\n\nTrong ví dụ thứ nhất:\n\n- Đường đi giữa cặp đỉnh $(1,2)$ có vẻ đẹp bằng $0$.\n- Đường đi giữa cặp đỉnh $(1,3)$ có vẻ đẹp bằng $1$.\n- Đường đi giữa cặp đỉnh $(2,3)$ có vẻ đẹp bằng $1$.\n\nTrong ví dụ thứ hai:\n\n- Đường đi giữa cặp đỉnh $(1,2)$ có vẻ đẹp bằng $10$.\n- Đường đi giữa cặp đỉnh $(1,3)$ có vẻ đẹp bằng $10\\oplus 5=15$.\n- Đường đi giữa cặp đỉnh $(2,3)$ có vẻ đẹp bằng $5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/thpn_ix_bai3"
+}

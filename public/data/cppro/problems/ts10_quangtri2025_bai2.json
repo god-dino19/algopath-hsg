@@ -1,0 +1,13 @@
+{
+  "id": 2042,
+  "slug": "ts10_quangtri2025_bai2",
+  "problem_code": "ts10_quangtri2025_bai2",
+  "title": "TS10 Quảng Trị 2025 - Bài 2: Tam giác",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho hai số nguyên dương <code class=\"language-math math-inline\">a</code>, b.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy tìm số lượng các số nguyên dương <code class=\"language-math math-inline\">c</code> sao cho ba số <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>, <code class=\"language-math math-inline\">c</code> là độ dài ba cạnh của một\ntam giác.</p>\n\n<p><strong>Dữ liệu vào</strong> từ tệp văn bản <code>CAU2.INP</code> gồm một dòng chứa hai số nguyên <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code> cách nhau dấu cách\n(<code class=\"language-math math-inline\">1 \\le a, b \\le 10^{9}</code>).</p>\n\n<p><strong>Kết quả</strong> ghi ra tệp văn bản <code>CAU2.OUT</code> gồm một dòng ghi một số là số lượng số <code class=\"language-math math-inline\">c</code> tìm được.</p>\n\n<p><strong>Chấm điểm:</strong></p>\n\n<ul>\n<li>70% số tests tương ứng với 70% số điểm của bài có <code class=\"language-math math-inline\">a, b \\le 10^{5}</code>;</li>\n<li>30% số tests còn lại tương ứng 30% số điểm của bài không có ràng buộc gì thêm.</li>\n</ul>\n\n## Sample Input\n\n```text\n2 2\n```\n\n## Sample Output\n\n```text\n3\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangtri2025_bai2"
+}

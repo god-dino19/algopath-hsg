@@ -1,0 +1,13 @@
+{
+  "id": 83,
+  "slug": "ts10_dongthap2026_bai3",
+  "problem_code": "ts10_dongthap2026_bai3",
+  "title": "TS10 Đồng Tháp 2026 - Bài 3: Tin nhắn bí mật",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một cuộc trò chuyện trực tuyến, để tránh bị người khác đọc được nội dung tin nhắn của mình, Hùng nghĩ ra một cách \"mã hoá\" khá đặc biệt. Mỗi khi gõ một kí tự, cậu thường nhấn giữ phím quá lâu làm cho kí tự đó xuất hiện liên tiếp nhiều lần. Nội dung tin nhắn của Hùng chỉ gồm các chữ cái in thường. Với những nội dung có hai kí tự liên tiếp giống nhau, Hùng sẽ nhấn giữ phím `*` để phân biệt hai kí tự này. Các dấu `*` cũng có thể xuất hiện ở đầu và cuối tin nhắn.\n\n> Ví dụ: tin nhắn \\*\\*\\*hhheellooo tương ứng với nội dung helo, còn tin nhắn \\*\\*hheell\\*\\*\\*\\*lloooo\\*\\*\\* tương ứng với nội dung hello.\n\n**Yêu cầu:** Cho xâu kí tự ~S~ chỉ gồm các chữ cái in thường và các dấu `*` là nội dung bạn Hùng đã gửi, hãy cho biết nội dung tin nhắn gốc mà Hùng muốn gửi.\n\n## Input\nMột dòng ghi xâu kí tự ~S~ là nội dung mà Hùng đã gửi (độ dài xâu không vượt quá ~10^5~).\n\n## Output\nMột dòng ghi xâu kí tự là nội dung tin nhắn gốc mà Hùng muốn gửi.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 40% | Xâu ~S~ không có dấu `*` |\n| 2 | 60% | Xâu ~S~ gồm cả chữ cái và dấu `*` |\n\n## Sample Input 1\n```text\n***hhheelllllloooo\n```\n\n## Sample Output 1\n```text\nhelo\n```\n\n## Sample Input 2\n```text\n**hheeellll****lllloooo***\n```\n\n## Sample Output 2\n```text\nhello\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dongthap2026_bai3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 625,
+  "slug": "dtqg_dongthap2026_b1",
+  "problem_code": "dtqg_dongthap2026_b1",
+  "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 1",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một đồ thị đầy đủ gồm $n$ đỉnh, đỉnh thứ $i$ có giá trị $a_i$. Cạnh nối giữa hai đỉnh $(u, v)$ có trọng số $\\gcd(a_u, a_v)$.\n\nHãy tìm trọng số của cây khung lớn nhất của đồ thị.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $n$ $(1 \\le n \\le 10^6)$.\n- Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, \\ldots, a_n$ $(1 \\le a_i \\le 10^6)$.\n\n## Output\n\nIn ra một số nguyên là trọng số của cây khung lớn nhất.\n\n## Sample Input\n\n```text\n7\n8 15 7 11 6 5 12\n```\n\n## Sample Output\n\n```text\n20\n```\n\n## Subtask\n\n- Subtask 1 (20% số điểm): $1 \\le n \\le 10^3$.\n- Subtask 2 (20% số điểm): Các số $a_1, a_2, \\ldots, a_n$ là số nguyên tố.\n- Subtask 3 (20% số điểm): $1 \\le a_i \\le 10^3$.\n- Subtask 4 (20% số điểm): $1 \\le n \\le 2 \\times 10^5$.\n- Subtask 5 (20% số điểm): $1 \\le n \\le 10^6$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2026_b1"
+}

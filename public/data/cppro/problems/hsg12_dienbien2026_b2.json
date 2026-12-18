@@ -1,0 +1,13 @@
+{
+  "id": 1888,
+  "slug": "hsg12_dienbien2026_b2",
+  "problem_code": "hsg12_dienbien2026_b2",
+  "title": "HSG12 Điện Biên 2026 - Bài 2: Cặp số",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một số nguyên dương ~K~.\n\n**Yêu cầu:** Đếm số lượng các cặp số nguyên dương ~(a,b)~ thoả mãn điều kiện:\n\n~\\begin{cases}1\\le a<b<K\\\\a+b\\le K\\end{cases}~\n\n## Input\n\nGhi một số nguyên dương ~K~ ~(1\\le K\\le 10^9)~.\n\n## Output\n\nLà số cặp số ~(a,b)~ thoả mãn điều kiện.\n\n## Sample Input 1\n\n```text\n4\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n6\n```\n\n## Sample Output 2\n\n```text\n6\n```\n\n## Subtask\n\n- Có ~60\\%~ số test ứng với ~60\\%~ số điểm có ~K\\le 10^3~.\n- Có ~40\\%~ số test ứng với ~40\\%~ số điểm có ~10^3<K\\le 10^9~.\n\n## Note\n\n**Ví dụ 1:** Đó là các cặp ~(1,2)~ và ~(1,3)~.\n\n**Ví dụ 2:** Đó là các cặp ~(1,2)~, ~(1,3)~, ~(1,4)~, ~(1,5)~, ~(2,3)~ và ~(2,4)~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dienbien2026_b2"
+}

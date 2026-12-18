@@ -1,0 +1,34 @@
+[
+  {
+    "id": 4305,
+    "problem_code": "hsg9_phutho2026_b1",
+    "title": "HSG9 Phú Thọ 2026 - Bài 1: Lát sàn",
+    "points": 60.0,
+    "public_slug": "hsg9_phutho2026_b1",
+    "problem_url": "/problems/hsg9_phutho2026_b1"
+  },
+  {
+    "id": 4306,
+    "problem_code": "hsg9_phutho2026_b2",
+    "title": "HSG9 Phú Thọ 2026 - Bài 2: Mật mã",
+    "points": 60.0,
+    "public_slug": "hsg9_phutho2026_b2",
+    "problem_url": "/problems/hsg9_phutho2026_b2"
+  },
+  {
+    "id": 4307,
+    "problem_code": "hsg9_phutho2026_b3",
+    "title": "HSG9 Phú Thọ 2026 - Bài 3: Đếm số cặp nghiệm",
+    "points": 50.0,
+    "public_slug": "hsg9_phutho2026_b3",
+    "problem_url": "/problems/hsg9_phutho2026_b3"
+  },
+  {
+    "id": 4308,
+    "problem_code": "hsg9_phutho2026_b4",
+    "title": "HSG9 Phú Thọ 2026 - Bài 4: Hiệu lớn nhất",
+    "points": 30.0,
+    "public_slug": "hsg9_phutho2026_b4",
+    "problem_url": "/problems/hsg9_phutho2026_b4"
+  }
+]

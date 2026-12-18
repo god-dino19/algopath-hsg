@@ -1,0 +1,13 @@
+{
+  "id": 617,
+  "slug": "dtqg_laocai2025_bai5",
+  "problem_code": "dtqg_laocai2025_bai5",
+  "title": "Chọn ĐTQG Lào Cai 2025 - Bài 5: Tập số",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Tập $S$ gồm các số nguyên được định nghĩa:\n\n- $1 \\in S$.\n- Nếu $x \\in S$ thì $2x+1 \\in S$ và $3x+1 \\in S$.\n- $S$ được sắp tăng dần, không chứa số nào khác, mỗi số xuất hiện một lần.\n\nCác phần tử đầu tiên của $S$: $\\{1, 3, 4, 7, 9, 10, 13, 15, 19, 21, 22, 27, 28, 31, 39, 40, 43, 45, 46, \\dots\\}$.\n\nJohn điền $N^2$ phần tử đầu tiên của $S$ vào một bảng $N \\times N$ theo thứ tự từ trái sang phải, từ trên xuống dưới.\n\n**Yêu cầu:** Tìm hình vuông con (lưới các ô liên tiếp) có cạnh lớn nhất sao cho tổng các phần tử trong hình vuông đó cũng thuộc $S$.\n\n## Input Format\nDữ liệu vào từ tệp văn bản **SQUASEGM.INP** chứa một số nguyên dương $N$.\n\n## Output Format\nGhi ra tệp văn bản **SQUASEGM.OUT** một số nguyên duy nhất là độ dài cạnh của hình vuông con lớn nhất thỏa mãn.\n\n## Scoring\nCó các subtask sau:\n\n- 20\\% số test: $N \\le 35$.\n- 80\\% số test: $35 < N \\le 100$.\n\n## Sample Input\n```\n14\n```\n\n## Sample Output\n```\n12\n```\n\n## Note\nVới $N=14$, hình vuông cạnh $12$ có góc trái trên tại hàng $3$, cột $1$ (xem bảng minh họa). Tổng các số trong hình vuông đó là $73965$, và $73965$ thuộc tập $S$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2025_bai5"
+}

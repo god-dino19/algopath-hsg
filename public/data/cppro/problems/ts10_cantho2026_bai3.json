@@ -1,0 +1,13 @@
+{
+  "id": 498,
+  "slug": "ts10_cantho2026_bai3",
+  "problem_code": "ts10_cantho2026_bai3",
+  "title": "TS10 Cần Thơ 2026 - Bài 3: Tam giác",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ~n~ đoạn thẳng lần lượt có độ dài là ~a_1, a_2, \\ldots, a_n~.\n\nMột cách chọn ba đoạn trong ~n~ đoạn này để tạo thành một tam giác là chọn ba giá trị dương ~a_i, a_j, a_k~ với ~1 \\le i < j < k \\le n~ sao cho ~a_i + a_j > a_k~, ~a_i + a_k > a_j~ và ~a_j + a_k > a_i~.\n\nHãy xác định số cách chọn ba đoạn trong ~n~ đoạn này để tạo thành một tam giác.\n\n## Input\n\nVào từ tệp văn bản `TAMGIAC.INP`, có cấu trúc như sau:\n\n- Dòng đầu chứa một số nguyên ~n~.\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~, mỗi số có giá trị không vượt quá ~10^9~.\n\n## Output\n\nGhi ra tệp văn bản `TAMGIAC.OUT` một số nguyên là số cách chọn ba đoạn tạo thành một tam giác.\n\n## Sample Input\n```text\n5\n6 3 4 2 5\n```\n\n## Sample Output\n```text\n7\n```\n\n## Subtask\n- ~70\\%~ số điểm tương ứng với các test có ~3 \\le n \\le 100~.\n- ~30\\%~ số điểm tương ứng với các test có ~3 \\le n \\le 2000~.\n\n## Note\n\nCác bộ ba được chọn là ~(6, 3, 4)~, ~(6, 3, 5)~, ~(6, 4, 5)~, ~(6, 2, 5)~, ~(3, 4, 2)~, ~(3, 4, 5)~, ~(4, 2, 5)~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_cantho2026_bai3"
+}

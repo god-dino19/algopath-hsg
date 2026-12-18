@@ -1,0 +1,13 @@
+{
+  "id": 995,
+  "slug": "dtqg_haiphong2025_bai2",
+  "problem_code": "dtqg_haiphong2025_bai2",
+  "title": "ĐTQG Hải Phòng 2025 - Bài 2: GRAPH",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên bản đồ thành phố HP có $n$ địa điểm (đánh số từ $1$ đến $n$) và $m$ con đường hai chiều (đánh số từ $1$ đến $m$), con đường $i$ ($1 \\le i \\le m$) nối giữa hai địa điểm $u_i$ và $v_i$ ($1 \\le u_i, v_i \\le n;\\ u_i \\ne v_i$) có độ nguy hiểm là $p_i$ và tiêu tốn nhiên liệu $w_i$.\n\nHải muốn di chuyển từ địa điểm $1$ đến địa điểm $n$ sao cho độ nguy hiểm lớn nhất là nhỏ nhất và trong số những cách di chuyển có độ nguy hiểm lớn nhất là nhỏ nhất đó thì chọn cách đi tốn ít nhiên liệu nhất.\n\n## Input\n\n- Dòng đầu tiên gồm hai số nguyên dương $n, m$ ($1 \\le n \\le 2 \\times 10^5,\\ 1 \\le m \\le 3 \\times 10^5$);\n- $m$ dòng sau, mỗi dòng gồm bốn số nguyên dương $u_i, v_i, p_i, w_i$ mô tả một con đường nối giữa hai địa điểm $u_i$ và $v_i$; có độ nguy hiểm là $p_i$ ($1 \\le p_i \\le 10^{18}$) và tiêu tốn nhiên liệu $w_i$ ($1 \\le w_i \\le 5 \\times 10^{12}$).\n\nCác số trên cùng một dòng của file dữ liệu vào được ghi cách nhau bởi dấu cách.\n\nDữ liệu đảm bảo luôn có thể di chuyển từ địa điểm $1$ đến địa điểm $n$.\n\n## Output\n\nGhi ra hai số nguyên theo thứ tự là giá trị nhỏ nhất của độ nguy hiểm lớn nhất khi di chuyển từ địa điểm $1$ đến địa điểm $n$ và lượng nhiên liệu ít nhất trong số tất cả các cách di chuyển có độ nguy hiểm lớn nhất là nhỏ nhất.\n\nCác số trên cùng một dòng của file kết quả được ghi cách nhau bởi dấu cách.\n\n## Sample Input\n\n```text\n5 7\n1 2 1 1\n1 3 2 3\n2 3 3 1\n2 4 1 2\n2 5 1 3\n3 5 1 1\n4 5 1 2\n```\n\n## Sample Output\n\n```text\n1 4\n```\n\n## Note\n\n![Screenshot 2026-09-06 at 23.46.26.png](/martor/d6156647-a53e-4bca-acf5-076dd3ee5e33.png)\n\n## Subtask\n\n- 8% số điểm thỏa mãn: $n \\le 6,\\ m \\le 10$;\n- 32% số điểm tiếp theo thỏa mãn $n \\le 10^4,\\ m \\le 2 \\times 10^4,\\ w_i = 1$;\n- 18% số điểm tiếp theo thỏa mãn $p_i = 1$;\n- 20% số điểm tiếp theo thỏa mãn $n \\le 10^4,\\ m \\le 2 \\times 10^4$;\n- 22% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2025_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 884,
+  "slug": "dtqg_hatinh2026_bai1",
+  "problem_code": "dtqg_hatinh2026_bai1",
+  "title": "ĐTQG Hà Tĩnh 2026  - Bài 1: Số may mắn",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai chữ số $x$ và $y$, ta định nghĩa **số may mắn** là số nguyên dương thỏa mãn hai điều kiện:\n\n- Số đó chỉ chứa hai chữ số $x$ và $y$;\n- Số chữ số $x$ và số chữ số $y$ trong số đó bằng nhau.\n\nYêu cầu: Cho số nguyên không âm $n$, tìm số may mắn nhỏ nhất lớn hơn hoặc bằng $n$.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên dương $t$ là số bộ dữ liệu.\n- Tiếp theo là $t$ dòng, mỗi dòng chứa số nguyên $n$ và hai chữ số $x, y$ $(0 \\le n \\le 10^{100};\\ 0 \\le x, y \\le 9;\\ x \\ne y)$.\n\nDữ liệu vào đảm bảo tổng số lượng chữ số của $n$ trong các bộ dữ liệu không vượt quá $10^6$.\n\n## Output\n\nGồm $t$ dòng, mỗi dòng ghi một số may mắn nhỏ nhất lớn hơn hoặc bằng $n$ tương ứng với bộ dữ liệu vào.\n\n## Sample Input\n\n```\n3\n11 2 3\n227 9 7\n6789 6 8\n```\n\n## Sample Output\n\n```\n23\n7799\n6868\n```\n\n## Note\n\nTa chỉ xét biểu diễn của số trong hệ thập phân và số đó không có chữ số `0` ở đầu.\n\nVí dụ:\n\n- Với $x = 6$ và $y = 8$ thì `86`, `6886`, `6688` là các số may mắn; nhưng `6888`, `6386` thì không.\n- Với $x = 3$ và $y = 0$ thì `30` là số may mắn, nhưng `0330` thì không phải.\n\n## Subtask\n\n- 30% số điểm: $n \\le 10^6$, $t \\le 10^4$.\n- 30% số điểm: $n \\le 10^{18}$, $t \\le 10^4$.\n- 40% số điểm: không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hatinh2026_bai1"
+}

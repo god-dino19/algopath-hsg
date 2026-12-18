@@ -1,0 +1,13 @@
+{
+  "id": 203,
+  "slug": "ts10_angiang2026_bai3",
+  "problem_code": "ts10_angiang2026_bai3",
+  "title": "TS10 An Giang 2026 - Bài 3: Số xâu",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho xâu ~S~ có độ dài không quá ~1000~ ký tự. Xâu ~S~ có thể là:\n\n- Dãy các ký tự số.\n- Dãy các ký tự chữ cái in hoa, in thường.\n- Dãy các ký tự số, chữ cái in hoa, in thường.\n\n## Yêu cầu\n\n1. Tìm dãy ký tự số liên tiếp dài nhất. Nếu có nhiều dãy như vậy thì ghi dãy xuất hiện đầu tiên.\n2. Tính tổng các chữ số của dãy ký tự số liên tiếp dài nhất xuất hiện đầu tiên.\n\n## Input\n\nMột dòng duy nhất chứa xâu ~S~ có độ dài không quá ~1000~ ký tự.\n\n## Output\n\nGồm ~2~ dòng:\n\n- Dòng thứ nhất ghi dãy ký tự số liên tiếp dài nhất xuất hiện đầu tiên. Nếu không có ký tự số thì ghi số ~0~.\n- Dòng thứ hai ghi một số nguyên là tổng các chữ số của dãy ký tự số liên tiếp dài nhất xuất hiện đầu tiên. Nếu không có ký tự số thì ghi số ~0~.\n\n## Sample Input 1\n```\n3939\n```\n\n## Sample Output 1\n```\n3939\n24\n```\n\n## Sample Input 2\n```\nKyThiTuyenSinhTHPT\n```\n\n## Sample Output 2\n```\n0\n0\n```\n\n## Sample Input 3\n```\nKy10ThiTS2526Nam2627\n```\n\n## Sample Output 3\n```\n2526\n15\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_angiang2026_bai3"
+}

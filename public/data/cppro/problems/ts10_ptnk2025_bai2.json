@@ -1,0 +1,13 @@
+{
+  "id": 2067,
+  "slug": "ts10_ptnk2025_bai2",
+  "problem_code": "ts10_ptnk2025_bai2",
+  "title": "TS10 Phổ thông Năng khiếu 2025 - Bài 2: HÀNH TRÌNH XE ĐIỆN (EVTRIP.*)",
+  "difficulty": "easy",
+  "full_score": "1050.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một chiếc xe điện bắt đầu hành trình từ điểm 0 km với pin đầy, dung lượng pin tối đa là <strong><code class=\"language-math math-inline\">P_{max}</code></strong> đơn\nvị. Mỗi km di chuyển tiêu tốn 1 đơn vị pin.</p>\n\n<p>Trên quãng đường có <code class=\"language-math math-inline\">N</code> trạm sạc. Trạm sạc thứ <code class=\"language-math math-inline\">i</code> (với <code class=\"language-math math-inline\">i = 1, 2, \\ldots , N</code>) nằm ở vị trí <code class=\"language-math math-inline\">D_{i}</code> km tính từ điểm\nxuất phát và tại đó xe có thể sạc đầy pin (lên <code class=\"language-math math-inline\">P_{max}</code>) ngay lập tức.</p>\n\n<p>Xe không thể di chuyển nếu pin không đủ cho 1 km tiếp theo. Đích đến là thành phố ở vị trí <code class=\"language-math math-inline\">D_{target}</code> km.</p>\n\n<p><strong>Yêu cầu:</strong> Tìm số lần sạc ít nhất để xe có thể đi từ điểm 0 đến <code class=\"language-math math-inline\">D_{\\mathrm{target}}</code>. Nếu không thể đến đích, ghi\nra -1.</p>\n\n<p><strong>Dữ liệu vào:</strong> File <code>EVTRIP.INP</code>:</p>\n\n<ul>\n<li>Dòng đầu tiên: ba số tự nhiên <code class=\"language-math math-inline\">N</code>, <code class=\"language-math math-inline\">P_{max}</code>, <code class=\"language-math math-inline\">D_{target}</code> (<code class=\"language-math math-inline\">0 \\le N \\le 1000, 1 \\le P_{max} \\le 10^{9}, 1 \\le D_{target} \\le 10^{9}</code>).</li>\n<li><code class=\"language-math math-inline\">N</code> dòng tiếp theo: mỗi dòng chứa một số nguyên <code class=\"language-math math-inline\">D_{i}</code> (<code class=\"language-math math-inline\">1 \\le D_{i} &lt; D_{target}</code>).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> File <code>EVTRIP.OUT</code> gồm một số nguyên là số lần sạc ít nhất, hoặc -1 nếu không thể đến đích.</p>\n\n## Sample Input 1\n\n```text\n3 175 350\n80\n180\n280\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n1 10 100\n50\n```\n\n## Sample Output 2\n\n```text\n-1\n```\n\n## Sample Input 3\n\n```text\n1 50 75\n30\n```\n\n## Sample Output 3\n\n```text\n1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ptnk2025_bai2"
+}

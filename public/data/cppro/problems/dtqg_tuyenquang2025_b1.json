@@ -1,0 +1,13 @@
+{
+  "id": 2116,
+  "slug": "dtqg_tuyenquang2025_b1",
+  "problem_code": "dtqg_tuyenquang2025_b1",
+  "title": "ĐTQG Tuyên Quang 2025 - Bài 1: Calo",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Khi trở về làng của mình sau chiến thắng oanh liệt tại Đại hội võ lâm, Dế Mèn được dân làng nô nức ra chào đón. Không những thế, dân làng còn tiếp đón Dế Mèn bằng một bữa tiệc thịnh soạn.\n\nTrên bàn tiệc có tất cả ~n~ món ăn được đánh số từ 1 đến ~n~. Món ăn thứ ~i~ có hàm lượng calo ~a_{i}~ và độ cay ~b_{i}~.\n\n**Yêu cầu:** Hãy lập trình giúp Dế Mèn chọn ra các món ăn liên tiếp sao cho tổng calo thu được lớn nhất có thể và không được chọn món ăn nào có độ cay vượt quá ~k~.\n\n## Input\n\nVào từ tệp `CALO.INP` có cấu trúc như sau:\n\n- Dòng 1: Chứa hai số nguyên dương ~n, k~ (~n \\le  10^{7}~; ~k \\le  10^{9}~);\n- Dòng thứ ~i~ trong ~n~ dòng sau chứa hai số nguyên dương ~a_{i}, b_{i}~ (~a_{i}, b_{i} \\le  10^{9}~; ~1 \\le  i \\le  n~).\n\n## Output\n\nGhi ra tệp `CALO.OUT` một số nguyên duy nhất là tổng calo lớn nhất có thể của các món ăn được chọn.\n\n## Sample Input\n\n```text\n6 5\n3 6\n7 4\n4 5\n8 7\n5 3\n3 2\n```\n\n## Sample Output\n\n```text\n11\n```\n\n## Note\n\nChọn món ăn thứ 2 và thứ 3\n\n## Ràng buộc\n\n- *Có 60% số test tương ứng 60% số điểm của bài có ~n \\le  10^{2}~;*\n- *Có 20% số test tương ứng 20% số điểm của bài có ~10^{2} < n \\le  10^{3}~;*\n- *Có 20% số test tương ứng 20% số điểm của bài có ~10^{3} < n \\le  10^{7}~.*",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2025_b1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1343,
+  "slug": "hsg9_gialai2026_b1",
+  "problem_code": "hsg9_gialai2026_b1",
+  "title": "HSG9 Gia Lai 2026 - Bài 1: Số phong phú",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong số học, số phong phú là số mà tổng các ước dương của số đó (không kể chính nó) lớn hơn số đó.\n\nVí dụ: Số 18 có tổng các ước (không kể 18): ~1+2+3+6+9=21>18~  \nSố 10 có tổng các ước (không kể 10): ~1+2+5=8<10~\n\nKhi đó ta nói số 18 là số phong phú còn số 10 không là số phong phú.\n\n**Dữ liệu vào:** Từ tệp **SPP.INP** gồm một số tự nhiên ~N~ ~(0<N<10^8)~.\n\n**Dữ liệu ra:** Ghi ra tệp **SPP.OUT** số phong phú nhỏ nhất lớn hơn hoặc bằng ~N~.\n\n## Sample Input 1\n\n```text\n18\n```\n\n## Sample Output 1\n\n```text\n18\n```\n\n## Sample Input 2\n\n```text\n10\n```\n\n## Sample Output 2\n\n```text\n12\n```\n\n**Ràng buộc:**\n\n- Subtask 1 (50% số test): ~N\\le 10^5~.\n- Subtask 2 (50% số test): ~N<10^8~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_gialai2026_b1"
+}

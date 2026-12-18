@@ -1,0 +1,13 @@
+{
+  "id": 1371,
+  "slug": "hsg9_quangtri2026_b3",
+  "problem_code": "hsg9_quangtri2026_b3",
+  "title": "HSG9 Quảng Trị 2026 - Bài 3: Hộp quà",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Có ~n~ hộp quà, các hộp quà được đánh số từ 1 đến ~n~, hộp thứ ~i~ có giá trị ~a_i~ ~(1\\le a_i\\le m)~. Lớp Nam được cô giáo giao nhiệm vụ chuẩn bị ~K~ giỏ quà từ ~n~ hộp quà đã có, tuân thủ tất cả các quy tắc sau:\n\n- Mỗi giỏ quà gồm hai hộp quà;\n- Hộp quà thứ nhất được lấy từ các hộp quà có chỉ số từ 1 đến ~K~, hộp quà thứ 2 được lấy từ các hộp quà có chỉ số từ ~K+1~ đến ~n~;\n- Hộp quà thứ nhất có giá trị nhỏ hơn hộp quà thứ 2.\n\n*Ví dụ:* Cho các hộp quà có giá trị lần lượt như sau: 2 1 4 2 3 2 4 5 2 3 Nam có thể ghép được 4 hộp quà có giá trị 2 1 4 2 với 6 hộp quà có giá trị 3 2 4 5 2 3 tạo thành 4 giỏ quà được ghép là ~\\{(2,3),(1,2),(4,5),(2,3)\\}~ hoặc ~\\{(2,3),(1,2),(4,5),(2,4)\\}~.\n\n**Yêu cầu:** Cho ~n~ hộp quà có giá trị ~a_1,a_2,\\ldots,a_n~, hãy tìm ~K~ lớn nhất theo quy tắc trên.\n\n**Dữ liệu vào** từ tệp văn bản **CAU3.INP** có cấu trúc như sau:\n\n- Dòng đầu tiên chứa hai số nguyên dương ~n,m~ ~(1\\le n\\le 10^5,\\ 1\\le m\\le 10^9)~;\n- Dòng tiếp theo ghi ~n~ số nguyên dương ~a_i~ ~(1\\le a_i\\le m)~;\n\n*Các số trong tệp cách nhau bởi dấu cách.*\n\n**Kết quả** ghi vào tệp văn bản **CAU3.OUT** là số ~K~ lớn nhất tìm được, nếu không có nghiệm thì in ra -1.\n\n| Subtask | Số điểm | Ràng buộc |\n| --- | ---: | --- |\n| 1 | 2,0 | ~1\\le n\\le 100,\\ 1\\le m\\le 10^3~ |\n| 2 | 1,5 | ~100\\le n\\le 5*10^3,\\ 1\\le m\\le 10^9~ |\n| 3 | 1,5 | Không ràng buộc gì thêm |\n\n## Sample Input 1\n\n```text\n10 5\n2 1 4 2 3 2 4 5 2 3\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n5 6\n5 4 2 1 2\n```\n\n## Sample Output 2\n\n```text\n-1\n```\n\n## Sample Input 3\n\n```text\n3 3\n1 2 3\n```\n\n## Sample Output 3\n\n```text\n1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangtri2026_b3"
+}

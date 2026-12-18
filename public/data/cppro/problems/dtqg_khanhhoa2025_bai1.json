@@ -1,0 +1,13 @@
+{
+  "id": 1000,
+  "slug": "dtqg_khanhhoa2025_bai1",
+  "problem_code": "dtqg_khanhhoa2025_bai1",
+  "title": "ĐTQG Khánh Hoà 2025 - Bài 1: GỬI HÀNG",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty vận chuyển LQDExpress đang triển khai chương trình khuyến mãi đặc biệt. Theo đó, số tiền cần thanh toán của mỗi hóa đơn gửi hàng là tổng phí vận chuyển của các kiện hàng trong hóa đơn (hóa đơn có thể chứa một hoặc nhiều kiện hàng). Mỗi hóa đơn, khách hàng sẽ được áp dụng một trong hai ưu đãi sau:\n\n1. Nếu hóa đơn có từ $3$ kiện hàng trở lên, thì sẽ được miễn phí số tiền vận chuyển của kiện hàng có chi phí thấp nhất.\n2. Nếu hóa đơn có ít hơn $3$ kiện hàng thì phí vận chuyển của mỗi kiện hàng trong hóa đơn đó sẽ được giảm $b\\%$.\n\nHôm nay, Bờm cần gửi $n$ kiện hàng với phí vận chuyển của các kiện hàng lần lượt là $a_1, a_2, ..., a_n$. Bờm nghĩ rằng nên phân $n$ kiện hàng thành một số nhóm độc lập để gửi sao cho tổng số tiền phải thanh toán là ít nhất.\n\n**Yêu cầu:** Hãy giúp Bờm giải quyết vấn đề trên.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n$ và $b$ ($1 \\le n \\le 10^6;\\ 0 \\le b \\le 100$).\n- Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, ..., a_n$ ($100 \\le a_i \\le 10^5$; $a_i$ chia hết cho $100$).\n\nCác số trên một dòng được phân cách nhau một dấu cách.\n\n## Output\n\nGhi ra một số nguyên duy nhất là tổng số tiền ít nhất mà Bờm cần phải thanh toán.\n\n## Sample Input\n\n```text\n7 20\n300 400 300 200 500 400 200\n```\n\n## Sample Output\n\n```text\n1640\n```\n\n## Note\n\nBờm sẽ phân thành $3$ nhóm, cụ thể:\n\n- Nhóm $1$ là $\\{200, 200, 300\\}$, số tiền cần thanh toán là $200 + 300 = 500$.\n- Nhóm $2$ là $\\{300\\}$, số tiền cần thanh toán là $300 - 300 \\times 20\\% = 240$.\n- Nhóm $3$ là $\\{400, 400, 500\\}$, số tiền cần thanh toán là $500 + 400 = 900$.\n\nVậy tổng tiền Bờm cần thanh toán là:\n\n$$\n500 + 240 + 900 = 1640.\n$$\n\n## Subtask\n\n- 30% số điểm thỏa mãn: $n = 3;\\ 100 \\le a_i \\le 1000$.\n- 40% số điểm tiếp theo thỏa mãn: $b = 0$.\n- 30% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2025_bai1"
+}

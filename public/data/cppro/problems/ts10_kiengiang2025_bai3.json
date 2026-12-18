@@ -1,0 +1,13 @@
+{
+  "id": 2051,
+  "slug": "ts10_kiengiang2025_bai3",
+  "problem_code": "ts10_kiengiang2025_bai3",
+  "title": "TS10 Kiên Giang 2025 - Bài 3: Bội số nguyên tố",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho một số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{18}</code>) và một số nguyên dương <code class=\"language-math math-inline\">k</code> (<code class=\"language-math math-inline\">1 \\le k \\le 20</code>) là số lượng các số\nnguyên tố phân biệt <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{k}</code> (<code class=\"language-math math-inline\">2 \\le a_{i} &lt; 10^{18}</code>).</p>\n\n<p><strong>Yêu cầu:</strong> Viết chương trình tìm các số trong <code class=\"language-math math-inline\">n</code> số tự nhiên (từ 1 đến <code class=\"language-math math-inline\">n</code>), có bao nhiêu số chia\nhết cho ít nhất một trong <code class=\"language-math math-inline\">k</code> số nguyên tố đã cho.</p>\n\n<p><strong>Dữ liệu vào:</strong></p>\n\n<ul>\n<li>Dòng đầu tiên chứa hai số nguyên <code class=\"language-math math-inline\">n</code> và k.</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">k</code> số nguyên tố phân biệt: <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{k}</code>.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> In ra một số nguyên là số lượng các số tìm được, nếu không tìm thấy thì xuất số -1.</p>\n\n## Sample Input\n\n```text\n20 2\n2 5\n```\n\n## Sample Output\n\n```text\n12\n```\n\n## Note\n\n<p>Có 12 số trong khoảng từ 1 đến 20 chia hết cho ít nhất một trong hai số nguyên tố là 2 hoặc 5, đó là: 2, 4, 5, 6, 8, 10, 12, 14, 15, 16, 18, 20.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_kiengiang2025_bai3"
+}

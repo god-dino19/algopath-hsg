@@ -1,0 +1,13 @@
+{
+  "id": 1065,
+  "slug": "dtqg_thanhhoa2026_bai4",
+  "problem_code": "dtqg_thanhhoa2026_bai4",
+  "title": "ĐTQG Thanh Hoá 2026 - Bài 4: GIÁM SÁT CHIẾN DỊCH",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một trung tâm điều phối đang theo dõi một chiến dịch kéo dài $n$ ngày. Ở ngày thứ $i$, mức độ rủi ro dự báo là $a_i$. Trung tâm muốn chia toàn bộ chiến dịch thành đúng $k$ giai đoạn giám sát liên tiếp. Mỗi ngày phải thuộc đúng một giai đoạn và các giai đoạn không được chồng lấn lên nhau.\n\nNếu một giai đoạn bao phủ các ngày từ $l$ đến $r$, trung tâm phải chuẩn bị nhân lực và thiết bị theo ngày xấu nhất trong giai đoạn đó, nên chi phí của giai đoạn bằng\n\n$$\n\\max(a_l,a_{l+1},\\ldots,a_r).\n$$\n\n**Yêu cầu:** Hãy lập một kế hoạch giám sát sao cho tổng chi phí của tất cả các giai đoạn là nhỏ nhất.\n\n## Input\n\nVào từ tệp văn bản `MONITOR.INP` gồm:\n\n- Dòng đầu chứa hai số nguyên $n,k$ $(1 \\le k \\le n \\le 4000)$.\n- Dòng thứ hai chứa $n$ số nguyên dương $a_1,a_2,\\ldots,a_n$ $(1 \\le a_i \\le 10^9)$.\n\n## Output\n\nGhi ra tệp văn bản `MONITOR.OUT` gồm:\n\n- Một số nguyên là tổng chi phí nhỏ nhất.\n\n## Sample Input\n\n```text\n5 2\n3 1 4 1 5\n```\n\n## Sample Output\n\n```text\n8\n```\n\n## Subtask\n\n- Subtask 1 (15%): $k=1$.\n- Subtask 2 (15%): $k=n$.\n- Subtask 3 (20%): $n \\le 200$.\n- Subtask 4 (50%): Không có ràng buộc gì thêm.\n\n## Note\n\n- Một phương án tối ưu là chia chiến dịch thành hai giai đoạn $[1,2]$ và $[3,5]$.\n- Chi phí lần lượt là $\\max(3,1)=3$ và $\\max(4,1,5)=5$, nên tổng chi phí tối thiểu bằng $8$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thanhhoa2026_bai4"
+}

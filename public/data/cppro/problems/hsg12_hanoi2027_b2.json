@@ -1,0 +1,13 @@
+{
+  "id": 1077,
+  "slug": "hsg12_hanoi2027_b2",
+  "problem_code": "hsg12_hanoi2027_b2",
+  "title": "HSG12 Hà Nội 2027 - Bài 2: Thanh kiếm",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một trò chơi nhập vai, người chơi thu thập được $N$ thanh kiếm được đánh số từ $1$ tới $N$. Mỗi thanh kiếm $i$ có chỉ số tấn công $a_i$ và chỉ số phòng thủ $b_i$. Quy tắc để phân loại các thanh kiếm như sau:\n\n- Một thanh kiếm $i$ bị coi là vô dụng (bị thống trị hoàn toàn) nếu tồn tại một thanh kiếm $j$ khác $(j \\ne i)$ sao cho: $a_j \\ge a_i$ và $b_j \\ge b_i$;\n- Ngược lại, nếu không tồn tại bất kỳ thanh kiếm $j$ nào thống trị được thanh kiếm $i$ theo cả hai chỉ số như trên thì thanh kiếm $i$ được coi là hữu dụng.\n\nBiết rằng không có hai thanh kiếm nào trùng nhau cả hai chỉ số (tức là không tồn tại $i \\ne j$ sao cho $a_i=a_j$ và $b_i=b_j$).\n\n**Yêu cầu:** Hãy đếm số lượng thanh kiếm hữu dụng.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `THANHKIEM.INP`:\n\n- Dòng đầu tiên chứa một số nguyên dương $N$ $(1 \\le N \\le 10^5)$;\n- $N$ dòng tiếp theo, dòng thứ $i$ chứa hai số nguyên dương $a_i,b_i$ $(1 \\le a_i,b_i \\le 10^9)$ lần lượt là chỉ số tấn công và phòng thủ của thanh kiếm thứ $i$.\n\n## Output\n\nKết quả ghi ra tệp văn bản `THANHKIEM.OUT`:\n\n- Một số nguyên dương là kết quả bài toán.\n\n## Sample Input\n\n```text\n4\n3 2\n2 4\n4 1\n1 3\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\nThanh kiếm $1,2,3$ là hữu dụng.\n\nThanh kiếm $4$ $(1,3)$ bị thanh kiếm $2$ $(2,4)$ thống trị hoàn toàn vì $2 \\ge 1$ và $4 \\ge 3$, do đó vô dụng.\n\n## Subtask\n\n- Có $80\\%$ số test ứng với $80\\%$ số điểm có $N \\le 1000$;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hanoi2027_b2"
+}

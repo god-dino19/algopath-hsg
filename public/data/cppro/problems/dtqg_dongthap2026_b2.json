@@ -1,0 +1,13 @@
+{
+  "id": 626,
+  "slug": "dtqg_dongthap2026_b2",
+  "problem_code": "dtqg_dongthap2026_b2",
+  "title": "Chọn ĐTQG Đồng Tháp 2026 - Bài 2",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một cây gồm $n$ đỉnh. Mỗi đỉnh có một trong hai màu: đen hoặc trắng. Bạn cần xóa toàn bộ $n$ đỉnh của cây bằng cách sử dụng một trong hai thao tác sau:\n\n- Thay đổi màu của một đỉnh.\n- Chọn một đỉnh có màu $c$. Khi đó, nhóm các đỉnh có màu $c$ có thể đi tới từ đỉnh đã chọn thông qua các đỉnh cùng màu $c$ sẽ bị xóa hoàn toàn khỏi cây.\n\nHãy tìm số thao tác ít nhất để xóa toàn bộ cây.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $n$ — số lượng đỉnh của cây $(1 \\le n \\le 200\\,000)$.\n- Dòng tiếp theo chứa xâu $s_1s_2\\ldots s_n$ có độ dài $n$, chỉ gồm các ký tự `0` và `1`. Nếu ký tự thứ $i$ là `0` thì đỉnh thứ $i$ có màu trắng, ngược lại đỉnh đó có màu đen.\n- $n-1$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $a_i$ và $b_i$, mô tả một cạnh của cây $(1 \\le a_i,b_i \\le n)$.\n\nDữ liệu đảm bảo các cạnh đã cho tạo thành một cây hợp lệ.\n\n## Output\n\nIn ra một số nguyên duy nhất — số thao tác ít nhất cần thiết để xóa toàn bộ cây.\n\n## Sample Input\n\n```text\n4\n1000\n1 2\n1 3\n1 4\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Subtask\n\n- Subtask 1 (25% số điểm): $n \\le 2000$.\n- Subtask 2 (25% số điểm): Bậc của mỗi đỉnh không vượt quá $2$.\n- Subtask 3 (25% số điểm): Tồn tại đúng một đỉnh có bậc bằng $n-1$.\n- Subtask 4 (25% số điểm): $n \\le 200\\,000$.\n\n## Note\n\nCó thể thực hiện $2$ thao tác như sau:\n\n- Đổi màu đỉnh $1$ thành màu trắng.\n- Chọn đỉnh $1$ để xóa toàn bộ cây.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2026_b2"
+}

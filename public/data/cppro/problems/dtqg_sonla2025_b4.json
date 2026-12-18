@@ -1,0 +1,13 @@
+{
+  "id": 2095,
+  "slug": "dtqg_sonla2025_b4",
+  "problem_code": "dtqg_sonla2025_b4",
+  "title": "ĐTQG Sơn La 2025 - Bài 4: Bể cá cảnh",
+  "difficulty": "hard_mid",
+  "full_score": "1550.00",
+  "statement_format": "markdown",
+  "statement_md": "Tí có một khối san hô mà mặt đáy được chia thành ~m \\times  n~ ô vuông đơn vị (~m~ hàng, ~n~ cột). Trên ô vuông ở hàng ~i~ cột ~j~ có cột san hô với chiều cao là một số nguyên ~h_{ij}~. Tí sử dụng khối san hô này để thiết kế bể cá cảnh.\n\n![Bể kính bao quanh các cột san hô; cột cao nhất nhô lên khỏi bể](/martor/0bfe260a-3761-4fe4-9e44-a000734859bf.png)\n\nTí chọn một số nguyên dương ~H~ rồi cắt 4 tấm kính hình chữ nhật (2 tấm có kích thước ~m \\times  H~ và 2 tấm có kích thước ~n \\times  H~) để ghép bốn xung quanh khối san hô tạo thành bể cá có chiều cao ~H~. Với bể cá này, khi đổ nước vào, mực nước cao tối đa là ~H~. Những ô có ~h_{ij} \\ge  H~, thể tích nước bên trên nó bằng 0, những ô có ~h_{ij} < H~, thể tích nước bên trên nó tối đa là ~H - h_{ij}~. Như vậy, tổng thể tích nước tối đa của bể là:\n\n~V(H)~ = tổng của ~\\max(H-h_{ij},0)~ với mọi ~i=1,\\ldots,m~, ~j=1,\\ldots,n~.\n\n**Yêu cầu:** Cho trước số nguyên dương ~X~, hãy tìm chiều cao tối thiểu ~H~ để ~V(H)\\ge X~.\n\n## Input\n\nNhập từ tệp văn bản `AQUARIUM.INP` có cấu trúc như sau:\n\n- Dòng đầu chứa ba số nguyên ~m, n, X~ (~1 \\le  m, n \\le  10^{6}, m \\times  n \\le  10^{6}, 1 \\le  X \\le  10^{18}~);\n- Dòng thứ ~i~ trong ~m~ dòng tiếp theo chứa ~n~ số nguyên ~h_{i1}, h_{i2}, \\ldots, h_{in}~ (~1 \\le  h_{ij} \\le  10^{9}~).\n\n## Output\n\nGhi ra tệp văn bản `AQUARIUM.OUT` một số nguyên ~H~ nhỏ nhất mà ~V(H)\\ge X~.\n\n## Sample Input\n\n```text\n2 3 10\n1 4 6\n2 1 3\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\nVới ~H = 4~ sẽ có ~V(4)=9~.\n\nVới ~H = 5~ sẽ có ~V(5)=14~.\n\nVậy số ~H~ nhỏ nhất là 5.\n\n## Giới hạn\n\n- Subtask #1: ~50\\%~ số điểm của bài có ~1 \\le  m, n \\le  100, h_{ij} \\le  1000, X \\le  10^{6}~;\n- Subtask #2: ~30\\%~ số điểm tiếp theo có ~1 \\le  m, n \\le  1000, h_{ij} \\le  10^{6}, X \\le  10^{9}~;\n- Subtask #3: ~20\\%~ số điểm còn lại không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2025_b4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1146,
+  "slug": "dtqg_dhsphn2026_bai2",
+  "problem_code": "dtqg_dhsphn2026_bai2",
+  "title": "ĐTQG Đại học Sư Phạm Hà Nội 2026 - Bài 2: Mái che",
+  "difficulty": "easy",
+  "full_score": "2500.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên một trục số có $n$ đống thóc. Đống thứ $i$ nằm tại vị trí $x_i$ và có lượng thóc $v_i$. Nhiều đống thóc có thể cùng vị trí.\n\nMột mái che là một đoạn đóng có độ dài $d$. Một đống thóc nằm trên mái che, kể cả tại hai đầu mút, được xem là được phủ. Trong mỗi truy vấn, bạn được đặt đúng $k$ mái che có cùng độ dài $d$. Nếu một đống thóc được nhiều mái che phủ thì lượng thóc của nó cũng chỉ được tính một lần.\n\nHãy tìm tổng lượng thóc lớn nhất có thể được phủ trong mỗi truy vấn.\n\n## Input\n\n- Dòng đầu chứa hai số nguyên $n$ và $q$ ($1\\le n\\le 10^5$, $1\\le q\\le 20$).\n- Dòng thứ hai chứa $n$ số nguyên $x_1,x_2,\\ldots,x_n$ ($0\\le x_i\\le 10^9$).\n- Dòng thứ ba chứa $n$ số nguyên $v_1,v_2,\\ldots,v_n$ ($1\\le v_i\\le 10^9$).\n- Mỗi dòng trong $q$ dòng tiếp theo chứa hai số nguyên $k$ và $d$ ($1\\le k\\le n$, $0\\le d\\le 10^9$).\n\n## Output\n\nVới mỗi truy vấn, in ra trên một dòng tổng lượng thóc lớn nhất có thể được phủ.\n\n## Sample Input\n\n```text\n5 3\n0 2 3 8 10\n5 4 7 6 3\n1 2\n2 2\n1 10\n```\n\n## Sample Output\n\n```text\n11\n20\n25\n```\n\n## Note\n\nỞ truy vấn đầu, đặt mái che trên đoạn $[1,3]$ để phủ hai đống tại vị trí $2$ và $3$, thu được $4+7=11$ đơn vị thóc.\n\nỞ truy vấn thứ hai, có thể dùng thêm mái che $[8,10]$, nên tổng lượng thóc được phủ là $11+6+3=20$.\n\nỞ truy vấn cuối, một mái che dài $10$ phủ được tất cả các đống thóc.\n\n## Subtask\n\n- **Subtask 1 (50%)**: $n\\le 5000$.\n- **Subtask 2 (50%)**: Không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dhsphn2026_bai2"
+}

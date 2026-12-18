@@ -1,0 +1,13 @@
+{
+  "id": 1231,
+  "slug": "dtqg_gialai2026_bai3",
+  "problem_code": "dtqg_gialai2026_bai3",
+  "title": "ĐTQG Gia Lai 2026 - Bài 3: ROBOT ĐỊA HÌNH",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Một robot địa hình đang thực hiện nhiệm vụ khảo sát $n$ trạm, các trạm được đánh số từ $1$ đến $n$. Trạm thứ $i$ có độ cao là $a_i$.\n\nMột danh sách khảo sát gồm $k$ trạm $x_1,x_2,\\ldots,x_k$ $(1 \\le x_1 < x_2 < \\ldots < x_k \\le n)$ được gọi là đường đi phù hợp nếu thỏa mãn một trong các điều kiện sau:\n\n1. Chỉ khảo sát duy nhất một trạm $(k=1)$.\n2. Độ cao của các trạm theo thứ tự là dãy tăng dần hoặc dãy giảm dần.\n3. Tồn tại chỉ số $p$ $(1<p<k)$ sao cho\n\n$$\na[x_1] < a[x_2] < \\ldots < a[x_{p-1}] < a[x_p] > a[x_{p+1}] > \\ldots > a[x_k],\n$$\n\nvới $k \\ge 3$.\n\nKhi đến khảo sát tại trạm $i$, robot được nạp thêm số năng lượng đúng bằng tổng các chữ số của $a_i$.\n\nGọi $S$ là tổng mức năng lượng robot nhận được từ một đường đi phù hợp.\n\nYêu cầu: Hãy tìm mức năng lượng $S$ lớn nhất robot có thể nhận được.\n\n## Input\n\n- Dòng đầu chứa số nguyên dương $n$ $(n \\le 10^5)$.\n- Dòng thứ hai chứa $n$ số nguyên dương $a_1,a_2,\\ldots,a_n$ $(a_i \\le 10^9)$.\n\nCác số trên cùng dòng được ghi cách nhau một dấu cách.\n\n## Output\n\nGhi ra một số nguyên duy nhất là kết quả của bài toán.\n\n## Sample Input 1\n\n```text\n9\n15 28 28 9 35 29 18 7 2\n```\n\n## Sample Output 1\n\n```text\n53\n```\n\n## Note 1\n\nChọn dãy trạm $[15,28,35,29,18,7,2]$ (tăng từ $15$ đến $35$ rồi giảm dần xuống $2$).\n\n$$\nS_{max}=(1+5)+(2+8)+(3+5)+(2+9)+(1+8)+7+2=53.\n$$\n\n## Sample Input 2\n\n```text\n6\n9 11 13 24 24 26\n```\n\n## Sample Output 2\n\n```text\n29\n```\n\n## Note 2\n\nChọn dãy trạm $[9,11,13,24,26]$ (tăng từ $9$ đến $26$).\n\n$$\nS_{max}=9+(1+1)+(1+3)+(2+4)+(2+6)=29.\n$$\n\n## Subtask\n\n- Có 30% số điểm tương ứng với $n \\le 20$.\n- Có 30% số điểm tương ứng với $20<n\\le2000$.\n- 40% số điểm còn lại với $2000<n\\le10^5;\\ a_i\\le10^9$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_gialai2026_bai3"
+}

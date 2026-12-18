@@ -1,0 +1,13 @@
+{
+  "id": 755,
+  "slug": "thhv_2026_k11_bai1",
+  "problem_code": "thhv_2026_k11_bai1",
+  "title": "Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11 - Bài 1: Đếm đảo",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Minh đang khảo sát $N$ vùng biển, được đánh số từ $1$ đến $N$. Vùng biển thứ $i$ có $c_i$ hòn đảo, diện tích của các đảo lần lượt là $S_{i,1},S_{i,2},\\ldots,S_{i,c_i}$ mét vuông.\n\nMinh có $Q$ truy vấn. Với mỗi truy vấn cho một số nguyên $A$, Minh chỉ xét những hòn đảo có diện tích ít nhất $A$ mét vuông.\n\nHãy tìm vùng biển có nhiều đảo được xét nhất. Nếu có nhiều vùng biển cùng đạt số lượng lớn nhất, hãy chọn vùng biển có chỉ số lớn nhất.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $N$ và $Q$ $(1 \\le N,Q \\le 10^5)$, lần lượt là số vùng biển và số truy vấn.\n- Trong $N$ dòng tiếp theo, dòng thứ $i$ mô tả vùng biển thứ $i$. Dòng này bắt đầu bằng số nguyên $c_i$ $(1 \\le c_i \\le 3\\cdot 10^5)$, tiếp theo là $c_i$ số nguyên $S_{i,1},S_{i,2},\\ldots,S_{i,c_i}$ $(1 \\le S_{i,j} \\le 10^9)$, là diện tích các đảo của vùng biển đó.\n- Trong $Q$ dòng cuối cùng, mỗi dòng chứa một số nguyên $A$ $(1 \\le A \\le 10^9)$, là ngưỡng diện tích của một truy vấn.\n\nGọi\n\n$$\nT=c_1+c_2+\\cdots+c_N\n$$\n\nlà tổng số đảo. Dữ liệu đảm bảo $T\\le 3\\cdot 10^5$.\n\n## Output\n\nVới mỗi truy vấn, in ra một dòng chứa chỉ số của vùng biển có số lượng đảo với diện tích ít nhất $A$ lớn nhất. Nếu có nhiều vùng biển thỏa mãn, in ra chỉ số lớn nhất trong số đó.\n\n## Sample Input\n```\n4 5\n5 2 5 5 9 12\n4 1 5 8 12\n3 6 6 15\n5 3 4 10 10 11\n5\n10\n12\n13\n1\n```\n\n## Sample Output\n```\n1\n4\n3\n3\n4\n```\n\n## Subtask\n\n- **Subtask 1 (20 điểm):** $N,T,Q\\le 1000$.\n- **Subtask 2 (20 điểm):** $S_{i,j},A\\le 10$.\n- **Subtask 3 (20 điểm):** $N\\le 2$.\n- **Subtask 4 (20 điểm):** $N\\le 25$.\n- **Subtask 5 (20 điểm):** Không có ràng buộc thêm.\n\n## Note\n\n- Với $A=5$, số đảo được xét của bốn vùng biển lần lượt là $4,3,3,3$, nên đáp án là vùng biển $1$.\n- Với $A=10$, vùng biển $4$ có $3$ đảo được xét, nhiều nhất trong bốn vùng biển.\n- Với $A=12$, các vùng biển $1,2,3$ cùng có $1$ đảo được xét, nên chọn vùng biển có chỉ số lớn nhất là $3$.\n- Với $A=1$, vùng biển $1$ và vùng biển $4$ cùng có $5$ đảo được xét, nên đáp án là $4$.",
+  "statement_pdf_url": "/pdf/bcb556db-6c63-4325-8e25-21f5b91244b6.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/thhv_2026_k11_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2144,
+  "slug": "dtqg_tphcm2025_b5",
+  "problem_code": "dtqg_tphcm2025_b5",
+  "title": "ĐTQG TP.HCM 2025 - Ngày 2 - Bài 2: Ảnh đẹp",
+  "difficulty": "hard",
+  "full_score": "2250.00",
+  "statement_format": "markdown",
+  "statement_md": "Một trung tâm nghệ thuật tổ chức một cuộc thi ảnh đẹp với ~N~ bức ảnh của các thí sinh đăng ký tham dự. Những bức ảnh đặc sắc sẽ được chọn trưng bày. Mỗi bức ảnh được đánh giá bởi hai tiêu chí: độ sắc nét và độ sáng tạo. Biết rằng bức ảnh thứ ~i~ có điểm sắc nét là ~S_i~ và điểm sáng tạo là ~T_i~ (~i = 1, 2, \\dots, N~). Hội đồng đánh giá có ~Q~ cặp giám khảo là ~M_j~ và ~N_j~ (~j = 1, 2, \\dots, Q~). Mỗi cặp giám khảo có những tiêu chí đánh giá khác nhau, trong đó:\n\n- Giám khảo ~M_j~ đánh giá riêng lẻ từng tiêu chí. Một bức ảnh được giám khảo này chấp nhận nếu có điểm sắc nét ít nhất ~X_j~ điểm và điểm sáng tạo ít nhất ~Y_j~ điểm;\n- Giám khảo ~N_j~ chỉ quan tâm đến tổng thể. Một bức ảnh được giám khảo này chấp nhận nếu tổng điểm sắc nét và sáng tạo ít nhất ~Z_j~ điểm.\n\nVới mỗi cặp giám khảo, một bức ảnh sẽ được chọn trưng bày nếu cả hai người đều chấp nhận.\n\nCho trước điểm sắc nét, điểm sáng tạo của ~N~ bức ảnh và tiêu chí đánh giá của ~Q~ cặp giám khảo, hãy viết chương trình xác định có bao nhiêu bức ảnh sẽ được chọn trưng bày ứng với mỗi cặp giám khảo.\n\n## Input\n\nVào từ file ANHDEP.INP:\n\n- Dòng đầu gồm hai số nguyên ~N, Q~ (~1 \\le N, Q \\le 10^5~);\n- ~N~ dòng tiếp theo, mỗi dòng gồm hai số nguyên ~S_i, T_i~ là điểm sắc nét và điểm sáng tạo của bức ảnh ~i~ (~0 \\le S_i, T_i \\le 10^9~; ~i=1, 2, \\dots, N~);\n- ~Q~ dòng tiếp theo, mỗi dòng gồm ba số nguyên ~X_j, Y_j, Z_j~ (~0 \\le X_j, Y_j \\le 10^9~; ~0 \\le Z_j \\le 2 \\times 10^9~; ~j=1, 2, \\dots, Q~).\n\n## Output\n\nGhi ra file ANHDEP.OUT gồm ~Q~ dòng, dòng ~j~ chứa một số nguyên duy nhất là số lượng bức ảnh được chọn trưng bày ứng với cặp giám khảo thứ ~j~.\n\n## Ràng buộc\n\n- **Subtask 1 (~20\\%~):** ~N, Q \\le 3 \\times 10^3~\n- **Subtask 2 (~20\\%~):** ~0 \\le S_i, T_i, X_j, Y_j \\le 10^5, Z_j = 0~\n- **Subtask 3 (~20\\%~):** ~0 \\le S_i, T_i, X_j, Y_j \\le 10^5, Z_j \\le 2 \\times 10^5~\n- **Subtask 4 (~40\\%~):** Không có giới hạn gì thêm\n\n## Sample Input\n\n```text\n4 3\n30 50\n60 20\n40 70\n20 90\n20 20 60\n50 10 100\n10 80 110\n```\n\n## Sample Output\n\n```text\n4\n0\n1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2025_b5"
+}

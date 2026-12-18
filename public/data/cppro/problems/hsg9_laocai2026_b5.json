@@ -1,0 +1,13 @@
+{
+  "id": 1823,
+  "slug": "hsg9_laocai2026_b5",
+  "problem_code": "hsg9_laocai2026_b5",
+  "title": "HSG9 Lào Cai 2026 - Bài 5",
+  "difficulty": "medium",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một sân Pickleball nhận được nhiều đơn đặt sân từ <code class=\"language-math math-inline\">N</code> đội chơi. Các đội chơi muốn sử dụng\nsân bóng trong khoảng thời gian từ <code class=\"language-math math-inline\">a_{i}</code> đến <code class=\"language-math math-inline\">b_{i}</code> và trả số tiền <code class=\"language-math math-inline\">c_{i}</code>. Em hãy giúp chủ sân tính\ntoán để sắp xếp lịch thuê sân làm sao nhận được nhiều tiền nhất và thỏa mãn điều kiện hai\nđội bất kỳ không sử dụng sân cùng lúc. Một lượt có thể bắt đầu đúng lúc lượt trước kết thúc.</p>\n\n<p><strong>Dữ liệu vào:</strong></p>\n\n<ul>\n<li>Dòng đầu là số nguyên dương <code class=\"language-math math-inline\">N</code>, là số đội đặt sân (<code class=\"language-math math-inline\">1 &lt; N \\le 3000</code>);</li>\n<li><code class=\"language-math math-inline\">N</code> dòng sau mỗi dòng gồm 3 chỉ số <code class=\"language-math math-inline\">a_{i}</code>, <code class=\"language-math math-inline\">b_{i}</code>, <code class=\"language-math math-inline\">c_{i}</code> (<code class=\"language-math math-inline\">1 \\le a_{i}, b_{i}, c_{i} \\le 10^{4}</code>).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Số tiền lớn nhất mà chủ sân nhận được.</p>\n\n## Sample Input\n\n```text\n4\n1 2 7\n3 4 3\n2 5 3\n3 5 9\n```\n\n## Sample Output\n\n```text\n16\n```\n\n## Note\n\n<p>Chọn đội đặt lịch (1 2 7) và đội đặt lịch (3 5 9) có tổng tiền lớn nhất là <code class=\"language-math math-inline\">7 + 9 = 16</code>.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 20% số test/điểm ứng với <code class=\"language-math math-inline\">1 \\le N \\le 100</code>;</li>\n<li>Có 80% số test/điểm ứng với <code class=\"language-math math-inline\">100 &lt; N \\le 3000</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_laocai2026_b5"
+}

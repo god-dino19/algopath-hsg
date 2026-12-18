@@ -1,0 +1,34 @@
+[
+  {
+    "id": 6217,
+    "problem_code": "hsg9_nghean2027_banga_b1",
+    "title": "HSG9 Nghệ An 2027 - Bảng A - Bài 1: Phép chia có dư",
+    "points": 60.0,
+    "public_slug": "hsg9_nghean2027_banga_b1",
+    "problem_url": "/problems/hsg9_nghean2027_banga_b1"
+  },
+  {
+    "id": 6218,
+    "problem_code": "hsg9_nghean2027_banga_b2",
+    "title": "HSG9 Nghệ An 2027 - Bảng A - Bài 2: Đếm cặp số hạng",
+    "points": 50.0,
+    "public_slug": "hsg9_nghean2027_banga_b2",
+    "problem_url": "/problems/hsg9_nghean2027_banga_b2"
+  },
+  {
+    "id": 6219,
+    "problem_code": "hsg9_nghean2027_banga_b3",
+    "title": "HSG9 Nghệ An 2027 - Bảng A - Bài 3: Thống kê mức sử dụng điện",
+    "points": 50.0,
+    "public_slug": "hsg9_nghean2027_banga_b3",
+    "problem_url": "/problems/hsg9_nghean2027_banga_b3"
+  },
+  {
+    "id": 6220,
+    "problem_code": "hsg9_nghean2027_banga_b4",
+    "title": "HSG9 Nghệ An 2027 - Bảng A - Bài 4: Chọn số trên ba dãy số",
+    "points": 40.0,
+    "public_slug": "hsg9_nghean2027_banga_b4",
+    "problem_url": "/problems/hsg9_nghean2027_banga_b4"
+  }
+]

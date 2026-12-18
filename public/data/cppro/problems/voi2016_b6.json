@@ -1,0 +1,13 @@
+{
+  "id": 2355,
+  "slug": "voi2016_b6",
+  "problem_code": "voi2016_b6",
+  "title": "VOI 16 Bài 6: Đốn cây",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Hùng đang làm việc trong Công ty cao su X. Công ty có rừng cây cao su rất rộng, với những hàng cây cao su trồng cách đều thẳng tắp. Theo định kỳ, người ta thường phải chặt hạ cả hàng cây cao su đã hết hạn khai thác để trồng thay thế bằng hàng cây mới. Hùng phát hiện một bài toán tin học liên quan đến vấn đề này: Một nhóm công nhân được giao nhiệm vụ chặt hạ hàng cây gồm $N$ cây được trồng dọc theo một đường thẳng với khoảng cách cố định giữa hai cây liên tiếp. Nếu các công nhân cưa đổ một cây, họ có thể cho nó đổ về phía bên phải hoặc bên trái dọc theo hàng cây. Một cây khi đổ có thể lật đổ cây khác bị nó rơi vào và có thể làm đổ nhiều cây khác, theo hiệu ứng lan truyền domino. Sau khi khảo sát kỹ, Hùng đã mô tả được hiệu ứng lan truyền domino như sau: Giả sử các cây trên hàng cây được đánh số từ $1$ đến $N$, từ trái qua phải và chiều cao của cây $i$ là $h_i$ $(1 \\le i \\le N)$\n\n- Nếu cây $i$ đổ về bên trái thì tất cả các cây $j$ với $i - h_i < j < i$ cũng sẽ đổ;\n- Nếu cây $i$ đổ về bên phải thì tất cả các cây $j$ với $i < j < i + h_i$ cũng sẽ đổ;\n- Mỗi cây chỉ đổ một lần về bên trái hoặc bên phải.\n\nDo đó, bài toán đặt ra đối với Hùng là: Xác định số lượng nhỏ nhất các cây mà các công nhân cần cưa đổ đảm bảo hạ đổ toàn bộ hàng cây.\n\n**Yêu cầu:** Giúp Hùng giải quyết bài toán đặt ra.\n\n## Input\n\nVào từ file văn bản `DONCAY.INP`:\n\n- Dòng đầu tiên ghi số nguyên dương $N$;\n- Dòng thứ hai chứa $N$ số nguyên dương $h_1, h_2, \\ldots, h_N$ được ghi cách nhau bởi dấu cách, mỗi số không vượt quá $10^6$.\n\n## Output\n\nGhi ra file văn bản `DONCAY.OUT`:\n\n- Dòng đầu tiên ghi số nguyên dương $k$ là số lượng cây mà các công nhân cần cưa đổ;\n- Dòng thứ hai ghi dãy số nguyên $c_1, c_2, \\ldots, c_k$, trong đó $|c_j|$ $(1 \\le j \\le k)$ là dãy chỉ số của các cây theo thứ tự các công nhân phải lần lượt cưa đổ. $c_j$ là số dương nếu cây cần cho đổ về bên phải và là số âm nếu cây cần cho đổ về bên trái. Nếu có nhiều cách thì chỉ cần đưa ra một cách tuỳ ý.\n\n## Sample Input\n```\n5\n1 2 3 1 1\n```\n\n## Sample Output\n```\n2\n3 -2\n```\n\n## Subtask\n\n- Có $40\\%$ số test ứng với $40\\%$ số điểm của bài có $1 \\le N \\le 10000$.\n- Có $40\\%$ số test khác ứng với $40\\%$ số điểm của bài có $1 \\le N \\le 100000$.\n- Có $20\\%$ số test còn lại ứng với $20\\%$ số điểm của bài có $1 \\le N \\le 4000000$.\n\n## Note\n\n**Chú ý:** Còn một cách đốn cây khác: Cưa hai cây $1$ và $2$ và đều cho đổ về bên phải.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2016_b6"
+}

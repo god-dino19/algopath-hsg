@@ -1,0 +1,13 @@
+{
+  "id": 1066,
+  "slug": "dtqg_thanhhoa2026_bai5",
+  "problem_code": "dtqg_thanhhoa2026_bai5",
+  "title": "ĐTQG Thanh Hoá 2026 - Bài 5: TRẠM PHỤC VỤ",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Có $n$ điểm dân cư nằm trên một con đường thẳng, theo thứ tự từ trái sang phải. Điểm thứ $i$ có tọa độ $x_i$ và nhu cầu phục vụ $w_i$. Cần chia dãy điểm dân cư thành đúng $K$ nhóm liên tiếp, mỗi nhóm không rỗng. Trong mỗi nhóm phải đặt đúng một trạm tại tọa độ của một điểm dân cư thuộc nhóm đó. Nếu chọn điểm $j$ làm vị trí đặt trạm thì ngoài chi phí phục vụ, còn phải trả thêm một khoản chi phí mở trạm cố định là $c_j$.\n\nNếu điểm $i$ được phục vụ bởi trạm đặt tại điểm $j$, chi phí là\n\n$$\nw_i\\cdot |x_i-x_j|.\n$$\n\n**Yêu cầu:** Hãy tìm tổng chi phí nhỏ nhất.\n\n## Input\n\nVào từ tệp văn bản `STATION.INP` gồm:\n\n- Dòng đầu chứa hai số nguyên $n,K$.\n- Dòng thứ hai chứa $n$ số nguyên tăng nghiêm ngặt $x_1,x_2,\\ldots,x_n$.\n- Dòng thứ ba chứa $n$ số nguyên $w_1,w_2,\\ldots,w_n$.\n- Dòng thứ tư chứa $n$ số nguyên $c_1,c_2,\\ldots,c_n$.\n\n## Output\n\nGhi ra tệp văn bản `STATION.OUT` gồm:\n\n- Một số nguyên là tổng chi phí nhỏ nhất.\n\n## Constraints\n\n$$\n1 \\le K \\le \\min(30,n),\\qquad\n1 \\le n \\le 20000,\n$$\n\n$$\n0 \\le x_1 < x_2 < \\cdots < x_n \\le 10^5,\n$$\n\n$$\n1 \\le w_i \\le 10000,\\qquad\n0 \\le c_i \\le 10^9.\n$$\n\n## Sample Input\n\n```text\n4 2\n1 4 7 9\n2 1 3 2\n5 1 4 2\n```\n\n## Sample Output\n\n```text\n15\n```\n\n## Subtask\n\n- Subtask 1 (15%): $n \\le 300$.\n- Subtask 2 (15%): $K=1$.\n- Subtask 3 (20%): $c_i=0$ với mọi $i$.\n- Subtask 4 (50%): Không có ràng buộc gì thêm.\n\n## Note\n\n- Một phương án tối ưu là chia sau điểm thứ $2$.\n- Nhóm $[1,2]$ đặt trạm tại điểm $2$, có chi phí phục vụ $6$ và chi phí mở trạm là $1$, tổng là $7$.\n- Nhóm $[3,4]$ đặt trạm tại điểm $4$, có chi phí phục vụ $6$ và chi phí mở trạm là $2$, tổng là $8$.\n- Tổng chi phí là $15$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thanhhoa2026_bai5"
+}

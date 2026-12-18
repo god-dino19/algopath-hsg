@@ -1,0 +1,13 @@
+{
+  "id": 497,
+  "slug": "ts10_cantho2026_bai2",
+  "problem_code": "ts10_cantho2026_bai2",
+  "title": "TS10 Cần Thơ 2026 - Bài 2: Số lượng hàng tồn kho",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một cửa hàng văn phòng phẩm cần thống kê số lượng các mặt hàng tồn kho có số lượng ít để có thể kịp thời nhập thêm các mặt hàng này phục vụ cho năm học mới.\n\nHiện tại cửa hàng có ~n~ mặt hàng được đánh số thứ tự từ ~1~ đến ~n~, mặt hàng thứ ~i~ đang có số lượng tồn kho là ~a_i~.\n\nHãy xác định số lượng mặt hàng có số lượng tồn kho ít hơn ~k~.\n\n## Input\n\nVào từ tệp văn bản `SOLUONG.INP`, có cấu trúc như sau:\n\n- Dòng đầu tiên chứa hai số nguyên dương ~n~ và ~k~ ~(n \\le 100; k \\le 10^3)~.\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, \\ldots, a_n~, mỗi số có giá trị không vượt quá ~10^9~.\n\n## Output\n\nGhi ra tệp văn bản `SOLUONG.OUT` một số nguyên là số lượng mặt hàng có số lượng tồn kho ít hơn ~k~.\n\n## Sample Input\n```text\n7 3\n1 7 2 1 3 5 4\n```\n\n## Sample Output\n```text\n3\n```\n\n## Subtask\n- ~100\\%~ số test thỏa mãn ~n \\le 100~, ~k \\le 10^3~ và ~a_i \\le 10^9~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_cantho2026_bai2"
+}

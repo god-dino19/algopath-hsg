@@ -1,0 +1,13 @@
+{
+  "id": 1174,
+  "slug": "dtqg_tphcm2026_bai6",
+  "problem_code": "dtqg_tphcm2026_bai6",
+  "title": "ĐTQG TPHCM 2026 - Bài 6: DRONE",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Nguồn: [user:___hazelh]\n\nCó $N$ trạm được biểu diễn là các điểm trên mặt phẳng tọa độ $Oxy$. Điểm thứ $i$ được biểu diễn bởi $(X_i,Y_i)$.\n\nChi phí giữa hai trạm $i$ và $j$ ($i\\ne j$) là khoảng cách Manhattan:\n\n$$\n|X_i-X_j|+|Y_i-Y_j|.\n$$\n\nKhoảng cách của hai điểm $i$ và $j$ cũng là khoảng cách của hai điểm $j$ và $i$.\n\nTrong\n\n$$\n\\frac{N(N-1)}{2}\n$$\n\nchi phí, cần biết $K$ mức chi phí nhỏ nhất.\n\nYêu cầu: In $K$ chi phí nhỏ nhất.\n\n## Input\n\nDòng đầu chứa hai số nguyên $N,K$.\n\n$N$ dòng tiếp theo, dòng thứ $i$ gồm hai số $X_i,Y_i$.\n\n## Output\n\nIn ra $K$ dòng.\n\nDòng thứ $k$ ($1\\le k\\le K$) in ra chi phí nhỏ thứ $k$.\n\n## Sample Input\n\n```\n4 3\n0 0\n1 0\n0 2\n3 3\n```\n\n## Sample Output\n\n```\n1\n2\n3\n```\n\n## Note\n\n$d(1,2)=|0-1|+|0-0|=1$.\n\n$d(1,3)=|0-0|+|0-2|=2$.\n\n$d(2,3)=|1-0|+|0-2|=3$.\n\n$d(3,4)=4$; $d(2,4)=5$; $d(1,4)=6$.\n\n## Subtask\n\n- Subtask 1 (15%): $N\\le1000$.\n- Subtask 2 (15%): $Y_i=0$ với mọi $1\\le i\\le N$.\n- Subtask 3 (15%): $K=1$.\n- Subtask 4 (15%): $K\\le10$.\n- Subtask 5 (40%): Không có ràng buộc bổ sung.\n\nRàng buộc chung:\n\n- $N\\le10^5$.\n- $1\\le K\\le\\min\\left(10^5,\\frac{N(N-1)}2\\right)$.\n- $-10^9\\le X_i,Y_i\\le10^9$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2026_bai6"
+}

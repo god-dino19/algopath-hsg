@@ -1,0 +1,13 @@
+{
+  "id": 856,
+  "slug": "dtqg_angiang2026_bai4",
+  "problem_code": "dtqg_angiang2026_bai4",
+  "title": "ĐTQG An Giang 2026 - Vòng 2 - Bài 4: SUM",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "# SUM\n\nAlice có một dãy ~N~ số nguyên, số nguyên thứ ~i~ ~(i \\le N)~ là ~A[i]~ ~(A[i] \\le 10^9)~. Có ~Q~ truy vấn, truy vấn thứ ~i~ ~(i \\le Q)~ có dạng:\n\n- ~1~ ~pos~ ~val~: đổi giá trị của ~A[pos]~ thành ~val~.\n- ~2~ ~l~ ~r~ ~k~: Với tổng mọi ~(A[i] + A[j])^k~ với ~(i,j)~ thuộc đoạn ~(l,r)~.\n\nLưu ý: cặp ~(i,j)~ và cặp ~(j,i)~ là hai cặp khác nhau.\n\nYêu cầu: Hãy giúp Alice tính các truy vấn loại ~2~.\n\n## Input\n\n- Dòng đầu tiên gồm ~2~ số nguyên ~N,Q~ ~(N,Q \\le 2 \\times 10^5)~.\n- Dòng thứ hai chứa ~N~ số nguyên ~A[1],A[2],\\ldots,A[N]~.\n- ~Q~ dòng tiếp theo, dòng thứ ~i~ ~(i \\le Q)~ là truy vấn thứ ~i~.\n- Truy vấn loại ~1~ biểu diễn dạng: ~1~ ~pos~ ~val~ ~(pos \\le N~ và ~val \\le 10^9)~.\n- Truy vấn loại ~2~ biểu diễn dạng: ~2~ ~l~ ~r~ ~k~ ~(1 \\le l \\le r \\le N~ và ~k \\le 5)~.\n\n## Output\n\n- Gồm nhiều dòng, mỗi dòng trả lời cho một truy vấn loại ~2~.\n- Do kết quả có thể rất lớn, hãy in kết quả theo modulo ~10^9 + 7~.\n\n\n## Sample Input\n\n```\n3 3\n1 2 3\n2 1 3 1\n1 2 0\n2 1 2 2\n```\n\n## Sample Output\n\n```\n36\n6\n```\n\n## Subtask\n\n- ~25\\%~ số điểm ứng với ~k = 1~ cho mọi thao tác loại ~2~.\n- ~25\\%~ số điểm ứng với ~k \\le 2~ cho mọi thao tác loại ~2~.\n- ~25\\%~ số điểm ứng với ~k \\le 3~ cho mọi thao tác loại ~2~.\n- ~25\\%~ số điểm còn lại không bị ràng buộc.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2026_bai4"
+}

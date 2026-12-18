@@ -1,0 +1,13 @@
+{
+  "id": 102,
+  "slug": "ts10_dhvinh2026_bai2",
+  "problem_code": "ts10_dhvinh2026_bai2",
+  "title": "TS10 Đại học Vinh 2026 - Bài 2: World Cup",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "Cả thế giới đang hào hứng chờ đợi World Cup 2026 sắp diễn ra tại Mỹ, Canada và Mexico. Trong suốt vòng loại trước đó, để phân tích phong độ các đội tuyển, Liên đoàn bóng đá thế giới (FIFA) đã ghi nhận lịch sử kết quả thi đấu của các đội trong một khoảng thời gian dài. \n\nLịch sử kết quả thi đấu của một đội tuyển được biểu diễn bằng xâu các ký tự đại diện liên tiếp, trong đó kết quả mỗi trận đấu được biểu diễn bằng một ký tự: 'W' (Win): một trận thắng, 'D' (Draw): một trận hòa, 'L' (Loss): một trận thua. Các đội bóng thường có các mạch trận liên tiếp có cùng kết quả, mạch trận thắng (...WWWW...), mạch trận hòa (...DDD...), hoặc mạch trận thua (...LLLLL...). Các mạch trận này được gọi là các chuỗi \"phong độ đồng nhất\". \n\nFIFA muốn phân tích dữ liệu tất cả các đội tuyển để tìm ra chuỗi kỷ lục \"phong độ đồng nhất\" dài nhất trong lịch sử thi đấu từ tất cả các đội tuyển. Hãy viết chương trình tìm ra độ dài của chuỗi kỷ lục \"phong độ đồng nhất\" dài nhất đó.\n\n## Input\n\n- Dòng đầu tiên chứa một số nguyên dương ~n~ là số lượng đội tuyển được FIFA thống kê lịch sử kết quả thi đấu ~(0 < n \\le 100)~.\n- ~n~ dòng tiếp theo, mỗi dòng chứa một xâu các ký tự chữ cái in hoa liên tiếp thuộc tập (W, D, L), tương ứng với dữ liệu kết quả thi đấu của một đội tuyển.\n\n## Output\n\nIn ra một số nguyên duy nhất là số trận trong chuỗi kỷ lục \"phong độ đồng nhất\" dài nhất lịch sử thi đấu từ tất cả các đội tuyển.\n\n## Sample Input \n\n```\n3\nWWWDLWW\nLLLLLLWD\nWDDL\n```\n\n## Sample Output \n\n```\n6\n```\n\n## Note\n\n- Đội tuyển thứ nhất có chuỗi \"phong độ đồng nhất\" dài nhất là 3. ('WWW': 3 trận thắng liên tiếp).\n- Đội tuyển thứ hai có chuỗi \"phong độ đồng nhất\" dài nhất là 6. ('LLLLLL': 6 trận thua liên tiếp).\n- Đội tuyển thứ ba có chuỗi \"phong độ đồng nhất\" dài nhất là 2. ('DD': 2 trận hòa liên tiếp).\nVậy chuỗi kỷ lục \"phong độ đồng nhất\" dài nhất là 6.\n\n**Giới hạn:**\n- Có 80% số test ứng với ~0 < n \\le 10~ và ~0 <~ độ dài xâu ~\\le 100~.\n- Có 20% số test còn lại ứng với ~10 < n \\le 100~ và ~100 <~ độ dài xâu ~\\le 10^{4}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhvinh2026_bai2"
+}

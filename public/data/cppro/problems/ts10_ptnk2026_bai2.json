@@ -1,0 +1,13 @@
+{
+  "id": 89,
+  "slug": "ts10_ptnk2026_bai2",
+  "problem_code": "ts10_ptnk2026_bai2",
+  "title": "TS10 PTNK 2026 - Bài 2: SENSOR",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Dọc theo một ống dẫn nước nóng, người ta lắp ~n~ cảm biến nhiệt độ cách đều nhau, được đánh số từ ~1~ tới ~n~.\n\nCảm biến thứ ~i~ đang hiển thị nhiệt độ đo được là ~a_i~.\n\nNhiệt độ có xu hướng phụ thuộc vào vị trí trên đường ống, theo đó người ta tính toán được nhiệt độ trung bình về mặt lý thuyết của đoạn ~[l; r]~ ~(1 \\le l \\le r \\le n)~ là ~l + r~. Để kiểm chứng, họ cần đếm số lượng đoạn phù hợp với lý thuyết.\n\nYêu cầu: Hãy đếm số đoạn cảm biến liên tiếp mà nhiệt độ trung bình đo được bằng với nhiệt độ trung bình về mặt lý thuyết.\n\nCụ thể cần đếm số đoạn ~[l; r]~ ~(1 \\le l \\le r \\le n)~ thỏa mãn:\n\n<div align=\"center\">\n\n~\\dfrac{a_l + a_{l+1} + ... + a_r}{r - l + 1} = l + r~\n\n</div>\n\n## Input\n\nGồm ~2~ dòng:\n\n- Dòng đầu tiên chứa số nguyên dương ~n~ ~(1 \\le n \\le 3 \\cdot 10^5)~.\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, ..., a_n~ ~( |a_i| \\le 10^9 )~.\n\n## Output\n\nMột dòng chứa số nguyên duy nhất là số đoạn thỏa mãn.\n\n## Sample Input\n```\n3\n3 3 6\n```\n\n## Sample Output\n```\n3\n```\n\n## Subtask\n\n- ~25\\%~ số test có ~n \\le 300~.\n- ~25\\%~ số test có ~n \\le 3000~.\n- ~50\\%~ không có ràng buộc thêm.\n\n## Explanation\n\nCác đoạn phù hợp là: ~[1; 2]~, ~[1; 3]~, ~[3; 3]~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ptnk2026_bai2"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": 137,
+    "problem_code": "ts10_quangtri2026_bai1",
+    "title": "TS10 Quảng Trị 2026 - Bài 1: Chia sân bóng",
+    "points": 20.0,
+    "public_slug": "ts10_quangtri2026_bai1",
+    "problem_url": "/problems/ts10_quangtri2026_bai1"
+  },
+  {
+    "id": 138,
+    "problem_code": "ts10_quangtri2026_bai2",
+    "title": "TS10 Quảng Trị 2026 - Bài 2: Đếm từ",
+    "points": 25.0,
+    "public_slug": "ts10_quangtri2026_bai2",
+    "problem_url": "/problems/ts10_quangtri2026_bai2"
+  },
+  {
+    "id": 139,
+    "problem_code": "ts10_quangtri2026_bai3",
+    "title": "TS10 Quảng Trị 2026 - Bài 3: Trò chơi đếm số",
+    "points": 25.0,
+    "public_slug": "ts10_quangtri2026_bai3",
+    "problem_url": "/problems/ts10_quangtri2026_bai3"
+  },
+  {
+    "id": 140,
+    "problem_code": "ts10_quangtri2026_bai4",
+    "title": "TS10 Quảng Trị 2026 - Bài 4: Hành trình xe điện",
+    "points": 30.0,
+    "public_slug": "ts10_quangtri2026_bai4",
+    "problem_url": "/problems/ts10_quangtri2026_bai4"
+  }
+]

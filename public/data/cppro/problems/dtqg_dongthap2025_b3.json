@@ -1,0 +1,13 @@
+{
+  "id": 2106,
+  "slug": "dtqg_dongthap2025_b3",
+  "problem_code": "dtqg_dongthap2025_b3",
+  "title": "ĐTQG Đồng Tháp 2025 - Bài 3: Hội thảo tối ưu hóa",
+  "difficulty": "hard",
+  "full_score": "2150.00",
+  "statement_format": "markdown",
+  "statement_md": "Hội thảo quốc tế do Alice tổ chức về lĩnh vực tối ưu hóa có ~N~ người tham gia tại một hội trường lớn. Trong hội trường chỉ có ~M~ ghế, do đó tại mỗi thời điểm không có quá ~M~ người được ngồi. Với người ~i~ (~1\\le i\\le N~) cho biết các thông tin sau:\n\n- Người thứ ~i~ có mặt từ thời điểm ~s_i~ đến thời điểm ~f_i~;\n- Nếu người ~i~ ngồi ghế trong một đơn vị thời gian thì mức độ nhiệt tình đóng góp ý kiến trong đơn vị thời gian ngồi đó là ~a_i~, còn nếu đứng thì mức độ nhiệt tình đóng góp ý kiến trong đơn vị thời gian đứng là ~b_i~. Tuy nhiên, có thể có người lại thích đứng hơn thích ngồi dù còn thừa ghế (~a_i<b_i~).\n\n**Yêu cầu:** Cho thông tin về ~N~ người tham dự hội thảo và số ghế ~M~ trong hội trường, hỏi tổng mức độ nhiệt tình tham gia đóng góp ý kiến lớn nhất là bao nhiêu.\n\n## Input\n\nVào từ file văn bản `ORCONF.INP`:\n\n- Dòng đầu chứa hai số nguyên ~N~ và ~M~ (~0<N,M\\le10^5~) là số người tham gia và số ghế.\n- ~N~ dòng tiếp theo mỗi dòng bốn số ~a_i,b_i,s_i~ và ~f_i~ (~|a_i|,|b_i|<10^9; 0<s_i<f_i<10^9~).\n\n## Output\n\nGhi ra file văn bản `ORCONF.OUT` gồm một dòng chứa một số là tổng mức độ nhiệt tình tham gia đóng góp ý kiến lớn nhất có thể.\n\n## Ràng buộc\n\n- Có ~10\\%~ số test của bài có: ~N=1~;\n- Có ~20\\%~ số test khác của bài có: ~N\\le10~;\n- Có ~30\\%~ số test khác của bài có: ~N\\le100~;\n- Có ~40\\%~ số test còn lại của bài không có ràng buộc nào thêm.\n\n## Sample Input\n\n```text\n4 2\n10 -10 2 3\n-1 -3 1 4\n6 -6 1 3\n7 4 2 4\n```\n\n## Sample Output\n\n```text\n28\n```\n\n## Note\n\nNgười 1 ngồi ghế từ thời điểm 2 đến thời điểm 3 → 10\n\nNgười 2 ngồi ghế từ thời điểm 1 đến thời điểm 2, đứng từ thời điểm 2 đến thời điểm 3, ngồi ghế từ thời điểm 3 đến thời điểm 4 → ~-1+(-3)+(-1)=-5~\n\nNgười 3 ngồi ghế từ thời điểm 1 đến thời điểm 3 → ~6+6=12~\n\nNgười 4 đứng từ thời điểm 2 đến thời điểm 3, ngồi ghế từ thời điểm 3 đến thời điểm 4 → ~4+7=11~\n\nNhư vậy, tổng mức độ nhiệt tình tham gia là: ~10+(-5)+12+11=28~",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongthap2025_b3"
+}

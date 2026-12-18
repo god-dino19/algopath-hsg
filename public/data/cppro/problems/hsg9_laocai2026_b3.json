@@ -1,0 +1,13 @@
+{
+  "id": 1821,
+  "slug": "hsg9_laocai2026_b3",
+  "problem_code": "hsg9_laocai2026_b3",
+  "title": "HSG9 Lào Cai 2026 - Bài 3",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Theo quan điểm của người Mazan những số đẹp là số có số lượng các ước của nó là số nguyên\ntố, ví dụ: số 9 có số lượng các ước là 3 gồm các ước (1, 3, 9) vì vậy số 9 là số đẹp. Bạn\nhãy giúp người Mazan tìm số lượng số đẹp trong đoạn từ 1 đến <code class=\"language-math math-inline\">N</code> cho trước.</p>\n\n<p><strong>Dữ liệu vào:</strong> Số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">1 \\le N \\le 10^{7}</code>).</p>\n\n<p><strong>Kết quả:</strong> Một số duy nhất là số lượng số đẹp trong đoạn từ 1 đến N.</p>\n\n## Sample Input\n\n```text\n10\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\n<p>Các số đẹp trong đoạn [1..10] gồm: 2, 3, 4, 5, 7, 9.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 40% số test/điểm ứng với <code class=\"language-math math-inline\">1 \\le N \\le 10^{3}</code>;</li>\n<li>Có 30% số test/điểm ứng với <code class=\"language-math math-inline\">10^{3} \\le N \\le 5 \\times 10^{5}</code>;</li>\n<li>Có 30% số test/điểm ứng với <code class=\"language-math math-inline\">10^{6} \\le N \\le 10^{7}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_laocai2026_b3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2140,
+  "slug": "dtqg_tphcm2025_b1",
+  "problem_code": "dtqg_tphcm2025_b1",
+  "title": "ĐTQG TP.HCM 2025 - Ngày 1 - Bài 1: Bản đồ cổ",
+  "difficulty": "hard",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một bảo tàng lịch sử nổi tiếng, người quản lí đang được giao nhiệm vụ bảo quản một bản đồ cổ vốn đã trải qua hàng trăm năm. Theo thời gian, để tiện lưu trữ, bản đồ đã được gấp lại nhiều lần tại những nếp gấp khác nhau. Bản đồ có ~N+1~ nếp gấp cách đều nhau được đánh số từ ~0~ đến ~N~ từ mép trái qua mép phải. Mỗi lần gấp tại nếp gấp vị trí ~X~, phần bản đồ ngắn hơn sẽ được gấp chồng lên phần còn lại. Trường hợp hai phần bằng nhau thì gấp phần bản đồ bên trái lên phần bên phải. Sau ~K~ lần gấp như thế, tại cùng một vị trí có thể có nhiều nếp gấp. Giả sử độ dày của bản đồ sau các lần gấp tăng không đáng kể.\n\nMột ngày nọ, khi bảo tàng tổ chức triển lãm tấm bản đồ cổ, ông quản lí đặt tấm bản đồ đã được gấp trên mặt bàn để kiểm tra. Sau khi quan sát, ông muốn biết số nếp gấp chồng lên nhau tại những vị trí nếp gấp tiếp xúc với mặt bàn.\n\n**Yêu cầu**: Hãy viết chương trình giúp người quản lí trả lời câu hỏi trên.\n\n## Input\n\nVào từ file **BANDO.INP**:\n\n- Dòng 1: 2 số nguyên ~N~ và ~K~.\n- Dòng 2: ~K~ số nguyên là các vị trí nếp gấp (~0 \\le x_i < N + 1~ với ~i~ = ~1~, ~2~, ~3~, ... , ~K~).\n\n## Output\n\nGhi ra file **BANDO.OUT**:\n\n- Dòng 1: Số lượng vị trí nếp gấp tiếp xúc với mặt bàn.\n- Dòng 2: Số lượng nếp gấp tại vị trí đó theo thứ tự từ trái sang phải.\n\n## Ràng buộc\n\n- **Subtask 1 (~30\\%~):** ~N \\le  10^3, K \\le  5~.\n- **Subtask 2 (~70\\%~):** ~N \\le  10^6, K \\le  10^6~.\n\n## Sample Input\n\n```text\n7 2\n3 2\n```\n\n## Sample Output\n\n```text\n4\n2 3 2 1\n```\n\n## Note\n\n![Bản đồ ban đầu và sau hai lần gấp theo nếp 3 và 2](/martor/36cf9295-4700-463d-b761-a0225e5fbdc9.png)\n\nMinh hoạ cho test 1.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2025_b1"
+}

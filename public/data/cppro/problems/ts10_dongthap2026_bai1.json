@@ -1,0 +1,13 @@
+{
+  "id": 81,
+  "slug": "ts10_dongthap2026_bai1",
+  "problem_code": "ts10_dongthap2026_bai1",
+  "title": "TS10 Đồng Tháp 2026 - Bài 1: Đóng gói kiện hàng",
+  "difficulty": "easy",
+  "full_score": "402.00",
+  "statement_format": "markdown",
+  "statement_md": "Một công ty vận chuyển có ~N~ kiện hàng cần phân phối đến các đại lý. Để thuận tiện cho việc kiểm kê và vận chuyển, công ty cần đóng gói các kiện hàng vào các thùng sao cho số lượng kiện hàng trong mỗi thùng là như nhau và không còn dư kiện hàng nào.\n\n**Yêu cầu:** Hãy cho biết có bao nhiêu cách chia ~N~ kiện hàng vào các thùng sao cho số kiện hàng trong mỗi thùng là như nhau và không còn dư kiện hàng nào?\n\n## Input\nMột dòng chứa một số nguyên dương ~N~ (~1 \\le N \\le 10^9~).\n\n## Output\nMột dòng chứa một số nguyên duy nhất là số cách chia ~N~ kiện hàng vào các thùng sao cho số kiện hàng trong mỗi thùng là như nhau và không còn dư kiện hàng nào.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 80% | ~1 \\le N \\le 10^6~ |\n| 2 | 20% | ~10^6 < N \\le 10^9~ |\n\n## Sample Input 1\n```text\n8\n```\n\n## Sample Output 1\n```text\n4\n```\n\n## Sample Input 2\n```text\n7\n```\n\n## Sample Output 2\n```text\n2\n```\n\n## Notes\n- Ví dụ 1: Các cách chia hợp lệ là:\n    - 1 thùng, mỗi thùng 8 kiện.\n    - 2 thùng, mỗi thùng 4 kiện.\n    - 4 thùng, mỗi thùng 2 kiện.\n    - 8 thùng, mỗi thùng 1 kiện.\n    - Vậy có tất cả 4 cách đóng gói.\n- Ví dụ 2: Các cách chia hợp lệ là:\n    - 1 thùng, mỗi thùng 7 kiện.\n    - 7 thùng, mỗi thùng 1 kiện.\n    - Vậy có tất cả 2 cách đóng gói.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dongthap2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2013,
+  "slug": "ts10_thainguyen2025_bai1",
+  "problem_code": "ts10_thainguyen2025_bai1",
+  "title": "TS10 Thái Nguyên 2025 - Bài 1: Cặp số nguyên tố cùng nhau",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Hai số nguyên tố cùng nhau là hai số có ước chung lớn nhất bằng 1.</p>\n\n<p><strong>Yêu cầu:</strong> Cho số nguyên dương n. Tìm số lượng các số nguyên dương <code class=\"language-math math-inline\">x</code> nhỏ hơn <code class=\"language-math math-inline\">n</code> thỏa mãn: <code class=\"language-math math-inline\">x</code> và <code class=\"language-math math-inline\">n</code> là\nhai số nguyên tố cùng nhau.</p>\n\n<p><strong>Dữ liệu:</strong> Đọc từ thiết bị chuẩn (bàn phím) số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">2 \\le n \\le 2 \\times 10^{6}</code>).</p>\n\n<p><strong>Kết quả:</strong> Một số nguyên duy nhất là số lượng các số nguyên dương <code class=\"language-math math-inline\">x</code>, nhỏ hơn <code class=\"language-math math-inline\">n</code> và nguyên tố cùng\nnhau với n.</p>\n\n## Sample Input 1\n\n```text\n4\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n15\n```\n\n## Sample Output 2\n\n```text\n8\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> <code class=\"language-math math-inline\">n = 4</code>, trong 3 số 1, 2, 3 nhỏ hơn <code class=\"language-math math-inline\">n</code>, có 2 số thỏa mãn: <code class=\"language-math math-inline\">x = 1, 3</code> là các số nguyên tố cùng nhau với n.</p>\n\n<p><strong>Ví dụ 2:</strong> <code class=\"language-math math-inline\">n = 15</code>, trong 14 số 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 nhỏ hơn <code class=\"language-math math-inline\">n</code>, có 8 số thỏa mãn: <code class=\"language-math math-inline\">x = 1, 2, 4, 7, 8, 11, 13, 14</code> là các số nguyên tố cùng nhau với n.</p>\n\n<p><strong>Giới hạn:</strong></p>\n\n<ul>\n<li>Có 70% số điểm thỏa mãn: <code class=\"language-math math-inline\">2 \\le n \\le 2 \\times 10^{3}</code>;</li>\n<li>Có 30% số điểm thỏa mãn: <code class=\"language-math math-inline\">2 \\times 10^{3} &lt; n \\le 2 \\times 10^{6}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thainguyen2025_bai1"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 5976,
+    "problem_code": "dtqg_quangtri2025_b1",
+    "title": "ĐTQG Quảng Trị 2025 - Vòng 1 - Bài 1: Trò chơi tập thể",
+    "points": 70.0,
+    "public_slug": "dtqg_quangtri2025_b1",
+    "problem_url": "/problems/dtqg_quangtri2025_b1"
+  },
+  {
+    "id": 5977,
+    "problem_code": "dtqg_quangtri2025_b2",
+    "title": "ĐTQG Quảng Trị 2025 - Vòng 1 - Bài 2: Hành lang an toàn",
+    "points": 70.0,
+    "public_slug": "dtqg_quangtri2025_b2",
+    "problem_url": "/problems/dtqg_quangtri2025_b2"
+  },
+  {
+    "id": 5978,
+    "problem_code": "dtqg_quangtri2025_b3",
+    "title": "ĐTQG Quảng Trị 2025 - Vòng 1 - Bài 3: Truy vấn tổng trên đoạn",
+    "points": 60.0,
+    "public_slug": "dtqg_quangtri2025_b3",
+    "problem_url": "/problems/dtqg_quangtri2025_b3"
+  },
+  {
+    "id": 5979,
+    "problem_code": "dtqg_quangtri2025_b4",
+    "title": "ĐTQG Quảng Trị 2025 - Vòng 2 - Bài 1: Ghép cặp",
+    "points": 70.0,
+    "public_slug": "dtqg_quangtri2025_b4",
+    "problem_url": "/problems/dtqg_quangtri2025_b4"
+  },
+  {
+    "id": 5980,
+    "problem_code": "dtqg_quangtri2025_b5",
+    "title": "ĐTQG Quảng Trị 2025 - Vòng 2 - Bài 2: Ngôn ngữ ab",
+    "points": 70.0,
+    "public_slug": "dtqg_quangtri2025_b5",
+    "problem_url": "/problems/dtqg_quangtri2025_b5"
+  },
+  {
+    "id": 5981,
+    "problem_code": "dtqg_quangtri2025_b6",
+    "title": "ĐTQG Quảng Trị 2025 - Vòng 2 - Bài 3: An toàn",
+    "points": 60.0,
+    "public_slug": "dtqg_quangtri2025_b6",
+    "problem_url": "/problems/dtqg_quangtri2025_b6"
+  }
+]

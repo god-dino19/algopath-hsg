@@ -1,0 +1,13 @@
+{
+  "id": 854,
+  "slug": "dtqg_angiang2026_bai2",
+  "problem_code": "dtqg_angiang2026_bai2",
+  "title": "ĐTQG An Giang 2026 - Vòng 2 - Bài 2: Energy",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice nghiên cứu trong phòng thí nghiệm. Năng lượng ~e~ có thể biến đổi như sau:\n\n- Hấp thụ năng lượng: ~e = e \\times p~ (với ~p~ là một số nguyên tố).\n- Bức xạ năng lượng: ~e = e / p~ (với ~p~ là một ước nguyên tố của ~e~).\n\nTa định nghĩa ~f(a,b)~ là số bước biến đổi năng lượng ít nhất để từ năng lượng ~a~ trở thành năng lượng ~b~.\n\nNgười ta nghiên cứu rằng có ~N~ cỗ năng lượng. Với cỗ năng lượng thứ ~i~ có mức năng lượng là ~A[i]~.\n\nYêu cầu: Với mỗi ~i~, người ta cần tìm vị trí ~j~ sao cho ~i \\ne j~ và ~f(A[i], A[j])~ là nhỏ nhất có thể.\n\nNếu có nhiều vị trí ~j~ cùng đạt số bước biến đổi nhỏ nhất, hãy chọn vị trí nhỏ nhất.\n\n## Input\n\n- Dòng đầu tiên chứa một số nguyên ~N~.\n- Dòng tiếp theo chứa ~N~ số nguyên là ~A[i]~.\n\n## Output\n\nGồm ~N~ dòng, dòng thứ ~i~ gồm ~2~ số nguyên, số đầu tiên là vị trí ~j~ tìm được, số thứ hai là số bước biến đổi tối thiểu; ~2~ số này cách nhau một khoảng trống.\n\n## Sample Input 1\n\n```\n2\n6 25\n```\n\n## Sample Output 1\n\n```\n2 4\n1 4\n```\n\n## Sample Input 2\n\n```\n3\n6 2 5\n```\n\n## Sample Output 2\n\n```\n2 1\n1 1\n2 2\n```\n\n## Subtask\n\n- ~30\\%~ số điểm ứng với ~N = 2~.\n- ~30\\%~ số điểm ứng với ~N \\le 10^3~.\n- ~40\\%~ số điểm còn lại không bị ràng buộc gì thêm.\n\nGiới hạn:\n\n- ~N \\le 2 \\times 10^5~.\n- ~A[i] \\le 10^6~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2026_bai2"
+}

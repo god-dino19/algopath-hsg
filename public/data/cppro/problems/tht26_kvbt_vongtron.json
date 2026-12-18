@@ -1,0 +1,13 @@
+{
+  "id": 551,
+  "slug": "tht26_kvbt_vongtron",
+  "problem_code": "tht26_kvbt_vongtron",
+  "title": "THT KV Miền Bắc & Trung 2026: Vòng tròn số",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice viết lần lượt từng số của dãy số nguyên ~(a_1, a_2, \\ldots, a_N)~ lên vòng tròn theo chiều kim đồng hồ.\n\nVới số nguyên dương ~K~, Alice muốn chọn một đoạn gồm không quá ~K~ phần tử liên tiếp trên vòng tròn để tổng là lớn nhất.\n\nLưu ý: Đoạn được chọn phải có độ dài ít nhất ~1~.\n\nVí dụ, với dãy số ~(5, -1, 4, 1, -1, 5, -6, 6)~:\n\n![Screenshot 2026-07-07 at 08.27.44.png](/martor/4ac4eb1a-2492-4c88-bee3-5ba6a66f88c3.png)\n\n- Nếu ~K = 4~, Alice có thể chọn ~6 + 5 + (-1) + 4 = 14~ là lớn nhất.\n- Nếu ~K = 3~, Alice có thể chọn ~6 + 5 = 11~ là lớn nhất.\n\nYêu cầu: Cho dãy số ~(a_1, a_2, \\ldots, a_N)~ và số nguyên dương ~K~, hãy giúp Alice tính tổng lớn nhất có thể đạt được.\n\n## Input\n\n- Dòng đầu chứa hai số nguyên dương ~N, K~ ~(K \\le N \\le 3 \\cdot 10^5)~.\n- Dòng thứ hai chứa ~N~ số nguyên ~a_1, a_2, \\ldots, a_N~ ~(|a_i| \\le 10^9)~.\n\n## Output\n\n- Gồm một dòng chứa một số là tổng lớn nhất có thể đạt được.\n\n## Sample Input 1\n```\n8 4\n5 -1 4 1 -1 5 -6 6\n```\n\n## Sample Output 1\n```\n14\n```\n\n## Sample Input 2\n```\n8 3\n5 -1 4 1 -1 5 -6 6\n```\n\n## Sample Output 2\n```\n11\n```\n\n## Subtask\n\n- Subtask 1 (30% số điểm): ~N \\le 300~.\n- Subtask 2 (30% số điểm): ~N \\le 3000~.\n- Subtask 3 (40% số điểm): Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht26_kvbt_vongtron"
+}

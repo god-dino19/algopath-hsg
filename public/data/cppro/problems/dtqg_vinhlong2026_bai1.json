@@ -1,0 +1,13 @@
+{
+  "id": 1044,
+  "slug": "dtqg_vinhlong2026_bai1",
+  "problem_code": "dtqg_vinhlong2026_bai1",
+  "title": "ĐTQG Vĩnh Long 2026 - Bài 1: Giải Mã Tín Hiệu - ADIGIT2027",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Vào năm 2027, Hệ thống Vệ tinh giám sát không gian số quốc gia nhận được một chuỗi tín hiệu dạng $N!$ ($N$ giai thừa) mã hóa tọa độ quỹ đạo. Do nhiễu dải tần số rộng, các chữ số $0$ ở cuối chuỗi dữ liệu bị biến dạng hoàn toàn và không thể khôi phục. Để xác định chính xác góc quay vệ tinh, Trung tâm Điều hành yêu cầu trích xuất chữ số khác $0$ cuối cùng của giá trị $N!$.\n\nVới $N$ có giá trị lên tới $10^9$, các phương pháp tính toán thông thường sẽ bị vượt quá thời gian cho phép.\n\n**Yêu cầu:** Bạn hãy viết chương trình xử lý tín hiệu này.\n\n## Input\n\nDữ liệu vào từ file văn bản `ADIGIT2027.INP` gồm một dòng duy nhất chứa số nguyên dương $N$ ($1 \\le N \\le 10^9$).\n\n## Output\n\nGhi ra file văn bản `ADIGIT2027.OUT` gồm một chữ số duy nhất là chữ số khác $0$ cuối cùng của $N!$.\n\n## Sample Input 1\n\n```text\n7\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n10\n```\n\n## Sample Output 2\n\n```text\n8\n```\n\n## Note\n\n$7! = 5040$ vậy chữ số cuối cùng khác $0$ của $7!$ là $4$.\n\n$10! = 3628800$ vậy chữ số cuối cùng khác $0$ của $10!$ là $8$.\n\n## Subtask\n\n- 35% số test ứng với 35% số điểm với $N \\le 25$.\n- 65% số test ứng với 65% số điểm với $25 < N \\le 10^6$.",
+  "statement_pdf_url": "/pdf/36413faf-bba6-4953-87d8-21d5380178a6.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2026_bai1"
+}

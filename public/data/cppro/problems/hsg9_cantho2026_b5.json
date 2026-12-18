@@ -1,0 +1,13 @@
+{
+  "id": 1810,
+  "slug": "hsg9_cantho2026_b5",
+  "problem_code": "hsg9_cantho2026_b5",
+  "title": "HSG9 Cần Thơ 2026 - Bài 5: Tiết kiệm",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhóm của An có ~M~ bạn đang cùng nhau thực hiện tiết kiệm tiền để chuẩn bị cho các kế hoạch trong tương lai. Mỗi bạn có một mục tiêu tiết kiệm của riêng mình. Theo tính toán của An, trong ~N~ ngày tới, ngày thứ ~i~ ~(1 \\le i \\le N)~ mỗi bạn sẽ có cùng một khoản thu nhập là ~a_i~. Tuy nhiên, để đảm bảo chi phí sinh hoạt và các nhu cầu cá nhân khác, nhóm bạn tự đặt ra một quy tắc nghiêm ngặt: mỗi bạn sẽ thực hiện tiết kiệm vào chỉ những ngày chẵn hoặc chỉ những ngày lẻ (ngày đầu tiên là ngày 1).\n\n**Yêu cầu:** Với mỗi bạn, hãy xác định thời gian sớm nhất (số ngày ít nhất tính từ ngày đầu tiên) để có thể tích lũy đạt (bằng hoặc nhiều hơn) số tiền theo mục tiêu mà bản thân đã đề ra.\n\n## Input\n\nĐọc từ tệp văn bản `TKIEM.INP`,\n- Dòng đầu gồm hai số nguyên ~N~ và ~M~ ~(1 \\le N \\le 2\\times 10^5;\\ 1 \\le M \\le 10^5)~;\n- Dòng thứ hai gồm ~N~ số nguyên ~a_i~ cho biết số tiền thu nhập của mỗi bạn ở ngày thứ ~i~ ~(1 \\le a_i \\le 10^6;\\ i = 1..N)~;\n- ~M~ dòng tiếp theo, mỗi dòng gồm một số nguyên dương cho biết mục tiêu (số tiền) cần đạt được của mỗi bạn, các giá trị không vượt quá ~10^9~.\n\n## Output\n\nGhi ra tệp văn bản `TKIEM.OUT`, ghi ~M~ dòng, mỗi dòng ghi một số nguyên cho biết số ngày ít nhất để đạt mục tiêu của mỗi bạn. Nếu với ~N~ ngày mà bạn đó vẫn không thể tích lũy đủ, hãy ghi ra -1.\n\n## Sample Input\n\n```text\n7 3\n3 5 3 4 1 2 1\n6\n8\n12\n```\n\n## Sample Output\n\n```text\n3\n4\n-1\n```\n\n## Note\n\n- Bạn thứ 1 đặt mục tiêu với số tiền là 6, bạn thực hiện tiết kiệm vào ngày thứ 1 và thứ 3 (ngày lẻ), được số tiền là ~3 + 3 = 6~, mất thời gian 3 ngày;\n- Bạn thứ 2 đặt mục tiêu với số tiền là 8, bạn chọn tiết kiệm vào ngày thứ 2 và thứ 4 (ngày chẵn), được số tiền là ~5 + 4 = 9~, vượt mục tiêu đề ra, mất thời gian là 4 ngày;\n- Bạn thứ 3 đặt mục tiêu với số tiền là 12, dù chọn tiết kiệm vào ngày chẵn hay ngày lẻ đều không thể đạt mục tiêu sau 7 ngày.\n\n## Subtask\n\n- ~40\\%~ số test ứng với ~40\\%~ số điểm có ~1 \\le N, M \\le 1000~;\n- ~60\\%~ số test ứng với ~60\\%~ số điểm còn lại: Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_cantho2026_b5"
+}

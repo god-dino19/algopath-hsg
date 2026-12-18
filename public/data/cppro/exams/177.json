@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5228,
+    "problem_code": "hsg12_dongthap2026_b1",
+    "title": "HSG12 Đồng Tháp 2026 - Bài 1: Số đặc biệt",
+    "points": 50.0,
+    "public_slug": "hsg12_dongthap2026_b1",
+    "problem_url": "/problems/hsg12_dongthap2026_b1"
+  },
+  {
+    "id": 5229,
+    "problem_code": "hsg12_dongthap2026_b2",
+    "title": "HSG12 Đồng Tháp 2026 - Bài 2: Bộ ba số nguyên",
+    "points": 50.0,
+    "public_slug": "hsg12_dongthap2026_b2",
+    "problem_url": "/problems/hsg12_dongthap2026_b2"
+  },
+  {
+    "id": 5230,
+    "problem_code": "hsg12_dongthap2026_b3",
+    "title": "HSG12 Đồng Tháp 2026 - Bài 3: Kế hoạch xây dựng",
+    "points": 50.0,
+    "public_slug": "hsg12_dongthap2026_b3",
+    "problem_url": "/problems/hsg12_dongthap2026_b3"
+  },
+  {
+    "id": 5231,
+    "problem_code": "hsg12_dongthap2026_b4",
+    "title": "HSG12 Đồng Tháp 2026 - Bài 4: Hội thảo",
+    "points": 50.0,
+    "public_slug": "hsg12_dongthap2026_b4",
+    "problem_url": "/problems/hsg12_dongthap2026_b4"
+  }
+]

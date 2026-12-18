@@ -1,0 +1,13 @@
+{
+  "id": 125,
+  "slug": "ts10_quangngai2026_bai3",
+  "problem_code": "ts10_quangngai2026_bai3",
+  "title": "TS10 Quảng Ngãi 2026 - Bài 3",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai số nguyên dương ~n, k~ và dãy số gồm ~n~ số nguyên dương ~a_1, a_2, ..., a_n~.\n\n**Yêu cầu:** Tính số lượng cặp ~(i, j)~ thỏa mãn ~(1 \\le i < j \\le n)~ sao cho tích ~a_i \\times a_j~ chia hết cho ~k~.\n\n## Input\nDòng thứ nhất chứa hai số nguyên dương lần lượt là ~n, k~ (~1 \\le n, k \\le 10^5~).\n\nDòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, ..., a_n~ (~1 \\le a_i \\le 10^9~; ~1 \\le i \\le n~). \n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\nGhi một số nguyên là kết quả thỏa mãn yêu cầu bài toán.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 60% | ~n \\le 10^3, k \\le 10^3~ |\n| 2 | 40% | ~n \\le 10^5, k \\le 10^5~ |\n\n## Sample Input 1\n```text\n5 4\n3 2 6 1 2\n```\n\n## Sample Output 1\n```text\n3\n```\n\n## Notes\nCó 3 cặp thỏa mãn đề bài là:\n- Cặp ~(2, 3)~ có ~a_2 \\times a_3 = 2 \\times 6 = 12~ chia hết cho 4.\n- Cặp ~(2, 5)~ có ~a_2 \\times a_5 = 2 \\times 2 = 4~ chia hết cho 4.\n- Cặp ~(3, 5)~ có ~a_3 \\times a_5 = 6 \\times 2 = 12~ chia hết cho 4.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangngai2026_bai3"
+}

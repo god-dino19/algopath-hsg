@@ -1,0 +1,42 @@
+[
+  {
+    "id": 58,
+    "problem_code": "ts10_dalak_01",
+    "title": "TS10 Đăk Lăk 2026 - Bài 1: Tính chẵn lẻ",
+    "points": 100.0,
+    "public_slug": "ts10_dalak_01",
+    "problem_url": "/problems/ts10_dalak_01"
+  },
+  {
+    "id": 59,
+    "problem_code": "ts10_dalak_02",
+    "title": "TS10 Đăk Lăk 2026 - Bài 2: Lễ hội sầu riêng",
+    "points": 100.0,
+    "public_slug": "ts10_dalak_02",
+    "problem_url": "/problems/ts10_dalak_02"
+  },
+  {
+    "id": 60,
+    "problem_code": "ts10_dalak_03",
+    "title": "TS10 Đăk Lăk 2026 - Bài 3: Số đặc biệt",
+    "points": 100.0,
+    "public_slug": "ts10_dalak_03",
+    "problem_url": "/problems/ts10_dalak_03"
+  },
+  {
+    "id": 61,
+    "problem_code": "ts10_dalak_04",
+    "title": "TS10 Đăk Lăk 2026 - Bài 4: Tưới cây",
+    "points": 100.0,
+    "public_slug": "ts10_dalak_04",
+    "problem_url": "/problems/ts10_dalak_04"
+  },
+  {
+    "id": 62,
+    "problem_code": "ts10_dalak_05",
+    "title": "TS10 Đăk Lăk 2026 - Bài 5: Dãy số đẹp",
+    "points": 100.0,
+    "public_slug": "ts10_dalak_05",
+    "problem_url": "/problems/ts10_dalak_05"
+  }
+]

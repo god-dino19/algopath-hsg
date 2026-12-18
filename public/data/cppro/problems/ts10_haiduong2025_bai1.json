@@ -1,0 +1,13 @@
+{
+  "id": 2016,
+  "slug": "ts10_haiduong2025_bai1",
+  "problem_code": "ts10_haiduong2025_bai1",
+  "title": "TS10 Hải Dương 2025 - Bài 1: Hành trình ngắn nhất",
+  "difficulty": "easy",
+  "full_score": "950.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Hàng ngày hành trình của An là từ nhà đi đến trường. Khi học xong ở trường An luôn đi đến thư viện\ntỉnh đọc sách và tự học. Cuối ngày, khi kết thúc việc đọc sách ở thư viện An đi về nhà mình.</p>\n\n<p>Có ba con đường. Con đường thứ nhất từ nhà An đến trường có độ dài <code class=\"language-math math-inline\">a</code> (đơn vị); con đường thứ hai từ\nnhà An đến thư viện có độ dài <code class=\"language-math math-inline\">b</code> (đơn vị); con đường thứ ba từ trường đến thư viện có độ dài <code class=\"language-math math-inline\">c</code> (đơn\nvị). <em><strong>An chỉ di chuyển trên các con đường này để hoàn thành hành trình của mình.</strong></em></p>\n\n<p><strong>Yêu cầu:</strong> Hãy tính độ dài hành trình ngắn nhất mà An thực hiện trong một ngày.</p>\n\n<p><strong>Dữ liệu:</strong> Nhập vào từ màn hình gồm 3 dòng, mỗi dòng chứa một số nguyên lần lượt là giá trị của\n<code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code> và <code class=\"language-math math-inline\">c</code> (<code class=\"language-math math-inline\">1 \\le a, b, c \\le 10^{6}</code>).</p>\n\n<p><strong>Kết quả:</strong> In ra màn hình duy nhất một số nguyên là độ dài ngắn nhất của hành trình An thực hiện.</p>\n\n## Sample Input\n\n```text\n1\n1\n3\n```\n\n## Sample Output\n\n```text\n4\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_haiduong2025_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1121,
+  "slug": "dtqg_daklak2026_bai1",
+  "problem_code": "dtqg_daklak2026_bai1",
+  "title": "ĐTQG Đăk Lăk 2026 - Bài 1: Bảo mật",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một hệ thống truyền thông tin bảo mật giữa các thiết bị IoT, dữ liệu đôi khi được chèn thêm các xâu đối xứng để đánh dấu các đoạn dữ liệu đặc biệt, ví dụ như mã xác thực, mã kiểm tra hoặc mã khóa tạm thời,.... Xâu đối xứng là xâu mà khi đọc từ trái sang phải cũng thu được kết quả giống như đọc từ phải sang trái.\n\nĐể phân tích nhật kí truyền thông tin được ghi lại dưới dạng xâu các kí tự thường. Do yêu cầu đặc biệt, người quản trị hệ thống cần biết trong mỗi đoạn kí tự được chỉ định có bao nhiêu xâu con liên tiếp là xâu đối xứng.\n\n**Yêu cầu:** Cho $s$ là một xâu kí tự có độ dài $n$ đại diện cho nhật kí truyền thông tin được ghi lại và $q$ truy vấn. Với mỗi truy vấn cho 2 chỉ số $u, v$ (với $1 \\le u \\le v \\le n$) tương ứng với một đoạn kí tự được chỉ định gồm các kí tự từ vị trí $u$ đến vị trí $v$ của xâu $s$, hãy xác định số lượng xâu con liên tiếp $s_i, s_{i+1}, ..., s_j$ ($u \\le i \\le j \\le v$) là xâu đối xứng.\n\n## Input\n\n- Dòng đầu tiên chứa xâu kí tự $s$ gồm $n$ chữ cái in thường thuộc bảng chữ cái tiếng Anh ($n \\le 5 \\cdot 10^4$).\n- Dòng thứ hai chứa số nguyên dương $q$ ($q \\le 5 \\cdot 10^4$) là số lượng truy vấn.\n- $q$ dòng tiếp theo, mỗi dòng chứa 2 số nguyên $u, v$ ($1 \\le u \\le v \\le n$) mô tả một truy vấn.\n\nCác số trên một dòng cách nhau bởi một dấu cách.\n\n## Output\n\nGồm $q$ dòng, dòng thứ $i$ ghi số lượng xâu con liên tiếp là xâu đối xứng tương ứng với truy vấn thứ $i$ cho trong file dữ liệu.\n\n## Sample Input\n\n```text\nabacaab\n4\n1 3\n3 6\n2 7\n5 6\n```\n\n## Sample Output\n\n```text\n4\n6\n8\n3\n```\n\n## Note\n\nVới truy vấn $u = 1, v = 3$ có 4 xâu con đối xứng $\\{a\\}, \\{b\\}, \\{a\\}, \\{aba\\}$.\n\n## Subtask\n\n- Subtask 1 (40%): $n, q \\le 500$.\n- Subtask 2 (30%): $n, q \\le 5000$.\n- Subtask 3 (30%): $n, q \\le 50000$.",
+  "statement_pdf_url": "/pdf/a30c0b72-3d25-41ab-9d0f-9aa650a57b38.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_daklak2026_bai1"
+}

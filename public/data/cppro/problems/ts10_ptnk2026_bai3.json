@@ -1,0 +1,13 @@
+{
+  "id": 90,
+  "slug": "ts10_ptnk2026_bai3",
+  "problem_code": "ts10_ptnk2026_bai3",
+  "title": "TS10 PTNK 2026 - Bài 3: VERYODD",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Số nguyên dương ~m > 1~ được gọi là **số rất lẻ** nếu các ước dương của ~m~ có thể được viết lên một vòng tròn theo một thứ tự nào đó sao cho tổng của hai số đứng cạnh nhau luôn là một số lẻ.\n\nNgoài ra, tổng của tất cả các ước dương của ~m~ cũng phải là số lẻ.\n\nVí dụ, ~18~ là một số rất lẻ vì các ước của nó là: ~1, 2, 3, 6, 9, 18.~\n\n\n\nCó thể viết chúng lên vòng tròn theo một thứ tự trên, khi đó tổng của hai số đứng cạnh nhau luôn là số lẻ. Đồng thời, tổng các ước của chúng cũng là số lẻ:\n\n\n~1 + 2 + 3 + 6 + 9 + 18 = 39,~  mà ~39~ cũng là số lẻ.\n\nYêu cầu: Cho ~q~ truy vấn. Mỗi truy vấn gồm một số nguyên dương ~n~.\n\nHãy in ra số lượng số rất lẻ là ước của ~n~.\n\n## Input\n\nGồm ~q + 1~ dòng:\n\n- Dòng đầu tiên chứa số nguyên dương ~q~ ~(q \\le 10)~ là số lượng truy vấn.\n- ~q~ dòng tiếp theo, mỗi dòng chứa một số nguyên dương ~n~ ~(1 \\le n \\le 10^{18})~.\n\n## Output\n\nGhi ra ~q~ dòng, mỗi dòng một số nguyên duy nhất là câu trả lời cho truy vấn tương ứng.\n\n## Sample Input\n```\n3\n18\n30\n7\n```\n\n## Sample Output\n```\n2\n1\n0\n```\n\n## Subtask\n\n- ~20\\%~ số điểm có ~n \\le 10^3~.\n- ~25\\%~ số điểm có ~n \\le 10^6~.\n- ~25\\%~ số điểm có ~n \\le 10^{12}~.\n- ~30\\%~ không có ràng buộc thêm.\n\n## Explanation\n\n- Với ~n = 18~: Có ~2~ ước là số rất lẻ là ~2~ và ~18~.\n- Với ~n = 30~: Có ~1~ ước là số rất lẻ là ~2~.\n- Với ~n = 7~: Không có ước nào thỏa mãn tính chất số rất lẻ.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ptnk2026_bai3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2358,
+  "slug": "voi2017_b3",
+  "problem_code": "voi2017_b3",
+  "title": "VOI 17 Bài 3: Trò chơi",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Sơn và Vinh là hai người bạn thân thiết vì cùng chung sở thích là tham gia vào các trò chơi trí tuệ. Sơn mới nghĩ ra một trò chơi mới để thách đố Vinh. Trò chơi được mô tả như sau: Trên mặt phẳng Sơn vẽ một bản đồ giao thông gồm $n$ nút. Các nút được đánh số từ $1$ đến $n$. Giữa các nút có $m$ đoạn đường cho phép đi theo cả hai chiều. Trên mỗi đoạn đường có đặt một số quả chuối. Vinh được phép xuất phát từ một nút tùy ý đi theo các đoạn đường nối giữa các nút rồi quay trở lại nút xuất phát. Trong quá trình di chuyển không được phép di chuyển qua cùng một đoạn đường nhiều hơn một lần. Giả sử số lượng chuối trên các đoạn đường mà Vinh chọn để di chuyển qua là $s_1, s_2, \\ldots, s_k$. Khi đó số điểm mà Vinh đạt được theo cách đi này là $\\min(s_1, s_2, \\ldots, s_k) + \\max(s_1, s_2, \\ldots, s_k)$.\n\n**Yêu cầu:** Hãy giúp Vinh tìm cách đi đạt được nhiều điểm nhất.\n\n## Input\n\nVào từ file văn bản `BGAME.INP` bao gồm:\n\n- Dòng đầu tiên chứa hai số nguyên dương $n$ và $m$ theo thứ tự là số lượng nút và số lượng đoạn đường giữa các nút trên bản đồ;\n- Dòng thứ $i$ trong số $m$ dòng tiếp theo chứa ba số nguyên $u_i, v_i, w_i$ $(1 \\le u_i, v_i \\le n; u_i \\ne v_i; 0 \\le w_i \\le 10^9)$, trong đó $u_i, v_i$ là chỉ số của $2$ điểm được nối với nhau bởi đoạn đường thứ $i$ và $w_i$ là số lượng quả chuối có trên đoạn đường này, $i = 1, 2, \\ldots, m$. Chú ý là có thể có nhiều hơn một đoạn đường nối cùng một cặp nút.\n\nCác số trên cùng dòng được ghi cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `BGAME.OUT` một số nguyên là điểm số lớn nhất có thể đạt được trong trò chơi. Hãy ghi ra $0$, nếu trên bản đồ không có cách đi thỏa mãn điều kiện đặt ra.\n\n## Sample Input 1\n```\n4 4\n1 2 1\n2 3 2\n3 1 1\n1 4 100\n```\n\n## Sample Output 1\n```\n3\n```\n\n## Sample Input 2\n```\n3 2\n1 2 1\n1 3 19\n```\n\n## Sample Output 2\n```\n0\n```\n\n## Sample Input 3\n```\n3 4\n1 2 1\n2 1 2\n1 2 3\n1 3 100\n```\n\n## Sample Output 3\n```\n5\n```\n\n## Subtask\n\n- Có $40\\%$ số lượng test thỏa mãn điều kiện: $n \\le 10$, $m \\le 100$;\n- Có thêm $30\\%$ số lượng test thỏa mãn điều kiện: $n, m \\le 5000$;\n- $30\\%$ số lượng test còn lại thỏa mãn điều kiện: $n, m \\le 10^5$.\n\n## Note\n\n![bgame_vd1.png](/martor/296a3df8-67f2-4453-ad89-9401fa37cac8.png)\n\n![bgame_vd2.png](/martor/124e7c83-b6fb-4034-a8f9-94a8fdaab735.png)\n\n![bgame_vd3.png](/martor/e6b65366-cb0b-432b-bb5a-2f3e8fad5df1.png)",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2017_b3"
+}

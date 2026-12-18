@@ -1,0 +1,13 @@
+{
+  "id": 1849,
+  "slug": "hsg12_angiang2026_b2",
+  "problem_code": "hsg12_angiang2026_b2",
+  "title": "HSG12 An Giang 2026 - Bài 2: Số đẹp",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong tiết học lập trình giáo viên yêu cầu Bờm lập trình giải các bài tập về số học như: số chính phương, số nguyên tố, số đối xứng, số hoàn hảo,… Bờm chăm chỉ học tập và giải gần hết các bài tập giáo viên yêu cầu nhưng còn bài tập về số nguyên tố và số đối xứng Bờm chưa hiểu rõ nên chưa làm được.\n\nKhi tan học về Bờm tra cứu, học tập thêm trên các trang dạy lập trình có uy tín đã tìm hiểu được rằng:\n\n- Số nguyên tố là số chia hết cho một và chính nó.\n- Số đối xứng là số đọc từ trái sang phải thu được kết quả giống như đọc từ phải qua trái.\n\nSau khi tìm hiểu Bờm đã giải được các bài tập về số nguyên tố, số đối xứng nhưng bài số đẹp thì Bờm chưa tìm ra được cách giải quyết, biết rằng số đẹp là số nguyên dương ~T~ thỏa mãn tất cả các điều kiện sau:\n\n1. ~A\\le T\\le B~ trong đó ~A,B~ là hai số nguyên dương cho trước;\n2. ~T~ là một số nguyên tố;\n3. ~T~ là một số đối xứng.\n\n**Yêu cầu:** Cho hai số nguyên dương ~A~ và ~B~, hãy tìm giúp Bờm số lượng các số đẹp.\n\n## Dữ liệu\n\nVào từ file văn bản **SODEP.INP**:\n\n- Hai số nguyên ~A~ và ~B~ ~(10^2\\le A<B\\le 10^9)~.\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Kết quả\n\nGhi ra file văn bản **SODEP.OUT**:\n\n- Một số nguyên xác định số lượng số đẹp.\n\n## Sample Input\n\n```text\n11111 22222\n```\n\n## Sample Output\n\n```text\n23\n```\n\n### Giải thích\n\nTừ 11111 đến 22222 có 23 số nguyên tố đối xứng sau: 11311, 11411, 12421, 12721, 12821, 13331, 13831, 13931, 14341, 14741, 15451, 15551, 16061, 16361, 16561, 16661, 17471, 17971, 18181, 18481, 19391, 19891, 19991.\n\n## Chấm điểm\n\n- **Subtask 1** (40% số điểm): ~A<B\\le 10^6~;\n- **Subtask 2** (30% số điểm): ~A<B\\le 10^7~;\n- **Subtask 3** (20% số điểm): ~A<B\\le 10^9~;\n- **Subtask 4** (10% số điểm): Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_angiang2026_b2"
+}

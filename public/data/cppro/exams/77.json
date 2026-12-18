@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4724,
+    "problem_code": "dtqg_nghean2026_bai1",
+    "title": "ĐTQG Nghệ An 2026 - Bài 1: Đu Dây Ở Hà Nội",
+    "points": 70.0,
+    "public_slug": "dtqg_nghean2026_bai1",
+    "problem_url": "/problems/dtqg_nghean2026_bai1"
+  },
+  {
+    "id": 4725,
+    "problem_code": "dtqg_nghean2026_bai2",
+    "title": "ĐTQG Nghệ An 2026 - Bài 2: Kim Tự Tháp Hai Màu",
+    "points": 70.0,
+    "public_slug": "dtqg_nghean2026_bai2",
+    "problem_url": "/problems/dtqg_nghean2026_bai2"
+  },
+  {
+    "id": 4726,
+    "problem_code": "dtqg_nghean2026_bai3",
+    "title": "ĐTQG Nghệ An 2026 - Bài 3: Danh Sách Ở Đà Lạt",
+    "points": 60.0,
+    "public_slug": "dtqg_nghean2026_bai3",
+    "problem_url": "/problems/dtqg_nghean2026_bai3"
+  },
+  {
+    "id": 4727,
+    "problem_code": "dtqg_nghean2026_bai4",
+    "title": "ĐTQG Nghệ An 2026 - Bài 4: Xếp Hậu",
+    "points": 70.0,
+    "public_slug": "dtqg_nghean2026_bai4",
+    "problem_url": "/problems/dtqg_nghean2026_bai4"
+  },
+  {
+    "id": 4728,
+    "problem_code": "dtqg_nghean2026_bai5",
+    "title": "ĐTQG Nghệ An 2026 - Bài 5: Ngập Lụt",
+    "points": 70.0,
+    "public_slug": "dtqg_nghean2026_bai5",
+    "problem_url": "/problems/dtqg_nghean2026_bai5"
+  },
+  {
+    "id": 4729,
+    "problem_code": "dtqg_nghean2026_bai6",
+    "title": "ĐTQG Nghệ An 2026 - Bài 6: Taxi Ở Lâm Đồng",
+    "points": 60.0,
+    "public_slug": "dtqg_nghean2026_bai6",
+    "problem_url": "/problems/dtqg_nghean2026_bai6"
+  }
+]

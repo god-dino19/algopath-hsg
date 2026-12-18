@@ -1,0 +1,13 @@
+{
+  "id": 1839,
+  "slug": "voi2008_b1",
+  "problem_code": "voi2008_b1",
+  "title": "VOI 08 Bài 1: Trò chơi với dãy số",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nLúc rảnh rỗi, hai bạn học sinh nghĩ ra một trò chơi với dãy số. Trước khi chơi, mỗi bạn chọn sẵn cho mình một dãy gồm ~n~ số nguyên: bạn thứ nhất chọn dãy ~b_1, b_2, \\dots, b_n~, bạn thứ hai chọn dãy ~c_1, c_2, \\dots, c_n~.\n\nỞ mỗi lượt chơi, mỗi bạn đưa ra một số hạng trong dãy của mình. Nếu bạn thứ nhất đưa ra ~b_i~ ~(1 \\le i \\le n)~ và bạn thứ hai đưa ra ~c_j~ ~(1 \\le j \\le n)~ thì giá của lượt chơi đó là ~|b_i + c_j|~.\n\nYêu cầu: Hãy tìm giá nhỏ nhất của một lượt chơi trong số tất cả các lượt chơi có thể.\n\n## Input\n- Dòng đầu tiên chứa số nguyên dương ~n~ ~(n \\le 10^5)~;\n- Dòng thứ hai chứa ~n~ số nguyên ~b_1, b_2, \\dots, b_n~ ~(|b_i| \\le 10^9)~;\n- Dòng thứ ba chứa ~n~ số nguyên ~c_1, c_2, \\dots, c_n~ ~(|c_i| \\le 10^9)~.\n- Các số trên một dòng cách nhau 1 khoảng trắng.\n\n## Output\n- Một số nguyên duy nhất là giá nhỏ nhất tìm được.\n\n## Ví dụ\n\n### Input\n```\n2\n1 -2\n2 3\n```\n\n### Output\n```\n0\n```\n\n## Giải thích\nCác lượt chơi có thể là ~(1, 2)~, ~(1, 3)~, ~(-2, 2)~, ~(-2, 3)~ với giá lần lượt là ~3~, ~4~, ~0~, ~1~. Giá nhỏ nhất là ~0~, đạt được ở lượt chơi ~(-2, 2)~.\n\n## Giới hạn\n- **60%** số điểm tương ứng với số test có ~1 \\le n \\le 1000~;\n- **40%** số điểm tương ứng với số test còn lại không ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/32897b65-5ad7-4ebf-8bfd-605abb709e74.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2008_b1"
+}

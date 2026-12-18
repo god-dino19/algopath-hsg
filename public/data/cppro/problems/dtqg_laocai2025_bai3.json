@@ -1,0 +1,13 @@
+{
+  "id": 615,
+  "slug": "dtqg_laocai2025_bai3",
+  "problem_code": "dtqg_laocai2025_bai3",
+  "title": "Chọn ĐTQG Lào Cai 2025 - Bài 3: Kết nối",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Đất nước HYPER có $N$ thành phố. Chính phủ đề xuất $M$ phương án xây dựng đường một chiều. Mỗi phương án thứ $i$ được mô tả bởi bộ $(u, v, w)$. Với mỗi phương án, ta có thể:\n\n- Xây đường một chiều từ $u$ đến $v$ với chi phí $w$;\n- Hoặc xây đường một chiều từ $v$ đến $u$ với chi phí $w$;\n- Hoặc không sử dụng phương án này.\n\n**Yêu cầu:** Chọn một tập hợp các phương án sao cho từ một thành phố nào đó có thể đi đến tất cả các thành phố còn lại (theo chiều đường đi), và chi phí lớn nhất trong số các đường được xây là nhỏ nhất. Nếu không thể, in ra $-1$.\n\n## Input Format\nDữ liệu vào từ tệp văn bản **CONNECT.INP** gồm:\n\n- Dòng đầu chứa hai số nguyên dương $N, M$ ($N \\le 10^5$, $M \\le 2 \\cdot 10^5$).\n- $M$ dòng tiếp theo, dòng thứ $i$ chứa ba số nguyên dương $u, v, w$ ($u, v \\le N$, $w \\le 10^9$) mô tả phương án thứ $i$.\n\nDữ liệu đảm bảo không có phương án nào nối một thành phố với chính nó.\n\n## Output Format\nGhi ra tệp văn bản **CONNECT.OUT** một số nguyên duy nhất: chi phí lớn nhất nhỏ nhất tìm được, hoặc $-1$ nếu không có cách.\n\n## Scoring\nCó các subtask sau:\n\n- 20\\% số test: $M = N$.\n- 30\\% số test: $N \\le 1000$.\n- 50\\% số test: không có ràng buộc gì thêm.\n\n## Sample Input 1\n```\n4 5\n1 2 1\n1 4 2\n2 3 3\n2 4 4\n3 4 3\n```\n\n## Sample Output 1\n```\n3\n```\n\n## Sample Input 2\n```\n4 4\n1 2 1\n2 3 2\n3 4 3\n4 2 4\n```\n\n## Sample Output 2\n```\n-1\n```\n\n## Note\nVí dụ 1: Chọn các đường $1 \\to 2$ (1), $2 \\to 3$ (3), $3 \\to 4$ (3), $4 \\to 1$ (2). Chi phí lớn nhất là $3$, và đó là phương án tối ưu.\n\nVí dụ 2: Không thể xây dựng đồ thị liên thông mạnh từ một đỉnh gốc, nên kết quả là $-1$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2025_bai3"
+}

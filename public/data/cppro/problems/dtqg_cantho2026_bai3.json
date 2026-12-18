@@ -1,0 +1,13 @@
+{
+  "id": 895,
+  "slug": "dtqg_cantho2026_bai3",
+  "problem_code": "dtqg_cantho2026_bai3",
+  "title": "ĐTQG Cần Thơ 2026 - Bài 3: Tuyến đường huyết mạch",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Mạng lưới giao thông vận tải của một thành phố gồm $n$ trung tâm vận tải được đánh số thứ tự từ $1$ đến $n$. Các trung tâm vận tải này được kết nối với nhau thông qua $m$ tuyến đường hai chiều, mỗi tuyến đường kết nối hai trung tâm vận tải.\n\nMột tuyến đường được gọi là **huyết mạch** đối với một cặp trung tâm vận tải $(u,v)$ nếu việc đóng cửa tuyến đường này làm ngắt hoàn toàn mọi đường đi giữa $u$ và $v$.\n\n**Mức độ phụ thuộc** của cặp trung tâm vận tải $(u,v)$ được tính bằng số lượng tuyến đường huyết mạch đối với cặp trung tâm vận tải đó.\n\nĐể chuẩn bị cho kế hoạch bảo trì diện rộng, việc đầu tiên chính quyền thành phố muốn xác định mức độ phụ thuộc giữa hai trung tâm vận tải bất kỳ để tìm ra mức độ phụ thuộc lớn nhất trong tất cả các mức độ phụ thuộc.\n\nHãy xác định mức độ phụ thuộc lớn nhất.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n$ và $m$ cho biết số lượng trung tâm vận tải và số lượng tuyến đường.\n- $m$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $u$ và $v$ $(u \\ne v)$, mô tả một tuyến đường hai chiều nối trực tiếp $u$ và $v$.\n\nDữ liệu bảo đảm không có nhiều hơn một tuyến đường nối trực tiếp giữa cùng một cặp trung tâm vận tải.\n\n## Output\n\nMột số nguyên duy nhất là mức độ phụ thuộc lớn nhất tìm được.\n\n## Sample Input\n\n```\n9 10\n1 2\n2 3\n3 1\n3 4\n4 8\n8 9\n4 5\n6 5\n9 7\n7 8\n```\n\n## Sample Output\n\n```\n3\n```\n\n## Subtask\n\n- Ràng buộc chung: $1 \\le n \\le 10^5$; $0 \\le m \\le 2 \\cdot 10^5$; $1 \\le u,v \\le n$.\n- Có $60\\%$ số test tương ứng $60\\%$ số điểm có $n \\le 50$ và $m \\le 100$.\n- Có $20\\%$ số test khác tương ứng $20\\%$ số điểm có $n \\le 500$ và $m \\le 1000$.\n- Có $10\\%$ số test khác tương ứng $10\\%$ số điểm có mạng lưới giao thông đảm bảo luôn tồn tại đường đi giữa hai trung tâm vận tải bất kỳ.\n- Có $10\\%$ số test khác tương ứng $10\\%$ số điểm không có ràng buộc gì thêm.\n\n## Note\n\nVới cặp trung tâm vận tải $(1,6)$, mọi đường đi giữa $1$ và $6$ đều phải đi qua ba tuyến đường $(3,4)$, $(4,5)$ và $(5,6)$. Vì vậy mức độ phụ thuộc giữa $1$ và $6$ bằng $3$, đồng thời đây là giá trị lớn nhất.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_cantho2026_bai3"
+}

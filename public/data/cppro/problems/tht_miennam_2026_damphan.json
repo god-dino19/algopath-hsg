@@ -1,0 +1,13 @@
+{
+  "id": 558,
+  "slug": "tht_miennam_2026_damphan",
+  "problem_code": "tht_miennam_2026_damphan",
+  "title": "THT KV Miền Nam 2026: Đàm phán",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice sở hữu ~n~ mảnh đất, được đánh số từ ~1~ đến ~n~. Mảnh đất thứ ~i~ có giá trị khởi điểm là ~a_i~.\n\nAlice sẽ tham gia vào ~q~ cuộc đàm phán độc lập. Trong mỗi cuộc đàm phán, Alice nhận được ~t~ điều kiện ưu đãi. Mỗi ưu đãi được biểu diễn bởi hai số nguyên ~x~ và ~y~, mang ý nghĩa: hệ số lợi nhuận của tất cả các vị trí ~j~ chia hết cho ~x~ (~j \\equiv 0 \\pmod x~) sẽ được cộng thêm ~y~ đơn vị. Ban đầu, hệ số lợi nhuận của mọi vị trí đều bằng ~0~.\n\nĐiểm đặc biệt là trước mỗi cuộc đàm phán, Alice có toàn quyền **sắp xếp lại** các giá trị ~a_i~ vào các vị trí từ ~1~ đến ~n~ một cách tùy ý (cách sắp xếp của mỗi cuộc đàm phán là độc lập với nhau).\n \nTổng giá trị thu được của một cuộc đàm phán được tính bằng tổng của tích số giữa giá trị mảnh đất và hệ số lợi nhuận tại vị trí tương ứng.\n\n**Yêu cầu:** Với mỗi cuộc đàm phán, hãy tính xem tổng giá trị lớn nhất mà Alice có thể thu được là bao nhiêu, nếu cô ấy sắp xếp các mảnh đất một cách tối ưu nhất.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên dương ~n~ và ~q~ (~1 \\le n \\le 10^5~, ~1 \\le q \\le 10^4~) — số lượng mảnh đất và số lượng cuộc đàm phán.\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, \\dots, a_n~ (~1 \\le a_i \\le 10^6~) — giá trị ban đầu của các mảnh đất.\n- Tiếp theo là mô tả của ~q~ cuộc đàm phán, mỗi cuộc đàm phán bao gồm:\n  - Một dòng chứa số nguyên ~t (t \\le 10)~ — số lượng ưu đãi.\n  - ~t~ dòng tiếp theo, mỗi dòng chứa hai số nguyên ~x_k, y_k~ (~1 \\le x_k, y_k \\le 100~) mô tả một ưu đãi.\n- Tổng các giá trị ~t~ trong tất cả các cuộc đàm phán không vượt quá ~2 \\times 10^5~.\n\n## Output\n\n- In ra ~q~ dòng, mỗi dòng là một số nguyên duy nhất đại diện cho tổng giá trị lớn nhất Alice có thể thu được trong cuộc đàm phán tương ứng.\n\n## Sample Input\n```\n5 2\n10 9 8 7 6\n2\n2 2\n3 3\n2\n2 2\n1 2\n```\n\n## Sample Output\n```\n64\n118\n```\n\n## Subtask\n\n- **Subtask 1 (25% số điểm):** ~n, q \\le 100~; ~\\sum t \\le 200~.\n- **Subtask 2 (25% số điểm):** ~n, q \\le 1000~; ~\\sum t \\le 2000~.\n- **Subtask 3 (50% số điểm):** ~n \\le 10^5, q \\le 10^4~; ~\\sum t \\le 2 \\times 10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht_miennam_2026_damphan"
+}

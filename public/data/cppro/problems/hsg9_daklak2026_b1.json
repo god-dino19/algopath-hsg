@@ -1,0 +1,13 @@
+{
+  "id": 1355,
+  "slug": "hsg9_daklak2026_b1",
+  "problem_code": "hsg9_daklak2026_b1",
+  "title": "HSG9 Đắk Lắk 2026 - Bài 1: Hình chữ nhật",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một hình chữ nhật có chu vi và độ dài một cạnh.\n\n**Yêu cầu:** Hãy tính diện tích hình chữ nhật.\n\n**Dữ liệu vào:** Đọc từ bàn phím hai số nguyên dương ~cv~ và ~a~ ~(0<a<cv\\le 10^9)~.\n\nVới ~cv~ là số chẵn.\n\n**Kết quả:** Xuất ra màn hình diện tích hình chữ nhật tìm được.\n\n## Sample Input 1\n\n```text\n12 3\n```\n\n## Sample Output 1\n\n```text\n9\n```\n\n## Sample Input 2\n\n```text\n10 3\n```\n\n## Sample Output 2\n\n```text\n6\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_daklak2026_b1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1054,
+  "slug": "dtqg_sonla2026_bai2",
+  "problem_code": "dtqg_sonla2026_bai2",
+  "title": "ĐTQG Sơn La 2026 - Bài 2: Nén mô hình",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Khi nghiên cứu và triển khai một mô hình AI lên các thiết bị IoT, sau quá trình huấn luyện, nhóm sinh viên thu được một mô hình biểu diễn bởi một chuỗi $s$ gồm $n$ trọng số. Nhằm tối ưu cho phần cứng nhúng, các trọng số đã được lượng tử hóa thành các số nguyên từ $0$ đến $9$. Để giảm dung lượng lưu trữ, họ cần biến đổi mô hình sao cho có ít nhất $k$ trọng số mang cùng một giá trị. Có thể chọn thay đổi một trọng số đang có giá trị $x$ thành một giá trị $y$ thỏa mãn $0 \\le y \\le 9$, thay đổi này sẽ làm suy giảm độ chính xác của mô hình một lượng bằng $|x-y|$.\n\nYêu cầu: Tìm tổng độ suy giảm chính xác tối thiểu để mô hình có ít nhất $k$ trọng số giống nhau và chuỗi trọng số thỏa mãn độ suy giảm chính xác tối thiểu. Nếu có nhiều cách thỏa mãn độ suy giảm chính xác tối thiểu, hãy in ra chuỗi trọng số có thứ tự từ điển nhỏ nhất.\n\n## Input\n\nVào từ tệp `MODEL.INP` có cấu trúc như sau:\n\n- Dòng đầu chứa hai số nguyên $n,k$ lần lượt là số lượng trọng số của mô hình và số lượng trọng số tối thiểu cần phải giống nhau $(2 \\le k \\le n \\le 10^4)$;\n- Dòng thứ hai chứa một chuỗi $s$ gồm $n$ chữ số lần lượt là các trọng số của mô hình.\n\n## Output\n\nGhi ra tệp `MODEL.OUT` có cấu trúc như sau:\n\n- Dòng đầu in ra một số nguyên là tổng độ suy giảm chính xác tối thiểu để tối ưu mô hình;\n- Dòng thứ hai in ra chuỗi $n$ trọng số mới của mô hình.\n\n## Sample Input 1\n\n```text\n6 5\n898196\n```\n\n## Sample Output 1\n\n```text\n4\n888188\n```\n\n## Sample Input 2\n\n```text\n10 6\n0001112223\n```\n\n## Sample Output 2\n\n```text\n3\n0000002223\n```\n\n## Subtask\n\n- Subtask 1: 30% số điểm của bài có $2 \\le k \\le n \\le 5$;\n- Subtask 2: 30% số điểm của bài có $2 \\le k \\le n \\le 10$;\n- Subtask 3: 40% số điểm của bài không có ràng buộc nào thêm.\n\n## Note\n\nỞ ví dụ thứ nhất, thay đổi giá trị tại vị trí $2,5,6$. Tổng độ suy giảm chính xác tối thiểu là: $1+1+2=4$.\n\nỞ ví dụ thứ hai, thay đổi giá trị tại vị trí $4,5,6$. Tổng độ suy giảm chính xác tối thiểu là: $1+1+1=3$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2026_bai2"
+}

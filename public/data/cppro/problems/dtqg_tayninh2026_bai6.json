@@ -1,0 +1,13 @@
+{
+  "id": 1156,
+  "slug": "dtqg_tayninh2026_bai6",
+  "problem_code": "dtqg_tayninh2026_bai6",
+  "title": "ĐTQG Tây Ninh 2026 - Bài 6: Những tuyến đường không thể thay thế",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Một tỉnh có $n$ địa điểm và $m$ tuyến đường hai chiều. Từ mọi địa điểm đều có thể đi đến mọi địa điểm khác. Mỗi tuyến nối hai địa điểm và có chi phí duy trì $w$. Đơn vị quản lý nhận $q$ yêu cầu, mỗi yêu cầu nêu hai địa điểm $u,v$.\n\nVới mỗi yêu cầu, hãy tính tổng chi phí duy trì của những tuyến đường không thể thay thế là tuyến đường xuất hiện trong mọi cách đi từ $u$ đến $v$. Tương đương, một tuyến được tính nếu tạm đóng riêng tuyến đó thì không còn cách nào đi từ $u$ đến $v$.\n\n## Input\n\nVào từ file văn bản `WEIGHT.INP`:\n\n- Dòng đầu chứa $n,m,q$.\n- $m$ dòng tiếp theo, mỗi dòng chứa $u,v,w$ mô tả một tuyến đường hai chiều.\n- $q$ dòng tiếp theo, mỗi dòng chứa $u,v$ mô tả một yêu cầu.\n\nRàng buộc:\n\n- $1 \\le n,q \\le 200000$.\n- $n-1 \\le m \\le 300000$.\n- $1 \\le w \\le 10^9$.\n- $1 \\le u,v \\le n$.\n- Mỗi tuyến nối hai địa điểm khác nhau.\n- Mạng lưới liên thông; có thể có nhiều tuyến nối cùng một cặp địa điểm.\n\n## Output\n\nGhi ra file văn bản `WEIGHT.OUT`:\n\n- Với mỗi yêu cầu, in tổng chi phí của các tuyến không thể thay thế. Nếu không có tuyến nào như vậy thì in $0$.\n- Trong một yêu cầu, $u$ và $v$ có thể trùng nhau; khi đó kết quả bằng $0$.\n\n## Sample Input\n\n```text\n7 8 4\n1 2 4\n2 3 6\n3 1 2\n3 4 5\n4 5 8\n5 6 3\n6 4 1\n6 7 7\n1 2\n1 5\n1 7\n4 7\n```\n\n## Sample Output\n\n```text\n0\n5\n12\n7\n```\n\n## Note\n\nCác địa điểm $1,2,3$ có nhiều cách đi thay thế lẫn nhau; $4,5,6$ cũng vậy. Mọi cách đi giữa hai nhóm này phải qua tuyến $3-4$ có chi phí duy trì $5$; muốn đi địa điểm $7$ còn phải qua tuyến $6-7$ có chi phí duy trì $7$. Vì thế bốn kết quả lần lượt là $0,5,12$ và $7$.\n\n## Subtask\n\n- 30% số điểm: $n,m,q \\le 200$.\n- 30% số điểm: Mạng lưới có đúng $n-1$ tuyến đường.\n- 40% số điểm: Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tayninh2026_bai6"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 133,
+  "slug": "ts10_haiphong2026_bai3",
+  "problem_code": "ts10_haiphong2026_bai3",
+  "title": "TS10 Hải Phòng 2026 - Bài 3",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Dãy số ~a_1, a_2, ..., a_n~ được lập theo qui tắc sau:\n~a_1 = x, a_2 = y, a_k = (a_{k-1} + a_{k-2}) \\pmod M~ với mọi ~k = 3, 4, ..., n~.\nỞ đây phép toán ~p \\pmod q~ là phép lấy phần dư khi chia ~p~ cho ~q~.\n\nCho số nguyên dương ~S~. Hãy tìm dãy con ~a_i, a_{i+1}, ..., a_j~ (~1 \\le i \\le j \\le n~) có số lượng phần tử nhỏ nhất sao cho: ~a_i + a_{i+1} + ... + a_j \\ge S~.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm một dòng duy nhất chứa 5 số nguyên ~n, x, y, M, S~ (~2 \\le n \\le 2 \\times 10^5; 1 < M \\le 10^4; 0 \\le x, y < M; 1 \\le S \\le 10^{15}~).\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) một số nguyên duy nhất là số lượng phần tử của dãy con tìm được. Nếu không tồn tại dãy con thoả mãn thì in `-1`.\n\n### Ràng buộc\n- Có 40% số tests ứng với 40% số điểm của bài có ~n \\le 300~;\n- 30% số tests tiếp theo ứng với 30% số điểm của bài có ~n \\le 5000~;\n- 30% số tests còn lại không có ràng buộc bổ sung.\n\n### Input:\n```\n10 1 1 7 19\n```\n\n### Output:\n```\n5\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_haiphong2026_bai3"
+}

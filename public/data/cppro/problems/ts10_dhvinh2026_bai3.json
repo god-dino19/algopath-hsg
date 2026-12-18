@@ -1,0 +1,13 @@
+{
+  "id": 103,
+  "slug": "ts10_dhvinh2026_bai3",
+  "problem_code": "ts10_dhvinh2026_bai3",
+  "title": "TS10 Đại học Vinh 2026 - Bài 3: Trạm sạc xe điện",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Muốn chọn một số vị trí trên tuyến đường để đặt trạm sạc xe điện, công ty XNOVA tiến hành chia tuyến đường thành ~n~ vị trí liên tiếp, đánh số từ 1 đến ~n~ ~(1 \\le n \\le 10^{6})~. Kết quả khảo sát cho thấy, lượng xe có nhu cầu sạc mỗi ngày ở vị trí thứ ~i~ ~(1 \\le i \\le n)~ là ~a_{i}~, trong đó ~(0 \\le a_{i} \\le 10^{9})~. \n\nĐể tránh quá tải hệ thống điện, có thể công ty sẽ không đặt trạm sạc ở tất cả ~n~ vị trí khảo sát. Phương án đặt trạm sẽ theo nguyên tắc: trạm sạc đặt tại vị trí khảo sát thứ ~i~ sẽ phục vụ tối đa ~a_{i}~ lượt xe mỗi ngày và không đặt trạm tiếp theo trong phạm vi ~L~ ~(0 \\le L < n)~ vị trí liền sau nó (hai trạm đặt tại các vị trí khảo sát ~i~ và ~j~, với ~i < j~ thì phải có ~j - i > L~).\n\nVới phạm vi ~L~ cho trước, công ty muốn tìm phương án đặt trạm sạc tối ưu để tổng số lượt xe tối đa có thể phục vụ mỗi ngày là lớn nhất. Hãy viết chương trình tìm phương án đặt trạm sạc thỏa mãn nguyên tắc trên.\n\n## Input\n\n- Dòng đầu tiên ghi hai số nguyên ~n~ và ~L~ cách nhau một dấu cách.\n- Dòng thứ hai ghi ~n~ số nguyên ~a_{1}, a_{2}, \\dots, a_{n}~ cách nhau một dấu cách.\n\n## Output\n\nIn ra một số nguyên duy nhất là tổng số lượt xe lớn nhất có thể phục vụ mỗi ngày.\n\n## Sample Input \n\n```\n7 1\n6 10 3 8 5 9 4\n```\n\n## Sample Output \n\n```\n27\n```\n\n## Note\n\nVì phạm vi ràng buộc ~L=1~, nên nếu đặt trạm sạc tại vị trí khảo sát ~i~ thì không được đặt thêm trạm sạc tại vị trí khảo sát liền sau nó. \nPhương án hợp lệ tối ưu là đặt trạm tại các vị trí khảo sát 2, 4, 6. Khi đó tổng số lượt xe tối đa có thể phục vụ là lớn nhất: ~10+8+9=27~. Không có cách chọn hợp lệ nào khác cho tổng lớn hơn 27.\n\n**Giới hạn:**\n- 50% số test với ~1 \\le n \\le 25~, ~0 \\le L < n~.\n- 30% số test với ~1 \\le n \\le 10^{6}~, ~L=1~.\n- 20% số test với ~1 \\le n \\le 10^{6}~, ~0 \\le L < n~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhvinh2026_bai3"
+}

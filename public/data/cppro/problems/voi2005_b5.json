@@ -1,0 +1,13 @@
+{
+  "id": 1753,
+  "slug": "voi2005_b5",
+  "problem_code": "voi2005_b5",
+  "title": "VOI 05 Bảng B Bài 1: Đóng gói sản phẩm",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Ở đầu ra của một dây chuyền sản xuất trong nhà máy ZXY có một máy xếp tự động. Sau khi kết thúc việc gia công trên dây chuyền, các sản phẩm sẽ được xếp vào các hộp có cùng dung lượng $$M$$. Sản phẩm rời khỏi dây chuyền được xếp vào hộp đang mở (khi bắt đầu ca làm việc có một hộp rỗng được mở sẵn) nếu như dung lượng của hộp còn đủ để chứa sản phẩm. Trong trường hợp ngược lại, máy sẽ tự động đóng nắp hộp hiện tại, cho xuất xưởng rồi mở một hộp rỗng mới để xếp sản phẩm vào. Trong một ca làm việc có $$n$$ sản phẩm đánh số từ $$1$$ đến $$n$$ theo đúng thứ tự mà chúng rời khỏi dây chuyền. Sản phẩm thứ $$i$$ có trọng lượng là $$a_i$$, $$i = 1, 2, \\ldots, n$$. Ban Giám đốc nhà máy qui định rằng sản phẩm xuất xưởng của mỗi ca làm việc phải được xếp vào trong không quá $$k$$ hộp.\n\n**Yêu cầu:** Hãy giúp người quản đốc của ca làm việc xác định giá trị $$M$$ nhỏ nhất sao cho số hộp mà máy tự động cần sử dụng để xếp dãy $$n$$ sản phẩm xuất xưởng của ca không vượt quá số $$k$$ cho trước.\n\n## Input\n\nVào từ file văn bản `ZXY.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên $$n$$ và $$k$$ ($$1 \\le k \\le n \\le 15000$$);\n- Dòng thứ $$i$$ trong $$n$$ dòng tiếp theo chứa số nguyên dương $$a_i$$ ($$a_i \\le 30000$$), $$i = 1, 2, \\ldots, n$$.\n\nCác số trên một dòng cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file `ZXY.OUT` một số nguyên duy nhất là dung lượng của hộp.\n\n## Sample Input\n```\n9 4\n1\n1\n1\n3\n2\n2\n1\n3\n1\n```\n\n## Sample Output\n```\n5\n```",
+  "statement_pdf_url": "/pdf/1610a8a6-47f1-4188-80f5-af3570b44a07.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2005_b5"
+}

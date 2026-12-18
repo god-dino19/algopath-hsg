@@ -1,0 +1,13 @@
+{
+  "id": 1356,
+  "slug": "hsg9_daklak2026_b2",
+  "problem_code": "hsg9_daklak2026_b2",
+  "title": "HSG9 Đắk Lắk 2026 - Bài 2: Số nguyên tố",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giờ Toán hôm nay, cả lớp được cô giáo dạy về số nguyên tố.\n\nSố nguyên tố là số có 2 ước phân biệt là 1 và chính nó.\n\nĐể kiểm tra kiến thức đã học, cô giáo đưa ra thử thách cho cả lớp như sau:\n\nƯớc số **“song tố”** của ~N~ là ~d~ nếu:\n\n- ~d~ là ước của ~N~ và ~d~ là số nguyên tố.\n- ~\\frac{N}{d}~ cũng là số nguyên tố.\n\n**Yêu cầu:** Nhiệm vụ của em là xác định số lượng ước số **“song tố”** của ~N~.\n\n**Dữ liệu vào:** Đọc từ bàn phím số nguyên dương ~N~ ~(1\\le N\\le 10^{12})~.\n\n**Kết quả:** Xuất ra màn hình số nguyên duy nhất là số lượng ước số **“song tố”** của ~N~.\n\n## Sample Input 1\n\n```text\n15\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n49\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Sample Input 3\n\n```text\n10\n```\n\n## Sample Output 3\n\n```text\n2\n```\n\n**Giải thích:**\n\n- Với ~N=15~: các ước số “song tố” là 3 và 5.\n- Với ~N=49~: chỉ có 7 là nguyên tố và ~\\frac{49}{7}=7~ cũng nguyên tố.\n- Với ~N=10~: các ước số “song tố” là 2 và 5.\n\n**Ràng buộc:**\n\n- Có 80% số test tương ứng với 80% số điểm thỏa mãn ~1\\le N\\le 10^6~.\n- 20% số test còn lại tương ứng với 20% số điểm thỏa mãn ~1\\le N\\le 10^{12}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_daklak2026_b2"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4706,
+    "problem_code": "dtqg_langson2026_bai1",
+    "title": "ĐTQG Lạng Sơn 2026 - Bài 1: SEE",
+    "points": 70.0,
+    "public_slug": "dtqg_langson2026_bai1",
+    "problem_url": "/problems/dtqg_langson2026_bai1"
+  },
+  {
+    "id": 4707,
+    "problem_code": "dtqg_langson2026_bai2",
+    "title": "ĐTQG Lạng Sơn 2026 - Bài 2: CHICKEN",
+    "points": 70.0,
+    "public_slug": "dtqg_langson2026_bai2",
+    "problem_url": "/problems/dtqg_langson2026_bai2"
+  },
+  {
+    "id": 4708,
+    "problem_code": "dtqg_langson2026_bai3",
+    "title": "ĐTQG Lạng Sơn 2026 - Bài 3: CITY",
+    "points": 60.0,
+    "public_slug": "dtqg_langson2026_bai3",
+    "problem_url": "/problems/dtqg_langson2026_bai3"
+  },
+  {
+    "id": 4709,
+    "problem_code": "dtqg_langson2026_bai4",
+    "title": "ĐTQG Lạng Sơn 2026 - Bài 4: Trạm Mẫu Sơn",
+    "points": 70.0,
+    "public_slug": "dtqg_langson2026_bai4",
+    "problem_url": "/problems/dtqg_langson2026_bai4"
+  },
+  {
+    "id": 4710,
+    "problem_code": "dtqg_langson2026_bai5",
+    "title": "ĐTQG Lạng Sơn 2026 - Bài 5: Đồng bộ TEMIS",
+    "points": 70.0,
+    "public_slug": "dtqg_langson2026_bai5",
+    "problem_url": "/problems/dtqg_langson2026_bai5"
+  },
+  {
+    "id": 4711,
+    "problem_code": "dtqg_langson2026_bai6",
+    "title": "ĐTQG Lạng Sơn 2026 - Bài 6: Đánh giá vị trí",
+    "points": 60.0,
+    "public_slug": "dtqg_langson2026_bai6",
+    "problem_url": "/problems/dtqg_langson2026_bai6"
+  }
+]

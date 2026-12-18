@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5600,
+    "problem_code": "ts10_thanhhoa2025_bai1",
+    "title": "TS10 Thanh Hóa 2025 - Bài 1: Thống kê",
+    "points": 40.0,
+    "public_slug": "ts10_thanhhoa2025_bai1",
+    "problem_url": "/problems/ts10_thanhhoa2025_bai1"
+  },
+  {
+    "id": 5601,
+    "problem_code": "ts10_thanhhoa2025_bai2",
+    "title": "TS10 Thanh Hóa 2025 - Bài 2: Tháp đầy đủ",
+    "points": 30.0,
+    "public_slug": "ts10_thanhhoa2025_bai2",
+    "problem_url": "/problems/ts10_thanhhoa2025_bai2"
+  },
+  {
+    "id": 5602,
+    "problem_code": "ts10_thanhhoa2025_bai3",
+    "title": "TS10 Thanh Hóa 2025 - Bài 3: Tính căn",
+    "points": 20.0,
+    "public_slug": "ts10_thanhhoa2025_bai3",
+    "problem_url": "/problems/ts10_thanhhoa2025_bai3"
+  },
+  {
+    "id": 5603,
+    "problem_code": "ts10_thanhhoa2025_bai4",
+    "title": "TS10 Thanh Hóa 2025 - Bài 4: Tần số",
+    "points": 10.0,
+    "public_slug": "ts10_thanhhoa2025_bai4",
+    "problem_url": "/problems/ts10_thanhhoa2025_bai4"
+  }
+]

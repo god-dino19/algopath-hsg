@@ -1,0 +1,13 @@
+{
+  "id": 2102,
+  "slug": "dtqg_thainguyen2025_b2",
+  "problem_code": "dtqg_thainguyen2025_b2",
+  "title": "ĐTQG Thái Nguyên 2025 - Bài 2: Trò chơi gặp gỡ",
+  "difficulty": "hard",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice xây dựng trò chơi trên bàn có kích thước ~m \\times n~. Một số ô trên bàn được đánh dấu là ô cấm (là ô không thể di chuyển vào), những ô còn lại là ô tự do (là ô có thể di chuyển vào). Khi bắt đầu chơi, Alice sẽ đặt một số quân mã hoặc quân tốt vào các ô tự do, mỗi ô đặt không quá một quân.\n\nNhiệm vụ của người chơi là tìm cách di chuyển tất cả các quân về cùng một ô. Độ khó của trò chơi là trên bàn có hỗn hợp nhiều quân và tại mỗi đơn vị thời gian tất cả các quân đều cùng phải *di chuyển theo quy tắc* (xem hình minh họa bên dưới mô tả quy tắc di chuyển). Trong quá trình di chuyển một ô có thể chứa nhiều quân, các quân có thể đi lại những ô đã đi nhưng không quân nào được đi vào ô cấm.\n\n![Quy tắc di chuyển của quân mã và quân tốt](/martor/50304b75-8eb6-4012-a1c2-ea81234818b4.png)\n\n**Yêu cầu:** Hãy giúp Alice tính thời gian ít nhất để có thể di chuyển tất cả các quân về cùng một ô.\n\n## Input\n\nDòng đầu chứa hai số nguyên dương ~m~, ~n~ (~m \\times n \\le 2000~).\n\n~m~ dòng tiếp theo, mỗi dòng chứa một xâu gồm ~n~ kí tự, trong đó:\n\n- Kí tự ~.~ thể hiện ô trống (ô tự do),\n- Kí tự ~\\#~ thể hiện ô cấm (không được phép đi vào),\n- Kí tự ~T~ thể hiện vị trí một quân tốt,\n- Kí tự ~M~ thể hiện vị trí một quân mã.\n\n## Output\n\nIn ra một số ~t~ là thời gian ít nhất để di chuyển các quân về cùng một ô. Nếu không có cách di chuyển thỏa mãn, ghi ~-1~.\n\n## Sample Input 1\n\n```text\n2 5\nM..T.\n.....\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\nGiải thích: Có thể di chuyển các quân về ô ở hàng ~2~, cột ~3~.\n\n## Sample Input 2\n\n```text\n2 5\nM...T\n..#..\n```\n\n## Sample Output 2\n\n```text\n-1\n```\n\nGiải thích: Mỗi đơn vị thời gian tất cả các quân đều phải di chuyển nhưng quân mã không thể di chuyển, do đó không tồn tại phương án di chuyển thỏa mãn.\n\n## Sample Input 3\n\n```text\n5 5\n.....\nM...M\n.#...\n.#..#\nT..#T\n```\n\n## Sample Output 3\n\n```text\n3\n```\n\nGiải thích: Có thể di chuyển các ô về hàng ~4~, cột ~4~.\n\n## Subtasks\n\n| Subtask | Điểm | Ràng buộc |\n| --- | --- | --- |\n| 1 | ~20~ | ~m = 1~ và có đúng 2 quân trên bàn cờ. |\n| 2 | ~30~ | Có đúng hai quân trên bàn cờ. |\n| 3 | ~30~ | Chỉ có quân mã trên bàn cờ. |\n| 4 | ~20~ | Không có ràng buộc nào thêm. |",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thainguyen2025_b2"
+}

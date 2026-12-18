@@ -1,0 +1,13 @@
+{
+  "id": 1395,
+  "slug": "olympic_vnu2026_b2",
+  "problem_code": "olympic_vnu2026_b2",
+  "title": "Olympic ĐHQGHN 2026 - Bài 2: Xâu nén",
+  "difficulty": "hard",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\n\nMột hệ thống lưu trữ chỉ giữ các tài liệu ở dạng nén. Mỗi tài liệu là một xâu gồm các chữ cái tiếng Anh in thường, được nén bằng cách gom những ký tự giống nhau đứng liên nhau thành từng khối: mỗi khối gồm một ký tự ~c~ và một số nguyên dương ~k~, mô tả ~k~ ký tự ~c~ viết liên tiếp.\n\nXâu ban đầu là các khối ghép nối tiếp nhau theo đúng thứ tự đã cho, ví dụ: tài liệu gồm ba khối ~(a,3),(b,2),(a,1)~ mô tả xâu `aaabba`. Lưu ý: hai khối liền nhau của cùng một tài liệu vẫn có thể có cùng ký tự.\n\nVì các tài liệu gốc có thể dài tới hàng tỉ tỉ ký tự nên hệ thống không thể giải nén chúng ra. Xâu ~u~ đứng trước xâu ~v~ theo thứ tự từ điển nếu ~u~ là tiền tố thực sự của ~v~, hoặc tại vị trí đầu tiên mà hai xâu khác nhau, ký tự của ~u~ nhỏ hơn ký tự của ~v~.\n\nCho ~n~ tài liệu ở dạng nén, hãy sắp xếp chúng theo thứ tự từ điển tăng dần của xâu ban đầu.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên ~n~ (~1 \\le n \\le 5\\times 10^4~) là số tài liệu.\n- ~n~ dòng tiếp theo, dòng thứ ~i~ mô tả tài liệu thứ ~i~: đầu tiên là số nguyên dương ~m_i~ là số khối; tiếp theo là ~m_i~ cặp ~c,k~ lần lượt mô tả các khối, trong đó ~c~ là một chữ cái tiếng Anh in thường và ~1 \\le k \\le 10^{18}~.\n- Tổng số khối của tất cả các tài liệu không vượt quá ~10^5~.\n- Xâu ban đầu của mỗi tài liệu đảm bảo không có ~5\\times 10^{18}~ ký tự giống nhau liên nhau.\n\n## Output\n\nIn ra trên một dòng ~n~ số nguyên cách nhau một dấu cách là chỉ số các tài liệu theo thứ tự từ điển tăng dần của xâu ban đầu. Nếu hai tài liệu có xâu ban đầu bằng nhau thì tài liệu có chỉ số nhỏ hơn được in trước.\n\n## Ví dụ\n\n### Input\n```text\n5\n2 a 3 b 2\n1 a 5\n3 a 2 a 1 b 2\n2 a 3 b 1\n1 b 1\n```\n\n### Output\n```text\n2 4 1 3 5\n```\n\n### Giải thích\n\nNăm tài liệu lần lượt là `aaabb`, `aaaaa`, `aaabb`, `aaab` và `b` (tài liệu 3 có hai khối đầu cùng ký tự `a`). Sắp xếp theo thứ tự từ điển: `aaaaa`, `aaab`, `aaabb`, `aaabb`, `b`. Tài liệu 1 và 3 có xâu bằng nhau nên tài liệu 1 được in trước.\n\n## Giới hạn\n\n- Giới hạn thời gian: 2 giây.\n- Giới hạn bộ nhớ: 256 MB.\n- 20% số điểm: ~n \\le 100~, tổng độ dài các xâu ban đầu không vượt quá ~10^5~.\n- 20% số điểm: ~n \\le 2000~, tổng độ dài các xâu ban đầu không vượt quá ~10^6~.\n- 20% số điểm: mỗi tài liệu chỉ gồm đúng một khối.\n- 20% số điểm: ~n \\le 2000~, tổng số khối không vượt quá ~4000~.\n- 20% số điểm còn lại không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/olympic_vnu2026_b2"
+}

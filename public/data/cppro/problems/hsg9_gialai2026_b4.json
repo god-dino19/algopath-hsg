@@ -1,0 +1,13 @@
+{
+  "id": 1346,
+  "slug": "hsg9_gialai2026_b4",
+  "problem_code": "hsg9_gialai2026_b4",
+  "title": "HSG9 Gia Lai 2026 - Bài 4: Số siêu nguyên tố",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số tự nhiên lớn hơn 10 được gọi là số siêu nguyên tố nếu cứ xóa bỏ chữ số hàng đơn vị của số đó ta luôn được số mới là số nguyên tố. Ví dụ số 293 là số siêu nguyên tố vì 293, 29, 2 là các số nguyên tố. Số 17 không phải số siêu nguyên tố vì 1 không phải là số nguyên tố.\n\n**Yêu cầu:** Cho hai số nguyên dương ~a~ và ~b~ ~(a\\le b)~. Đếm số lượng số siêu nguyên tố trong phạm vi từ ~a~ tới ~b~.\n\n**Dữ liệu vào:** Từ tệp **SIEUNT.INP** gồm hai số nguyên dương ~a~ và ~b~ ~(a\\le b\\le 10^{12})~ cách nhau một khoảng trống.\n\n**Dữ liệu ra:** Ghi ra tệp **SIEUNT.OUT** số lượng số siêu nguyên tố tìm được.\n\n## Sample Input 1\n\n```text\n23 36\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n100 311\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n**Giải thích:**\n\n- Trong ví dụ 1, các số siêu nguyên tố là 23, 29, 31\n- Trong ví dụ 2, các số siêu nguyên tố là 233, 239, 293, 311\n\n**Ràng buộc:**\n\n- Có 15% test tương ứng 15% số điểm có ~a\\le b\\le 100~\n- Có 15% test tương ứng 15% số điểm có ~a\\le b\\le 10000~\n- Có 30% test tương ứng 30% số điểm có ~a\\le b\\le 10^6~\n- Có 40% test còn lại tương ứng 40% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_gialai2026_b4"
+}

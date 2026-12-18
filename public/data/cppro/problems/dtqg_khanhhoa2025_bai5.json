@@ -1,0 +1,13 @@
+{
+  "id": 1004,
+  "slug": "dtqg_khanhhoa2025_bai5",
+  "problem_code": "dtqg_khanhhoa2025_bai5",
+  "title": "ĐTQG Khánh Hoà 2025 - Bài 5: SƠ TÁN",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trước nguy cơ bão lớn kèm theo sạt lở và lũ quét, chính quyền đã ban hành lệnh sơ tán khẩn cấp, người ở khu vực $1$ cần nhanh chóng di chuyển đến khu vực $n$.\n\nCó $n$ khu vực, được đánh số từ $1$ đến $n$. Có $m$ con đường hai chiều nối giữa các khu vực. Mỗi con đường nối trực tiếp khu vực $u$ và khu vực $v$ có mức độ nguy hiểm là $p$ (giá trị $p$ càng lớn thì con đường càng nguy hiểm) và $t$ là thời gian cần thiết để đi qua con đường đó.\n\nMột lộ trình tối ưu là một đường đi đơn từ $1$ tới $n$ (không nhất thiết phải đi qua tất cả các đỉnh) thỏa mãn các điều kiện sau:\n\n1. Trong những lộ trình có thể đi từ $1$ tới $n$, chọn lộ trình có mức độ nguy hiểm nhỏ nhất. Mức độ nguy hiểm của một lộ trình là mức độ nguy hiểm lớn nhất của các con đường thuộc lộ trình đó.\n2. Nếu có nhiều lộ trình thỏa mãn điều kiện (1), chọn lộ trình có tổng thời gian di chuyển là nhỏ nhất.\n\n**Yêu cầu:** Hãy tìm một lộ trình tối ưu.\n\n## Input\n\n- Dòng đầu chứa hai số nguyên $n$ và $m$ ($1 \\le n \\le 2 \\times 10^5;\\ 1 \\le m \\le 3 \\times 10^5$).\n- $m$ dòng tiếp theo, mỗi dòng gồm bốn số nguyên $u, v, p, t$ mô tả con đường hai chiều nối trực tiếp khu vực $u$ và $v$, có mức độ nguy hiểm là $p$ và thời gian di chuyển là $t$ ($1 \\le u, v \\le n;\\ u \\ne v;\\ 1 \\le p \\le 10^{18};\\ 1 \\le t \\le 5 \\times 10^{12}$).\n\nDữ liệu vào luôn đảm bảo tồn tại ít nhất một lộ trình đi từ khu vực $1$ đến khu vực $n$. Giữa hai khu vực có nhiều nhất một con đường trực tiếp nối chúng.\n\n## Output\n\nIn ra hai số nguyên trên một dòng lần lượt là mức độ nguy hiểm và tổng thời gian di chuyển của lộ trình tối ưu.\n\n## Sample Input\n\n```text\n5 7\n1 2 1 1\n3 5 1 1\n1 3 2 3\n2 3 3 1\n4 5 1 2\n2 4 1 2\n2 5 1 3\n```\n\n## Sample Output\n\n```text\n1 4\n```\n\n## Subtask\n\n- 20% số điểm thỏa mãn: $p = 1;\\ n \\le 100;\\ m \\le 200$;\n- 15% số điểm tiếp theo thỏa mãn: $p \\le 100;\\ n \\le 10000;\\ m \\le 20000$;\n- 15% số điểm tiếp theo thỏa mãn: $n \\le 10000;\\ m \\le 20000$;\n- 50% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2025_bai5"
+}

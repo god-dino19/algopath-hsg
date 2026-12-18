@@ -1,0 +1,13 @@
+{
+  "id": 2046,
+  "slug": "ts10_bacgiang2025_bai2",
+  "problem_code": "ts10_bacgiang2025_bai2",
+  "title": "TS10 Bắc Giang 2025 - Bài 2: Số chính phương",
+  "difficulty": "easy",
+  "full_score": "950.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>An đang ngồi học lập trình nhưng có một bài làm An bối rối, bạn hãy giúp An giải quyết bài toán\nđó nhé.</p>\n\n<p>Bài toán như sau: Cho dãy số gồm <code class=\"language-math math-inline\">n</code> số nguyên không âm <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code>. Hãy tìm số chính phương nhỏ\nnhất không xuất hiện trong dãy số đã cho.</p>\n\n<p>Biết rằng: Số chính phương là số tự nhiên mà có thể viết dưới dạng bình phương của một số tự\nnhiên khác. Ví dụ: 0, 1, 4, 9, 16, 25, … là các số chính phương, còn các số: 2, 3, 5, … không là\nsố chính phương.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ file <code>SQRNUM.INP</code> có dạng:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa số nguyên <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{6}</code>);</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">0 \\le a_{i} \\le 10^{12}, i = 1, 2, \\ldots , n</code>), các số cách nhau\nmột dấu cách.</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra file <code>SQRNUM.OUT</code> gồm một dòng ghi một số nguyên không âm là kết quả tìm được.</p>\n\n## Sample Input\n\n```text\n8\n0 3 4 2 1 4 16 25\n```\n\n## Sample Output\n\n```text\n9\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li><em>Subtask 1:</em> 50% số test đầu tiên <code class=\"language-math math-inline\">n \\le 10^{3}, 0 \\le a_{i} \\le 10^{4}</code>;</li>\n<li><em>Subtask 2:</em> 30% số test tiếp theo <code class=\"language-math math-inline\">10^{3} &lt; n \\le 10^{6}, 0 \\le a_{i} \\le 10^{6}</code>;</li>\n<li><em>Subtask 3:</em> 20% số test cuối cùng <code class=\"language-math math-inline\">0 \\le a_{i} \\le 10^{12}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_bacgiang2025_bai2"
+}

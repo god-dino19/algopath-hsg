@@ -1,0 +1,13 @@
+{
+  "id": 2089,
+  "slug": "dtqg_lamdong2025_b1",
+  "problem_code": "dtqg_lamdong2025_b1",
+  "title": "ĐTQG Lâm Đồng 2025 - Bài 1: Thay ký tự",
+  "difficulty": "hard",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai xâu ký tự ~a~ và ~b~. Biết rằng xâu ~a~ chỉ chứa các chữ số ~0~ và ~1~, còn xâu ~b~ chỉ chứa các chữ cái in thường. Bạn cần tìm hai xâu ký tự ~p~ và ~q~ sao cho:\n\n- ~p~ và ~q~ là hai xâu khác rỗng;\n- ~p~ và ~q~ chỉ chứa các chữ cái in thường;\n- ~p\\ne q~;\n\nNếu thay mọi chữ số ~0~ trong ~a~ bởi ~p~ và thay mọi chữ số ~1~ trong ~a~ bởi ~q~ thì ta được xâu ~b~.\n\n**Yêu cầu:** Hãy đếm số cách chọn ra hai xâu ~p~ và ~q~ thoả mãn các điều kiện trên.\n\n## Input\n\nCho trong tệp tin văn bản `KYTU.INP` có cấu trúc như sau:\n\n- Dòng đầu tiên chứa số nguyên ~T~ là số bộ dữ liệu. Tiếp theo là các bộ dữ liệu, mỗi bộ dữ liệu được mô tả theo khuôn dạng sau:\n  - Dòng thứ nhất chứa xâu ~a~. Xâu này chỉ chứa các chữ số ~0~ và ~1~; và chắc chắn có ít nhất một chữ số ~0~ và ít nhất một chữ số ~1~.\n  - Dòng thứ hai chứa xâu ~b~. Xâu này chỉ chứa các chữ cái in thường.\n\nGọi:\n\n- ~|a|~ là độ dài xâu ~a~;\n- ~|b|~ là độ dài xâu ~b~;\n- ~\\Sigma_a~ là độ dài xâu ~a~ trong tất cả các bộ dữ liệu;\n- ~\\Sigma_b~ là độ dài xâu ~b~ trong tất cả các bộ dữ liệu;\n\nDữ liệu đảm bảo:\n\n- ~2\\le |a|\\le 10^5~ và ~1\\le |b|\\le 10^6~;\n- ~\\Sigma_a\\le 5\\cdot10^5~ và ~\\Sigma_b\\le 5\\cdot10^6~.\n\n## Output\n\nGhi ra tệp tin văn bản `KYTU.OUT` với mỗi bộ dữ liệu, in ra trên một dòng một số nguyên là số cách chọn hai xâu ~p~ và ~q~ thoả mãn các điều kiện trên.\n\n## Sample Input\n\n```text\n2\n01\nzzzzzz\n001\ncucucucute\n```\n\n## Sample Output\n\n```text\n4\n2\n```\n\n## Note\n\nTrong bộ dữ liệu thứ nhất, các cặp xâu ~(p,q)~ có thể chọn là:\n\n- `z` và `zzzzz`\n- `zz` và `zzzz`\n- `zzzz` và `zz`\n- `zzzzz` và `z`\n\nTrong bộ dữ liệu thứ 2, các cặp xâu ~(p,q)~ có thể chọn là:\n\n- `cu` và `cucute`\n- `cucu` và `te`\n\n## Ràng buộc\n\n- Có ~18\\%~ số test với ~|a|\\le10^1~, ~|b|\\le10^2~ và ~\\Sigma_a\\le5\\cdot10^1~, ~\\Sigma_b\\le5\\cdot10^2~, tương ứng ~18\\%~ số điểm;\n- Có ~24\\%~ số test với ~|a|\\le10^2~, ~|b|\\le10^3~ và ~\\Sigma_a\\le5\\cdot10^2~, ~\\Sigma_b\\le5\\cdot10^3~, tương ứng ~24\\%~ số điểm;\n- Có ~32\\%~ số test với ~|a|\\le10^3~, ~|b|\\le10^4~ và ~\\Sigma_a\\le5\\cdot10^3~, ~\\Sigma_b\\le5\\cdot10^4~, tương ứng ~32\\%~ số điểm;\n- Có ~26\\%~ số test với ~|a|\\le10^5~, ~|b|\\le10^6~ và ~\\Sigma_a\\le5\\cdot10^5~, ~\\Sigma_b\\le5\\cdot10^6~, tương ứng ~26\\%~ số điểm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_lamdong2025_b1"
+}

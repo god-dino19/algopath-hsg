@@ -1,0 +1,13 @@
+{
+  "id": 2066,
+  "slug": "ts10_ptnk2025_bai1",
+  "problem_code": "ts10_ptnk2025_bai1",
+  "title": "TS10 Phổ thông Năng khiếu 2025 - Bài 1: CHUỖI ONLINE BẠN BÈ (STREAK.*)",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>An sử dụng một ứng dụng nhắn tin và muốn biết bạn bè của mình, Bình, có những khoảng thời gian online\nliên tục dài nhất là bao lâu trong một ngày. Hệ thống ghi lại trạng thái của Bình mỗi phút trong suốt\n<code class=\"language-math math-inline\">T</code> phút của một ngày. Trạng thái có thể là một trong ba loại: “ONLINE”, “IDLE” (không hoạt động), hoặc\n“OFFLINE”.</p>\n\n<p>Một “chuỗi online” được định nghĩa là một khoảng thời gian liên tục mà trạng thái của Bình là\n“ONLINE”.</p>\n\n<p><strong>Yêu cầu:</strong> Cho một chuỗi các trạng thái của Bình trong <code class=\"language-math math-inline\">T</code> phút, hãy tìm độ dài của chuỗi online liên\ntục dài nhất. Nếu Bình không online phút nào, kết quả là 0.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ file văn bản <code>STREAK.INP</code>:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa số tự nhiên <code class=\"language-math math-inline\">T</code> (<code class=\"language-math math-inline\">1 \\le T \\le 1440</code>), tổng số phút theo dõi trong ngày.</li>\n<li><code class=\"language-math math-inline\">T</code> dòng tiếp theo, mỗi dòng chứa một xâu ký tự là trạng thái của Bình tại phút tương ứng: “ONLINE”,\n“IDLE”, hoặc “OFFLINE”.</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra file văn bản <code>STREAK.OUT</code> một số nguyên duy nhất là độ dài của chuỗi online liên\ntục dài nhất.</p>\n\n## Sample Input 1\n\n```text\n10\nONLINE\nONLINE\nIDLE\nONLINE\nONLINE\nONLINE\nOFFLINE\nONLINE\nONLINE\nIDLE\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n5\nONLINE\nONLINE\nONLINE\nONLINE\nONLINE\n```\n\n## Sample Output 2\n\n```text\n5\n```\n\n## Sample Input 3\n\n```text\n4\nOFFLINE\nIDLE\nOFFLINE\nIDLE\n```\n\n## Sample Output 3\n\n```text\n0\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ptnk2025_bai1"
+}

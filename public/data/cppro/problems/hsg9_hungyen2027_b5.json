@@ -1,0 +1,13 @@
+{
+  "id": 2285,
+  "slug": "hsg9_hungyen2027_b5",
+  "problem_code": "hsg9_hungyen2027_b5",
+  "title": "HSG9 Hưng Yên 2027 - Bài 5: Số nguyên tố hai đầu",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Số nguyên tố (có ít nhất ba chữ số) được gọi là **số nguyên tố hai đầu** nếu có hai chữ số đầu và hai chữ số cuối theo thứ tự từ trái sang phải tạo thành hai số nguyên tố có hai chữ số.\n\n**Ví dụ,**\n\n- Số 131 là số nguyên tố hai đầu vì 131 là số nguyên tố và có hai chữ số 1; 3 và 3; 1 tạo thành hai số nguyên tố có hai chữ số 13 và 31.\n- Số 13103 KHÔNG LÀ số nguyên tố hai đầu vì có hai chữ số cuối là 0; 3 không tạo thành số nguyên tố có hai chữ số.\n\n**Yêu cầu:** Đếm các số nguyên tố hai đầu trong đoạn từ ~L~ đến ~R~.\n\n## Input\n\n**Dữ liệu vào từ tệp văn bản NTHAIDAU.INP gồm:**\n\n- Một dòng chứa hai số nguyên dương ~L~ và ~R~ ~(1\\le L\\le R\\le10^6)~.\n\n## Output\n\n**Kết quả ghi ra tệp văn bản NTHAIDAU.OUT gồm:**\n\n- Một dòng chứa số lượng số thỏa mãn.\n\n## Sample Input 1\n\n```text\n113 199\n```\n\n## Sample Output 1\n\n```text\n6\n```\n\n## Sample Input 2\n\n```text\n13100 13200\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n## Note\n\n**Ví dụ 1:** Sáu số thỏa mãn là 113; 131; 137; 173; 179 và 197.\n\n**Ví dụ 2:** Bốn số thỏa mãn là 13147; 13159; 13171 và 13183. Số 13103 không được tính vì hai chữ số cuối là 0; 3.\n\n## Subtask\n\n- Subtask 1: Có 40% số test ứng với 40% số điểm của bài có ~R-L\\le10^3~;\n- Subtask 2: Có 60% số test ứng với 60% số điểm của bài: Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hungyen2027_b5"
+}

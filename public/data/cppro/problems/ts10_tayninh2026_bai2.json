@@ -1,0 +1,13 @@
+{
+  "id": 120,
+  "slug": "ts10_tayninh2026_bai2",
+  "problem_code": "ts10_tayninh2026_bai2",
+  "title": "TS10 Tây Ninh 2026 - Bài 2:  Giá trị riêng",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy ~A~ gồm ~n~ số nguyên: ~A[1], A[2], \\ldots, A[n]~.\n\nMột giá trị được gọi là **giá trị riêng** nếu giá trị đó xuất hiện đúng một lần trong dãy ~A~.\n\n**Yêu cầu:** Hãy đếm số lượng giá trị riêng trong dãy.\n\n## Dữ liệu vào\n\n- Dòng đầu chứa số nguyên dương ~n~.\n- Dòng thứ hai chứa ~n~ số nguyên ~A[1], A[2], \\ldots, A[n]~.\n\n**Giới hạn:** ~1 \\le n \\le 10^6~, ~-10^9 \\le A[i] \\le 10^9~, ~1 \\le i \\le n~.\n\n## Kết quả\n\nIn ra số lượng giá trị riêng.\n\n### Điểm số (Subtasks)\n\n- **Subtask 1 (50% số điểm):** ~n \\le 1000~, ~1 \\le A[i] \\le 1000~.\n- **Subtask 2 (30% số điểm):** ~n \\le 10^5~, ~1 \\le A[i] \\le 10^5~.\n- **Subtask 3 (20% số điểm):** ~n \\le 10^6~, ~-10^9 \\le A[i] \\le 10^9~.\n\n## Ví dụ\n\n### Input:\n```\n8\n5 3 5 2 7 3 9 2\n```\n\n### Output:\n```\n2\n```\n\n### Giải thích:\n\nCác số xuất hiện 2 lần: ~5, 3, 2~. Các số xuất hiện 1 lần: ~7, 9~. Vậy có **2 giá trị riêng**.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_tayninh2026_bai2"
+}

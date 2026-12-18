@@ -1,0 +1,13 @@
+{
+  "id": 1974,
+  "slug": "ts10_quangbinh2025_bai3",
+  "problem_code": "ts10_quangbinh2025_bai3",
+  "title": "TS10 Quảng Bình 2025 - Bài 3: Đoạn đường đẹp nhất",
+  "difficulty": "medium",
+  "full_score": "1250.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Với tham vọng đưa con người du lịch ngoài vũ trụ, các công ty du lịch đã cùng nhau lập dự án đưa con\nngười đến tham quan một hành tinh ngoài Trái Đất. Trên hành tinh đó người ta xây dựng một tuyến đường\nvới một bên là hệ thống các tòa nhà liên tiếp nhau, một bên là không gian mở với các cảnh vật tự\nnhiên. Có <code class=\"language-math math-inline\">n</code> tòa nhà được đánh số thứ tự từ 1 đến <code class=\"language-math math-inline\">n</code>, tòa nhà thứ <code class=\"language-math math-inline\">i</code> có độ cao là <code class=\"language-math math-inline\">a_{i}</code>.</p>\n\n<p>Các đơn vị lữ hành muốn chọn một <em>đoạn đường đẹp nhất</em> trên tuyến đường này để tổ chức các sự kiện.\nTiêu chí để lựa chọn <em>đoạn đường đẹp nhất</em> là đoạn đường mà ở đó các tòa nhà liên tiếp nhau và có\nđộ cao trung bình đúng bằng k.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy tìm <em>đoạn đường đẹp nhất</em> sao cho số lượng các tòa nhà liên tiếp là lớn nhất và có\nđộ cao trung bình đúng bằng k.</p>\n\n<p><strong>Dữ liệu vào:</strong> Cho trong file văn bản <code>BEAUTY.INP</code> có cấu trúc như sau:</p>\n\n<ul>\n<li>Dòng 1: Chứa hai số nguyên <code class=\"language-math math-inline\">n</code> và <code class=\"language-math math-inline\">k</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{4}, 1 \\le k \\le 10^{5}</code>).</li>\n<li>Dòng 2: Chứa <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">a_{i}</code> (<code class=\"language-math math-inline\">i = 1, 2, \\ldots , n, 1 \\le a_{i} \\le 10^{5}</code>). Các số ghi cách nhau ít nhất\nmột dấu cách.</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra file văn bản <code>BEAUTY.OUT</code> theo cấu trúc như sau:</p>\n\n<ul>\n<li>Dòng 1: Ghi một số nguyên là số lượng các tòa nhà của đoạn đường đẹp nhất tìm được. Nếu không tìm\nđược dãy các tòa nhà thỏa mãn thì ghi ra số 0.</li>\n</ul>\n\n## Sample Input\n\n```text\n5 4\n2 4 1 5 6\n```\n\n## Sample Output\n\n```text\n4\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li><em>Có 70% số test tương ứng với 70% số điểm với <code class=\"language-math math-inline\">n \\le 10^{3}</code>.</em></li>\n<li><em>Có 30% số test tương ứng với 30% số điểm với <code class=\"language-math math-inline\">10^{3} &lt; n \\le 10^{4}</code>.</em></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangbinh2025_bai3"
+}

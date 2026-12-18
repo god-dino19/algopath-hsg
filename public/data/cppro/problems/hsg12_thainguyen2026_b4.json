@@ -1,0 +1,13 @@
+{
+  "id": 1898,
+  "slug": "hsg12_thainguyen2026_b4",
+  "problem_code": "hsg12_thainguyen2026_b4",
+  "title": "HSG12 Thái Nguyên 2026 - Bài 4: Hệ thống điện",
+  "difficulty": "hard",
+  "full_score": "2050.00",
+  "statement_format": "markdown",
+  "statement_md": "Hệ thống điện quốc gia do tập đoàn Điện lực Việt Nam EVN quản lý là một mạng lưới gồm ~n~ trạm biến áp, được đánh số từ ~1~ đến ~n~. Giữa các trạm có ~n-1~ đường dây truyền tải, sao cho giữa hai trạm bất kỳ luôn tồn tại một dãy các đường dây nối chúng. Nói cách khác, hệ thống này tạo thành một cây có ~n~ đỉnh.\n\nĐể thực hiện công tác bảo trì định kỳ, Trung tâm điều độ lưới điện Quốc gia A0 phải ngắt tạm thời hai đường dây truyền tải giữa hai cặp trạm biến áp, nhằm chia mạng lưới thành ba cụm trạm biến áp độc lập. Mỗi cụm sẽ được bảo trì riêng biệt.\n\nVì yêu cầu kỹ thuật cân bằng tải của hệ thống, việc phân chia cần có sự cân bằng số trạm biến áp trong các cụm. Do đó các kỹ sư của A0 muốn lựa chọn hai đường dây nối giữa hai cặp trạm biến áp nào đó để ngắt sao cho độ chênh lệch giữa cụm có nhiều trạm nhất và cụm có ít trạm nhất là nhỏ nhất có thể.\n\n**Yêu cầu:** Hãy xác định độ chênh lệch nhỏ nhất giữa cụm có nhiều trạm nhất và cụm có ít trạm nhất mà các kỹ sư có thể đạt được.\n\n## Input\n\nĐược đọc từ tệp **NETWORK.INP** gồm nhiều dòng.\n\n- Dòng đầu tiên chứa số nguyên dương ~n~, số lượng trạm biến áp cần chia ~(3\\le n\\le 2\\cdot10^5)~.\n- Mỗi dòng trong ~n-1~ dòng tiếp theo chứa hai số nguyên ~u,v~ ~(1\\le u,v\\le n)~, thể hiện có một đường dây nối trực tiếp giữa trạm ~u~ và trạm ~v~.\n\n## Output\n\nGhi ra tệp **NETWORK.OUT** một số nguyên duy nhất là độ chênh lệch nhỏ nhất có thể giữa cụm có nhiều trạm nhất và cụm có ít trạm nhất sau khi ngắt hai đường dây.\n\n## Sample Input 1\n\n```text\n5\n1 2\n2 3\n3 4\n4 5\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\n8\n1 3\n2 3\n3 4\n3 5\n5 6\n5 7\n7 8\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Subtask\n\n- Có ~25\\%~ số test của bài với ~1\\le n\\le 200~.\n- Có ~25\\%~ số test của bài với ~1\\le n\\le 2000~.\n- Có ~50\\%~ số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_thainguyen2026_b4"
+}

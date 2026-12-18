@@ -1,0 +1,13 @@
+{
+  "id": 1127,
+  "slug": "dtqg_khanhhoa2026_bai1",
+  "problem_code": "dtqg_khanhhoa2026_bai1",
+  "title": "ĐTQG Khánh Hoà 2026 - Bài 1: So sánh",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy $A$ gồm $N$ số: $a_1, a_2, ..., a_N$ và dãy $B$ gồm $M$ số: $b_1, b_2, ..., b_M$.\n\nMột cặp $(a_i, b_j)$ $(1 \\le i \\le N, 1 \\le j \\le M)$ được xác định là bằng nhau nếu phần tử thứ $i$ của dãy $A$ bằng phần tử thứ $j$ của dãy $B$, tức là $a_i = b_j$.\n\n**Yêu cầu:** Hãy đếm số cặp $a_i = b_j$.\n\n## Input\n\n- Dòng thứ nhất chứa hai số nguyên dương $N$ và $M$ $(1 \\le N, M \\le 10^6)$.\n- Dòng thứ hai chứa $N$ số nguyên không âm $a_1, a_2, ..., a_N$ $(0 \\le a_i \\le 10^6)$.\n- Dòng thứ ba chứa $M$ số nguyên không âm $b_1, b_2, ..., b_M$ $(0 \\le b_j \\le 10^6)$.\n\n## Output\n\nIn ra một số nguyên duy nhất thỏa mãn điều kiện bài toán.\n\n## Sample Input\n\n```text\n3 4\n1 5 5\n0 1 7 5\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\nCó 3 cặp bằng nhau:\n\n$a_1 = b_2 = 1$; $a_2 = b_4 = 5$; $a_3 = b_4 = 5$.\n\n## Subtask\n\n- Subtask 1 (70%): $1 \\le N, M \\le 10^3$.\n- Subtask 2 (20%): $10^3 < N, M \\le 10^5$.\n- Subtask 3 (10%): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/2ab044bb-ad79-4ddd-82aa-9f7da756d815.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1104,
+  "slug": "dtqg_ninhbinh2026_bai2",
+  "problem_code": "dtqg_ninhbinh2026_bai2",
+  "title": "ĐTQG Ninh Bình 2026 - Bài 2: DISTANCE",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên mặt phẳng Descartes, khoảng cách Manhattan giữa hai điểm $(x_1,y_1)$ và $(x_2,y_2)$ là:\n\n$$\n|x_1-x_2|+|y_1-y_2|.\n$$\n\nCho $N$ điểm được đánh số từ $0$ đến $N-1$, tọa độ điểm thứ $i$ là $(x_i,y_i)$ và $T$ thao tác thuộc một trong hai loại:\n\n- Cập nhật dạng `U i x y`: Thay đổi tọa độ của điểm thứ $i$ thành $(x,y)$.\n- Truy vấn dạng `Q L R`: Tìm khoảng cách Manhattan lớn nhất của hai điểm có chỉ số nằm trong đoạn từ $L$ đến $R$, nếu $L=R$ thì khoảng cách đó bằng $0$.\n\n**Yêu cầu:** Với mỗi truy vấn `Q L R`, tìm khoảng cách Manhattan lớn nhất tương ứng.\n\n## Input\n\nNhập từ file văn bản `DISTANCE.INP`.\n\n- Dòng đầu tiên chứa số nguyên $N$ $(1\\le N\\le 2\\times 10^5)$ đại diện cho số lượng điểm trên mặt phẳng Descartes.\n- $N$ dòng tiếp theo, dòng thứ $i$ chứa hai số nguyên $x_i,y_i$ $(|x_i|,|y_i|\\le 10^9)$ là tọa độ của điểm thứ $i$ $(0\\le i\\le N-1)$.\n- Dòng tiếp theo chứa số nguyên $T$ $(1\\le T\\le 10^5)$ là số thao tác.\n- $T$ dòng tiếp theo: Mỗi dòng bắt đầu bằng kí tự `Q` theo sau là cặp chỉ số $L,R$ cho thao tác truy vấn, hoặc bắt đầu bằng kí tự `U` theo sau là các giá trị $i,x,y$ cho thao tác cập nhật $(0\\le L\\le R\\le N-1;\\ |x|,|y|\\le 10^9)$.\n\nCác số liên tiếp trên cùng hàng được ngăn cách nhau bởi ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `DISTANCE.OUT` gồm nhiều dòng, mỗi dòng là kết quả của thao tác truy vấn dạng `Q L R` tương ứng.\n\n## Sample Input\n\n```text\n4\n10 10\n10 20\n20 20\n20 10\n3\nU 1 20 20\nQ 0 3\nQ 1 1\n```\n\n## Sample Output\n\n```text\n20\n0\n```\n\n## Subtask\n\n- Subtask 1 (20%): $1\\le N,T\\le 300$.\n- Subtask 2 (20%): $300<N,T\\le 2000$.\n- Subtask 3 (25%): Không có thao tác loại `U`.\n- Subtask 4 (35%): Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2026_bai2"
+}

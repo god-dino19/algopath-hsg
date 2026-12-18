@@ -1,0 +1,13 @@
+{
+  "id": 2091,
+  "slug": "dtqg_lamdong2025_b3",
+  "problem_code": "dtqg_lamdong2025_b3",
+  "title": "ĐTQG Lâm Đồng 2025 - Bài 3: Tô màu trên lưới",
+  "difficulty": "hard_mid",
+  "full_score": "1650.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một lưới ô vuông gồm ~r~ hàng và ~c~ cột. Bạn cần tô mỗi cạnh của lưới bởi một trong ba màu đỏ (nét liền), xanh lục (nét lượn sóng), xanh lam (nét đứt đậm) sao cho với mỗi hình vuông đơn vị, tính chất sau được thỏa mãn: Bốn cạnh của hình vuông được tô bởi đúng hai màu khác nhau và mỗi màu xuất hiện trên đúng hai cạnh.\n\n**Ví dụ:** với ~r=2~ và ~c=3~, hình bên trái thể hiện một cách tô hợp lệ, nhưng hình bên phải thì không hợp lệ bởi ô vuông đơn vị góc trái trên có ba cạnh màu xanh lam.\n\n![Hai lưới 2 × 3: bên trái hợp lệ, bên phải không hợp lệ](/martor/1cccdc9b-2442-47c9-b90a-e0371c2a25fc.png)\n\n**Yêu cầu:** Hãy đếm số cách tô màu hợp lệ cho lưới ô vuông này.\n\n## Input\n\nCho trong tệp tin văn bản `TOMAU.INP` gồm một dòng duy nhất chứa ~2~ số nguyên ~r~ và ~c~ (~1\\le r,c\\le10^9~).\n\n## Output\n\nGhi ra tệp tin văn bản `TOMAU.OUT` một số nguyên duy nhất là phần dư của số cách tô màu hợp lệ khi chia cho ~10^9+7~.\n\n## Sample Input 1\n\n```text\n1 1\n```\n\n## Sample Output 1\n\n```text\n18\n```\n\n## Sample Input 2\n\n```text\n1 2\n```\n\n## Sample Output 2\n\n```text\n108\n```\n\n## Ràng buộc\n\n- Có ~10\\%~ số test tương ứng ~10\\%~ số điểm với ~r=1~ và ~c\\le5~;\n- Có ~14\\%~ số test tương ứng với ~14\\%~ số điểm với ~r=1~ và ~c\\le2^{20}~;\n- Có ~16\\%~ số test tương ứng với ~16\\%~ số điểm với ~r=1~;\n- Có ~22\\%~ số test tương ứng với ~22\\%~ số điểm với ~r\\le4~ và ~c\\le3000~;\n- Có ~18\\%~ số test tương ứng với ~18\\%~ số điểm với ~r\\le4~;\n- Có ~20\\%~ số test tương ứng ~20\\%~ số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_lamdong2025_b3"
+}

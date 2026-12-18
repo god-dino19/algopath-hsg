@@ -1,0 +1,13 @@
+{
+  "id": 1825,
+  "slug": "hsg9_thanhhoa2026_b2",
+  "problem_code": "hsg9_thanhhoa2026_b2",
+  "title": "HSG9 Thanh Hóa 2026 - Bài 2: Xâu kí tự",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho xâu kí tự <code class=\"language-math math-inline\">S</code> chỉ chứa các kí tự IN HOA trong bảng chữ cái tiếng Anh.</p>\n\n<p><em><strong>Yêu cầu:</strong></em> Tìm độ dài lớn nhất của xâu con liên tiếp không chứa một trong các kí tự\n‘A’, ‘N’, ‘H’.</p>\n\n<p><em><strong>Dữ liệu:</strong></em> Vào từ tệp <code>CAU2.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng đầu tiên ghi số nguyên dương <code class=\"language-math math-inline\">T</code>, là số lượng xâu (<code class=\"language-math math-inline\">T \\le 10</code>);</li>\n<li><code class=\"language-math math-inline\">T</code> dòng tiếp theo, mỗi dòng ghi một xâu có độ dài không quá <code class=\"language-math math-inline\">10^{5}</code> kí tự.</li>\n</ul>\n\n<p><em><strong>Kết quả:</strong></em> Ghi ra tệp <code>CAU2.OUT</code> gồm <code class=\"language-math math-inline\">T</code> dòng, mỗi dòng một số nguyên là độ dài xâu con\nliên tiếp tìm được theo yêu cầu, nếu không có xâu con liên tiếp thỏa mãn thì ghi ra -1.</p>\n\n## Sample Input\n\n```text\n3\nABRBCDAB\nLCKHABWCHTHUR\nANHA\n```\n\n## Sample Output\n\n```text\n5\n3\n-1\n```\n\n## Note\n\n<p><em>Độ dài lớn nhất của các xâu con thỏa mãn tương ứng là:</em><br/><em>- xâu 1: 5 ký tự BRBCD.</em><br/><em>- xâu 2: 3 kí tự ‘LCK’ và ‘BWC’.</em><br/><em>- xâu 3: Không có xâu thỏa mãn.</em></p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li><em>Có 30% số điểm có xâu đầu vào chỉ có một kí tự ‘A’ và không có ‘N’, ‘H’;</em></li>\n<li><em>Có 30% số điểm có xâu đầu vào có một kí tự ‘A’, một kí tự ‘H’, không có kí tự ‘N’ và độ\ndài xâu <code class=\"language-math math-inline\">\\le 10^{2}</code>;</em></li>\n<li><em>40% số điểm còn lại không có ràng buộc gì thêm.</em></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thanhhoa2026_b2"
+}

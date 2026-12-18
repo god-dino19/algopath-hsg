@@ -1,0 +1,13 @@
+{
+  "id": 2111,
+  "slug": "dtqg_vinhlong2025_b2",
+  "problem_code": "dtqg_vinhlong2025_b2",
+  "title": "ĐTQG Vĩnh Long 2025 - Bài 2: Nhận quà",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong thời gian nghỉ hè, bạn ~B~ tham gia một trò chơi trực tuyến và được nhận quà. Để thử thách khả năng của người chơi, hệ thống đưa ra cách nhận quà như sau:\n\nCho ~N~ món quà có giá trị lần lượt là ~a_{1}, a_{2}, \\ldots , a_{N}~ và hai số ~X, M~. Người chơi chỉ được nhận dãy các món quà liên tiếp nhau có tổng lũy thừa bậc ~X~ của giá trị các món quà chia hết cho ~M~. Hai dãy quà liên tiếp là khác nhau nếu tồn tại ít nhất một món quà không thuộc cả hai dãy.\n\nVí dụ với 3 món quà: `{1, 5, 5}` thì có 6 dãy các món quà liên tiếp là `{1}, {5}, {5}, {1, 5}, {5, 5}, {1, 5, 5}`, với ~X = 1~ và ~M = 5~ thì chỉ có 3 phương án nhận quà là: `{5}, {5}` và `{5, 5}`.\n\n**Yêu cầu:** Hãy cho biết bạn ~B~ có bao nhiêu phương án nhận quà.\n\n## Input\n\nVào từ file văn bản `BNHANQUA.INP` gồm hai dòng:\n\n- Dòng thứ nhất chứa ba số nguyên dương ~N, X, M~ (~1 \\le  N \\le  10^{5}~; ~1 \\le  X \\le  10^{18}, 1 \\le  M \\le  10^{5}~) lần lượt là số món quà và giá trị ~X, M~ theo yêu cầu;\n- Dòng thứ hai chứa ~N~ số tự nhiên ~a_{1}, a_{2}, \\ldots , a_{N}~ (~1 \\le  a_{i} \\le  10^{20}~) lần lượt là giá trị các món quà.\n\nCác số trên cùng dòng cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `BNHANQUA.OUT` một số nguyên duy nhất là kết quả cần tìm.\n\n## Sample Input 1\n\n```text\n3 1 5\n1 5 5\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n5 2 3\n3 3 3 3 3\n```\n\n## Sample Output 2\n\n```text\n15\n```\n\n## Ràng buộc\n\n- Subtask 1: Có ít nhất ~4/14~ số test có ~X = 1, N \\le  10^{3}, a_{i} \\le  10^{6}~;\n- Subtask 2: Có ít nhất ~6/14~ số test có ~1 < X \\le  10, N \\le  10^{5}, 10^{6} < a_{i} \\le  10^{9}~;\n- Subtask 3: Số test còn lại có ~10 < X \\le  10^{18}, N \\le  10^{5}, 10^{9} < a_{i} \\le  10^{20}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2025_b2"
+}

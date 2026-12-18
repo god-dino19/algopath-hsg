@@ -1,0 +1,34 @@
+[
+  {
+    "id": 146,
+    "problem_code": "ts10_dhvinh2026_bai1",
+    "title": "TS10 Đại học Vinh 2026 - Bài 1: Mật mã thông minh",
+    "points": 60.0,
+    "public_slug": "ts10_dhvinh2026_bai1",
+    "problem_url": "/problems/ts10_dhvinh2026_bai1"
+  },
+  {
+    "id": 147,
+    "problem_code": "ts10_dhvinh2026_bai2",
+    "title": "TS10 Đại học Vinh 2026 - Bài 2: World Cup",
+    "points": 50.0,
+    "public_slug": "ts10_dhvinh2026_bai2",
+    "problem_url": "/problems/ts10_dhvinh2026_bai2"
+  },
+  {
+    "id": 148,
+    "problem_code": "ts10_dhvinh2026_bai3",
+    "title": "TS10 Đại học Vinh 2026 - Bài 3: Trạm sạc xe điện",
+    "points": 50.0,
+    "public_slug": "ts10_dhvinh2026_bai3",
+    "problem_url": "/problems/ts10_dhvinh2026_bai3"
+  },
+  {
+    "id": 149,
+    "problem_code": "ts10_dhvinh2026_bai4",
+    "title": "TS10 Đại học Vinh 2026 - Bài 4: Robot thi đấu",
+    "points": 40.0,
+    "public_slug": "ts10_dhvinh2026_bai4",
+    "problem_url": "/problems/ts10_dhvinh2026_bai4"
+  }
+]

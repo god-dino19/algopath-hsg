@@ -1,0 +1,13 @@
+{
+  "id": 1891,
+  "slug": "hsg12_hue2026_b1",
+  "problem_code": "hsg12_hue2026_b1",
+  "title": "HSG12 Huế 2026 - Bài 1: Trò chơi với dãy số",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Toán học là một môn học rất quan trọng và có nhiều ứng dụng trong cuộc sống. Tuy nhiên, một số bạn cho rằng môn học này khó khăn và khó tiếp thu. Biết được điều đó, sau tiết học về lũy thừa, thầy giáo đã thiết kế một trò chơi để học sinh hiểu thêm về bài học. Trò chơi được mô tả như sau:\n\nCho một dãy ~A~ gồm ~N~ số nguyên dương đôi một khác nhau và một số nguyên dương ~k~. Mỗi bạn sẽ chọn một số ~x~ bất kỳ trong dãy ~A~, mỗi số chỉ được chọn một lần. Nếu trong dãy đã cho tồn tại các số có giá trị ~x^2,x^3,\\ldots,x^k~ (không quan tâm đến vị trí xuất hiện của các số trong dãy) thì bạn đó sẽ nhận được một phần thưởng từ thầy giáo.\n\n**Yêu cầu:** Đếm xem có tối đa bao nhiêu bạn nhận được phần thưởng.\n\n## Input\n\nCho bởi file văn bản **NUMBER.INP**.\n\n- Dòng đầu chứa hai số nguyên ~N,k~ ~(1\\le N\\le 10^5,\\ 1\\le k\\le 10^5)~.\n- Dòng tiếp theo chứa ~N~ số nguyên dương ~a_1,a_2,\\ldots,a_n~ tương ứng ~N~ phần tử của dãy số ~A~ ~(1\\le a_i\\le 10^5)~.\n\nCác số trên dòng của file dữ liệu vào được ghi cách nhau một dấu cách.\n\n## Output\n\nGhi vào file văn bản **NUMBER.OUT** một số nguyên duy nhất là kết quả của bài toán.\n\n## Sample Input\n\n```text\n9 3\n1 2 3 4 8 9 16 32 64\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Subtask\n\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.\n\n## Note\n\nHọc sinh chọn một trong ba số ~1,2,4~ sẽ nhận được phần thưởng.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hue2026_b1"
+}

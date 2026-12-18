@@ -1,0 +1,13 @@
+{
+  "id": 919,
+  "slug": "dtqg_dongnai2026_bai5",
+  "problem_code": "dtqg_dongnai2026_bai5",
+  "title": "ĐTQG Đồng Nai 2026 - Bài 5: Xâu ngoặc đúng",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho số nguyên dương $n$ và xâu $S$ có $2n$ kí tự, được đánh số từ $1$ đến $2n$, mỗi kí tự là dấu ngoặc mở `(` hoặc dấu ngoặc đóng `)`. Các kí tự trong xâu được chia thành $n$ cặp, hai kí tự thuộc cùng một cặp không nhất thiết phải liên tiếp. Mỗi cặp cần xóa đi $1$ kí tự sao cho $n$ kí tự còn lại tạo thành xâu ngoặc đúng.\n\nXâu ngoặc đúng được định nghĩa như sau:\n\n- Xâu rỗng là một xâu ngoặc đúng.\n- Nếu $A$ là một xâu ngoặc đúng thì `(A)` cũng là một xâu ngoặc đúng.\n- Nếu $A$ và $B$ là các xâu ngoặc đúng thì $AB$ cũng là một xâu ngoặc đúng.\n\n**Yêu cầu:** Hãy xác định xem có cách xóa sao cho xâu gồm $n$ kí tự còn lại tạo thành xâu ngoặc đúng không?\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $t$ $(1\\le t\\le10^5)$ là số bộ dữ liệu, mỗi bộ dữ liệu gồm:\n  - Dòng đầu chứa số nguyên $n$ $(1\\le n\\le10^5)$.\n  - Dòng thứ hai chứa xâu $S$ có $2n$ kí tự.\n  - $n$ dòng tiếp theo, dòng thứ $i$ chứa hai số nguyên $a_i$ và $b_i$ $(1\\le a_i<b_i\\le2n)$ cho biết vị trí hai kí tự thuộc cặp thứ $i$. Các giá trị $a_1,b_1,a_2,b_2,\\ldots,a_n,b_n$ đôi một khác nhau.\n\nTổng các giá trị của $n$ trong $t$ bộ dữ liệu không vượt quá $10^5$.\n\n## Output\n\nGồm $t$ dòng, mỗi dòng là câu trả lời tương ứng với một bộ dữ liệu. Nếu tồn tại cách xóa để tạo thành xâu ngoặc đúng thì in ra `Yes`, ngược lại in ra `No`.\n\n## Sample Input\n\n```\n2\n4\n))))((((\n2 7\n5 8\n1 6\n3 4\n4\n(((())))\n1 3\n2 7\n5 6\n4 8\n```\n\n## Sample Output\n\n```\nNo\nYes\n```\n\n## Subtask\n\n- 10% số điểm có $1\\le n\\le10$, $t\\le10$.\n- 30% số điểm có $1\\le n\\le1000$, $t\\le1000$.\n- 60% số điểm không có ràng buộc gì thêm.\n\n## Note\n\nTrong bộ dữ liệu đầu tiên: không có phương án xóa theo yêu cầu của đề bài để được xâu ngoặc đúng.\n\nTrong bộ dữ liệu thứ hai, ta có cách thực hiện như sau để tạo thành xâu ngoặc đúng:\n\n- Cặp $(1,3)$ xóa kí tự tại vị trí $3$.\n- Cặp $(2,7)$ xóa kí tự tại vị trí $7$.\n- Cặp $(5,6)$ xóa kí tự tại vị trí $6$.\n- Cặp $(4,8)$ xóa kí tự tại vị trí $4$.\n\nSau khi xóa xong, $n$ kí tự còn lại là `(())`.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2026_bai5"
+}

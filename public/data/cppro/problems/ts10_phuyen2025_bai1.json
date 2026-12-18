@@ -1,0 +1,13 @@
+{
+  "id": 2029,
+  "slug": "ts10_phuyen2025_bai1",
+  "problem_code": "ts10_phuyen2025_bai1",
+  "title": "TS10 Phú Yên 2025 - Bài 1: Tìm cặp số",
+  "difficulty": "easy",
+  "full_score": "1050.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho dãy <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> và số nguyên dương T. Hãy đếm xem có bao nhiêu cặp phần tử\n(<code class=\"language-math math-inline\">a_{i}</code>, <code class=\"language-math math-inline\">a_{j}</code>) trong dãy thỏa điều kiện <code class=\"language-math math-inline\">a_{i} + a_{j} = T</code> với (<code class=\"language-math math-inline\">1 \\le i &lt; j \\le n</code>).</p>\n\n<p><strong>Dữ liệu vào</strong> cho từ file văn bản <code>BAI1.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng 1: gồm hai số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">N \\le 10^{3}</code>) và <code class=\"language-math math-inline\">T</code> (<code class=\"language-math math-inline\">T \\le 10^{6}</code>);</li>\n<li>Dòng 2: gồm <code class=\"language-math math-inline\">N</code> số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (với <code class=\"language-math math-inline\">a_{i} \\le 10^{5}</code>).</li>\n</ul>\n\n<p><strong>Dữ liệu ra</strong> ghi vào file văn bản <code>BAI1.OUT</code> gồm: là số <code class=\"language-math math-inline\">M</code> chỉ số cặp (<code class=\"language-math math-inline\">a_{i}</code>, <code class=\"language-math math-inline\">a_{j}</code>) thỏa điều kiện bài\ntoán.</p>\n\n## Sample Input 1\n\n```text\n5 4\n1 3 1 2 2\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n5 6\n1 3 1 2 2\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n<p><em>Các số trên cùng một dòng được ghi cách nhau bởi 1 dấu cách.</em></p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_phuyen2025_bai1"
+}

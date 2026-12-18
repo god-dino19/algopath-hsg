@@ -1,0 +1,13 @@
+{
+  "id": 17,
+  "slug": "ts10_dalak_01",
+  "problem_code": "ts10_dalak_01",
+  "title": "TS10 Đăk Lăk 2026 - Bài 1: Tính chẵn lẻ",
+  "difficulty": "easy",
+  "full_score": "389.00",
+  "statement_format": "markdown",
+  "statement_md": "Nam đang luyện thi vào lớp chuyên Tin của trường THPT chuyên XYZ. Chủ đề tuần này về tính chẵn, lẻ trong toán học. Trong quá trình luyện tập Nam gặp bài toán khó chưa giải ra, nội dung bài toán như sau:\nCho hai số nguyên dương $l$ và $r$. Hãy tính tổng tất cả các số nguyên chẵn trong đoạn $[l, r]$.\n\nYêu cầu: Bạn hãy giúp Nam tính tổng tất cả các số nguyên chẵn trong đoạn $[l, r]$.\n\n## Input\n- Một dòng duy nhất chứa hai số nguyên dương $l$ và $r$ ($1 \\le l \\le r \\le 2 \\cdot 10^9$), mỗi số cách nhau 1 khoảng trắng.\n\n## Output\n- Xuất ra màn hình một số nguyên là tổng tính được.\n\n## Ví dụ 1\n\n### Input\n```\n2 9\n```\n\n### Output\n```\n20\n```\n\n## Giải thích 1\nĐoạn $[2,9]$ gồm các số nguyên: 2; 3; 4; 5; 6; 7; 8; 9, trong đó các số chẵn là: 2; 4; 6; 8; tổng là $2 + 4 + 6 + 8 = 20$.\n\n## Ví dụ 2\n\n### Input\n```\n3 3\n```\n\n### Output\n```\n0\n```\n\n## Giải thích 2\nĐoạn $[3,3]$ không có số nguyên chẵn nên tổng bằng 0.\n\n## Giới hạn\n- **90%** số điểm tương ứng với số test có $l \\le r \\le 10^4$;\n- **10%** số điểm tương ứng với số test còn lại không ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dalak_01"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1771,
+  "slug": "hsg9_hanoi2026_b1",
+  "problem_code": "hsg9_hanoi2026_b1",
+  "title": "HSG9 Hà Nội 2026 - Bài 1: Chợ xuân",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Nhà trường tổ chức Hội chợ xuân kéo dài trong ~7~ ngày, giá thuê một gian hàng là ~K~ đồng/ngày. Lớp An có ~N~ đồng, muốn thuê một gian hàng trong ~7~ ngày để bán thiệp. Hỏi số tiền còn lại sau khi thuê gian hàng của lớp An là bao nhiêu?\n\n## Input\n\nDữ liệu vào từ file văn bản CHOXUAN.INP:\n\n- Dòng đầu tiên chứa một số nguyên dương ~N~ ~(N \\le 10^9)~ là số tiền lớp An có.\n- Dòng thứ hai chứa một số nguyên dương ~K~ ~(K \\le 10^9)~ là giá thuê gian hàng trong một ngày.\n\n## Output\n\nKết quả ghi ra file văn bản CHOXUAN.OUT: Một số nguyên là số tiền còn lại của lớp An, nếu không đủ tiền thuê trong ~7~ ngày thì ghi ra ~-1~.\n\n## Sample Input 1\n\n```text\n1000000\n50000\n```\n\n## Sample Output 1\n\n```text\n650000\n```\n\n## Sample Input 2\n\n```text\n350000\n50000\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n## Sample Input 3\n\n```text\n200000\n50000\n```\n\n## Sample Output 3\n\n```text\n-1\n```\n\n## Note\n\n**Ví dụ 1:** Lớp An có ~1000000~ đồng, tổng tiền thuê là ~50000 \\times 7 = 350000~ đồng. Vậy lớp An còn lại ~1000000 - 350000 = 650000~ đồng.\n\n**Ví dụ 2:** Lớp An có ~350000~ đồng, tổng tiền thuê là ~50000 \\times 7 = 350000~ đồng. Vậy lớp An còn lại ~350000 - 350000 = 0~ đồng.\n\n**Ví dụ 3:** Lớp An có ~200000~ đồng, tổng tiền thuê là ~50000 \\times 7 = 350000~ đồng. Vậy lớp An không đủ tiền để thuê.",
+  "statement_pdf_url": "/pdf/38d9d24b-82b9-4011-bcf2-7aefcf900bdf.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hanoi2026_b1"
+}

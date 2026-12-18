@@ -1,0 +1,13 @@
+{
+  "id": 1790,
+  "slug": "hsg9_quangninh2026_b2",
+  "problem_code": "hsg9_quangninh2026_b2",
+  "title": "HSG9 Quảng Ninh 2026 - Bài 2: Giá trị",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy một gồm ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~. Một **dãy con liên tiếp** là dãy có dạng ~a_i,a_{i+1},\\ldots,a_j~ ~(1 \\le i \\le j \\le n)~, ~j-i+1~ được gọi là độ dài của dãy con đó.\n\n**Yêu cầu:** Hãy tìm độ dài lớn nhất của **dãy con liên tiếp** chỉ bao gồm đúng ~k~ giá trị.\n\n## Input\n\nTừ file văn bản val.inp\n\n- Dòng đầu chứa hai số nguyên ~n,k~ ~(2 \\le n \\le 10^5;1 \\le k \\le 2)~;\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ ~(1 \\le a_i \\le 3;i=1,2,\\ldots,n)~.\n\n## Output\n\nGhi ra file văn bản val.out một số nguyên duy nhất là độ dài lớn nhất của dãy con liên tiếp chỉ bao gồm đúng ~k~ giá trị.\n\n*Các số trên một dòng của dữ liệu vào được ghi cách nhau bởi một dấu cách. Dữ liệu đầu vào đảm bảo bài toán luôn tồn tại đáp án.*\n\n## Sample Input 1\n\n```text\n8 1\n1 1 1 2 2 2 2 2\n```\n\n## Sample Output 1\n\n```text\n5\n```\n\n## Sample Input 2\n\n```text\n10 1\n1 2 2 3 2 3 3 3 1 1\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Sample Input 3\n\n```text\n10 2\n1 3 2 3 3 1 1 3 1 2\n```\n\n## Sample Output 3\n\n```text\n6\n```\n\n## Note\n\nDãy con thỏa mãn:\n\n```text\n2 2 2 2 2\n```\n\nDãy con thỏa mãn:\n\n```text\n3 3 3\n```\n\nDãy con thỏa mãn:\n\n```text\n3 3 1 1 3 1\n```\n\n## Subtask\n\n- **Ràng buộc 1:** ~40\\%~ số test ứng với ~40\\%~ số điểm của bài có ~k=1;1 \\le a_i \\le 2~ với mọi ~i=1,2,\\ldots,n~ và ~a_i \\le a_{i+1}~ với mọi ~i=1,2,\\ldots,n-1~;\n- **Ràng buộc 2:** ~40\\%~ số test ứng với ~40\\%~ số điểm của bài có ~k=1~;\n- **Ràng buộc 3:** ~20\\%~ số test ứng với ~20\\%~ số điểm của bài có ~k=2~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangninh2026_b2"
+}

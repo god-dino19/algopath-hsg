@@ -1,0 +1,13 @@
+{
+  "id": 631,
+  "slug": "dtqg_ninhbinh2025_bai1",
+  "problem_code": "dtqg_ninhbinh2025_bai1",
+  "title": "Chọn ĐTQG Ninh Bình 2025 - Bài 1: BỘ BA SỐ ĐẸP",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nCho một dãy số gồm ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ và ~q~ truy vấn gồm hai số ~l~ và ~r~ thỏa mãn điều kiện ~1 \\le l \\le r \\le n~.\n\nVới mỗi truy vấn, chọn ra bộ ba số ~(a_i, a_j, a_k)~ thỏa mãn điều kiện ~l \\le i < j < k \\le r~. Bộ ba số ~(a_i, a_j, a_k)~ này được gọi là **đẹp** nếu ~a_i = -(a_j + a_k)~.\n\n**Yêu cầu:** Tìm số lượng bộ ba số đẹp tương ứng với mỗi truy vấn trên.\n\n## Input\n- Dòng đầu tiên chứa hai số nguyên dương ~n, q~ (~1 \\le n \\le 5000~; ~1 \\le q \\le 10^5~), trong đó ~n~ là số lượng phần tử trong dãy số, ~q~ là số lượng các truy vấn;\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ (~|a_i| \\le 10^6~; ~1 \\le i \\le n~);\n- ~q~ dòng tiếp theo, mỗi dòng gồm hai số nguyên ~l, r~ (~1 \\le l \\le r \\le n~);\n- Các số trên mỗi dòng cách nhau bởi dấu cách.\n\n## Output\n- Gồm ~q~ dòng, mỗi dòng là câu trả lời tương ứng với mỗi truy vấn.\n\n## Ví dụ\n\n### Input\n```\n8 2\n1 2 3 0 -2 -3 7 8\n1 5\n1 8\n```\n\n### Output\n```\n1\n3\n```\n\n## Giải thích\nVới truy vấn ~(1, 5)~, chỉ có duy nhất một bộ ba đẹp là ~(a_2, a_4, a_5) = (2, 0, -2)~ vì ~2 = -(0 + (-2))~.\n\nVới truy vấn ~(1, 8)~, có ba bộ ba đẹp là ~(2, 0, -2)~, ~(1, 2, -3)~ và ~(3, 0, -3)~.\n\n## Giới hạn\n- **25%** số điểm tương ứng với số test có ~n \\le 100~, ~q \\le 10~;\n- **25%** số điểm tiếp theo tương ứng với số test có ~n \\le 500~;\n- **25%** số điểm tiếp theo tương ứng với số test có ~n \\le 2000~;\n- **25%** số điểm còn lại tương ứng với số test không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2025_bai1"
+}

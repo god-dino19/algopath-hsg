@@ -1,0 +1,13 @@
+{
+  "id": 1522,
+  "slug": "voi2022_b1",
+  "problem_code": "voi2022_b1",
+  "title": "VOI 22 Bài 1: Chọn cặp",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Hưởng ứng phong trào thi đua học tập của trường, cô giáo chủ nhiệm lớp của Nam muốn chọn các cặp đôi bạn giúp đỡ nhau cùng tiến. Lớp của Nam có $n$ học sinh, được đánh số từ $1$ đến $n$, học sinh thứ $i$ có chỉ số học lực $a_i$. Để có được sự cân bằng giữa các cặp bạn cùng tiến, cô giáo muốn chọn các cặp bạn có tổng chỉ số học lực đôi một giữa các cặp chênh nhau không quá một giá trị nhỏ $d$ sao cho mỗi bạn xuất hiện trong không quá một cặp. Cô giáo mong muốn chọn được nhiều cặp như vậy nhất.\n\n**Yêu cầu:** Cho biết số học sinh của lớp và chỉ số học lực của từng học sinh, hãy tính số cặp bạn cùng tiến nhiều nhất mà có tổng chỉ số học lực đôi một giữa các cặp chênh nhau không quá $d$.\n\n## Input\n\nVào từ file văn bản `PAIR.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên không âm $n,d$ ($n\\ge 2$);\n- Dòng thứ hai chứa $n$ số nguyên dương, số thứ $i$ là chỉ số học lực $a_i$ của học sinh thứ $i$ ($1\\le i\\le n$; $a_i\\le 10^9$).\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `PAIR.OUT` một số nguyên duy nhất là số cặp nhiều nhất tìm được.\n\n## Sample Input\n\n```text\n7 1\n9 1 2 4 5 6 8\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\nMột phương án chọn được nhiều nhất cặp các bạn học sinh với tổng học lực đôi một chênh nhau không quá $1$ là:\n\n$1+8=9$; $2+6=8$; $4+5=9$.\n\nMột phương án khác cũng chọn được $3$ cặp là:\n\n$1+9=10$; $2+8=10$; $4+6=10$.\n\n## Subtask\n\n- Có 20% số test ứng với 20% số điểm của bài thỏa mãn: $n\\le 10$; $d=0$;\n- 20% số test khác ứng với 20% số điểm của bài thỏa mãn: $n\\le 200$; $d=0$;\n- 20% số test khác ứng với 20% số điểm của bài thỏa mãn: $n\\le 2000$; $d=0$;\n- 30% số test khác ứng với 30% số điểm của bài thỏa mãn: $n\\le 200$; $d=1$;\n- 10% số test còn lại ứng với 10% số điểm của bài thỏa mãn: $n\\le 2000$; $d=1$.",
+  "statement_pdf_url": "/pdf/b97e8795-ff15-461f-b4be-c61aacc12c31.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2022_b1"
+}

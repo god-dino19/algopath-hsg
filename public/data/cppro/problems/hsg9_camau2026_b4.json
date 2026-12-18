@@ -1,0 +1,13 @@
+{
+  "id": 1764,
+  "slug": "hsg9_camau2026_b4",
+  "problem_code": "hsg9_camau2026_b4",
+  "title": "HSG9 Cà Mau 2026 - Bài 4: Ma trận ước số",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Để kết thúc hoạt động hội trại, các trại sinh sẽ tham gia một trò chơi trí tuệ mang tên **ma trận ước số** với ý tưởng chính là mối quan hệ giữa một số tự nhiên với các ước của nó.\n\nBan tổ chức tạo một bảng vuông kích thước ~n \\times n~ và điền các số từ ~1~ đến ~n^2~ theo từng dòng, bắt đầu từ ô trên trái, mỗi ô chứa một số. Với một số nguyên ~k~ chọn trước người chơi phải tô đậm các ô chứa các số có không quá ~k~ ước và sau đó tạo thành một bản đồ mới, trong đó các ô tô đậm được đánh dấu ‘*’, các ô còn lại được đánh dấu ‘.’.\n\n**Yêu cầu:** Cho ~n~ và ~k~ ~(1 \\le n \\le 40, 1 \\le k \\le n^2)~. Hãy xác định bản đồ nhận được.\n\n## Input\n\nTừ tệp văn bản MATRAN.INP gồm một dòng chứa ~2~ số nguyên ~n~ và ~k~.\n\n## Output\n\nGhi ra tệp tin văn bản MATRAN.OUT bản đồ nhận được gồm ~n~ xâu, mỗi xâu trên một dòng, độ dài ~n~ và chỉ chứa các ký tự trong tập ~\\{*, .\\}~.\n\n## Sample Input\n\n```text\n7 3\n```\n\n## Sample Output\n\n```text\n*****.*\n.*.*.*.\n..*.*..\n.*.*...\n*.*....\n.*...*.\n*...*.*\n```\n\n## Note\n\nVới ~n = 7~ và ~k = 3~, bảng đồ nhận được có dạng:\n\n| **1** | **2** | **3** | **4** | **5** | 6 | **7** |\n|---:|---:|---:|---:|---:|---:|---:|\n| 8 | **9** | 10 | **11** | 12 | **13** | 14 |\n| 15 | 16 | **17** | 18 | **19** | 20 | 21 |\n| 22 | **23** | 24 | **25** | 26 | 27 | 28 |\n| **29** | 30 | **31** | 32 | 33 | 34 | 35 |\n| 36 | **37** | 38 | 39 | 40 | **41** | 42 |\n| **43** | 44 | 45 | 46 | **47** | 48 | **49** |",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_camau2026_b4"
+}

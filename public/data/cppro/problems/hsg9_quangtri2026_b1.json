@@ -1,0 +1,13 @@
+{
+  "id": 1369,
+  "slug": "hsg9_quangtri2026_b1",
+  "problem_code": "hsg9_quangtri2026_b1",
+  "title": "HSG9 Quảng Trị 2026 - Bài 1: Đếm số",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Số chính phương là bình phương của các số tự nhiên. Ví dụ: 4, 9, 16 là các số chính phương; 3, 8, 10 không phải là số chính phương.\n\n**Yêu cầu:** Cho đoạn số nguyên ~[a,b]~, hãy đếm số lượng số chính phương có trong đoạn ~[a,b]~.\n\n**Dữ liệu vào** từ tệp văn bản **CAU1.INP** có cấu trúc như sau:\n\n- Chứa hai số tự nhiên ~a,b~ cách nhau một dấu cách ~(1\\le a\\le b\\le 10^9)~.\n\n**Kết quả** ghi ra tệp văn bản **CAU1.OUT** số ~d~ là số lượng số chính phương có trong đoạn ~[a,b]~.\n\n| Subtask | Số điểm | Ràng buộc |\n| --- | ---: | --- |\n| 1 | 4,0 | ~1\\le a\\le b\\le 10^6~ |\n| 2 | 1,0 | ~10^6\\le a\\le b\\le 10^9~ |\n\n## Sample Input 1\n\n```text\n1 5\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n10 20\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Sample Input 3\n\n```text\n5 8\n```\n\n## Sample Output 3\n\n```text\n0\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> 1, 4 là các số chính phương</p>\n\n<p><strong>Ví dụ 2:</strong> 16 là số chính phương</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangtri2026_b1"
+}

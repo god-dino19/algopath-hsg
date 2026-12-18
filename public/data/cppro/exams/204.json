@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5464,
+    "problem_code": "ts10_hatinh2025_bai1",
+    "title": "TS10 Hà Tĩnh 2025 - Bài 1: Tìm số",
+    "points": 20.0,
+    "public_slug": "ts10_hatinh2025_bai1",
+    "problem_url": "/problems/ts10_hatinh2025_bai1"
+  },
+  {
+    "id": 5465,
+    "problem_code": "ts10_hatinh2025_bai2",
+    "title": "TS10 Hà Tĩnh 2025 - Bài 2: Không chia hết",
+    "points": 30.0,
+    "public_slug": "ts10_hatinh2025_bai2",
+    "problem_url": "/problems/ts10_hatinh2025_bai2"
+  },
+  {
+    "id": 5466,
+    "problem_code": "ts10_hatinh2025_bai3",
+    "title": "TS10 Hà Tĩnh 2025 - Bài 3: Cặp số chia hết",
+    "points": 30.0,
+    "public_slug": "ts10_hatinh2025_bai3",
+    "problem_url": "/problems/ts10_hatinh2025_bai3"
+  },
+  {
+    "id": 5467,
+    "problem_code": "ts10_hatinh2025_bai4",
+    "title": "TS10 Hà Tĩnh 2025 - Bài 4: Đoạn con lớn nhất",
+    "points": 20.0,
+    "public_slug": "ts10_hatinh2025_bai4",
+    "problem_url": "/problems/ts10_hatinh2025_bai4"
+  }
+]

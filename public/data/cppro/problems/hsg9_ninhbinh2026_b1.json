@@ -1,0 +1,13 @@
+{
+  "id": 1364,
+  "slug": "hsg9_ninhbinh2026_b1",
+  "problem_code": "hsg9_ninhbinh2026_b1",
+  "title": "HSG9 Ninh Bình 2026 - Bài 1: Hình chữ nhật",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho bốn số nguyên dương ~a,b,c,d~. Biết rằng ~a,b~ là độ dài 2 cạnh của hình chữ nhật thứ nhất; ~c,d~ là độ dài 2 cạnh của hình chữ nhật thứ hai.\n\n**Yêu cầu:** Hãy tính diện tích của hai hình chữ nhật và đưa ra diện tích lớn nhất.\n\n**Dữ liệu vào:** trong tệp **HCNMAX.INP** theo thứ tự gồm bốn số nguyên dương ~a,b,c,d~ ~(a,b,c,d\\le 10^9)~.\n\n**Kết quả:** đưa ra tệp **HCNMAX.OUT** là diện tích lớn nhất tìm được.\n\n## Sample Input\n\n```text\n2 4 3 6\n```\n\n## Sample Output\n\n```text\n18\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_ninhbinh2026_b1"
+}

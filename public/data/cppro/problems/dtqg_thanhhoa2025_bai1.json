@@ -1,0 +1,13 @@
+{
+  "id": 587,
+  "slug": "dtqg_thanhhoa2025_bai1",
+  "problem_code": "dtqg_thanhhoa2025_bai1",
+  "title": "Chọn ĐTQG Thanh Hoá 2025 - Bài 1: WONDERFUL",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một hoán vị ~p~ của các số nguyên từ ~1~ đến ~n~. Bạn được thực hiện thao tác sau một số lần:\n\n- Chọn một số nguyên ~i~ thỏa mãn ~1 \\le i \\le n-1~, sau đó đổi chỗ hai phần tử ~p_i~ và ~p_{i+1}~.\n\nMột hoán vị ~q~ được gọi là **tuyệt vời** nếu ~q_i \\ne i~ với mọi số nguyên ~i~ thỏa mãn ~1 \\le i \\le n~.\n\nGọi ~f(p)~ là số thao tác tối thiểu cần thực hiện để biến hoán vị ~p~ thành một hoán vị tuyệt vời.\n\nHãy tính tổng\n\n~\\displaystyle \\sum_p f(p)^2~\n\nvới ~p~ chạy qua tất cả các hoán vị của các số nguyên từ ~1~ đến ~n~.\n\nVì kết quả có thể rất lớn, hãy in ra phần dư của đáp án khi chia cho ~998244353~.\n\n## Input\n\nMột số nguyên ~n~ — độ dài của hoán vị ~p~ ~(2 \\le n \\le 2 \\cdot 10^5)~.\n\n## Output\n\nIn ra phần dư của đáp án khi chia cho ~998244353~.\n\n## Sample Input 1\n\n```text\n3\n```\n\n## Sample Output 1\n\n```text\n7\n```\n\n## Sample Input 2\n\n```text\n4\n```\n\n## Sample Output 2\n\n```text\n27\n```\n\n## Sample Input 3\n\n```text\n101206\n```\n\n## Sample Output 3\n\n```text\n160323547\n```\n\n## Subtask\n\n- Subtask 1 — 10% số điểm: ~n \\le 10~.\n- Subtask 2 — 10% số điểm: ~n \\le 16~.\n- Subtask 3 — 20% số điểm: ~n \\le 300~.\n- Subtask 4 — 30% số điểm: ~n \\le 5000~.\n- Subtask 5 — 30% số điểm: Không có ràng buộc gì thêm.\n\n## Note\n\nTrong ví dụ thứ nhất, với ~n=3~, có tất cả ~6~ hoán vị:\n\n~(1,2,3), (1,3,2), (2,1,3), (2,3,1), (3,1,2), (3,2,1)~.\n\nSố thao tác tối thiểu để biến các hoán vị trên thành hoán vị tuyệt vời lần lượt là:\n\n~2,1,1,0,0,1~.\n\nDo đó, đáp án là\n\n~2^2+1^2+1^2+0^2+0^2+1^2=7~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_thanhhoa2025_bai1"
+}

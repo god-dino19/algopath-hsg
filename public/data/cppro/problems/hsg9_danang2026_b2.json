@@ -1,0 +1,13 @@
+{
+  "id": 1352,
+  "slug": "hsg9_danang2026_b2",
+  "problem_code": "hsg9_danang2026_b2",
+  "title": "HSG9 Đà Nẵng 2026 - Bài 2: NGUYÊN TỐ LỆCH",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Số nguyên tố lệch là một số nguyên dương thỏa mãn cả 2 điều kiện: là số nguyên tố và số\nlượng chữ số chẵn khác số lượng chữ số lẻ.</p>\n\n<p><strong>Yêu cầu:</strong> Cho dãy có <code class=\"language-math math-inline\">N</code> số nguyên dương <code class=\"language-math math-inline\">A_{1}</code>, <code class=\"language-math math-inline\">A_{2}</code>, …, A_N. Hãy đếm số lượng số nguyên tố\nlệch trong dãy.</p>\n\n<p><strong>Dữ liệu vào:</strong> Đọc từ tệp <code>NTLECH.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng thứ nhất chứa số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">N \\le 10^{5}</code>).</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">N</code> số nguyên dương <code class=\"language-math math-inline\">A_{1}</code>, <code class=\"language-math math-inline\">A_{2}</code>, …, <code class=\"language-math math-inline\">A_{N}</code> (<code class=\"language-math math-inline\">A_{i} \\le 10^{6}</code>) mỗi số cách nhau một ký\ntự trống.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> Ghi ra tệp <code>NTLECH.OUT</code> một số nguyên duy nhất là kết quả của bài toán.</p>\n\n## Sample Input\n\n```text\n5\n23 232 311 15 60\n```\n\n## Sample Output\n\n```text\n1\n```\n\n## Note\n\n<p>Các số nguyên tố trong dãy số là 23, 311. Trong đó 23 không phải số nguyên tố lệch vì có một chữ số chẵn và một chữ số lẻ, số 311 là số nguyên tố lệch vì có ba chữ số lẻ và không chữ số chẵn.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Subtask 1: 40% số điểm có <code class=\"language-math math-inline\">1 \\le N \\le 10^{2}</code>; <code class=\"language-math math-inline\">A_{i} \\le 10^{3}</code>;</li>\n<li>Subtask 2: 40% số điểm có <code class=\"language-math math-inline\">10^{2} &lt; N \\le 10^{3}</code>; <code class=\"language-math math-inline\">10^{3} &lt; A_{i} \\le 10^{4}</code>;</li>\n<li>Subtask 3: 20% số điểm có <code class=\"language-math math-inline\">10^{3} &lt; N \\le 10^{5}</code>; <code class=\"language-math math-inline\">10^{4} &lt; A_{i} \\le 10^{6}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_danang2026_b2"
+}

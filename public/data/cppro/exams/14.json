@@ -1,0 +1,34 @@
+[
+  {
+    "id": 133,
+    "problem_code": "ts10_ptnk2026_bai1",
+    "title": "TS10 PTNK 2026 - Bài 1: STRING",
+    "points": 25.0,
+    "public_slug": "ts10_ptnk2026_bai1",
+    "problem_url": "/problems/ts10_ptnk2026_bai1"
+  },
+  {
+    "id": 134,
+    "problem_code": "ts10_ptnk2026_bai2",
+    "title": "TS10 PTNK 2026 - Bài 2: SENSOR",
+    "points": 25.0,
+    "public_slug": "ts10_ptnk2026_bai2",
+    "problem_url": "/problems/ts10_ptnk2026_bai2"
+  },
+  {
+    "id": 135,
+    "problem_code": "ts10_ptnk2026_bai3",
+    "title": "TS10 PTNK 2026 - Bài 3: VERYODD",
+    "points": 25.0,
+    "public_slug": "ts10_ptnk2026_bai3",
+    "problem_url": "/problems/ts10_ptnk2026_bai3"
+  },
+  {
+    "id": 136,
+    "problem_code": "ts10_ptnk2026_bai4",
+    "title": "TS10 PTNK 2026 - Bài 4: EXPLORE",
+    "points": 25.0,
+    "public_slug": "ts10_ptnk2026_bai4",
+    "problem_url": "/problems/ts10_ptnk2026_bai4"
+  }
+]

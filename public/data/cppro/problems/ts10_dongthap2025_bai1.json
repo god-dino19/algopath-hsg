@@ -1,0 +1,13 @@
+{
+  "id": 1992,
+  "slug": "ts10_dongthap2025_bai1",
+  "problem_code": "ts10_dongthap2025_bai1",
+  "title": "TS10 Đồng Tháp 2025 - Bài 1: (3,0 điểm) GHÉP SỐ",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Lớp của bé An đang học đếm số và các phép toán cộng trừ với các số có hai chữ số. Để tăng thêm phần\nhấp dẫn, cô giáo đã viết lên bảng hai chữ số (từ 0 đến 9) và yêu cầu hãy ghép thành số có hai chữ\nsố có giá trị lớn nhất (không được bắt đầu bằng chữ số 0), người đầu tiên ghép được sẽ nhận được\nmột phần quà.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy cho biết số lớn nhất mà các học sinh trong lớp ghép được.</p>\n\n<p><strong>Dữ liệu vào:</strong> Cho từ tệp văn bản <code>GHEPSO.INP</code> gồm một dòng ghi hai số nguyên <code class=\"language-math math-inline\">a</code> và <code class=\"language-math math-inline\">b</code> là hai chữ\nsố mà cô giáo đã viết lên bảng (<code class=\"language-math math-inline\">0 \\le a, b \\le 9</code>; <code class=\"language-math math-inline\">a + b &gt; 0</code>).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp văn bản <code>GHEPSO.OUT</code> gồm một dòng ghi một số nguyên là kết quả tìm được.</p>\n\n## Sample Input\n\n```text\n4 9\n```\n\n## Sample Output\n\n```text\n94\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dongthap2025_bai1"
+}

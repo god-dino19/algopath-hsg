@@ -1,0 +1,42 @@
+[
+  {
+    "id": 6675,
+    "problem_code": "hsg9_hungyen2027_b1",
+    "title": "HSG9 Hưng Yên 2027 - Bài 1: Lát gạch",
+    "points": 40.0,
+    "public_slug": "hsg9_hungyen2027_b1",
+    "problem_url": "/problems/hsg9_hungyen2027_b1"
+  },
+  {
+    "id": 6676,
+    "problem_code": "hsg9_hungyen2027_b2",
+    "title": "HSG9 Hưng Yên 2027 - Bài 2: Phần thưởng",
+    "points": 40.0,
+    "public_slug": "hsg9_hungyen2027_b2",
+    "problem_url": "/problems/hsg9_hungyen2027_b2"
+  },
+  {
+    "id": 6677,
+    "problem_code": "hsg9_hungyen2027_b3",
+    "title": "HSG9 Hưng Yên 2027 - Bài 3: Cặp từ đảo chữ",
+    "points": 40.0,
+    "public_slug": "hsg9_hungyen2027_b3",
+    "problem_url": "/problems/hsg9_hungyen2027_b3"
+  },
+  {
+    "id": 6678,
+    "problem_code": "hsg9_hungyen2027_b4",
+    "title": "HSG9 Hưng Yên 2027 - Bài 4: Cắt thanh kẹo lạc",
+    "points": 40.0,
+    "public_slug": "hsg9_hungyen2027_b4",
+    "problem_url": "/problems/hsg9_hungyen2027_b4"
+  },
+  {
+    "id": 6679,
+    "problem_code": "hsg9_hungyen2027_b5",
+    "title": "HSG9 Hưng Yên 2027 - Bài 5: Số nguyên tố hai đầu",
+    "points": 40.0,
+    "public_slug": "hsg9_hungyen2027_b5",
+    "problem_url": "/problems/hsg9_hungyen2027_b5"
+  }
+]

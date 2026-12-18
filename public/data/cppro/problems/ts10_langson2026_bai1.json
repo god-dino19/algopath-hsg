@@ -1,0 +1,13 @@
+{
+  "id": 85,
+  "slug": "ts10_langson2026_bai1",
+  "problem_code": "ts10_langson2026_bai1",
+  "title": "TS10 Lạng Sơn 2026 - Bài 1: Dãy số",
+  "difficulty": "easy",
+  "full_score": "300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho số nguyên dương ~n~ và dãy số ~A~ gồm ~n~ số nguyên ~A_1, A_2,...,A_n~\n\n## Yêu cầu\n\n- Tính tổng các số nguyên âm trong dãy số ~A~;\n- Tìm số nguyên dương nhỏ nhất của dãy số ~A~.\n\n## Input\n\n- Dòng 1: Ghi số nguyên dương ~n~ ~(0 < n \\le 10^6)~;\n- Dòng 2: Ghi n số nguyên ~A_1, A_2,...,A_n~ ~(|A_i| \\le 10^9, 1 \\le i \\le n)~, mỗi số cách nhau ít nhất một kí tự trống. Dữ liệu vào đảm bảo có cả số nguyên âm, có số nguyên dương.\n\n## Output\n\n- Dòng 1: Ghi tổng các số nguyên âm trong dãy số A;\n- Dòng 2: Ghi một số nguyên dương nhỏ nhất của dãy số A.\n\n## Sample Input 1\n\n```text\n10\n-5 11 0 -2 4 2 -9 8 13 6\n```\n\n## Sample Output 1\n\n```text\n-16\n2\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_langson2026_bai1"
+}

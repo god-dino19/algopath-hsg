@@ -1,0 +1,13 @@
+{
+  "id": 1103,
+  "slug": "dtqg_ninhbinh2026_bai1",
+  "problem_code": "dtqg_ninhbinh2026_bai1",
+  "title": "ĐTQG Ninh Bình 2026 - Bài 1: GOODCHAR",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Xét một chuỗi có độ dài $M$. Một kí tự $c$ trong chuỗi đó được gọi là kí tự tốt nếu hiệu giữa số lần xuất hiện của kí tự $c$ và số các kí tự còn lại trong chuỗi bằng $K$. Một cách chính xác, nếu $\\operatorname{freq}(c)$ đại diện cho số lần xuất hiện của kí tự $c$ trong chuỗi có độ dài $M$, thì điều kiện sau đây phải thỏa mãn để $c$ được gọi là kí tự tốt:\n\n$$\n\\operatorname{freq}(c) - (M-\\operatorname{freq}(c))\n=2\\times \\operatorname{freq}(c)-M=K.\n$$\n\nCho một chuỗi $A$ có độ dài $N$ và một số nguyên $K$.\n\n**Yêu cầu:** Tìm tổng số lượng các kí tự tốt trong tất cả các chuỗi con của chuỗi $A$.\n\n**Lưu ý:** Một chuỗi con thu được bằng cách xóa một số kí tự ở đầu chuỗi và một số kí tự ở cuối chuỗi (có thể không xóa kí tự nào).\n\n## Input\n\nNhập từ file văn bản `GOODCHAR.INP`.\n\n- Dòng đầu tiên chứa một số nguyên $T$ ($T\\le 1000$) là số lượng bộ dữ liệu.\n- Mỗi bộ dữ liệu gồm nhiều dòng:\n  - Dòng đầu tiên chứa hai số nguyên $N$ và $K$ cách nhau bởi dấu cách lần lượt là độ dài của chuỗi $A$ và số nguyên $K$ $(1\\le N\\le 10^5;\\ |K|\\le 1000)$.\n  - Dòng thứ hai chứa chuỗi $A$ gồm $N$ kí tự tiếng Anh viết thường.\n\nDữ liệu đảm bảo tổng của $N$ trên tất cả các bộ dữ liệu không vượt quá $2\\times 10^5$.\n\n## Output\n\nGhi ra file văn bản `GOODCHAR.OUT` gồm $T$ dòng, mỗi dòng là tổng số lượng các kí tự tốt của bộ dữ liệu tương ứng.\n\n## Sample Input\n\n```text\n3\n4 0\nabcd\n4 -1\nabac\n3 1\naab\n```\n\n## Sample Output\n\n```text\n6\n4\n4\n```\n\n## Subtask\n\n- Subtask 1 (40%): $N\\le 200$.\n- Subtask 2 (30%): $N\\le 5000$.\n- Subtask 3 (30%): Không có ràng buộc bổ sung.\n\n## Note\n\n- Với bộ dữ liệu 1: Chuỗi $A=$ `\"abcd\"`, các chuỗi con của $A$ có kí tự tốt là: `\"ab\"` có $2$ kí tự tốt; `\"bc\"` có $2$ kí tự tốt; `\"cd\"` có $2$ kí tự tốt. Tổng số kí tự tốt của chuỗi $A$ là $2+2+2=6$.\n- Với bộ dữ liệu 2: Chuỗi $A=$ `\"abac\"`, các chuỗi con của $A$ có kí tự tốt là: `\"aba\"` có $1$ kí tự tốt là `'b'`; `\"bac\"` có $3$ kí tự tốt là `'b'`, `'a'`, `'c'`. Tổng số kí tự tốt của chuỗi $A$ là $1+3=4$.\n- Với bộ dữ liệu 3: Chuỗi $A=$ `\"aab\"`, các chuỗi con của $A$ có kí tự tốt là: `\"a\"` có $1$ kí tự tốt; `\"a\"` có $1$ kí tự tốt; `\"b\"` có $1$ kí tự tốt; `\"aab\"` có $1$ kí tự tốt là kí tự `'a'`. Tổng số kí tự tốt của chuỗi $A$ là $1+1+1+1=4$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2026_bai1"
+}

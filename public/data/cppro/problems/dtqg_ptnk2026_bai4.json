@@ -1,0 +1,13 @@
+{
+  "id": 936,
+  "slug": "dtqg_ptnk2026_bai4",
+  "problem_code": "dtqg_ptnk2026_bai4",
+  "title": "ĐTQG PTNK 2026 - Bài 4: Cặp ghép trên cây",
+  "difficulty": "easy",
+  "full_score": "2900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một cây gồm $N$ đỉnh được đánh số từ $1$ đến $N$. Ban đầu cây có đúng $N-1$ cạnh. Sau một số thao tác xóa cạnh, đồ thị có thể trở thành một rừng gồm nhiều thành phần liên thông.\n\nBạn cần xử lý $Q$ truy vấn thuộc hai loại:\n\n- `1 u v`: Đảo trạng thái của cạnh $(u,v)$. Nếu cạnh đang tồn tại thì xóa cạnh; nếu cạnh đang bị xóa thì thêm cạnh trở lại. Dữ liệu đảm bảo $(u,v)$ là một cạnh của cây ban đầu.\n- `2 x`: Xét thành phần liên thông hiện tại chứa đỉnh $x$. Hãy tìm số cạnh lớn nhất có thể chọn trong thành phần này sao cho không có hai cạnh được chọn nào chung một đầu mút.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $N$ ($1 \\le N \\le 3 \\cdot 10^5$).\n- Với mỗi $u$ từ $1$ đến $N$, dòng thứ $u$ trong $N$ dòng tiếp theo bắt đầu bằng số nguyên $deg_u$, sau đó là $deg_u$ số nguyên liệt kê các đỉnh kề với $u$ trong cây ban đầu. Mỗi cạnh của cây xuất hiện trong danh sách kề của cả hai đầu mút.\n- Dòng tiếp theo chứa số nguyên $Q$ ($1 \\le Q \\le 3 \\cdot 10^5$).\n- Mỗi dòng trong $Q$ dòng tiếp theo chứa một truy vấn theo một trong hai dạng đã mô tả.\n\n## Output\n\nVới mỗi truy vấn loại `2`, in ra một dòng chứa kích thước cặp ghép lớn nhất của thành phần liên thông tương ứng.\n\n## Sample Input\n\n```text\n6\n2 2 3\n1 1\n3 1 4 5\n1 3\n2 3 6\n1 5\n7\n2 1\n1 3 5\n2 6\n2 1\n1 3 5\n1 1 2\n2 2\n```\n\n## Sample Output\n\n```text\n3\n1\n2\n0\n```\n\n## Note\n\nBan đầu có thể chọn ba cạnh $(1,2)$, $(3,4)$ và $(5,6)$.\n\nSau khi xóa cạnh $(3,5)$, thành phần chứa đỉnh $6$ chỉ gồm cạnh $(5,6)$, nên đáp án là $1$. Thành phần chứa đỉnh $1$ có thể chọn hai cạnh $(1,2)$ và $(3,4)$.\n\nCuối cùng, cạnh $(3,5)$ được thêm lại và cạnh $(1,2)$ bị xóa. Đỉnh $2$ trở thành một thành phần chỉ có một đỉnh nên đáp án bằng $0$.\n\n## Subtask\n\n- 20% số điểm: $N,Q \\le 100$.\n- 20% số điểm: Mọi đỉnh của cây ban đầu có bậc không quá $2$.\n- 20% số điểm: $Q=1$ và truy vấn duy nhất thuộc loại $2$.\n- 40% số điểm: $N,Q \\le 3 \\cdot 10^5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ptnk2026_bai4"
+}

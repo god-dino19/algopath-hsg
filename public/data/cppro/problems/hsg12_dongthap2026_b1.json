@@ -1,0 +1,13 @@
+{
+  "id": 1851,
+  "slug": "hsg12_dongthap2026_b1",
+  "problem_code": "hsg12_dongthap2026_b1",
+  "title": "HSG12 Đồng Tháp 2026 - Bài 1: Số đặc biệt",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số nguyên dương được gọi là số **“đặc biệt”** nếu tổng các chữ số của nó là một số nguyên tố. Ví dụ:\n\n- Số 14 có tổng các chữ số bằng 5 là số nguyên tố nên 14 gọi là số đặc biệt.\n- Số 97 có tổng các chữ số bằng 16 không là số nguyên tố nên 97 không là số đặc biệt.\n\n**Yêu cầu:** Cho hai số nguyên dương ~L,R~. Hãy đếm xem có bao nhiêu số đặc biệt trong đoạn ~[L,R]~.\n\n## Dữ liệu vào\n\nCho từ tệp văn bản **SPECNUM.INP** gồm một dòng chứa hai số nguyên dương ~L,R~ cách nhau ít nhất một dấu cách ~(1\\le L\\le R\\le 10^{15})~.\n\n## Kết quả\n\nGhi ra tệp văn bản **SPECNUM.OUT** gồm một dòng chứa một số nguyên duy nhất là số lượng số đặc biệt tìm được.\n\n## Sample Input\n\n```text\n10 20\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Giới hạn dữ liệu\n\n- Có 80% số test ứng với 80% số điểm có giá trị ~L\\le R\\le 10^5~;\n- Có 20% số test ứng với 20% số điểm có giá trị ~L\\le R\\le 10^{15}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dongthap2026_b1"
+}

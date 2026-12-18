@@ -1,0 +1,13 @@
+{
+  "id": 1984,
+  "slug": "ts10_quangnam2025_bai1",
+  "problem_code": "ts10_quangnam2025_bai1",
+  "title": "TS10 Quảng Nam 2025 - Bài 1: Bàn học sinh",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Số học sinh trong phòng học 1A và 1B lần lượt là <code class=\"language-math math-inline\">a</code> và <code class=\"language-math math-inline\">b</code> (<code class=\"language-math math-inline\">1 \\le a, b \\le 50</code>). Có 2 loại bàn học, loại\nthứ nhất mỗi bàn ngồi được <code class=\"language-math math-inline\">x</code> học sinh và loại thứ hai mỗi bàn ngồi được <code class=\"language-math math-inline\">y</code> học sinh (<code class=\"language-math math-inline\">1 \\le x, y \\le 4</code>).\nThầy Minh muốn chọn các loại bàn xếp vào hai phòng thỏa mãn các điều kiện:</p>\n\n<ul>\n<li>Trong mỗi phòng học chỉ được xếp cùng một loại bàn và số chỗ ngồi vừa đủ với số học sinh (không có\nthiếu hoặc thừa). Cả hai phòng có thể cùng sử dụng một loại bàn giống nhau.</li>\n<li>Nếu có nhiều cách xếp thỏa mãn thì chọn cách xếp có tổng số bàn ít nhất.</li>\n</ul>\n\n<p><strong>Yêu cầu:</strong> Em hãy giúp thầy Minh tính tổng số bàn sử dụng biết rằng luôn tồn tại cách xếp thỏa\nmãn.</p>\n\n<p><strong>Dữ liệu vào:</strong> Từ tệp văn bản <code>CAU1.INP</code> gồm bốn số nguyên dương lần lượt <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>, <code class=\"language-math math-inline\">x</code>, y.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp văn bản <code>CAU1.OUT</code> tổng số bàn ít nhất cần sử dụng cho cả hai phòng.</p>\n\n## Sample Input 1\n\n```text\n32 40 4 4\n```\n\n## Sample Output 1\n\n```text\n18\n```\n\n## Sample Input 2\n\n```text\n30 40 2 1\n```\n\n## Sample Output 2\n\n```text\n35\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Phòng 1A sử dụng 8 bàn loại thứ nhất;<br/>Phòng 1B sử dụng 10 bàn loại thứ nhất.</p>\n\n<p><strong>Ví dụ 2:</strong> Phòng 1A sử dụng 15 bàn loại thứ nhất;<br/>Phòng 1B sử dụng 20 bàn loại thứ nhất.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 40% số điểm: <code class=\"language-math math-inline\">x = y</code>;</li>\n<li>Có 30% số điểm: <code class=\"language-math math-inline\">x = 2</code> và <code class=\"language-math math-inline\">y = 1</code>;</li>\n<li>Có 30% số điểm còn lại không có ràng buộc gì thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangnam2025_bai1"
+}

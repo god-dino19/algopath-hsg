@@ -1,0 +1,13 @@
+{
+  "id": 2274,
+  "slug": "hsg9_nghean2027_banga_b2",
+  "problem_code": "hsg9_nghean2027_banga_b2",
+  "title": "HSG9 Nghệ An 2027 - Bảng A - Bài 2: Đếm cặp số hạng",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên ~A_1,A_2,\\ldots,A_N~ và hai số nguyên ~L,R~. Tìm số lượng cặp số hạng ~(A_i,A_j)~ sao cho:\n\n- ~1 \\le i < j \\le N~\n- ~L \\le A_i + 2A_j \\le R~\n\n## Input\n\n**Dữ liệu** cho từ tệp văn bản CAPSO.INP gồm:\n\n- Dòng 1 ghi 3 số nguyên ~N,L,R~ ~(2 \\le N \\le 2 \\cdot 10^5, 0 \\le L \\le R \\le 2 \\cdot 10^9)~.\n- Dòng 2 ghi ~N~ số nguyên ~A_1,A_2,\\ldots,A_N~ ~(0 \\le A_i \\le 10^8)~.\n\n## Output\n\n**Kết quả** ghi ra tệp văn bản CAPSO.OUT gồm một số nguyên là số lượng cặp số hạng ~(A_i,A_j)~ thoả mãn điều kiện trên.\n\n## Sample Input 1\n\n```text\n6 3 10\n0 1 6 2 4 1\n```\n\n## Sample Output 1\n\n```text\n10\n```\n\n## Sample Input 2\n\n```text\n6 3 10\n0 1 1 2 4 6\n```\n\n## Sample Output 2\n\n```text\n8\n```\n\n## Note\n\n- Có 10 cặp số hạng thoả mãn:  \n  ~(A_1,A_4), (A_1,A_5), (A_2,A_4), (A_2,A_5), (A_2,A_6)~  \n  ~(A_3,A_4), (A_3,A_6), (A_4,A_5), (A_4,A_6), (A_5,A_6)~.\n- Có 8 cặp số hạng thoả mãn:  \n  ~(A_1,A_4), (A_1,A_5), (A_2,A_3), (A_2,A_4), (A_2,A_5)~  \n  ~(A_3,A_4), (A_3,A_5), (A_4,A_5)~.\n\n## Subtask\n\n- Có ~80\\%~ số test ứng với ~N \\le 2000~.\n- Có ~20\\%~ số test còn lại ứng với ~A_1 \\le A_2 \\le \\cdots \\le A_N~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_nghean2027_banga_b2"
+}

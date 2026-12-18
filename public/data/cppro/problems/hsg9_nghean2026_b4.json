@@ -1,0 +1,13 @@
+{
+  "id": 1768,
+  "slug": "hsg9_nghean2026_b4",
+  "problem_code": "hsg9_nghean2026_b4",
+  "title": "HSG9 Nghệ An 2026 - Bài 4: Chọn xâu con",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Bob có hai xâu kí tự ~A~ và ~B~ gồm các chữ cái latin thường. Theo hướng từ chỉ số nhỏ đến chỉ số lớn của các kí tự, Bob sẽ lần lượt chọn đúng ~k~ xâu con khác rỗng (xâu con gồm các kí tự kề nhau) của xâu ~A~ và không giao nhau. Sau đó ghép những xâu này theo thứ tự được chọn để tạo thành một xâu mới.\n\nBob muốn biết có bao nhiêu cách chọn như vậy để xâu mới nhận được bằng xâu ~B~?\n\nBạn hãy lập trình để tìm kết quả giúp Bob nhé.\n\n## Input\n\nDữ liệu cho trong tệp văn bản CHONXAU.INP gồm:\n\n- Dòng thứ nhất gồm ba số nguyên dương ~n, m, k~, lần lượt là: độ dài xâu ~A~; độ dài xâu ~B~ và số xâu con cần chọn.\n- Dòng thứ hai gồm một xâu độ dài ~n~ là xâu ~A~.\n- Dòng thứ ba gồm một xâu độ dài ~m~ là xâu ~B~.\n\n## Output\n\nKết quả ghi ra tệp văn bản CHONXAU.OUT gồm một số nguyên là giá trị khi lấy số lượng cách chọn chia lấy dư cho ~10^9 + 7~.\n\n## Sample Input 1\n\n```text\n6 3 1\naabaab\naab\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n6 3 2\naabaab\naab\n```\n\n## Sample Output 2\n\n```text\n7\n```\n\n## Note\n\n**Ví dụ 1:** ~k = 1~; Có ~2~ cách chọn:\n\n- ~\\to~ `(aab)aab`\n- ~\\to~ `aab(aab)`\n\n**Ví dụ 2:** ~k = 2~; Có ~7~ cách chọn:\n\n- ~\\to~ `(a)(ab)aab`\n- ~\\to~ `(a)aba(ab)`\n- ~\\to~ `a(a)ba(ab)`\n- ~\\to~ `(aa)(b)aab`\n- ~\\to~ `(aa)baa(b)`\n- ~\\to~ `aab(a)(ab)`\n- ~\\to~ `aab(aa)(b)`\n\n## Subtask\n\n- Có ~25\\%~ số test ứng với ~k = 1, 1 \\le n \\le 1000, 1 \\le m \\le 100, 1 \\le k \\le m \\le n~;\n- Có ~25\\%~ số test ứng với ~k = 2, 1 \\le n \\le 1000, 1 \\le m \\le 100, 1 \\le k \\le m \\le n~;\n- Có ~25\\%~ số test ứng với ~k \\ge 3, 1 \\le n \\le 1000, 1 \\le m \\le 100, 1 \\le k \\le m \\le n~;\n- Có ~25\\%~ số test còn lại ứng với ~k \\ge 3, 1000 < n \\le 100000, 1 \\le m \\le 20, 1 \\le k \\le m \\le n~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_nghean2026_b4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1861,
+  "slug": "hsg12_phutho2026_b3",
+  "problem_code": "hsg12_phutho2026_b3",
+  "title": "HSG12 Phú Thọ 2026 - Bài 3: Xâu con dài nhất",
+  "difficulty": "hard_mid",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho xâu ~S~ chỉ chứa các kí tự chữ cái tiếng Anh viết thường. Một xâu con của ~S~ là một dãy các kí tự liên tiếp trong xâu ~S~. Ví dụ, “cd” là một xâu con của “abcde” còn “ac” thì không.\n\nHãy tính độ dài xâu con dài nhất mà xuất hiện ít nhất hai lần trong ~S~.\n\n## Dữ liệu\n\n- Dòng 1: gồm một số nguyên ~N~ ~(1\\le N\\le 200\\,000)~ là độ dài của xâu ~S~.\n- Dòng 2: gồm ~N~ chữ cái tiếng Anh viết thường mô tả xâu ~S~.\n\n## Kết quả\n\n- Ghi ra một số nguyên là độ dài xâu con dài nhất xuất hiện ít nhất hai lần trong ~S~. Nếu không có xâu con nào thỏa mãn, in ra số 0.\n\n## Sample Input 1\n\n```text\n3\naba\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\n3\nabc\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n## Sample Input 3\n\n```text\n10\nabcabckabc\n```\n\n## Sample Output 3\n\n```text\n3\n```\n\n## Sample Input 4\n\n```text\n19\nchuchucikciklolipop\n```\n\n## Sample Output 4\n\n```text\n4\n```\n\n### Giải thích\n\n1. Xâu con “a” xuất hiện hai lần. Đây là xâu con dài nhất thỏa mãn.\n2. Không có xâu con nào xuất hiện ít nhất hai lần trong ~S~.\n3. Xâu con “abc” xuất hiện ba lần. Đây là xâu con dài nhất thỏa mãn.\n4. Xâu con “chuc” xuất hiện hai lần. Đây là xâu con dài nhất thỏa mãn.\n\n## Ràng buộc\n\n- **Subtask 1:** 20% điểm, ~N\\le 3~;\n- **Subtask 2:** 60% điểm, ~N\\le 200~;\n- **Subtask 3:** 20% điểm còn lại không có thêm ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_phutho2026_b3"
+}

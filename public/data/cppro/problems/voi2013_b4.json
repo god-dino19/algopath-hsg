@@ -1,0 +1,13 @@
+{
+  "id": 2073,
+  "slug": "voi2013_b4",
+  "problem_code": "voi2013_b4",
+  "title": "VOI 13 Bài 4: Trộn xâu",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai xâu ký tự: $X = x_1, x_2, \\ldots, x_m$ và $Y = y_1, y_2, \\ldots, y_n$. Cần xây dựng xâu $T = t_1, t_2, \\ldots, t_{m+n}$ gồm tất cả các ký tự trong xâu $X$ và tất cả các ký tự trong xâu $Y$, sao cho các ký tự trong $X$ xuất hiện trong $T$ theo đúng thứ tự xuất hiện trong $X$ và các ký tự trong $Y$ xuất hiện trong $T$ theo đúng thứ tự xuất hiện trong $Y$, đồng thời với tổng chi phí trộn là nhỏ nhất. Tổng chi phí trộn hai xâu $X$ và $Y$ để thu được xâu $T$ được tính bởi công thức: $c(T) = \\sum_{k=1}^{m+n-1} c(t_k, t_{k+1})$; trong đó, các chi phí $c(t_k, t_{k+1})$ được tính như sau:\n\n- Nếu hai ký tự liên tiếp $t_k, t_{k+1}$ được lấy từ cùng một xâu $X$ hoặc $Y$ thì $c(t_k, t_{k+1}) = 0$;\n- Nếu hai ký tự liên tiếp $t_k, t_{k+1}$ là $x_i, y_j$ thì chi phí phải trả là $c(x_i, y_j)$. Nếu hai ký tự liên tiếp $t_k, t_{k+1}$ là $y_j, x_i$ thì chi phí phải trả là $c(y_j, x_i) = c(x_i, y_j)$.\n\n**Yêu cầu.** Tìm cách xây dựng xâu $T$ với tổng chi phí nhỏ nhất.\n\n## Input\n\nVào từ file văn bản `STMERGE.INP`:\n\nDòng đầu tiên chứa $Q$ là số lượng bộ dữ liệu. Tiếp đến là $Q$ nhóm dòng, mỗi nhóm cho thông tin về một bộ dữ liệu theo khuôn dạng sau:\n\n- Dòng thứ nhất chứa hai số nguyên dương $m, n$ ($m, n \\le 1000$);\n- Dòng thứ $i$ trong số $m$ dòng tiếp theo chứa $n$ số nguyên dương, mỗi số không vượt quá $10^9$: $c(x_i, y_1), c(x_i, y_2), \\ldots, c(x_i, y_n)$, $i = 1, 2, \\ldots, m$.\n\n## Output\n\nGhi ra file văn bản `STMERGE.OUT` gồm $Q$ dòng, mỗi dòng chứa một số nguyên là tổng chi phí theo cách xây dựng xâu $T$ tìm được tương ứng với bộ dữ liệu vào.\n\n## Sample Input\n\n```text\n1\n2 3\n3 2 30\n15 5 4\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Subtask\n\n- Có 60% số test ứng với 60% số điểm của bài có $m, n \\le 10$.",
+  "statement_pdf_url": "/pdf/af1d2b19-3fbf-43bc-9eb5-cc834aee9d09.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2013_b4"
+}

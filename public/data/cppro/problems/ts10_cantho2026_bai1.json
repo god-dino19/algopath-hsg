@@ -1,0 +1,13 @@
+{
+  "id": 496,
+  "slug": "ts10_cantho2026_bai1",
+  "problem_code": "ts10_cantho2026_bai1",
+  "title": "TS10 Cần Thơ 2026 - Bài 1: Cước phí",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cước phí di chuyển của một hãng xe công nghệ được tính dựa vào khoảng cách di chuyển của khách hàng như sau:\n\n- ~5~ km đầu, cước phí là ~6000~ đồng cho mỗi km di chuyển.\n- Từ km thứ ~6~ trở đi, cước phí là ~5000~ đồng cho mỗi km di chuyển.\n\nĐể khuyến khích chuyển đổi số, hãng xe đưa vào chương trình giảm giá ~2000~ đồng cho những khách hàng sử dụng hình thức thanh toán không sử dụng tiền mặt.\n\nCho hai số nguyên dương ~d~ và ~t~ lần lượt cho biết khoảng cách di chuyển và hình thức thanh toán của khách hàng. Nếu ~t = 1~ thì khách hàng thanh toán không sử dụng tiền mặt, nếu ~t = 2~ thì khách hàng thanh toán bằng tiền mặt.\n\nHãy xác định số tiền khách hàng phải thanh toán.\n\n## Input\n\nVào từ tệp văn bản `CUOCPHI.INP`, gồm một dòng chứa hai số nguyên dương ~d~ và ~t~ ~(1 \\le d \\le 100; 1 \\le t \\le 2)~.\n\n## Output\n\nGhi ra tệp văn bản `CUOCPHI.OUT` một số nguyên là số tiền khách hàng phải thanh toán.\n\n## Sample Input 1\n```text\n2 2\n```\n\n## Sample Output 1\n```text\n12000\n```\n\n## Sample Input 2\n```text\n5 1\n```\n\n## Sample Output 2\n```text\n28000\n```\n\n## Sample Input 3\n```text\n15 1\n```\n\n## Sample Output 3\n```text\n78000\n```\n\n## Subtask\n- ~100\\%~ số test thỏa mãn ~1 \\le d \\le 100~ và ~1 \\le t \\le 2~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_cantho2026_bai1"
+}

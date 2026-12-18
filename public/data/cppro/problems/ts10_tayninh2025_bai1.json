@@ -1,0 +1,13 @@
+{
+  "id": 1976,
+  "slug": "ts10_tayninh2025_bai1",
+  "problem_code": "ts10_tayninh2025_bai1",
+  "title": "TS10 Tây Ninh 2025 - Bài 1: Counting",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong một buổi sinh hoạt lớp, cô giáo tổ chức trò chơi <strong>“Đếm bước theo nhịp 5”</strong>. Các bạn học sinh\nsẽ cùng nhau đếm các số từ 0 đến <code class=\"language-math math-inline\">N</code>, nhưng chỉ <strong>đọc to những số</strong> chia hết cho 5.</p>\n\n<p>Em hãy giúp các bạn liệt kê những số nào được đọc to trong trò chơi này nhé!</p>\n\n<p><strong>Dữ liệu vào:</strong> Tệp văn bản <code>Counting.inp</code> gồm một số nguyên <code class=\"language-math math-inline\">N</code> duy nhất (<code class=\"language-math math-inline\">0 \\le N \\le 10^{3}</code>), là số đếm cao\nnhất trong trò chơi.</p>\n\n<p><strong>Dữ liệu ra:</strong> Tệp văn bản <code>Counting.out</code> gồm các số chia hết cho 5 từ 0 đến <code class=\"language-math math-inline\">N</code>, theo thứ tự tăng\ndần, mỗi số in trên một dòng.</p>\n\n## Sample Input\n\n```text\n10\n```\n\n## Sample Output\n\n```text\n0\n5\n10\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_tayninh2025_bai1"
+}

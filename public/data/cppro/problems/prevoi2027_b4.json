@@ -1,0 +1,13 @@
+{
+  "id": 2252,
+  "slug": "prevoi2027_b4",
+  "problem_code": "prevoi2027_b4",
+  "title": "PREVOI Hải Phòng 2027 - Bài 4: Vé thưởng",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Có ~n~ trạm kiểm soát không gian được đánh số từ ~1~ đến ~n~. Có ~k~ loại vé được phát hành: vé thứ ~i~ (~1 \\le i \\le k~) có thể mua tại trạm ~c_i~ với giá niêm yết ~p_i~, và sau khi mua Alice sẽ được cấp quyền truy cập vào tất cả các trạm thuộc đoạn ~[a_i,b_i]~.\n\nAlice bắt đầu hành trình tại trạm 1 (ban đầu cô chỉ có quyền truy cập trạm 1), để đi vào một trạm bất kỳ, Alice phải có quyền truy cập trạm đó. Khi đã có quyền truy cập một trạm, cô có thể tới trạm đó bất cứ lúc nào, có thể mua hoặc không mua vé tại trạm đó.\n\nHệ thống tặng cho Alice một vé thưởng: nếu vé thứ ~i~ được chọn làm vé thưởng, giá của vé ~i~ sẽ giảm từ ~p_i~ xuống còn 0 (trạm mua vé ~c_i~ và đoạn trạm được cấp quyền ~[a_i,b_i]~ giữ nguyên). Khi đó, Alice có thể mua vé ~i~ (với giá 0) hoặc không mua vé ~i~ tùy theo chiến lược tối ưu của mình.\n\n**Yêu cầu:** Xét độc lập từng trường hợp ~i=1,2,\\ldots,k~: khi hệ thống chọn vé ~i~ làm vé thưởng, hãy tìm tổng chi phí nhỏ nhất để Alice đến được trạm ~n~.\n\n## Input\n\nDữ liệu: vào từ file văn bản `BONUS.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên ~n~ và ~k~ (~1 \\le n,k \\le 10^5~).\n- ~k~ dòng tiếp theo, dòng thứ ~i~ chứa bốn số nguyên ~c_i,p_i,a_i,b_i~ (~1 \\le c_i \\le n;\\ 1 \\le p_i \\le 10^9;\\ 1 \\le a_i \\le b_i \\le n~).\n\n## Output\n\nKết quả: ghi ra file văn bản `BONUS.OUT` gồm ~k~ dòng: dòng thứ ~i~ chứa một số nguyên duy nhất là tổng chi phí nhỏ nhất để Alice đến được trạm ~n~ khi vé ~i~ là vé thưởng; hoặc ~-1~ nếu không thể đến được.\n\n## Subtask\n\n- Có 20% số test thỏa mãn: ~1 \\le n,k \\le 15~.\n- 20% số test khác thỏa mãn: ~1 \\le n,k \\le 300~.\n- 20% số test khác thỏa mãn: ~1 \\le n,k \\le 2000~.\n- 20% số test khác thỏa mãn: ~a_i=b_i~ với mọi ~1 \\le i \\le k~.\n- 20% số test còn lại không có ràng buộc nào thêm.\n\n## Sample Input\n\n```text\n6 4\n1 10 2 3\n3 20 5 6\n1 50 6 6\n4 5 2 2\n```\n\n## Sample Output\n\n```text\n20\n10\n0\n30\n```",
+  "statement_pdf_url": "/pdf/85a573e1-32df-4e58-a466-913a5d59cbd3.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/prevoi2027_b4"
+}

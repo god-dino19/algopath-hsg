@@ -1,0 +1,13 @@
+{
+  "id": 1234,
+  "slug": "dtqg_gialai2026_bai6",
+  "problem_code": "dtqg_gialai2026_bai6",
+  "title": "ĐTQG Gia Lai 2026 - Bài 6: TỔNG XOR",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy $n$ số nguyên $a_1,a_2,\\ldots,a_n$. Có hai loại thao tác trên dãy được mô tả như sau:\n\n1. `1 i x`: thay số thứ $i$ bằng giá trị $x$.\n2. `2 L R`: $(1 \\le L \\le R \\le n)$, với mọi $u,v$ thỏa mãn điều kiện $L \\le u \\le v \\le R$, tính XOR các phần tử có thứ tự từ $u$ đến $v$, sau đó tính tổng tất cả các kết quả phép XOR.\n\n**Yêu cầu:** Hãy xác định tổng tất cả các phép XOR sau mỗi thao tác loại (2).\n\n## Input\n\nĐọc từ tệp văn bản TONGXOR.INP có cấu trúc:\n\n- Dòng đầu tiên chứa 2 số nguyên $n$ và $m$ $(1 \\le n,m \\le 10^5)$.\n- Dòng thứ 2 chứa $n$ số nguyên $a_1,a_2,\\ldots,a_n$ $(0 \\le a_i \\le 10^8;\\ 1 \\le i \\le n)$.\n- Mỗi dòng trong $m$ dòng sau chứa 3 số nguyên mô tả một loại thao tác, có định dạng:\n  - `1 i x`: thao tác loại (1) $(1 \\le i \\le n;\\ 0 \\le x \\le 10^8)$.\n  - `2 L R`: thao tác loại (2) $(1 \\le L \\le R \\le n)$.\n\nCác số trên cùng dòng được ghi cách nhau một dấu cách.\n\n## Output\n\nGhi ra tệp văn bản TONGXOR.OUT các kết quả sau mỗi thao tác loại (2), mỗi kết quả trên một dòng.\n\n## Sample Input\n\n```text\n4 3\n1 1 2 2\n1 3 4\n2 1 3\n2 2 4\n```\n\n## Sample Output\n\n```text\n15\n25\n```\n\n## Note\n\nDãy ban đầu là $1,1,2,2$. Sau thao tác thứ nhất `(1 3 4)` thì dãy trở thành $1,1,4,2$.\n\nVới thao tác thứ hai `(2 1 3)`, ta tính được mọi cặp $(u,v)$ thỏa $L \\le u \\le v \\le R$ $(L=1,R=3)$ như sau:\n\n| $u$ | $v$ | XOR các phần tử trong đoạn $[u..v]$ |\n|---|---|---:|\n| 1 | 1 | 1 |\n| 1 | 2 | 0 |\n| 1 | 3 | 4 |\n| 2 | 2 | 1 |\n| 2 | 3 | 5 |\n| 3 | 3 | 4 |\n\nTổng bằng $15$.\n\nVới thao tác thứ ba `(2 2 4)`, ta thực hiện tương tự, thu được kết quả là $25$.\n\n**Ghi chú:** phép toán XOR trong C++ và Python dùng dấu `^`, còn Pascal viết là `xor`. Ví dụ: $5$ (dãy bit $101$) XOR với $3$ (dãy bit $011$) cho kết quả bằng $6$ (dãy bit $110$).\n\n## Subtask\n\n- Có 20% số điểm tương ứng với $1 \\le n,m \\le 10^2$.\n- Có 40% số điểm tương ứng với $10^2 < n,m \\le 10^4$.\n- 40% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_gialai2026_bai6"
+}

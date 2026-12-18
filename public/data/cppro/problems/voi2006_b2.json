@@ -1,0 +1,13 @@
+{
+  "id": 2363,
+  "slug": "voi2006_b2",
+  "problem_code": "voi2006_b2",
+  "title": "VOI 06 Bảng A Bài 2: Đường đi trên lưới",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một lưới ô vuông gồm $m$ dòng và $n$ cột. Các dòng được đánh số từ $1$ đến $m$ từ trên xuống dưới, các cột được đánh số từ $1$ đến $n$ từ trái qua phải. Ô nằm ở vị trí dòng $i$ và cột $j$ của lưới được gọi là ô $(i,j)$ và khi đó, $i$ được gọi là toạ độ dòng còn $j$ được gọi là toạ độ cột của ô này. Trên ô $(i,j)$ của lưới ghi số nguyên dương $a_{ij}$, $i = 1, 2, \\ldots, m$; $j = 1, 2, \\ldots, n$. Trên lưới đã cho, từ ô $(i,j)$ ta có thể di chuyển đến ô $(p,q)$ nếu các điều kiện sau đây được thoả mãn:\n\n- $j < n$; $i \\le p$; $j \\le q$ và $i + j < p + q$;\n- $a_{ij}$ và $a_{pq}$ có ước số chung lớn hơn $1$.\n\nTa gọi một cách di chuyển từ mép trái sang mép phải của lưới là cách di chuyển bắt đầu từ một ô có toạ độ cột bằng $1$ qua các ô của lưới tuân theo qui tắc di chuyển đã nêu và kết thúc ở một ô có toạ độ cột bằng $n$.\n\n**Yêu cầu:** Tính số cách di chuyển từ mép trái sang mép phải của lưới.\n\n## Input\n\nVào từ file văn bản `NETPATH.INP`:\n\n- Dòng đầu tiên ghi $2$ số nguyên dương $m$, $n$.\n- Dòng thứ $i$ trong số $m$ dòng tiếp theo ghi $n$ số nguyên dương $a_{i1}, a_{i2}, \\ldots, a_{in}$ là các số trên dòng thứ $i$ của lưới, $i = 1, 2, \\ldots, m$.\n\n  Hai số liên tiếp trên cùng một dòng được ghi cách bởi ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `NETPATH.OUT` số nguyên $k$ là số lượng cách di chuyển tìm được, biết rằng dữ liệu đảm bảo $k < 10^9$.\n\n## Sample Input 1\n```\n2 2\n2 4\n6 8\n```\n\n## Sample Output 1\n```\n4\n```\n\n## Sample Input 2\n```\n2 2\n2 5\n6 7\n```\n\n## Sample Output 2\n```\n0\n```\n\n## Subtask\n\n- Trong tất cả các test: $1 < m, n \\le 100$; $a_{ij} \\le 30000$, $i=1,2,\\ldots,m$; $j=1,2,\\ldots,n$.\n- Có $50\\%$ số lượng test với $m, n \\le 50$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2006_b2"
+}

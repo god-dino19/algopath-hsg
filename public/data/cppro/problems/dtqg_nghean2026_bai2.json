@@ -1,0 +1,13 @@
+{
+  "id": 1039,
+  "slug": "dtqg_nghean2026_bai2",
+  "problem_code": "dtqg_nghean2026_bai2",
+  "title": "ĐTQG Nghệ An 2026 - Bài 2: Kim Tự Tháp Hai Màu",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Mai đang thiết kế một kim tự tháp gồm các khối lập phương đen và trắng.\n\nBan đầu, tầng đáy của kim tự tháp là một bảng $N \\times N$. Màu của các khối ở tầng đáy được mô tả bởi ma trận nhị phân $M$: khối tại vị trí $(i,j)$ là màu đen khi và chỉ khi $M_{i,j}=1$.\n\nSau đó, các tầng $1,2,\\ldots,N-1$ được xây lần lượt. Mỗi khối ở tầng $h$ nằm trên đỉnh chung của bốn khối ở tầng $h-1$. Cụ thể, khối $(h,x,y)$ nằm trên bốn khối $(h-1,x,y)$, $(h-1,x+1,y)$, $(h-1,x,y+1)$ và $(h-1,x+1,y+1)$.\n\nKhối mới sẽ có màu đen khi và chỉ khi bốn khối bên dưới tạo thành dạng bàn cờ, tức là mọi cặp khối kề cạnh nhau có màu khác nhau. Nói cách khác, nếu gọi màu bốn khối bên dưới lần lượt là $a,b,c,d$ theo thứ tự trên-trái, dưới-trái, trên-phải, dưới-phải, thì khối mới màu đen khi và chỉ khi $a=d$, $b=c$ và $a\\ne b$.\n\nBạn cần trả lời $Q$ câu hỏi. Mỗi câu hỏi cho ba số $h,x,y$ và yêu cầu xác định màu của khối ở vị trí $(h,x,y)$.\n\nCác chỉ số đều bắt đầu từ $0$. Trong mỗi câu hỏi, $1\\le h<N$ và $0\\le x,y<N-h$.\n\n## Input\n\nDữ liệu vào từ file văn bản `KIMTUTAP.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên $N$ và $Q$ ($1<N\\le3000$, $1\\le Q\\le1000000$).\n- Dòng thứ $i+2$ trong $N$ dòng tiếp theo chứa một xâu nhị phân độ dài $N$, mô tả hàng thứ $i$ của ma trận $M$.\n- Mỗi dòng trong $Q$ dòng cuối chứa ba số nguyên $h,x,y$ mô tả một câu hỏi.\n\n## Output\n\nGhi ra file văn bản `KIMTUTAP.OUT` gồm $Q$ dòng. Dòng thứ $i$ chứa $1$ nếu khối trong câu hỏi thứ $i$ có màu đen, ngược lại chứa $0$.\n\n## Sample Input\n\n```text\n5 7\n01010\n10101\n01010\n00101\n11010\n1 0 0\n1 1 1\n2 0 0\n2 1 1\n3 0 0\n3 1 1\n4 0 0\n```\n\n## Sample Output\n\n```text\n1\n1\n0\n0\n0\n0\n0\n```\n\n## Subtask\n\n- Subtask 1 (20 điểm): $N\\le300$.\n- Subtask 2 (20 điểm): $M_{i,j}=0$ với mọi $i\\ne j$.\n- Subtask 3 (20 điểm): $Q=1$ và câu hỏi duy nhất là màu của đỉnh kim tự tháp.\n- Subtask 4 (20 điểm): $Q\\le100$.\n- Subtask 5 (20 điểm): Không có ràng buộc thêm.\n\n## Note\n\nỞ ví dụ, khối tại vị trí $(1,0,0)$ có màu đen vì bốn khối đáy ở các vị trí $(0,0)$, $(1,0)$, $(0,1)$ và $(1,1)$ tạo thành dạng bàn cờ. Tương tự, khối tại vị trí $(1,1,1)$ cũng màu đen. Các truy vấn còn lại hỏi ở tầng cao hơn; khi xây tiếp các tầng theo đúng quy tắc, những khối này đều có màu trắng.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_nghean2026_bai2"
+}

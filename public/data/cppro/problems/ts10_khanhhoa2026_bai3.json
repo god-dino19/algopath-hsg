@@ -1,0 +1,13 @@
+{
+  "id": 107,
+  "slug": "ts10_khanhhoa2026_bai3",
+  "problem_code": "ts10_khanhhoa2026_bai3",
+  "title": "TS10 Khánh Hoà 2026 - Bài 3: Rung chuông vàng",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Vào cao điểm nắng nóng, để phòng tránh tai nạn đuối nước, nhà trường tổ chức cuộc thi Rung chuông vàng với chủ đề \"Phòng chống đuối nước\" cho học sinh toàn trường. Cuộc thi có thể lệ như sau:\n\nĐiểm số ban đầu của mỗi học sinh là 0. Với mỗi câu trả lời đúng cộng 5 điểm, câu trả lời sai trừ 3 điểm. Có ~n~ học sinh tham gia cuộc thi, các học sinh được đánh số từ 1 đến ~n~. Học sinh thứ ~i~ ~(1 \\le i \\le n)~ có số câu trả lời đúng và số câu trả lời sai lần lượt là ~a_{i}~ và ~b_{i}~.\n\nYêu cầu: Cho ~n~, dãy ~a_{1}, a_{2}, \\dots, a_{n}~ và dãy ~b_{1}, b_{2}, \\dots, b_{n}~. Hãy tính điểm cao nhất và thấp nhất của cuộc thi.\n\n## Input\n\nTừ tệp văn bản CAU3.INP:\n- Dòng 1 ghi số nguyên ~n~ ~(2 \\le n \\le 10^{6})~.\n- Dòng 2 ghi ~n~ số nguyên ~a_{1}, a_{2}, \\dots, a_{n}~ ~(0 \\le a_{i} \\le 50; 1 \\le i \\le n)~.\n- Dòng 3 ghi ~n~ số nguyên ~b_{1}, b_{2}, \\dots, b_{n}~ ~(0 \\le b_{i} \\le 50; 1 \\le i \\le n)~.\n\n## Output\n\nGhi vào tệp văn bản CAU3.OUT:\n- Dòng 1 ghi một số nguyên là điểm cao nhất của cuộc thi.\n- Dòng 2 ghi một số nguyên là điểm thấp nhất của cuộc thi.\n\n## Sample Input 1\n\n```\n3\n9 12 10\n1 4 3\n```\n\n## Sample Output 1\n\n```\n48\n41\n```\n\n## Sample Input 2\n\n```\n5\n11 2 14 5 8\n15 0 20 5 10\n```\n\n## Sample Output 2\n\n```\n10\n10\n```\n\n## Note\n\n**Ràng buộc:**\n- Subtask 1 (40% số điểm): ~n = 2~.\n- Subtask 2 (10% số điểm): tất cả học sinh bằng điểm nhau.\n- Subtask 3 (50% số điểm): không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khanhhoa2026_bai3"
+}

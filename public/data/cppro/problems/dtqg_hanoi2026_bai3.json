@@ -1,0 +1,13 @@
+{
+  "id": 1073,
+  "slug": "dtqg_hanoi2026_bai3",
+  "problem_code": "dtqg_hanoi2026_bai3",
+  "title": "ĐTQG Hà Nội 2026 - Bài 3: Chuỗi cân bằng",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một chuỗi $S$ chỉ chứa những ký tự in thường trong bảng chữ cái tiếng Anh.\n\nMột chuỗi được gọi là chuỗi cân bằng nếu thoả mãn các tiêu chí sau:\n\n- Độ dài chuỗi là số chẵn;\n- Các ký tự phân biệt xuất hiện ở hai nửa của chuỗi là giống nhau.\n\nVí dụ:\n\n- `\"aaazzaaz\"` là chuỗi cân bằng vì mỗi nửa chuỗi `\"aaaz\" | \"zaaz\"` chứa đúng hai ký tự phân biệt `'a'` và `'z'`;\n- `\"abbba\"` không là chuỗi cân bằng vì độ dài chuỗi là số lẻ (không chia đôi được);\n- `\"aaab\"` không là chuỗi cân bằng vì nửa bên trái chỉ chứa ký tự `'a'` còn nửa bên phải chứa ký tự `'a'` và `'b'`.\n\n**Yêu cầu:** Hãy đếm số lượng chuỗi con liên tiếp của chuỗi $S$ là chuỗi cân bằng.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `CANBANG.INP`:\n\n- Một dòng duy nhất gồm chuỗi $S$ có độ dài không vượt quá $10^5$.\n\n## Output\n\nKết quả ghi ra tệp văn bản `CANBANG.OUT`:\n\n- Một số nguyên là kết quả của bài toán.\n\n## Sample Input 1\n\n```text\naazazz\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Note 1\n\nCó $4$ chuỗi thoả mãn: `\"aa\"`, `\"aazazz\"`, `\"azaz\"`, `\"zz\"`.\n\n## Sample Input 2\n\n```text\nababcd\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Note 2\n\nCó $2$ chuỗi thoả mãn: `\"abab\"`, `\"bb\"`.\n\n## Subtask\n\n- Có $40\\%$ số test ứng với $40\\%$ số điểm có độ dài của chuỗi $S$ không vượt quá $50$;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có độ dài của chuỗi $S$ không vượt quá $200$;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có độ dài của chuỗi $S$ không vượt quá $2000$;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2026_bai3"
+}

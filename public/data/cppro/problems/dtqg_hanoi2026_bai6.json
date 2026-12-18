@@ -1,0 +1,13 @@
+{
+  "id": 1081,
+  "slug": "dtqg_hanoi2026_bai6",
+  "problem_code": "dtqg_hanoi2026_bai6",
+  "title": "ĐTQG Hà Nội 2026 - Bài 6: Chính phương",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho bốn số nguyên $N, K, X, Y$ và dãy số từ $1$ tới $N$. Mỗi lượt thực hiện hai thao tác theo thứ tự sau:\n\n- **Bước 1:** Lấy các phần tử nằm ở vị trí là số chính phương trong dãy và chuyển tới bên trái dãy;\n- **Bước 2:** Lấy các phần tử nằm ở vị trí là số chính phương trong dãy và chuyển tới bên phải dãy.\n\nVí dụ: Với $N = 6$ và dãy số ban đầu là $[1,2,3,4,5,6]$, lượt 1 sẽ thực hiện các bước sau:\n\n- Bước 1: Dồn số ở vị trí 1 và vị trí 4 sang bên trái, dãy số $[1,2,3,4,5,6]$ trở thành $[1,4,2,3,5,6]$;\n- Bước 2: Dồn số ở vị trí 1 và vị trí 4 sang bên phải, dãy số $[1,4,2,3,5,6]$ trở thành $[4,2,5,6,1,3]$.\n\n**Yêu cầu:** Với dãy số ban đầu, sau khi thực hiện liên tục $K$ lượt, xác định vị trí của giá trị $X$ và giá trị của phần tử ở vị trí $Y$.\n\n## Input\n\nMột dòng duy nhất gồm bốn số nguyên dương $N, K, X, Y$ $(1 \\le X,Y \\le N \\le 10^{12}; K \\le 10^6)$.\n\n## Output\n\nMột dòng duy nhất chứa hai số nguyên dương là kết quả bài toán.\n\n## Sample Input 1\n\n```text\n6 1 3 6\n```\n\n## Sample Output 1\n\n```text\n6 3\n```\n\n## Note 1\n\nDãy sau thực hiện 1 lượt: $[4,2,5,6,1,3]$;\n\nVị trí của giá trị $3$ là $6$. Giá trị của phần tử ở vị trí $6$ là $3$.\n\n## Sample Input 2\n\n```text\n6 2 1 1\n```\n\n## Sample Output 2\n\n```text\n3 6\n```\n\n## Note 2\n\nDãy sau thực hiện 2 lượt: $[6,2,1,3,4,5]$;\n\nVị trí của giá trị $1$ là $3$. Giá trị của phần tử ở vị trí $1$ là $6$.\n\n## Subtask\n\n- Có 60% số test ứng với 60% số điểm có $N,K \\le 1000$;\n- 20% số test khác ứng với 20% số điểm có $K = 1$;\n- 20% số test còn lại ứng với 20% số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": "/pdf/de71a4c4-6946-4749-a65a-375d6529de85.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2026_bai6"
+}

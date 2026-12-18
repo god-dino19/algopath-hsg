@@ -1,0 +1,13 @@
+{
+  "id": 2149,
+  "slug": "dtqg_camau2025_b4",
+  "problem_code": "dtqg_camau2025_b4",
+  "title": "ĐTQG Cà Mau 2025 - Bài 4: Du lịch",
+  "difficulty": "medium",
+  "full_score": "1850.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\n\nĐất nước Alpha có ~n~ thành phố đánh số từ ~1~ đến ~n~. Có ~n-1~ đường hai chiều nối các thành phố, bảo đảm có thể đi giữa hai thành phố bất kỳ. Thành phố thứ ~i~ có sân bay khi và chỉ khi ~i~ là số nguyên tố.\n\nAlice đánh giá mức độ yêu thích thành phố ~i~ là ~s_i~. Hành trình của Alice bắt đầu và kết thúc ở thành phố có sân bay, không thăm lại thành phố đã qua, và giữa hai thành phố liên tiếp phải có đường đi trực tiếp. Hành trình có thể chỉ gồm một thành phố.\n\nHãy tìm tổng mức độ yêu thích lớn nhất của các thành phố trên hành trình, tính cả hai đầu.\n\n## Input\n\nĐọc từ `TOUR.INP`:\n\n- Dòng đầu chứa ~n~ (~2\\le n\\le 2\\times 10^5~).\n- Dòng thứ hai chứa ~n~ số nguyên ~s_1,s_2,\\ldots,s_n~ (~|s_i|\\le 10^6~).\n- Mỗi dòng trong ~n-1~ dòng tiếp theo chứa hai số nguyên là hai đầu mút của một đường đi.\n\n## Output\n\nGhi ra `TOUR.OUT` một số nguyên là tổng mức độ yêu thích lớn nhất.\n\n## Sample Input 1\n\n```text\n5\n-1 2 3 5 -5\n1 2\n1 3\n1 4\n4 5\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n5\n-1 -2 -3 -4 -5\n1 2\n1 3\n1 4\n4 5\n```\n\n## Sample Output 2\n\n```text\n-2\n```\n\n## Subtask\n\n- ~30\\%~ số test: ~n\\le 100~ và mọi ~s_i=1~.\n- ~20\\%~ số test: mọi ~s_i=1~.\n- ~50\\%~ số test còn lại không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_camau2025_b4"
+}

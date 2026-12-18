@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5760,
+    "problem_code": "dtqg_cantho2025_b1",
+    "title": "ĐTQG Cần Thơ 2025 - Bài 1: Biến đổi chuỗi nhị phân",
+    "points": 70.0,
+    "public_slug": "dtqg_cantho2025_b1",
+    "problem_url": "/problems/dtqg_cantho2025_b1"
+  },
+  {
+    "id": 5761,
+    "problem_code": "dtqg_cantho2025_b2",
+    "title": "ĐTQG Cần Thơ 2025 - Bài 2: Cảm biến giám sát",
+    "points": 70.0,
+    "public_slug": "dtqg_cantho2025_b2",
+    "problem_url": "/problems/dtqg_cantho2025_b2"
+  },
+  {
+    "id": 5762,
+    "problem_code": "dtqg_cantho2025_b3",
+    "title": "ĐTQG Cần Thơ 2025 - Bài 3: Sơ đồ quản lý",
+    "points": 60.0,
+    "public_slug": "dtqg_cantho2025_b3",
+    "problem_url": "/problems/dtqg_cantho2025_b3"
+  }
+]

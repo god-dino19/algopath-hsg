@@ -1,0 +1,13 @@
+{
+  "id": 1088,
+  "slug": "dtqg_haiphong2026_bai4",
+  "problem_code": "dtqg_haiphong2026_bai4",
+  "title": "ĐTQG Hải Phòng 2026 - Bài 4: ANT – Tổ kiến",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một đàn kiến xây dựng mạng lưới tổ kiến dưới dạng một hệ trục tọa độ $Oxy$. Mỗi tổ kiến là một điểm có tọa độ nguyên trên mạng lưới. Các con đường một chiều nối từ tổ kiến ở tọa độ $(x,y)$ được tạo ra như sau:\n\n- Có đúng $a$ con đường đến tổ kiến ở tọa độ $(x+1,y)$;\n- Có đúng $b$ con đường đến tổ kiến ở tọa độ $(x,y+1)$;\n- Có đúng $c$ con đường đến tổ kiến ở tọa độ $(x+1,y+1)$.\n\nMột con kiến đang trong tổ có tọa độ $(0,0)$ muốn di chuyển đến tổ có tọa độ $(n,m)$.\n\n**Yêu cầu:** Đếm xem con kiến có bao nhiêu cách di chuyển.\n\n## Input\n\nVào từ file `ANT.INP` một dòng duy nhất gồm $5$ số nguyên $n,m,a,b,c$\n\n$$\n0 \\le n,m \\le 5\\times10^6;\n\\qquad\n0 \\le a,b,c \\le 10^9.\n$$\n\n## Output\n\nGhi ra file văn bản `ANT.OUT` một số nguyên duy nhất là phần dư của phép chia số lượng cách di chuyển cho $10^9+7$.\n\n## Sample Input\n\n```text\n2 1 1 1 1\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\nCó $5$ cách di chuyển là:\n\n1. $(0,0) \\rightarrow (1,0) \\rightarrow (2,0) \\rightarrow (2,1)$;\n2. $(0,0) \\rightarrow (1,0) \\rightarrow (2,1)$;\n3. $(0,0) \\rightarrow (1,0) \\rightarrow (1,1) \\rightarrow (2,1)$;\n4. $(0,0) \\rightarrow (1,1) \\rightarrow (2,1)$;\n5. $(0,0) \\rightarrow (0,1) \\rightarrow (1,1) \\rightarrow (2,1)$.\n\n## Subtask\n\n- $20\\%$ số điểm thỏa mãn $n,m \\le 5000$;\n- $20\\%$ số điểm thỏa mãn $n,m \\le 10^5,\\ a=b=1,\\ c=0$;\n- $20\\%$ số điểm thỏa mãn $n,m \\le 10^5,\\ c=0$;\n- $30\\%$ số điểm thỏa mãn $n,m \\le 10^5$;\n- $10\\%$ số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/6eb7dcf8-9244-43d1-a2fb-23cf720c77cb.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2026_bai4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 31,
+  "slug": "ts10_26_hy_bai2",
+  "problem_code": "ts10_26_hy_bai2",
+  "title": "TS10 Hưng Yên 2026 – Bài 2: Số 3",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Tam rất thích các số nguyên dương chia hết cho ~3~ hoặc có tận cùng bằng ~3~. Vinh là bạn thân của Tam, Vinh thích tính toán và đã đưa ra ~q~ câu hỏi. Với câu hỏi thứ ~i~ là ~2~ số nguyên ~L_i, R_i~ (~1 \\le i \\le q~, ~1 \\le L_i \\le R_i \\le 10^4~), Vinh muốn biết có bao nhiêu số mà Tam thích trong đoạn ~[L_i, R_i]~.\n\n**Yêu cầu:** Hãy giúp Tam lập trình và trả lời các câu hỏi của Vinh đưa ra.\n\n## Input\n- Dòng đầu tiên chứa số nguyên dương ~q~.\n- ~q~ dòng tiếp theo, dòng thứ ~i~ (~1 \\le i \\le q~) chứa ~2~ số nguyên dương ~L_i, R_i~ tương ứng câu hỏi thứ ~i~ mà Vinh đưa ra cho Tam.\n\n## Output\nGhi ra ~q~ dòng, dòng thứ ~i~ là số lượng số mà Tam thích trong đoạn ~[L_i, R_i]~.\n\n## Constraints\n- Subtask 1 (20% số điểm): ~q = 1~.\n- Subtask 2 (20% số điểm): ~1 < q \\le 10~.\n- Subtask 3 (60% số điểm): ~10 < q \\le 10^5~.\n\n## Sample Input 1\n```text\n1\n4 15\n```\n## Sample Output 1\n```text\n5\n```\n## Sample Input 2\n```text\n3\n2 12\n8 14\n16 17\n```\n## Sample Output 2\n```text\n4\n3\n0\n```\n**Giải thích:**\nCác số Tam thích là ~3, 6, 9, 12, 13, 15, 18, 21, 23, 24, 27, 30, 33, 36, \\dots~\n- Ở ví dụ ~1~, có ~q = 1~ câu hỏi với đoạn ~[4, 15]~, các số thỏa mãn là ~6, 9, 12, 13, 15~.\n- Ở ví dụ ~2~, có ~q = 3~ câu hỏi:\n  - Đoạn ~[2, 12]~ có ~4~ số thỏa mãn là ~3, 6, 9, 12~.\n  - Đoạn ~[8, 14]~ có ~3~ số thỏa mãn là ~9, 12, 13~.\n  - Đoạn ~[16, 17]~ không tồn tại số nào thỏa mãn.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_hy_bai2"
+}

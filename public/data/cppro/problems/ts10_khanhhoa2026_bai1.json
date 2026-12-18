@@ -1,0 +1,13 @@
+{
+  "id": 105,
+  "slug": "ts10_khanhhoa2026_bai1",
+  "problem_code": "ts10_khanhhoa2026_bai1",
+  "title": "TS10 Khánh Hoà 2026 - Bài 1: Phân loại",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một kho hàng, mỗi vật phẩm được gắn một mã định danh là một số nguyên dương. Một robot có nhiệm vụ quét mã số này để phân loại vật phẩm theo quy tắc sau: Nếu mã định danh là số nguyên tố thì vật phẩm được đưa vào khay A, ngược lại, vật phẩm được đưa vào khay B. Biết rằng: Số nguyên tố là số chỉ có đúng hai ước nguyên dương là 1 và chính nó.\n\nVí dụ: 2, 3, 5, 7, 11, ... là các số nguyên tố.\n\nYêu cầu: Cho 3 số nguyên ~a~, ~b~, ~c~ là mã định danh của 3 vật phẩm cần phân loại. Hãy xác định khay chứa mỗi vật phẩm theo quy tắc trên.\n\n## Input\n\nTừ tệp văn bản CAU1.INP:\n- Dòng 1 ghi số nguyên ~a~ ~(1 \\le a \\le 10^{12})~ là mã định danh của vật phẩm 1.\n- Dòng 2 ghi số nguyên ~b~ ~(1 \\le b \\le 10^{12})~ là mã định danh của vật phẩm 2.\n- Dòng 3 ghi số nguyên ~c~ ~(1 \\le c \\le 10^{12})~ là mã định danh của vật phẩm 3.\n\n## Output\n\nGhi vào tệp văn bản CAU1.OUT gồm 3 dòng: Dòng thứ ~i~ ~(i=1, 2, 3)~ ghi A nếu vật phẩm ~i~ được đưa vào khay A, ngược lại ghi B.\n\n## Sample Input \n\n```\n29\n5\n2026\n```\n\n## Sample Output \n\n```\nA\nA\nB\n```\n\n## Note\n\n- 29 và 5 là số nguyên tố -> khay A.\n- 2026 không phải là số nguyên tố -> khay B.\n\n**Ràng buộc:**\n- Subtask 1 (80% số điểm): ~1 \\le a, b, c \\le 10^{6}~.\n- Subtask 2 (20% số điểm): không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khanhhoa2026_bai1"
+}

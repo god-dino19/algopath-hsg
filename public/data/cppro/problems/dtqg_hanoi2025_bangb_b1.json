@@ -1,0 +1,13 @@
+{
+  "id": 1872,
+  "slug": "dtqg_hanoi2025_bangb_b1",
+  "problem_code": "dtqg_hanoi2025_bangb_b1",
+  "title": "ĐTQG Hà Nội 2025 - Bài 1: Số báo danh (Bảng B)",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong một kỳ thi, số báo danh của thí sinh có định dạng như sau: <code>\"CC-NNN.NN\"</code>. Trong đó:</p>\n\n<ul>\n<li>Hai ký tự đầu tiên là chữ cái tiếng Anh in hoa từ ‘A’ đến ‘Z’;</li>\n<li>Ký tự thứ ba là ký tự ’-’;</li>\n<li>Tiếp theo là ba ký tự chữ số (từ ‘0’ đến ‘9’);</li>\n<li>Ký tự thứ bảy là ký tự ’.’;</li>\n<li>Cuối cùng là hai ký tự chữ số (từ ‘0’ đến ‘9’).</li>\n</ul>\n\n<p>Do quá trình nhập liệu thủ công, số báo danh có thể bị sai định dạng. Cho một xâu mô tả một số\nbáo danh cần kiểm tra. Các ký tự trong xâu được đánh số bắt đầu từ 1.</p>\n\n<p><em><strong>Yêu cầu:</strong></em> Hãy xác định số báo danh đó đúng định dạng hay không. Nếu số báo danh đúng định\ndạng thì in ra 0, ngược lại nếu số báo danh không đúng định dạng thì in ra vị trí ký tự đầu tiên\nbị sai định dạng.</p>\n\n<p><em><strong>Dữ liệu vào từ tệp văn bản <code>SBD.INP</code>:</strong></em></p>\n\n<ul>\n<li>Một dòng duy nhất gồm xâu ký tự có độ dài không quá 50 là số báo danh cần kiểm tra.</li>\n</ul>\n\n<p><em><strong>Kết quả ghi ra tệp văn bản <code>SBD.OUT</code>:</strong></em></p>\n\n<ul>\n<li>Một số nguyên duy nhất là kết quả của bài toán.</li>\n</ul>\n\n## Sample Input 1\n\n```text\nAC.123-45\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\nAB-123\n```\n\n## Sample Output 2\n\n```text\n7\n```\n\n## Sample Input 3\n\n```text\nAB-123.45\n```\n\n## Sample Output 3\n\n```text\n0\n```\n\n## Sample Input 4\n\n```text\nAB-123.45.678\n```\n\n## Sample Output 4\n\n```text\n10\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hanoi2025_bangb_b1"
+}

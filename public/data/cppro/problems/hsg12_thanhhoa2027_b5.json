@@ -1,0 +1,13 @@
+{
+  "id": 2305,
+  "slug": "hsg12_thanhhoa2027_b5",
+  "problem_code": "hsg12_thanhhoa2027_b5",
+  "title": "HSG12 Thanh Hóa 2027 - Bài 5: Đường huyết mạch",
+  "difficulty": "hard_mid",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Mạng lưới giao thông của thành phố gồm ~n~ địa điểm đánh số từ 1 đến ~n~, và ~m~ con đường hai chiều đánh số từ 1 đến ~m~. Con đường thứ ~i~ nối hai địa điểm ~u_i~ và ~v_i~, xe đi hết con đường này mất ~w_i~ phút. Tòa thị chính đặt tại địa điểm 1 còn sân bay đặt tại địa điểm ~n~.\n\nCon đường thứ ~i~ được gọi là *đường huyết mạch* nếu khi con đường này bị cấm lưu thông thì thời gian ngắn nhất để đi từ Tòa thị chính đến sân bay tăng lên, hoặc không còn đi được từ Tòa thị chính tới sân bay nữa.\n\n**Yêu cầu:** Hãy liệt kê tất cả các đường huyết mạch.\n\n**Dữ liệu:** Vào từ file văn bản BAI5.INP\n\n- Dòng 1 chứa hai số nguyên ~n,m~ (~2\\le n\\le10^5~; ~1\\le m\\le2\\times10^5~).\n- ~m~ dòng tiếp theo, dòng thứ ~i~ chứa ba số nguyên ~u_i,v_i,w_i~ (~1\\le u_i,v_i\\le n~; ~u_i\\ne v_i~; ~1\\le w_i\\le10^9~).\n\nDữ liệu đảm bảo đi được từ Tòa thị chính tới sân bay. Hai địa điểm có thể được nối bởi nhiều con đường.\n\n**Kết quả:** Ghi ra file văn bản BAI5.OUT\n\n- Dòng 1 ghi số nguyên ~k~ là số đường huyết mạch.\n- Nếu ~k>0~, dòng 2 ghi ~k~ số nguyên là chỉ số của các đường huyết mạch theo thứ tự tăng dần.\n\nCác số trên cùng một dòng của input và output được ghi cách nhau bởi dấu cách.\n\n## Ví dụ\n\n### BAI5.INP\n```\n6 8\n1 2 2\n1 3 4\n2 3 1\n2 4 5\n3 4 3\n3 5 2\n4 6 2\n5 6 3\n```\n\n### BAI5.OUT\n```\n2\n1 3\n```\n\n**Giải thích**\n\n![Sơ đồ sáu địa điểm và tám con đường có trọng số trong ví dụ](/martor/ae88e8a0-5736-4911-b4a1-6ba8ee4aecfa.png)\n\nThời gian ngắn nhất là 8 phút, đạt được theo một trong hai lộ trình:\n\n1 → 2 → 3 → 4 → 6\n\n1 → 2 → 3 → 5 → 6\n\nCấm đường 1 (1, 2) hoặc đường 3 (2, 3) thì thời gian ngắn nhất tăng lên.\n\nCấm bất kì đường nào khác thì vẫn đi được trong 8 phút.\n\nBộ test được chia làm 3 subtasks:\n\n- 25% số điểm: ~n,m\\le1000~.\n- 25% số điểm: ~w_i=1~ với mọi ~i~.\n- 50% số điểm: Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_thanhhoa2027_b5"
+}

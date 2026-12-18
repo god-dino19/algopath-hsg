@@ -1,0 +1,13 @@
+{
+  "id": 494,
+  "slug": "ts10_quangninh2026_bai3",
+  "problem_code": "ts10_quangninh2026_bai3",
+  "title": "TS10 Quảng Ninh 2026 - Bài 3: Chai và dụng cụ mở",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Có ~n~ đồ vật. Mỗi đồ vật này thuộc một trong ba loại: chai có nắp bật, chai cần dụng cụ mở và dụng cụ mở chai. Đồ vật thứ ~i~ được mô tả bằng một cặp số nguyên ~(t_i, x_i)~ như sau:\n\n- Nếu ~t_i = 0~, đồ vật thứ ~i~ là một chai có nắp bật. Nếu lấy nó, bạn sẽ nhận được niềm vui là ~x_i~;\n- Nếu ~t_i = 1~, đồ vật thứ ~i~ là một chai cần dụng cụ mở. Nếu lấy nó và dùng dụng cụ mở chai để mở nó, bạn sẽ nhận được niềm vui là ~x_i~;\n- Nếu ~t_i = 2~, đồ vật thứ ~i~ là một dụng cụ mở chai. Nó có thể được sử dụng để mở tối đa ~x_i~ chai.\n\nHãy tìm tổng số niềm vui tối đa mà bạn có thể nhận được bằng cách chọn ~m~ trong số ~n~ đồ vật.\n\n## Input\n\nVào từ tệp văn bản `open.inp`. Dòng đầu tiên chứa số nguyên ~n~ và ~m~ ~(1 \\le m \\le n \\le 2 \\times 10^5)~. Dòng thứ ~i~ trong ~n~ dòng tiếp theo chứa ~2~ số nguyên ~t_i~ và ~x_i~ ~(0 \\le t_i \\le 2; 1 \\le x_i \\le 10^9)~.\n\n## Output\n\nGhi ra tệp văn bản `open.out` một số nguyên là câu trả lời.\n\n## Sample Input \n```text\n8 4\n0 6\n0 6\n1 3\n1 5\n1 15\n2 1\n2 10\n2 100\n```\n\n## Sample Output \n```text\n27\n```\n\n## Subtask\n- ~20\\%~ số điểm: ~t_i = 0~ hoặc ~t_i = 2~;\n- ~20\\%~ số điểm: ~t_i = 1~ hoặc ~t_i = 2~;\n- ~20\\%~ số điểm: ~n \\le 20~;\n- ~20\\%~ số điểm: ~n \\le 1000~;\n- ~20\\%~ số điểm: Không có thêm ràng buộc nào.\n\n## Note\n\nTrong ví dụ đầu tiên: Nếu bạn có được đồ vật thứ ~1, 2, 5, 7~ và sử dụng đồ vật thứ ~7~ (một dụng cụ mở chai) để mở đồ vật thứ ~5~, bạn sẽ nhận được tổng niềm vui là ~6 + 6 + 15 = 27~. Không có cách nào để chọn được ~4~ đồ vật có tổng niềm vui lớn hơn ~27~, nhưng bạn vẫn có thể có được tổng niềm vui là ~27~ nếu chọn đồ vật thứ ~6~ hoặc ~8~ thay cho đồ vật thứ ~7~ trong cách chọn trên.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangninh2026_bai3"
+}

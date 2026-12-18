@@ -1,0 +1,34 @@
+[
+  {
+    "id": 106,
+    "problem_code": "tht_bk_hcm_26_c2_bai1",
+    "title": "Bài 1: GIAO LƯU TIN HỌC TRẺ",
+    "points": 100.0,
+    "public_slug": "tht_bk_hcm_26_c2_bai1",
+    "problem_url": "/problems/tht_bk_hcm_26_c2_bai1"
+  },
+  {
+    "id": 107,
+    "problem_code": "tht_bk_hcm_26_c2_bai2",
+    "title": "Bài 2: HÒA NHỊP ÁNH SÁNG",
+    "points": 100.0,
+    "public_slug": "tht_bk_hcm_26_c2_bai2",
+    "problem_url": "/problems/tht_bk_hcm_26_c2_bai2"
+  },
+  {
+    "id": 5149,
+    "problem_code": "tht_bk_hcm_26_c2_bai3",
+    "title": "Bài 3: TRUNG TÂM DỮ LIỆU AI",
+    "points": 100.0,
+    "public_slug": "tht_bk_hcm_26_c2_bai3",
+    "problem_url": "/problems/tht_bk_hcm_26_c2_bai3"
+  },
+  {
+    "id": 109,
+    "problem_code": "tht_bk_hcm_26_c2_bai4",
+    "title": "Bài 4: MẬT MÃ",
+    "points": 100.0,
+    "public_slug": "tht_bk_hcm_26_c2_bai4",
+    "problem_url": "/problems/tht_bk_hcm_26_c2_bai4"
+  }
+]

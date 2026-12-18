@@ -1,0 +1,13 @@
+{
+  "id": 131,
+  "slug": "ts10_haiphong2026_bai1",
+  "problem_code": "ts10_haiphong2026_bai1",
+  "title": "TS10 Hải Phòng 2026 - Bài 1",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "Có 4 địa điểm nằm trên một đường thẳng đánh số lần lượt là 1, 2, 3, 4 từ trái qua phải.\nTừ địa điểm số 1 có ~x~ con đường khác nhau đến địa điểm số 2. Từ địa điểm số 2 có ~y~ con đường khác nhau đến địa điểm số 3. Từ địa điểm số 3 có ~z~ con đường khác nhau đến địa điểm số 4. Tất cả các con đường đều là hai chiều.\n\nYêu cầu: Bạn hãy trả lời lần lượt ~q~ câu hỏi. Mỗi câu hỏi được cho bởi cặp số nguyên ~a, b~ thể hiện yêu cầu đếm xem có bao nhiêu cách đi khác nhau bắt đầu từ địa điểm ~a~ và kết thúc tại địa điểm ~b~ sao cho mọi địa điểm đi qua không quá 1 lần. Hai cách đi được gọi là khác nhau nếu như có một con đường xuất hiện trong cách đi này nhưng lại không xuất hiện trong cách đi còn lại.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm:\n- Dòng đầu tiên chứa 3 số nguyên dương ~x, y, z~ (~1 \\le x, y, z \\le 1000~);\n- Dòng thứ hai chứa số nguyên dương ~q~ (~q \\le 100~) là số lượng câu hỏi;\n- Tiếp theo là ~q~ dòng, dòng thứ ~i~ (~1 \\le i \\le q~) chứa hai số nguyên ~a_i, b_i~ (~1 \\le a_i \\le 4, 1 \\le b_i \\le 4~) thể hiện câu hỏi thứ ~i~ là đếm số cách đi khác nhau từ ~a_i~ đến ~b_i~. Hai số liên tiếp trên cùng một dòng cách nhau bằng khoảng trắng.\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) gồm ~q~ dòng, dòng thứ ~i~ (~1 \\le i \\le q~) ghi một số nguyên là kết quả của câu hỏi thứ ~i~.\n\n### Ràng buộc\n- (Không có ràng buộc cụ thể cho các test nhỏ hơn, sử dụng chung giới hạn của đề bài)\n\n### Input:\n```\n1 2 3\n2\n1 4\n2 2\n```\n\n### Output:\n```\n6\n1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_haiphong2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1826,
+  "slug": "hsg9_thanhhoa2026_b3",
+  "problem_code": "hsg9_thanhhoa2026_b3",
+  "title": "HSG9 Thanh Hóa 2026 - Bài 3: Dãy số",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho dãy số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code>. Mỗi thao tác bạn được phép chọn một phần tử bất kỳ\ntrong dãy để tăng lên 1 đơn vị.</p>\n\n<p><em><strong>Yêu cầu:</strong></em> Thực hiện <code class=\"language-math math-inline\">m</code> thao tác để phần tử nhỏ nhất của dãy (sau khi thực hiện <code class=\"language-math math-inline\">m</code> thao\ntác) nhận giá trị lớn nhất.</p>\n\n<p><em><strong>Dữ liệu vào:</strong></em> Vào từ tệp <code>CAU3.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng đầu tiên gồm hai số nguyên <code class=\"language-math math-inline\">n</code> và <code class=\"language-math math-inline\">m</code> (<code class=\"language-math math-inline\">1 \\le n \\le 2\\cdot 10^{5}</code>; <code class=\"language-math math-inline\">0 \\le m \\le 10^{9}</code>) lần lượt là số lượng\nphần tử của dãy và số thao tác thực hiện;</li>\n<li>Dòng thứ hai gồm <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">1 \\le a_{i} \\le 10^{9}</code>) là giá trị ban đầu của các\nphần tử.</li>\n</ul>\n\n<p><em><strong>Kết quả:</strong></em> Ghi ra tệp <code>CAU3.OUT</code> một số nguyên duy nhất là giá trị nhỏ nhất của dãy số\nsau khi thực hiện <code class=\"language-math math-inline\">m</code> thao tác theo yêu cầu trên.</p>\n\n## Sample Input\n\n```text\n5 6\n2 8 6 5 9\n```\n\n## Sample Output\n\n```text\n6\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li><em>Có 20% số điểm có giá trị <code class=\"language-math math-inline\">n \\le 10^{5}</code> và <code class=\"language-math math-inline\">m \\le 1</code>;</em></li>\n<li><em>Có 20% số điểm có giá trị <code class=\"language-math math-inline\">n = 2</code> và <code class=\"language-math math-inline\">m \\le 10^{2}</code>;</em></li>\n<li><em>Có 30% số điểm có giá trị <code class=\"language-math math-inline\">n \\le 10^{3}</code> và <code class=\"language-math math-inline\">m \\le 10^{2}</code>;</em></li>\n<li><em>30% số điểm còn lại không có ràng buộc gì thêm.</em></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thanhhoa2026_b3"
+}

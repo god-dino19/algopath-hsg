@@ -1,0 +1,13 @@
+{
+  "id": 1128,
+  "slug": "dtqg_khanhhoa2026_bai2",
+  "problem_code": "dtqg_khanhhoa2026_bai2",
+  "title": "ĐTQG Khánh Hoà 2026 - Bài 2: Hái nấm",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Ở làng nọ có một bác nông dân lên rừng hái nấm. Giả sử, khu vực hái nấm có dạng hình chữ nhật gồm $M$ dòng và $N$ cột, các dòng được đánh số từ $1$ đến $M$, các cột được đánh số từ $1$ đến $N$, giao của các dòng và các cột tạo thành các ô. Ở ô dòng $i$, cột $j$ có giá trị $A_{i,j}$, trong đó:\n\n- Ô có $A_{i,j} > 0$: Là ô có nấm. Bác nông dân có thể đi vào ô này để hái nấm;\n- Ô có $A_{i,j} = 0$: Là ô không có nấm hoặc vật cản. Bác nông dân không đi vào ô này.\n\nTừ một ô có chứa nấm $(A_{i,j} > 0)$, bác nông dân có thể đi sang các ô có chứa nấm lân cận chung cạnh hoặc chung đỉnh (tối đa 8 hướng). Một vùng tìm kiếm liên thông là tập hợp các ô có $A_{i,j} > 0$ mà từ một ô bất kỳ trong tập hợp có thể đi đến tất cả các ô còn lại trong tập hợp đó.\n\n**Yêu cầu:** Hãy tính tổng số lượng nấm hái được lớn nhất trên một vùng tìm kiếm liên thông.\n\n## Input\n\n- Dòng thứ nhất chứa hai số nguyên $M$ và $N$ $(1 \\le M, N \\le 1000)$.\n- $M$ dòng tiếp theo, mỗi dòng chứa $N$ số nguyên không âm $A_{i,j}$ $(0 \\le A_{i,j} \\le 10^9)$ thể hiện giá trị tại từng ô.\n\n## Output\n\nMột số nguyên duy nhất là tổng số lượng nấm hái được lớn nhất trên một vùng tìm kiếm liên thông.\n\n## Sample Input\n\n```text\n4 4\n10 0 0 12\n0 5 0 18\n0 0 7 0\n25 0 0 6\n```\n\n## Sample Output\n\n```text\n58\n```\n\n## Note\n\n- Vùng một: Gồm các ô nối liên thông 8 hướng với nhau:\n$(1,1); (2,2); (3,3); (4,4); (2,4); (1,4)$.\n\nTổng số lượng nấm ở vùng một là:\n\n$10 + 5 + 7 + 6 + 18 + 12 = 58$.\n\n- Vùng hai: Ô ở vị trí $(4,1)$ có giá trị $25$ (xung quanh đều là các ô có giá trị $0$ nên không liên thông với ô khác).\n\nTổng số lượng nấm ở vùng hai là $25$.\n\nVậy tổng số lượng nấm hái được lớn nhất trên một vùng liên thông là $58$.\n\n## Subtask\n\n- Subtask 1 (70%): $1 \\le M, N \\le 50$.\n- Subtask 2 (30%): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2026_bai2"
+}

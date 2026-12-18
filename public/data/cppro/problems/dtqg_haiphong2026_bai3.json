@@ -1,0 +1,13 @@
+{
+  "id": 1087,
+  "slug": "dtqg_haiphong2026_bai3",
+  "problem_code": "dtqg_haiphong2026_bai3",
+  "title": "ĐTQG Hải Phòng 2026 - Bài 3: PATH – Đường đi giao nhau trên cây",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cây là một đồ thị vô hướng liên thông không có chu trình. Cho cây gồm $n$ đỉnh, các đỉnh được đánh số thứ tự từ $1$ đến $n$.\n\nDo các đường đi là vô hướng nên đường đi đơn giữa hai đỉnh $x,y$ cũng là đường đi đơn giữa hai đỉnh $y,x$ (trường hợp $x=y$ cũng được tính là một đường đi).\n\nCho $q$ truy vấn, mỗi truy vấn gồm hai đỉnh $u,v$ ($1 \\le u,v \\le n$), yêu cầu đếm số đường đi đơn trên cây sao cho mỗi đường đi có đúng một đỉnh chung với đường đi đơn giữa hai đỉnh $u,v$.\n\n**Yêu cầu:** In ra câu trả lời cho mỗi truy vấn.\n\n## Input\n\nVào từ file `PATH.INP`:\n\nDòng đầu tiên chứa số nguyên dương $t$ ($1 \\le t \\le 5$) là số bộ dữ liệu. Tiếp theo là $t$ nhóm dòng, mỗi nhóm dòng mô tả một bộ dữ liệu với cấu trúc:\n\n- Dòng đầu tiên chứa hai số nguyên $n,q$ ($1 \\le n,q \\le 10^5$) lần lượt là số đỉnh của cây và số truy vấn;\n- $n-1$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $u,v$ ($1 \\le u,v \\le n$) mô tả một cạnh nối giữa đỉnh $u$ và đỉnh $v$;\n- $q$ dòng tiếp theo, mỗi dòng gồm hai số nguyên $u,v$ mô tả một truy vấn.\n\n## Output\n\nGhi ra file `PATH.OUT` gồm $t$ nhóm dòng. Nhóm dòng thứ $t$ gồm $q$ dòng, dòng thứ $i$ là câu trả lời cho truy vấn thứ $i$ ($1 \\le i \\le q$).\n\n## Sample Input\n\n```text\n1\n6 2\n1 2\n1 3\n1 4\n4 5\n4 6\n2 6\n4 5\n```\n\n## Sample Output\n\n```text\n6\n9\n```\n\n## Note\n\nVới truy vấn $(2,6)$, các đường đi đơn có chung một đỉnh với đường đi đơn giữa hai đỉnh $2,6$ là đường đi giữa các cặp đỉnh:\n\n$(2,2), (1,1), (4,4), (6,6), (1,3), (4,5)$.\n\nVới truy vấn $(4,5)$, các đường đi đơn có chung một đỉnh với đường đi đơn giữa hai đỉnh $4,5$ là đường đi giữa các cặp đỉnh:\n\n$(4,4), (5,5), (4,6), (1,4), (2,4), (3,4), (1,6), (2,6), (3,6)$.\n\n## Subtask\n\n- $30\\%$ số điểm thỏa mãn $1 \\le n,q \\le 100$;\n- $30\\%$ số điểm thỏa mãn $1 \\le n,q \\le 1000$;\n- $40\\%$ số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2026_bai3"
+}

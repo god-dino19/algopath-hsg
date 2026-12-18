@@ -1,0 +1,13 @@
+{
+  "id": 1895,
+  "slug": "hsg12_thainguyen2026_b1",
+  "problem_code": "hsg12_thainguyen2026_b1",
+  "title": "HSG12 Thái Nguyên 2026 - Bài 1: Hội xuân",
+  "difficulty": "medium",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong ngày hội Xuân của tỉnh Thái Nguyên, Ban tổ chức đã chuẩn bị nhiều trò chơi dân gian và ~N~ hộp quà được đánh số thứ tự từ ~1~ đến ~N~, mỗi hộp có giá trị nguyên là ~a_i~. Để đảm bảo công bằng, người tham gia chơi giành chiến thắng sẽ được chọn ba hộp quà sao cho hiệu giữa giá trị lớn nhất và nhỏ nhất của ba hộp quà không vượt quá ~d~.\n\nCụ thể ba hộp quà có giá trị ~a_i,a_j,a_k~ (với ~i<j<k~) được xem là hợp lệ nếu thỏa mãn:\n\n~\\max(a_i,a_j,a_k)-\\min(a_i,a_j,a_k)\\le d~.\n\n**Yêu cầu:** Đếm số bộ ba ~i,j,k~ ~(i<j<k)~ thỏa mãn điều kiện.\n\n## Input\n\nTừ tệp văn bản **GIFTS.INP**.\n\n- Dòng 1: Hai số nguyên ~N~ và ~d~ với ~N\\le 2\\cdot10^6,\\ 0\\le d\\le 10^6~.\n- Dòng 2: ~N~ số nguyên ~a_1,a_2,\\ldots,a_N~ với ~1\\le a_i\\le 10^6~.\n\n## Output\n\nGhi ra tệp **GIFTS.OUT** là số lượng bộ ba hợp lệ.\n\n## Sample Input\n\n```text\n5 3\n6 1 7 2 4\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Subtask\n\n- Có ~60\\%~ số test của bài với ~1\\le n\\le 200~.\n- Có ~20\\%~ số test của bài với ~1\\le n\\le 2000~.\n- Có ~20\\%~ số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_thainguyen2026_b1"
+}

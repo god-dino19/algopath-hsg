@@ -1,0 +1,13 @@
+{
+  "id": 511,
+  "slug": "ts10_lamdong2026_bai1",
+  "problem_code": "ts10_lamdong2026_bai1",
+  "title": "TS10 Lâm Đồng 2026 - Bài 1: Số lớn nhất",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ba số nguyên dương ~m~, ~n~ và ~k~.\n\nYêu cầu: Viết chương trình tìm số lớn nhất trong ba số đã cho.\n\n## Input\n\nNhập từ bàn phím ba số nguyên dương, mỗi số trên một dòng theo thứ tự ~m~, ~n~ và ~k~ ~(1 \\le m, n, k \\le 10^6)~.\n\n## Output\n\nXuất ra màn hình giá trị tìm được là số lớn nhất trong ba số vừa nhập.\n\n## Sample Input \n```text\n5\n9\n6\n```\n\n## Sample Output \n```text\n9\n```\n\n## Subtask\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.",
+  "statement_pdf_url": "/pdf/5ea94e87-a55b-4485-a242-2d20681bfc72.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_lamdong2026_bai1"
+}

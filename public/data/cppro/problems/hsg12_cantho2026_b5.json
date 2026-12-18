@@ -1,0 +1,13 @@
+{
+  "id": 1886,
+  "slug": "hsg12_cantho2026_b5",
+  "problem_code": "hsg12_cantho2026_b5",
+  "title": "HSG12 Cần Thơ 2026 - Bài 5: Mạng máy tính",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Một tập đoàn công nghệ đang xây dựng một mô hình máy tính phục vụ cho việc phát triển các mô hình trí tuệ nhân tạo. Mô hình này gồm nhiều máy tính kết nối với nhau thông qua tuyến đường là dây cáp. Một máy tính thứ ~u~ luôn được kết nối với máy tính thứ ~v~ thông qua một lộ trình duy nhất bằng hình thức trực tiếp hoặc gián tiếp (thông qua các máy tính trung gian). Độ dài đi từ ~u~ đến ~v~ được định nghĩa là số lượng tuyến đường đi từ ~u~ đến ~v~.\n\n**Yêu cầu:** Hãy lập trình xác định độ dài lớn nhất kết nối hai máy tính trong mô hình.\n\n## Input\n\nCho trong tập tin văn bản **MANG.INP** có cấu trúc như sau:\n\n- Dòng đầu tiên ghi số ~n~ ~(2\\le n\\le 10^5)~ là số lượng các máy tính có trong mô hình.\n- ~n-1~ dòng tiếp theo ghi các giá trị ~u,v~ ~(1\\le u,v\\le n)~ là thứ tự hai máy tính được kết nối, mỗi số cách nhau một dấu cách.\n\n## Output\n\nGhi ra tập tin văn bản **MANG.OUT** một số nguyên là kết quả cần tìm.\n\n## Sample Input 1\n\n```text\n3\n1 2\n2 3\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n6\n1 2\n3 2\n2 4\n4 5\n4 6\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Subtask\n\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_cantho2026_b5"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1780,
+  "slug": "hsg9_haiphong2026_b5",
+  "problem_code": "hsg9_haiphong2026_b5",
+  "title": "HSG9 Hải Phòng 2026 - Bài 5",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Trường THCS nơi Dũng đang học có trồng một hàng cây xanh trông rất đẹp. Hàng cây gồm ~n~ cây xanh được đánh số thứ tự từ ~1~ đến ~n~ (theo hướng từ trái sang phải). Để đơn giản có thể coi hàng cây như trục toạ độ Ox và cây thứ ~i~ có toạ độ ~x_i~ ~(x_1 < x_2 < \\cdots < x_n)~.\n\nĐể tưới nước cho cây, nhà trường có kế hoạch lắp đặt ~m~ vòi tưới nước tự động. Vòi nước thứ ~i~ ~(i = 1, 2, \\ldots, m)~ được lắp tại vị trí cây ~t_i~, có bán kính tưới nước là ~R_i~. Điều này có ý nghĩa rằng vòi nước này tưới được cây ~t_i~ và tất cả các cây có khoảng cách đến ~t_i~ không vượt quá ~R_i~\n\n**Yêu cầu:** Cho biết vị trí lắp đặt ~m~ vòi nước và bán kính tưới nước của ~m~ vòi này. Hãy đếm xem có bao nhiêu cây được tưới nước.\n\n## Input\n\nNhập từ bàn phím\n\n- Dòng đầu tiên chứa hai số nguyên dương ~n, m~ ~(1 \\le m \\le n \\le 10^6)~\n- Dòng thứ hai chứa ~n~ số nguyên ~x_1, x_2, \\ldots, x_n~ ~(0 < x_1 < x_2 < \\cdots < x_n \\le 10^9)~ lần lượt là toạ độ của các cây ~1, 2, \\ldots, n~.\n- Tiếp theo là ~m~ dòng, dòng thứ ~i~ chứa hai số nguyên dương ~t_i, R_i~ ~(1 \\le t_i \\le n; R_i \\le 10^9)~ lần lượt là số hiệu và bán kính tưới nước của vòi nước thứ ~i~ ~(i = 1, 2, \\ldots, m)~.\n\nHai số liên tiếp trên cùng một dòng cách nhau bằng khoảng trống (space)\n\n## Output\n\nGhi ra màn hình một số nguyên duy nhất là số cây được tưới nước.\n\n## Subtask\n\n- Có ~30\\%~ số tests ứng với ~30\\%~ số điểm của bài có ~m = 1~\n- ~30\\%~ số tests tiếp theo ứng với ~30\\%~ số điểm của bài có ~n \\le 2000~\n- Các tests còn lại không có giới hạn bổ sung\n\n## Sample Input\n\n```text\n6 2\n1 3 5 7 9 11\n1 5\n4 2\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\nVòi thứ nhất tưới được các cây số hiệu 1, 2, 3; vòi thứ hai tưới được các cây 3, 4, 5. Như vậy chỉ các cây 1, 2, 3, 4, 5 được tưới nước.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_haiphong2026_b5"
+}

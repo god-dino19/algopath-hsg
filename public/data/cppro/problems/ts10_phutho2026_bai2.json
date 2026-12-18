@@ -1,0 +1,13 @@
+{
+  "id": 194,
+  "slug": "ts10_phutho2026_bai2",
+  "problem_code": "ts10_phutho2026_bai2",
+  "title": "TS10 Phú Thọ 2026 - Bài 2: Số đẹp",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Một số nguyên dương ~x~ được gọi là **số đẹp** nếu nó đồng thời thỏa mãn hai điều kiện:\n\n- Tổng các chữ số của ~x~ là một số nguyên tố.\n- ~x~ chia hết cho tổng các chữ số của nó.\n\nVí dụ: Các số ~12~, ~20~, ~21~, ~30~ là số đẹp, nhưng các số ~6~, ~8~, ~11~, ~19~ không phải là số đẹp.\n\n## Input\n\nMột dòng chứa một số nguyên dương ~N~ ~(1 \\le N \\le 10^7)~.\n\n## Output\n\nMột số nguyên là số lượng số đẹp trong đoạn ~[1, N]~.\n\n## Sample Input\n```\n20\n```\n\n## Sample Output\n```\n6\n```\n\n## Subtask\n\n- ~80\\%~ số test có ~N \\le 10^4~.\n- ~20\\%~ không có ràng buộc gì thêm.\n\n## Explanation\n\nCác số đẹp trong đoạn ~[1, 20]~ là: ~2~, ~3~, ~5~, ~7~, ~12~, ~20~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_phutho2026_bai2"
+}

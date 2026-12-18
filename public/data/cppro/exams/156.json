@@ -1,0 +1,34 @@
+[
+  {
+    "id": 4243,
+    "problem_code": "hsg9_nghean2026_b1",
+    "title": "HSG9 Nghệ An 2026 - Bài 1: Tích hai số nguyên tố khác nhau",
+    "points": 60.0,
+    "public_slug": "hsg9_nghean2026_b1",
+    "problem_url": "/problems/hsg9_nghean2026_b1"
+  },
+  {
+    "id": 4244,
+    "problem_code": "hsg9_nghean2026_b2",
+    "title": "HSG9 Nghệ An 2026 - Bài 2: Dàn đèn",
+    "points": 50.0,
+    "public_slug": "hsg9_nghean2026_b2",
+    "problem_url": "/problems/hsg9_nghean2026_b2"
+  },
+  {
+    "id": 4245,
+    "problem_code": "hsg9_nghean2026_b3",
+    "title": "HSG9 Nghệ An 2026 - Bài 3: Đóng gói sản phẩm",
+    "points": 50.0,
+    "public_slug": "hsg9_nghean2026_b3",
+    "problem_url": "/problems/hsg9_nghean2026_b3"
+  },
+  {
+    "id": 4246,
+    "problem_code": "hsg9_nghean2026_b4",
+    "title": "HSG9 Nghệ An 2026 - Bài 4: Chọn xâu con",
+    "points": 40.0,
+    "public_slug": "hsg9_nghean2026_b4",
+    "problem_url": "/problems/hsg9_nghean2026_b4"
+  }
+]

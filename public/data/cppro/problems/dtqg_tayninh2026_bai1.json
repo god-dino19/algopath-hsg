@@ -1,0 +1,13 @@
+{
+  "id": 1151,
+  "slug": "dtqg_tayninh2026_bai1",
+  "problem_code": "dtqg_tayninh2026_bai1",
+  "title": "ĐTQG Tây Ninh 2026 - Bài 1: Số chia hết",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "An và Bình đang chơi một trò chơi. Đầu tiên, An cho một dãy số nguyên $A$ có $N$ phần tử được đánh số từ $1$ đến $N$. Sau đó, An cho tiếp $Q$ truy vấn, mỗi truy vấn là một bộ ba số $X, L, R$.\n\nMột truy vấn được xem là hợp lệ nếu tích $A_L \\times A_{L+1} \\times ... \\times A_R$ chia hết cho $X$. An đố Bình có bao nhiêu truy vấn hợp lệ trong số $Q$ truy vấn đã cho.\n\nYêu cầu: Bạn hãy giúp Bình trả lời câu hỏi của An về số lượng truy vấn hợp lệ.\n\n## Input\n\nTừ tập tin văn bản `CHIAHET.INP` gồm:\n\n- Dòng đầu chứa số nguyên $N$ $(1 \\le N \\le 10^5)$ là số phần tử của dãy $A$.\n- Dòng thứ hai chứa $N$ số nguyên $A_1, A_2, ..., A_N$ $(0 \\le A_i \\le 1000; 1 \\le i \\le N)$ biểu thị dãy số $A$, các số cách nhau bởi dấu cách.\n- Dòng thứ ba chứa số nguyên $Q$ $(1 \\le Q \\le 10^5)$ là số lượng truy vấn.\n- Trong $Q$ dòng tiếp theo, dòng thứ $i$ chứa $3$ số nguyên $X_i, L_i, R_i$ $(1 \\le X_i \\le 10^9; 1 \\le L_i \\le R_i \\le N; 1 \\le i \\le Q)$ như mô tả ở trên.\n\n## Output\n\nGhi ra tập tin văn bản `CHIAHET.OUT` một số nguyên cho biết số lượng truy vấn hợp lệ.\n\n## Sample Input\n\n```text\n5\n1 5 3 4 0\n3\n4 1 2\n5 3 5\n12 1 4\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n- Truy vấn 1: tích $1 \\times 5 = 5$ không chia hết cho $4$.\n- Truy vấn 2: tích $3 \\times 4 \\times 0 = 0$ chia hết cho $5$.\n- Truy vấn 3: tích $1 \\times 5 \\times 3 \\times 4 = 60$ chia hết cho $12$.\n\nVì vậy, có $2$ truy vấn hợp lệ.\n\n## Subtask\n\n- 20% số điểm: $N \\le 10; A_i \\le 50$.\n- 30% số điểm: $N, Q \\le 1000$.\n- 50% số điểm: Không có ràng buộc nào thêm.",
+  "statement_pdf_url": "/pdf/c2a4f163-a71e-46df-b7b1-aa867ae89a87.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tayninh2026_bai1"
+}

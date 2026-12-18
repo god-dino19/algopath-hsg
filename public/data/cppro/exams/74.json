@@ -1,0 +1,26 @@
+[
+  {
+    "id": 2252,
+    "problem_code": "dtqg_thainguyen2026_bai1",
+    "title": "ĐTQG Thái Nguyên 2026 - Bài 1: Phân lớp tăng",
+    "points": 70.0,
+    "public_slug": "dtqg_thainguyen2026_bai1",
+    "problem_url": "/problems/dtqg_thainguyen2026_bai1"
+  },
+  {
+    "id": 2253,
+    "problem_code": "dtqg_thainguyen2026_bai2",
+    "title": "ĐTQG Thái Nguyên 2026 - Bài 2: Hành trình an toàn",
+    "points": 70.0,
+    "public_slug": "dtqg_thainguyen2026_bai2",
+    "problem_url": "/problems/dtqg_thainguyen2026_bai2"
+  },
+  {
+    "id": 2254,
+    "problem_code": "dtqg_thainguyen2026_bai3",
+    "title": "ĐTQG Thái Nguyên 2026 - Bài 3: Trại ven hồ",
+    "points": 60.0,
+    "public_slug": "dtqg_thainguyen2026_bai3",
+    "problem_url": "/problems/dtqg_thainguyen2026_bai3"
+  }
+]

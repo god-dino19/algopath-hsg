@@ -1,0 +1,13 @@
+{
+  "id": 2153,
+  "slug": "dtqg_quangtri2025_b2",
+  "problem_code": "dtqg_quangtri2025_b2",
+  "title": "ĐTQG Quảng Trị 2025 - Vòng 1 - Bài 2: Hành lang an toàn",
+  "difficulty": "hard_mid",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Để bảo vệ các lãnh đạo cao cấp tham gia trong lễ diễu binh và diễu hành kỷ niệm 80 năm Quốc khánh nước Cộng hòa xã hội chủ nghĩa Việt Nam, bộ phận an ninh triển khai dãy các cảm biến dọc hành lang các lãnh đạo cấp cao đang ngồi trong lúc buổi lễ diễn ra. Mỗi cảm biến có ngưỡng cảnh báo tức là giới hạn cảnh báo trước khi phát tín hiệu không an toàn.\n\nĐể đánh giá độ an toàn của một hành lang từ cảm biến ~i~ đến cảm biến ~j~ (~1\\le i\\le j\\le n~) trung tâm sử dụng công thức:\n\n~\\mathrm{Risk}(i,j)=a_i+a_j+\\min(a_i,a_{i+1},\\ldots,a_j)~\n\nTrong đó:\n\n- ~a_i~: ngưỡng của cảm biến đầu đoạn.\n- ~a_j~: ngưỡng của cảm biến cuối đoạn.\n- ~\\min(a_i,a_{i+1},\\ldots,a_j)~: ngưỡng nhỏ nhất trong đoạn, điểm có giới hạn cảnh báo thấp nhất trong đoạn.\n\nMột đoạn hành lang từ vị trí ~i~ đến vị trí ~j~ được coi là an toàn nếu ~\\mathrm{Risk}(i,j)\\le k~. Ngược lại, nếu vượt quá ~k~ thì đoạn hành lang đó sẽ không an toàn.\n\n**Yêu cầu:** Cho ~n~ cảm biến được đặt dọc hành lang theo thứ tự từ ~1~ đến ~n~, tại một thời điểm cảm biến thứ ~i~ có ngưỡng cảnh báo ~a_i~. Hãy đếm số lượng đoạn ~[i,j]~ là đoạn hành lang an toàn.\n\n## Input\n\n- Dòng đầu tiên: chứa hai số nguyên ~n,k~.\n  - ~n~: số lượng cảm biến (~1\\le n\\le 10^5~);\n  - ~k~: ngưỡng an toàn tối đa cho phép (~0\\le k\\le 10^9~).\n- Dòng 2: chứa ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~;\n  - ~a_i~: ngưỡng cảnh báo của cảm biến thứ ~i~ (~0\\le a_i\\le 10^9~).\n\n**Lưu ý:** Các số trên một dòng cách nhau dấu cách.\n\n## Output\n\nGhi ra một số nguyên không âm duy nhất là kết quả bài toán.\n\n## Sample Input 1\n\n```text\n6 5\n3 4 2 6 1 3\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Note\n\nCó 4 đoạn an toàn ~[1,5]~, ~[3,5]~, ~[5,5]~, ~[5,6]~.\n\n## Sample Input 2\n\n```text\n6 6\n4 3 1 2 5 3\n```\n\n## Sample Output 2\n\n```text\n7\n```\n\n## Note\n\nCó 7 đoạn an toàn ~[1,3]~, ~[2,3]~, ~[2,4]~, ~[3,3]~, ~[3,4]~, ~[3,6]~, ~[4,4]~.\n\n## Subtask\n\n- Subtask 1 (~20\\%~ số điểm): ~n\\le 5000~.\n- Subtask 2 (~20\\%~ số điểm): ~n\\le 10^5~, ~a_i\\le a_{i+1}~, ~1\\le i<n~.\n- Subtask 3 (~20\\%~ số điểm): Tồn tại vị trí ~t~ sao cho ~a_1\\le a_2\\le\\cdots\\le a_t\\ge a_{t+1}\\ge\\cdots\\ge a_n~, ~n\\le 10^5~.\n- Subtask 4 (~40\\%~ số điểm): Không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangtri2025_b2"
+}

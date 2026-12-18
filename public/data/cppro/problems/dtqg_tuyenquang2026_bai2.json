@@ -1,0 +1,13 @@
+{
+  "id": 1176,
+  "slug": "dtqg_tuyenquang2026_bai2",
+  "problem_code": "dtqg_tuyenquang2026_bai2",
+  "title": "ĐTQG Tuyên Quang 2026 - Bài 2: Dãy con",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy $a$ gồm $n$ số nguyên $a_1, a_2, \\ldots, a_n$. Một dãy được gọi là dãy con của dãy $a$ nếu ta xóa đi trong dãy $a$ một số phần tử bất kỳ nào đó (có thể không xóa phần tử nào).\n\nYêu cầu: Tìm một dãy con của dãy $a$ thỏa mãn hai điều kiện sau:\n\n- Dãy con chỉ có một phần tử duy nhất hoặc dãy con có nhiều hơn một phần tử thì mỗi cặp hai phần tử liên tiếp nhau trong dãy con đều có ước chung lớn nhất khác 1;\n- Tổng các phần tử của dãy con tìm được lớn nhất có thể.\n\n## Input\n\nTừ tệp văn bản `DAYCON.INP` có cấu trúc như sau:\n\n- Dòng đầu tiên chứa một số nguyên dương $n$ $(n \\le 2 \\times 10^5)$;\n- Dòng thứ hai gồm $n$ số nguyên dương $a_1, a_2, \\ldots, a_n$ $(a_i \\le 10^9; 1 \\le i \\le n)$, mỗi số cách nhau một khoảng trống.\n\n## Output\n\nGhi ra tệp văn bản `DAYCON.OUT` một số nguyên là tổng các phần tử của dãy con tìm được.\n\n## Sample Input\n\n```text\n8\n2 3 6 5 10 15 7 21\n```\n\n## Sample Output\n\n```text\n55\n```\n\n## Note\n\nDãy con tìm được là:\n\n`3 6 10 15 21`\n\n## Subtask\n\n- Có 40% số test tương ứng 40% số điểm của bài với $n \\le 500, a_i \\le 10^4$;\n- Có 30% số test tương ứng 30% số điểm của bài với $n \\le 20000, a_i \\le 10^6$;\n- Có 30% số test tương ứng 30% số điểm của bài không có thêm ràng buộc gì.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2026_bai2"
+}

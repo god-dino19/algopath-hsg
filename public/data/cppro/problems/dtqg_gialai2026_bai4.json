@@ -1,0 +1,13 @@
+{
+  "id": 1232,
+  "slug": "dtqg_gialai2026_bai4",
+  "problem_code": "dtqg_gialai2026_bai4",
+  "title": "ĐTQG Gia Lai 2026 - Bài 4: KHU VỰC CÂN BẰNG",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho lưới hình chữ nhật $m \\times n$ ô vuông. Mỗi ô được đánh dấu là 'A' hoặc 'B'. Một khu vực cân bằng là một hình chữ nhật con sao cho số lượng ô loại 'A' và số lượng ô loại 'B' trong khu vực đó chênh lệch không quá $k$, với $k$ là hằng số cho trước.\n\n**Yêu cầu:** Hãy tìm khu vực cân bằng có số lượng ô vuông lớn nhất.\n\n## Input\n\nDòng đầu tiên chứa số nguyên $T$ là số bộ dữ liệu $(1 \\le T \\le 6)$.\n\n$T$ nhóm dòng tiếp theo, mỗi nhóm dòng tương ứng với một bộ dữ liệu có định dạng:\n\n- Dòng đầu tiên chứa ba số nguyên $m, n, k$ $(1 < m \\times n \\le 60000;\\ 0 \\le k \\le 1000)$.\n- $m$ dòng tiếp theo, mỗi dòng gồm $n$ ký tự liên tiếp, chỉ gồm 'A', 'B'.\n\nCác số trên cùng dòng được ghi cách nhau một dấu cách.\n\n## Output\n\nGhi ra $T$ dòng, mỗi dòng chứa một số nguyên là kết quả tương ứng của mỗi bộ dữ liệu. Nếu không tìm được khu vực cân bằng thì ghi số $0$.\n\n## Sample Input\n\n```text\n2\n3 5 0\nAAAAB\nBBBBA\nBAAAA\n3 4 1\nAAAA\nBBBB\nBAAA\n```\n\n## Sample Output\n\n```text\n10\n9\n```\n\n## Note\n\n- Test 1: Số lượng ô lớn nhất trong khu vực cân bằng có loại 'A', 'B' bằng nhau là $10$ ô (hình chữ nhật có $2$ hàng $5$ cột).\n- Test 2: Số lượng ô lớn nhất trong khu vực cân bằng có độ chênh lệch loại 'A', 'B' không quá $1$ là $9$ ô (hình chữ nhật có $3$ hàng $3$ cột).\n\n## Subtask\n\n- Có 30% số điểm tương ứng với $1 < m \\times n \\le 100$.\n- Có 30% số điểm tương ứng với $1 < m \\times n \\le 2000$.\n- Có 20% số điểm tương ứng với $1 < m \\times n \\le 40000;\\ k \\le 10$.\n- 20% số điểm test còn lại với $1 < m \\times n \\le 60000;\\ k \\le 10$.",
+  "statement_pdf_url": "/pdf/36ff523c-c983-45b1-830a-8b574d744f4f.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_gialai2026_bai4"
+}

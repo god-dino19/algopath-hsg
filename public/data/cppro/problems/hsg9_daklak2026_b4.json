@@ -1,0 +1,13 @@
+{
+  "id": 1358,
+  "slug": "hsg9_daklak2026_b4",
+  "problem_code": "hsg9_daklak2026_b4",
+  "title": "HSG9 Đắk Lắk 2026 - Bài 4: Truy vấn xâu đối xứng",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giờ học Tiếng Anh, Linh nhận thấy có những từ vựng mà nếu lấy 1 phần thì phần đó là một xâu đối xứng rất đẹp (xâu đối xứng là xâu mà khi viết từ phải sang trái và từ trái sang phải là như nhau), ví dụ như từ bubble, here, kooky. Linh nghĩ ra một bài tập Tin học muốn thử thách các bạn như sau: Cho một dòng chỉ gồm các ký tự Tiếng Anh in thường (‘a’... ‘z’) và yêu cầu kiểm tra các đoạn bắt đầu từ vị trí ~L~ và kết thúc tại vị trí ~R~ có phải xâu đối xứng hay không?\n\n**Dữ liệu vào:**\n\n- Dòng đầu tiên gồm xâu ~S~ có độ dài ~|S|\\le 10000~.\n- Dòng thứ 2 là số nguyên dương ~Q~ ~(1\\le Q\\le 10^6)~.\n- ~Q~ dòng tiếp theo mỗi dòng gồm 2 số ~L,R~ ~(L,R\\le |S|)~ là các truy vấn.\n\n**Kết quả:** In ra màn hình ~Q~ dòng, là kết quả tương ứng từng truy vấn, nếu xâu đối xứng in ra YES, nếu không in ra NO.\n\n## Sample Input\n\n```text\nAbcbd\n2\n1 3\n2 4\n```\n\n## Sample Output\n\n```text\nNO\nYES\n```\n\n**Giải thích:**\n\n- Với truy vấn 1 3, xâu abc không đối xứng.\n- Với truy vấn 2 4, xâu bcb đối xứng.\n\n**Ràng buộc:**\n\n- 70% số test tương ứng 70% số điểm thỏa mãn ~1\\le Q\\le 10^4~.\n- 30% số test còn lại tương ứng 30% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_daklak2026_b4"
+}

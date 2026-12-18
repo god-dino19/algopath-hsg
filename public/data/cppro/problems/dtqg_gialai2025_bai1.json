@@ -1,0 +1,13 @@
+{
+  "id": 505,
+  "slug": "dtqg_gialai2025_bai1",
+  "problem_code": "dtqg_gialai2025_bai1",
+  "title": "ĐTQG Gia Lai 2025 - Bài 1: Doraemon truyền năng lượng",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Doraemon đang du hành vũ trụ thì phát hiện có ~n~ trạm không gian, giả sử các trạm được đánh số từ ~1~ đến ~n~. Trạm thứ ~i~ có khả năng tiếp nhận năng lượng tối đa là ~a_i~ (đơn vị năng lượng).\n\nDoraemon có khả năng truyền năng lượng trong phạm vi hoạt động ~K~ ~(K \\ge 0)~. Doraemon sẽ chỉ truyền được năng lượng giữa các trạm có thể chịu được mức năng lượng ~K~ ~(a_i \\ge K)~.\n\nBan đầu, Doraemon nạp năng lượng cho trạm ~1~. Một trạm sau khi nhận được năng lượng có thể truyền tiếp cho các trạm bên phải trong phạm vi ~K~ (tức là các trạm có chỉ số trong đoạn ~[i + 1, i + K]~), nếu các trạm đó có thể nhận được năng lượng ở mức ~K~.\n\nNhiệm vụ của bạn là giúp Doraemon tìm ra giá trị nhỏ nhất của ~K~ sao cho năng lượng có thể truyền từ trạm ~1~ đến trạm ~n~.\n\n## Input\n\nĐọc từ tệp văn bản `ENERGY.INP` có cấu trúc:\n\n- Dòng đầu tiên chứa số nguyên dương ~n~ ~(1 \\le n \\le 10^7)~.\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1, a_2, \\ldots, a_n~ ~(0 \\le a_i \\le n)~.\n\nDữ liệu vào đảm bảo luôn tồn tại ít nhất một giá trị ~K~ thỏa mãn yêu cầu.\n\n## Output\n\nGhi ra tệp văn bản `ENERGY.OUT` gồm:\n\n- Một số nguyên dương duy nhất là giá trị nhỏ nhất của ~K~ sao cho năng lượng có thể truyền từ trạm ~1~ đến trạm ~n~.\n\n## Sample Input\n```\n9\n9 8 8 0 0 8 0 0 9\n```\n\n## Sample Output\n```\n3\n```\n\n## Note\n\n- Với ~K = 3~, chỉ những trạm có khả năng ~a_i \\ge 3~ mới được tham gia truyền năng lượng: ~\\{1, 2, 3, 6, 9\\}~.\n- Năng lượng bắt đầu truyền ở trạm ~1~: Trạm ~1 \\rightarrow~ trạm ~3 \\rightarrow~ trạm ~6 \\rightarrow~ trạm ~9~.\n- Cuối cùng, năng lượng đến được trạm ~9 \\Rightarrow K = 3~ là giá trị nhỏ nhất thoả mãn.\n\n## Subtask\n\n- Có ~20\\%~ số điểm tương ứng với ~n \\le 100~.\n- Có ~20\\%~ số điểm tương ứng với ~n \\le 1000~.\n- Có ~20\\%~ số điểm tương ứng với ~n \\le 10^5~.\n- Có ~20\\%~ số điểm tương ứng với ~n \\le 10^6~.\n- Có ~20\\%~ số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_gialai2025_bai1"
+}

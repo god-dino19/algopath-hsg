@@ -1,0 +1,13 @@
+{
+  "id": 1459,
+  "slug": "hsg12_haiphong2027_b4",
+  "problem_code": "hsg12_haiphong2027_b4",
+  "title": "HSG12 Hải Phòng 2027 - Bài 4: Dãy tiêu chuẩn",
+  "difficulty": "hard_mid",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy ~A~ có ~N~ số nguyên dương ~a_1,a_2,\\ldots,a_N~. Một dãy con của dãy ~A~ gồm các phần tử liên tiếp được coi là \"dãy tiêu chuẩn\" nếu độ chênh lệch tổng các ước tự nhiên của ~2~ phần tử bất kỳ (không kể chính nó) trong dãy con đó không vượt quá số nguyên dương ~M~.\n\n**Yêu cầu:** Tìm độ dài lớn nhất của \"dãy tiêu chuẩn\".\n\n## Input\n\nTừ tệp `CBAI4.INP`:\n\n- Dòng đầu tiên có ~2~ số nguyên dương ~N,M~ ~(N\\le10^6; M\\le10^9)~;\n- Dòng thứ hai có ~N~ số nguyên dương ~a_1,a_2,\\ldots,a_N~ ~(a_i\\le10^9)~.\n- Dữ liệu đảm bảo ~\\max\\{a_1,\\ldots,a_N\\}-\\min\\{a_1,\\ldots,a_N\\}\\le10^6~.\n\n## Output\n\nGhi ra tệp `CBAI4.OUT` một số là độ dài lớn nhất của \"dãy tiêu chuẩn\". Nếu không tồn tại \"dãy tiêu chuẩn\" thì ghi ra số ~0~.\n\n## Scoring\n\n- Subtask 1 (20%): ~N\\le10^2; a_i\\ge10^7~.\n- Subtask 2 (30%): ~N\\le10^4; a_i\\le10^5~.\n- Subtask 3 (20%): ~N\\le10^5; a_i\\le10^6~.\n- Subtask 4 (30%): Không có ràng buộc nào thêm.\n\n## Sample Input\n\n```text\n6 5\n2 10 4 9 6 12\n```\n\n## Sample Output\n\n```text\n4\n```\n\n## Note\n\nTổng các ước tự nhiên của từng phần tử (không kể chính nó) lần lượt là: ~1,8,3,4,6,16~.\n\nDãy tiêu chuẩn dài nhất là: ~10,4,9,6~ có độ lệch tổng ước tự nhiên của ~2~ phần tử bất kỳ không quá ~5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_haiphong2027_b4"
+}

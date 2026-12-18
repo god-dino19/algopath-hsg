@@ -1,0 +1,13 @@
+{
+  "id": 1911,
+  "slug": "hsg12_thanhhoa2026_b3",
+  "problem_code": "hsg12_thanhhoa2026_b3",
+  "title": "HSG12 Thanh Hóa 2026 - Bài 3: Nguyên tố cùng nhau",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho 2 dãy số nguyên dương <code class=\"language-math math-inline\">A = a_{1}, a_{2}, \\ldots , a_{n}</code> và <code class=\"language-math math-inline\">B = b_{1}, b_{2}, \\ldots , b_{m}</code>.</p>\n\n<p><em><strong>Yêu cầu:</strong></em> Đếm số các chỉ số <code class=\"language-math math-inline\">i</code> của dãy <code class=\"language-math math-inline\">A</code> sao cho <code class=\"language-math math-inline\">a_{i}</code> nguyên tố cùng nhau (ước chung lớn nhất\nbằng 1) với tất cả các số ở dãy B.</p>\n\n<p><em><strong>Dữ liệu:</strong></em> Vào từ tệp <code>CAU3.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng thứ nhất chứa hai số nguyên dương <code class=\"language-math math-inline\">n</code>, <code class=\"language-math math-inline\">m</code> (<code class=\"language-math math-inline\">n, m \\le 10^{6}</code>);</li>\n<li>Dòng thứ hai chứa dãy số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">a_{i} \\le 10^{6}</code> với mọi <code class=\"language-math math-inline\">i = 1</code>..n).</li>\n<li>Dòng thứ ba chứa dãy số nguyên dương <code class=\"language-math math-inline\">b_{1}</code>, <code class=\"language-math math-inline\">b_{2}</code>, …, <code class=\"language-math math-inline\">b_{m}</code> (<code class=\"language-math math-inline\">b_{i} \\le 10^{6}</code> với mọi <code class=\"language-math math-inline\">i = 1</code>..m).</li>\n</ul>\n\n<p><em><strong>Kết quả:</strong></em> Ghi ra tệp <code>CAU3.OUT</code> gồm một số nguyên là số các chỉ số <code class=\"language-math math-inline\">i</code> tìm được.</p>\n\n## Sample Input\n\n```text\n3 2\n6 7 25\n4 6\n```\n\n## Sample Output\n\n```text\n2\n```\n\n<p><em><strong>Ràng buộc:</strong></em></p>\n\n<ul>\n<li><em>Có 30% số điểm có: <code class=\"language-math math-inline\">n, m \\le 10^{3}</code>;</em></li>\n<li><em>Có 30% số điểm tiếp theo có: tất cả các số ở dãy <code class=\"language-math math-inline\">A</code> và dãy <code class=\"language-math math-inline\">B</code> đều là số nguyên tố.</em></li>\n<li><em>40% số điểm còn lại không có ràng buộc gì thêm.</em></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_thanhhoa2026_b3"
+}

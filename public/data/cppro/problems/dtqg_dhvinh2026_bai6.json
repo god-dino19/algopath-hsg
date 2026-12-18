@@ -1,0 +1,13 @@
+{
+  "id": 1035,
+  "slug": "dtqg_dhvinh2026_bai6",
+  "problem_code": "dtqg_dhvinh2026_bai6",
+  "title": "ĐTQG Đại học Vinh 2026 - Bài 6: BA TRẠM BAO TÂM",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Một khu vực nghiên cứu có dạng một đa giác đều gồm $n$ đỉnh. Tại mỗi đỉnh đặt một trạm quan sát; các trạm được đánh số từ $1$ đến $n$ theo chiều kim đồng hồ. Số $n$ luôn là một số lẻ.\n\nTrạm thứ $i$ có $a_i$ thiết bị quan sát phân biệt. Một trạm có thể không có thiết bị.\n\nCần chọn đúng ba thiết bị thuộc ba trạm đôi một khác nhau. Ba trạm được chọn tạo thành một tam giác.\n\nMột cách chọn được xem là hợp lệ nếu tâm của đa giác nằm hoàn toàn bên trong tam giác.\n\nTrường hợp tâm nằm trên một cạnh hoặc trùng với một đỉnh của tam giác không được tính.\n\nHai cách chọn được xem là khác nhau nếu có ít nhất một thiết bị được chọn khác nhau.\n\nHãy tính số cách chọn hợp lệ. Vì kết quả có thể rất lớn, hãy in kết quả theo modulo $10^9+7$.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên lẻ $n$, là số trạm quan sát.\n- Dòng thứ hai chứa $n$ số nguyên không âm $a_1,a_2,\\ldots,a_n$, trong đó $a_i$ là số thiết bị trạm thứ $i$.\n\n## Output\n\nIn ra một số nguyên duy nhất là số cách chọn hợp lệ, lấy theo modulo $10^9+7$.\n\nRàng buộc: $3 \\le n \\le 2\\cdot10^5$, $n$ là số lẻ, $0 \\le a_i \\le 10^9$.\n\n## Sample Input 1\n\n```text\n3\n2 3 4\n```\n\n## Sample Output 1\n\n```text\n24\n```\n\n## Sample Input 2\n\n```text\n5\n1 1 1 1 1\n```\n\n## Sample Output 2\n\n```text\n5\n```\n\n## Sample Input 3\n\n```text\n5\n2 1 1 1 1\n```\n\n## Sample Output 3\n\n```text\n8\n```\n\n## Note\n\n- Với ví dụ thứ nhất, ba trạm tạo thành chính tam giác đều ban đầu và tam giác này chứa tâm đa giác. Có $2\\cdot3\\cdot4=24$ cách chọn một thiết bị từ mỗi trạm.\n- Với ví dụ thứ hai, mỗi trạm chỉ có một thiết bị. Có đúng $5$ bộ ba trạm tạo thành tam giác chứa tâm ngũ giác.\n- Với ví dụ thứ ba, trong $5$ bộ ba trạm tạo thành tam giác chứa tâm, có $3$ bộ ba chứa trạm thứ nhất và $2$ bộ ba không chứa trạm thứ nhất. Vì vậy số cách chọn là $3\\cdot2+2=8$.\n\n## Subtask\n\n- Subtask 1 (20% điểm): $n \\le 300$.\n- Subtask 2 (20% điểm): $a_i\\in\\{0,1\\}$ với mọi $1\\le i\\le n$.\n- Subtask 3 (20% điểm): $n\\le3000$.\n- Subtask 4 (40% điểm): Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dhvinh2026_bai6"
+}

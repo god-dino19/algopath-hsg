@@ -1,0 +1,13 @@
+{
+  "id": 1933,
+  "slug": "hsg12_nghean2026_bangb_b2",
+  "problem_code": "hsg12_nghean2026_bangb_b2",
+  "title": "HSG12 Nghệ An 2026 - Bài 2: SỐ ĐẶC BIỆT (Bảng B)",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>An ngồi trong thư viện cùng các bạn, mọi người đang bàn luận sôi nổi về các khái niệm quen thuộc như số nguyên tố, số chính phương hay số hạnh phúc. Các định nghĩa quen thuộc ấy khiến An suy nghĩ: \"Tại sao mình không thử sáng tạo ra một khái niệm số mới với một tính chất riêng?\". Từ ý tưởng đó An tìm hiểu các số nguyên tố và tìm cách phân tích một số ra thừa số nguyên tố. An rất thú vị với số có dạng <code class=\"language-math math-inline\">p^{2} \\times q \\times r^{2}</code> với <code class=\"language-math math-inline\">p &lt; q &lt; r</code> và <code class=\"language-math math-inline\">p</code>, <code class=\"language-math math-inline\">q</code>, <code class=\"language-math math-inline\">r</code> là các số nguyên tố. An gọi số như vậy là các số đặc biệt.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy đếm số lượng số đặc biệt không vượt quá <code class=\"language-math math-inline\">N \\le 10^{12}</code>.</p>\n\n<p><strong>Dữ liệu vào:</strong> Từ tệp <code>SDB.INP</code> gồm một dòng ghi số nguyên dương N.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp <code>SDB.OUT</code> số lượng số đặc biệt không vượt quá N.</p>\n\n## Sample Input 1\n\n```text\n590\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n1000\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Note\n\n<p><strong>Ví dụ 1:</strong> Có 2 số đặc biệt thỏa mãn là 300 và 588<br/><code class=\"language-math math-inline\">300 = 2^{2} \\times 3 \\times 5^{2}</code>; <code class=\"language-math math-inline\">588 = 2^{2} \\times 3 \\times 7^{2}</code></p>\n\n<p><strong>Ví dụ 2:</strong> Có 3 số đặc biệt thỏa mãn là 300, 588, 980<br/><code class=\"language-math math-inline\">300 = 2^{2} \\times 3 \\times 5^{2}</code>; <code class=\"language-math math-inline\">588 = 2^{2} \\times 3 \\times 7^{2}</code>;<br/><code class=\"language-math math-inline\">980 = 2^{2} \\times 5 \\times 7^{2}</code></p>\n\n<p><strong>Giới hạn:</strong></p>\n\n<ul><li>70% số test có <code class=\"language-math math-inline\">N \\le 10^{6}</code>;</li><li>30% số test có <code class=\"language-math math-inline\">N \\le 10^{12}</code>.</li></ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_nghean2026_bangb_b2"
+}

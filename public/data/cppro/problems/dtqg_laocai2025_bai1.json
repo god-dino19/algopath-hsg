@@ -1,0 +1,13 @@
+{
+  "id": 613,
+  "slug": "dtqg_laocai2025_bai1",
+  "problem_code": "dtqg_laocai2025_bai1",
+  "title": "Chọn ĐTQG Lào Cai 2025 - Bài 1: Chia đất",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice có một mảnh đất hình chữ nhật với chiều dài $N$ đơn vị và chiều rộng $M$ đơn vị. Mảnh đất được chia thành $N \\times M$ ô vuông đơn vị. Các hàng được đánh số từ $1$ đến $N$ từ trên xuống dưới, các cột từ $1$ đến $M$ từ trái sang phải. Ô tại hàng $i$, cột $j$ được gọi là ô $(i, j)$. Có $K$ ô đã được trồng cây. Alice muốn cắt một mảnh đất hình vuông từ mảnh đất ban đầu, thỏa mãn:\n\n- Chứa nguyên các ô vuông của mảnh đất ban đầu;\n- Cạnh có độ dài chia hết cho $u$;\n- Có không quá $v$ ô đã trồng cây;\n- Có cạnh lớn nhất có thể.\n\n**Yêu cầu:** Tìm độ dài cạnh của mảnh đất hình vuông thỏa mãn các điều kiện trên.\n\n## Input Format\nDữ liệu vào từ tệp văn bản **LAND.INP** gồm:\n\n- Dòng đầu chứa năm số nguyên dương $N, M, K, u, v$ ($v \\le K \\le N \\times M$, $u \\le \\min(N, M)$).\n- $K$ dòng tiếp theo, dòng thứ $q$ chứa hai số nguyên $i_q, j_q$ là tọa độ ô đã trồng cây ($1 \\le q \\le K$).\n\nDữ liệu vào đảm bảo luôn có ít nhất một hình vuông thỏa mãn.\n\n## Output Format\nGhi ra tệp văn bản **LAND.OUT** một số nguyên duy nhất là độ dài cạnh của hình vuông tìm được.\n\n## Scoring\nCó các subtask sau:\n\n- 30\\% số test: $N, M \\le 20$.\n- 30\\% số test: $N, M \\le 200$.\n- 20\\% số test: $N, M \\le 2000$, $K \\le 10^5$.\n- 20\\% số test: $N, M \\le 6000$, $K \\le 10^5$.\n\n## Sample Input\n```\n6 6 5 3 3\n1 1\n1 4\n4 4\n6 1\n4 6\n```\n\n## Sample Output\n```\n3\n```\n\n## Note\nVới input mẫu, một hình vuông cạnh $3$ thỏa mãn các điều kiện (ví dụ hình vuông gồm các ô từ hàng $1$ đến $3$, cột $1$ đến $3$ có đúng $3$ ô cây, không vượt quá $v=3$ và cạnh $3$ chia hết cho $u=3$).",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_laocai2025_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1179,
+  "slug": "dtqg_tuyenquang2026_bai5",
+  "problem_code": "dtqg_tuyenquang2026_bai5",
+  "title": "ĐTQG Tuyên Quang 2026 - Bài 5: Xếp thẻ",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Hôm nay cuối tuần được nghỉ học, Tý và Tèo chơi trò xếp thẻ như sau: có $n$ tấm thẻ được xếp thành một hàng trên bàn, đánh số từ 1 đến $n$. Trên thẻ thứ $j$ có ghi một số nguyên $p_j$ $(1 \\le p_j \\le n; j = 1,2,\\ldots,n)$, không có hai thẻ nào có cùng giá trị. Tức là giá trị ghi trên các thẻ là một hoán vị của các số nguyên trong đoạn $[1,n]$.\n\nTrò chơi gồm $q$ lượt, lượt thứ $i$ sẽ sắp xếp lại thứ tự của những thẻ từ $l_i$ đến $r_i$ như sau: Đầu tiên, Tý lấy ra các thẻ có số thứ tự trong đoạn $[l_i,r_i]$. Tiếp theo, Tý đưa các thẻ này trở lại hàng theo quy tắc: Vị trí $l_i$ là thẻ có giá trị bé nhất trong số những thẻ vừa lấy ra; vị trí $l_i+1$ là thẻ có giá trị lớn nhất trong số những thẻ còn lại; vị trí $l_i+2$ là thẻ có giá trị bé nhất trong số những thẻ còn lại; vị trí $l_i+3$ là thẻ có giá trị lớn nhất trong số những thẻ còn lại; Tiếp tục xen kẽ thẻ bé nhất – thẻ lớn nhất – thẻ bé nhất – thẻ lớn nhất – ... cho đến vị trí thứ $r_i$.\n\nYêu cầu: Tý đố Tèo đoán vị trí của tấm thẻ có ghi số $m$ trên bàn sau khi kết thúc trò chơi. Em hãy lập trình giúp Tèo tìm nhé!\n\n## Input\n\nTừ tệp văn bản `XEPTHE.INP` có cấu trúc như sau:\n\n- Dòng đầu tiên gồm ba số nguyên $n, q, m$ $(1 \\le n,q \\le 10^5, 1 \\le m \\le n)$;\n- Dòng thứ hai gồm $n$ số nguyên $p_1,p_2,\\ldots,p_n$ là một hoán vị của các số từ 1 đến $n$;\n- Dòng thứ $i$ trong $q$ dòng tiếp theo gồm hai số nguyên $l_i,r_i$ $(1 \\le l_i \\le r_i \\le n)$, mô tả lượt chơi thứ $i$.\n\nCác số ghi trên cùng một dòng được phân cách nhau bởi một dấu cách.\n\n## Output\n\nGhi ra tệp văn bản `XEPTHE.OUT` một số nguyên là vị trí của thẻ có ghi số $m$ sau khi kết thúc trò chơi.\n\n## Sample Input\n\n```text\n7 3 5\n4 2 3 7 1 6 5\n4 7\n3 5\n1 4\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\nBan đầu, giá trị trên các thẻ là:\n\n`4 2 3 7 1 6 5`\n\nSau lượt 1:\n\n`4 2 3 1 7 5 6`\n\nSau lượt 2:\n\n`4 2 1 7 3 5 6`\n\nSau lượt 3:\n\n`1 7 2 4 3 5 6`\n\nThẻ có ghi số 5 đang ở vị trí thứ 6.\n\n## Subtask\n\n- Có 15% số test ứng với 15% số điểm của bài với $n,q \\le 1000$;\n- Có 15% số test ứng với 15% số điểm của bài với $l_i = 1$ $(1 \\le i \\le q)$;\n- Có 20% số test ứng với 20% số điểm của bài với $m = 1$ hoặc $m = n$;\n- Có 25% số test ứng với 25% số điểm của bài với $n,q \\le 5000$;\n- Có 25% số test ứng với 25% số điểm của bài không có thêm ràng buộc gì.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2026_bai5"
+}

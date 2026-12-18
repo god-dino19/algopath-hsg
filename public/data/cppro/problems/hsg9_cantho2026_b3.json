@@ -1,0 +1,13 @@
+{
+  "id": 1808,
+  "slug": "hsg9_cantho2026_b3",
+  "problem_code": "hsg9_cantho2026_b3",
+  "title": "HSG9 Cần Thơ 2026 - Bài 3: Quà tri ân",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cửa hàng X tổ chức sự kiện tri ân khách hàng bằng hình thức như sau: Mỗi khách hàng khi mua sản phẩm tại cửa hàng sẽ nhận được một mã dự thưởng ~T~ là một số nguyên có 6 chữ số. Hôm nay, cửa hàng công bố mã trúng thưởng ~S~ (cũng là một số nguyên có 6 chữ số). Khách hàng sẽ nhận được một phần quà có giá trị tương ứng với quy tắc mà cửa hàng đưa ra như sau:\n\n- Nếu mã dự thưởng trùng khớp với mã trúng thưởng theo đúng thứ tự từng chữ số thì giá trị của phần quà là 2000;\n- Nếu mã dự thưởng và mã trúng thưởng chỉ sai lệch chữ số đầu tiên, các chữ số còn lại đều trùng khớp với nhau thì giá trị phần quà là 50;\n- Nếu mã dự thưởng trùng khớp chữ số đầu tiên so với mã trúng thưởng, nhưng lại bị sai một chữ số duy nhất ở một trong 5 chữ số còn lại thì giá trị phần quà là 6;\n- Các trường hợp còn lại không trúng thưởng thì không có quà (giá trị là 0).\n\n**Yêu cầu:** Cho biết mã trúng thưởng ~S~ của cửa hàng và mã dự thưởng ~T~. Hãy xác định giá trị của phần quà mà khách hàng có thể nhận được.\n\n## Input\n\nĐọc từ tệp văn bản `QUA.INP`,\n- Dòng đầu gồm một số nguyên ~S~, là mã trúng thưởng được cửa hàng công bố;\n- Dòng thứ hai gồm một số nguyên ~T~, là mã dự thưởng của khách hàng.\n\n## Output\n\nGhi ra tệp văn bản `QUA.OUT`, một số nguyên cho biết kết quả theo yêu cầu của bài toán.\n\n## Sample Input 1\n\n```text\n123456\n923456\n```\n\n## Sample Output 1\n\n```text\n50\n```\n\n## Sample Input 2\n\n```text\n123456\n123956\n```\n\n## Sample Output 2\n\n```text\n6\n```\n\n## Sample Input 3\n\n```text\n123754\n123457\n```\n\n## Sample Output 3\n\n```text\n0\n```\n\n## Note\n\n**Ví dụ 1:** Hai mã chỉ lệch nhau ở hàng trăm nghìn ~(1 \\ne 9)~\n\n**Ví dụ 2:** Hai mã trùng khớp ở hàng trăm nghìn, nhưng lệch nhau ở hàng trăm ~(4 \\ne 9)~\n\n**Ví dụ 3:** Có 2 vị trí lệch nhau ở hàng trăm ~(7 \\ne 4)~ và hàng đơn vị ~(4 \\ne 7)~, không có giải thưởng.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_cantho2026_b3"
+}

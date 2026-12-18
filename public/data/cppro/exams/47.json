@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1304,
+    "problem_code": "thpn_ix_bai1",
+    "title": "Trại hè Phương Nam lần thứ IX - Bài 1: Điều kiện của hoán vị",
+    "points": 70.0,
+    "public_slug": "thpn_ix_bai1",
+    "problem_url": "/problems/thpn_ix_bai1"
+  },
+  {
+    "id": 1305,
+    "problem_code": "thpn_ix_bai2",
+    "title": "Trại hè Phương Nam lần thứ IX - Bài 2: Tổng cách đều",
+    "points": 70.0,
+    "public_slug": "thpn_ix_bai2",
+    "problem_url": "/problems/thpn_ix_bai2"
+  },
+  {
+    "id": 1306,
+    "problem_code": "thpn_ix_bai3",
+    "title": "Trại hè Phương Nam lần thứ IX - Bài 3: Đếm đường đi XOR",
+    "points": 60.0,
+    "public_slug": "thpn_ix_bai3",
+    "problem_url": "/problems/thpn_ix_bai3"
+  }
+]

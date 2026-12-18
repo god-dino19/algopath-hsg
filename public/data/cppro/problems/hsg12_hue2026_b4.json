@@ -1,0 +1,13 @@
+{
+  "id": 1894,
+  "slug": "hsg12_hue2026_b4",
+  "problem_code": "hsg12_hue2026_b4",
+  "title": "HSG12 Huế 2026 - Bài 4: Trồng cây",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Để tạo bóng mát, thành phố ~X~ muốn trồng cây xanh dọc các tuyến đường. Trước khi tiến hành trồng đại trà, đội nghiên cứu đã xây dựng một mô hình thử nghiệm. Ban đầu có ~N~ cây, các cây được đánh số từ ~1~ đến ~N~, cây thứ ~i~ có chiều cao ~H_i~. Có tất cả ~Q~ phương án chăm sóc được đề xuất, phương án thứ ~i~ có dạng ~(L_i,R_i,D_i)~, có nghĩa là thực hiện chăm sóc các cây từ ~L_i~ đến ~R_i~ cao thêm ~D_i~. Sau đó, đội nghiên cứu đã lập một bản kế hoạch ~M~ ngày, kế hoạch cho ngày thứ ~j~ có dạng ~(U_j,V_j,C_j)~, có nghĩa là thực hiện các phương án từ ~U_j~ đến ~V_j~, mỗi phương án ~C_j~ lần.\n\n**Yêu cầu:** Tính chiều cao cuối cùng của ~N~ cây sau khi thực hiện xong toàn bộ kế hoạch.\n\n## Input\n\nCho bởi file văn bản **GROW.INP**.\n\n- Dòng đầu chứa ba số nguyên dương ~N,Q,M~ ~(1\\le N,Q,M\\le 2\\times10^6)~.\n- Dòng thứ hai chứa ~N~ số nguyên không âm ~H_1,H_2,\\ldots,H_N~ ~(0\\le H_i\\le 10^9)~.\n- ~Q~ dòng tiếp theo chứa các phương án chăm sóc có dạng ~L_i,R_i,D_i~ ~(1\\le i\\le Q,\\ 1\\le L_i\\le R_i\\le N,\\ 0\\le D_i\\le 10^9)~.\n- ~M~ dòng tiếp theo thể hiện bản kế hoạch của đội, mỗi dòng có dạng ~U_j,V_j,C_j~ ~(1\\le U_j\\le V_j\\le Q,\\ 0\\le C_j\\le 10^9)~.\n\n## Output\n\nGhi vào file văn bản **GROW.OUT**.\n\n- ~N~ số nguyên trên một dòng, tương ứng chiều cao của hàng cây sau khi thực hiện xong toàn bộ kế hoạch. Vì kết quả có thể rất lớn nên hãy in ra phần dư của kết quả khi chia cho ~10^9+7~.\n\nCác số trên một dòng của file dữ liệu vào và file kết quả được ghi cách nhau một dấu cách.\n\n## Sample Input\n\n```text\n5 3 2\n10 0 5 0 7\n2 4 3\n1 3 2\n3 5 1\n1 2 2\n2 3 1\n```\n\n## Sample Output\n\n```text\n16 12 18 7 8\n```\n\n## Subtask\n\n- ~40\\%~ số điểm tương ứng với ~N,Q,M\\le 500~.\n- ~60\\%~ số điểm còn lại không có ràng buộc gì thêm.\n\n## Note\n\n- Ngày thứ nhất: Thực hiện các phương án từ ~1~ đến ~2~, mỗi phương án hai lần.\n  - Chiều cao của cây sau khi thực hiện phương án ~1~ hai lần: ~10,\\ 6,\\ 11,\\ 6,\\ 7~.\n  - Chiều cao của cây sau khi thực hiện phương án ~2~ hai lần: ~14,\\ 10,\\ 15,\\ 6,\\ 7~.\n- Ngày thứ hai: Thực hiện các phương án từ ~2~ đến ~3~, mỗi phương án một lần.\n  - Chiều cao của cây sau khi thực hiện phương án ~2~ một lần: ~16,\\ 12,\\ 17,\\ 6,\\ 7~.\n  - Chiều cao của cây sau khi thực hiện phương án ~3~ một lần: ~16,\\ 12,\\ 18,\\ 7,\\ 8~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hue2026_b4"
+}

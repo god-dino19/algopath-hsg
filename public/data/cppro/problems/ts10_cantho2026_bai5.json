@@ -1,0 +1,13 @@
+{
+  "id": 500,
+  "slug": "ts10_cantho2026_bai5",
+  "problem_code": "ts10_cantho2026_bai5",
+  "title": "TS10 Cần Thơ 2026 - Bài 5: Vé xem phim",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Một rạp chiếu phim có hai loại vé, với giá vé được mô tả như sau:\n\n- Nếu xem phim vào ngày thường:\n  - Vé loại A: giá mỗi vé là ~a~ nghìn đồng.\n  - Vé loại B: giá mỗi vé là ~b~ nghìn đồng.\n- Nếu xem phim vào ngày cuối tuần thì giá mỗi vé sẽ tăng thêm ~k~ nghìn đồng so với xem vào ngày thường.\n\nMột nhóm học sinh dự định mua ~x~ vé loại A và ~y~ vé loại B để xem phim vào ngày cuối tuần với tổng số tiền thanh toán dự kiến là ~s~ nghìn đồng. Tuy nhiên, vé để xem vào ngày cuối tuần không còn đủ cho cả nhóm nên nhóm quyết định chuyển sang mua vé xem vào ngày thường, tổng số tiền thanh toán thực tế giảm đi ~d~ nghìn đồng so với dự kiến.\n\nHãy xác định tổng số lượng vé mà nhóm học sinh đã mua.\n\n## Input\n\nVào từ tệp văn bản `VE.INP`, gồm một dòng chứa năm số nguyên dương ~a, b, k, s~ và ~d~.\n\nDữ liệu vào đảm bảo luôn tìm được đáp án.\n\n## Output\n\nGhi ra tệp văn bản `VE.OUT` một số nguyên là tổng số lượng vé mà nhóm học sinh đã mua.\n\n## Sample Input 1\n```text\n30 40 5 1250 150\n```\n\n## Sample Output 1\n```text\n30\n```\n\n## Sample Input 2\n```text\n70 50 10 140 20\n```\n\n## Sample Output 2\n```text\n2\n```\n\n## Subtask\n- ~70\\%~ số điểm tương ứng với các test có ~a, b, k \\le 10^2~; ~d < s \\le 10^3~.\n- ~30\\%~ số điểm tương ứng với các test có ~a, b, k \\le 10^3~; ~d < s \\le 10^{15}~.\n\n## Note\n\n**Ví dụ 1:** Nhóm học sinh mua ~10~ vé loại A và ~20~ vé loại B.\n\n**Ví dụ 2:** Nhóm học sinh mua ~1~ vé loại A và ~1~ vé loại B.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_cantho2026_bai5"
+}

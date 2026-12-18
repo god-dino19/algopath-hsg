@@ -1,0 +1,13 @@
+{
+  "id": 1862,
+  "slug": "hsg12_phutho2026_b4",
+  "problem_code": "hsg12_phutho2026_b4",
+  "title": "HSG12 Phú Thọ 2026 - Bài 4: Ăn vặt",
+  "difficulty": "medium",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Bạn An lên kế hoạch đi ăn vặt ở phố đi bộ. Trên phố đi bộ đó có ~R~ cửa hàng bán đồ ăn vặt. Nếu An ghé thăm ở cửa hàng thứ ~i~ ~(1\\le i\\le R)~ thì:\n\n- Mức độ vui vẻ tăng thêm ~V_i~;\n- Tốn thêm ~T_i~ phút để ăn;\n- Ăn được thêm ~F_i~ đơn vị thức ăn.\n\nAn muốn chọn ghé thăm một số cửa hàng sao cho:\n\n- Tổng thời gian ăn không quá ~M~ phút;\n- Tổng lượng thức ăn không quá ~U~ đơn vị;\n- Mỗi cửa hàng chỉ được ghé thăm không quá một lần.\n\nHãy giúp An chọn một tập các cửa hàng để ghé thăm sao cho thỏa mãn điều kiện trên và tổng mức độ vui vẻ đạt được là lớn nhất.\n\n## Dữ liệu\n\n- Dòng 1: gồm ba số nguyên ~M,U,R~ ~(1\\le M\\le 300,\\ 1\\le U\\le 100,\\ 1\\le R\\le 150)~ - thời gian tối đa, lượng thức ăn tối đa và số cửa hàng.\n- Dòng thứ ~i~ trong ~R~ dòng tiếp theo, mỗi dòng gồm ba số nguyên ~V_i,T_i,F_i~:\n  - ~1\\le V_i\\le 10^4~ - mức độ vui vẻ nhận được khi ghé thăm cửa hàng thứ ~i~;\n  - ~1\\le T_i\\le M~ - thời gian ăn tại cửa hàng thứ ~i~;\n  - ~1\\le F_i\\le U~ - lượng thức ăn mà An ăn được khi ghé thăm cửa hàng thứ ~i~.\n\n## Kết quả\n\n- Ghi ra một số nguyên duy nhất là tổng mức độ vui vẻ lớn nhất có thể đạt được theo yêu cầu đề bài.\n\n## Sample Input 1\n\n```text\n35 1 2\n1 15 1\n2 20 1\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n125 10 3\n19 35 5\n28 90 4\n88 70 3\n```\n\n## Sample Output 2\n\n```text\n107\n```\n\n### Giải thích\n\n1. Chọn ăn ở quán thứ hai:\n   - Tổng thời gian ăn: 20;\n   - Tổng lượng thức ăn: 1;\n   - Tổng mức độ vui vẻ: 2.\n2. Chọn ăn ở quán thứ nhất và quán thứ ba:\n   - Tổng thời gian ăn: ~35+70=105~;\n   - Tổng lượng thức ăn: ~5+3=8~;\n   - Tổng mức độ vui vẻ: ~19+88=107~.\n\n## Ràng buộc\n\n- **Subtask 1:** 35% điểm, ~1\\le M\\le 100,\\ 1\\le U\\le 55,\\ 1\\le R\\le 12~;\n- **Subtask 2:** 30% điểm, ~1\\le M\\le 240,\\ 1\\le U\\le 75,\\ 1\\le R\\le 50~;\n- **Subtask 3:** 35% điểm còn lại không có thêm ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_phutho2026_b4"
+}

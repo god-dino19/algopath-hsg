@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5398,
+    "problem_code": "hsg12_nghean2026_bangb_b1",
+    "title": "HSG12 Nghệ An 2026 - Bài 1: CHÍNH PHƯƠNG (Bảng B)",
+    "points": 50.0,
+    "public_slug": "hsg12_nghean2026_bangb_b1",
+    "problem_url": "/problems/hsg12_nghean2026_bangb_b1"
+  },
+  {
+    "id": 5399,
+    "problem_code": "hsg12_nghean2026_bangb_b2",
+    "title": "HSG12 Nghệ An 2026 - Bài 2: SỐ ĐẶC BIỆT (Bảng B)",
+    "points": 40.0,
+    "public_slug": "hsg12_nghean2026_bangb_b2",
+    "problem_url": "/problems/hsg12_nghean2026_bangb_b2"
+  },
+  {
+    "id": 5400,
+    "problem_code": "hsg12_nghean2026_bangb_b3",
+    "title": "HSG12 Nghệ An 2026 - Bài 3: NHIÊN LIỆU (Bảng B)",
+    "points": 30.0,
+    "public_slug": "hsg12_nghean2026_bangb_b3",
+    "problem_url": "/problems/hsg12_nghean2026_bangb_b3"
+  }
+]

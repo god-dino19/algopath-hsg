@@ -1,0 +1,13 @@
+{
+  "id": 1362,
+  "slug": "hsg9_langson2026_b2",
+  "problem_code": "hsg9_langson2026_b2",
+  "title": "HSG9 Lạng Sơn 2026 - Bài 2: Mật khẩu mạnh",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Hệ thống ôn thi trực tuyến cung cấp cho học sinh A một mật khẩu để đăng nhập lần đầu vào hệ thống và yêu cầu học sinh A đổi mật khẩu ngay sau lần đăng nhập đầu tiên. Một mật khẩu được coi là mạnh nếu thỏa mãn đầy đủ các điều kiện sau:\n\n- Có ít nhất 8 ký tự.\n- Có ít nhất một chữ cái viết hoa.\n- Có ít nhất một chữ cái viết thường.\n- Có ít nhất một chữ số.\n- Có ít nhất một kí tự đặc biệt.\n\n**Yêu cầu:** Hãy giúp bạn A kiểm tra mật khẩu bạn đổi đã đủ mạnh chưa?\n\n**Dữ liệu vào từ file: PASSWORD.INP**\n\n- Gồm một dòng chứa mật khẩu (chuỗi ký tự) có độ dài không quá ~10^6~ ký tự.\n- Mật khẩu có thể gồm các chữ cái, chữ số, ký tự đặc biệt và không chứa khoảng trắng.\n\n**Kết quả ra ghi vào file: PASSWORD.OUT**\n\n- Nếu mật khẩu đủ mạnh ghi ra YES và mật khẩu. Ngược lại ghi ra NO và mật khẩu sau khi đảo ngược, mỗi giá trị cách nhau một khoảng trắng.\n\n## Sample Input 1\n\n```text\nHsA@1234\n```\n\n## Sample Output 1\n\n```text\nYES HsA@1234\n```\n\n## Sample Input 2\n\n```text\nabc123\n```\n\n## Sample Output 2\n\n```text\nNO 321cba\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_langson2026_b2"
+}

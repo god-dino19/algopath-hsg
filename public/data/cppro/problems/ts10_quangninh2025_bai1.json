@@ -1,0 +1,13 @@
+{
+  "id": 248,
+  "slug": "ts10_quangninh2025_bai1",
+  "problem_code": "ts10_quangninh2025_bai1",
+  "title": "TS10 Quảng Ninh 2025 – Bài 1: Ước số",
+  "difficulty": "easy",
+  "full_score": "425.00",
+  "statement_format": "markdown",
+  "statement_md": "## Mô tả\nSố nguyên dương ~a~ được gọi là **ước nguyên dương thực sự** của số nguyên ~n~ nếu ~a~ là ước của ~n~ và ~a < n~.\n\nVí dụ: 24 có 7 ước nguyên dương thực sự là ~1, 2, 3, 4, 6, 8, 12~.\n\n**Yêu cầu:** Hãy xác định ước nguyên dương thực sự lớn nhất của ~n~.\n\n## Input\n- Một dòng duy nhất chứa số nguyên dương ~n~ (~2 \\le n \\le 10^5~).\n\n## Output\n- Ước nguyên dương thực sự lớn nhất của ~n~.\n\n## Ví dụ\n\n### Input\n```\n4\n```\n\n### Output\n```\n2\n```\n\n## Giải thích\nCác ước nguyên dương thực sự của ~4~ là ~1, 2~; lớn nhất là ~2~.\n\n## Giới hạn\n- **100%** số điểm tương ứng với ~2 \\le n \\le 10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangninh2025_bai1"
+}

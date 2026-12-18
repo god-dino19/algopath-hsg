@@ -1,0 +1,34 @@
+[
+  {
+    "id": 126,
+    "problem_code": "ts10_dongthap2026_bai1",
+    "title": "TS10 Đồng Tháp 2026 - Bài 1: Đóng gói kiện hàng",
+    "points": 50.0,
+    "public_slug": "ts10_dongthap2026_bai1",
+    "problem_url": "/problems/ts10_dongthap2026_bai1"
+  },
+  {
+    "id": 127,
+    "problem_code": "ts10_dongthap2026_bai2",
+    "title": "TS10 Đồng Tháp 2026 - Bài 2: Chiếc giày thất lạc",
+    "points": 50.0,
+    "public_slug": "ts10_dongthap2026_bai2",
+    "problem_url": "/problems/ts10_dongthap2026_bai2"
+  },
+  {
+    "id": 128,
+    "problem_code": "ts10_dongthap2026_bai3",
+    "title": "TS10 Đồng Tháp 2026 - Bài 3: Tin nhắn bí mật",
+    "points": 50.0,
+    "public_slug": "ts10_dongthap2026_bai3",
+    "problem_url": "/problems/ts10_dongthap2026_bai3"
+  },
+  {
+    "id": 129,
+    "problem_code": "ts10_dongthap2026_bai4",
+    "title": "TS10 Đồng Tháp 2026 - Bài 4: Cập nhật dãy",
+    "points": 50.0,
+    "public_slug": "ts10_dongthap2026_bai4",
+    "problem_url": "/problems/ts10_dongthap2026_bai4"
+  }
+]

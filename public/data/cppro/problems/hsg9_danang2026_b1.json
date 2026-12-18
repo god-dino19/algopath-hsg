@@ -1,0 +1,13 @@
+{
+  "id": 1351,
+  "slug": "hsg9_danang2026_b1",
+  "problem_code": "hsg9_danang2026_b1",
+  "title": "HSG9 Đà Nẵng 2026 - Bài 1: ROBOT",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho một xâu <code class=\"language-math math-inline\">S</code> có độ dài <code class=\"language-math math-inline\">N</code> kí tự, ghi lại hành trình di chuyển của một Robot trên lưới các ô\nvuông. Trong xâu <code class=\"language-math math-inline\">S</code> chứa các kí tự <code class=\"language-math math-inline\">U</code>, <code class=\"language-math math-inline\">D</code>, <code class=\"language-math math-inline\">L</code>, <code class=\"language-math math-inline\">R</code> tương ứng với các hướng di chuyển, mỗi lần di\nchuyển một ô vuông với: <code class=\"language-math math-inline\">U</code> - lên trên, <code class=\"language-math math-inline\">D</code> - xuống dưới, <code class=\"language-math math-inline\">L</code> - sang trái, <code class=\"language-math math-inline\">R</code> - sang phải.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy tìm tọa độ của Robot khi kết thúc hành trình, biết rằng ban đầu Robot xuất\nphát tại tọa độ (0, 0).</p>\n\n<p><strong>Dữ liệu vào:</strong> Đọc từ tệp <code>ROBOT.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng thứ nhất chứa số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">N \\le 10^{5}</code>).</li>\n<li>Dòng thứ hai chứa xâu S.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> Ghi ra tệp <code>ROBOT.OUT</code> gồm hai số nguyên dương <code class=\"language-math math-inline\">x</code> và <code class=\"language-math math-inline\">y</code> cách nhau một kí tự\ntrống, là tọa độ của Robot khi kết thúc hành trình.</p>\n\n## Sample Input\n\n```text\n9\nUULLDRDDR\n```\n\n## Sample Output\n\n```text\n0 -1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_danang2026_b1"
+}

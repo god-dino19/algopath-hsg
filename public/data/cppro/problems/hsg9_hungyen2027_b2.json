@@ -1,0 +1,13 @@
+{
+  "id": 2282,
+  "slug": "hsg9_hungyen2027_b2",
+  "problem_code": "hsg9_hungyen2027_b2",
+  "title": "HSG9 Hưng Yên 2027 - Bài 2: Phần thưởng",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Hằng năm, một trường THCS X dựa vào thành tích học tập của các học sinh để chấm điểm tích lũy cho từng học sinh. Điểm số này dùng để xác định giá trị phần thưởng cho các học sinh vào dịp tổng kết năm học. Trường hiện có ~m~ học sinh được đánh số từ ~1~ đến ~m~, học sinh thứ ~i~ có điểm tích lũy là ~p_i~. Năm nay, trường sẽ chuẩn bị ~n~ phần thưởng có giá trị như nhau và sẽ tặng thưởng cho toàn bộ học sinh hoặc chỉ tặng thưởng cho các học sinh có điểm số cao. Giá trị của mỗi phần thưởng bằng điểm số thấp nhất trong những điểm số của các học sinh được tặng thưởng.\n\n**Yêu cầu:** Hãy tính tổng giá trị lớn nhất của các phần thưởng được tặng.\n\n## Input\n\n**Dữ liệu vào từ tệp văn bản THUONG.INP gồm:**\n\n- Dòng đầu tiên chứa 2 số nguyên dương ~m, n~ ~(m,n\\le10^5)~;\n- Dòng thứ hai chứa ~m~ số nguyên dương ~p_1,p_2,\\ldots,p_m~ ~(p_i\\le10^3)~.\n\n## Output\n\n**Kết quả ghi ra tệp văn bản THUONG.OUT gồm:**\n\n- Một số nguyên duy nhất là kết quả bài toán.\n\n## Sample Input 1\n\n```text\n6 4\n2 12 9 8 10 7\n```\n\n## Sample Output 1\n\n```text\n32\n```\n\n## Sample Input 2\n\n```text\n4 5\n9 3 1 6\n```\n\n## Sample Output 2\n\n```text\n12\n```\n\n## Note\n\n**Ví dụ 1:** Nhóm học sinh được nhận thưởng là những người có điểm số: 12; 10; 9; 8.\n\n⇒ Tổng giá trị phần thưởng: ~8\\times4=32~.\n\n**Ví dụ 2:** Nhóm học sinh được nhận thưởng là những người có điểm số: 9; 6.\n\n⇒ Tổng giá trị phần thưởng: ~6\\times2=12~.\n\n**Ghi chú chấm trên CPPro:** Nếu không đủ quà cho cả nhóm đồng điểm ở mức cắt, có thể chọn một phần trong nhóm đó.\n\n## Subtask\n\n- Subtask 1: Có 60% số test ứng với 60% số điểm của bài có ~1\\le m,n\\le10^3~;\n- Subtask 2: Có 40% số test ứng với 40% số điểm của bài có ~10^3<m,n\\le10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hungyen2027_b2"
+}

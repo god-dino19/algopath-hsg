@@ -1,0 +1,13 @@
+{
+  "id": 1463,
+  "slug": "dtqg_hue2026_b3",
+  "problem_code": "dtqg_hue2026_b3",
+  "title": "Chọn ĐTQG Huế 2026 - Bài 3: ABGAME – Trò chơi",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy gồm $N$ số nguyên $a_1,a_2,\\ldots,a_N$ và một số nguyên không âm $K$. An và Bảo cùng chơi một trò chơi như sau:\n\n- Ở lượt đầu tiên, An chọn một dãy số nguyên không âm $b_1,b_2,\\ldots,b_N$ thoả mãn: $b_1+b_2+\\cdots+b_N=K$.\n- Ở lượt thứ hai, Bảo chọn ra hai chỉ số $l,r$ ($1\\le l\\le r\\le N$).\n- Trò chơi kết thúc, Bảo sẽ thu được số điểm là: $(a_l-b_l)+(a_{l+1}-b_{l+1})+\\cdots+(a_r-b_r)$.\n\nAn mong muốn điểm số của trò chơi là nhỏ nhất, còn Bảo muốn điểm số của trò chơi là lớn nhất. Vì vậy, sau khi An chọn dãy số nguyên không âm $b_1,b_2,\\ldots,b_N$, Bảo sẽ chọn một đoạn liên tiếp $[l,r]$ sao cho số điểm thu được là lớn nhất có thể.\n\n**Yêu cầu:** Hãy tính số điểm lớn nhất mà Bảo có thể đạt được với cách lựa chọn dãy $b$ tối ưu của An.\n\n## Input\n\nDữ liệu vào cho bởi file văn bản `ABGAME.INP`:\n\n- Dòng 1: Gồm hai số nguyên $N,K$ ($1\\le N\\le 2\\cdot 10^5$; $0\\le K\\le 10^9$; $-10^9\\le a_i\\le 10^9$).\n- Dòng 2: Gồm $N$ số nguyên mô tả dãy $a_1,a_2,\\ldots,a_N$.\n\n## Output\n\nGhi vào file văn bản `ABGAME.OUT` một số nguyên là số điểm lớn nhất mà Bảo có thể đạt được.\n\n## Sample Input\n\n```\n6 7\n-2 3 2 3 0 4\n```\n\n## Sample Output\n\n```\n5\n```\n\n## Note\n\nAn có thể chọn dãy $b=[0,1,2,0,1,3]$. Khi đó dãy số mà Bảo nhận được là:\n\n$a-b=[-2,2,0,3,-1,1]$.\n\nLựa chọn tối ưu nhất của Bảo là chọn $[l,r]=[2,4]$, tương ứng với đoạn con $[2,0,3]$, có tổng là $5$.\n\nTa chứng minh được rằng An không thể chọn dãy số $b$ nào để điểm số lớn nhất mà Bảo có thể đạt được nhỏ hơn $5$.\n\n## Subtask\n\n- Có 20% số điểm thỏa mãn: $K=1$.\n- Có 20% số điểm thỏa mãn: $0\\le a_i\\le 10^9$ với mọi $1\\le i\\le N$.\n- Có 20% số điểm thỏa mãn: $K\\le 50$; $-50\\le a_i\\le 50$ với mọi $1\\le i\\le N$.\n- Có 40% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hue2026_b3"
+}

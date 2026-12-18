@@ -1,0 +1,13 @@
+{
+  "id": 1920,
+  "slug": "hsg12_dongnai2026_bangb_b2",
+  "problem_code": "hsg12_dongnai2026_bangb_b2",
+  "title": "HSG12 Đồng Nai 2026 - Bài 2: Hội trại (Bảng B)",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong hội trại 26 tháng 03 thường niên năm 2026, ban tổ chức có tổ chức trò chơi lớn, các đội\ntham gia đều phải làm nhiệm vụ giải mật thư. Mỗi đội được phát cho một xâu kí tự gồm <strong>các kí tự\nsố và chữ cái trong bảng chữ cái tiếng Anh</strong> có độ dài không quá <strong>100</strong> kí tự. Từ xâu kí tự đã\ncho, mỗi đội phải tìm ra được <em>khóa</em> của xâu. Khóa của xâu là một số nguyên dương <strong><code class=\"language-math math-inline\">K</code></strong> được tìm\nbằng cách cộng các số <em>(có giới hạn giá trị nhỏ hơn 10000)</em> trong xâu đã cho.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy xác định giá trị <code class=\"language-math math-inline\">K</code> là tổng các số có trong xâu.</p>\n\n<p><strong>Input:</strong> Đọc dữ liệu từ tệp <code>HOITRAI.INP</code> gồm một xâu kí tự.</p>\n\n<p><strong>Output:</strong> Ghi ra tệp <code>HOITRAI.OUT</code> số nguyên dương <code class=\"language-math math-inline\">K</code> tìm được.</p>\n\n## Sample Input\n\n```text\nLop10thihocsinhgioidatgiai2captinh\n```\n\n## Sample Output\n\n```text\n12\n```\n\n## Note\n\n<p><code class=\"language-math math-inline\">10 + 2 = 12</code></p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_dongnai2026_bangb_b2"
+}

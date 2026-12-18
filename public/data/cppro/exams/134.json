@@ -1,0 +1,34 @@
+[
+  {
+    "id": 3502,
+    "problem_code": "dtqg_hue2026_b1",
+    "title": "Chọn ĐTQG Huế 2026 - Bài 1:  LIGHT — Đèn trang trí",
+    "points": 50.0,
+    "public_slug": "dtqg_hue2026_b1",
+    "problem_url": "/problems/dtqg_hue2026_b1"
+  },
+  {
+    "id": 3503,
+    "problem_code": "dtqg_hue2026_b2",
+    "title": "Chọn ĐTQG Huế 2026 - Bài 2: SUGGEST – Gợi ý lệnh",
+    "points": 50.0,
+    "public_slug": "dtqg_hue2026_b2",
+    "problem_url": "/problems/dtqg_hue2026_b2"
+  },
+  {
+    "id": 3504,
+    "problem_code": "dtqg_hue2026_b3",
+    "title": "Chọn ĐTQG Huế 2026 - Bài 3: ABGAME – Trò chơi",
+    "points": 50.0,
+    "public_slug": "dtqg_hue2026_b3",
+    "problem_url": "/problems/dtqg_hue2026_b3"
+  },
+  {
+    "id": 3505,
+    "problem_code": "dtqg_hue2026_b4",
+    "title": "Chọn ĐTQG Huế 2026 - Bài 4: FULLPATH – Hành trình đầy đủ",
+    "points": 50.0,
+    "public_slug": "dtqg_hue2026_b4",
+    "problem_url": "/problems/dtqg_hue2026_b4"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 2079,
+  "slug": "voi2012_b4",
+  "problem_code": "voi2012_b4",
+  "title": "VOI 12 Bài 4: Bản vanxơ Fibonacci",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Bản vanxơ Fibonacci là một bản nhạc mà giai điệu của nó bắt nguồn từ một trong những dãy số nổi tiếng nhất trong Lý thuyết số - dãy số Fibonacci. Hai số đầu tiên của dãy là số $1$ và số $2$, các số tiếp theo được xác định bằng tổng của hai số liên tiếp ngay trước nó trong dãy.\n\nBản vanxơ Fibonacci thu được bằng việc chuyển dãy số Fibonacci thành dãy các nốt nhạc theo qui tắc chuyển một số nguyên dương thành nốt nhạc sau đây:\n\n![hinh1_piano.png](/martor/3de622a4-f569-459b-bf51-2c6ea043e90a.png)\n\n- số 1 tương ứng với nốt Đô (C),\n- số 2 tương ứng với nốt Rê (D),\n- số 3 tương ứng với nốt Mi (E),\n- số 4 tương ứng với nốt Fa (F),\n- số 5 tương ứng với nốt Sol (G),\n- số 6 tương ứng với nốt La (A),\n- số 7 tương ứng với nốt Si (B),\n- số 8 tương ứng với nốt Đô (C),\n- số 9 tương ứng với nốt Rê (D)\n\nvà cứ tiếp tục như vậy. Ví dụ, dãy gồm 6 số Fibonacci đầu tiên $1, 2, 3, 5, 8$ và $13$ tương ứng với dãy các nốt nhạc `C`, `D`, `E`, `G`, `C` và `A`.\n\nĐể xây dựng nhịp điệu vanxơ người ta đi tìm các đoạn nhạc có tính chu kỳ trong bản vanxơ Fibonacci. Đoạn nhạc được gọi là có tính chu kỳ nếu như có thể chia nó ra thành $k \\ge 2$ đoạn giống hệt nhau. Ví dụ, đoạn nhạc `GCAGCA` là đoạn có tính chu kỳ, vì nó gồm hai đoạn giống nhau `GCA`.\n\n**Yêu cầu.** Cho trước hai số nguyên dương $u, v$ ($u < v$), hãy xác định độ dài đoạn nhạc dài nhất có tính chu kỳ của *bản nhạc* gồm dãy các nốt nhạc của bản vanxơ Fibonacci bắt đầu từ vị trí $u$ kết thúc ở vị trí $v$.\n\n## Input\n\nVào từ file văn bản `FIBVAL.INP`:\n\n- Dòng thứ nhất chứa số nguyên dương $k$ ($k \\le 100$) là số lượng test;\n- Dòng thứ $i$ trong số $k$ dòng tiếp theo chứa hai số nguyên dương $u_i, v_i$ được ghi cách nhau bởi dấu cách ($u_i < v_i \\le 10^9$) là vị trí bắt đầu và kết thúc của một bản nhạc;\n\n## Output\n\nGhi ra file văn bản `FIBVAL.OUT` $k$ dòng, dòng thứ $i$ chứa một số nguyên là độ dài đoạn nhạc tìm được tương ứng với test thứ $i$. Nếu không tìm được đoạn nào có tính chu kỳ thì ghi ra số `-1`.\n\n## Sample Input\n\n```text\n2\n1 3\n4 10\n```\n\n## Sample Output\n\n```text\n-1\n2\n```\n\n## Subtask\n\n- 50% số tests ứng với 50% số điểm của bài có $u_i < v_i \\le 100$.",
+  "statement_pdf_url": "/pdf/ea439691-e063-46a1-af1a-23a0d1233601.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2012_b4"
+}

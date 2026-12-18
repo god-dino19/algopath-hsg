@@ -1,0 +1,13 @@
+{
+  "id": 1166,
+  "slug": "dtqg_danang2026_bai4",
+  "problem_code": "dtqg_danang2026_bai4",
+  "title": "ĐTQG Đà Nẵng 2026 - Bài 4: Trung thu",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Trung thu năm nay, Trường Phổ thông nội trú TH và THCS Hùng Sơn tổ chức đêm hội trăng rằm cho học sinh. Đây là trường học thuộc xã miền núi nhiều khó khăn của thành phố Đà Nẵng. Trong đêm hội, tiết mục rước đèn ông sao được học sinh mong chờ, bởi nhà trường phát cho mỗi học sinh một chiếc đèn ông sao nhiều màu lấp lánh.\n\nMột nghệ nhân làm lồng đèn nổi tiếng ở Hội An phụ trách công việc chuẩn bị những chiếc đèn. Trong xưởng hiện có $n$ chiếc đèn chưa sơn. Thời gian sơn xong chiếc đèn thứ $i$ là $a_i$ phút, sau đó nghệ nhân mang ra sân phơi ngay và quay lại sơn tiếp các chiếc đèn khác. Sân rộng nên có thể phơi nhiều chiếc đèn cùng lúc. Chiếc đèn thứ $i$ chờ $b_i$ phút mới khô. Nghệ nhân làm việc liên tục và chọn các chiếc đèn ngẫu nhiên để sơn.\n\n**Yêu cầu:** Hãy tính số đèn hoàn thiện nhiều nhất trong thời gian $T$ phút.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n,T$ ($1 \\le n \\le 2 \\times 10^5$; $1 \\le T \\le 10^{15}$).\n- Dòng thứ $i$ của $n$ dòng tiếp theo chứa hai số nguyên $a_i$ và $b_i$ ($1 \\le a_i,b_i \\le 10^9$) mô tả thời gian sơn và phơi khô để hoàn thiện chiếc đèn thứ $i$.\n\n## Output\n\nGhi ra một số nguyên là số đèn nhiều nhất hoàn thiện.\n\n## Sample Input 1\n```text\n5 20\n3 10\n5 4\n2 14\n4 6\n6 3\n```\n\n## Sample Output 1\n```text\n4\n```\n\n## Sample Input 2\n```text\n5 12\n6 6\n3 5\n2 4\n2 3\n2 2\n```\n\n## Sample Output 2\n```text\n4\n```\n\n## Sample Input 3\n```text\n1 5\n3 3\n```\n\n## Sample Output 3\n```text\n0\n```\n\n## Sample Input 4\n```text\n1 5\n3 2\n```\n\n## Sample Output 4\n```text\n1\n```\n\n## Subtask\n\n- 15% số điểm với $n \\le 10$.\n- 20% số điểm với mọi $a_i$ bằng nhau.\n- 25% số điểm với $n \\le 5000$.\n- 40% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/cd8fdab0-67be-446e-9492-e0eb8d194c5c.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_danang2026_bai4"
+}

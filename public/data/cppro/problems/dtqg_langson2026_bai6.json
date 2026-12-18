@@ -1,0 +1,13 @@
+{
+  "id": 1114,
+  "slug": "dtqg_langson2026_bai6",
+  "problem_code": "dtqg_langson2026_bai6",
+  "title": "ĐTQG Lạng Sơn 2026 - Bài 6: Đánh giá vị trí",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Tỉnh Lạng Sơn đang quy hoạch xây dựng một trung tâm thương mại lớn. Hiện tại có $N$ khu dân cư, khu dân cư thứ $i$ có tọa độ $(X_i, Y_i)$ trên mặt phẳng. Ban quản lý dự án đã đưa ra $Q$ vị trí đề xuất để xây dựng trung tâm thương mại. Với mỗi vị trí đề xuất có tọa độ $(U, V)$, người ta cần đánh giá chi phí đi lại. Chi phí đi lại được tính bằng tổng khoảng cách Manhattan từ $N$ khu dân cư đến vị trí đề xuất đó.\n\n**Yêu cầu:** Cho tọa độ $N$ khu dân cư và $Q$ vị trí đề xuất, hãy tính tổng khoảng cách Manhattan cho từng vị trí đề xuất.\n\n## Input\n\nDòng đầu tiên chứa hai số nguyên dương $N$ và $Q$ ($1 \\le N, Q \\le 2 \\times 10^5$).\n\n$N$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $X_i, Y_i$ ($0 \\le X_i, Y_i \\le 10^9$) là tọa độ của một khu dân cư.\n\n$Q$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $U_j, V_j$ ($0 \\le U_j, V_j \\le 10^9$) là tọa độ của vị trí đề xuất thứ $j$.\n\n## Output\n\nGhi ra $Q$ dòng, dòng thứ $j$ là tổng khoảng cách Manhattan tính được cho vị trí đề xuất thứ $j$.\n\n## Sample Input\n\n```\n3 2\n1 2\n5 4\n2 7\n3 4\n0 0\n```\n\n## Sample Output\n\n```\n10\n21\n```\n\n## Note\n\nCó $N = 3$ khu dân cư và $Q = 2$ vị trí đề xuất.\n\n- Truy vấn 1 (Vị trí đề xuất tại $(3,4)$):\n  - Khoảng cách đến khu $(1,2)$:\n\n    $$\n    |1-3| + |2-4| = 2+2 = 4.\n    $$\n\n  - Khoảng cách đến khu $(5,4)$:\n\n    $$\n    |5-3| + |4-4| = 2+0 = 2.\n    $$\n\n  - Khoảng cách đến khu $(2,7)$:\n\n    $$\n    |2-3| + |7-4| = 1+3 = 4.\n    $$\n\n  - Tổng chi phí:\n\n    $$\n    4+2+4=10.\n    $$\n\n- Truy vấn 2 (Vị trí đề xuất tại $(0,0)$):\n  - Khoảng cách đến khu $(1,2)$:\n\n    $$\n    |1-0| + |2-0| = 1+2 = 3.\n    $$\n\n  - Khoảng cách đến khu $(5,4)$:\n\n    $$\n    |5-0| + |4-0| = 5+4 = 9.\n    $$\n\n  - Khoảng cách đến khu $(2,7)$:\n\n    $$\n    |2-0| + |7-0| = 2+7 = 9.\n    $$\n\n  - Tổng chi phí:\n\n    $$\n    3+9+9=21.\n    $$\n\n## Subtask\n\n- **Subtask 1 (30% số điểm):** $N, Q \\le 10^3$.\n- **Subtask 2 (30% số điểm):** Tất cả các điểm (khu dân cư và vị trí đề xuất) đều nằm trên trục hoành ($Y_i = 0$ và $V_j = 0$).\n- **Subtask 3 (40% số điểm):** Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_langson2026_bai6"
+}

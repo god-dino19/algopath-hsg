@@ -1,0 +1,13 @@
+{
+  "id": 2010,
+  "slug": "ts10_khtn2025_bai2",
+  "problem_code": "ts10_khtn2025_bai2",
+  "title": "TS10 Chuyên KHTN Hà Nội 2025 - Bài 2: SODU",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho số nguyên dương N. Hãy tính số dư của <code class=\"language-math math-inline\">2^{3^N}</code> khi chia cho 5.</p>\n\n<p><strong>INPUT</strong></p>\n\n<p>Dòng đầu tiên ghi số nguyên dương <code class=\"language-math math-inline\">N</code> (<code class=\"language-math math-inline\">1 \\le N \\le 10^{9}</code>).</p>\n\n<p><strong>OUTPUT</strong></p>\n\n<p>In ra một số nguyên duy nhất là kết quả của bài toán.</p>\n\n<p><strong>GIỚI HẠN</strong></p>\n\n<ul>\n<li>50% số điểm có <code class=\"language-math math-inline\">N \\le 5</code>.</li>\n<li>50% số điểm còn lại không có ràng buộc gì thêm.</li>\n</ul>\n\n## Sample Input\n\n```text\n2\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n<p><code class=\"language-math math-inline\">3^{2} = 9, 2^{9} = 512, 512</code> chia 5 dư 2</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khtn2025_bai2"
+}

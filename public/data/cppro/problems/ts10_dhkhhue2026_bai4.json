@@ -1,0 +1,13 @@
+{
+  "id": 200,
+  "slug": "ts10_dhkhhue2026_bai4",
+  "problem_code": "ts10_dhkhhue2026_bai4",
+  "title": "TS10 ĐHKH Huế 2026 - Bài 4: Mua hàng",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Phúc nhận được một phiếu mua hàng khuyến mãi nhân dịp lễ 30/4 và Quốc tế lao động 1/5 tại siêu thị Aeon Mall. Phúc có thể chọn một số loại hàng hoá để mua trong ~N~ loại hàng hóa được đánh số từ ~1~ đến ~N~ ~(N \\le 1000)~, hàng hóa thứ ~i~ có trọng lượng ~W_i(W_i \\le 100)~ và giá trị ~V_i (V_i \\le 1000)~. Tuy nhiên, siêu thị Aeon Mall quy định khách hàng có phiếu mua hàng khuyến mãi chỉ được dùng một xe đẩy có trọng lượng ~M (M \\le 1000)~. Hỏi Phúc sẽ chọn những hàng hóa nào để được tổng giá trị lớn nhất mà không vượt quá trọng lượng ~M~ của xe đẩy (mỗi hàng hoá chỉ chọn 1 lần).\n\n## Yêu cầu\n\nHãy cho biết tổng giá trị hàng hoá lớn nhất mà Phúc có thể chọn được.\n\n## Dữ liệu vào\n\n- Dòng đầu chứa hai số nguyên dương ~N (N \\le 1000), M (M \\le 1000)~.\n- ~N~ dòng tiếp theo, dòng thứ i (i = 1..N) ghi hai số nguyên dương ~W_i (W_i \\le 100)~ và ~V_i (V_i \\le 1000)~.\n\n## Dữ liệu ra\n\nGhi ra một số nguyên duy nhất là tổng giá trị hàng hoá lớn nhất mà Phúc chọn được.\n\n## Ví dụ\n\n### Dữ liệu vào\n\n```text\n3 4\n1 4\n2 5\n3 6\n```\n\n### Kết quả\n\n```text\n10\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhkhhue2026_bai4"
+}

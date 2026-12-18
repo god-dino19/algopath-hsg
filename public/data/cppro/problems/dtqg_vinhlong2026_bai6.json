@@ -1,0 +1,13 @@
+{
+  "id": 1049,
+  "slug": "dtqg_vinhlong2026_bai6",
+  "problem_code": "dtqg_vinhlong2026_bai6",
+  "title": "ĐTQG Vĩnh Long 2026 - Bài 6: Bảo vệ môi trường - VBUSS27",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Đến năm 2027, Chiến dịch Hệ thống Quốc gia vận hành Chiến dịch bảo vệ môi trường đã thiết lập hệ thống xe bus của thành phố. Thành phố nơi Hạnh Phúc đang ở là một đồ thị vô hướng gồm có $n$ trạm và $m$ tuyến đường. Thành phố đang có kế hoạch bỏ đi một trạm và tuyến đường đã cũ để xây mới trong tương lai. Là một người thường xuyên sử dụng các phương tiện công cộng cũng như xe bus để bảo vệ môi trường, Hạnh Phúc nhận thấy một số trạm và tuyến đường khi nó bị gỡ bỏ sẽ lập tức ảnh hưởng tới việc đi lại của nhiều người dân.\n\n**Yêu cầu:** Hãy giúp Hạnh Phúc đếm số trạm và số tuyến đường nếu bị gỡ bỏ sẽ có thể làm một vài cặp trạm không thể đi lại được như trước, một cặp trạm được gọi là không thể đi lại được như trước nếu trước khi gỡ bỏ từ $u$ có thể đi được với $v$ nhưng sau khi bỏ đi một trạm hoặc tuyến đường nào đó thì $u$ không thể đi được tới $v$ nữa.\n\n## Input\n\nDữ liệu vào từ file văn bản `VBUSS27.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên dương $n,m$ ($1<n<10^4$, $1<m<10^5$) lần lượt là số trạm và số tuyến đường.\n- $m$ dòng tiếp theo, mỗi dòng chứa hai số nguyên dương $u,v$ ($1\\le u,v\\le n$) là hai trạm xe bus có đường đi trực tiếp tới nhau.\n\n## Output\n\nGhi ra file văn bản `VBUSS27.OUT`:\n\n- Gồm một dòng duy nhất chứa hai số nguyên dương lần lượt là số trạm và số tuyến đường nếu bỏ sẽ ngay lập tức gây ảnh hưởng tới việc đi lại.\n\n## Sample Input\n\n```text\n12 13\n1 9\n3 1\n11 12\n5 11\n12 7\n4 12\n3 8\n6 12\n10 7\n4 3\n10 1\n10 6\n2 9\n```\n\n## Sample Output\n\n```text\n5 5\n```\n\n## Subtask\n\n- 25% số test ứng với 25% số điểm với $n,m\\le10^3$.\n- 75% số test ứng với 75% số điểm với không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2026_bai6"
+}

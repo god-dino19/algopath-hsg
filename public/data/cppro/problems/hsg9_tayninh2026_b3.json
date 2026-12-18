@@ -1,0 +1,13 @@
+{
+  "id": 1830,
+  "slug": "hsg9_tayninh2026_b3",
+  "problem_code": "hsg9_tayninh2026_b3",
+  "title": "HSG9 Tây Ninh 2026 - Bài 3: Nguyên tố đặc biệt",
+  "difficulty": "hard_mid",
+  "full_score": "1550.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Tym là một học sinh rất yêu thích môn toán đặc biệt là các dạng Toán số. Trong một lần giải\nbài tập về số nguyên tố, Tym vô tình phát hiện ra một loại số nguyên tố rất đặc biệt. Tym\ngọi là “<em>Số nguyên tố đặc biệt</em>” khi số đó thỏa mãn các điều kiện sau:</p>\n\n<ul>\n<li><code class=\"language-math math-inline\">N</code> là số nguyên tố. <em>(Số nguyên tố là số tự nhiên lớn hơn 1 và là số chỉ chia hết cho 1\nvà chính nó)</em></li>\n<li>Tổng các chữ số của <code class=\"language-math math-inline\">N</code> cũng là số nguyên tố.</li>\n</ul>\n\n<p>Tym muốn tìm được các “<em>Số nguyên tố đặc biệt</em>” trong một khoảng từ <code class=\"language-math math-inline\">L</code> đến <code class=\"language-math math-inline\">R</code>\n(<code class=\"language-math math-inline\">1 \\le L \\le R \\le 10^{9}</code>).</p>\n\n<p><strong>Yêu cầu:</strong> Em hãy viết chương trình giúp Tym tìm được các “<em>Số nguyên tố đặc biệt</em>” trong\nkhoảng từ <code class=\"language-math math-inline\">L</code> đến R.</p>\n\n<p><strong>Dữ liệu vào:</strong> lấy từ file <code>INP3.INP</code> có cấu trúc như sau:</p>\n\n<ul>\n<li>Một dòng duy nhất chứa 2 số <code class=\"language-math math-inline\">L</code> và <code class=\"language-math math-inline\">R</code> được cách nhau bởi khoảng trắng, thỏa mãn ~R-L\\le10^{7}~.</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra file <code>OUT3.OUT</code> có cấu trúc như sau:</p>\n\n<ul>\n<li>Một dòng duy nhất danh sách các “<em>Số nguyên tố đặc biệt</em>” tìm thấy cách nhau bởi một\nkhoảng trắng.</li>\n</ul>\n\n## Sample Input 1\n\n```text\n10 20\n```\n\n## Sample Output 1\n\n```text\n11\n```\n\n## Sample Input 2\n\n```text\n1 10\n```\n\n## Sample Output 2\n\n```text\n2 3 5 7\n```\n\n## Sample Input 3\n\n```text\n1 30\n```\n\n## Sample Output 3\n\n```text\n2 3 5 7 11 23 29\n```\n\n## Subtask\n\n- 20%: ~R-L\\le10^3~.\n- 30%: ~R-L\\le10^6~.\n- 50%: ~R-L\\le10^{7}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_tayninh2026_b3"
+}

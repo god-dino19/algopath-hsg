@@ -1,0 +1,13 @@
+{
+  "id": 114,
+  "slug": "ts10_laocai2026_bai5",
+  "problem_code": "ts10_laocai2026_bai5",
+  "title": "TS10 Lào Cai 2026 - Bài 5: Đoạn số k đối xứng",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Số đối xứng là số nguyên dương khi viết ngược lại thì vẫn bằng chính nó. Ví dụ: Các số 111, 121, 2, 3, 22322 là các số đối xứng; Các số 123, 113 không phải là số đối xứng.\nCho dãy gồm ~N~ số nguyên dương ~A_1, A_2, \\dots, A_N~ và số nguyên ~K~.\n**Yêu cầu:** Hãy đếm số đoạn con liên tiếp có chỉ số từ ~L~ đến ~R~ (~1 \\le L \\le R \\le N~) của dãy số trên sao cho đoạn đó chứa đúng ~K~ số đối xứng.\n\n## Dữ liệu vào\n- Dòng đầu chứa hai số nguyên ~N, K~ (~0 \\le K \\le N \\le 10^6~).\n- Dòng thứ hai chứa ~N~ số nguyên dương ~A_1, A_2, \\dots, A_N~ (~A_i \\le 10^9, 1 \\le i \\le N~).\n\n## Kết quả\nIn ra số lượng đoạn con liên tiếp có đúng ~K~ số đối xứng.\n\n### Điểm số (Subtasks)\n- **Subtask 1 (30% số điểm):** ~1 \\le N \\le 5 \\cdot 10^3~\n- **Subtask 2 (30% số điểm):** ~1 \\le N \\le 10^5~\n- **Subtask 3 (40% số điểm):** Không ràng buộc gì thêm\n\n## Ví dụ\n\n### Input:\n\n```\n6 2\n11 4 23 88 5 12\n```\n\n### Output:\n\n```\n7\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_laocai2026_bai5"
+}

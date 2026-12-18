@@ -1,0 +1,13 @@
+{
+  "id": 1124,
+  "slug": "dtqg_daklak2026_bai4",
+  "problem_code": "dtqg_daklak2026_bai4",
+  "title": "ĐTQG Đăk Lăk 2026 - Bài 4: TẬP THUẦN KHIẾT",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy $n$ số nguyên dương $a_1, a_2, \\ldots, a_n$ (các phần tử được đánh chỉ số từ $1$ đến $n$, hai phần tử bằng nhau ở hai vị trí khác nhau được coi là phân biệt). Tập con $S$ của dãy được gọi là **thuần khiết** nếu mọi phần tử trong $S$ đều là ước của phần tử lớn nhất trong $S$.\n\nVí dụ: Với dãy số $\\{2, 3, 4\\}$: Có các tập con $\\{2\\}$; $\\{3\\}$; $\\{4\\}$; $\\{2, 3\\}$; $\\{2, 4\\}$; $\\{3, 4\\}$; $\\{2, 3, 4\\}$. Trong đó các tập $\\{2\\}$; $\\{3\\}$; $\\{4\\}$; $\\{2, 4\\}$ là tập thuần khiết.\n\nHãy tính kích thước lớn nhất của một tập thuần khiết là tập con của dãy đã cho (kích thước của tập con là số lượng các phần tử thuộc tập).\n\n## Input\n\n- Dòng đầu chứa số nguyên dương $n$ $(n \\le 10^5)$.\n- Dòng thứ hai chứa $n$ số nguyên dương $a_i$ $(1 \\le a_i \\le 10^{18}, 1 \\le i \\le n)$.\n\nCác số trên một dòng cách nhau bởi một dấu cách.\n\n## Output\n\nIn ra một số nguyên là kích thước lớn nhất của tập thuần khiết tìm được.\n\n## Sample Input 1\n\n```text\n6\n2 3 6 12 4 9\n```\n\n## Sample Output 1\n\n```text\n5\n```\n\n## Note 1\n\nVới dãy số $\\{2, 3, 6, 12, 4, 9\\}$: xét tập con $\\{2, 3, 4, 6, 12\\}$ có phần tử lớn nhất là $12$, các phần tử trong tập con đều là ước của $12$. Vậy tập con $\\{2, 3, 4, 6, 12\\}$ là tập thuần khiết và có kích thước là $5$ thỏa mãn yêu cầu.\n\n## Sample Input 2\n\n```text\n5\n2 3 5 7 11\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Note 2\n\nTất cả các số là nguyên tố phân biệt, không có hai số nào theo quan hệ “một số là ước của số lớn hơn”. Kích thước lớn nhất là $1$.\n\n## Subtask\n\n- Subtask 1 (20%): $n \\le 500$, $a_i \\le 10^6$.\n- Subtask 2 (30%): $n \\le 10^5$, $a_i \\le 10^6$.\n- Subtask 3 (30%): $n \\le 10^5$, $a_i \\le 10^9$.\n- Subtask 4 (20%): $a_i \\le 10^{18}$.",
+  "statement_pdf_url": "/pdf/3db499d5-1073-40f2-afca-0fe8615a6982.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_daklak2026_bai4"
+}

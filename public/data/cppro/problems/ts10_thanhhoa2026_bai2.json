@@ -1,0 +1,13 @@
+{
+  "id": 128,
+  "slug": "ts10_thanhhoa2026_bai2",
+  "problem_code": "ts10_thanhhoa2026_bai2",
+  "title": "TS10 Thanh Hoá 2026 - Bài 2: Số nguyên tố kỳ lạ",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giờ Tin học, Lam tìm hiểu dãy số ~P_1, P_2, P_3 \\dots~ là dãy số nguyên tố được sắp xếp theo thứ tự tăng dần: ~2, 3, 5, 7, 11, \\dots~\nLam gọi một số nguyên tố ~P_i~ (~i \\ge 2~) trong dãy là số nguyên tố kỳ lạ nếu tồn tại một vị trí ~j~ (~1 \\le j \\le i-1~) thỏa mãn:\n~P_i = \\frac{P_j + P_{i+1}}{2}~\n\nNhư vậy, các số nguyên tố kỳ lạ là 5, 7.... Vì: ~5 = \\frac{3+7}{2}~; ~7 = \\frac{3+11}{2}~...\n\nYêu cầu: Bạn hãy giúp Lam đếm số lượng số nguyên tố kỳ lạ trong đoạn ~[a, b]~.\n\n### Dữ liệu vào\nVào từ thiết bị nhập chuẩn (Standard Input) gồm:\n- Dòng đầu tiên chứa một số nguyên dương ~T~ là số lượng đoạn cần đếm.\n- ~T~ dòng tiếp theo, mỗi dòng ghi hai số nguyên dương ~a, b~.\n\n### Dữ liệu ra\nGhi ra thiết bị xuất chuẩn (Standard Output) gồm ~T~ dòng, mỗi dòng ghi một số nguyên là số lượng số nguyên tố kỳ lạ trong đoạn tương ứng.\n\n### Ràng buộc\n- Có 40% số điểm ứng với 40% số test có ~T = 1; a \\le b \\le 10^3~;\n- Có 30% số điểm ứng với 30% số test có ~1 < T \\le 10; a \\le b \\le 10^6~;\n- Có 30% số điểm ứng với 30% số test có ~10 < T \\le 10^5; a \\le b \\le 10^7~.\n\n### Input:\n```\n2\n1 5\n5 11\n```\n\n### Output:\n```\n1\n2\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_thanhhoa2026_bai2"
+}

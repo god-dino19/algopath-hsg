@@ -1,0 +1,50 @@
+[
+  {
+    "id": 5784,
+    "problem_code": "dtqg_dongthap2025_b1",
+    "title": "ĐTQG Đồng Tháp 2025 - Bài 1: Hệ thống",
+    "points": 70.0,
+    "public_slug": "dtqg_dongthap2025_b1",
+    "problem_url": "/problems/dtqg_dongthap2025_b1"
+  },
+  {
+    "id": 5785,
+    "problem_code": "dtqg_dongthap2025_b2",
+    "title": "ĐTQG Đồng Tháp 2025 - Bài 2: Chuỗi DNA",
+    "points": 70.0,
+    "public_slug": "dtqg_dongthap2025_b2",
+    "problem_url": "/problems/dtqg_dongthap2025_b2"
+  },
+  {
+    "id": 5786,
+    "problem_code": "dtqg_dongthap2025_b3",
+    "title": "ĐTQG Đồng Tháp 2025 - Bài 3: Hội thảo tối ưu hóa",
+    "points": 60.0,
+    "public_slug": "dtqg_dongthap2025_b3",
+    "problem_url": "/problems/dtqg_dongthap2025_b3"
+  },
+  {
+    "id": 5787,
+    "problem_code": "dtqg_dongthap2025_b4",
+    "title": "ĐTQG Đồng Tháp 2025 - Bài 4: Hoán vị",
+    "points": 70.0,
+    "public_slug": "dtqg_dongthap2025_b4",
+    "problem_url": "/problems/dtqg_dongthap2025_b4"
+  },
+  {
+    "id": 5788,
+    "problem_code": "dtqg_dongthap2025_b5",
+    "title": "ĐTQG Đồng Tháp 2025 - Bài 5: Cứu hộ",
+    "points": 70.0,
+    "public_slug": "dtqg_dongthap2025_b5",
+    "problem_url": "/problems/dtqg_dongthap2025_b5"
+  },
+  {
+    "id": 5789,
+    "problem_code": "dtqg_dongthap2025_b6",
+    "title": "ĐTQG Đồng Tháp 2025 - Bài 6: Tạo đồ thị",
+    "points": 60.0,
+    "public_slug": "dtqg_dongthap2025_b6",
+    "problem_url": "/problems/dtqg_dongthap2025_b6"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 1080,
+  "slug": "hsg12_hanoi2027_b5",
+  "problem_code": "hsg12_hanoi2027_b5",
+  "title": "HSG12 Hà Nội 2027 - Bài 5: Chia nhóm",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số gồm $N$ số nguyên $A_1,A_2,\\ldots,A_N$. Cần chia dãy thành các nhóm thoả mãn:\n\n- Mỗi nhóm chứa ít nhất một phần tử;\n- Mỗi nhóm là các phần tử liên tiếp;\n- Mỗi phần tử thuộc đúng một nhóm;\n- Không có giá trị nào xuất hiện trong nhiều hơn $2$ nhóm.\n\nVí dụ: $A=[1,2,1,1,1,2]$, có thể chia thành $4$ nhóm\n\n```text\n[1] | [2] | [1,1,1] | [2]\n```\n\nCách chia không đúng là:\n\n```text\n[1] | [2] | [1,1] | [1,2]\n```\n\nvì số $1$ xuất hiện ở $3$ nhóm.\n\n**Yêu cầu:** Hãy tìm cách chia dãy số ra được nhiều nhóm nhất. In ra số lượng nhóm nhiều nhất có thể chia thoả mãn yêu cầu.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `CHIANHOM.INP`:\n\n- Dòng đầu tiên chứa số nguyên dương $N$ $(1 \\le N \\le 2 \\times 10^5)$;\n- Dòng thứ hai chứa $N$ số nguyên $A_1,A_2,\\ldots,A_N$ $(|A_i| \\le 10^9)$.\n\n## Output\n\nKết quả ghi ra tệp văn bản `CHIANHOM.OUT`:\n\n- Một số nguyên dương là số lượng nhóm nhiều nhất chia được.\n\n## Sample Input\n\n```text\n5\n1 2 1 2 1\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Note\n\nCó thể chia dãy thành ba nhóm hợp lệ là:\n\n```text\n[1] | [2] | [1,2,1]\n```\n\nGiá trị $1$ và $2$ đều chỉ xuất hiện trong hai nhóm. Không thể chia dãy thành bốn nhóm hợp lệ.\n\nCách chia khác cũng thoả mãn:\n\n```text\n[1,2,1] | [2] | [1]\n```\n\n## Subtask\n\n- Có $30\\%$ số test ứng với $30\\%$ số điểm có $N \\le 20$;\n- $30\\%$ số test khác ứng với $30\\%$ số điểm dãy số đã cho theo thứ tự không giảm;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có $N \\le 2000$;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hanoi2027_b5"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 4339,
+    "problem_code": "hsg12_tphochiminh2026_b1",
+    "title": "HSG12 Thành phố Hồ Chí Minh 2026 - Bài 1: Biên độ",
+    "points": 70.0,
+    "public_slug": "hsg12_tphochiminh2026_b1",
+    "problem_url": "/problems/hsg12_tphochiminh2026_b1"
+  },
+  {
+    "id": 4340,
+    "problem_code": "hsg12_tphochiminh2026_b2",
+    "title": "HSG12 Thành phố Hồ Chí Minh 2026 - Bài 2: Lễ hội",
+    "points": 70.0,
+    "public_slug": "hsg12_tphochiminh2026_b2",
+    "problem_url": "/problems/hsg12_tphochiminh2026_b2"
+  },
+  {
+    "id": 4341,
+    "problem_code": "hsg12_tphochiminh2026_b3",
+    "title": "HSG12 Thành phố Hồ Chí Minh 2026 - Bài 3: Tiếp sức",
+    "points": 60.0,
+    "public_slug": "hsg12_tphochiminh2026_b3",
+    "problem_url": "/problems/hsg12_tphochiminh2026_b3"
+  }
+]

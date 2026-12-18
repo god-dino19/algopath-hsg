@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4625,
+    "problem_code": "dtqg_daklak2025_bai1",
+    "title": "ĐTQG Đăk Lăk 2025 - Bài 1: Số học",
+    "points": 60.0,
+    "public_slug": "dtqg_daklak2025_bai1",
+    "problem_url": "/problems/dtqg_daklak2025_bai1"
+  },
+  {
+    "id": 4626,
+    "problem_code": "dtqg_daklak2025_bai2",
+    "title": "ĐTQG Đăk Lăk 2025 - Bài 2: Tổ hợp tên lửa",
+    "points": 70.0,
+    "public_slug": "dtqg_daklak2025_bai2",
+    "problem_url": "/problems/dtqg_daklak2025_bai2"
+  },
+  {
+    "id": 4627,
+    "problem_code": "dtqg_daklak2025_bai3",
+    "title": "ĐTQG Đăk Lăk 2025 - Bài 3: Tham quan",
+    "points": 70.0,
+    "public_slug": "dtqg_daklak2025_bai3",
+    "problem_url": "/problems/dtqg_daklak2025_bai3"
+  },
+  {
+    "id": 4628,
+    "problem_code": "dtqg_daklak2025_bai4",
+    "title": "ĐTQG Đăk Lăk 2025 - Bài 4: Mã kiểm soát",
+    "points": 60.0,
+    "public_slug": "dtqg_daklak2025_bai4",
+    "problem_url": "/problems/dtqg_daklak2025_bai4"
+  },
+  {
+    "id": 4629,
+    "problem_code": "dtqg_daklak2025_bai5",
+    "title": "ĐTQG Đăk Lăk 2025 - Bài 5: Trang sức",
+    "points": 70.0,
+    "public_slug": "dtqg_daklak2025_bai5",
+    "problem_url": "/problems/dtqg_daklak2025_bai5"
+  },
+  {
+    "id": 4630,
+    "problem_code": "dtqg_daklak2025_bai6",
+    "title": "ĐTQG Đăk Lăk 2025 - Bài 6: Nâng cấp thành phố",
+    "points": 70.0,
+    "public_slug": "dtqg_daklak2025_bai6",
+    "problem_url": "/problems/dtqg_daklak2025_bai6"
+  }
+]

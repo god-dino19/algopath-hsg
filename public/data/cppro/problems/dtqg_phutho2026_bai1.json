@@ -1,0 +1,13 @@
+{
+  "id": 1139,
+  "slug": "dtqg_phutho2026_bai1",
+  "problem_code": "dtqg_phutho2026_bai1",
+  "title": "ĐTQG Phú Thọ 2026 - Bài 1: Dãy con",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một số nguyên dương $n$ và dãy gồm $n$ số nguyên dương $a_1, a_2, \\ldots, a_n$. Một \"dãy con không kề nhau\" là dãy được tạo ra bằng cách chọn ra một số phần tử của dãy sao cho không có hai phần tử nào được chọn có vị trí ban đầu kề nhau.\n\nHãy chọn ra một dãy con không kề nhau sao cho thỏa mãn hai điều kiện sau:\n\n- Tổng các phần tử được chọn là một số lẻ;\n- Tổng các phần tử được chọn là lớn nhất có thể.\n\n## Input\n\n- Dòng $1$ chứa số nguyên dương $n$ $(1 \\le n \\le 10^5)$;\n- Dòng $2$ chứa $n$ số nguyên dương $a_1, a_2, \\ldots, a_n$ $(1 \\le a_i \\le 10^9, i = 1, 2, \\ldots, n)$.\n\n## Output\n\nMột số nguyên là tổng lẻ lớn nhất tìm được. Nếu không tìm được dãy con thỏa mãn, xuất $-1$.\n\n## Sample Input\n\n```text\n5\n2 3 4 5 1\n```\n\n## Sample Output\n\n```text\n7\n```\n\n## Note\n\nChọn dãy $\\{2,4,1\\}$ có tổng lẻ và không có hai phần tử được chọn nào kề nhau. Đây là dãy có tổng lớn nhất thỏa mãn.\n\n## Subtask\n\n- Subtask 1 (25% số điểm): $n \\le 20$;\n- Subtask 2 (35% số điểm): $n \\le 2000, a_i \\le 1000$;\n- Subtask 3 (40% số điểm): Không có thêm ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_phutho2026_bai1"
+}

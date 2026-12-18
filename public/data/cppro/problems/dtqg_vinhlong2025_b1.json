@@ -1,0 +1,13 @@
+{
+  "id": 2110,
+  "slug": "dtqg_vinhlong2025_b1",
+  "problem_code": "dtqg_vinhlong2025_b1",
+  "title": "ĐTQG Vĩnh Long 2025 - Bài 1: Nguyên tố",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Số nguyên tố là số tự nhiên lớn hơn 1, chỉ có đúng hai ước số dương là 1 và chính nó. Cho hai số nguyên dương ~X~ và ~Y~.\n\n**Yêu cầu:** Hãy đếm trong đoạn từ ~X~ đến ~Y~ có bao nhiêu số thỏa mãn: số lượng các ước của nó là số nguyên tố.\n\n## Input\n\nVào từ file văn bản `ANGUYENTO.INP` gồm:\n\n- Dòng thứ nhất chứa số ~T~ (~T \\le  10^{5}~) là số lượng các đoạn cần đếm;\n- ~T~ dòng tiếp theo, mỗi dòng chứa hai số nguyên dương ~X~ và ~Y~ (~1 \\le  X \\le  Y \\le  10^{6}~).\n\nCác số trên cùng dòng cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `ANGUYENTO.OUT` gồm ~T~ dòng, mỗi dòng gồm một số nguyên duy nhất là kết quả cần tìm.\n\n## Sample Input\n\n```text\n2\n1 5\n10 50\n```\n\n## Sample Output\n\n```text\n4\n14\n```\n\n## Note\n\n*Xét trường hợp ~X = 1, Y = 5~: Số 1 có 1 ước (số ước không phải nguyên tố); Số 2 có 2 ước (số ước là nguyên tố); Số 3 có 2 ước (số ước là nguyên tố); Số 4 có 3 ước (số ước là nguyên tố); Số 5 có 2 ước (số ước là nguyên tố). Kết quả: 4.*\n\n## Ràng buộc\n\n- Subtask 1: Có ~6/14~ test có ~T \\le  10^{2}, 1 \\le  X \\le  Y \\le  10^{3}~;\n- Subtask 2: Có ~4/14~ test có ~T \\le  10^{3}, 1 \\le  X \\le  Y \\le  2\\times 10^{3}~;\n- Subtask 3: Số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2025_b1"
+}

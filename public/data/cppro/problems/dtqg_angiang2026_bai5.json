@@ -1,0 +1,13 @@
+{
+  "id": 857,
+  "slug": "dtqg_angiang2026_bai5",
+  "problem_code": "dtqg_angiang2026_bai5",
+  "title": "ĐTQG An Giang 2026 - Vòng 2 - Bài 5: Ball",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice có ~N~ viên bi được xếp theo một hàng ngang. Viên bi thứ ~i~ ~(i \\le N)~ đang ở vị trí ~A[i]~. Trên hàng ngang có ~M~ cái hố, cái hố thứ ~i~ ~(i \\le M)~ ở vị trí ~B[i]~.\n\nAlice có thể thực hiện ~2~ thao tác sau:\n\n- Đẩy vị trí của tất cả viên bi lên ~1~ đơn vị: ~A[i] = A[i] + 1~ ~(i \\le N)~.\n- Lùi vị trí của tất cả viên bi xuống ~1~ đơn vị: ~A[i] = A[i] - 1~ ~(i \\le N)~.\n\nNếu viên bi trùng với vị trí của hố thì viên bi đó sẽ rơi vào hố mà biến mất. Alice thắc mắc cần ít nhất bao nhiêu thao tác để tất cả viên bi biến mất.\n\nYêu cầu: Tìm số thao tác ít nhất để tất cả viên bi đều biến mất.\n\n## Input\n\n- Dòng đầu chứa ~2~ số nguyên ~N,M~ ~(N,M \\le 2 \\times 10^5)~.\n- Dòng tiếp theo chứa ~N~ số nguyên, số nguyên thứ ~i~ ~(i \\le N)~ là ~A[i]~ ~(A[i] \\le 10^9)~.\n- Dòng kế tiếp chứa ~M~ số nguyên, số nguyên thứ ~i~ ~(i \\le M)~ là ~B[i]~ ~(B[i] \\le 10^9)~.\n\n## Output\n\nMột dòng duy nhất là số thao tác ít nhất để tất cả viên bi biến mất.\n\n## Sample Input\n\n```\n2 2\n3 98\n1 101\n```\n\n## Sample Output\n\n```\n7\n```\n\n## Subtask\n\n- ~30\\%~ số điểm ứng với ~N = 2~.\n- ~40\\%~ số điểm ứng với ~M = 2~ và ~B[1] < A[1],A[2],\\ldots,A[N] < B[2]~.\n- ~30\\%~ số điểm còn lại không bị ràng buộc.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2026_bai5"
+}

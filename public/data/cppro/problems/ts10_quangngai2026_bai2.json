@@ -1,0 +1,13 @@
+{
+  "id": 124,
+  "slug": "ts10_quangngai2026_bai2",
+  "problem_code": "ts10_quangngai2026_bai2",
+  "title": "TS10 Quảng Ngãi 2026 - Bài 2",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "Số chính phương là số nguyên không âm mà có thể viết dưới dạng bình phương của một số nguyên.\nVí dụ: các số 9, 16, 36 là các số chính phương.\n\nCho một hình chữ nhật có diện tích là ~S~.\n\n**Yêu cầu:** Tìm chu vi lớn nhất của hình chữ nhật trên thỏa mãn đồng thời cả hai điều kiện sau:\n- Chiều rộng ~n~ và chiều dài ~m~ (~n \\le m~) của hình chữ nhật là các số nguyên dương.\n- Chu vi của hình chữ nhật là số chính phương.\n\n## Input\nMột dòng chứa số nguyên dương ~S~ (~1 \\le S \\le 10^{12}~).\n\n## Output\nGhi một số nguyên là chu vi lớn nhất thỏa mãn điều kiện bài toán. Nếu không có hình chữ nhật nào thỏa mãn điều kiện bài toán thì ghi `-1`.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 60% | ~S \\le 10^3~ |\n| 2 | 20% | ~S \\le 10^6~ |\n| 3 | 20% | ~S \\le 10^{12}~ |\n\n## Sample Input 1\n```text\n12\n```\n\n## Sample Output 1\n```text\n16\n```\n\n## Sample Input 2\n```text\n20\n```\n\n## Sample Output 2\n```text\n-1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangngai2026_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1637,
+  "slug": "voi2009_b2",
+  "problem_code": "voi2009_b2",
+  "title": "VOI 09 Bài 2: Nút st - xung yếu",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Bản đồ giao thông của hành tinh X bao gồm $$n$$ thành phố được đánh số từ $$1$$ đến $$n$$ và $$m$$ đoạn đường một chiều nối các cặp thành phố, giữa hai thành phố bất kỳ có không quá một đoạn đường cùng chiều nối chúng.\n\nThành phố $$s$$ là thủ đô của hành tinh, từ đó có thể di chuyển theo các đoạn đường nối giữa các thành phố để đến bất cứ thành phố nào trong số các thành phố còn lại.\n\nThành phố $$t$$ là một điểm du lịch ưa thích của người dân thủ đô. Hàng năm có một lượng lớn người dân thủ đô đến nghỉ ngơi tại điểm du lịch hấp dẫn này. Vì thế, trong các mùa du lịch ách tắc giao thông trên đường đi từ $$s$$ đến $$t$$ thường xuyên xảy ra tại một số nút giao thông. Do đó, Bộ Giao thông của hành tinh X muốn xác định các nút giao thông này.\n\nTa nói thành phố $$a$$ ($$a \\ne s$$ và $$a \\ne t$$) là nút **st-xung yếu** nếu mọi đường đi từ $$s$$ đến $$t$$ đều phải đi qua $$a$$.\n\n![fe343239a05155b546ff0f148000a3e039004053.png](/martor/d571054d-a1fc-4cbd-ae3c-022b3e78092f.png)\n\nYêu cầu: Hãy xác định số lượng các nút st-xung yếu .\n\n## Input\n\n- Dòng đầu tiên chứa 4 số nguyên dương $$n, m, s, t$$ ($$3 \\le n \\le 10^4, m \\le 10^5$$);\n- $$m$$ dòng tiếp theo mô tả sơ đồ giao thông trên hành tinh X: Dòng thứ $$i$$ chứa hai số nguyên $$u_i, v_i$$ cho biết có đoạn đường một chiều đi từ thành phố $$u_i$$ đến thành phố $$v_i$$, $$i = 1, 2, \\ldots, m$$. Các số liền tiếp trên cùng dòng được ghi cách nhau bởi ít nhất một dấu cách.\n\n## Output\n\n- Một số nguyên duy nhất là số lượng nút **st-xung yếu**.\n\n## Subtask\n\n60% số tests ứng với 60% số điểm của bài có $$3 \\le n \\le 100$$.\n\n## Sample Input\n\n```\n7 10 1 5\n1 2\n1 3\n2 4\n3 4\n4 5\n5 6\n6 2\n6 7\n7 3\n7 5\n```\n\n## Sample Output\n\n```\n1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2009_b2"
+}

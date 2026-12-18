@@ -1,0 +1,13 @@
+{
+  "id": 2257,
+  "slug": "hsg12_quangninh2027_b3",
+  "problem_code": "hsg12_quangninh2027_b3",
+  "title": "HSG12 Quảng Ninh 2027 - Bài 3: Chia dãy",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy gồm ~n~ số nguyên dương ~a_1,a_2,\\ldots,a_n~. Hãy chia dãy thành một số **dãy con liên tiếp**, mỗi phần tử thuộc đúng một dãy con, sao cho trong mỗi dãy con **không** có hai phần tử ở hai vị trí khác nhau mà tích của chúng là số chính phương. Nói cách khác, với mọi cặp vị trí ~i<j~ cùng nằm trong một dãy con, ta phải có:\n\n~a_i\\cdot a_j\\ne k^2;\\forall k\\in\\mathbb Z~\n\n**Yêu cầu:** Hãy tìm số dãy con ít nhất có thể chia được.\n\n## Input\n\n**Dữ liệu:** Vào từ tệp văn bản `spl.inp`\n\n- Dòng 1: ghi số nguyên ~n~ (~1\\le n\\le 2\\cdot 10^5~) là số phần tử của dãy;\n- Dòng 2: ghi ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ (~1\\le a_i\\le 10^6;i=1,2,\\ldots,n~).\n\nCác số trên cùng một dòng cách nhau một dấu cách.\n\n## Output\n\n**Kết quả:** Ghi ra tệp văn bản `spl.out`\n\n- Một số nguyên duy nhất là số dãy con ít nhất.\n\n## Sample Input 1\n\n```text\n7\n3 12 5 20 7 2 8\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Sample Input 2\n\n```text\n7\n1 2 2 1 1 1 1\n```\n\n## Sample Output 2\n\n```text\n5\n```\n\n## Giải thích ví dụ\n\n- **Ví dụ 1:** ~3\\cdot12=36=6^2;5\\cdot20=100=10^2;2\\cdot8=16=4^2~ đều là số chính phương. Một cách chia tối ưu: ~3~; ~12,5~; ~20,7,2~; ~8~ – gồm 4 dãy con.\n- **Ví dụ 2:** ~1\\cdot1=1;2\\cdot2=2^2~ đều là số chính phương. Một cách chia tối ưu: ~1,2~; ~2,1~; ~1~; ~1~; ~1~ – gồm 5 dãy con.\n\n## Subtask\n\n- Ràng buộc 1: Có 30% số test ứng với 30% số điểm của bài có ~n=2;1\\le a_1,a_2\\le 2~;\n- Ràng buộc 2: 20% số test khác ứng với 20% số điểm của bài có ~1\\le a_i\\le 2,\\forall i=1,2,\\ldots,n~;\n- Ràng buộc 3: 20% số test khác ứng với 20% số điểm của bài có ~a_i~ là số nguyên tố với mọi ~i=1,2,\\ldots,n~;\n- Ràng buộc 4: 30% số test còn lại ứng với 30% số điểm của bài không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_quangninh2027_b3"
+}

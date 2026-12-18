@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1905,
+    "problem_code": "dtqg_hungyen2026_bai1",
+    "title": "ĐTQG Hưng Yên 2026 - Bài 1: Chia bút thưởng",
+    "points": 70.0,
+    "public_slug": "dtqg_hungyen2026_bai1",
+    "problem_url": "/problems/dtqg_hungyen2026_bai1"
+  },
+  {
+    "id": 1906,
+    "problem_code": "dtqg_hungyen2026_bai2",
+    "title": "ĐTQG Hưng Yên 2026 - Bài 2: Dán băng rôn",
+    "points": 70.0,
+    "public_slug": "dtqg_hungyen2026_bai2",
+    "problem_url": "/problems/dtqg_hungyen2026_bai2"
+  },
+  {
+    "id": 1907,
+    "problem_code": "dtqg_hungyen2026_bai3",
+    "title": "ĐTQG Hưng Yên 2026 - Bài 3: Mê cung một chiều",
+    "points": 60.0,
+    "public_slug": "dtqg_hungyen2026_bai3",
+    "problem_url": "/problems/dtqg_hungyen2026_bai3"
+  }
+]

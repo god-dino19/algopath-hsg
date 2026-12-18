@@ -1,0 +1,13 @@
+{
+  "id": 1795,
+  "slug": "hsg9_hungyen2026_b3",
+  "problem_code": "hsg9_hungyen2026_b3",
+  "title": "HSG9 Hưng Yên 2026 - Bài 3: Bia đá Xích Đằng",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Văn Miếu Xích Đằng (tọa lạc tại phường Sơn Nam, tỉnh Hưng Yên) được mệnh danh là biểu tượng của nền văn hiến và tinh thần hiếu học Hưng Yên. Nơi đây hiện còn lưu giữ 9 tấm bia đá quý giá ghi danh 161 vị đại khoa của trấn Sơn Nam xưa.\n\nTrong quá trình tu bổ và nghiên cứu văn bia, các nhà khảo cổ phát hiện một bản văn bia cổ có chứa một dòng kí tự ~S~ bí ẩn, bao gồm các kí tự chữ cái Latin và các kí tự chữ số.\n\nTheo quan niệm của người xưa, “Con số may mắn” giúp sĩ tử đỗ đạt là một số nguyên dương đối xứng lớn nhất có trong dòng kí tự đó.\n\n**Yêu cầu:** Cho xâu kí tự ~S~ gồm các kí tự chữ cái Latin (‘a’-‘z’, ‘A’-‘Z’) và các kí tự chữ số (‘0’-‘9’). Tìm số đối xứng lớn nhất được tạo nên từ các kí tự số liên tiếp có trong xâu ~S~, không bao gồm các chữ số “0” không có nghĩa. Nếu không có số đối xứng nào thì in ra -1.\n\nXét nguyên từng cụm chữ số liên tiếp tối đại. Bỏ các chữ số 0 ở đầu cụm trước khi kiểm tra đối xứng; không được lấy một đoạn con của cụm.\n\n## Input\n\nMột dòng duy nhất chứa xâu ~S~ (độ dài xâu ~S~ không quá ~10^5~ kí tự). Dữ liệu vào từ tệp `BIA.INP`.\n\n## Output\n\nSố đối xứng lớn nhất tìm được. Nếu không có, ghi -1. Kết quả ghi ra tệp `BIA.OUT`.\n\n## Subtask\n\n- Subtask 1 (50% số điểm): Độ dài xâu ~S~ không quá 255 kí tự, số tạo được trong xâu có không quá 18 chữ số.\n- Subtask 2 (30% số điểm): Độ dài xâu ~S~ không quá ~10^5~ kí tự, số tạo được trong xâu có không quá 18 chữ số.\n- Subtask 3 (20% số điểm): Độ dài xâu ~S~ không quá ~10^5~ kí tự, số tạo được trong xâu có thể rất lớn.\n\n**Ví dụ** *(Mỗi dòng trong bảng sau là một test độc lập):*\n\n## Sample Input 1\n\n```text\nsonnam13331hungyen0990\n```\n\n## Sample Output 1\n\n```text\n13331\n```\n\n## Sample Input 2\n\n```text\nvan5bia009009asonam\n```\n\n## Sample Output 2\n\n```text\n9009\n```\n\n## Sample Input 3\n\n```text\nlequydonhunghasonnam\n```\n\n## Sample Output 3\n\n```text\n-1\n```\n\n## Note\n\n- Các số có trong xâu là 13331 và 990. Trong đó 13331 là số đối xứng còn 990 không là số đối xứng, nên kết quả là 13331.\n- Các số có trong xâu là 5 và 9009. Trong đó 5 và 9009 đều là số đối xứng. Số 9009 là số đối xứng lớn nhất nên kết quả là 9009.\n- Không có số đối xứng nào trong xâu nên kết quả là -1",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hungyen2026_b3"
+}

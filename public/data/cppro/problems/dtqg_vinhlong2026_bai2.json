@@ -1,0 +1,13 @@
+{
+  "id": 1045,
+  "slug": "dtqg_vinhlong2026_bai2",
+  "problem_code": "dtqg_vinhlong2026_bai2",
+  "title": "ĐTQG Vĩnh Long 2026 - Bài 2: Phân Bổ Dữ Liệu - BDARR27",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Vào năm 2027, Trung tâm Điều hành Vệ tinh Quốc gia ghi nhận một chuỗi tín hiệu cảm biến tần số cao được gửi về từ Vệ tinh Không gian số \"VNASAT-2027\". Dữ liệu nhận được là một dãy gồm $n$ gói thông tin số nguyên $A=(a_1,a_2,\\ldots,a_n)$, biểu thị mức độ nhiễu tín hiệu ở từng mốc thời gian liên tiếp.\n\nĐể giải mã được tọa độ chính xác của Vệ tinh, hệ thống máy chủ cần phân chia toàn bộ dãy tín hiệu này thành đúng $k$ chuỗi con liên tiếp sao cho mỗi chuỗi con chứa ít nhất một gói dữ liệu. Các chuỗi con được đánh số thứ tự từ $1$ đến $k$ theo chiều thời gian thu nhận. Hệ thống sẽ thực hiện giải mã tín hiệu bằng cách áp dụng bộ khuếch đại tần số phân tầng: Các gói dữ liệu nằm ở chuỗi con thứ $j$ ($1\\le j\\le k$) sẽ được nhân với hệ số khuếch đại đúng bằng $j$. Tổng năng lượng giải mã thu được từ toàn bộ chuỗi tín hiệu được tính bằng công thức:\n\n$$\n\\sum_{i=1}^{n}(a_i\\times b_i)\n=\na_1\\times b_1+a_2\\times b_2+\\ldots+a_n\\times b_n\n$$\n\nTrong đó $b_i$ là chỉ số của chuỗi con chứa gói dữ liệu thứ $i$.\n\nNhiễu tín hiệu có thể có giá trị âm hoặc dương. Do giới hạn về thời gian xử lý thực tế của Vệ tinh trong năm 2027, các kỹ sư lập trình cần tìm một phương án phân chia dãy tín hiệu $A$ thành $k$ đoạn liên tiếp sao cho tổng năng lượng giải mã $S$ đạt giá trị lớn nhất có thể. Ban Tổ chức kỳ thi Học sinh giỏi Tin học năm 2027 yêu cầu bạn lập trình giải quyết bài toán tối ưu hóa nguồn lực không gian số này.\n\n**Yêu cầu:** Hãy tìm cách chia dãy thành $k$ đoạn liên tiếp sao cho tổng giá trị hiệu quả thu được là lớn nhất.\n\n## Input\n\nDữ liệu vào từ file văn bản `BDARR27.INP` gồm:\n\n- Dòng 1 chứa hai số nguyên dương $n,k$ ($1\\le k\\le n\\le10^5$).\n- Dòng 2 chứa $n$ số nguyên $a_1,a_2,\\ldots,a_n$ ($\\forall i: |a_i|\\le10^9$). Các số trên một dòng được ghi cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `BDARR27.OUT` một số nguyên duy nhất là giá trị cách chia lớn nhất tìm được.\n\n## Sample Input\n\n```text\n9 3\n-6 5 -7 5 1 -3 -2 3 5\n```\n\n## Sample Output\n\n```text\n18\n```\n\n## Note\n\nVí dụ dãy $A=(-6,5,-7,5,1,-3,-2,3,5)$ và hai cách chia dãy thành $k=3$ đoạn:\n\n```text\n[-6 5 -7] × 1 | [5 1 -3 -2] × 2 | [3 5] × 3 = 18\n\n[-6 5] × 1 | [-7 5 1 -3] × 2 | [-2 3 5] × 3 = 9\n```\n\n## Subtask\n\n- 48% số test ứng với 48% số điểm với $n\\le10^2$.\n- 52% số test ứng với số điểm còn lại.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2026_bai2"
+}

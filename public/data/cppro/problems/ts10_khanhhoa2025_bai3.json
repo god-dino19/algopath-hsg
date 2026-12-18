@@ -1,0 +1,13 @@
+{
+  "id": 2055,
+  "slug": "ts10_khanhhoa2025_bai3",
+  "problem_code": "ts10_khanhhoa2025_bai3",
+  "title": "TS10 Khánh Hòa 2025 - Bài 3",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho dãy <code class=\"language-math math-inline\">A</code> gồm <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code>.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy cho biết trong dãy <code class=\"language-math math-inline\">A</code> có bao nhiêu phần tử có số lượng ước nguyên dương là số lẻ?</p>\n\n<p><strong>Dữ liệu vào:</strong> Từ tệp văn bản <code>CAU3.INP</code>:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{6}</code>);</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">1 \\le a_{i} \\le 10^{18}</code>; <code class=\"language-math math-inline\">1 \\le i \\le n</code>).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi vào tệp văn bản <code>CAU3.OUT</code> một số nguyên duy nhất cho biết kết quả bài toán.</p>\n\n## Sample Input\n\n```text\n4\n4 12 15 1\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\n<p>Số 4 có 3 ước nguyên dương là 1, 2, 4.<br/>Số 12 có 6 ước nguyên dương là 1, 2, 3, 4, 6, 12.<br/>Số 15 có 4 ước nguyên dương là 1, 3, 5, 15.<br/>Số 1 có 1 ước nguyên dương là 1.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 50% test tương ứng với 50% số điểm có <code class=\"language-math math-inline\">n \\le 10^{3}, a_{i} \\le 10^{3}</code>;</li>\n<li>Có 30% test khác tương ứng với 30% số điểm có <code class=\"language-math math-inline\">n \\le 10^{4}, a_{i} \\le 10^{6}</code>;</li>\n<li>Có 20% test còn lại tương ứng với 20% số điểm không có ràng buộc gì thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khanhhoa2025_bai3"
+}

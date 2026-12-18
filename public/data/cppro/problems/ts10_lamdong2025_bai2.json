@@ -1,0 +1,13 @@
+{
+  "id": 2026,
+  "slug": "ts10_lamdong2025_bai2",
+  "problem_code": "ts10_lamdong2025_bai2",
+  "title": "TS10 Lâm Đồng 2025 - Bài 2: Chi phí",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong dây chuyền lắp ráp linh kiện của nhà máy, một rô bốt sẽ có hai trạng thái là <em><strong>hoạt động</strong></em>\nvà <em><strong>chờ</strong></em>. Chi phí cho một phút khi <em>hoạt động</em> của rô bốt là <code class=\"language-math math-inline\">a</code> nghìn đồng và <em>chờ</em> là <code class=\"language-math math-inline\">b</code> nghìn\nđồng, rô bốt cần thời gian <code class=\"language-math math-inline\">c</code> phút để hoàn thành một sản phẩm. Viết chương trình tính tổng chi phí để\nhoàn thành đủ <code class=\"language-math math-inline\">d</code> sản phẩm trong thời gian <code class=\"language-math math-inline\">e</code> phút.</p>\n\n<p><strong>Dữ liệu vào:</strong> Nhập từ bàn phím 5 (năm) số tự nhiên, mỗi số trên một dòng theo thứ tự <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>, <code class=\"language-math math-inline\">c</code>, <code class=\"language-math math-inline\">d</code>,\n<code class=\"language-math math-inline\">e</code> (<code class=\"language-math math-inline\">1 \\le a,b,c,d,e \\le 10^9,\\ e \\ge cd</code>).</p>\n\n<p><strong>Dữ liệu ra:</strong> Xuất ra màn hình tổng chi phí tính được.</p>\n\n## Sample Input\n\n```text\n100\n10\n2\n10\n30\n```\n\n## Sample Output\n\n```text\n2100\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_lamdong2025_bai2"
+}

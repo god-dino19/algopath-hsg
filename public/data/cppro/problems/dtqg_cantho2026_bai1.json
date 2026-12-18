@@ -1,0 +1,13 @@
+{
+  "id": 893,
+  "slug": "dtqg_cantho2026_bai1",
+  "problem_code": "dtqg_cantho2026_bai1",
+  "title": "ĐTQG Cần Thơ 2026 - Bài 1: Robot vận chuyển",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Để triển khai mô hình giao hàng tự động bằng robot, một công ty vận chuyển đã tiến hành một mô phỏng thử nghiệm như sau:\n\n- Tuyến đường vận chuyển được biểu diễn là một đoạn thẳng có tọa độ từ $1$ đến $n$ trên trục tọa độ $Ox$, trên đó có $k$ **điểm cấm**.\n- Từ một điểm xuất phát ban đầu, robot sẽ di chuyển theo các chỉ thị là một xâu ký tự, mỗi ký tự là một chỉ thị được mô tả như sau:\n  - `L`: Robot di chuyển về phía bên trái so với vị trí hiện tại $1$ đơn vị.\n  - `R`: Robot di chuyển về phía bên phải so với vị trí hiện tại $1$ đơn vị.\n\nMột điểm xuất phát được gọi là **hợp lệ** nếu:\n\n- Có tọa độ nguyên và không phải là điểm cấm.\n- Trong suốt quá trình di chuyển theo chỉ thị, robot chỉ được phép di chuyển trong phạm vi từ $1$ đến $n$ và không di chuyển vào bất kỳ điểm cấm nào.\n\nHãy giúp công ty đếm số lượng điểm xuất phát hợp lệ.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên $n$ và $k$ — độ dài tuyến đường và số điểm cấm.\n- Dòng thứ hai chứa một xâu ký tự cho biết các chỉ thị (xâu khác rỗng, có độ dài không vượt quá $10^5$, mỗi ký tự là `L` hoặc `R`).\n- Dòng thứ ba chứa $k$ số nguyên dương phân biệt cho biết tọa độ các điểm cấm, các số có giá trị không vượt quá $n$ và được sắp theo thứ tự tăng dần.\n\n## Output\n\nMột số nguyên duy nhất là số lượng điểm xuất phát hợp lệ tìm được.\n\n## Sample Input\n\n```\n9 3\nLRRR\n6 7 9\n```\n\n## Sample Output\n\n```\n2\n```\n\n## Subtask\n\n- Ràng buộc chung: $1 \\le n \\le 10^9$, $0 \\le k \\le \\min(n, 10^5)$.\n- Có $60\\%$ số test tương ứng $60\\%$ số điểm có $n \\le 10^2$.\n- Có $20\\%$ số test khác tương ứng $20\\%$ số điểm có $k = 0$.\n- Có $20\\%$ số test khác tương ứng $20\\%$ số điểm không có ràng buộc gì thêm.\n\n## Note\n\nCác vị trí xuất phát hợp lệ có thể đặt robot là $2$ và $3$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_cantho2026_bai1"
+}

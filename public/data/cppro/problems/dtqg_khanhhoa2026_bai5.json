@@ -1,0 +1,13 @@
+{
+  "id": 1131,
+  "slug": "dtqg_khanhhoa2026_bai5",
+  "problem_code": "dtqg_khanhhoa2026_bai5",
+  "title": "ĐTQG Khánh Hoà 2026 - Bài 5: Sắp xếp",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một cửa hàng có $N + 1$ sản phẩm được đánh số thứ tự từ $0$ đến $N$. Mỗi sản phẩm có một màu sắc trong $K$ màu. Màu của sản phẩm được ký hiệu bởi một số nguyên xác định bằng phần dư khi lấy số thứ tự của sản phẩm chia cho $K$.\n\nChủ cửa hàng muốn sắp xếp các sản phẩm theo một trong hai phương án sau:\n\nPhương án 1:\n\n- Bộ các sản phẩm có số thứ tự chia $K$ dư $0$ xếp đầu tiên;\n- Tiếp theo là bộ các sản phẩm có số thứ tự chia $K$ dư $1$;\n- ...\n- Bộ các sản phẩm có số thứ tự chia $K$ dư $K - 1$.\n\nPhương án 2:\n\n- Bộ các sản phẩm có số thứ tự chia $K$ dư $X$ xếp đầu tiên;\n- Tiếp theo là bộ các sản phẩm có số thứ tự chia $K$ dư $X + 1$;\n- ...\n- Bộ các sản phẩm có số thứ tự chia $K$ dư $K - 1$;\n- Bộ các sản phẩm có số thứ tự chia hết cho $K$;\n- Bộ các sản phẩm có số thứ tự chia $K$ dư $1$;\n- ...\n- Bộ các sản phẩm có số thứ tự chia $K$ dư $X - 1$.\n\nTrong mỗi bộ sản phẩm cùng màu, các sản phẩm được sắp xếp giảm dần theo số thứ tự.\n\n**Chú ý:** Dãy sau khi sắp xếp các số được đánh thứ tự từ $1$ đến $N + 1$.\n\n**Yêu cầu:** Với ba số nguyên không âm $N, K, X$ và số nguyên dương $D$ $(D \\le N + 1)$. Tìm số thứ $D$ của dãy số sau khi sắp xếp.\n\n## Input\n\nDòng đầu tiên chứa số nguyên dương $Q$ không vượt quá $10^6$ là số lượng truy vấn;\n\n$Q$ dòng tiếp theo, mỗi dòng mô tả một truy vấn có dạng: $N, K, X, D$ $(0 \\le X < K < N \\le 10^{18})$.\n\n## Output\n\nGồm $Q$ dòng, dòng $i$ chứa kết quả của truy vấn $i$.\n\n## Sample Input\n\n```text\n2\n10 4 2 5\n10 3 0 6\n```\n\n## Sample Output\n\n```text\n3\n7\n```\n\n## Note\n\nNếu $X = 0$ thì xếp theo phương án 1, $X > 0$ xếp theo phương án 2.\n\nVới $N = 10, K = 4, X = 2, D = 5$.\n\nCác số $10, 6, 2$ chia $4$ dư $2$; các số $7, 3$ chia $4$ dư $3$; các số $8, 4, 0$ chia hết cho $4$; các số $9, 5, 1$ chia $4$ dư $1$;\n\nDãy số sau khi sắp xếp là: $10, 6, 2, 7, 3, 8, 4, 0, 9, 5, 1$.\n\nSố thứ $5$ là $3$.\n\nTương tự: Với $N = 10, K = 3, X = 0, D = 6$.\n\nDãy số sau khi sắp xếp là: $9, 6, 3, 0, 10, 7, 4, 1, 8, 5, 2$.\n\nSố thứ $6$ là $7$.\n\n## Subtask\n\n- 50% số test ứng với 50% số điểm thỏa mãn: $Q, N \\le 10^3$;\n- 30% số test khác ứng với 30% số điểm thỏa mãn: $X = 0$; $Q \\le 10^5$;\n- 20% số test còn lại ứng với 20% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_khanhhoa2026_bai5"
+}

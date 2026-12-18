@@ -1,0 +1,50 @@
+[
+  {
+    "id": 6126,
+    "problem_code": "prevoi2027_b1",
+    "title": "PREVOI Hải Phòng 2027 - Bài 1: Hàng không",
+    "points": 70.0,
+    "public_slug": "prevoi2027_b1",
+    "problem_url": "/problems/prevoi2027_b1"
+  },
+  {
+    "id": 6127,
+    "problem_code": "prevoi2027_b2",
+    "title": "PREVOI Hải Phòng 2027 - Bài 2: Vận chuyển",
+    "points": 70.0,
+    "public_slug": "prevoi2027_b2",
+    "problem_url": "/problems/prevoi2027_b2"
+  },
+  {
+    "id": 6128,
+    "problem_code": "prevoi2027_b3",
+    "title": "PREVOI Hải Phòng 2027 - Bài 3: Phần mềm",
+    "points": 60.0,
+    "public_slug": "prevoi2027_b3",
+    "problem_url": "/problems/prevoi2027_b3"
+  },
+  {
+    "id": 6157,
+    "problem_code": "prevoi2027_b4",
+    "title": "PREVOI Hải Phòng 2027 - Bài 4: Vé thưởng",
+    "points": 70.0,
+    "public_slug": "prevoi2027_b4",
+    "problem_url": "/problems/prevoi2027_b4"
+  },
+  {
+    "id": 6158,
+    "problem_code": "prevoi2027_b5",
+    "title": "PREVOI Hải Phòng 2027 - Bài 5: Gấp mảnh giấy",
+    "points": 70.0,
+    "public_slug": "prevoi2027_b5",
+    "problem_url": "/problems/prevoi2027_b5"
+  },
+  {
+    "id": 6159,
+    "problem_code": "prevoi2027_b6",
+    "title": "PREVOI Hải Phòng 2027 - Bài 6: Tổng hợp chuỗi gen",
+    "points": 60.0,
+    "public_slug": "prevoi2027_b6",
+    "problem_url": "/problems/prevoi2027_b6"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 106,
+  "slug": "ts10_khanhhoa2026_bai2",
+  "problem_code": "ts10_khanhhoa2026_bai2",
+  "title": "TS10 Khánh Hoà 2026 - Bài 2: Mã số may mắn",
+  "difficulty": "easy",
+  "full_score": "500.00",
+  "statement_format": "markdown",
+  "statement_md": "Trà sữa CocoD đang chạy chương trình khuyến mãi như sau: trên nắp mỗi ly trà sữa có in một mã số may mắn là số nguyên dương, nếu mã số này chia hết cho 2026 thì khách hàng sẽ được miễn phí ly trà sữa đó.\n\nBo đã mua ~n~ ly trà sữa ở CocoD, các ly được đánh số từ 1 đến ~n~. Ly thứ ~i~ ~(1 \\le i \\le n)~ có mã số may mắn là ~a_{i}~.\n\nYêu cầu: Cho ~n~ và dãy ~a_{1}, a_{2}, \\dots, a_{n}~. Hãy đếm số ly trà sữa Bo được miễn phí khi áp dụng chương trình khuyến mãi trên.\n\n## Input\n\nTừ tệp văn bản CAU2.INP:\n- Dòng 1 ghi số nguyên ~n~ ~(1 \\le n \\le 10^{6})~.\n- Dòng 2 ghi ~n~ số nguyên ~a_{1}, a_{2}, \\dots, a_{n}~ ~(1 \\le a_{i} \\le 10^{18}; 1 \\le i \\le n)~.\n\n## Output\n\nGhi vào tệp văn bản CAU2.OUT một số nguyên là số ly trà sữa Bo được miễn phí.\n\n## Sample Input \n\n```\n5\n6078 29 4052 2905 5\n```\n\n## Sample Output \n\n```\n2\n```\n\n## Note\n\n6078 và 4052 chia hết cho 2026 -> hai ly có mã này được miễn phí.\n\n**Ràng buộc:**\n- Subtask 1 (80% số điểm): ~1 \\le a_{i} \\le 10^{6}; 1 \\le i \\le n~.\n- Subtask 2 (20% số điểm): không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khanhhoa2026_bai2"
+}

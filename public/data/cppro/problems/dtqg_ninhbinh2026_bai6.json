@@ -1,0 +1,13 @@
+{
+  "id": 1108,
+  "slug": "dtqg_ninhbinh2026_bai6",
+  "problem_code": "dtqg_ninhbinh2026_bai6",
+  "title": "ĐTQG Ninh Bình 2026 - Bài 6: PRODUCT",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho số nguyên dương $M$ và đồ thị vô hướng liên thông gồm $N$ đỉnh và $N-1$ cạnh, cạnh thứ $i$ nối hai đỉnh $u_i$ và $v_i$ có trọng số $w_i$\n\n$$(1 \\le i \\le N-1;\\ 1 \\le u_i,v_i \\le N;\\ 1 \\le w_i \\le 10^9).$$\n\n**Yêu cầu:** Đếm số cặp đỉnh $(a,b)$ trên đồ thị, sao cho tích độ dài các cạnh trên đường đi ngắn nhất từ $a$ đến $b$ chia hết cho $M$.\n\n## Input\n\n- Dòng đầu tiên chứa một cặp số nguyên $N$ và $M$ $(1 \\le N \\le 10^5;\\ 1 \\le M \\le 500)$.\n- Mỗi dòng trong $N-1$ dòng tiếp theo gồm $3$ số lần lượt là $u_i,v_i,w_i$, mô tả cạnh thứ $i$.\n\n## Output\n\nIn ra một số nguyên duy nhất là số cặp đỉnh thỏa mãn yêu cầu.\n\n## Sample Input\n\n```text\n5 2\n1 2 2\n1 3 3\n3 4 2\n3 5 2\n```\n\n## Sample Output\n\n```text\n9\n```\n\n## Note\n\nCó $9$ cặp đỉnh mà tích độ dài các cạnh trên đường đi ngắn nhất giữa chúng chia hết cho $2$, là:\n\n$(1,2)$; $(1,4)$; $(1,5)$; $(2,3)$; $(2,4)$; $(2,5)$; $(3,4)$; $(3,5)$; $(4,5)$.\n\n**[Chèn hình minh họa ví dụ tại đây]**\n\n## Subtask\n\n- Subtask 1 (40%): $M$ là một số nguyên tố.\n- Subtask 2 (30%): $1 \\le N \\le 10^3$.\n- Subtask 3 (30%): Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_ninhbinh2026_bai6"
+}

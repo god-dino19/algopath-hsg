@@ -1,0 +1,13 @@
+{
+  "id": 1996,
+  "slug": "ts10_tuyenquang2025_bai1",
+  "problem_code": "ts10_tuyenquang2025_bai1",
+  "title": "TS10 Tuyên Quang 2025 - Bài 1: ĐÓNG HỘP",
+  "difficulty": "easy",
+  "full_score": "700.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Tuần tới, gia đình Bình sẽ chuyển đến ngôi nhà mới. Hôm nay, Bình phải thu dọn đồ chơi của mình để\ntới đây vận chuyển cho dễ dàng.</p>\n\n<p>Bình có <code class=\"language-math math-inline\">N</code> viên bi màu xanh và <code class=\"language-math math-inline\">M</code> viên bi màu đỏ, tất cả đang để trong một chiếc hộp lớn màu vàng.</p>\n\n<p>Bình nhặt các viên bi màu xanh cho vào các hộp màu xanh, mỗi hộp đựng đúng 20 viên bi. Các viên bi màu\nđỏ cho vào các hộp màu đỏ, mỗi hộp đựng đúng 30 viên.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy lập trình cho biết số lượng hộp màu xanh và số lượng hộp màu đỏ cần dùng, đồng thời\ncho biết số lượng viên bi còn lại (cả hai màu) trong hộp màu vàng.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ bàn phím hai số nguyên dương <code class=\"language-math math-inline\">N</code>, <code class=\"language-math math-inline\">M</code> (<code class=\"language-math math-inline\">N, M \\le 10^{18}</code>).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra màn hình:</p>\n\n<ul>\n<li>Dòng 1: Hai số nguyên là số lượng hộp màu xanh và số lượng hộp màu đỏ cần dùng.</li>\n<li>Dòng 2: Số lượng viên bi còn lại ở hộp màu vàng.</li>\n</ul>\n\n## Sample Input\n\n```text\n24 95\n```\n\n## Sample Output\n\n```text\n1 3\n9\n```\n\n## Note\n\n<p>Cần dùng 1 hộp màu xanh, 3 hộp màu đỏ.<br/>Số viên bi còn lại trong hộp màu vàng là 9.</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_tuyenquang2025_bai1"
+}

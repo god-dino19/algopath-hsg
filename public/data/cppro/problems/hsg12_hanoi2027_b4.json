@@ -1,0 +1,13 @@
+{
+  "id": 1079,
+  "slug": "hsg12_hanoi2027_b4",
+  "problem_code": "hsg12_hanoi2027_b4",
+  "title": "HSG12 Hà Nội 2027 - Bài 4: Xoá đoạn ngoặc",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Định nghĩa chuỗi ngoặc đúng:\n\n- Chuỗi rỗng là chuỗi ngoặc đúng;\n- Nếu $X$ là chuỗi ngoặc đúng thì $(X)$ cũng là chuỗi ngoặc đúng;\n- Nếu $X$ và $Y$ là hai chuỗi ngoặc đúng thì $XY$ cũng là chuỗi ngoặc đúng.\n\nVí dụ:\n\n- Chuỗi ngoặc đúng: `\"\"`, `\"()\"`, `\"(())\"`, `\"()()\"`, `\"(())()()\"`, ...\n- Chuỗi ngoặc không đúng: `\"(\"`, `\")(\"`, `\"())(\"`, `\")()(\"`, ...\n\nCho chuỗi $S$ có độ dài $N$, chỉ gồm hai loại ký tự `'('` và `')'`. Chọn hai số nguyên dương $L$ và $R$ $(1 \\le L \\le R \\le N)$, xoá tất cả các ký tự từ vị trí thứ $L$ đến vị trí thứ $R$ của chuỗi $S$.\n\n**Yêu cầu:** Hãy đếm số cách chọn $L,R$ để chuỗi sau khi xoá là một chuỗi ngoặc đúng.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `XOANGOAC.INP`:\n\n- Dòng đầu tiên chứa số nguyên dương $N$ $(1 \\le N \\le 10^5)$;\n- Dòng thứ hai chứa xâu $S$ gồm $N$ ký tự `'('` và `')'`.\n\n## Output\n\nKết quả ghi ra tệp văn bản `XOANGOAC.OUT`:\n\n- Một số nguyên dương là kết quả bài toán.\n\n## Sample Input 1\n\n```text\n5\n())()\n```\n\n## Sample Output 1\n\n```text\n6\n```\n\n## Note 1\n\nCác cách xoá thoả mãn:\n\n- $L=1,R=5$: chuỗi còn lại là `\"\"`;\n- $L=1,R=3$: chuỗi còn lại là `\"()\"`;\n- $L=2,R=4$: chuỗi còn lại là `\"()\"`;\n- $L=3,R=5$: chuỗi còn lại là `\"()\"`;\n- $L=2,R=2$: chuỗi còn lại là `\"()()\"`;\n- $L=3,R=3$: chuỗi còn lại là `\"()()\"`.\n\n## Sample Input 2\n\n```text\n4\n(())\n```\n\n## Sample Output 2\n\n```text\n2\n```\n\n## Note 2\n\nCác cách xoá thoả mãn:\n\n- $L=1,R=4$: chuỗi còn lại là `\"\"`;\n- $L=2,R=3$: chuỗi còn lại là `\"()\"`.\n\n## Subtask\n\n- Có $30\\%$ số test ứng với $30\\%$ số điểm có $N \\le 200$;\n- $30\\%$ số test khác ứng với $30\\%$ số điểm có chuỗi ban đầu là chuỗi ngoặc đúng;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có $N \\le 2000$;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hanoi2027_b4"
+}

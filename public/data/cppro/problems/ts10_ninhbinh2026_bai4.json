@@ -1,0 +1,13 @@
+{
+  "id": 68,
+  "slug": "ts10_ninhbinh2026_bai4",
+  "problem_code": "ts10_ninhbinh2026_bai4",
+  "title": "TS10 Ninh Bình 2026 – Bài 4: Bộ 3 số đẹp",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên dương ~a_1, a_2, \\dots, a_n~. Một bộ ba phần tử của dãy được gọi là bộ ba số đẹp nếu thỏa mãn điều kiện: tồn tại ba chỉ số ~i, j~ và ~k~ (~0 < i < j < k \\le n~) sao cho ~a_i \\times a_j \\times a_k~ chia hết cho ~5~.\n\n**Yêu cầu:** Hãy đếm số lượng bộ ba chỉ số ~(i, j, k)~ khác nhau thỏa mãn điều kiện trên.\n\n## Input\n- Dòng đầu tiên chứa số nguyên ~n~ (~3 \\le n \\le 10^6~).\n- Dòng thứ hai chứa ~n~ số nguyên dương ~a_1, a_2, \\dots, a_n~ (~1 \\le a_i \\le 10^9~).\n\n## Output\nGhi một số nguyên là kết quả tìm được theo yêu cầu.\n\n## Constraints\n- Subtask 1 (50% số điểm): ~n \\le 500~; ~a_i \\le 10^3~.\n- Subtask 2 (50% số điểm): Không có ràng buộc gì thêm.\n\n## Sample Input\n```text\n5\n1 10 5 12 6\n```\n## Sample Output\n```text\n9\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ninhbinh2026_bai4"
+}

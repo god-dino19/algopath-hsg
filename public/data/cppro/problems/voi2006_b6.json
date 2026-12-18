@@ -1,0 +1,13 @@
+{
+  "id": 2367,
+  "slug": "voi2006_b6",
+  "problem_code": "voi2006_b6",
+  "title": "VOI 06 Bảng B Bài 2: Quân tượng",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Xét bàn cờ vuông kích thước $n \\times n$. Các dòng được đánh số từ $1$ đến $n$, từ dưới lên trên. Các cột được đánh số từ $1$ đến $n$ từ trái qua phải. Ô nằm trên giao của dòng $i$ và cột $j$ được gọi là ô $(i,j)$. Trên bàn cờ có $m$ $(0 \\le m \\le n)$ quân cờ. Với $m > 0$, quân cờ thứ $i$ ở ô $(r_i, c_i)$, $i = 1,2,\\ldots, m$. Không có hai quân cờ nào ở trên cùng một ô. Trong số các ô còn lại của bàn cờ, tại ô $(p, q)$ có một quân tượng. Mỗi một nước đi, từ vị trí đang đứng quân tượng chỉ có thể di chuyển đến được những ô trên cùng đường chéo với nó mà trên đường đi không phải qua các ô đã có quân.\n\n![bishop.png](/martor/e9be966c-4502-4f76-832c-42d586a4c9d2.png)\n\nCần phải đưa quân tượng từ ô xuất phát $(p, q)$ về ô đích $(s,t)$. Giả thiết là ở ô đích không có quân cờ. Nếu ngoài quân tượng không có quân nào khác trên bàn cờ thì chỉ có $2$ trường hợp: hoặc là không thể tới được ô đích, hoặc là tới được sau không quá $2$ nước đi (hình trái). Khi trên bàn cờ còn có các quân cờ khác, vấn đề sẽ không còn đơn giản như vậy.\n\n**Yêu cầu:** Cho kích thước bàn cờ $n$, số quân cờ hiện có trên bàn cờ $m$ và vị trí của chúng, ô xuất phát và ô đích của quân tượng. Hãy xác định số nước đi ít nhất cần thực hiện để đưa quân tượng về ô đích hoặc đưa ra số $-1$ nếu điều này không thể thực hiện được.\n\n## Input\n\nVào từ file văn bản `BISHOP.INP`:\n\n- Dòng đầu tiên chứa $6$ số nguyên $n$, $m$, $p$, $q$, $s$, $t$;\n- Nếu $m > 0$ thì mỗi dòng thứ $i$ trong $m$ dòng tiếp theo chứa một cặp số nguyên $r_i$, $c_i$ xác định vị trí quân thứ $i$.\n\nHai số liên tiếp trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nĐưa ra file văn bản `BISHOP.OUT` một số nguyên là số nước đi tìm được.\n\n## Sample Input\n```\n8 3 7 2 1 4\n5 4\n3 4\n4 7\n```\n\n## Sample Output\n```\n3\n```\n\n## Subtask\n\n- Trong tất cả các test: $1 \\le n \\le 200$.\n- Có $60\\%$ số lượng test với $n \\le 20$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2006_b6"
+}

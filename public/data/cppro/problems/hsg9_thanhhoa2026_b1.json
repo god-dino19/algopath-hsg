@@ -1,0 +1,13 @@
+{
+  "id": 1824,
+  "slug": "hsg9_thanhhoa2026_b1",
+  "problem_code": "hsg9_thanhhoa2026_b1",
+  "title": "HSG9 Thanh Hóa 2026 - Bài 1: Số đặc biệt",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một số nguyên dương <code class=\"language-math math-inline\">K</code> được gọi là <em>số đặc biệt</em> nếu số <code class=\"language-math math-inline\">K^{2} - 1</code> chia hết cho 5.</p>\n\n<p><em>Ví dụ: 4 là số đặc biệt vì <code class=\"language-math math-inline\">4^{2} - 1 = 15</code> chia hết cho 5;</em></p>\n\n<p><em>7 không phải là số đặc biệt vì <code class=\"language-math math-inline\">7^{2} - 1 = 48</code> không chia hết cho 5.</em></p>\n\n<p><em><strong>Yêu cầu:</strong></em> Cho 2 số nguyên dương <code class=\"language-math math-inline\">L</code>, <code class=\"language-math math-inline\">R</code> (<code class=\"language-math math-inline\">2 \\le L \\le R \\le 10^{18}</code>); hãy đếm các số đặc biệt trên\nđoạn [<code class=\"language-math math-inline\">L</code>, <code class=\"language-math math-inline\">R</code>].</p>\n\n<p><em><strong>Dữ liệu:</strong></em> Vào từ tệp <code>CAU1.INP</code> gồm một dòng chứa hai số nguyên dương <code class=\"language-math math-inline\">L</code>, R.</p>\n\n<p><em><strong>Kết quả:</strong></em> Ghi ra tệp <code>CAU1.OUT</code> một số duy nhất là kết quả của bài toán.</p>\n\n## Sample Input\n\n```text\n2 8\n```\n\n## Sample Output\n\n```text\n2\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li><em>Có 80% số điểm có <code class=\"language-math math-inline\">2 \\le L \\le R \\le 10^{6}</code>;</em></li>\n<li><em>20% số điểm còn lại không có ràng buộc gì thêm.</em></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thanhhoa2026_b1"
+}

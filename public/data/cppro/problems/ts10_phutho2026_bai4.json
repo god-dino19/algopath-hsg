@@ -1,0 +1,13 @@
+{
+  "id": 196,
+  "slug": "ts10_phutho2026_bai4",
+  "problem_code": "ts10_phutho2026_bai4",
+  "title": "TS10 Phú Thọ 2026 - Bài 4: Ghép số",
+  "difficulty": "easy",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ~4~ số nguyên dương ~N, K, A, B~.\n\nHãy xác định số nguyên lớn nhất có đúng ~N~ chữ số, được tạo ra bằng cách ghép ~K~ số phân biệt thuộc đoạn ~[A, B]~.\n\nDữ liệu luôn đảm bảo tồn tại đáp án hợp lệ.\n\n## Input\n\nMột dòng duy nhất chứa bốn số nguyên ~N, K, A, B~:\n\n~- 1 \\le K \\le N \\le 200~\n\n~- 1 \\le A \\le B \\le 10^9~\n\n## Output\n\nMột số nguyên duy nhất là số lớn nhất tìm được.\n\n## Sample Input 1\n```\n4 1 1000 9999\n```\n\n## Sample Output 1\n```\n9999\n```\n\n## Sample Input 2\n```\n4 3 8 29\n```\n\n## Sample Output 2\n```\n9829\n```\n\n## Sample Input 3\n```\n12 3 5000 9999\n```\n\n## Sample Output 3\n```\n999999989997\n```\n\n## Sample Input 4\n```\n11 4 4 2397\n```\n\n## Sample Output 4\n```\n99999998997\n```\n\n## Subtask\n\n- ~20\\%~ số điểm có ~K = 1~ và ~B \\le 10^5~.\n- ~30\\%~ số điểm có ~K \\le 3~ và ~B - A \\le 100~.\n- ~20\\%~ số điểm có ~A~ và ~B~ có cùng số lượng chữ số.\n- ~30\\%~ không có ràng buộc bổ sung.\n\n## Explanation\n\nVới ví dụ ~2~, chọn các số ~9~, ~8~, ~29~ và ghép theo thứ tự đó để tạo thành số ~9829~.\n\nVới ví dụ ~3~, các số trong đoạn đều có ~4~ chữ số. Ghép ~3~ số lớn nhất ~9999~, ~9998~, ~9997~ để được ~999999989997~.\n\nVới ví dụ ~4~, chọn các số ~99~, ~999~, ~998~, ~997~ và ghép lại để được ~99999998997~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_phutho2026_bai4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1370,
+  "slug": "hsg9_quangtri2026_b2",
+  "problem_code": "hsg9_quangtri2026_b2",
+  "title": "HSG9 Quảng Trị 2026 - Bài 2: Đếm từ",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Từ là tập hợp các kí tự liên tiếp nhau có trong bảng mã ASCII được viết cách nhau bởi dấu cách. Ví dụ cho xâu kí tự \"lop 9b THCS\" có ba từ \"lop\", \"9b\", \"THCS\".\n\n**Yêu cầu:** Cho xâu ~S~ trong đó các kí tự được lấy từ tập ~\\{\\text{‘0’..‘9’, ‘A’..‘Z’, ‘a’..‘z’}\\}~ và dấu cách, hãy đếm xem có bao nhiêu độ dài khác nhau của các từ có ở trong xâu.\n\n**Dữ liệu vào** từ trong tệp văn bản **CAU2.INP** có cấu trúc như sau:\n\n- Có một dòng duy nhất chứa xâu ~S~ (có ít nhất một từ).\n\n**Kết quả** ghi ra tệp văn bản **CAU2.OUT** theo cấu trúc sau:\n\n- Dòng 1 ghi số dương ~d~ là số lượng độ dài khác nhau của các từ có trong xâu;\n- Dòng thứ ~i~ trong ~d~ dòng tiếp theo mỗi dòng ghi hai số ~x~ và ~y~, trong đó ~x~ là độ dài của từ và ~y~ là số từ có độ dài tương ứng là ~x~. Giá trị ~x~ trên mỗi dòng tăng dần theo độ dài của từ.\n\n| Subtask | Số điểm | Ràng buộc |\n| --- | ---: | --- |\n| 1 | 3,0 | Độ dài xâu kí tự không quá ~10^3~ |\n| 2 | 2,0 | Độ dài xâu kí tự không quá ~10^6~ |\n\n## Sample Input\n\n```text\nKy thi HSG THCS 2026\n```\n\n## Sample Output\n\n```text\n3\n2 1\n3 2\n4 2\n```\n\n## Note\n\n<p>Có 3 độ dài khác nhau của các từ xuất hiện trong xâu:<br/>Các từ có độ dài 2: \"Ky\"<br/>Các từ có độ dài 3:\"thi\", \"HSG\"<br/>Các từ có độ dài 4: \"THCS\",\"2026\"</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangtri2026_b2"
+}

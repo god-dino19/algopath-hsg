@@ -1,0 +1,13 @@
+{
+  "id": 1177,
+  "slug": "dtqg_tuyenquang2026_bai3",
+  "problem_code": "dtqg_tuyenquang2026_bai3",
+  "title": "ĐTQG Tuyên Quang 2026 - Bài 3: Độ dài",
+  "difficulty": "easy",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Vũ trụ có tất cả $n$ vì sao được đánh số từ 1 đến $n$ và $n - 1$ cây cầu Ô Thước, cầu thứ $i$ nối hai vì sao $u_i$ và $v_i$ với nhau, có số bậc thang là $w_i$. Dữ liệu đảm bảo giữa hai vì sao bất kỳ luôn có con đường hai chiều đi đến được với nhau trực tiếp hoặc thông qua một số vì sao khác.\n\nKhông hiểu nguyên nhân gì mà vợ chồng Ngưu Lang và Chức Nữ tuyệt tình đến mức phải chọn hai vì sao xa nhau nhất để mỗi người sinh sống tại một trong hai vì sao đó.\n\nYêu cầu: Hãy lập trình cho biết độ dài đường đi (tổng số bậc thang) giữa hai vì sao mà Ngưu Lang và Chức Nữ đang sinh sống.\n\n## Input\n\nTừ tệp văn bản `DODAI.INP` có cấu trúc như sau:\n\n- Dòng đầu tiên chứa một số nguyên dương $n$ $(n \\le 2 \\times 10^5)$;\n- Dòng thứ $i$ trong $n - 1$ dòng sau, mỗi dòng gồm ba số nguyên dương $u_i, v_i, w_i$ ghi cách nhau bởi một khoảng trống $(u_i, v_i \\le n; w_i \\le 10^9; 1 \\le i < n)$.\n\n## Output\n\nGhi ra tệp văn bản `DODAI.OUT` một số nguyên là độ dài đường đi tìm được.\n\n## Sample Input\n\n```text\n5\n1 5 2\n1 3 5\n2 1 1\n4 2 3\n```\n\n## Sample Output\n\n```text\n9\n```\n\n## Note\n\n![Screenshot 2026-09-25 at 13.41.26.png](/martor/c12afe5f-7909-42ca-ae42-caefb61168dc.png)\n\nHai vì sao mà Ngưu Lang và Chức Nữ sinh sống có số thứ tự là: 3 và 4.\n\n## Subtask\n\n- Có 40% số test tương ứng 40% số điểm của bài với $n \\le 100$;\n- Có 30% số test tương ứng 30% số điểm của bài với $n \\le 1000$;\n- Có 30% số test tương ứng 30% số điểm của bài không có thêm ràng buộc gì.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2026_bai3"
+}

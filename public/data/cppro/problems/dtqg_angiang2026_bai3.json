@@ -1,0 +1,13 @@
+{
+  "id": 855,
+  "slug": "dtqg_angiang2026_bai3",
+  "problem_code": "dtqg_angiang2026_bai3",
+  "title": "ĐTQG An Giang 2026 - Vòng 2 - Bài 3: Garden",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice có một khu vườn có ~N~ khu đất, khu đất thứ ~i~ có ~A[i]~ đơn vị đất. Alice muốn khu đất ~i~ có ~B[i]~ đơn vị đất mới vừa lòng. Vì thế Alice vạch ra kế hoạch để biến ~N~ khu đất thành ~B[i]~ tương ứng.\n\nTa có thể thực hiện ~3~ thao tác sau vô số lần:\n\n- Thêm ~1~ đơn vị đất vào khu đất thứ ~i~: Tốn ~x~ tiền.\n- Bỏ bớt ~1~ đơn vị đất ở khu đất thứ ~i~: Tốn ~y~ tiền.\n- Bỏ một đơn vị đất từ ~i~ và đưa nó sang ~j~: Tốn ~z \\times |i-j|~ tiền.\n\nYêu cầu: Tìm chi phí thấp nhất để thỏa lòng mong ước Alice.\n\n## Input\n\n- Dòng đầu gồm ~4~ số nguyên ~N, x, y, z~ ~(x,y,z \\le 10^6)~.\n- ~N~ dòng tiếp theo, dòng thứ ~i~ ~(i \\le N)~ chứa ~2~ số nguyên ~A_i~ và ~B_i~ ~(0 \\le A_i,B_i \\le 10)~.\n\n## Output\n\nMột số nguyên duy nhất là chi phí tối thiểu của bài toán.\n\n## Sample Input\n\n```\n4 100 200 1\n1 4\n2 3\n3 2\n4 0\n```\n\n## Sample Output\n\n```\n210\n```\n\n## Subtask\n\n- ~25\\%~ số điểm ứng với ~N = 2~.\n- ~25\\%~ số điểm ứng với ~N \\le 10^2~.\n- ~25\\%~ số điểm ứng với ~N \\le 10^3~.\n- ~25\\%~ số điểm ứng với ~N \\le 10^5~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2026_bai3"
+}

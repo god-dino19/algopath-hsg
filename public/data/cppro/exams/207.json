@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5486,
+    "problem_code": "ts10_tayninh2025_bai1",
+    "title": "TS10 Tây Ninh 2025 - Bài 1: Counting",
+    "points": 25.0,
+    "public_slug": "ts10_tayninh2025_bai1",
+    "problem_url": "/problems/ts10_tayninh2025_bai1"
+  },
+  {
+    "id": 5487,
+    "problem_code": "ts10_tayninh2025_bai2",
+    "title": "TS10 Tây Ninh 2025 - Bài 2: Min3",
+    "points": 25.0,
+    "public_slug": "ts10_tayninh2025_bai2",
+    "problem_url": "/problems/ts10_tayninh2025_bai2"
+  },
+  {
+    "id": 5488,
+    "problem_code": "ts10_tayninh2025_bai3",
+    "title": "TS10 Tây Ninh 2025 - Bài 3: Primes",
+    "points": 25.0,
+    "public_slug": "ts10_tayninh2025_bai3",
+    "problem_url": "/problems/ts10_tayninh2025_bai3"
+  },
+  {
+    "id": 5489,
+    "problem_code": "ts10_tayninh2025_bai4",
+    "title": "TS10 Tây Ninh 2025 - Bài 4: Pair",
+    "points": 25.0,
+    "public_slug": "ts10_tayninh2025_bai4",
+    "problem_url": "/problems/ts10_tayninh2025_bai4"
+  }
+]

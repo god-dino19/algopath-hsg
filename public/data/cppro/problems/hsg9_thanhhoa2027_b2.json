@@ -1,0 +1,13 @@
+{
+  "id": 2345,
+  "slug": "hsg9_thanhhoa2027_b2",
+  "problem_code": "hsg9_thanhhoa2027_b2",
+  "title": "HSG9 Thanh Hóa 2027 - Bài 2: Thống kê mức giá",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Một kho hàng có ~n~ sản phẩm, sản phẩm thứ ~i~ có mức giá nguyên không âm ~a_i~. Hệ thống nhận ~q~ truy vấn; mỗi truy vấn cho hai mức giá ~L~ và ~R~, yêu cầu xác định số lượng sản phẩm có giá thuộc đoạn đóng ~[L,R]~ và tổng giá của những sản phẩm đó. Những sản phẩm có cùng mức giá vẫn được tính riêng; nếu không có sản phẩm nào phù hợp thì kết quả của truy vấn là ~0~ ~0~.\n\n**Dữ liệu vào từ file văn bản MUCGIA.INP:**\n\n- Dòng đầu tiên chứa hai số nguyên dương ~n,q~ (~1 \\le n,q \\le 10^5~).\n- Dòng thứ hai chứa ~n~ số nguyên không âm ~a_1, a_2, \\ldots, a_n~ (~0 \\le a_i \\le 10^9~), cách nhau bởi dấu cách.\n- ~q~ dòng tiếp theo, mỗi dòng chứa hai số nguyên ~L,R~ (~0 \\le L \\le R \\le 10^9~) biểu diễn một truy vấn.\n\n**Kết quả ghi ra file văn bản MUCGIA.OUT:** Gồm ~q~ dòng; mỗi dòng ghi hai số nguyên ~C~ và ~S~ cách nhau bởi một dấu cách, tương ứng là số sản phẩm thỏa mãn và tổng giá của chúng.\n\n## Ví dụ\n\n### MUCGIA.INP\n```\n7 4\n5 1 5 10 0 1 7\n0 1\n5 5\n2 9\n11 15\n```\n\n### MUCGIA.OUT\n```\n3 2\n2 10\n3 17\n0 0\n```\n\n**Giải thích**\n\nTruy vấn ~[0,1]~ có 3 sản phẩm giá 0, 1, 1 (tổng 2); truy vấn ~[5,5]~ có 2 sản phẩm giá 5, 5 (tổng 10); truy vấn ~[2,9]~ có 3 sản phẩm giá 5, 5, 7 (tổng 17); truy vấn ~[11,15]~ không có sản phẩm nào nên ghi ~0~ ~0~.\n\n**Ràng buộc:**\n\n- Có 30% số test ứng với 30% số điểm có ~n,q \\le 2000~.\n- 20% số test tiếp theo ứng với 20% số điểm có ~a_i,L,R \\le 10^5~.\n- 50% số test còn lại ứng với 50% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thanhhoa2027_b2"
+}

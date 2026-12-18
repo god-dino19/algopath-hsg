@@ -1,0 +1,13 @@
+{
+  "id": 1761,
+  "slug": "hsg9_camau2026_b1",
+  "problem_code": "hsg9_camau2026_b1",
+  "title": "HSG9 Cà Mau 2026 - Bài 1: Xếp phòng",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong đợt tổ chức hội trại mừng ngày thành lập Đoàn TNCS Hồ Chí Minh. Ban tổ chức cần bố trí chỗ nghỉ cho ~N~ trại sinh. Chỗ nghỉ chỉ có hai loại phòng: Loại A có đúng ~2~ giường và loại B có đúng ~3~ giường (giường đơn, một người nằm).\n\nVới phương châm tối ưu chi phí, ban tổ chức phải đảm bảo tổng số phòng ít nhất và mọi phòng phải kín người (không để giường trống).\n\n**Yêu cầu:** Hãy tính số phòng loại A và loại B mà ban tổ chức cần thuê.\n\n## Input\n\nTừ tệp tin văn bản XEPPHONG.INP chứa một dòng duy nhất là số nguyên dương ~N~ ~(2 < N < 10^{16})~.\n\n## Output\n\nGhi ra tệp tin văn bản XEPPHONG.OUT chứa hai số nguyên cách nhau một khoảng trắng gồm số phòng loại A và số phòng loại B.\n\n## Sample Input\n\n```text\n7\n```\n\n## Sample Output\n\n```text\n2 1\n```\n\n## Note\n\nVới ~N = 7~ trại sinh, phương án tối ưu là thuê ~2~ phòng loại A (chứa ~4~ người) và ~1~ phòng loại B (chứa ~3~ người).\n\n## Ràng buộc\n\n- Có ~40\\%~ số test tương ứng với ~40\\%~ số điểm của bài thỏa mãn: ~2 < N \\le 10^9~;\n- Có ~60\\%~ số test tương ứng với ~60\\%~ số điểm của bài không có ràng buộc gì thêm.",
+  "statement_pdf_url": "/pdf/30e4497c-0d30-4dc2-8bf0-251a0db17f5f.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_camau2026_b1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1339,
+  "slug": "hsg9_quangngai2026_b1",
+  "problem_code": "hsg9_quangngai2026_b1",
+  "title": "HSG9 Quảng Ngãi 2026 - Bài 1",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho số nguyên dương ~N~ ~(0<N\\le 2\\times 10^9)~.\n\n**Yêu cầu:** Tính tổng bình phương các chữ số của ~N~.\n\n**Dữ liệu vào:** Từ tệp văn bản **BAI1.INP** gồm một số nguyên dương ~N~.\n\n**Dữ liệu ra:** Ghi ra tệp văn bản **BAI1.OUT** số nguyên duy nhất là kết quả tìm được.\n\n## Sample Input\n\n```text\n12\n```\n\n## Sample Output\n\n```text\n5\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangngai2026_b1"
+}

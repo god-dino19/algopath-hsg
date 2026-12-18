@@ -1,0 +1,13 @@
+{
+  "id": 1357,
+  "slug": "hsg9_daklak2026_b3",
+  "problem_code": "hsg9_daklak2026_b3",
+  "title": "HSG9 Đắk Lắk 2026 - Bài 3: Phần thưởng",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Sau khi đạt kết quả cao tại kỳ thi học sinh giỏi THCS cấp tỉnh, bố An có ~N~ phần thưởng dành cho An, phần thưởng thứ ~i~ có giá trị ~A_i~, bố đặt các phần thưởng theo thứ tự giá trị không giảm để An tự chọn các phần thưởng tùy ý, nhưng với điều kiện giá trị chênh lệch giữa 2 phần thưởng lớn nhất và nhỏ nhất không vượt quá ~K~.\n\n**Dữ liệu vào:** Đọc dữ liệu từ bàn phím với cấu trúc như sau:\n\n- Dòng đầu tiên gồm 2 số nguyên dương ~N~ và ~K~ ~(N\\le 10^7;\\ K\\le 10^9)~.\n- Dòng thứ 2 gồm ~N~ số nguyên ~A_i~ là giá trị các phần thưởng ~(A_i\\le 10^9)~.\n\n**Kết quả:** In ra màn hình số nguyên duy nhất là số lượng phần thưởng tối đa mà An có thể nhận.\n\n## Sample Input\n\n```text\n6 6\n1 2 5 7 9 10\n```\n\n## Sample Output\n\n```text\n4\n```\n\n**Giải thích:**\n\n- An có thể nhận 4 phần thưởng có giá trị là 1 2 5 7 là nhiều nhất có thể.\n\n**Ràng buộc:**\n\n- Có 50% số test tương ứng với 50% số điểm thỏa mãn ~1\\le N\\le 3000~.\n- Có 30% số test tương ứng với 30% số điểm thỏa mãn ~3000\\le N\\le 5*10^6~.\n- Có 20% số test tương ứng với 20% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_daklak2026_b3"
+}

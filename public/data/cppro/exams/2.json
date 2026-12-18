@@ -1,0 +1,34 @@
+[
+  {
+    "id": 35,
+    "problem_code": "ts10_26_ht_bai1",
+    "title": "TS10 Hà Tĩnh 2026 - Bài 1: Số chẵn kép",
+    "points": 20.0,
+    "public_slug": "ts10_26_ht_bai1",
+    "problem_url": "/problems/ts10_26_ht_bai1"
+  },
+  {
+    "id": 36,
+    "problem_code": "ts10_26_ht_bai2",
+    "title": "TS10 Hà Tĩnh 2026 - Bài 2: Cặp ước chung",
+    "points": 30.0,
+    "public_slug": "ts10_26_ht_bai2",
+    "problem_url": "/problems/ts10_26_ht_bai2"
+  },
+  {
+    "id": 37,
+    "problem_code": "ts10_26_ht_bai3",
+    "title": "TS10 Hà Tĩnh 2026 - Bài 3: Hệ thống tưới",
+    "points": 30.0,
+    "public_slug": "ts10_26_ht_bai3",
+    "problem_url": "/problems/ts10_26_ht_bai3"
+  },
+  {
+    "id": 38,
+    "problem_code": "ts10_26_ht_bai4",
+    "title": "TS10 Hà Tĩnh 2026 - Bài 4: Thu năng lượng",
+    "points": 20.0,
+    "public_slug": "ts10_26_ht_bai4",
+    "problem_url": "/problems/ts10_26_ht_bai4"
+  }
+]

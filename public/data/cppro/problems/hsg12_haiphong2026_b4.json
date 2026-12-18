@@ -1,0 +1,13 @@
+{
+  "id": 1880,
+  "slug": "hsg12_haiphong2026_b4",
+  "problem_code": "hsg12_haiphong2026_b4",
+  "title": "HSG12 Hải Phòng 2026 - Bài 4: Xóa xâu",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho xâu kí tự <code class=\"language-math math-inline\">S</code> có <code class=\"language-math math-inline\">n</code> kí tự chữ cái Latin viết in hoa ‘A’..’Z’. Có <code class=\"language-math math-inline\">q</code> lệnh xóa kí tự, mỗi lệnh xóa\nthuộc một trong 2 loại sau đây:</p>\n\n<ul>\n<li>Loại 0: Xóa 1 kí tự đầu tiên (tính từ trái qua phải) có thứ tự từ điển nhỏ nhất của xâu còn\nlại.</li>\n<li>Loại 1: Xóa 1 kí tự đầu tiên (tính từ trái qua phải) có thứ tự từ điển lớn nhất của xâu còn\nlại.</li>\n</ul>\n\n<p><strong>Yêu cầu:</strong> Tìm xâu kí tự còn lại sau khi thực hiện tuần tự <code class=\"language-math math-inline\">q</code> lệnh xóa.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ file văn bản có thông tin sau:</p>\n\n<ul>\n<li>Dòng đầu tiên có 2 số nguyên dương <code class=\"language-math math-inline\">n</code>, <code class=\"language-math math-inline\">q</code> (<code class=\"language-math math-inline\">n \\le 2 \\times 10^{5}</code>; <code class=\"language-math math-inline\">q \\le 10^{5}</code>);</li>\n<li>Dòng thứ hai là xâu kí tự <code class=\"language-math math-inline\">S</code> chỉ có kí tự chữ cái Latin viết in hoa ‘A’..’Z’;</li>\n<li>Dòng thứ ba có <code class=\"language-math math-inline\">q</code> số, mỗi số là số 0 hoặc số 1 tương ứng thể hiện loại lệnh xóa.</li>\n</ul>\n\n<p>Các số trên cùng một dòng trong file dữ liệu được viết cách nhau bởi dấu cách trống.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra file kết quả xâu kí tự còn lại sau khi thực hiện tuần tự <code class=\"language-math math-inline\">q</code> lệnh xóa.</p>\n\n## Sample Input\n\n```text\n10 4\nADBAACDABC\n0 1 1 0\n```\n\n## Sample Output\n\n```text\nBACABC\n```\n\n## Note\n\n<p>Lần 1 - ADBAACDABC → DBAACDABC<br/>Lần 2 - DBAACDABC → BAACDABC<br/>Lần 3 - BAACDABC → BAACABC<br/>Lần 4 - BAACABC → BACABC</p>\n\n<p><strong>Chấm điểm:</strong></p>\n\n<ul>\n<li>Subtask 1 (10% số điểm): Dữ liệu vào có <code class=\"language-math math-inline\">q = 1</code>.</li>\n<li>Subtask 2 (40% số điểm): Dữ liệu vào có <code class=\"language-math math-inline\">n \\le 10^{4}</code>; <code class=\"language-math math-inline\">q \\le 10^{3}</code>.</li>\n<li>Subtask 3 (50% số điểm): Không có ràng buộc nào thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_haiphong2026_b4"
+}

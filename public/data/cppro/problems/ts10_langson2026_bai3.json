@@ -1,0 +1,13 @@
+{
+  "id": 87,
+  "slug": "ts10_langson2026_bai3",
+  "problem_code": "ts10_langson2026_bai3",
+  "title": "TS10 Lạng Sơn 2026 - Bài 3: Tiền thưởng",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Đến kì nghỉ hè, Phú ông cho Bờm về thăm quê. Bờm làm việc rất chăm chỉ nên Phú ông chuẩn bị cho Bờm một phần thưởng. Phần thưởng của Phú ông được ghi vào `n` mảnh giấy, mỗi mảnh giấy có ghi một số nguyên dương là số tiền thưởng. Phú ông xếp `n` mảnh giấy thành một hàng ngang và đánh số từ `1` đến `n`. Phú ông cho Bờm chọn `k` mảnh giấy liền nhau trong dãy `n` mảnh giấy đó. Số tiền thưởng Bờm được nhận là tổng số tiền ghi trên `k` mảnh giấy Bờm chọn.\n\n**Yêu cầu:** Em hãy giúp Bờm chọn `k` mảnh giấy để số tiền thưởng Bờm được nhận là lớn nhất.\n\n# Input\n\n- Dòng 1: Ghi hai số nguyên dương `n` và `k` (`0 < n ≤ 10^6`, `0 < k ≤ n`);\n\n- Dòng 2: Ghi `n` số nguyên dương `a₁, a₂, ..., aₙ` là số tiền ghi trên `n` mảnh giấy (`aᵢ ≤ 10^9`, `1 ≤ i ≤ n`), mỗi số cách nhau ít nhất một kí tự trống.\n\n# Output\n\nGồm một số duy nhất là tổng số tiền thưởng lớn nhất mà Bờm được nhận.\n\n# Sample Input 1\n\n```text\n10 5\n2 1 8 4 10 7 3 9 2 5\n```\n\n# Sample Output 1\n\n```text\n33\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_langson2026_bai3"
+}

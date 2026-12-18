@@ -1,0 +1,13 @@
+{
+  "id": 2304,
+  "slug": "hsg12_thanhhoa2027_b4",
+  "problem_code": "hsg12_thanhhoa2027_b4",
+  "title": "HSG12 Thanh Hóa 2027 - Bài 4: Leo bậc",
+  "difficulty": "hard_mid",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Để lên ngôi đền trên đỉnh núi, du khách phải leo một cầu thang đá. Chân núi được coi là bậc 0, các bậc thang được đánh số từ 1 đến ~n~ theo thứ tự từ dưới lên, ngôi đền nằm ở bậc ~n~. Có ~m~ bậc đã bị vỡ, không thể đặt chân lên.\n\nAn leo từ chân núi lên đền theo cách sau: mỗi lần, từ bậc đang đứng, An nhảy lên phía trên từ 1 đến ~k~ bậc và không được đặt chân lên bậc vỡ. Một lần nhảy lên từ 2 bậc trở lên được gọi là *bước dài*. Vì bước dài rất mệt nên ngay sau một bước dài, An bắt buộc phải bước lên đúng 1 bậc rồi mới được thực hiện bước dài tiếp theo. Ngoài ra, vì sức có hạn nên trong cả quá trình leo, An chỉ được thực hiện không quá ~L~ bước dài.\n\nHai cách leo được coi là khác nhau nếu dãy các bậc mà An đặt chân lên là khác nhau.\n\n**Yêu cầu:** Hãy đếm số cách leo từ chân núi lên đến ngôi đền. Vì kết quả có thể rất lớn, chỉ cần đưa ra phần dư khi chia cho ~10^9+7~.\n\n**Dữ liệu:** Vào từ file văn bản BAI4.INP\n\n- Dòng 1 chứa bốn số nguyên ~n,k,m,L~ (~1\\le k\\le n\\le10^5~; ~0\\le m<n~; ~0\\le L\\le100~).\n- Dòng 2 chứa ~m~ số nguyên đôi một khác nhau ~b_1,b_2,\\ldots,b_m~ (~1\\le b_i<n~) là các bậc bị vỡ; nếu ~m=0~ thì dòng này để trống.\n\nCác số trên cùng một dòng của input được ghi cách nhau bởi dấu cách.\n\n**Kết quả:** Ghi ra file văn bản BAI4.OUT\n\nMột số nguyên duy nhất là số cách leo, lấy phần dư khi chia cho ~10^9+7~.\n\n## Ví dụ\n\n### BAI4.INP\n```\n5 3 1 1\n2\n```\n\n### BAI4.OUT\n```\n3\n```\n\n**Giải thích**\n\nCó 3 cách, mỗi cách dùng 1 bước dài:\n\n0 → 1 → 3 → 4 → 5\n\n0 → 1 → 4 → 5\n\n0 → 3 → 4 → 5\n\nCách 0 → 1 → 3 → 5 không hợp lệ vì có hai bước dài liên tiếp.\n\n### BAI4.INP\n```\n5 3 1 0\n2\n```\n\n### BAI4.OUT\n```\n0\n```\n\n**Giải thích**\n\nKhông được bước dài, mà bậc 2 bị vỡ nên không lên được bậc 5.\n\n### BAI4.INP\n```\n6 3 0 1\n```\n\n### BAI4.OUT\n```\n10\n```\n\n**Giải thích**\n\nKhông có bậc vỡ, An được bước dài tối đa 1 lần.\n\nBộ test được chia làm 4 subtasks:\n\n- 20% số điểm: ~n\\le20~.\n- 30% số điểm: ~k=2~.\n- 20% số điểm: ~n\\times k\\times(L+1)\\le10^8~.\n- 30% số điểm: Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_thanhhoa2027_b4"
+}

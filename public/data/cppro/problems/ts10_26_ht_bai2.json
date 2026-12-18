@@ -1,0 +1,13 @@
+{
+  "id": 23,
+  "slug": "ts10_26_ht_bai2",
+  "problem_code": "ts10_26_ht_bai2",
+  "title": "TS10 Hà Tĩnh 2026 - Bài 2: Cặp ước chung",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Ước chung lớn nhất của hai số nguyên dương ~a~ và ~b~ là số nguyên dương ~c~ lớn nhất mà cả ~a~ và ~b~ đều chia hết cho nó.\n\nCho hai số nguyên dương ~n~, ~k~.\n\n**Yêu cầu:** Hãy đếm số lượng cặp số nguyên dương ~x, y~ thỏa mãn ~1 \\le x \\le y \\le n~ và có ước chung lớn nhất lớn hơn hoặc bằng ~k~.\n\n## Input\nMột dòng duy nhất chứa hai số nguyên dương ~n, k~ (~1 \\le k < n \\le 10^6~), các số ghi cách nhau bởi một dấu cách.\n\n## Output\nMột số nguyên duy nhất là kết quả của bài toán.\n\n## Constraints\n- Có 70% số test ứng với 70% số điểm của bài thỏa mãn điều kiện: ~n \\le 10^3~;\n- Có 15% số test ứng với 15% số điểm của bài thỏa mãn điều kiện: ~n \\le 10^6~, ~n - k \\le 10^3~;\n- 15% số test còn lại ứng với 15% số điểm không có ràng buộc gì thêm.\n\n## Sample Input\n```text\n5 2\n```\n\n## Sample Output\n```text\n5\n```\n\n**Giải thích:**\nCác cặp số thỏa mãn là: ~(2, 2), (2, 4), (3, 3), (4, 4), (5, 5)~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_ht_bai2"
+}

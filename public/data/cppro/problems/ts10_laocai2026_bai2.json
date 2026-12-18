@@ -1,0 +1,13 @@
+{
+  "id": 111,
+  "slug": "ts10_laocai2026_bai2",
+  "problem_code": "ts10_laocai2026_bai2",
+  "title": "TS10 Lào Cai 2026 - Bài 2: Mã tin mã hóa",
+  "difficulty": "easy",
+  "full_score": "600.00",
+  "statement_format": "markdown",
+  "statement_md": "Một bản tin mã hóa đúng là một xâu kí tự chỉ gồm các kí tự in hoa. Do thời tiết xấu nên trong quá trình truyền tin, thông tin mã hóa bị nhiễu, một số kí tự bị mã hóa sai không còn đúng định dạng quy định. Cho một bản tin mã hóa sai.\n**Yêu cầu:** Hãy tìm số lượng kí tự chưa bị biến đổi trong bản tin mã hóa sai.\n\n## Dữ liệu vào\nMột xâu kí tự ~S~ là bản tin mã hóa sai có độ dài không quá ~1000~ kí tự.\n\n## Kết quả\nMột số nguyên duy nhất là số lượng các kí tự chưa bị biến đổi trong ~S~.\n\n## Ví dụ\n\n### Ví dụ 1\n\n### Input:\n\n```\n7inHOc*RE26\n```\n\n### Output:\n\n```\n4\n```\n\n### Ví dụ 2\n\n### Input:\n\n```\nhoc8in@IOI\n```\n\n### Output:\n\n```\n3\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_laocai2026_bai2"
+}

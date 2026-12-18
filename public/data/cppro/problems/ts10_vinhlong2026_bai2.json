@@ -1,0 +1,13 @@
+{
+  "id": 502,
+  "slug": "ts10_vinhlong2026_bai2",
+  "problem_code": "ts10_vinhlong2026_bai2",
+  "title": "TS10 Vĩnh Long 2026 - Bài 2: Bài toán tam giác",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ba số thực ~a, b, c~ ~(a, b, c > 0)~ là độ dài của ba đoạn thẳng.\n\nHãy viết chương trình kiểm tra ~a, b, c~ có là độ dài ba cạnh của một tam giác hay không. Nếu có, chương trình cần xác định loại tam giác theo đúng một trong bốn loại sau, theo thứ tự ưu tiên khi có nhiều tính chất cùng đúng:\n\n- Tam giác đều: cả ba cạnh bằng nhau, in `TAM GIAC DEU`.\n- Tam giác vuông: thỏa định lý Pythagoras, in `TAM GIAC VUONG`.\n- Tam giác cân: có đúng hai cạnh bằng nhau và không phải tam giác đều, in `TAM GIAC CAN`.\n- Tam giác thường: các trường hợp còn lại, in `TAM GIAC THUONG`.\n\nSau đó tính chu vi và diện tích tam giác theo công thức Heron với ~2~ chữ số sau dấu phẩy thập phân.\n\n## Input\n\nMột dòng duy nhất chứa ba số thực ~a, b, c~, cách nhau bởi dấu cách.\n\n## Output\n\nNếu các số vừa nhập không là độ dài ba cạnh của một tam giác, in:\n\n`CAC SO VUA NHAP KHONG LA DO DAI 3 CANH CUA MOT TAM GIAC`\n\nNếu các số vừa nhập là độ dài ba cạnh của một tam giác, in đúng ~4~ dòng:\n\n- Dòng 1: `CAC SO VUA NHAP LA DO DAI 3 CANH CUA MOT TAM GIAC`\n- Dòng 2: `LOAI TAM GIAC: <loại tam giác>`\n- Dòng 3: `CHU VI: <chu vi>`\n- Dòng 4: `DIEN TICH: <diện tích>`\n\nChu vi và diện tích được in với ~2~ chữ số sau dấu phẩy thập phân.\n\n## Sample Input 1\n```text\n3 4 5\n```\n\n## Sample Output 1\n```text\nCAC SO VUA NHAP LA DO DAI 3 CANH CUA MOT TAM GIAC\nLOAI TAM GIAC: TAM GIAC VUONG\nCHU VI: 12.00\nDIEN TICH: 6.00\n```\n\n## Sample Input 2\n```text\n1 2 3\n```\n\n## Sample Output 2\n```text\nCAC SO VUA NHAP KHONG LA DO DAI 3 CANH CUA MOT TAM GIAC\n```\n\n## Subtask\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.\n\n## Note\n\nCông thức Heron tính diện tích tam giác khi biết độ dài ba cạnh là ~S = \\sqrt{p(p-a)(p-b)(p-c)}~, với ~p~ là nửa chu vi tam giác.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_vinhlong2026_bai2"
+}

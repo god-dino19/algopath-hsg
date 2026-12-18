@@ -1,0 +1,13 @@
+{
+  "id": 2113,
+  "slug": "dtqg_vinhlong2025_b4",
+  "problem_code": "dtqg_vinhlong2025_b4",
+  "title": "ĐTQG Vĩnh Long 2025 - Bài 4: In tài liệu",
+  "difficulty": "medium",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty ~D~ là một trong những công ty in ấn đặt tại trung tâm thành phố. Hiện tại, công ty dùng ~N~ máy để in tài liệu cho khách. Do có nhiều loại máy in được sử dụng trong công ty, thời gian để in xong một tài liệu trên các máy in có thể khác nhau.\n\n**Yêu cầu:** Cho biết ~T~ là số lượng khách hàng cần in tài liệu, hãy xác định thời gian tối thiểu cần thiết để công ty có thể in xong tài liệu cho tất cả khách.\n\nĐể in mỗi tài liệu chỉ được sử dụng một máy in.\n\n## Input\n\nVào từ file văn bản `DINTL.INP`:\n\n- Dòng thứ nhất chứa hai số nguyên dương ~T~ (~0 < T \\le  10^{12}~) và ~N~ (~0 < N \\le  20~) lần lượt là số lượng khách in tài liệu và số lượng máy in;\n- Dòng thứ hai chứa ~N~ số nguyên dương ~a_{1}, a_{2}, \\ldots , a_{N}~ (~0 < a_{i} < 500~) lần lượt là thời gian in xong một tài liệu của mỗi máy.\n\nCác số trên cùng dòng cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `DINTL.OUT` một số nguyên duy nhất là thời gian tối thiểu tìm được tính bằng phút (không kể thời gian chuyển sang in tài liệu khác).\n\n## Sample Input\n\n```text\n4 3\n20 30 35\n```\n\n## Sample Output\n\n```text\n40\n```\n\n## Note\n\n*Có 4 khách in tài liệu và 3 máy in. Máy 1 in tài liệu cho khách 1 mất 20p, máy 2 in tài liệu cho khách 2 mất 30p, máy 3 in tài liệu cho khách 3 mất 35p. Sau 20p máy 1 in xong tài liệu cho khách 1 thì in cho khách 4. Sau 40p thì tất cả tài liệu đều được in xong.*\n\n## Ràng buộc\n\n- Subtask 1: Có ~8/14~ test có ~0 < T \\le  10^{4}, 0 < a_{i} \\le  100~;\n- Subtask 2: Số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2025_b4"
+}

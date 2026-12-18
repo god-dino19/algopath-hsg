@@ -1,0 +1,13 @@
+{
+  "id": 1344,
+  "slug": "hsg9_gialai2026_b2",
+  "problem_code": "hsg9_gialai2026_b2",
+  "title": "HSG9 Gia Lai 2026 - Bài 2: Xóa tập tin",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Một hệ thống máy tính đang lưu trữ ~N~ tập tin, tập tin thứ ~i~ được đặt tên là ~S_i~. Nhận thấy rằng có nhiều tập tin không cần thiết, người ta cần xóa đi một số tập tin của hệ thống máy tính. Cụ thể, người ta đã thực hiện ~Q~ thao tác xóa tập tin. Mỗi thao tác được biểu diễn bởi một kí tự ~c~, cho biết thao tác này xóa đi các tập tin có tên chứa ít nhất một kí tự ~c~. Sau mỗi thao tác xóa, hãy cho biết còn lại bao nhiêu tập tin trong hệ thống máy tính.\n\n**Dữ liệu vào:** Từ tệp **XOATT.INP** theo định dạng:\n\n- Dòng đầu tiên gồm hai số nguyên ~N~ và ~Q~ ~(1\\le N,Q\\le 10^5)~.\n- ~N~ dòng tiếp theo, dòng thứ ~i~ gồm xâu ký tự ~S_i~ độ dài không vượt quá 8, chỉ gồm các kí tự chữ cái in thường là tên của tập tin thứ ~i~.\n- ~Q~ dòng tiếp theo, mỗi dòng gồm một kí tự chữ cái in thường ~c~ là mô tả một thao tác xóa.\n\n**Dữ liệu ra:** Ghi ra tệp **XOATT.OUT** gồm ~Q~ dòng, dòng thứ ~i~ gồm số tập tin còn lại trong hệ thống máy tính sau khi thực hiện thao tác xóa thứ ~i~.\n\n## Sample Input\n\n```text\n5 3\nchuc\ncac\nban\nthi\ntot\na\nb\nc\n```\n\n## Sample Output\n\n```text\n3\n3\n2\n```\n\n**Ràng buộc**\n\n- Subtask 1 (40% số test): ~N,Q\\le 100~.\n- Subtask 2 (60% só test): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_gialai2026_b2"
+}

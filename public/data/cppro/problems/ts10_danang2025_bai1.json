@@ -1,0 +1,13 @@
+{
+  "id": 2033,
+  "slug": "ts10_danang2025_bai1",
+  "problem_code": "ts10_danang2025_bai1",
+  "title": "TS10 Đà Nẵng 2025 - Bài 1: Lọc tín hiệu",
+  "difficulty": "hard_mid",
+  "full_score": "1450.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trong một thành phố thông minh, hệ thống cảm biến giao thông gửi dữ liệu liên tục về trung tâm xử\nlý, mỗi tín hiệu cảm biến là một số nguyên dương. Tuy nhiên, do lỗi kỹ thuật, có những chuỗi tín\nhiệu bị trùng lặp ba lần liên tiếp gây nhiễu loạn quá trình phân tích. Đội kỹ thuật cần làm sạch\ntín hiệu theo quy tắc đặc biệt để đảm bảo dữ liệu đầu vào là tối ưu nhất.</p>\n\n<p>Chuỗi tín hiệu ban đầu là một dãy số nguyên có <code class=\"language-math math-inline\">n</code> số. Hệ thống sẽ lọc nhiễu tín hiệu trên chuỗi đó\ntheo quy trình sau:</p>\n\n<ul>\n<li><strong>Bước 1.</strong> Từ trái sang phải, nếu phát hiện 3 tín hiệu liên tiếp giống nhau, hệ thống xóa bộ ba\nnày khỏi dãy và đánh lại chỉ số từ đầu, rồi chuyển sang bước 2.</li>\n<li><strong>Bước 2.</strong> Từ phải sang trái, nếu phát hiện 3 tín hiệu liên tiếp giống nhau, hệ thống xóa bộ ba\nnày khỏi dãy và đánh lại chỉ số từ đầu, rồi chuyển về bước 1.</li>\n</ul>\n\n<p>Quy trình này lặp lại cho đến khi không còn bộ ba nào giống nhau liên tiếp.</p>\n\n<p><strong>Yêu cầu:</strong> Viết chương trình mô phỏng quy trình lọc nhiễu tín hiệu và ghi ra kết quả.</p>\n\n<p><strong>Dữ liệu vào:</strong> Đọc từ file <code>TINHIEU.INP</code> gồm:</p>\n\n<ul>\n<li>Dòng thứ nhất chứa số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">3 \\le n \\le 3\\cdot 10^{5}</code>);</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">A_{i}</code> (<code class=\"language-math math-inline\">1 \\le A_{i} \\le 10^{4}</code>).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra file văn bản <code>TINHIEU.OUT</code> dãy số nguyên dương <code class=\"language-math math-inline\">A</code> sau khi xóa.</p>\n\n## Sample Input\n\n```text\n14\n1 1 3 3 3 1 1 2 1 1 2 2 2 1\n```\n\n## Sample Output\n\n```text\n1 2\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_danang2025_bai1"
+}

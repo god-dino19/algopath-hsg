@@ -1,0 +1,13 @@
+{
+  "id": 485,
+  "slug": "dtqg_angiang2025_bai2",
+  "problem_code": "dtqg_angiang2025_bai2",
+  "title": "ĐTQG An Giang 2025 - Bài 2",
+  "difficulty": "easy",
+  "full_score": "2300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho ~M~ loại sản phẩm, sản phẩm thứ ~i~ cần ~a_i~ nguyên liệu loại ~P~ và ~b_i~ nguyên liệu loại ~Q~.\n\nHiện tại trong kho đang có ~A~ nguyên liệu loại ~P~ và ~B~ nguyên liệu loại ~Q~. Alice đang lên kế hoạch sản xuất ~M~ loại sản phẩm này sao cho sử dụng hết ~A~ nguyên liệu loại ~P~ và ~B~ nguyên liệu loại ~Q~.\n\nKế hoạch có dạng:\n\n~x = [x_1, x_2, \\ldots, x_M]~\n\nvới ~x_k~ là số lượng sản phẩm thứ ~k~ sẽ sản xuất.\n\nYêu cầu: Đếm xem có thể lập bao nhiêu kế hoạch. Hai kế hoạch ~x = [x_1, x_2, \\ldots, x_M]~ và ~y = [y_1, y_2, \\ldots, y_M]~ được xem là khác nhau nếu tồn tại ít nhất một chỉ số ~k~ sao cho ~x_k \\ne y_k~.\n\n## Input\n\n- Dòng đầu gồm ba số nguyên ~M, A, B~.\n- ~M~ dòng tiếp theo, mỗi dòng chứa hai số nguyên dương ~a_i~ và ~b_i~.\n\nDữ liệu đảm bảo:\n\n- ~M \\le 10~\n- ~A, B \\le 10^9~\n- ~a_i, b_i \\le 5~\n\n## Output\n\nIn ra một số nguyên duy nhất là kết quả của bài toán sau khi chia lấy dư cho ~10^9 + 7~.\n\n## Sample Input\n```\n3 3 3\n1 1\n2 2\n3 3\n```\n\n## Sample Output\n```\n3\n```\n\n## Subtask\n\n- 60% số điểm: ~A, B \\le 10^6~.\n- 40% số điểm: không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_angiang2025_bai2"
+}

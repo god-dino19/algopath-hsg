@@ -1,0 +1,13 @@
+{
+  "id": 1458,
+  "slug": "hsg12_haiphong2027_b3",
+  "problem_code": "hsg12_haiphong2027_b3",
+  "title": "HSG12 Hải Phòng 2027 - Bài 3: Số K-chính phương",
+  "difficulty": "hard",
+  "full_score": "1900.00",
+  "statement_format": "markdown",
+  "statement_md": "Hai số nguyên dương ~a~ và ~b~ được gọi là hai số chính phương liên tiếp nếu trong khoảng ~(a,b)~ không tồn tại một số chính phương khác. Một số nguyên được gọi là \"số ~K~-chính phương\" nếu nó có thể viết thành tổng của tối đa ~K~ số chính phương liên tiếp, mỗi số không quá ~10^8~.\n\nVí dụ: ~16=4^2~; ~25=3^2+4^2~; ~14=1^2+2^2+3^2~ là các số \"3-chính phương\".\n\nCho tập hợp ~A~ có ~N~ số nguyên dương ~\\{a_1,a_2,\\ldots,a_N\\}~. Gọi ~S~ là tổng của một tập hợp con khác rỗng bất kỳ của tập hợp ~A~.\n\n**Yêu cầu:** Tìm ~S~ là \"số ~K~-chính phương\" lớn nhất.\n\n## Input\n\nTừ tệp `CBAI3.INP`:\n\n- Dòng đầu tiên có ~2~ số nguyên dương ~N,K~ ~(N\\le40; K\\le100)~;\n- Dòng thứ hai có ~N~ số nguyên dương ~a_1,a_2,\\ldots,a_N~ ~(a_i\\le10^8)~.\n\n## Output\n\nGhi ra tệp `CBAI3.OUT` một số là \"số ~K~-chính phương\" lớn nhất. Nếu không tìm thấy thì ghi ra số ~0~.\n\n## Scoring\n\n- Subtask 1 (30%): ~N=3; a_1+a_2+\\cdots+a_N\\le10^6~.\n- Subtask 2 (30%): ~N>20; a_1+a_2+\\cdots+a_N\\le10^6~.\n- Subtask 3 (40%): ~N\\le20; a_1+a_2+\\cdots+a_N\\le10^9~.\n\n## Sample Input 1\n\n```text\n3 4\n51 41 35\n```\n\n## Sample Output 1\n\n```text\n86\n```\n\n## Sample Input 2\n\n```text\n5 8\n284 44 275 160 9\n```\n\n## Sample Output 2\n\n```text\n728\n```\n\n## Note\n\nTrong ví dụ thứ nhất, tập con thỏa mãn ~\\{51,35\\}~ có tổng là ~86=3^2+4^2+5^2+6^2~.\n\nTrong ví dụ thứ hai, tập con thỏa mãn ~\\{284,275,160,9\\}~ có tổng là ~728=7^2+8^2+9^2+10^2+11^2+12^2+13^2~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_haiphong2027_b3"
+}

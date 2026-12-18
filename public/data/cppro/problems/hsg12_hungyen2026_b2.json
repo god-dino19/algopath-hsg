@@ -1,0 +1,13 @@
+{
+  "id": 1943,
+  "slug": "hsg12_hungyen2026_b2",
+  "problem_code": "hsg12_hungyen2026_b2",
+  "title": "HSG12 Hưng Yên 2026 - Bài 2: Lệch nhỏ nhất",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho dãy số nguyên dương <code class=\"language-math math-inline\">A_{1}</code>, <code class=\"language-math math-inline\">A_{2}</code>, <code class=\"language-math math-inline\">A_{3}</code>, …, <code class=\"language-math math-inline\">A_{n}</code>. Tìm hai số có giá trị khác nhau trong dãy có tổng\nchẵn và chênh lệch giữa hai số đó là nhỏ nhất.</p>\n\n<p><em><strong>Dữ liệu:</strong></em> Vào từ file <code>MIND.INP</code> gồm 2 dòng:</p>\n\n<ul>\n<li>Dòng thứ nhất chứa số nguyên <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">2 \\le n \\le 3 \\times 10^{5}</code>).</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">A_{1}</code>, <code class=\"language-math math-inline\">A_{2}</code>, <code class=\"language-math math-inline\">A_{3}</code>, …, <code class=\"language-math math-inline\">A_{n}</code> (<code class=\"language-math math-inline\">A_{i} \\le 10^{8}</code> ∀<code class=\"language-math math-inline\">i = 1, 2, 3, \\ldots , n</code>).</li>\n</ul>\n\n<p>Các số trên một dòng được ghi cách nhau một dấu cách.</p>\n\n<p><em><strong>Kết quả:</strong></em> Ghi ra file <code>MIND.OUT</code> một số nguyên dương duy nhất là chênh lệch nhỏ nhất giữa\nhai số tìm được. Ghi ra -1 trong trường hợp không tồn tại.</p>\n\n## Sample Input 1\n\n```text\n4\n1 3 7 9\n```\n\n## Sample Output 1\n\n```text\n2\n```\n\n## Sample Input 2\n\n```text\n4\n9 10 1 6\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n<p><strong>Giải thích ví dụ 1:</strong> Hai số tìm được là (1,3) hoặc (7,9) đều có chênh lệch là 2.</p>\n\n<p><strong>Giải thích ví dụ 2:</strong> Hai số tìm được là (10,6) có chênh lệch là 4.</p>\n\n<p><strong>Subtasks:</strong></p>\n\n<ul>\n<li>Subtask 1 (3.6 điểm): <code class=\"language-math math-inline\">n \\le 1000</code> và tất cả các số đều là số chẵn</li>\n<li>Subtask 2 (1.2 điểm): <code class=\"language-math math-inline\">n \\le 1000</code></li>\n<li>Subtask 3 (1.2 điểm): <code class=\"language-math math-inline\">n \\le 3 \\times 10^{5}</code></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hungyen2026_b2"
+}

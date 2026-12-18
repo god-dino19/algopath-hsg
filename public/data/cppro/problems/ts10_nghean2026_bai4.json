@@ -1,0 +1,13 @@
+{
+  "id": 76,
+  "slug": "ts10_nghean2026_bai4",
+  "problem_code": "ts10_nghean2026_bai4",
+  "title": "TS10 Nghệ An 2026 - Bài 4: Đầu tư chứng khoán",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Anh Bình là một nhà đầu tư tham gia giao dịch trên sàn chứng khoán điện tử. Trên sàn đang niêm yết ~n~ mã giao dịch được sắp xếp thành một hàng và đánh số thứ tự từ 1 đến ~n~. Mã giao dịch thứ ~i~ được niêm yết bởi một giá trị lợi nhuận ~a_i~.\n\nNhà đầu tư được hệ thống cấp phát ~m~ mã lệnh đánh số từ 1 đến ~m~. Mã lệnh thứ ~j~ chứa một số nguyên dương ~b_j~. Anh Bình thực hiện lần lượt ~m~ lệnh tương ứng với các mã đã nhận, ở lượt thứ ~j~ anh chỉ được thực hiện một trong hai cách:\n- Bỏ qua, không sử dụng mã lệnh thứ ~j~;\n- Dùng mã lệnh thứ ~j~ để chọn ~b_j~ mã giao dịch liên tiếp từ mã thứ ~i~ (~1 \\le i \\le n~), nếu ~n - i \\ge b_j - 1~ và dãy mã giao dịch thứ ~i, i+1, i+2, ..., i+b_j-1~ chưa từng được thực hiện trước đó.\n\nMỗi mã giao dịch chỉ được thực hiện nhiều nhất một lần. Anh Bình đã có chiến lược lựa chọn các mã lệnh một cách tối ưu nên thu được tổng lợi nhuận lớn nhất khi kết thúc giao dịch.\n\n**Yêu cầu:** Hãy tìm ra tổng lợi nhuận lớn nhất của anh Bình khi kết thúc giao dịch.\n\n## Input\n- Dòng đầu tiên ghi hai số nguyên dương ~n, m~ (~1 \\le n \\le 10^5, 1 \\le m \\le 10^2~).\n- Dòng thứ hai ghi ~n~ số nguyên dương ~a_1, a_2, ..., a_n~ (~a_i \\le 10^8~) là giá trị lợi nhuận.\n- Dòng thứ ba ghi ~m~ số nguyên dương ~b_1, b_2, ..., b_m~ (~b_i \\le 10^5~) là giá trị trên mã lệnh.\n\n## Output\nGhi ra một số nguyên duy nhất là tổng lợi nhuận lớn nhất anh Bình đạt được.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 30% | ~m = 1, 1 \\le n \\le 10^5~ |\n| 2 | 20% | ~m = 2, 1 < n \\le 10^5~ |\n| 3 | 50% | ~2 < m \\le 10^2, 10^3 < n \\le 10^5~ |\n\n## Sample Input 1\n```text\n7 1\n1 6 3 4 2 5 7\n2\n```\n\n## Sample Output 1\n```text\n12\n```\n\n## Sample Input 2\n```text\n8 2\n7 1 8 5 1 6 2 4\n2 1\n```\n\n## Sample Output 2\n```text\n19\n```\n\n## Notes\n- Ví dụ 1: Anh Bình chỉ chọn 1 lần dãy gồm 2 phần tử liên tiếp, có 1 dãy giá trị (5, 7) cho tổng lợi nhuận lớn nhất là: 12.\n- Ví dụ 2: Anh Bình có 2 lượt chọn:\n    - Lượt 1: Chọn dãy 2 phần tử liên tiếp có giá trị (8, 5) được tổng lợi nhuận là: 13;\n    - Lượt 2: Chọn 1 phần tử có giá trị: 6;\n    - Tổng lợi nhuận lớn nhất 2 lượt chọn là: 19.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_nghean2026_bai4"
+}

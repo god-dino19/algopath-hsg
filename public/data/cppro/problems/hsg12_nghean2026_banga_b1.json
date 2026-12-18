@@ -1,0 +1,13 @@
+{
+  "id": 1906,
+  "slug": "hsg12_nghean2026_banga_b1",
+  "problem_code": "hsg12_nghean2026_banga_b1",
+  "title": "HSG12 Nghệ An 2026 - Bài 1: MÃ HÀNG HÓA (Bảng A)",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Công ty <code class=\"language-math math-inline\">X</code> chuyên sản xuất các sản phẩm theo dây chuyền. Các sản phẩm khi đưa lên băng chuyền để\nhoàn thiện các công đoạn cuối sẽ được gắn một mã hàng để quản lí. Mã hàng của mỗi sản phẩm là\nmột số tự nhiên chính là thứ tự của sản phẩm đó khi đưa lên băng chuyền. Do chưa kịp bảo dưỡng\nnên có hai công đoạn trên băng chuyền này không đảm bảo kỹ thuật. Trong đó, công đoạn thứ nhất\ncứ thực hiện trên <code class=\"language-math math-inline\">a</code> sản phẩm lại có một sản phẩm bị lỗi, công đoạn thứ 2 cứ thực hiện trên <code class=\"language-math math-inline\">b</code> sản\nphẩm lại có một sản phẩm bị lỗi. Vì vậy những sản phẩm có mã hàng chia hết cho <code class=\"language-math math-inline\">a</code> hoặc chia hết\ncho <code class=\"language-math math-inline\">b</code> đều bị lỗi nên hệ thống tự động loại ra các sản phẩm đó. Trong quá trình làm việc nhân\nviên trực ca muốn biết mã hàng của sản phẩm hoàn chỉnh đảm bảo chất lượng thứ <code class=\"language-math math-inline\">N</code> là bao nhiêu để\ntheo dõi, giám sát.</p>\n\n<p><strong>Yêu cầu:</strong> Em hãy viết chương trình tìm mã hàng của sản phẩm hoàn thiện thứ <code class=\"language-math math-inline\">N</code> giúp nhân viên\ntrực ca.</p>\n\n<p><strong>Dữ liệu vào:</strong> Từ tệp <code>MAHANG.INP</code> gồm một dòng chứa số 3 số nguyên dương <code class=\"language-math math-inline\">a</code>, <code class=\"language-math math-inline\">b</code>, <code class=\"language-math math-inline\">N</code> ngăn cách\nnhau bởi dấu cách (<code class=\"language-math math-inline\">2 \\le a, b \\le 10^{9}, 2 \\le N \\le 10^{18}</code>).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp <code>MAHANG.OUT</code> gồm một số nguyên duy nhất chứa mã số của sản phẩm thứ <code class=\"language-math math-inline\">N</code>\ncần tìm.</p>\n\n## Sample Input\n\n```text\n2 5 10\n```\n\n## Sample Output\n\n```text\n23\n```\n\n## Note\n\n<p>Các sản phẩm hoàn chỉnh có mã số lần lượt là: 1, 3, 7, 9, 11, 13, 17, 19, 21, 23, …<br/>Vậy mã sản phẩm thứ 10 có mã số 23</p>\n\n<p><strong>Giới hạn:</strong></p>\n\n<ul>\n<li><em>Có 70% số test thoả mãn <code class=\"language-math math-inline\">2 \\le N \\le 10^{6}</code>;</em></li>\n<li><em>Có 30% số test thoả mãn <code class=\"language-math math-inline\">10^{6} &lt; N \\le 10^{18}</code>.</em></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_nghean2026_banga_b1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1545,
+  "slug": "dtqg_dongnai2025_bai3",
+  "problem_code": "dtqg_dongnai2025_bai3",
+  "title": "ĐTQG Đồng Nai 2025 - Bài 3: Bắt chuột",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "An đang tham gia một trò chơi do Cung văn hoá thiếu nhi tổ chức nhân dịp Trung thu sắp tới. Sân chơi được thiết kế dưới dạng cây có ~n~ đỉnh. Có một robot chuột và hai thiết bị bay điều khiển từ xa được đặt tại 3 đỉnh khác nhau trong cây. Nhiệm vụ của An là điều khiển thiết bị bay để bắt robot chuột.\n\nHai thiết bị bay được điều khiển từ xa, ký hiệu là ~F_1~ và ~F_2~. Trên tay cầm điều khiển có một công tắc: gạt sang trái sẽ điều khiển ~F_1~, gạt sang phải sẽ điều khiển ~F_2~.\n\nQuy tắc di chuyển của một bước:\n\n- Trong mỗi bước, An chọn một trong hai thiết bị bay, cho bay lên không trung và đáp xuống một đỉnh bất kỳ của cây (kể cả đỉnh vừa rời đi). Thiết bị còn lại đứng yên.\n- Trong cùng bước đó, robot chuột được quyền di chuyển đến một đỉnh khác trong cây bằng cách đi qua các cạnh, nhưng trong quá trình di chuyển không được đi qua đỉnh đang có thiết bị bay (vì sẽ bị bắt). Robot chuột chạy rất nhanh, nên nó luôn kịp đến đích mong muốn trước khi thiết bị bay đáp xuống đất.\n\nRobot chuột bị xem là bị bắt ngay khi một thiết bị bay đáp xuống cùng đỉnh với robot chuột (khi đó robot không còn đường thoát vì cấm đi qua đỉnh có thiết bị bay).\n\nHãy xác định số bước di chuyển ít nhất để An chắc chắn bắt được robot chuột, cho dù robot chuột di chuyển tối ưu để né tránh.\n\n## Input\n\nĐọc từ tệp `BATCHUOT.INP`:\n\n- Dòng đầu: số nguyên dương ~n~ — số đỉnh của cây (~3 \\le n \\le 10^5~).\n- Dòng thứ hai: số nguyên ~R_c~ — vị trí ban đầu của robot chuột.\n- Dòng thứ ba: số nguyên dương ~R_1~ — vị trí ban đầu của thiết bị bay ~F_1~.\n- Dòng thứ tư: số nguyên dương ~R_2~ — vị trí ban đầu của thiết bị bay ~F_2~.\n- ~n-1~ dòng tiếp theo: mỗi dòng chứa hai số nguyên dương ~u,v~ cho biết có một cạnh nối giữa ~u~ và ~v~ (đồ thị là cây).\n\n## Output\n\nGhi ra tệp `BATCHUOT.OUT` một số nguyên duy nhất — số bước ít nhất mà An cần thực hiện để chắc chắn bắt được robot chuột.\n\n## Scoring\n\n- Subtask 1 (20%): ~3 \\le n \\le 50~.\n- Subtask 2 (30%): ~50 < n \\le 1000~.\n- Subtask 3 (50%): không có ràng buộc thêm.\n\n## Sample 1\n\n### Input\n\n```text\n9\n1\n2\n4\n5\n1 2\n2 3\n3 4\n4 5\n3 6\n6 7\n7 8\n8 9\n```\n\n### Output\n\n```text\n4\n```\n\n## Sample 2\n\n### Input\n\n```text\n4\n2\n1\n3\n1 2\n2 3\n3 4\n```\n\n### Output\n\n```text\n2\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2025_bai3"
+}

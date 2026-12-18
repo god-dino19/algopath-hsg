@@ -1,0 +1,13 @@
+{
+  "id": 1061,
+  "slug": "dtqg_quangninh2026_bai6",
+  "problem_code": "dtqg_quangninh2026_bai6",
+  "title": "ĐTQG Quảng Ninh 2026 - Bài 6: BẢO MẬT",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Vị trí của mỗi gói tin sau khi xáo trộn không được lệch quá xa so với vị trí ban đầu. Giới hạn độ lệch tối đa là một ngưỡng an toàn $K$. Nói cách khác, nếu gói tin ban đầu ở khe $i$ được xáo trộn sang khe $P_i$ thì phải luôn thỏa mãn\n\n$$\n|P_i-i|\\le K\n$$\n\nvới mọi $1\\le i\\le N$.\n\n**Yêu cầu:** Cho số lượng khe tin lớn $N$ và ngưỡng an toàn $K$. Hãy tính số lượng cấu hình xáo trộn (hoán vị) khác nhau thỏa mãn giới hạn độ lệch. Vì số lượng cấu hình có thể rất lớn, hãy chia lấy dư kết quả khi chia cho $10^9+7$.\n\n## Input\n\nVào từ file văn bản `SECPERM.INP`:\n\n- Một dòng duy nhất chứa hai số nguyên dương $N$ và $K$ $(1\\le N\\le10^{18},\\ 0\\le K\\le4)$, cách nhau bởi một dấu cách.\n\n## Output\n\nGhi ra file văn bản `SECPERM.OUT`:\n\n- Một số nguyên duy nhất là số lượng cấu hình xáo trộn (hoán vị) thỏa mãn yêu cầu.\n\n## Sample Input 1\n\n```text\n3 1\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n4 2\n```\n\n## Sample Output 2\n\n```text\n14\n```\n\n## Note\n\nCó $3$ cấu hình hoán vị thỏa mãn độ lệch $|P_i-i|\\le1$:\n\n- $(1,2,3)$: Giữ nguyên vị trí ban đầu.\n- $(2,1,3)$: Gói $1$ sang khe $2$, gói $2$ sang khe $1$.\n- $(1,3,2)$: Gói $2$ sang khe $3$, gói $3$ sang khe $2$.\n\n## Subtask\n\n- Subtask 1 (20%): $N\\le11,\\ K\\le4$.\n- Subtask 2 (20%): $N\\le20,\\ K\\le4$.\n- Subtask 3 (20%): $N\\le10^5,\\ K\\le2$.\n- Subtask 4 (20%): $N\\le10^{18},\\ K=1$.\n- Subtask 5 (20%): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangninh2026_bai6"
+}

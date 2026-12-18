@@ -1,0 +1,13 @@
+{
+  "id": 2114,
+  "slug": "dtqg_vinhlong2025_b5",
+  "problem_code": "dtqg_vinhlong2025_b5",
+  "title": "ĐTQG Vĩnh Long 2025 - Bài 5: Dãy con",
+  "difficulty": "hard_mid",
+  "full_score": "1650.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số nguyên ~a_{1}, a_{2}, \\ldots , a_{N}~. Dãy số ~a_{i_{1}},a_{i_{2}},\\ldots,a_{i_{k}}~ được gọi là dãy con của dãy ~a~ nếu ~1\\le i_{1}<i_{2}<\\cdots<i_{k}\\le N~.\n\nMột dãy số ~b_{1}, b_{2}, \\ldots , b_{m}~ được gọi là dãy hình nón nếu tồn tại vị trí ~j~ sao cho: ~b_{1}<b_{2}<\\cdots<b_{j}>b_{j+1}>\\cdots>b_{m}~ (với ~1 < j < m~).\n\n**Yêu cầu:** Tìm dãy con hình nón có tổng lớn nhất.\n\n## Input\n\nVào từ file văn bản `EDCON.INP`:\n\n- Dòng thứ nhất chứa số nguyên ~N~ (~3 \\le  N \\le  1000~);\n- Dòng thứ hai chứa ~N~ số nguyên ~a_{1}, a_{2}, \\ldots , a_{N}~ (~1 \\le  a_{i} \\le  10^{9}~).\n\nCác số trên cùng dòng cách nhau ít nhất một dấu cách.\n\n## Output\n\nĐưa ra file văn bản `EDCON.OUT` một số nguyên duy nhất là kết quả tìm được. Trường hợp không tồn tại dãy con hình nón thì ghi 0.\n\n## Sample Input 1\n\n```text\n8\n2 1 1 9 2 1 2 5\n```\n\n## Sample Output 1\n\n```text\n16\n```\n\n## Note 1\n\n*Dãy con hình nón có tổng lớn nhất là 2 9 5*\n\n## Sample Input 2\n\n```text\n6\n7 5 3 1 2 3\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n## Note 2\n\n*Không tồn tại dãy con hình nón*\n\n## Ràng buộc\n\n- Subtask 1: Có ~6/14~ test có ~N \\le  20~;\n- Subtask 2: Số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_vinhlong2025_b5"
+}

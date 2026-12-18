@@ -1,0 +1,13 @@
+{
+  "id": 94,
+  "slug": "ts10_quangtri2026_bai3",
+  "problem_code": "ts10_quangtri2026_bai3",
+  "title": "TS10 Quảng Trị 2026 - Bài 3: Trò chơi đếm số",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong buổi sinh hoạt ngoại khóa, thầy giáo tổ chức một trò chơi nhỏ như sau: mỗi lần thầy viết lên bảng cặp số `a` và `b`, các bạn nhanh chóng đếm xem có bao nhiêu số nguyên trong đoạn từ `a` đến `b` có số lượng các ước của nó là một số nguyên tố.\n\nVí dụ, với `a = 4` và `b = 6`, đoạn `[4, 6]` ta có:\n\n- Số `4` có `3` ước `(1, 2, 4)`; `3` là số nguyên tố.\n- Số `5` có `2` ước `(1, 5)`; `2` là số nguyên tố.\n- Số `6` có `4` ước `(1, 2, 3, 6)`; `4` không phải là số nguyên tố.\n\nNên trong đoạn `[4, 6]` ta đếm được `2` số có số lượng ước của nó là số nguyên tố (`4` và `5`).\n\nSau `N` lần đưa ra các cặp số `a` và `b`, thầy giáo yêu cầu đưa ra kết quả cuối cùng chính là tổng số của `N` lần đếm trên.\n\nLà một học sinh đam mê lập trình trong lớp, em hãy viết một chương trình để tự động thực hiện yêu cầu của thầy giáo.\n\n## Dữ liệu vào\n\n\n- Dòng 1: chứa số nguyên `N` là số lượng các cặp `[a, b]` cần đếm (`0 ≤ N ≤ 10^5`);\n- `N` dòng tiếp theo: mỗi dòng chứa một cặp số nguyên `a` và `b` (`1 ≤ a ≤ b ≤ 10^6`).\n\nCác số được ghi cách nhau bởi một dấu cách.\n\n## Kết quả\n\nGồm một dòng ghi số nguyên là tổng của `N` lần đếm trên.\n\n## Ràng buộc\n\n- Có `40%` số test tương ứng `40%` số điểm của bài với:\n  - `1 ≤ a ≤ b ≤ 200`\n  - `N ≤ 200`\n\n- Có `30%` số test tương ứng `30%` số điểm của bài với:\n  - `1 ≤ a ≤ b ≤ 2000`\n  - `N ≤ 1000`\n\n- Có `30%` số test tương ứng `30%` số điểm của bài với:\n  - `1 ≤ a ≤ b ≤ 10^6`\n  - `N ≤ 10^5`\n\n## Sample Input \n```\n2\n4 6\n4 7\n```\n\n## Sample Output \n```\n5\n```\n\n## Giải thích\nĐoạn [4, 6] có 2 số và [4, 7] có 3 số thỏa mãn yêu cầu. Kết quả là 2 + 3 = 5.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangtri2026_bai3"
+}

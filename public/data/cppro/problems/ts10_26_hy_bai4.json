@@ -1,0 +1,13 @@
+{
+  "id": 33,
+  "slug": "ts10_26_hy_bai4",
+  "problem_code": "ts10_26_hy_bai4",
+  "title": "TS10 Hưng Yên 2026 – Bài 4: Số Fibonacci",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Số Fibonacci được định nghĩa là: ~F_0 = 0~, ~F_1 = 1~, ~F_n = F_{n-2} + F_{n-1}~ với ~n > 1~.\n\nCho xâu ~S~ có độ dài không vượt quá ~10^4~ gồm các kí tự chữ cái và kí tự chữ số khác ~0~. Các số trong xâu ~S~ là một dãy các kí tự chữ số liên tiếp được phân tách bởi các kí tự chữ cái. Sau khi thực hiện lấy ra các số trong ~S~, ta thu được một dãy ~A~ gồm ~m~ số nguyên dương. Ví dụ, với xâu ~S = \\texttt{ab123cd67e15g67}~, ta có dãy số ~A: 123, 67, 15, 67~. Chú ý rằng các số ~1, 12, 2, 23, 3, 6, 7, 1, 5~ không được tính là tồn tại trong dãy ~A~.\n\n**Yêu cầu:** Cho biết tất cả các phần tử trong dãy ~A~ luôn có giá trị không vượt quá ~10^{10}~. Hãy đếm số lượng phần tử trong dãy ~A~ là số Fibonacci.\n\n## Input\nMột dòng chứa xâu ~S~ có độ dài không vượt quá ~10^4~.\n\n## Output\nMột số nguyên là kết quả tìm được.\n\n## Constraints\n- Subtask 1 (25% số điểm): Các số trong dãy ~A~ đều có ~1~ chữ số.\n- Subtask 2 (20% số điểm): Các số trong dãy ~A~ có ~1~ hoặc ~2~ chữ số.\n- Subtask 3 (55% số điểm): Không có ràng buộc bổ sung.\n\n## Sample Input\n```text\nab14def2cd1ag6bc2h13\n```\n## Sample Output\n```text\n4\n```\n**Giải thích:**\nThực hiện tách các số trong xâu ~S~ ta thu được dãy ~A~ gồm các số ~14, 2, 1, 6, 2, 13~. Trong đó các số là số Fibonacci gồm: ~2, 1, 2, 13~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_hy_bai4"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 130,
+    "problem_code": "ts10_langson2026_bai1",
+    "title": "TS10 Lạng Sơn 2026 - Bài 1: Dãy số",
+    "points": 35.0,
+    "public_slug": "ts10_langson2026_bai1",
+    "problem_url": "/problems/ts10_langson2026_bai1"
+  },
+  {
+    "id": 131,
+    "problem_code": "ts10_langson2026_bai2",
+    "title": "TS10 Lạng Sơn 2026 - Bài 2: Xâu kí tự",
+    "points": 35.0,
+    "public_slug": "ts10_langson2026_bai2",
+    "problem_url": "/problems/ts10_langson2026_bai2"
+  },
+  {
+    "id": 132,
+    "problem_code": "ts10_langson2026_bai3",
+    "title": "TS10 Lạng Sơn 2026 - Bài 3: Tiền thưởng",
+    "points": 30.0,
+    "public_slug": "ts10_langson2026_bai3",
+    "problem_url": "/problems/ts10_langson2026_bai3"
+  }
+]

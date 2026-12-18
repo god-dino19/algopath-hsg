@@ -1,0 +1,13 @@
+{
+  "id": 2028,
+  "slug": "ts10_lamdong2025_bai4",
+  "problem_code": "ts10_lamdong2025_bai4",
+  "title": "TS10 Lâm Đồng 2025 - Bài 4: Dây chuyền",
+  "difficulty": "medium",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Nhà máy ABC có <code class=\"language-math math-inline\">n</code> rô bốt được xếp thẳng hàng. Rô bốt thứ <code class=\"language-math math-inline\">i</code> nằm ở vị trí <code class=\"language-math math-inline\">X_{i}</code> được gắn cánh tay độ dài\n<code class=\"language-math math-inline\">L_{i}</code> có thể làm các công việc trong phạm vi từ <code class=\"language-math math-inline\">X_{i} - L_{i}</code> đến <code class=\"language-math math-inline\">X_{i} + L_{i}</code>. Trước khi bắt đầu một công việc\nmới, ban lãnh đạo nhà máy quyết định sẽ dừng hoạt động của một số rô bốt để không xảy ra tình huống\nhai rô bốt va chạm nhau khi đang làm việc. Hai rô bốt có thể cùng làm việc nếu phạm vi hoạt động của chúng không chồng lên nhau; được phép để đầu mút bên phải của phạm vi này trùng đúng với đầu mút bên trái của phạm vi kia. Cụ thể, hai rô bốt có thể cùng hoạt động nếu <code class=\"language-math math-inline\">X_i+L_i\\le X_j-L_j</code> hoặc <code class=\"language-math math-inline\">X_j+L_j\\le X_i-L_i</code>.</p>\n\n<p>Hãy viết chương trình tính số rô bốt nhiều nhất được giữ lại để hoạt động.</p>\n\n<p><strong>Dữ liệu vào từ file <code>CAU4.INP</code>:</strong></p>\n\n<ul>\n<li>Dòng đầu tiên ghi một số tự nhiên <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{6}</code>).</li>\n<li><code class=\"language-math math-inline\">n</code> dòng tiếp theo, mỗi dòng ghi hai số nguyên <code class=\"language-math math-inline\">X_{i}</code> và <code class=\"language-math math-inline\">L_{i}</code> cách nhau một khoảng trắng\n(<code class=\"language-math math-inline\">1 \\le X_{i}, L_{i} \\le 10^{9}, 1 \\le i \\le n</code>).</li>\n</ul>\n\n<p><strong>Dữ liệu ra ghi vào file <code>CAU4.OUT</code>:</strong> Dòng đầu tiên ghi số rô bốt nhiều nhất tính được.</p>\n\n## Sample Input\n\n```text\n4\n2 4\n4 3\n9 3\n100 5\n```\n\n## Sample Output\n\n```text\n3\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_lamdong2025_bai4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1069,
+  "slug": "dtqg_sonla2026_bai5",
+  "problem_code": "dtqg_sonla2026_bai5",
+  "title": "ĐTQG Sơn La 2026 - Bài 5: Camera an ninh",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Công ty Điện lực Sơn La đang triển khai lắp đặt hệ thống camera an ninh giám sát lưới điện thông minh kết nối giữa $n$ trạm biến áp liên xã trên địa bàn tỉnh. Mạng lưới truyền tải giữa $n$ trạm biến áp có cấu trúc dạng một cây vô hướng ($n$ đỉnh và $n-1$ đường dây nối).\n\nMột camera khi đặt tại trạm biến áp $u$ có thể giám sát được chính trạm $u$ và tất cả các trạm biến áp kết nối trực tiếp với $u$. Hãy tính số lượng camera ít nhất cần lắp đặt sao cho toàn bộ $n$ trạm biến áp trong mạng lưới đều được giám sát.\n\n## Input\n\nDữ liệu nhập từ tệp `CAMERA.inp` có cấu trúc như sau:\n\n- Dòng đầu chứa số nguyên dương $n$ là số trạm biến áp $(1 \\le n \\le 10^5)$;\n- $n-1$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $u,v$ mô tả đường truyền nối trực tiếp trạm $u$ và trạm $v$ $(1 \\le u,v \\le n, u \\ne v)$.\n\n## Output\n\nKết quả ghi ra tệp `CAMERA.out`:\n\n- Một số nguyên duy nhất là số lượng camera ít nhất cần lắp đặt.\n\n## Sample Input\n\n```text\n4\n1 2\n2 3\n3 4\n```\n\n## Sample Output\n\n```text\n2\n```\n\n## Note\n\nNhư hình trên: Đặt camera tại trạm $2$ (giám sát trạm $1,2,3$) và tại trạm $4$ (giám sát trạm $3,4$). Tổng cộng cần $2$ camera. Đây cũng là số lượng ít nhất.\n\n## Subtask\n\n- **Subtask #1 (30% số điểm):** $n \\le 20$;\n- **Subtask #2 (30% số điểm):** Cây có dạng đường thẳng $(n \\le 10^5$, đỉnh $i$ nối với $i+1)$;\n- **Subtask #3 (40% số điểm):** Không có ràng buộc bổ sung.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_sonla2026_bai5"
+}

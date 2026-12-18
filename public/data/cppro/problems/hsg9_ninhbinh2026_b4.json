@@ -1,0 +1,13 @@
+{
+  "id": 1367,
+  "slug": "hsg9_ninhbinh2026_b4",
+  "problem_code": "hsg9_ninhbinh2026_b4",
+  "title": "HSG9 Ninh Bình 2026 - Bài 4: Chia dãy",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy số ~A~ gồm ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~, có thể chia dãy số này thành các đoạn liên tiếp sao cho tổng các số trong mỗi đoạn là lũy thừa cơ số 2.\n\nVí dụ: dãy gồm 6 số ~A=\\{5,3,1,1,1,3\\}~ có 2 cách chia thỏa mãn:\n\n- Cách 1: Chia 3 đoạn ~\\{5,3\\}~; ~\\{1,1\\}~; ~\\{1,3\\}~ có tổng lần lượt là: ~8=2^3~; ~2=2^1~; ~4=2^2~.\n- Cách 2: Chia 4 đoạn ~\\{5,3\\}~; ~\\{1\\}~; ~\\{1\\}~; ~\\{1,3\\}~ có tổng lần lượt là ~8=2^3~; ~1=2^0~; ~1=2^0~; ~4=2^2~.\n\n**Yêu cầu:** Em hãy viết chương trình tìm cách chia dãy ~A~ trên thành các đoạn con liên tiếp sao cho số lượng đoạn con là ít nhất và tổng các số trong mỗi đoạn là lũy thừa cơ số 2?\n\n**Dữ liệu vào:** trong tệp văn bản **CHIADAY.INP** gồm:\n\n- Dòng 1 là số nguyên dương ~n~ ~(1\\le n\\le 10^5)~;\n- Dòng 2 gồm ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ ~(0\\le a_i\\le 2\\times 10^4;\\ 1\\le i\\le n)~;\n\n**Kết quả:** đưa ra tệp văn bản **CHIADAY.OUT** một số nguyên là số đoạn ít nhất chia được. Nếu không chia được thì in ra -1.\n\n## Sample Input\n\n```text\n6\n5 3 1 1 1 3\n```\n\n## Sample Output\n\n```text\n3\n```\n\n**Ràng buộc:**\n\n- Subtask 1: 25% số test có tổng tất cả các số trong dãy ~A~ là một lũy thừa cơ số 2;\n- Subtask 2: 25% số test có ~n\\le 3~;\n- Subtask 3: 25% số test có ~n\\le 5000~;\n- Subtask 4: 25% số test không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_ninhbinh2026_b4"
+}

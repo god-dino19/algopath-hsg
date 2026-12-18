@@ -1,0 +1,13 @@
+{
+  "id": 998,
+  "slug": "dtqg_haiphong2025_bai5",
+  "problem_code": "dtqg_haiphong2025_bai5",
+  "title": "ĐTQG Hải Phòng 2025 - Bài 5: TREE",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho đồ thị vô hướng liên thông có $n$ đỉnh (đánh số từ $1$ đến $n$) và $n - 1$ cạnh. Mỗi cạnh có trọng số là số nguyên dương $C$. Trong số $n$ đỉnh thì có đúng $k$ đỉnh được đánh dấu.\n\n**Yêu cầu:** Với mỗi đỉnh $i$ ($1 \\le i \\le n$), hãy tìm đường đi ngắn nhất xuất phát từ đỉnh $i$ và đi qua tất cả $k$ đỉnh được đánh dấu.\n\n## Input\n\n- Dòng đầu tiên chứa hai số nguyên dương $n, k$ ($1 < n \\le 2 \\times 10^5,\\ 1 \\le k \\le n$);\n- $n - 1$ dòng tiếp theo, mỗi dòng chứa ba số nguyên $A, B, C$ ($1 \\le A, B \\le n,\\ 1 \\le C \\le 10^6$) thể hiện có một cạnh nối đỉnh $A$ với đỉnh $B$ có trọng số bằng $C$;\n- $k$ dòng cuối cùng, mỗi dòng chứa chỉ số của một đỉnh được đánh dấu.\n\nCác số trên cùng một dòng của file dữ liệu vào được ghi cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra $n$ dòng, dòng thứ $i$ là độ dài đường đi ngắn nhất xuất phát từ đỉnh $i$ ($1 \\le i \\le n$) và đi qua tất cả $k$ đỉnh được đánh dấu.\n\n## Sample Input\n\n```text\n5 2\n2 5 1\n2 4 1\n1 2 2\n1 3 2\n4\n5\n```\n\n## Sample Output\n\n```text\n5\n3\n7\n2\n2\n```\n\n## Note\n\n![Screenshot 2026-09-07 at 00.00.06.png](/martor/b0edcae2-2e36-40c3-b980-07594ab6c518.png)\n\nNếu xuất phát từ đỉnh $1$, phải đi qua cả $2$ đỉnh $4$ và $5$.\n\nMột trong các cách đi tối ưu:\n\n$1 \\rightarrow 2 \\rightarrow 4 \\rightarrow 2 \\rightarrow 5$\n\nTổng độ dài bằng $5$.\n\n## Subtask\n\n- 20% số điểm thỏa mãn $n \\le 1000$ và đỉnh $i$ có cạnh nối trực tiếp với đỉnh $i + 1$, với mọi $i = 1, 2, ..., n - 1$;\n- 30% số điểm tiếp theo thỏa mãn $n \\le 1000$;\n- 20% số điểm tiếp theo thỏa mãn $k = n,\\ 1000 < n \\le 2 \\times 10^5$;\n- 30% số điểm còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_haiphong2025_bai5"
+}

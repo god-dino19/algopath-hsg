@@ -1,0 +1,13 @@
+{
+  "id": 2049,
+  "slug": "ts10_kiengiang2025_bai1",
+  "problem_code": "ts10_kiengiang2025_bai1",
+  "title": "TS10 Kiên Giang 2025 - Bài 1: Tính tiền Taxi",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Năm học 2024-2025 bạn Phúc đạt danh hiệu học sinh xuất sắc, để khích lệ tinh thần cho học tập của\ncon, gia đình bạn chuẩn bị một chuyến tham quan du lịch tại thành phố Phú Quốc. Sau khi lên lịch\ntrình tham quan các địa điểm du lịch với tổng số km di chuyển là <code class=\"language-math math-inline\">n</code> và tổng thời gian chở khách tham\nquan là t. Biết rằng bảng giá cước Taxi và giá dịch vụ được cho như sau:</p>\n\n<h3>Giá cước</h3><table><thead><tr><th>Số km</th><th>Đơn giá (đồng/km)</th></tr></thead><tbody><tr><td>Dưới 2</td><td>25000</td></tr><tr><td>Từ 2 đến 12</td><td>15700</td></tr><tr><td>Từ 13 đến 25</td><td>15000</td></tr><tr><td>Từ 26 đến 100</td><td>14500</td></tr><tr><td>Trên 100</td><td>13000</td></tr></tbody></table>\n\n<h3>Giá dịch vụ</h3><table><thead><tr><th>Thời gian chờ (giờ)</th><th>Đơn giá (đồng/giờ)</th></tr></thead><tbody><tr><td>Dưới 2</td><td>50000</td></tr><tr><td>Từ 2 đến 5</td><td>45000</td></tr><tr><td>Từ 6 đến 10</td><td>40000</td></tr><tr><td>Từ 11 đến 15</td><td>35000</td></tr><tr><td>Trên 15</td><td>25000</td></tr></tbody></table>\n\n<p>Tính giá cước theo từng ki-lô-mét: mỗi ki-lô-mét áp dụng đơn giá ứng với số thứ tự của ki-lô-mét đó. Giá dịch vụ bằng tổng số giờ chờ nhân với đơn giá ứng với tổng thời gian chờ.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy lập trình giúp bạn Phúc tính tổng số tiền thanh toán (Giá cước + Giá dịch vụ).</p>\n\n<p><strong>Dữ liệu vào:</strong> Nhập từ bàn phím số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">1 \\le n \\le 300</code>) là số km cần di chuyển và số\nnguyên dương <code class=\"language-math math-inline\">t</code> (<code class=\"language-math math-inline\">0 \\le t \\le 24</code>) là tổng thời gian khách yêu cầu chở.</p>\n\n<p><strong>Dữ liệu ra:</strong> Xuất ra màn hình số tiền tương ứng.</p>\n\n## Sample Input\n\n```text\n2\n2\n```\n\n## Sample Output\n\n```text\n130700\n```\n\n## Note\n\n<p>Giá cước: 40700<br/>Giá dịch vụ: 90000<br/>Số tiền thanh toán: 130700</p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_kiengiang2025_bai1"
+}

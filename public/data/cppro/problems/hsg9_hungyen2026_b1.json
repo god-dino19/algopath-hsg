@@ -1,0 +1,13 @@
+{
+  "id": 1793,
+  "slug": "hsg9_hungyen2026_b1",
+  "problem_code": "hsg9_hungyen2026_b1",
+  "title": "HSG9 Hưng Yên 2026 - Bài 1: Vườn nhãn",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Bác Kim có một khu vườn hình chữ nhật có kích thước hai chiều ~a~ và ~b~ (đơn vị: mét). Bác muốn lấy ra từ khu vườn ban đầu một mảnh vườn hình vuông có diện tích lớn nhất để trồng nhãn.\n\n![Mảnh vườn hình chữ nhật kích thước a và b, với phần hình vuông ở bên trái](/martor/f9195e99-b6b8-4758-941d-278e0c86695a.png)\n\n*Ví dụ một cách lấy mảnh vườn*\n\n**Yêu cầu:** Hãy giúp bác Kim tính diện tích của mảnh vườn hình vuông được lấy ra. Trường hợp mảnh vườn của bác Kim đã vuông thì in ra số 1.\n\n## Input\n\nMột dòng duy nhất gồm hai số nguyên dương ~a~ và ~b~ ~(1 \\le a,b \\le 10^9)~ phân biệt với nhau bởi một dấu cách. Dữ liệu vào từ tệp `VUON.INP`.\n\n## Output\n\nMột số nguyên dương là kết quả của bài toán. Kết quả ghi ra tệp `VUON.OUT`.\n\n## Subtask\n\n- Subtask 1 (70% số điểm): ~1 \\le a,b \\le 10^6~.\n- Subtask 2 (30% số điểm): Không có ràng buộc gì thêm.\n\n**Ví dụ** *(Mỗi dòng trong bảng sau là một test độc lập):*\n\n## Sample Input 1\n\n```text\n6 4\n```\n\n## Sample Output 1\n\n```text\n16\n```\n\n## Sample Input 2\n\n```text\n20 20\n```\n\n## Sample Output 2\n\n```text\n1\n```\n\n## Sample Input 3\n\n```text\n12 18\n```\n\n## Sample Output 3\n\n```text\n144\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hungyen2026_b1"
+}

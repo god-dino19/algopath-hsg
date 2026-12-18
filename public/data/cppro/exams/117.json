@@ -1,0 +1,50 @@
+[
+  {
+    "id": 4772,
+    "problem_code": "dtqg_tayninh2026_bai1",
+    "title": "ĐTQG Tây Ninh 2026 - Bài 1: Số chia hết",
+    "points": 70.0,
+    "public_slug": "dtqg_tayninh2026_bai1",
+    "problem_url": "/problems/dtqg_tayninh2026_bai1"
+  },
+  {
+    "id": 4773,
+    "problem_code": "dtqg_tayninh2026_bai2",
+    "title": "ĐTQG Tây Ninh 2026 - Bài 2: Fibonacci",
+    "points": 70.0,
+    "public_slug": "dtqg_tayninh2026_bai2",
+    "problem_url": "/problems/dtqg_tayninh2026_bai2"
+  },
+  {
+    "id": 4774,
+    "problem_code": "dtqg_tayninh2026_bai3",
+    "title": "ĐTQG Tây Ninh 2026 - Bài 3: Đường đi ngắn nhất",
+    "points": 60.0,
+    "public_slug": "dtqg_tayninh2026_bai3",
+    "problem_url": "/problems/dtqg_tayninh2026_bai3"
+  },
+  {
+    "id": 4775,
+    "problem_code": "dtqg_tayninh2026_bai4",
+    "title": "ĐTQG Tây Ninh 2026 - Bài 4: Kết nối khác nhóm",
+    "points": 70.0,
+    "public_slug": "dtqg_tayninh2026_bai4",
+    "problem_url": "/problems/dtqg_tayninh2026_bai4"
+  },
+  {
+    "id": 4776,
+    "problem_code": "dtqg_tayninh2026_bai5",
+    "title": "ĐTQG Tây Ninh 2026 - Bài 5: Chọn không kề nhau",
+    "points": 70.0,
+    "public_slug": "dtqg_tayninh2026_bai5",
+    "problem_url": "/problems/dtqg_tayninh2026_bai5"
+  },
+  {
+    "id": 4777,
+    "problem_code": "dtqg_tayninh2026_bai6",
+    "title": "ĐTQG Tây Ninh 2026 - Bài 6: Những tuyến đường không thể thay thế",
+    "points": 60.0,
+    "public_slug": "dtqg_tayninh2026_bai6",
+    "problem_url": "/problems/dtqg_tayninh2026_bai6"
+  }
+]

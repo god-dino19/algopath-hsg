@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5538,
+    "problem_code": "ts10_bariavungtau2025_bai1",
+    "title": "TS10 Bà Rịa - Vũng Tàu 2025 - Bài 1: Đếm ước",
+    "points": 25.0,
+    "public_slug": "ts10_bariavungtau2025_bai1",
+    "problem_url": "/problems/ts10_bariavungtau2025_bai1"
+  },
+  {
+    "id": 5539,
+    "problem_code": "ts10_bariavungtau2025_bai2",
+    "title": "TS10 Bà Rịa - Vũng Tàu 2025 - Bài 2: Số siêu nguyên tố",
+    "points": 25.0,
+    "public_slug": "ts10_bariavungtau2025_bai2",
+    "problem_url": "/problems/ts10_bariavungtau2025_bai2"
+  },
+  {
+    "id": 5540,
+    "problem_code": "ts10_bariavungtau2025_bai3",
+    "title": "TS10 Bà Rịa - Vũng Tàu 2025 - Bài 3: Số đặc biệt",
+    "points": 25.0,
+    "public_slug": "ts10_bariavungtau2025_bai3",
+    "problem_url": "/problems/ts10_bariavungtau2025_bai3"
+  },
+  {
+    "id": 5541,
+    "problem_code": "ts10_bariavungtau2025_bai4",
+    "title": "TS10 Bà Rịa - Vũng Tàu 2025 - Bài 4: Ôn tập",
+    "points": 25.0,
+    "public_slug": "ts10_bariavungtau2025_bai4",
+    "problem_url": "/problems/ts10_bariavungtau2025_bai4"
+  }
+]

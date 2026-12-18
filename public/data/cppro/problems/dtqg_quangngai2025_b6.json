@@ -1,0 +1,13 @@
+{
+  "id": 2139,
+  "slug": "dtqg_quangngai2025_b6",
+  "problem_code": "dtqg_quangngai2025_b6",
+  "title": "ĐTQG Quảng Ngãi 2025 - Bài 6",
+  "difficulty": "hard",
+  "full_score": "2350.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho đồ thị ~n~ đỉnh được đánh số từ 1 đến ~n~ và ~m~ cạnh. Cạnh thứ ~i~ nối hai đỉnh ~u_{i}, v_{i}~ ~(1 \\le  i \\le  m)~. Đồ thị đảm bảo luôn có đường đi giữa hai đỉnh bất kì và giữa hai đỉnh có thể có nhiều cạnh nối giữa chúng.\n\nĐường đi từ ~a~ đến ~b~ được biểu diễn bằng dãy các đỉnh ~a=x_1x_2\\cdots x_{p}=b~, với ~1 \\le  x_{i} \\le  n~, ~(x_{i}, x_{i+1})~ là một cạnh của đồ thị ~(1 \\le  i \\le  p - 1)~. Cạnh ~(x_{i}, x_{i+1})~ được gọi là cạnh đặc biệt trên đường đi từ ~a~ đến ~b~ nếu mọi đường đi từ ~a~ đến ~b~ phải qua cạnh ~(x_{i}, x_{i+1})~.\n\n**Yêu cầu:** Cho số nguyên ~k~. Tính số lượng cặp đỉnh ~(a, b)~ ~(a < b)~ sao cho mọi đường đi từ ~a~ đến ~b~ qua ít nhất ~k~ cạnh đặc biệt.\n\n## Input\n\nVào từ file văn bản `SPECK.INP` có cấu trúc:\n\n- Dòng thứ nhất chứa 3 số nguyên ~n, m, k~ ~(2 \\le  n \\le  10^{5}, 1 \\le  m \\le  2 \\times  10^{5}, k \\le  10^{5})~.\n- Dòng thứ ~i~ trong ~m~ dòng tiếp theo chứa hai số nguyên ~u_{i}, v_{i}~ (~u_{i} \\ne  v_{i}~; ~1 \\le  i \\le  m~).\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `SPECK.OUT` có cấu trúc:\n\n- Ghi một số nguyên là số lượng cặp đỉnh ~(a, b)~ ~(a < b)~ sao cho mọi đường đi từ ~a~ đến ~b~ qua ít nhất ~k~ cạnh đặc biệt.\n\n## Sample Input\n\n```text\n6 6 3\n3 6\n6 5\n4 5\n4 6\n2 1\n5 1\n```\n\n## Sample Output\n\n```text\n1\n```\n\n## Ràng buộc\n\n- Subtask 1 (70% số điểm): ~n \\le  100~.\n- Subtask 2 (30% số điểm): Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2025_b6"
+}

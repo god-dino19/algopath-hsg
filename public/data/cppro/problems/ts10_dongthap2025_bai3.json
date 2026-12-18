@@ -1,0 +1,13 @@
+{
+  "id": 1994,
+  "slug": "ts10_dongthap2025_bai3",
+  "problem_code": "ts10_dongthap2025_bai3",
+  "title": "TS10 Đồng Tháp 2025 - Bài 3: (3,0 điểm) ĐO TỐC ĐỘ",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Trên một đoạn đường quốc lộ có đặt một camera giám sát đo tốc độ các phương tiện giao thông, phương\ntiện nào chạy quá tốc độ quy định sẽ bị xử phạt. Hiện tại hệ thống đã ghi nhận được <code class=\"language-math math-inline\">n</code> phương tiện\ngiao thông đánh số từ 1 đến <code class=\"language-math math-inline\">n</code>, phương tiện thứ <code class=\"language-math math-inline\">i</code> có tốc độ <code class=\"language-math math-inline\">a_{i}</code>. Biết rằng tốc độ giới hạn trên đoạn\nđường này là V.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy cho biết có bao nhiêu phương tiện giao thông chạy quá tốc độ quy định được camera\nghi nhận.</p>\n\n<p><strong>Dữ liệu vào:</strong> Cho từ tệp văn bản <code>TOCDO.INP</code> có dạng:</p>\n\n<ul>\n<li>Dòng thứ nhất ghi hai số nguyên <code class=\"language-math math-inline\">n</code> và <code class=\"language-math math-inline\">V</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{5}, 1 \\le V \\le 10^{9}</code>).</li>\n<li>Dòng thứ hai ghi <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">1 \\le a_{i} \\le 10^{9}, i = 1</code>..n).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp văn bản <code>TOCDO.OUT</code> gồm một dòng ghi một số nguyên là số phương tiện giao\nthông chạy quá tốc độ quy định.</p>\n\n## Sample Input\n\n```text\n6 50\n45 53 40 57 50 51\n```\n\n## Sample Output\n\n```text\n3\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dongthap2025_bai3"
+}

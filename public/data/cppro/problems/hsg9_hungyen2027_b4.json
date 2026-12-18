@@ -1,0 +1,13 @@
+{
+  "id": 2284,
+  "slug": "hsg9_hungyen2027_b4",
+  "problem_code": "hsg9_hungyen2027_b4",
+  "title": "HSG9 Hưng Yên 2027 - Bài 4: Cắt thanh kẹo lạc",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "Một cơ sở làm kẹo lạc có ~n~ thanh kẹo, thanh thứ ~i~ dài ~a_i~ milimét. Để đóng gói bán lẻ, cơ sở cần cắt các thanh kẹo thành những miếng **bằng nhau**, mỗi miếng có độ dài là một số nguyên milimét. Mỗi thanh kẹo có thể được cắt thành nhiều miếng, phần còn thừa ngắn hơn một miếng không dùng được và không được ghép với thanh khác. Cơ sở cần thu được **ít nhất** ~k~ miếng.\n\n**Yêu cầu:** hãy tìm độ dài ~L~ lớn nhất (~L~ là số nguyên dương, đơn vị milimét) của mỗi miếng sao cho cắt được ít nhất ~k~ miếng. Nếu không thể (kể cả khi ~L=1~) thì in 0.\n\n## Input\n\n**Dữ liệu vào từ tệp văn bản KEOLAC.INP gồm:**\n\n- Dòng 1: hai số nguyên dương ~n~ và ~k~ ~(1\\le k\\le10^{14})~\n- Dòng 2: ~n~ số nguyên dương ~a_1,a_2,\\ldots,a_n~ và ~1\\le a_i\\le10^9~\n\n## Output\n\n**Kết quả ghi ra tệp văn bản KEOLAC.OUT gồm:**\n\n- Một số nguyên là độ dài ~L~ lớn nhất tìm được hoặc 0 nếu không thể.\n\n## Sample Input 1\n\n```text\n4 10\n11 8 25 14\n```\n\n## Sample Output 1\n\n```text\n5\n```\n\n## Note\n\nVới ~L=5~, các thanh cắt được 2; 1; 5; 2 miếng. Tổng 10 miếng.\n\nVới ~L=6~, chỉ cắt được 1; 1; 4; 2 miếng. Tổng 8 miếng, không đủ 10.\n\n## Subtask\n\n- Subtask 1: Có 25% số test ứng với 25% số điểm của bài có ~n\\le10^2,a_i\\le10^3~\n- Subtask 2: Có 25% số test ứng với 25% số điểm của bài có ~n\\le10^3,a_i\\le10^5~\n- Subtask 3: Có 50% số test ứng với 50% số điểm của bài có ~n\\le10^5,a_i\\le10^9~",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hungyen2027_b4"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1051,
+    "problem_code": "tht_miennam_2026_damphan",
+    "title": "THT KV Miền Nam 2026: Đàm phán",
+    "points": 100.0,
+    "public_slug": "tht_miennam_2026_damphan",
+    "problem_url": "/problems/tht_miennam_2026_damphan"
+  },
+  {
+    "id": 1052,
+    "problem_code": "tht_miennam_2026_damphan_ver2",
+    "title": "THT KV Miền Nam 2026: Đàm phán ver 2",
+    "points": 100.0,
+    "public_slug": "tht_miennam_2026_damphan_ver2",
+    "problem_url": "/problems/tht_miennam_2026_damphan_ver2"
+  },
+  {
+    "id": 994,
+    "problem_code": "tht_miennam_2026_sontdoixung",
+    "title": "THT KV Miền Nam: Số nguyên tố đối xứng",
+    "points": 100.0,
+    "public_slug": "tht_miennam_2026_sontdoixung",
+    "problem_url": "/problems/tht_miennam_2026_sontdoixung"
+  },
+  {
+    "id": 995,
+    "problem_code": "tht_miennam_2026_dethi",
+    "title": "THT KV Miền Nam 2026: Đề thi",
+    "points": 100.0,
+    "public_slug": "tht_miennam_2026_dethi",
+    "problem_url": "/problems/tht_miennam_2026_dethi"
+  },
+  {
+    "id": 993,
+    "problem_code": "tht_miennam_2026_damphan_ver3",
+    "title": "THT KV Miền Nam 2026: Đàm phán ver 3",
+    "points": 100.0,
+    "public_slug": "tht_miennam_2026_damphan_ver3",
+    "problem_url": "/problems/tht_miennam_2026_damphan_ver3"
+  }
+]

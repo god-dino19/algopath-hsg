@@ -1,0 +1,13 @@
+{
+  "id": 1794,
+  "slug": "hsg9_hungyen2026_b2",
+  "problem_code": "hsg9_hungyen2026_b2",
+  "title": "HSG9 Hưng Yên 2026 - Bài 2: Đếm số chính phương",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Lê Quý Đôn (danh nhân văn hóa, quê huyện Hưng Hà, tỉnh Thái Bình nay thuộc xã Lê Quý Đôn, tỉnh Hưng Yên) là một nhà bác học có kiến thức uyên bác. Ông đã để lại một kho tàng tri thức đồ sộ về văn chương, lịch sử, văn hóa,... Cuộc đời và sự nghiệp của ông là tấm gương về học tập cho bao thế hệ. Trong một lần ngoại khóa tìm hiểu về Lê Quý Đôn, được truyền cảm hứng, một bạn học sinh đã nghĩ ra một bài toán thú vị như sau:\n\n*“Số chính phương là một số nguyên dương có giá trị bằng tích của hai số nguyên bằng nhau. Cho hai số nguyên dương ~L~ và ~R~. Hãy đếm số lượng các số chính phương trong đoạn ~[L;R]~”.*\n\n**Yêu cầu:** Hãy giúp bạn học sinh giải bài toán nói trên.\n\n## Input\n\nMột dòng chứa hai số nguyên dương ~L~ và ~R~ ~(0<L \\le R \\le 10^{18})~ phân biệt với nhau bởi một dấu cách. Dữ liệu vào từ tệp `DEMCP.INP`.\n\n## Output\n\nMột số nguyên duy nhất là kết quả của bài toán. Kết quả ghi ra tệp `DEMCP.OUT`.\n\n## Subtask\n\n- Subtask 1 (70% số điểm): ~0<L \\le R \\le 10^6~.\n- Subtask 2 (30% số điểm): Không có ràng buộc gì thêm.\n\n**Ví dụ** *(Mỗi dòng trong bảng sau là một test độc lập):*\n\n## Sample Input 1\n\n```text\n1 10\n```\n\n## Sample Output 1\n\n```text\n3\n```\n\n## Sample Input 2\n\n```text\n20 80\n```\n\n## Sample Output 2\n\n```text\n4\n```\n\n## Sample Input 3\n\n```text\n26 30\n```\n\n## Sample Output 3\n\n```text\n0\n```\n\n## Note\n\n- Từ 1 đến 10 có 3 số chính phương là 1; 4; 9.\n- Từ 20 đến 80 có 4 số chính phương là 25; 36; 49; 64.\n- Từ 26 đến 30 không có số chính phương nào.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_hungyen2026_b2"
+}

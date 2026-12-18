@@ -1,0 +1,13 @@
+{
+  "id": 1993,
+  "slug": "ts10_dongthap2025_bai2",
+  "problem_code": "ts10_dongthap2025_bai2",
+  "title": "TS10 Đồng Tháp 2025 - Bài 2: (2,0 điểm) CẮT GỖ",
+  "difficulty": "easy",
+  "full_score": "850.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một bác thợ mộc muốn làm một chiếc kệ để đồ từ hai tấm gỗ có chiều dài lần lượt là <code class=\"language-math math-inline\">a</code> và <code class=\"language-math math-inline\">b</code> (cùng đơn\nvị độ dài). Bác thợ muốn cắt hai tấm gỗ này thành các thanh gỗ có cùng độ dài mà không để thừa mẩu\ngỗ nào.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy cho biết độ dài lớn nhất có thể của mỗi thanh gỗ được cắt sao cho không để thừa\nmẩu gỗ nào sau khi cắt.</p>\n\n<p><strong>Dữ liệu vào:</strong> Cho từ tệp văn bản <code>CATGO.INP</code> gồm một dòng ghi hai số nguyên dương <code class=\"language-math math-inline\">a</code> và <code class=\"language-math math-inline\">b</code>\n(<code class=\"language-math math-inline\">1 \\le a, b \\le 10^{15}</code>).</p>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp văn bản <code>CATGO.OUT</code> gồm một dòng ghi một số nguyên là độ dài lớn nhất có\nthể của mỗi thanh gỗ được cắt.</p>\n\n## Sample Input\n\n```text\n18 30\n```\n\n## Sample Output\n\n```text\n6\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 80% số test tương ứng 80% số điểm có <code class=\"language-math math-inline\">1 \\le a, b \\le 10^{6}</code>;</li>\n<li>Có 20% số test tương ứng 20% số điểm có <code class=\"language-math math-inline\">10^{6} &lt; a, b \\le 10^{15}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dongthap2025_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1078,
+  "slug": "hsg12_hanoi2027_b3",
+  "problem_code": "hsg12_hanoi2027_b3",
+  "title": "HSG12 Hà Nội 2027 - Bài 3: Chuỗi đa dạng",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một chuỗi ký tự $S$ chỉ chứa những ký tự in thường trong bảng chữ cái tiếng Anh và hai số nguyên dương $K,X$. Một chuỗi ký tự được gọi là \"chuỗi đa dạng\" nếu tồn tại ít nhất $K$ ký tự khác nhau mà $K$ ký tự đó xuất hiện tối thiểu $X$ lần.\n\nVí dụ: với $K=3,X=2$ thì chuỗi `\"aabcabdc\"` là chuỗi đa dạng vì có $3$ ký tự `'a'`, `'b'`, `'c'` đều xuất hiện ít nhất $2$ lần. Chuỗi `\"dzzzdda\"` không phải là chuỗi đa dạng vì có $3$ ký tự khác nhau nhưng chỉ có $2$ ký tự `'d'`, `'z'` xuất hiện ít nhất $2$ lần.\n\nCó thể thực hiện thao tác đổi **một** ký tự trong $S$ thành một ký tự bất kỳ khác.\n\n**Yêu cầu:** Hãy xác định độ dài chuỗi con liên tiếp ngắn nhất của $S$ là một chuỗi đa dạng với tối đa một thao tác đổi.\n\n## Input\n\nDữ liệu vào từ tệp văn bản `DADANG.INP`:\n\n- Dòng đầu tiên gồm hai số nguyên dương $K,X$ $(1 \\le K \\le 26; 1 \\le X \\le 10^5)$;\n- Một dòng duy nhất chứa một chuỗi ký tự $S$ có độ dài không vượt quá $10^5$.\n\n## Output\n\nKết quả ghi ra tệp văn bản `DADANG.OUT`:\n\n- Một số nguyên duy nhất là kết quả của bài toán. Nếu không có chuỗi con thoả mãn thì in ra $-1$.\n\n## Sample Input 1\n\n```text\n2 3\nabcabcabac\n```\n\n## Sample Output 1\n\n```text\n6\n```\n\n## Note 1\n\nChọn chuỗi con `\"abcaba\"` và thực hiện thao tác đổi ký tự `'c'` thành ký tự `'b'` được chuỗi con `\"abbaba\"` có $2$ ký tự `'a'` và `'b'`, mỗi ký tự xuất hiện $3$ lần.\n\n## Sample Input 2\n\n```text\n2 2\nabcde\n```\n\n## Sample Output 2\n\n```text\n-1\n```\n\n## Note 2\n\nKhông thể chọn được một chuỗi con với tối đa một thao tác đổi để tồn tại ít nhất $2$ ký tự khác nhau, mỗi ký tự xuất hiện tối thiểu $2$ lần.\n\n## Subtask\n\n- Có $60\\%$ số test ứng với $60\\%$ số điểm có độ dài chuỗi $S$ không vượt quá $100$;\n- $20\\%$ số test khác ứng với $20\\%$ số điểm có độ dài chuỗi $S$ không vượt quá $1000$;\n- $20\\%$ số test còn lại ứng với $20\\%$ số điểm không có ràng buộc thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hanoi2027_b3"
+}

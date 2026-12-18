@@ -1,0 +1,13 @@
+{
+  "id": 1867,
+  "slug": "hsg12_hanoi2026_b1",
+  "problem_code": "hsg12_hanoi2026_b1",
+  "title": "HSG12 Hà Nội 2026 - Bài 1: Trí tuệ nhân tạo",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một trí tuệ nhân tạo cần kết nối với một máy chủ từ xa để đồng bộ hóa dữ liệu. Máy chủ này hoạt\nđộng theo một chu kỳ cố định để bảo trì và tối ưu hiệu năng:</p>\n\n<ul>\n<li><code class=\"language-math math-inline\">X</code> giây ở trạng thái “Online” (cho phép kết nối);</li>\n<li>Sau đó, <code class=\"language-math math-inline\">S</code> giây ở trạng thái “Offline” (từ chối mọi kết nối).</li>\n</ul>\n\n<p>Chu kỳ này lặp lại liên tục và bắt đầu từ giây thứ 1 với trạng thái “Online”.</p>\n\n<p><em><strong>Yêu cầu:</strong></em> Một trí tuệ nhân tạo gửi yêu cầu kết nối đến máy chủ vào giây thứ T. Hãy kiểm tra\ntại giây thứ <code class=\"language-math math-inline\">T</code>, máy chủ đang ở trạng thái “Online” hay “Offline”?</p>\n\n<p><em><strong>Dữ liệu vào từ tệp văn bản <code>TTNT.INP</code>:</strong></em></p>\n\n<ul>\n<li>Dòng đầu tiên gồm số nguyên dương <code class=\"language-math math-inline\">X</code> (<code class=\"language-math math-inline\">1 \\le X \\le 10^{9}</code>);</li>\n<li>Dòng thứ hai gồm số nguyên dương <code class=\"language-math math-inline\">S</code> (<code class=\"language-math math-inline\">1 \\le S \\le 10^{9}</code>);</li>\n<li>Dòng thứ ba gồm số nguyên dương <code class=\"language-math math-inline\">T</code> (<code class=\"language-math math-inline\">1 \\le T \\le 10^{9}</code>).</li>\n</ul>\n\n<p><em><strong>Kết quả ghi ra tệp văn bản <code>TTNT.OUT</code>:</strong></em></p>\n\n<ul>\n<li>Nếu tại giây thứ <code class=\"language-math math-inline\">T</code> máy chủ đang “Offline” ghi ra số 0, máy chủ đang “Online” ghi ra số 1.</li>\n</ul>\n\n## Sample Input 1\n\n```text\n5\n7\n5\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\n5\n7\n20\n```\n\n## Sample Output 2\n\n```text\n0\n```\n\n<p><em><strong>Ràng buộc:</strong></em></p>\n\n<ul>\n<li>Có 80% số test ứng với 80% số điểm có <code class=\"language-math math-inline\">T \\le 10^{6}</code>;</li>\n<li>20% số test còn lại ứng với 20% số điểm không có ràng buộc thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hanoi2026_b1"
+}

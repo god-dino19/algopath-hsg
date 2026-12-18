@@ -1,0 +1,13 @@
+{
+  "id": 1866,
+  "slug": "hsg12_tuyenquang2026_b4",
+  "problem_code": "hsg12_tuyenquang2026_b4",
+  "title": "HSG12 Tuyên Quang 2026 - Bài 4: Cứu trợ",
+  "difficulty": "hard_mid",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Sau trận mưa lũ lớn, trung tâm cứu trợ đặt tại địa điểm số 1 cần vận chuyển hàng hóa đến khu vực bị cô lập nghiêm trọng nhất tại địa điểm số ~N~.\n\nHệ thống giao thông gồm ~N~ địa điểm được đánh số từ 1 đến ~N~ và ~M~ con đường hai chiều nối các địa điểm. Mỗi con đường nối hai địa điểm ~u,v~ có chi phí vận chuyển là ~c~ và giới hạn tải trọng tối đa là ~w~ (tấn).\n\nDo điều kiện cầu đường không đồng đều, nếu một con đường trong hành trình chỉ chịu được ~w~ (tấn) thì xe chỉ có thể vận chuyển tối đa ~w~ (tấn) theo hành trình đó. Vì vậy, tải trọng của một hành trình được xác định bằng giá trị nhỏ nhất trong các giới hạn tải trọng của các con đường thuộc hành trình.\n\nXe cứu trợ chỉ chọn một hành trình duy nhất từ địa điểm 1 đến địa điểm ~N~. Hiệu quả của hành trình được xác định bởi:\n\n$$\n\\text{Hiệu quả}=\\frac{\\text{Tải trọng của hành trình}}{\\text{Tổng chi phí của hành trình}}.\n$$\n\n**Yêu cầu:** Hãy xác định hiệu quả lớn nhất có thể đạt được.\n\n## Dữ liệu\n\nVào từ tệp **CUUTRO.INP** có cấu trúc như sau:\n\n- Dòng đầu tiên chứa hai số nguyên ~N,M~ ~(2\\le N\\le 1000;\\ 1\\le M\\le 1000)~;\n- ~M~ dòng tiếp theo, mỗi dòng chứa bốn số nguyên dương ~u,v,c,w~ ~(u,v\\le N;\\ u\\ne v;\\ c,w\\le 1000)~.\n\nDữ liệu đảm bảo tồn tại ít nhất một đường đi từ 1 đến ~N~.\n\n## Kết quả\n\nGhi ra tệp **CUUTRO.OUT** một số là ~10^6~ lần giá trị hiệu quả lớn nhất, lấy phần nguyên (tức là làm tròn xuống nếu giá trị này không phải số nguyên).\n\n## Sample Input\n\n```text\n3 3\n2 1 2 4\n2 3 5 3\n1 3 15 2\n```\n\n## Sample Output\n\n```text\n428571\n```\n\n### Giải thích\n\n- Nếu đi theo tuyến đường ~1\\to 2\\to 3~ thì tải trọng tối đa bằng ~\\min(4,3)=3~ và tổng chi phí là ~2+5=7~, hiệu quả đạt được là ~\\frac{3}{7}~;\n- Nếu đi theo tuyến đường ~1\\to 3~ thì tải trọng tối đa bằng 2 và tổng chi phí bằng 15, hiệu quả đạt được là ~\\frac{2}{15}~;\n\nVậy hiệu quả lớn nhất là ~\\frac{3}{7}~. Theo yêu cầu đề bài, kết quả là ~\\left\\lfloor 10^6\\times\\frac{3}{7}\\right\\rfloor=428571~.\n\n## Ràng buộc\n\n- Có 30% số test ứng 30% số điểm của bài có ~2\\le N,M\\le 100~ và mọi con đường có ~w~ bằng nhau;\n- Có 30% số test ứng 30% số điểm của bài có ~2\\le N,M\\le 100~;\n- 40% số test còn lại ứng 40% số điểm của bài không có thêm ràng buộc.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_tuyenquang2026_b4"
+}

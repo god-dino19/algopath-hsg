@@ -1,0 +1,13 @@
+{
+  "id": 1896,
+  "slug": "hsg12_thainguyen2026_b2",
+  "problem_code": "hsg12_thainguyen2026_b2",
+  "title": "HSG12 Thái Nguyên 2026 - Bài 2: Phân công công việc",
+  "difficulty": "hard_mid",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một công ty có ~n~ công nhân và ~n~ công việc cần được thực hiện. Chi phí để công nhân thứ ~i~ thực hiện công việc thứ ~j~ được cho bởi ma trận ~a[i][j]~ ~(1\\le i,j\\le n)~. Mỗi công nhân phải được giao đúng một công việc, và mỗi công việc phải được giao cho đúng một công nhân.\n\n**Yêu cầu:** Hãy phân công ~n~ công việc cho ~n~ công nhân sao cho tổng chi phí phải trả là nhỏ nhất.\n\n## Input\n\nTừ tệp văn bản **SCHEDULE.INP**.\n\n- Dòng 1: số nguyên ~n~ ~(2\\le n\\le 100)~ là số công nhân và số công việc.\n- Dòng ~2~ đến dòng ~n+1~: mỗi dòng gồm ~n~ số nguyên ~a[i][j]~ ~(1\\le a[i][j]\\le 10^5)~, là chi phí để công nhân ~i~ làm công việc ~j~.\n\n## Output\n\nGhi ra tệp **SCHEDULE.OUT** một số nguyên là tổng chi phí nhỏ nhất phải trả khi phân công công việc tối ưu.\n\n## Sample Input\n\n```text\n4\n100 20 50 60\n30 20 10 60\n40 50 10 20\n10 50 70 80\n```\n\n## Sample Output\n\n```text\n60\n```\n\n## Subtask\n\n- Có ~60\\%~ số test của bài với ~2\\le n\\le 20,\\ 1\\le a[i][j]\\le 10^3~.\n- Có ~40\\%~ số test của bài với ~20<n\\le 100,\\ 1\\le a[i][j]\\le 10^5~.\n\n## Note\n\nCông nhân ~1,2,3~ và ~4~ lần lượt thực hiện các công việc ~2,3,4,1~ tương ứng.\n\nTổng chi phí ~=20+10+20+10=60~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_thainguyen2026_b2"
+}

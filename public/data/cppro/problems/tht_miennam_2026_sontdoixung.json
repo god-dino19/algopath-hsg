@@ -1,0 +1,13 @@
+{
+  "id": 554,
+  "slug": "tht_miennam_2026_sontdoixung",
+  "problem_code": "tht_miennam_2026_sontdoixung",
+  "title": "THT KV Miền Nam: Số nguyên tố đối xứng",
+  "difficulty": "easy",
+  "full_score": "2000.00",
+  "statement_format": "markdown",
+  "statement_md": "*Note: Đề bài được ghi lại theo trí nhớ của một học sinh sau kỳ thi.*\n\nMột số nguyên dương có $k$ chữ số được biểu diễn dưới dạng các ký tự số liên tiếp là $\\overline{d_1 d_2 \\dots d_{k-1} d_k}$. Số này được định nghĩa là một số đặc biệt nếu tổng của các cặp chữ số đối xứng từ hai đầu chạy vào tâm đều cho ra một số nguyên tố.\n\nCụ thể, các điều kiện sau phải được thỏa mãn đồng thời:\n* $d_1 + d_k$ là số nguyên tố\n* $d_2 + d_{k-1}$ là số nguyên tố\n* ... Tổng quát: $d_i + d_{k-i+1}$ là snt với mọi $1 \\le i \\le k$.\n\n**Yêu cầu:** Cho hai số nguyên dương $l$ và $r$. Hãy xác định xem có bao nhiêu số đặc biệt như trên nằm trong đoạn $[l, r]$.\n## Input\n\n* Một dòng duy nhất chứa hai số nguyên dương $l$ và $r$.\n\n## Output\n\n* In ra số lượng số thỏa mãn điều kiện đề bài trên đoạn $[l, r]$.\n\n## Sample Input\n```\n10 30\n```\n\n## Sample Output\n```\n10\n```\n\n## Subtask\n\n* **Subtask 1 (50% số điểm):** $1 \\le l \\le r \\le 10^6$.\n* **Subtask 2 (50% số điểm):** $1 \\le l \\le r \\le 10^{15}$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht_miennam_2026_sontdoixung"
+}

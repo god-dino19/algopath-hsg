@@ -1,0 +1,13 @@
+{
+  "id": 1136,
+  "slug": "dtqg_quangngai2026_bai1",
+  "problem_code": "dtqg_quangngai2026_bai1",
+  "title": "ĐTQG Quảng Ngãi 2026 - Bài 1: RUTGO",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Một ván chơi rút gỗ có $n$ cột gỗ, cột thứ $i$ có $a_i$ thanh gỗ $(a_i \\ge 0)$. Hai người A và B chơi luân phiên, A đi trước. Tại mỗi lượt, người chơi chọn một cột $i$ bất kỳ đang có ít nhất 2 thanh gỗ và rút đi không quá một nửa số thanh hiện có của cột đó. Người không thể thực hiện bất kỳ nước đi hợp lệ nào thì thua. Biết cả hai người đều chơi tối ưu.\n\nYêu cầu: Có $q$ truy vấn, mỗi truy vấn là một ván chơi. Hãy xác định người thắng ở mỗi truy vấn.\n\n## Input\n\nDữ liệu vào từ tệp văn bản RUTGO.INP có cấu trúc:\n\n- Dòng 1: số nguyên $q$ $(1 \\le q \\le 10)$;\n- Tiếp theo là $q$ truy vấn, mỗi truy vấn gồm 2 dòng:\n  - Dòng đầu: số nguyên $n$ $(1 \\le n \\le 10^5)$;\n  - Dòng tiếp theo: $n$ số nguyên $a_1,\\ldots,a_n$ $(1 \\le i \\le n; 0 \\le a_i \\le 10^{18})$.\n\nCác số trên cùng một dòng cách nhau bởi một dấu cách.\n\n## Output\n\nGhi trên $q$ dòng, mỗi dòng là kết quả mỗi ván chơi.\n\n## Sample Input\n\n```text\n2\n2\n3 2\n3\n2 3 2\n```\n\n## Sample Output\n\n```text\nA\nB\n```\n\n## Subtask\n\n- Subtask 1: 40% số test có $n,a_i \\le 2000$;\n- Subtask 2: 30% số test có $n \\le 10^5$; $a_i \\le 10^6$;\n- Subtask 3: 30% số test có $n \\le 10^5$; $a_i \\le 10^{18}$.",
+  "statement_pdf_url": "/pdf/efc6fa4c-7b73-4e86-8137-261269679e8d.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2026_bai1"
+}

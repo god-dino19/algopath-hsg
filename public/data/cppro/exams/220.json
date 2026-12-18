@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5592,
+    "problem_code": "ts10_phuyen2025_bai1",
+    "title": "TS10 Phú Yên 2025 - Bài 1: Tìm cặp số",
+    "points": 30.0,
+    "public_slug": "ts10_phuyen2025_bai1",
+    "problem_url": "/problems/ts10_phuyen2025_bai1"
+  },
+  {
+    "id": 5593,
+    "problem_code": "ts10_phuyen2025_bai2",
+    "title": "TS10 Phú Yên 2025 - Bài 2: Chuẩn hóa xâu",
+    "points": 30.0,
+    "public_slug": "ts10_phuyen2025_bai2",
+    "problem_url": "/problems/ts10_phuyen2025_bai2"
+  },
+  {
+    "id": 5594,
+    "problem_code": "ts10_phuyen2025_bai3",
+    "title": "TS10 Phú Yên 2025 - Bài 3: Chi phí nhỏ nhất",
+    "points": 20.0,
+    "public_slug": "ts10_phuyen2025_bai3",
+    "problem_url": "/problems/ts10_phuyen2025_bai3"
+  },
+  {
+    "id": 5595,
+    "problem_code": "ts10_phuyen2025_bai4",
+    "title": "TS10 Phú Yên 2025 - Bài 4: Phân tích số",
+    "points": 20.0,
+    "public_slug": "ts10_phuyen2025_bai4",
+    "problem_url": "/problems/ts10_phuyen2025_bai4"
+  }
+]

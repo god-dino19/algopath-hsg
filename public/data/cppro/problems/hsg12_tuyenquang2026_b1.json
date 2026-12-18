@@ -1,0 +1,13 @@
+{
+  "id": 1863,
+  "slug": "hsg12_tuyenquang2026_b1",
+  "problem_code": "hsg12_tuyenquang2026_b1",
+  "title": "HSG12 Tuyên Quang 2026 - Bài 1: Cặp số chẵn",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một dãy ~a~ gồm ~n~ số nguyên không âm ~a_1,a_2,\\ldots,a_n~.\n\n**Yêu cầu:** Viết chương trình đếm số lượng cách chọn ra trong dãy ~a~ hai phần tử sao cho tích của hai phần tử đó là một số chẵn.\n\n## Dữ liệu\n\nVào từ tệp **CAPCHAN.INP** có cấu trúc như sau:\n\n- Dòng 1: Chứa một số nguyên ~n~ ~(2\\le n\\le 10^6)~;\n- Dòng 2: Chứa ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ ~(0\\le a_i\\le 10^{18}~ với ~1\\le i\\le n)~, các số cách nhau bởi một dấu cách trống.\n\n## Kết quả\n\nGhi vào tệp **CAPCHAN.OUT** một số nguyên duy nhất là số lượng cặp số thỏa mãn yêu cầu đề bài.\n\n## Sample Input\n\n```text\n5\n1 6 6 13 8\n```\n\n## Sample Output\n\n```text\n9\n```\n\n## Ràng buộc\n\n- Có 40% số test ứng 40% số điểm của bài với ~n\\le 10^3~;\n- Có 30% số test ứng 30% số điểm của bài với ~a_i~ chẵn ~(1\\le i\\le n)~;\n- 30% số test còn lại ứng 30% số điểm của bài không có thêm ràng buộc.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_tuyenquang2026_b1"
+}

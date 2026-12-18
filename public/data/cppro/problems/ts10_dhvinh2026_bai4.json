@@ -1,0 +1,13 @@
+{
+  "id": 104,
+  "slug": "ts10_dhvinh2026_bai4",
+  "problem_code": "ts10_dhvinh2026_bai4",
+  "title": "TS10 Đại học Vinh 2026 - Bài 4: Robot thi đấu",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Để chuẩn bị cho giải đấu Robot toàn quốc, đội của Thư dự định mua một số Robot từ doanh nghiệp XBOT. Doanh nghiệp này trưng bày một dãy Robot được đánh số từ 1 đến ~n~ (từ trái qua phải). Robot thứ ~i~ được dán nhãn mức tiêu thụ năng lượng ~p_{i}~ và có năng lực thi đấu ~w_{i}~. \n\nĐội của Thư nhờ chuyên gia chọn lần lượt từ trái qua phải một hoặc nhiều Robot thỏa mãn điều kiện: Robot chọn sau phải có nhãn mức tiêu thụ năng lượng lớn hơn Robot chọn trước (~p_{i} < p_{j}~ với ~i < j~) và tổng năng lực thi đấu của các Robot được chọn là lớn nhất.\n\nHãy viết chương trình giúp chuyên gia tìm ra phương án chọn Robot thỏa mãn điều kiện đặt ra.\n\n## Input\n\n- Dòng 1: Số nguyên dương ~n~ ~(n \\le 10^{5})~.\n- ~n~ dòng tiếp theo, dòng thứ ~i~ ~(i=1 \\dots n)~ có hai số nguyên dương ~p_{i}~ ~(p_{i} \\le 10^{9})~ và ~w_{i}~ ~(w_{i} \\le 10^{6})~ tương ứng là nhãn mức tiêu thụ năng lượng và năng lực thi đấu của Robot thứ ~i~, mỗi số cách nhau một dấu cách trống.\n\n## Output\n\nIn ra một số nguyên duy nhất bằng tổng năng lực thi đấu của các Robot được chọn.\n\n## Sample Input 1\n\n```\n5\n5 16\n3 6\n4 5\n5 2\n2 8\n```\n\n## Sample Output 1\n\n```\n16\n```\n\n## Note 1\n\nChọn Robot thứ nhất, tổng năng lực thi đấu là 16.\n\n## Sample Input 2\n\n```\n5\n4 10\n1 3\n5 15\n3 10\n4 12\n```\n\n## Sample Output 2\n\n```\n25\n```\n\n## Note 2\n\nCó thể chọn các Robot thứ 1, 3 để có tổng năng lực thi đấu là: ~10+15=25~.\nHoặc có thể chọn các Robot thứ 2, 4, 5 để có tổng năng lực thi đấu là: ~3+10+12=25~.\nKết quả in ra là 25.\n\n**Giới hạn:**\n- 50% test tương ứng với ~n \\le 10^{3}~.\n- 50% test tương ứng ~10^{3} < n \\le 5 \\times 10^{5}~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhvinh2026_bai4"
+}

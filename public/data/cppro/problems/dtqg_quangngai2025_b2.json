@@ -1,0 +1,13 @@
+{
+  "id": 2135,
+  "slug": "dtqg_quangngai2025_b2",
+  "problem_code": "dtqg_quangngai2025_b2",
+  "title": "ĐTQG Quảng Ngãi 2025 - Bài 2: Thu hoạch",
+  "difficulty": "hard",
+  "full_score": "2450.00",
+  "statement_format": "markdown",
+  "statement_md": "An chuyên trồng một loại cây ăn quả, mỗi đợt từ lúc trồng cho đến khi thu hoạch sẽ mất 3 năm. Vào đầu năm thứ nhất, sẽ bắt đầu trồng cây. Đến năm thứ hai, cây phát triển đến một chiều cao nhất định. Vào năm thứ ba, một số cây ra quả sẽ được thu hoạch.\n\nVườn của An chia làm ~n~ khu đất, đánh số từ 1 đến ~n~ từ trái sang phải. Mỗi khu đất được trồng một cây, cây được trồng tại khu đất ~i~ có chiều cao ~h_{i}~. Cuối năm thứ hai cây không tăng chiều cao nữa. Cây ~i~ nếu ra quả sẽ bán được ~p_{i}~ đồng. Ngược lại nó không có giá trị.\n\nCuối năm thứ hai, An quyết định chọn chặt bỏ một số cây để tăng lợi sau này. Vì cây cần rất nhiều ánh sáng để phát triển và ra quả vào năm thứ ba. Để chặt bỏ cây thứ ~i~ mất chi phí là ~c_{i}~ đồng. Cây ~i~ không ra quả nếu đồng thời thỏa hai điều kiện sau:\n\n- Tồn tại cây ~j~ ~(1 \\le  j < i)~ sao cho ~h_{j} > h_{i}~.\n- Tồn tại cây ~k~ ~(i < k \\le  n)~ sao cho ~h_{i} < h_{k}~.\n\nLợi nhuận An kiếm được là tổng tiền thu được từ việc thu hoạch các cây ra quả trừ đi tiền chặt cây vào cuối năm thứ hai.\n\n**Yêu cầu:** Xác định lợi nhuận tối đa mà An có thể thu được.\n\n## Input\n\nvào từ file văn bản `THUHOACH.INP` có cấu trúc:\n\n- Dòng đầu tiên chứa số nguyên dương ~n~ ~(3 \\le  n \\le  10^{5})~.\n- ~n~ dòng tiếp theo chứa 3 số nguyên dương ~h_{i}, p_{i}, c_{i}~ ~(1 \\le  h_{i}, p_{i}, c_{i} \\le  10^{9}, 1 \\le  i \\le  n)~.\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\n\nghi ra file văn bản `THUHOACH.OUT` có cấu trúc:\n\n- Ghi ra một số nguyên là lợi nhuận tối đa mà An thu được.\n\n## Sample Input 1\n\n```text\n3\n3 4 2\n7 2 5\n9 4 8\n```\n\n## Sample Output 1\n\n```text\n10\n```\n\n## Sample Input 2\n\n```text\n5\n6 5 3\n5 9 6\n15 3 3\n7 15 4\n8 2 6\n```\n\n## Sample Output 2\n\n```text\n20\n```\n\n## Ràng buộc\n\n- Subtask 1: 20% số test có ~h_{1} \\le  h_{2} \\le  \\ldots  \\le  h_{n}~.\n- Subtask 2: 20% số test có ~n \\le  300~.\n- Subtask 3: 30% số test có ~n \\le  5000~.\n- Subtask 4: 30% số test còn lại không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2025_b2"
+}

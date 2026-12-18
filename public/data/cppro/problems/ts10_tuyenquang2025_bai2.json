@@ -1,0 +1,13 @@
+{
+  "id": 1997,
+  "slug": "ts10_tuyenquang2025_bai2",
+  "problem_code": "ts10_tuyenquang2025_bai2",
+  "title": "TS10 Tuyên Quang 2025 - Bài 2: SIÊU LẺ",
+  "difficulty": "easy",
+  "full_score": "1150.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Số nguyên dương <code class=\"language-math math-inline\">N</code> được gọi là “<em>Số siêu lẻ</em>” nếu <code class=\"language-math math-inline\">N</code> là số lẻ và tổng chữ số của <code class=\"language-math math-inline\">N</code> cũng là số lẻ.</p>\n\n<p><strong>Chẳng hạn:</strong> Các số: 2401; 3105 là các số siêu lẻ. Các số: 580; 1111; 2415 không phải là các số siêu\nlẻ.</p>\n\n<p><strong>Yêu cầu:</strong> Cho <code class=\"language-math math-inline\">M</code> truy vấn, mỗi truy vấn gồm hai số nguyên dương <code class=\"language-math math-inline\">a</code> và b. Hãy đếm xem có bao nhiêu số\nsiêu lẻ trong đoạn [<code class=\"language-math math-inline\">a</code>; <code class=\"language-math math-inline\">b</code>].</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ bàn phím gồm:</p>\n\n<ul>\n<li>Dòng thứ nhất chứa số nguyên dương <code class=\"language-math math-inline\">M</code> (<code class=\"language-math math-inline\">M \\le 10^{5}</code>);</li>\n<li><code class=\"language-math math-inline\">M</code> dòng tiếp theo mỗi dòng chứa 2 số nguyên dương <code class=\"language-math math-inline\">a</code> và <code class=\"language-math math-inline\">b</code> (<code class=\"language-math math-inline\">1 \\le a \\le b \\le 10^{6}</code>).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra màn hình <code class=\"language-math math-inline\">M</code> dòng, dòng thứ <code class=\"language-math math-inline\">i</code> gồm một số nguyên là số lượng số siêu lẻ trong đoạn\n[<code class=\"language-math math-inline\">a</code>; <code class=\"language-math math-inline\">b</code>] của truy vấn thứ i.</p>\n\n## Sample Input 1\n\n```text\n1\n7 24\n```\n\n## Sample Output 1\n\n```text\n4\n```\n\n## Note\n\n<p>Đoạn [7; 24] gồm các số siêu lẻ: 7; 9; 21; 23</p>\n\n## Sample Input 2\n\n```text\n2\n30 39\n286 315\n```\n\n## Sample Output 2\n\n```text\n0\n5\n```\n\n## Note\n\n<p>Đoạn [30; 39] không có số siêu lẻ nào.<br/>Đoạn [286; 315] gồm các số siêu lẻ: 287; 289; 311; 313; 315</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li><em>Có 70% số test tương ứng với 70% số điểm của bài có M = 1;</em></li>\n<li><em>Có 30% số test tương ứng với 30% số điểm của bài không có thêm ràng buộc gì.</em></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_tuyenquang2025_bai2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 126,
+  "slug": "ts10_quangngai2026_bai4",
+  "problem_code": "ts10_quangngai2026_bai4",
+  "title": "TS10 Quảng Ngãi 2026 - Bài 4",
+  "difficulty": "easy",
+  "full_score": "1000.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên tuyến đường từ Bắc vào Nam có ~n~ điểm được đánh số lần lượt 1, 2, ..., ~n~.\nDọc trên tuyến đường này có ~p~ trạm xăng đặt tại các điểm ~x_1, x_2, ..., x_p~.\n\nHãng xe XYZ có ~m~ tuyến xe vận tải hành khách dọc theo tuyến đường này. Tuyến xe thứ ~i~ (~1 \\le i \\le m~) di chuyển từ điểm ~l_i~ tới điểm ~r_i~ và ngược lại.\n\nĐể chuẩn bị tốt nhiên liệu cho các tuyến xe, hãng XYZ muốn biết có bao nhiêu tuyến xe không có trạm xăng nào được đặt trên tuyến đường mà nó đi qua.\n\n**Yêu cầu:** Đếm số lượng các tuyến xe của hãng XYZ mà không có trạm xăng nào trên tuyến đường nó đi qua.\n\n## Input\nDòng thứ nhất chứa 3 số nguyên dương lần lượt là ~n, m, p~ (~n \\le 10^6~; ~1 \\le m, p \\le 10^5~).\n\nTrong ~m~ dòng tiếp theo, dòng thứ ~i~ chứa 2 số nguyên dương lần lượt là ~l_i, r_i~ mô tả tuyến xe thứ ~i~ (~1 \\le l_i < r_i \\le n~).\n\nDòng cuối cùng chứa ~p~ số nguyên dương ~x_1, x_2, ..., x_p~ (~1 \\le x_i \\le n~).\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\nGhi một số nguyên là kết quả thỏa mãn yêu cầu bài toán.\n\n## Scoring\n\n| Subtask | Điểm | Ràng buộc |\n| :--- | :--- | :--- |\n| 1 | 30% | ~p=1~, ~m \\le 10^3~ |\n| 2 | 40% | ~m, p \\le 10^3~ |\n| 3 | 30% | ~m, p \\le 10^5~ |\n\n## Sample Input 1\n```text\n10 4 3\n1 3\n2 4\n4 5\n6 7\n1 2 6\n```\n\n## Sample Output 1\n```text\n1\n```\n\n## Notes\nCó 1 tuyến xe đi từ điểm 4 đến điểm 5 không có trạm xăng.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_quangngai2026_bai4"
+}

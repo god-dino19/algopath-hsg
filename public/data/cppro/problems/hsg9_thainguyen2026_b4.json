@@ -1,0 +1,13 @@
+{
+  "id": 1817,
+  "slug": "hsg9_thainguyen2026_b4",
+  "problem_code": "hsg9_thainguyen2026_b4",
+  "title": "HSG9 Thái Nguyên 2026 - Bài 4: Quản lí lịch học thông minh",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "## Bài 3. QUẢN LÍ LỊCH HỌC THÔNG MINH\n\nMột Trung tâm Ngoại ngữ có tổ chức lớp học trực tuyến (online), trong đó có ~n~ tiết học (từ ~1~ đến ~n~), tiết học thứ ~i~ có thời lượng ~a_i~ (tính bằng giây). Học viên có thể đăng ký học liên tiếp nhiều tiết học. Hãy tìm số lượng tiết học liên tiếp tối đa mà một học viên có thể tham gia trong một khoảng thời gian không vượt quá thời gian rảnh của họ.\n\n**Yêu cầu:** Có ~q~ truy vấn, mỗi truy vấn cho biết thời gian rảnh của học viên là ~t~ giây. Với mỗi truy vấn, bạn cần tìm số lượng tiết học liên tiếp nhiều nhất mà học viên có thể tham gia trong thời gian không quá ~t~ giây.\n\n**Dữ liệu:** Đọc từ bàn phím (thiết bị vào chuẩn):\n\n- Dòng đầu tiên chứa số nguyên ~n~ (~1 \\le n \\le 10^4~) là số lượng tiết học.\n- Dòng thứ hai chứa ~n~ số nguyên (cách nhau 1 dấu cách) ~a_1, a_2, \\ldots, a_n~ (~1 \\le a_i \\le 10^4~) là thời lượng của từng tiết.\n- Dòng thứ ba chứa số nguyên ~q~ (~1 \\le q \\le 10^4~) là số lượng truy vấn.\n- ~q~ dòng tiếp theo, mỗi dòng chứa một số nguyên ~t~ (~1 \\le t \\le 10^8~) là thời gian rảnh của học viên.\n\n**Kết quả:** Ghi ra màn hình (thiết bị ra chuẩn):\n\nVới mỗi truy vấn, in ra số lượng tiết học liên tiếp nhiều nhất mà học viên có thể tham gia trong thời gian ~t~ giây. Lưu ý học viên không bắt buộc phải tham gia từ tiết 1.\n\n## Sample Input\n\n```text\n5\n4 2 3 1 5\n3\n7\n10\n15\n```\n\n## Sample Output\n\n```text\n3\n4\n5\n```\n\n## Note\n\n<span></span>- Truy vấn 1: ~t = 7~. Có thể tham gia 3 tiết học liên tiếp 2, 3, 4 có tổng thời gian học là: ~2 + 3 + 1 = 6 \\le 7~.<br/>- Truy vấn 2: ~t = 10~. Có thể tham gia 4 tiết học liên tiếp 1, 2, 3, 4 có tổng thời gian học là: ~4 + 2 + 3 + 1 = 10 \\le 10~.<br/>- Truy vấn 3: ~t = 15~. Có thể tham gia tất cả 5 tiết học có tổng thời gian học là ~4 + 2 + 3 + 1 + 5 = 15 \\le 15~.\n\n**Ràng buộc:**\n\n- Có 40% số điểm tương ứng với ~10 < n, q \\le 5.10^2~.\n- Có 30% số điểm tương ứng với ~5.10^2 < n, q \\le 10^3~.\n- Có 30% số điểm tương ứng với ~10^3 < n, q \\le 10^4~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_thainguyen2026_b4"
+}

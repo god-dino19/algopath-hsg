@@ -1,0 +1,13 @@
+{
+  "id": 1978,
+  "slug": "ts10_tayninh2025_bai3",
+  "problem_code": "ts10_tayninh2025_bai3",
+  "title": "TS10 Tây Ninh 2025 - Bài 3: Primes",
+  "difficulty": "easy",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Lớp 9A tổ chức một trò chơi nhỏ trong giờ sinh hoạt: Cô giáo chuẩn bị một danh sách số tự nhiên. Sau\nđó, cô giáo yêu cầu các bạn tìm xem trong các số đó, có bao nhiêu số nguyên tố (số chỉ chia hết cho 1\nvà chính nó). Lưu ý: 1 không phải là số nguyên tố.</p>\n\n<p>Em hãy giúp cô giáo đếm xem có bao nhiêu <strong>số nguyên tố</strong> trong danh sách các số mà cô giáo đã chuẩn\nbị.</p>\n\n<p><strong>Dữ liệu vào:</strong> Tệp văn bản <code>Primes.inp</code> gồm:</p>\n\n<ul>\n<li>Dòng đầu tiên chứa một số nguyên <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{6}</code>), số lượng số mà cô giáo đã chuẩn bị.</li>\n<li>Dòng thứ hai chứa <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">A_{0}</code>, <code class=\"language-math math-inline\">A_{1}</code>, …, <code class=\"language-math math-inline\">A_{N}</code><code class=\"language-math math-inline\">-1</code> (<code class=\"language-math math-inline\">1 \\le A_{i} \\le 10^{6}, 0 \\le i &lt; N</code>), là danh sách các số.</li>\n</ul>\n\n<p><strong>Dữ liệu ra:</strong> Tệp văn bản <code>Primes.out</code> gồm một số nguyên duy nhất là <strong>số lượng số nguyên tố</strong> có\ntrong danh sách.</p>\n\n## Sample Input\n\n```text\n5\n1 2 3 6 5\n```\n\n## Sample Output\n\n```text\n3\n```\n\n<p><em>Giải thích:</em> Trong danh sách có 3 số nguyên tố là 2, 3, 5.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Subtask 1 (có 30% số điểm): <code class=\"language-math math-inline\">1 \\le n \\le 5, 1 \\le A_{i} \\le 10</code></li>\n<li>Subtask 2 (có 20% số điểm): <code class=\"language-math math-inline\">1 \\le n \\le 1000, 1 \\le A_{i} \\le 1000</code></li>\n<li>Subtask 3 (có 30% số điểm): <code class=\"language-math math-inline\">1 \\le n \\le 10^{4}, 1 \\le A_{i} \\le 10^{6}</code></li>\n<li>Subtask 4 (có 20% số điểm): <code class=\"language-math math-inline\">1 \\le n \\le 10^{6}, 1 \\le A_{i} \\le 10^{6}</code></li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_tayninh2025_bai3"
+}

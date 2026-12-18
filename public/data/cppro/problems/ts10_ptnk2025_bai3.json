@@ -1,0 +1,13 @@
+{
+  "id": 2068,
+  "slug": "ts10_ptnk2025_bai3",
+  "problem_code": "ts10_ptnk2025_bai3",
+  "title": "TS10 Phổ thông Năng khiếu 2025 - Bài 3: TRÒ CHƠI XẾP CHỮ (WORDGAME.*)",
+  "difficulty": "medium",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một trò chơi xếp chữ trên điện thoại, người chơi có một chuỗi ký tự s. Mỗi lượt chơi được phép xóa một\nký tự bất kỳ. Trò chơi kết thúc khi chuỗi còn lại là palindrome (đọc xuôi ngược như nhau). Ví dụ: chuỗi\n“aca” hoặc “racecar” là chuỗi palindrome.</p>\n\n<p><strong>Yêu cầu:</strong> Tìm số lượt chơi ít nhất để chuỗi ban đầu trở thành palindrome.</p>\n\n<p><strong>Dữ liệu vào:</strong> <code>WORDGAME.INP</code>: chuỗi ký tự <code class=\"language-math math-inline\">s</code> (<code class=\"language-math math-inline\">1 \\le \\text{độ dài} \\le 2000</code>, chỉ gồm chữ thường).</p>\n\n<p><strong>Dữ liệu ra:</strong> <code>WORDGAME.OUT</code>: số lượt chơi ít nhất.</p>\n\n<p><strong>Ví dụ minh họa chi tiết:</strong></p>\n\n## Sample Input 1\n\n```text\nabcca\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Sample Input 2\n\n```text\nabacda\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Sample Input 3\n\n```text\nracecar\n```\n\n## Sample Output 3\n\n```text\n0\n```\n\n## Sample Input 4\n\n```text\nabcde\n```\n\n## Sample Output 4\n\n```text\n4\n```\n\n## Sample Input 5\n\n```text\nababa\n```\n\n## Sample Output 5\n\n```text\n0\n```\n\n## Sample Input 6\n\n```text\nprogramming\n```\n\n## Sample Output 6\n\n```text\n7\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_ptnk2025_bai3"
+}

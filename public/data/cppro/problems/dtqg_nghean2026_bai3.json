@@ -1,0 +1,13 @@
+{
+  "id": 1040,
+  "slug": "dtqg_nghean2026_bai3",
+  "problem_code": "dtqg_nghean2026_bai3",
+  "title": "ĐTQG Nghệ An 2026 - Bài 3: Danh Sách Ở Đà Lạt",
+  "difficulty": "easy",
+  "full_score": "2400.00",
+  "statement_format": "markdown",
+  "statement_md": "Minh đang chuẩn bị một danh sách số cho câu lạc bộ tin học ở Đà Lạt. Danh sách ban đầu gồm $n$ số nguyên. Minh được chọn đúng $k$ vị trí trong danh sách, rồi sắp xếp lại các số nằm ở những vị trí đã chọn theo bất kỳ thứ tự nào. Các vị trí không được chọn phải giữ nguyên giá trị ban đầu.\n\nNhiệm vụ của Minh là tạo ra danh sách nhỏ nhất có thể theo thứ tự từ điển. Một danh sách $A$ nhỏ hơn danh sách $B$ theo thứ tự từ điển nếu tại vị trí đầu tiên mà hai danh sách khác nhau, giá trị của $A$ nhỏ hơn giá trị của $B$.\n\nHãy giúp Minh tìm danh sách nhỏ nhất có thể nhận được.\n\n## Input\n\nDữ liệu vào từ file văn bản `DANHSACH.INP`:\n\n- Dòng đầu tiên chứa hai số nguyên $n$ và $k$ ($2\\le k\\le n\\le200000$): độ dài danh sách và số vị trí phải chọn.\n- Dòng thứ hai chứa $n$ số nguyên $x_1,x_2,\\ldots,x_n$ ($1\\le x_i\\le n$): danh sách ban đầu.\n\n## Output\n\nGhi ra file văn bản `DANHSACH.OUT` gồm $n$ số nguyên $y_1,y_2,\\ldots,y_n$: danh sách nhỏ nhất theo thứ tự từ điển có thể tạo được.\n\n## Sample Input 1\n\n```text\n6 3\n6 4 1 5 1 3\n```\n\n## Sample Output 1\n\n```text\n1 4 1 5 3 6\n```\n\n## Sample Input 2\n\n```text\n5 5\n4 1 5 2 3\n```\n\n## Sample Output 2\n\n```text\n1 2 3 4 5\n```\n\n## Subtask\n\n- Subtask 1 (10 điểm): $2\\le n\\le10$.\n- Subtask 2 (15 điểm): $2\\le n\\le200000$ và $k=2$.\n- Subtask 3 (15 điểm): $2\\le n\\le200000$ và $k=3$.\n- Subtask 4 (20 điểm): $2\\le n\\le2000$.\n- Subtask 5 (20 điểm): $2\\le n\\le200000$ và $1\\le x_i\\le10$ với mọi $i$.\n- Subtask 6 (20 điểm): Không có ràng buộc thêm.\n\n## Note\n\nỞ ví dụ thứ nhất, Minh chọn các vị trí $1,5$ và $6$. Các số ở những vị trí này là $6,1$ và $3$. Sau khi sắp xếp lại thành $1,3,6$, danh sách thu được là $[1,4,1,5,3,6]$. Không có cách chọn đúng $3$ vị trí nào tạo được danh sách nhỏ hơn theo thứ tự từ điển.\n\nỞ ví dụ thứ hai, Minh phải chọn cả $5$ vị trí, vì vậy có thể sắp xếp toàn bộ danh sách thành $[1,2,3,4,5]$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_nghean2026_bai3"
+}

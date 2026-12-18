@@ -1,0 +1,13 @@
+{
+  "id": 913,
+  "slug": "dtqg_dongnai2026_bai3",
+  "problem_code": "dtqg_dongnai2026_bai3",
+  "title": "ĐTQG Đồng Nai 2026 - Bài 3: Mạng lưới giao thông",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "Thành phố XYZ đang xây dựng hệ thống số phục vụ công tác quản lý và đánh giá khả năng kết nối của mạng lưới giao thông đô thị. Trong hệ thống này có $n$ nút giao thông quan trọng, được đánh số từ $1$ đến $n$ và $n$ tuyến đường hai chiều. Mỗi tuyến đường kết nối trực tiếp giữa hai nút giao thông khác nhau, giữa hai nút giao thông có tối đa một tuyến đường kết nối trực tiếp. Mạng lưới được quy hoạch sao cho từ một nút giao thông bất kỳ đều có thể di chuyển đến mọi nút giao thông khác thông qua một hoặc nhiều tuyến đường.\n\nĐể xây dựng phương án ứng phó khi xảy ra sự cố lớn, thành phố cần đánh giá mức độ quan trọng của từng tuyến đường. Trong một tình huống đặc biệt, nếu nút giao thông $u$ và nút giao thông $v$ phải tạm ngừng hoạt động, thì tất cả các tuyến đường kết nối với hai nút này cũng không thể sử dụng.\n\nMột tuyến đường $(u,v)$ được gọi là **trọng yếu** nếu hai nút giao thông $u$ và $v$ tạm ngừng hoạt động thì mạng lưới giao thông còn lại bị chia thành ít nhất hai khu vực không thể di chuyển tới nhau.\n\n**Yêu cầu:** Hãy cho biết thành phố XYZ có bao nhiêu tuyến đường trọng yếu?\n\n## Input\n\n- Dòng đầu gồm số nguyên $n$ $(4\\le n\\le10^5)$ là số nút giao thông và số tuyến đường kết nối trực tiếp.\n- Trong $n$ dòng tiếp theo, mỗi dòng gồm hai số nguyên $u$ và $v$ $(1\\le u,v\\le n,\\ u\\ne v)$ cho biết có một tuyến đường kết nối trực tiếp giữa hai nút giao thông $u$ và $v$.\n\n## Output\n\nMột số nguyên duy nhất là số tuyến đường trọng yếu.\n\n## Sample Input\n\n```\n4\n1 2\n1 3\n1 4\n2 3\n```\n\n## Sample Output\n\n```\n2\n```\n\n## Subtask\n\n- 10% số điểm có $n\\le100$.\n- 30% số điểm có $n\\le1000$.\n- 60% số điểm không có ràng buộc gì thêm.\n\n## Note\n\nCác tuyến đường nối nút $(1)$ và $(2)$; nối nút $(1)$ và $(3)$ là tuyến kết nối trọng yếu.\n\nNếu hai nút $(1)$ và $(2)$ đồng thời ngừng hoạt động, mạng lưới chỉ còn lại nút $(3)$ và nút $(4)$. Hai nút này không có đường đi đến nhau, vì vậy mạng lưới còn lại bị mất kết nối.\n\nNếu hai nút $(1)$ và $(3)$ đồng thời ngừng hoạt động, mạng lưới chỉ còn lại nút $(2)$ và nút $(4)$. Hai nút này không có đường đi đến nhau, vì vậy mạng lưới còn lại bị mất kết nối.\n\nCác tuyến đường khác không có tính chất này.\n\nDo đó, đáp án là $2$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2026_bai3"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 109,
+  "slug": "ts10_khanhhoa2026_bai5",
+  "problem_code": "ts10_khanhhoa2026_bai5",
+  "title": "TS10 Khánh Hoà 2026 - Bài 5: Mã nghi vấn",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong buổi tuyên truyền về an toàn trên không gian mạng, nhà trường giới thiệu một hệ thống nhận diện các số điện thoại có dấu hiệu quảng cáo hoặc lừa đảo. Để bảo vệ quyền riêng tư cá nhân, hệ thống này chỉ lưu trữ 4 chữ số cuối của mỗi số điện thoại, gọi là mã đuôi. \n\nMột mã đuôi (gồm đúng 4 chữ số) được gọi là mã nghi vấn nếu nó thỏa mãn đồng thời 3 điều kiện sau:\n1. Chữ số đầu tiên là 2 hoặc 0.\n2. Chữ số cuối cùng là 2 hoặc 6.\n3. Hai chữ số ở giữa giống nhau.\n\nVí dụ: 2556, 0006, 2112 là các mã nghi vấn; còn 2229, 9129 không là mã nghi vấn.\n\nHệ thống thu thập ~n~ số điện thoại, các số điện thoại được đánh số từ 1 đến ~n~. Số điện thoại thứ ~i~ ~(1 \\le i \\le n)~ có mã đuôi là ~s_{i}~. Hệ thống ghi nhận ~q~ truy vấn, mỗi truy vấn gồm hai số nguyên ~L, R~.\n\nYêu cầu: Cho ~n~, ~s_{1}, s_{2}, \\dots, s_{n}~ và ~q~. Ứng với mỗi truy vấn, hãy đếm số lượng mã nghi vấn trong dãy ~s_{L}, s_{L+1}, \\dots, s_{R}~.\n\n## Input\n\nTừ tệp văn bản CAU5.INP:\n- Dòng 1 ghi hai số nguyên ~n~ và ~q~ ~(1 \\le n \\le 10^{5}; 1 \\le q \\le 5 \\times 10^{3})~.\n- Dòng 2 ghi ~n~ mã đuôi ~s_{1}, s_{2}, \\dots, s_{n}~.\n- ~q~ dòng tiếp theo, mỗi dòng ghi hai số nguyên ~L, R~ ~(1 \\le L \\le R \\le n)~, biểu diễn một truy vấn.\n\n## Output\n\nGhi vào tệp văn bản CAU5.OUT gồm ~q~ dòng:\n- Dòng thứ ~i~ ~(1 \\le i \\le q)~ ghi một số nguyên là số lượng mã nghi vấn ứng với truy vấn ~i~.\n\n## Sample Input \n\n```\n8 4\n2556 2229 0006 2112 9229 2002 0116 1236\n1 4\n2 8\n5 7\n4 8\n```\n\n## Sample Output \n\n```\n3\n4\n2\n3\n```\n\n## Note\n\nCác mã nghi vấn trong danh sách đã cho là: 2556, 0006, 2112, 2002, 0116.\n- Truy vấn 1, xét các phần tử từ 1 đến 4, có 3 mã nghi vấn là 2556, 0006, 2112.\n- Truy vấn 2, xét các phần tử từ 2 đến 8, có 4 mã nghi vấn là 0006, 2112, 2002, 0116.\n- Truy vấn 3, xét các phần tử từ 5 đến 7, có 2 mã nghi vấn là 2002, 0116.\n- Truy vấn 4, xét các phần tử từ 4 đến 8, có 3 mã nghi vấn là 2112, 2002, 0116.\n\n**Ràng buộc:**\n- Subtask 1 (10% số điểm): ~q = 1~.\n- Subtask 2 (10% số điểm): ~n \\le 10^{3}; q \\le 10^{3}~.\n- Subtask 3 (80% số điểm): không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_khanhhoa2026_bai5"
+}

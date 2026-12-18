@@ -1,0 +1,13 @@
+{
+  "id": 1964,
+  "slug": "ts10_hatinh2025_bai2",
+  "problem_code": "ts10_hatinh2025_bai2",
+  "title": "TS10 Hà Tĩnh 2025 - Bài 2: Không chia hết",
+  "difficulty": "easy",
+  "full_score": "1050.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cho ba số nguyên dương <code class=\"language-math math-inline\">L</code>, <code class=\"language-math math-inline\">R</code>, k.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy tính tổng tất cả các số nguyên dương thuộc đoạn [<code class=\"language-math math-inline\">L</code>, <code class=\"language-math math-inline\">R</code>] mà không chia hết cho k.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ file văn bản <code>NODK.INP</code> chỉ một dòng duy nhất chứa 3 số nguyên dương <code class=\"language-math math-inline\">L</code>, <code class=\"language-math math-inline\">R</code>, <code class=\"language-math math-inline\">k</code>\n(<code class=\"language-math math-inline\">L \\le R \\le 10^{9}</code>; <code class=\"language-math math-inline\">k \\le 10^{9}</code>), các số cách nhau bởi một dấu cách.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra file văn bản <code>NODK.OUT</code> một số nguyên duy nhất là kết quả của bài toán.</p>\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 80% số test ứng với 80% số điểm của bài thỏa mãn điều kiện: <code class=\"language-math math-inline\">L \\le R \\le 10^{6}</code>;</li>\n<li>20% số test còn lại ứng với 20% số điểm không có ràng buộc gì thêm.</li>\n</ul>\n\n## Sample Input\n\n```text\n2 6 3\n```\n\n## Sample Output\n\n```text\n11\n```\n\n## Note\n\n<p>Từ 2 đến 6 có các số không chia hết cho 3 là: 2, 4, 5. Tổng là: <code class=\"language-math math-inline\">2 + 4 + 5 = 11</code></p>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_hatinh2025_bai2"
+}

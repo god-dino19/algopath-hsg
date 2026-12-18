@@ -1,0 +1,13 @@
+{
+  "id": 1169,
+  "slug": "dtqg_tphcm2026_bai1",
+  "problem_code": "dtqg_tphcm2026_bai1",
+  "title": "ĐTQG TPHCM 2026 - Bài 1: EMBED",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Nguồn: [user:___hazelh]\n\nCho $N, K$ và $N$ số nguyên $a_i$.\n\nĐược sử dụng $K$ giá trị đại diện, trong đó các giá trị đại diện là các số nguyên bất kỳ, không nhất thiết phải có mặt trong mảng $a$.\n\nHãy tìm giá trị $D$ nhỏ nhất sao cho với mọi $i$,\n\n$$\nD = \\max_{1 \\le i \\le N} |a_i - x_i|\n$$\n\ntrong đó $x_i$ là một trong $K$ giá trị đại diện đã chọn.\n\n## Input\n\nDòng đầu chứa hai số nguyên $N, K$.\n\nDòng thứ hai chứa $N$ số nguyên $a_1, a_2, \\ldots, a_N$.\n\n## Output\n\nIn ra giá trị $D$ nhỏ nhất.\n\n## Sample Input\n\n```\n7 2\n1 3 10 20 19 9 2\n```\n\n## Sample Output\n\n```\n5\n```\n\n## Sample Input\n\n```\n5 3\n10 2 7 2 10\n```\n\n## Sample Output\n\n```\n0\n```\n\n## Sample Input\n\n```\n4 1\n1 3 8 10\n```\n\n## Sample Output\n\n```\n5\n```\n\n## Note\n\nVới ví dụ thứ nhất, các số $1, 2, 3, 9, 10$ có thể nhận giá trị đại diện là $5$.\n\nCác số $19, 20$ có thể nhận giá trị đại diện là $19$.\n\n$D = 5$ là giá trị nhỏ nhất có thể đạt được.\n\n## Subtask\n\n- Subtask 1 (20%): $K \\le 2$.\n- Subtask 2 (30%): $N \\le 16$.\n- Subtask 3 (50%): Không có giới hạn bổ sung.\n\nRàng buộc chung:\n\n- $1 \\le K \\le N \\le 2 \\cdot 10^5$.\n- $0 \\le a_i \\le 10^9$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tphcm2026_bai1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1619,
+  "slug": "voi2020_b1",
+  "problem_code": "voi2020_b1",
+  "title": "VOI 20 Bài 1: Phần thưởng",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Alice vừa đoạt giải quán quân trong một kỳ thi lập trình danh giá. Ban tổ chức trao thưởng thông qua một trò chơi như sau. Có $$n$$ thẻ xếp trên một hàng dài, trên mỗi thẻ viết một số nguyên dương. Ban tổ chức cho phép Alice thực hiện nhiều bước để chọn ra đúng $$k$$ cặp thẻ, mỗi bước thực hiện theo một trong các quy tắc sau:\n\n1) Chọn 2 thẻ đầu hàng;\n\n2) Chọn 2 thẻ cuối hàng;\n\n3) Chọn 1 thẻ đầu hàng và 1 thẻ cuối hàng;\n\n4) Loại 1 thẻ đầu hàng ra khỏi hàng;\n\n5) Loại 1 thẻ cuối hàng ra khỏi hàng.\n\nSau mỗi bước nếu chọn được 2 thẻ thì loại 2 thẻ đó ra khỏi hàng và Alice nhận được số tiền thưởng bằng giá trị tuyệt đối của hiệu hai số ghi trên hai thẻ đó.\n\nYêu cầu: Hãy giúp Alice tìm cách chơi chọn đúng $$k$$ cặp thẻ để đạt được tổng số tiền thưởng là lớn nhất.\n\n## Input\n\nVào từ file văn bản `BONUS.INP`:\n\n- Dòng thứ nhất chứa hai số nguyên dương $$n$$ và $$k$$ ($$2*k \\le n$$);\n- Dòng thứ hai chứa $$n$$ số nguyên dương là giá trị ghi trên từng thẻ, mỗi thẻ một số tương ứng lần lượt từ đầu hàng. Các số có giá trị không vượt quá $$10^9$$.\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `BONUS.OUT` một số nguyên duy nhất là tổng tiền thưởng lớn nhất tìm được.\n\n## Sample Input\n```\n6 2\n1 3 10 2 1 4\n```\n\n## Sample Output\n```\n12\n```\n\n## Subtask\n\n- Có 40% số test ứng với 40% số điểm của bài thỏa mãn điều kiện: $$n \\le 300, k \\le 2$$;\n- 40% số test khác ứng với 40% số điểm của bài thỏa mãn điều kiện: $$n \\le 30, 2*k = n$$;\n- 20% số test còn lại ứng với 20% số điểm của bài thỏa mãn điều kiện: $$n \\le 300$$.\n\n## Note\n\n- Bước 1: Alice chọn hai thẻ cuối hàng là 1 và 4 và nhận được số tiền thưởng là $$|4-1|=3$$;\n- Bước 2: Alice loại thẻ cuối hàng có giá trị 2;\n- Bước 3: Alice chọn một thẻ đầu hàng và một thẻ cuối hàng là 1 và 10 và nhận được số tiền thưởng là $$|10-1|=9$$;\n\nTổng tiền thưởng Alice nhận được là $$3+9=12$$.",
+  "statement_pdf_url": "/pdf/a3ffe177-19e3-4fdd-aeda-0026932cd695.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2020_b1"
+}

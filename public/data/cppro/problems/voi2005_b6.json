@@ -1,0 +1,13 @@
+{
+  "id": 1754,
+  "slug": "voi2005_b6",
+  "problem_code": "voi2005_b6",
+  "title": "VOI 05 Bảng B Bài 2: Chữ số",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho xâu $$M$$ không quá $$127$$ ký tự lấy từ tập $$F = \\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F\\}$$ và không bắt đầu bằng ký tự $$0$$. Gọi $$S$$ là xâu với giá trị ban đầu là xâu $$M$$.\n\nNgười ta biến đổi $$M$$ theo quy tắc sau: đếm số lần xuất hiện các ký tự $$0, 1, 2, \\ldots, F$$, gọi $$K_i$$ là số lần xuất hiện ký tự $$i$$ (với $$i$$ lần lượt là $$0, 1, 2, \\ldots, F$$). Với các $$K_i \\ne 0$$ người ta viết liên tiếp xâu biểu diễn số $$K_i$$ trong cơ số 16 và ký tự $$i$$. Xâu kết quả thu được là giá trị mới của $$M$$. Sau mỗi lần biến đổi người ta lại viết tiếp $$M$$ vào sau $$S$$.\n\nVí dụ, với $$M =$$ `150A`, $$S$$ nhận giá trị ban đầu là `150A`.\n\n- Sau lần biến đổi thứ nhất ta có $$M$$ là `1011151A` và $$S =$$ `150A1011151A`.\n- Sau lần biến đổi thứ 2 ta có $$M$$ là `1051151A` và $$S =$$ `150A1011151A1051151A`.\n- Sau lần biến đổi thứ 3 ta có $$M$$ là `1041251A` và $$S =$$ `150A1011151A1051151A1041251A`.\n\n**Yêu cầu:** Cho xâu $$M$$, số lần biến đổi $$L$$ ($$0 \\le L \\le 10^7$$) và $$X$$ là một ký tự từ tập $$F$$. Hãy đếm số lần xuất hiện $$X$$ trong $$S$$ thu được sau $$L$$ lần biến đổi $$M$$.\n\n## Input\n\nVào từ file văn bản `DIGIT.INP`:\n\n- Dòng thứ nhất chứa xâu $$M$$,\n- Dòng thứ 2 chứa số nguyên $$L$$,\n- Dòng thứ 3 chứa ký tự $$X$$.\n\n## Output\n\nĐưa ra file văn bản `DIGIT.OUT` một số nguyên - số lần xuất hiện $$X$$.\n\n## Sample Input\n```\n150A\n3\n2\n```\n\n## Sample Output\n```\n1\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2005_b6"
+}

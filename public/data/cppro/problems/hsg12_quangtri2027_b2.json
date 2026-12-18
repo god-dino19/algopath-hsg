@@ -1,0 +1,13 @@
+{
+  "id": 2235,
+  "slug": "hsg12_quangtri2027_b2",
+  "problem_code": "hsg12_quangtri2027_b2",
+  "title": "HSG12 Quảng Trị 2027 - Bài 2: Tổng lợi nhuận lớn nhất",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong Tuần lễ Văn hóa - Du lịch Quảng Trị, rất nhiều hoạt động được tổ chức với quy mô lớn, thu hút đông đảo người dân tham quan trải nghiệm. Trong đó, hội chợ đêm được tổ chức ở Phường Đồng Hới là một điểm đến hấp dẫn. Tại đây, có ~N~ gian hàng tham gia trưng bày và bán các sản phẩm truyền thống của các làng nghề địa phương. Các gian hàng được sắp xếp thành một dãy liên tiếp nhau theo thứ tự từ ~1~ đến ~N~.\n\nTheo thống kê của Ban quản lý, gian hàng thứ ~i~ sẽ có lợi nhuận thu về là ~a_i~. Ban quản lý muốn biết tổng lợi nhuận lớn nhất của một dãy gồm ~M~ gian hàng liên tiếp.\n\n**Yêu cầu:** Hãy tìm ~T~ là tổng giá trị lớn nhất của ~M~ gian hàng liên tiếp.\n\n## Input\n\n**Dữ liệu vào:** Đọc từ tệp `LOINHUAN.INP` có cấu trúc như sau:\n\n- Dòng đầu tiên chứa hai số nguyên dương ~N~ và ~M~ ~(1 \\le M \\le N \\le 10^6)~.\n- Dòng thứ hai chứa ~N~ số nguyên ~a_1, a_2, \\ldots, a_N~ ~(-10^9 \\le a_i \\le 10^9)~.\n\n## Output\n\n**Kết quả:** Ghi ra tệp `LOINHUAN.OUT` một số nguyên duy nhất là giá trị ~T~.\n\n## Sample Input\n\n```text\n6 3\n4 -5 6 9 -12 7\n```\n\n## Sample Output\n\n```text\n10\n```\n\n## Note\n\nBa gian hàng liên tiếp ~[2, 3, 4]~ có tổng lợi nhuận lớn nhất là: ~T = -5 + 6 + 9 = 10~.\n\n## Subtask\n\n- Có ~60\\%~ số điểm: ~1 \\le M \\le N \\le 200~;\n- Có ~20\\%~ số điểm: ~1 \\le M \\le N \\le 6000~;\n- Có ~20\\%~ số điểm: Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_quangtri2027_b2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1372,
+  "slug": "hsg9_quangtri2026_b4",
+  "problem_code": "hsg9_quangtri2026_b4",
+  "title": "HSG9 Quảng Trị 2026 - Bài 4: Giá trị dãy số",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy ~A~ gồm ~n~ số nguyên dương ~a_1,a_2,\\ldots,a_n~. Một đoạn con liên tiếp của dãy ~A~ là đoạn ~a_l,a_{l+1},\\ldots,a_r~ với ~1\\le l\\le r\\le n~, giá trị đoạn con là độ chênh lệch của giá trị lớn nhất và giá trị nhỏ nhất của đoạn con. Giá trị của dãy số là tổng giá trị tất cả các đoạn con liên tiếp của dãy. Ví dụ: Cho dãy số 2 4 1 ta có các đoạn con liên tiếp ~\\{2\\},\\{2,4\\},\\{2,4,1\\},\\{4\\},\\{4,1\\},\\{1\\}~, giá trị dãy số là ~0+3+0+3+0+2=8~.\n\n**Yêu cầu:** Với dãy số nguyên dương ~a_1,a_2,\\ldots,a_n~ có ~n~ phần tử, hãy tính giá trị của dãy số.\n\n**Dữ liệu vào** từ tệp văn bản **CAU4.INP** có cấu trúc như sau:\n\n- Dòng đầu tiên chứa số nguyên ~n~ ~(1\\le n\\le 10^5)~;\n- Dòng thứ hai chứa ~n~ số nguyên ~a_1,a_2,\\ldots,a_n~ ~(|a_i|\\le 10^7)~;\n\n*Các số trong tệp cách nhau bởi dấu cách.*\n\n**Kết quả** ghi ra tệp văn bản **CAU4.OUT** một số nguyên duy nhất là giá trị của dãy số.\n\n| Subtask | Số điểm | Ràng buộc |\n| --- | ---: | --- |\n| 1 | 1,5 | ~1\\le n\\le 100~ |\n| 2 | 1,5 | ~1\\le n\\le 3000~ |\n| 3 | 2,0 | Không ràng buộc gì thêm |\n\n## Sample Input\n\n```text\n3\n2 4 1\n```\n\n## Sample Output\n\n```text\n8\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_quangtri2026_b4"
+}

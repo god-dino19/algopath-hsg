@@ -1,0 +1,50 @@
+[
+  {
+    "id": 5880,
+    "problem_code": "dtqg_phutho2025_b1",
+    "title": "ĐTQG Phú Thọ 2025 - Bài 1: Tích số",
+    "points": 70.0,
+    "public_slug": "dtqg_phutho2025_b1",
+    "problem_url": "/problems/dtqg_phutho2025_b1"
+  },
+  {
+    "id": 5881,
+    "problem_code": "dtqg_phutho2025_b2",
+    "title": "ĐTQG Phú Thọ 2025 - Bài 2: Truy vấn đồ thị",
+    "points": 70.0,
+    "public_slug": "dtqg_phutho2025_b2",
+    "problem_url": "/problems/dtqg_phutho2025_b2"
+  },
+  {
+    "id": 5882,
+    "problem_code": "dtqg_phutho2025_b3",
+    "title": "ĐTQG Phú Thọ 2025 - Bài 3: Truy vấn OR",
+    "points": 60.0,
+    "public_slug": "dtqg_phutho2025_b3",
+    "problem_url": "/problems/dtqg_phutho2025_b3"
+  },
+  {
+    "id": 5883,
+    "problem_code": "dtqg_phutho2025_b4",
+    "title": "ĐTQG Phú Thọ 2025 - Bài 4: Mơ mộng vô hại",
+    "points": 70.0,
+    "public_slug": "dtqg_phutho2025_b4",
+    "problem_url": "/problems/dtqg_phutho2025_b4"
+  },
+  {
+    "id": 5884,
+    "problem_code": "dtqg_phutho2025_b5",
+    "title": "ĐTQG Phú Thọ 2025 - Bài 5: Vẻ đẹp đất nước",
+    "points": 70.0,
+    "public_slug": "dtqg_phutho2025_b5",
+    "problem_url": "/problems/dtqg_phutho2025_b5"
+  },
+  {
+    "id": 5885,
+    "problem_code": "dtqg_phutho2025_b6",
+    "title": "ĐTQG Phú Thọ 2025 - Bài 6: Đếm chuỗi con",
+    "points": 60.0,
+    "public_slug": "dtqg_phutho2025_b6",
+    "problem_url": "/problems/dtqg_phutho2025_b6"
+  }
+]

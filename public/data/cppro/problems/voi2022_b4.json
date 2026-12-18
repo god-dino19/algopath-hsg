@@ -1,0 +1,13 @@
+{
+  "id": 1525,
+  "slug": "voi2022_b4",
+  "problem_code": "voi2022_b4",
+  "title": "VOI 22 Bài 4: Đoạn số",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Là sinh viên ngành Công nghệ thông tin, Nam thường xuyên rèn luyện tư duy và kĩ năng lập trình bằng các bài toán lập trình thi đấu. Một bài toán thú vị mà Nam đang suy nghĩ để giải như sau:\n\nCho $n$ đoạn số nguyên trên trục số, đoạn thứ $k$ ($1\\le k\\le n$) có đầu mút bên trái là $L_k$, đầu mút bên phải là $R_k$ và có trọng số là $w_k$. Với $a,b$ là hai số nguyên, trọng số của cặp số $(a,b)$ được tính bằng tổng trọng số của tất cả các đoạn $t$ mà $a\\le L_t\\le R_t\\le b$ với $1\\le t\\le n$. Cần tìm cặp số nguyên $(a,b)$ có trọng số là lớn nhất.\n\n**Yêu cầu:** Cho $n$ đoạn số, gọi $S$ là trọng số của cặp số nguyên $(a,b)$ có trọng số là lớn nhất, hãy giúp Nam xác định giá trị $S$.\n\n## Input\n\nVào từ file văn bản `SSEQ.INP`:\n\n- Dòng đầu chứa số nguyên dương $n$;\n- Dòng thứ $k$ ($1\\le k\\le n$) trong $n$ dòng tiếp theo chứa ba số nguyên $L_k,R_k,w_k$ mô tả đoạn thứ $k$ ($1\\le L_k\\le R_k\\le 10^6$; $|w_k|\\le 10^6$).\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `SSEQ.OUT` một số nguyên $S$ là trọng số lớn nhất xác định được.\n\n## Sample Input\n\n```text\n4\n1 2 -5\n3 5 6\n3 4 -1\n4 6 3\n```\n\n## Sample Output\n\n```text\n8\n```\n\n## Note\n\nTrọng số lớn nhất là $8$ bằng cách chọn cặp số $(3,6)$. Trọng số của cặp số $(3,6)$ bằng tổng trọng số của ba đoạn $[3,5]$, $[3,4]$, $[4,6]$.\n\n## Subtask\n\n- Có 30% số test ứng với 30% số điểm thỏa mãn: $n\\le 200$;\n- 30% số test khác ứng với 30% số điểm thỏa mãn: $n\\le 2000$;\n- 20% số test khác ứng với 20% số điểm thỏa mãn: $R_1-L_1=R_2-L_2=\\cdots=R_n-L_n$ và $n\\le 10^5$;\n- 20% số test còn lại ứng với 20% số điểm thỏa mãn: $n\\le 10^5$.",
+  "statement_pdf_url": "/pdf/51f49f49-c36e-45b6-bb98-3dea36d33af4.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2022_b4"
+}

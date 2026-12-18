@@ -1,0 +1,13 @@
+{
+  "id": 118,
+  "slug": "ts10_dhsphn2026_bai4",
+  "problem_code": "ts10_dhsphn2026_bai4",
+  "title": "TS10 ĐHSP Hà Nội 2026 - Bài 4: Phòng thủ bầu trời",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Một hệ thống radar phát hiện được ~n~ mục tiêu. Dựa vào vận tốc và vị trí, radar xác định mục tiêu thứ ~i~ sẽ nằm trong tầm bắn từ thời điểm ~a_i~ đến ~b_i~.\n\nMỗi bệ phóng tên lửa chỉ có thể bắn một mục tiêu tại một thời điểm, và sau khi bắn cần **1 đơn vị thời gian** để nạp đạn (tức là khoảng thời gian giữa hai lần bắn liên tiếp của cùng một bệ phóng phải ~\\ge 1~).\n\n**Yêu cầu:** Hãy tính **số lượng bệ phóng tối thiểu** cần chuẩn bị để có thể tiêu diệt toàn bộ ~n~ mục tiêu.\n\n## Dữ liệu vào\n\n- Dòng đầu tiên chứa số nguyên ~T~ (~1 \\le T \\le 2 \\times 10^4~) là số bộ test.\n- Dữ liệu của mỗi bộ test bao gồm:\n  - Dòng đầu tiên chứa số nguyên ~n~ (~1 \\le n \\le 10^5~).\n  - ~n~ dòng tiếp theo, dòng thứ ~i~ chứa hai số nguyên ~a_i, b_i~ (~1 \\le a_i \\le b_i \\le 10^9~).\n- Tổng các giá trị ~n~ trong tất cả các bộ test không vượt quá ~2 \\times 10^5~.\n\n## Kết quả\n\nGồm ~T~ dòng, mỗi dòng in ra số lượng bệ phóng tối thiểu cần dùng cho bộ test tương ứng.\n\n### Điểm số (Subtasks)\n\n- **Subtask 1 (25% số điểm):** ~T \\le 2~; ~n \\le 10~; ~b_i \\le 10~.\n- **Subtask 2 (25% số điểm):** ~T \\le 10~; ~n \\le 100~.\n- **Subtask 3 (25% số điểm):** ~b_i \\le 1000~.\n- **Subtask 4 (25% số điểm):** Không có ràng buộc gì thêm.\n\n## Ví dụ\n\n### Input:\n```\n2\n3\n1 2\n1 2\n1 2\n4\n1 1\n1 1\n2 2\n2 2\n```\n\n### Output:\n```\n2\n2\n```\n\n### Giải thích:\n\n- Test 1: Có 3 mục tiêu cùng xuất hiện trong khoảng ~[1, 2]~. Bệ phóng 1 bắn mục tiêu 1 tại thời điểm 1, nạp đạn xong và bắn tiếp mục tiêu 2 tại thời điểm 2. Bệ phóng 2 bắn mục tiêu 3 tại thời điểm 1. Cần tối thiểu **2 bệ phóng**.\n- Test 2: Tại thời điểm 1 có 2 mục tiêu xuất hiện và kết thúc tại thời điểm 1, bắt buộc phải dùng 2 bệ phóng. Sau khi bắn, cả 2 bệ phóng sẵn sàng lại ở thời điểm 2, vừa tiêu diệt tiếp 2 mục tiêu trong ~[2, 2]~. Cần tối thiểu **2 bệ phóng**.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dhsphn2026_bai4"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1892,
+  "slug": "hsg12_hue2026_b2",
+  "problem_code": "hsg12_hue2026_b2",
+  "title": "HSG12 Huế 2026 - Bài 2: Bảng số",
+  "difficulty": "easy",
+  "full_score": "1350.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong giờ giải lao, giáo viên đưa ra một trò chơi với bảng hình chữ nhật. Bảng này được chia thành ~N\\times M~ ô, trên mỗi ô ghi một số nguyên dương hoặc đặt một chiếc đinh nhọn. Một bạn học sinh thả một viên bi từ phía trên bảng, khi rơi xuống viên bi lăn theo quy tắc: từ ô ~(i,j)~ lăn xuống một trong số các ô ~(i+1,j-1)~, ~(i+1,j)~, ~(i+1,j+1)~. Ban đầu, học sinh đó được tặng một số điểm. Mỗi lần viên bi đi qua một ô:\n\n- Nếu ô đó có giá trị số, học sinh sẽ được cộng thêm điểm ghi trên ô.\n- Nếu ô đó có đinh, số điểm hiện tại của học sinh sẽ giảm đi một nửa hoặc gần một nửa (phần nguyên của số điểm khi chia cho ~2~).\n\nKhi viên bi chạm đáy bảng, tổng điểm sẽ được ghi nhận.\n\n**Yêu cầu:** Tính số điểm ít nhất và nhiều nhất mà học sinh có thể nhận được khi viên bi chạm đáy.\n\n## Input\n\nVào từ file văn bản **TABLE.INP**.\n\n- Dòng đầu chứa hai số nguyên ~N,M~ ~(1\\le N,M\\le 1000)~.\n- Dòng thứ hai chứa số nguyên ~b~ là số điểm ban đầu của học sinh ~(0\\le b<30000)~.\n- ~N~ dòng tiếp theo mô tả bảng hình chữ nhật kích thước ~N\\times M~, trong đó nếu ô có giá trị ~0~ có nghĩa là ô đó có đinh, ngược lại là các số trên ô (các số này nguyên dương và bé hơn hoặc bằng ~30000~).\n\nCác số trên một dòng của file dữ liệu vào được ghi cách nhau một dấu cách.\n\n## Output\n\nGhi vào file văn bản **TABLE.OUT**.\n\n- Dòng đầu ghi số điểm ít nhất có thể nhận được khi viên bi chạm đáy.\n- Dòng thứ hai ghi số điểm nhiều nhất có thể nhận được khi viên bi chạm đáy.\n\n## Sample Input\n\n```text\n5 5\n100\n1 7 5 10 2\n6 8 4 1 9\n9 6 0 7 14\n10 18 3 2 0\n5 0 6 11 10\n```\n\n## Sample Output\n\n```text\n27\n148\n```\n\n## Subtask\n\n- ~100\\%~ số test thỏa mãn ràng buộc đề bài.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_hue2026_b2"
+}

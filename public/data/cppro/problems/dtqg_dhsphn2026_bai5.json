@@ -1,0 +1,13 @@
+{
+  "id": 1149,
+  "slug": "dtqg_dhsphn2026_bai5",
+  "problem_code": "dtqg_dhsphn2026_bai5",
+  "title": "ĐTQG Đại học Sư Phạm Hà Nội 2026 - Bài 5: Giải phóng mặt bằng",
+  "difficulty": "easy",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Trên mặt phẳng tọa độ Descartes có $m$ mỏ và $n$ nhà dân. Các mỏ nằm tại những điểm đôi một phân biệt; các nhà cũng nằm tại những điểm đôi một phân biệt. Một mỏ và một nhà có thể trùng vị trí.\n\nBạn được chọn một hình chữ nhật có các cạnh song song với hai trục tọa độ. Các điểm nằm trên biên hình chữ nhật cũng được tính.\n\nGiá trị của hình chữ nhật là\n\n$$\na\\cdot\\text{số mỏ trong hình}-b\\cdot\\text{số nhà trong hình}.\n$$\n\nHình chữ nhật được phép không chứa điểm nào. Hãy tìm giá trị lớn nhất có thể đạt được.\n\n## Input\n\n- Dòng đầu chứa số nguyên $m$ ($1\\le m\\le1000$).\n- Mỗi dòng trong $m$ dòng tiếp theo chứa tọa độ một mỏ.\n- Dòng tiếp theo chứa số nguyên $n$ ($1\\le n\\le1000$).\n- Mỗi dòng trong $n$ dòng tiếp theo chứa tọa độ một nhà.\n- Dòng cuối chứa hai số nguyên dương $a$ và $b$ ($1\\le a,b\\le10^9$).\n\nMỗi tọa độ là một số nguyên có trị tuyệt đối không quá $10^9$.\n\n## Output\n\nIn ra giá trị lớn nhất của một hình chữ nhật hợp lệ.\n\n## Sample Input\n\n```text\n3\n0 0\n1 1\n2 0\n2\n1 0\n3 3\n5 4\n```\n\n## Sample Output\n\n```text\n11\n```\n\n## Note\n\nChọn hình chữ nhật có hai góc đối diện $(0,0)$ và $(2,1)$. Hình chứa cả ba mỏ và một nhà, nên có giá trị\n\n$$\n3\\cdot5-1\\cdot4=11.\n$$\n\n## Subtask\n\n- **Subtask 1 (20%)**: $m,n\\le10$, trị tuyệt đối tọa độ không quá $10$.\n- **Subtask 2 (20%)**: $m,n\\le100$, trị tuyệt đối tọa độ không quá $100$.\n- **Subtask 3 (20%)**: $m,n\\le100$.\n- **Subtask 4 (40%)**: Không có giới hạn gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dhsphn2026_bai5"
+}

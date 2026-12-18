@@ -1,0 +1,13 @@
+{
+  "id": 1137,
+  "slug": "dtqg_quangngai2026_bai2",
+  "problem_code": "dtqg_quangngai2026_bai2",
+  "title": "ĐTQG Quảng Ngãi 2026 - Bài 2: RENLUYEN",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Có $n$ học sinh xét theo đúng thứ tự nộp hồ sơ (đánh số 1 đến $n$ theo thứ tự nộp). Học sinh thứ $i$ có điểm rèn luyện $v_i$ và hệ số khen thưởng $w_i$.\n\nHội đồng muốn chọn ra một dãy các học sinh để lập thành một \"chuỗi rèn luyện tốt\", với điều kiện: điểm rèn luyện của học sinh đứng sau trong chuỗi phải lớn hơn điểm rèn luyện của học sinh đứng ngay trước đó trong chuỗi và tổng hệ số khen thưởng là lớn nhất (các học sinh trong chuỗi không nhất thiết phải có thứ tự hồ sơ liên kề nhau). Một chuỗi có thể chỉ gồm đúng 1 học sinh.\n\nYêu cầu: Hãy tìm tổng hệ số khen thưởng lớn nhất của chuỗi rèn luyện tốt.\n\n## Input\n\nDữ liệu vào từ tệp văn bản RENLUYEN.INP có cấu trúc:\n\n- Dòng 1: số nguyên $n$ $(1 \\le n \\le 2 \\times 10^5)$;\n- Dòng 2: $n$ số nguyên $v_1,\\ldots,v_n$ $(1 \\le i \\le n; 1 \\le v_i \\le 10^9)$;\n- Dòng 3: $n$ số nguyên $w_1,\\ldots,w_n$ $(1 \\le i \\le n; 1 \\le w_i \\le 10^9)$.\n\nCác số trên cùng một dòng cách nhau bởi một dấu cách.\n\n## Output\n\nMột số nguyên duy nhất - tổng hệ số khen thưởng lớn nhất của chuỗi rèn luyện tốt.\n\n## Sample Input\n\n```text\n6\n3 1 4 1 5 9\n2 3 1 5 4 2\n```\n\n## Sample Output\n\n```text\n11\n```\n\n## Note\n\nChọn dãy gồm các học sinh thứ 4 $(v=1,w=5)$, thứ 5 $(v=5,w=4)$, thứ 6 $(v=9,w=2)$: điểm rèn luyện $1<5<9$ tăng dần, tổng hệ số khen thưởng $5+4+2=11$.\n\n## Subtask\n\n- Subtask 1: 40% số test có $n \\le 3 \\times 10^3$;\n- Subtask 2: 30% số test có $n \\le 3 \\times 10^4$;\n- Subtask 3: 30% số test có $n \\le 2 \\times 10^5$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2026_bai2"
+}

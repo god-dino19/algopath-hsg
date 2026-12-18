@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5644,
+    "problem_code": "ts10_khanhhoa2025_bai1",
+    "title": "TS10 Khánh Hòa 2025 - Bài 1",
+    "points": 25.0,
+    "public_slug": "ts10_khanhhoa2025_bai1",
+    "problem_url": "/problems/ts10_khanhhoa2025_bai1"
+  },
+  {
+    "id": 5645,
+    "problem_code": "ts10_khanhhoa2025_bai2",
+    "title": "TS10 Khánh Hòa 2025 - Bài 2",
+    "points": 25.0,
+    "public_slug": "ts10_khanhhoa2025_bai2",
+    "problem_url": "/problems/ts10_khanhhoa2025_bai2"
+  },
+  {
+    "id": 5646,
+    "problem_code": "ts10_khanhhoa2025_bai3",
+    "title": "TS10 Khánh Hòa 2025 - Bài 3",
+    "points": 20.0,
+    "public_slug": "ts10_khanhhoa2025_bai3",
+    "problem_url": "/problems/ts10_khanhhoa2025_bai3"
+  },
+  {
+    "id": 5647,
+    "problem_code": "ts10_khanhhoa2025_bai4",
+    "title": "TS10 Khánh Hòa 2025 - Bài 4",
+    "points": 15.0,
+    "public_slug": "ts10_khanhhoa2025_bai4",
+    "problem_url": "/problems/ts10_khanhhoa2025_bai4"
+  },
+  {
+    "id": 5648,
+    "problem_code": "ts10_khanhhoa2025_bai5",
+    "title": "TS10 Khánh Hòa 2025 - Bài 5",
+    "points": 15.0,
+    "public_slug": "ts10_khanhhoa2025_bai5",
+    "problem_url": "/problems/ts10_khanhhoa2025_bai5"
+  }
+]

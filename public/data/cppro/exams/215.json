@@ -1,0 +1,34 @@
+[
+  {
+    "id": 5547,
+    "problem_code": "ts10_khtn2025_bai1",
+    "title": "TS10 Chuyên KHTN Hà Nội 2025 - Bài 1: DIEM",
+    "points": 25.0,
+    "public_slug": "ts10_khtn2025_bai1",
+    "problem_url": "/problems/ts10_khtn2025_bai1"
+  },
+  {
+    "id": 5548,
+    "problem_code": "ts10_khtn2025_bai2",
+    "title": "TS10 Chuyên KHTN Hà Nội 2025 - Bài 2: SODU",
+    "points": 25.0,
+    "public_slug": "ts10_khtn2025_bai2",
+    "problem_url": "/problems/ts10_khtn2025_bai2"
+  },
+  {
+    "id": 5549,
+    "problem_code": "ts10_khtn2025_bai3",
+    "title": "TS10 Chuyên KHTN Hà Nội 2025 - Bài 3: KCNN",
+    "points": 25.0,
+    "public_slug": "ts10_khtn2025_bai3",
+    "problem_url": "/problems/ts10_khtn2025_bai3"
+  },
+  {
+    "id": 5550,
+    "problem_code": "ts10_khtn2025_bai4",
+    "title": "TS10 Chuyên KHTN Hà Nội 2025 - Bài 4: HCN",
+    "points": 25.0,
+    "public_slug": "ts10_khtn2025_bai4",
+    "problem_url": "/problems/ts10_khtn2025_bai4"
+  }
+]

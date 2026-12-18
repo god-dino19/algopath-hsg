@@ -1,0 +1,13 @@
+{
+  "id": 2118,
+  "slug": "dtqg_tuyenquang2025_b3",
+  "problem_code": "dtqg_tuyenquang2025_b3",
+  "title": "ĐTQG Tuyên Quang 2025 - Bài 3: Tập đỉnh",
+  "difficulty": "hard_mid",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Ta đã biết rằng một đồ thị gồm hai tập: tập cạnh ~E~ và tập đỉnh ~V~. Thông thường người ta hay đặt tên các đỉnh của tập ~V~ là ~1, 2, \\ldots~ nhưng Bờm thì lại không đặt như vậy, cậu ta sử dụng quy luật sau đây để đặt tên cho các đỉnh của đồ thị.\n\n- Ban đầu, tập đỉnh ~V~ chỉ có một phần tử là 2 (~V~ = `{2}`);\n- Bờm tiếp tục lấy các đỉnh khác theo qui tắc. Nếu ~i~ là đỉnh của đồ thị thì ~2\\cdot i+1~ và ~3\\cdot i~ cũng là đỉnh của đồ thị. Lưu ý tập đỉnh ~V~ mà Bờm xây dựng là vô hạn số đỉnh.\n\n**Yêu cầu:** Cho ~K~ truy vấn, truy vấn thứ ~i~ gồm hai số nguyên dương ~u_{i}~ và ~v_{i}~. Bạn cần lập trình để trả lời câu hỏi “Có bao nhiêu đỉnh thuộc tập ~V~ nằm trong đoạn [~u_{i}~; ~v_{i}~]?”\n\n## Input\n\nVào từ tệp `TAPDINH.INP` có cấu trúc như sau:\n\n- Dòng 1: Chứa một số nguyên dương ~K~ (~K \\le  10^{6}~);\n- Dòng thứ ~i~ trong ~K~ dòng sau, mỗi dòng chứa hai số nguyên dương ~u_{i}, v_{i}~ (~u_{i} \\le  v_{i} \\le  10^{7}~).\n\n## Output\n\nGhi ra tệp `TAPDINH.OUT` gồm ~K~ dòng, dòng thứ ~i~ gồm một số nguyên là số lượng đỉnh cần tìm của truy vấn thứ ~i~ (~1 \\le  i \\le  K~).\n\n## Sample Input\n\n```text\n2\n1 6\n2 20\n```\n\n## Sample Output\n\n```text\n3\n7\n```\n\n## Note\n\nTa có: ~V~ = `{2; 5; 6; 11; 13; 15; 18; 23; ...}`\n\n## Ràng buộc\n\n- *Có 30% số test tương ứng với 30% số điểm của bài có ~K = 1~; ~u_{1} = v_{1}~;*\n- *Có 30% số test tương ứng với 30% số điểm của bài có ~K = 1~;*\n- *Có 40% số test tương ứng với 40% số điểm còn lại không có thêm ràng buộc gì.*",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2025_b3"
+}

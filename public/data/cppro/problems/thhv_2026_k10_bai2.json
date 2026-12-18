@@ -1,0 +1,13 @@
+{
+  "id": 753,
+  "slug": "thhv_2026_k10_bai2",
+  "problem_code": "thhv_2026_k10_bai2",
+  "title": "Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 10 - Bài 2: Áo ấm",
+  "difficulty": "easy",
+  "full_score": "2100.00",
+  "statement_format": "markdown",
+  "statement_md": "An dự định bay tới Đà Lạt, nhưng vì nhầm chuyến nên lại đáp xuống sân bay ở Sa Pa. Cậu nhanh chóng đặt một phòng khách sạn trong thị trấn và phải đi bộ tới đó trong đêm lạnh.\n\nKhách sạn của An nằm ở cuối một con đường dài $N$ mét. Trên con đường này có $N-1$ cửa hàng quần áo; cửa hàng thứ $i$ nằm cách sân bay đúng $i$ mét.\n\nAn chỉ đi theo hướng từ sân bay tới khách sạn. Khi đi ngang qua cửa hàng thứ $i$, cậu có thể chọn một trong ba cách:\n\n- Tiếp tục đi mà không vào cửa hàng.\n- Vào cửa hàng để sưởi ấm, trả $1$ đồng và không mua gì.\n- Vào cửa hàng, trả $1$ đồng và mua thêm một lớp áo với giá $A_i$ đồng.\n\nAn muốn tránh bị lạnh nên trong suốt hành trình, cậu không được đi liên tiếp số mét nhiều hơn số lớp áo đang mặc mà không vào một cửa hàng nào. Ban đầu, khi vừa tới sân bay, An đang mặc đúng một lớp áo.\n\nHãy tính số tiền ít nhất An cần trả để tới được khách sạn.\n\n## Input\n\n- Dòng đầu tiên chứa số nguyên $N$ $(2 \\le N \\le 10^5)$, là độ dài con đường.\n- Dòng thứ hai chứa $N-1$ số nguyên $A_1,A_2,\\ldots,A_{N-1}$ $(1 \\le A_i \\le 10^9)$, trong đó $A_i$ là giá mua thêm một lớp áo tại cửa hàng thứ $i$.\n\n## Output\n\nIn ra một số nguyên duy nhất là số tiền ít nhất An cần trả.\n\n## Sample Input\n```\n8\n5 1 9 1 9 9 9\n```\n\n## Sample Output\n```\n5\n```\n\n## Sample Input\n```\n10\n6 4 2 7 1 8 3 9 5\n```\n\n## Sample Output\n```\n8\n```\n\n## Subtask\n\n- **Subtask 1 (25 điểm):** $N \\le 10$.\n- **Subtask 2 (25 điểm):** $N \\le 300$.\n- **Subtask 3 (25 điểm):** $N \\le 1500$.\n- **Subtask 4 (25 điểm):** Không có ràng buộc thêm.\n\n## Note\n\nTrong ví dụ thứ nhất, An có thể vào cửa hàng thứ nhất để sưởi ấm, mua thêm một lớp áo tại cửa hàng thứ hai, sau đó vào cửa hàng thứ tư và cửa hàng thứ sáu để sưởi ấm. Tổng chi phí là\n\n$$\n1+(1+1)+1+1=5.\n$$\n\nTrong ví dụ thứ hai, An có thể vào cửa hàng thứ nhất và thứ hai để sưởi ấm, mua thêm áo tại cửa hàng thứ ba và cửa hàng thứ năm, sau đó vào cửa hàng thứ bảy để sưởi ấm. Tổng chi phí là\n\n$$\n1+1+(1+2)+(1+1)+1=8.\n$$",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/thhv_2026_k10_bai2"
+}

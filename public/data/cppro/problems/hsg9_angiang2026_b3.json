@@ -1,0 +1,13 @@
+{
+  "id": 1375,
+  "slug": "hsg9_angiang2026_b3",
+  "problem_code": "hsg9_angiang2026_b3",
+  "title": "HSG9 An Giang 2026 - Bài 3: Chuẩn hoá",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Một văn bản được gọi là văn bản chuẩn nếu đáp ứng các điều kiện sau:</p>\n\n<ul>\n<li>Giữa hai từ liền nhau có duy nhất một ký tự khoảng trắng;</li>\n<li>Dấu ngắt câu (dấu chấm, dấu phẩy, dấu chấm phẩy, dấu chấm hỏi, dấu chấm than) được đặt sát\nvào ký tự cuối của từ đứng trước nó, sau đó mới đến ký tự khoảng trắng;</li>\n<li>Dấu mở ngoặc đơn, dấu mở ngoặc vuông và dấu mở ngoặc kép phải đặt ngay trước từ đầu tiên\ntrong ngoặc, không có ký tự khoảng trắng giữa từ và dấu mở ngoặc;</li>\n<li>Dấu đóng ngoặc đơn, dấu đóng ngoặc vuông và dấu đóng ngoặc kép phải đặt ngay sau từ cuối\ncùng trong ngoặc, không có ký tự khoảng trắng giữa từ và dấu đóng ngoặc.</li>\n</ul>\n\n<p><strong>Yêu cầu:</strong> Viết chương trình kiểm tra và đưa đoạn văn bản về dạng văn bản chuẩn theo các\nđiều kiện trên.</p>\n\n<p><em><strong>Dữ liệu vào:</strong></em> Cho trong tập tin <code>BAI03.INP</code> gồm nhiều dòng, mỗi dòng không quá 255 kí\ntự.</p>\n\n<p><em><strong>Dữ liệu ra:</strong></em> Ghi vào tập tin <code>BAI03.OUT</code> là đoạn văn bản đã được chuẩn hóa từ dữ liệu\ntrên.</p>\n\n## Sample Input\n\n```text\n( Cham   ngoan ,  hoc    gioi  )\n\" [ Chao mung ] \"\" ngay 26 thang 03 \" .\n```\n\n## Sample Output\n\n```text\n(Cham ngoan, hoc gioi)\n\"[Chao mung]\" \"ngay 26 thang 03\".\n```",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_angiang2026_b3"
+}

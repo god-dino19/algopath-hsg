@@ -1,0 +1,13 @@
+{
+  "id": 2158,
+  "slug": "voi2014_b2",
+  "problem_code": "voi2014_b2",
+  "title": "VOI 14 Bài 2: Dãy con chung bội hai dài nhất",
+  "difficulty": "easy",
+  "full_score": "1800.00",
+  "statement_format": "markdown",
+  "statement_md": "## Bài toán\n\nDãy $C=c_1,c_2,\\ldots,c_k$ được gọi là dãy con của dãy $A=a_1,a_2,\\ldots,a_n$ nếu $C$ có thể nhận được bằng cách xóa bớt một số phần tử của dãy $A$ và giữ nguyên thứ tự của các phần tử còn lại, nghĩa là tìm được dãy các chỉ số $1\\le i_1<i_2<\\ldots<i_k\\le n$ sao cho $c_1=a_{i_1},c_2=a_{i_2},\\ldots,c_k=a_{i_k}$. Ta gọi độ dài của dãy là số phần tử của dãy.\n\nCho hai dãy $A=a_1,a_2,\\ldots,a_m$ và $B=b_1,b_2,\\ldots,b_n$. Dãy $C=c_1,c_2,\\ldots,c_k$ được gọi là dãy con chung bội hai của dãy $A$ và $B$ nếu $C$ vừa là dãy con của dãy $A$, vừa là dãy con của dãy $B$ và thỏa mãn điều kiện $2\\times c_i\\le c_{i+1}$ ($i=1,2,\\ldots,k-1$).\n\n**Yêu cầu:** Cho hai dãy $A$ và $B$. Hãy tìm độ dài dãy con chung bội hai có độ dài lớn nhất của hai dãy $A$ và $B$.\n\n## Input\n\nVào từ file văn bản `LCS2X.INP`: Dòng đầu tiên chứa $T$ là số lượng bộ dữ liệu. Tiếp đến là $T$ nhóm dòng, mỗi nhóm cho biết thông tin về một bộ dữ liệu theo khuôn dạng sau:\n\n- Dòng đầu chứa 2 số nguyên dương $m$ và $n$.\n- Dòng thứ hai chứa $m$ số nguyên không âm $a_1,a_2,\\ldots,a_m$, mỗi số không vượt quá $10^9$.\n- Dòng thứ ba chứa $n$ số nguyên không âm $b_1,b_2,\\ldots,b_n$, mỗi số không vượt quá $10^9$.\n\nCác số trên cùng một dòng được ghi cách nhau ít nhất một dấu cách.\n\n## Output\n\nGhi ra file văn bản `LCS2X.OUT` gồm $T$ dòng, mỗi dòng chứa một số nguyên là độ dài dãy con chung bội hai dài nhất của dãy $A$ và $B$ tương ứng với bộ dữ liệu vào.\n\n## Sample Input\n\n```text\n1\n5 5\n5 1 6 10 20\n1 8 6 10 20\n```\n\n## Sample Output\n\n```text\n3\n```\n\n## Subtask\n\n- Có 30% số test ứng với 30% số điểm của bài có $m,n\\le15$.\n- Có 30% số test khác ứng với 30% số điểm của bài có $m,n\\le150$.\n- Có 40% số test còn lại ứng với 40% số điểm của bài có $m,n\\le1500$.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/voi2014_b2"
+}

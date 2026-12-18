@@ -1,0 +1,13 @@
+{
+  "id": 2137,
+  "slug": "dtqg_quangngai2025_b4",
+  "problem_code": "dtqg_quangngai2025_b4",
+  "title": "ĐTQG Quảng Ngãi 2025 - Bài 4",
+  "difficulty": "hard",
+  "full_score": "2250.00",
+  "statement_format": "markdown",
+  "statement_md": "Giám đốc công ty XYZ xây dựng kế hoạch thuê nhân công để làm dự án đường cao tốc kết nối Đông - Tây của tỉnh Quảng Ngãi. Dự án cần triển khai trong ~n~ tháng được đánh số từ 1 đến ~n~. Biết rằng bắt đầu vào một tháng, dự án có quyền thuê thêm nhân công. Để thuê mỗi nhân công cần một khoản chi phí trả cho nhà tuyển dụng là ~H~. Mỗi tháng, mỗi nhân công được thuê sẽ được trả một khoản lương ~S~ kể cả không làm việc. Kết thúc một tháng, dự án có quyền sa thải nhân công hoặc không. Để sa thải mỗi nhân công cần trả một khoản chi phí ~D~.\n\nTrước khi dự án bắt đầu thì chưa có nhân công nào. Tháng thứ ~i~ của dự án cần tối thiểu ~a_{i}~ nhân công. Kết thúc tháng thứ ~n~, toàn bộ nhân công bị sa thải.\n\n**Yêu cầu:** Hãy giúp Giám đốc xây dựng kế hoạch thuê nhân công để dự án hoàn thành với chi phí thuê nhân công ít nhất có thể.\n\n## Input\n\nVào từ file văn bản `QNROAD.INP` có cấu trúc:\n\n- Dòng thứ nhất chứa số nguyên ~n~ ~(1 \\le  n \\le  4 \\times  10^{5})~.\n- Dòng thứ hai chứa ba số nguyên ~H, S, D~ ~(H, S, D \\le  10^{6})~.\n- Dòng thứ ba chứa ~n~ số nguyên dương ~a_{1}, a_{2}, \\ldots , a_{n}~ ~(1 \\le  a_{i} \\le  10^{6})~.\n\nCác số trên cùng một dòng cách nhau bởi dấu cách.\n\n## Output\n\nGhi ra file văn bản `QNROAD.OUT` có cấu trúc:\n\n- Một số nguyên là chi phí tối thiểu tìm được.\n\n## Sample Input\n\n```text\n4\n7 8 9\n22 24 29 34\n```\n\n## Sample Output\n\n```text\n1416\n```\n\n## Ràng buộc\n\n- Subtask 1 (40% số điểm): ~n \\le  10^{3}~.\n- Subtask 2 (30% số điểm): ~n \\le  10^{5}~.\n- Subtask 3 (30% số điểm): Không có ràng buộc nào thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2025_b4"
+}

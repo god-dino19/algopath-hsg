@@ -1,0 +1,42 @@
+[
+  {
+    "id": 111,
+    "problem_code": "ts10_ninhbinh2026_bai1",
+    "title": "TS10 Ninh Bình 2026 – Bài 1: Thuê phòng",
+    "points": 20.0,
+    "public_slug": "ts10_ninhbinh2026_bai1",
+    "problem_url": "/problems/ts10_ninhbinh2026_bai1"
+  },
+  {
+    "id": 112,
+    "problem_code": "ts10_ninhbinh2026_bai2",
+    "title": "TS10 Ninh Bình 2026 – Bài 2: Tính tổng",
+    "points": 20.0,
+    "public_slug": "ts10_ninhbinh2026_bai2",
+    "problem_url": "/problems/ts10_ninhbinh2026_bai2"
+  },
+  {
+    "id": 113,
+    "problem_code": "ts10_ninhbinh2026_bai3",
+    "title": "TS10 Ninh Bình 2026 – Bài 3: Số đẹp",
+    "points": 20.0,
+    "public_slug": "ts10_ninhbinh2026_bai3",
+    "problem_url": "/problems/ts10_ninhbinh2026_bai3"
+  },
+  {
+    "id": 114,
+    "problem_code": "ts10_ninhbinh2026_bai4",
+    "title": "TS10 Ninh Bình 2026 – Bài 4: Bộ 3 số đẹp",
+    "points": 20.0,
+    "public_slug": "ts10_ninhbinh2026_bai4",
+    "problem_url": "/problems/ts10_ninhbinh2026_bai4"
+  },
+  {
+    "id": 287,
+    "problem_code": "ts10_ninhbinh2026_bai5",
+    "title": "TS10 Ninh Bình 2026 – Bài 5: Xây tháp",
+    "points": 20.0,
+    "public_slug": "ts10_ninhbinh2026_bai5",
+    "problem_url": "/problems/ts10_ninhbinh2026_bai5"
+  }
+]

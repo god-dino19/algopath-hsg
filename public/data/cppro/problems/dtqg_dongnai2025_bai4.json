@@ -1,0 +1,13 @@
+{
+  "id": 1546,
+  "slug": "dtqg_dongnai2025_bai4",
+  "problem_code": "dtqg_dongnai2025_bai4",
+  "title": "ĐTQG Đồng Nai 2025 - Bài 4: Trò chơi",
+  "difficulty": "easy",
+  "full_score": "1600.00",
+  "statement_format": "markdown",
+  "statement_md": "Bé An mới đi học mẫu giáo. Để bé hứng thú đến lớp, cô giáo tổ chức một trò chơi trong ~N~ ngày liên tiếp: mỗi ngày ~i~ cô đưa ra một giỏ kẹo có ~x_i~ viên. Mỗi ngày, An được chọn đúng một trong ba thao tác sau:\n\n1. **Lấy giỏ:** An lấy toàn bộ kẹo trong giỏ bỏ vào túi riêng và giữ lại chiếc giỏ rỗng để hôm khác trả cô. An được phép lấy giỏ nếu hiện tại An không giữ giỏ rỗng nào; hoặc hôm qua An có thao tác lấy giỏ và số giỏ rỗng hiện đang giữ nhỏ hơn ~M~.\n2. **Trả giỏ:** Nếu đang giữ ~K>0~ giỏ rỗng và số kẹo trong túi ~\\ge C~, An có thể trả đúng một giỏ rỗng cho cô và đồng thời trả ~C~ viên kẹo từ túi.\n3. **Không làm gì cả:** không lấy giỏ và cũng không trả giỏ.\n\nCác thao tác được thực hiện sao cho đến hết ngày ~N~, An không giữ chiếc giỏ nào.\n\n**Yêu cầu.** Tính số kẹo lớn nhất An có thể còn lại trong túi khi trò chơi kết thúc.\n\n## Input\n\nĐọc từ tệp `TROCHOI.INP`:\n\n- Dòng đầu chứa ba số nguyên ~N,M,C~ (~2 \\le N \\le 10000~, ~1 \\le M \\le 500~, ~1 \\le C \\le 1000~).\n- ~N~ dòng tiếp theo: dòng thứ ~i~ chứa ~x_i~ (~1 \\le x_i \\le 1000~).\n\n## Output\n\nGhi ra tệp `TROCHOI.OUT` một số nguyên duy nhất là số kẹo tối đa An có thể đạt được vào cuối ngày ~N~ khi không còn giữ giỏ nào.\n\n## Scoring\n\n- Subtask 1 (30%): ~2 \\le N \\le 10~.\n- Subtask 2 (70%): không có ràng buộc thêm.\n\n## Sample\n\n### Input\n\n```text\n5 2 5\n8\n4\n6\n18\n5\n```\n\n### Output\n\n```text\n16\n```\n\n### Explanation\n\n- Ngày 1: lấy giỏ (8), túi có 8 và giữ 1 giỏ rỗng.\n- Ngày 2: trả 1 giỏ, còn 3 viên.\n- Ngày 3: không lấy.\n- Ngày 4: lấy giỏ (18), túi có 21 và giữ 1 giỏ rỗng.\n- Ngày 5: trả 1 giỏ, còn 16 viên.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_dongnai2025_bai4"
+}

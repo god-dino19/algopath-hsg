@@ -1,0 +1,13 @@
+{
+  "id": 1133,
+  "slug": "dtqg_quangngai2026_bai4",
+  "problem_code": "dtqg_quangngai2026_bai4",
+  "title": "ĐTQG Quảng Ngãi 2026 - Bài 4: TIEPSUC",
+  "difficulty": "easy",
+  "full_score": "1400.00",
+  "statement_format": "markdown",
+  "statement_md": "Một khu du lịch có $n$ điểm tham quan, điểm $i$ có trạm xe thứ $i$, các trạm đánh số từ $1$ đến $n$. Từ trạm $i$, có đúng một tuyến xe cố định đưa hành khách tới trạm $t_i$ cho trước (nếu $t_i=i$, nghĩa là điểm $i$ là điểm tham quan cuối - xe không di chuyển đến điểm tham quan kế tiếp mà xe sẽ rời trạm $i$ để đưa hành khách tham quan vòng quanh bên trong điểm tham quan này, sau mỗi chuyến xe lại quay lại trạm $i$). Mỗi lần một chuyến xe rời trạm $i$, tại trạm $i$ sẽ có thêm $g_i$ hành khách mới lên xe (kể cả khi xe đi qua trạm $i$ nhiều lần trong một hành trình dài).\n\nCó $q$ truy vấn, mỗi truy vấn cho hai số nguyên $u,k$: nếu xuất phát từ trạm $u$ (ban đầu xe không có khách, nếu rời trạm $u$ thì xe sẽ nhận số hành khách đầu tiên là $g_u$) và thực hiện đúng $k$ chuyến liên tiếp. Hỏi sau $k$ chuyến, xe đang ở trạm nào và đã đón được tổng cộng bao nhiêu hành khách?\n\n## Input\n\nDữ liệu vào từ tệp văn bản TIEPSUC.INP có cấu trúc:\n\n- Dòng 1: hai số nguyên $n,q$ $(1 \\le n,q \\le 2 \\times 10^5)$;\n- Dòng 2: $n$ số nguyên $t_1,\\ldots,t_n$ $(1 \\le i \\le n; 1 \\le t_i \\le n)$;\n- Dòng 3: $n$ số nguyên $g_1,\\ldots,g_n$ $(1 \\le i \\le n; 1 \\le g_i \\le 10^9)$;\n- $q$ dòng tiếp theo, mỗi dòng hai số nguyên $u,k$ $(1 \\le u \\le n; 0 \\le k \\le 10^9)$.\n\nCác số trên cùng một dòng được ghi cách nhau một dấu cách.\n\n## Output\n\nVới mỗi truy vấn, in trên một dòng hai số nguyên: trạm đang đứng và tổng số hành khách đã đón - theo đúng thứ tự truy vấn trong dữ liệu vào.\n\n## Sample Input\n\n```text\n5 1\n2 3 4 5 5\n1 2 3 4 5\n1 10\n```\n\n## Sample Output\n\n```text\n5 40\n```\n\n## Note\n\nXuất phát trạm 1. Chuyến 1..4 lần lượt đón 1,2,3,4 hành khách rồi tới trạm 5. Từ chuyến thứ 5 trở đi, xe di chuyển vòng quanh bên trong điểm 5 (vì $t_5=5$) nhưng vẫn đi qua trạm 5 đón thêm $g_5=5$ hành khách mỗi chuyến - 6 chuyến còn lại (chuyến 5 đến 10) đón thêm $6\\times5=30$. Tổng cộng sau 10 chuyến: $1+2+3+4+30=40$, xe đang ở trạm 5.\n\n## Subtask\n\n- Subtask 1: 40% số test có $n,q,k \\le 2 \\times 10^3$;\n- Subtask 2: 30% số test có $n,q \\le 2 \\times 10^3$; $k \\le 10^9$;\n- Subtask 3: 30% số test có $n,q \\le 2 \\times 10^5$; $k \\le 10^9$.",
+  "statement_pdf_url": "/pdf/41fc2426-f986-458f-bd3d-d580ac3ed2d8.pdf",
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_quangngai2026_bai4"
+}

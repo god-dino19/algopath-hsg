@@ -1,0 +1,13 @@
+{
+  "id": 1799,
+  "slug": "hsg9_phutho2026_b2",
+  "problem_code": "hsg9_phutho2026_b2",
+  "title": "HSG9 Phú Thọ 2026 - Bài 2: Mật mã",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "Trong một trò chơi thám tử, Tí nhận được một chuỗi ký tự ~S~ bao gồm các chữ cái in thường và các chữ số. Mật mã để mở két sắt là số nguyên lớn nhất xuất hiện trong chuỗi ký tự đó.\n\n**Yêu cầu:** Hãy tìm và in ra số nguyên lớn nhất ẩn trong chuỗi ~S~.\n\n## Input\n\n- Một dòng duy nhất chứa xâu ~S~ (độ dài không quá ~10^5~).\n\n## Output\n\n- Ghi ra một số nguyên duy nhất là mật mã tìm được. Nếu trong xâu không có số nào, in ra -1.\n\n## Sample Input 1\n\n```text\na99b123c888d\n```\n\n## Sample Output 1\n\n```text\n888\n```\n\n## Sample Input 2\n\n```text\n007and002\n```\n\n## Sample Output 2\n\n```text\n7\n```\n\n## Sample Input 3\n\n```text\nabcde\n```\n\n## Sample Output 3\n\n```text\n-1\n```\n\n## Note\n\n**Ví dụ 1:**\n\nCác số trong xâu là: 99, 123, 888. Số lớn nhất là 888.\n\n**Ví dụ 2:**\n\nCác số là: 007 (giá trị 7), 002 (giá trị 2). Số lớn nhất là 7.\n\n**Ví dụ 3:**\n\nKhông có số nào trong xâu.\n\n## Subtask\n\n- Subtask 1 (~80\\%~ số điểm): Các số trong xâu nhỏ (dưới 18 chữ số);\n- Subtask 2 (~20\\%~ số điểm): Không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg9_phutho2026_b2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 887,
+  "slug": "dtqg_hatinh2026_bai4",
+  "problem_code": "dtqg_hatinh2026_bai4",
+  "title": "ĐTQG Hà Tĩnh 2026 - Bài 4: Chuyển quà",
+  "difficulty": "easy",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho một lưới ô vuông gồm $n+1$ hàng và $m+1$ cột. Các hàng được đánh số từ $0$ đến $n$ (từ trên xuống), các cột được đánh số từ $0$ đến $m$ (từ trái sang phải). Ô nằm giao giữa hàng $i$ và cột $j$ gọi là ô $(i,j)$.\n\nMột Robot đang được đặt ở ô $(0,0)$ cùng với gói quà, cần điều khiển Robot di chuyển đến ô $(n,m)$ để trao gói quà đó. Biết rằng một bước di chuyển Robot từ ô $(x,y)$ có thể sang một trong các ô:\n\n$$\n(x,y+1),\\quad (x+1,y+1),\\quad (x+1,y)\n$$\n\n\n\n**Yêu cầu:** Hãy đếm số cách khác nhau để điều khiển Robot di chuyển từ ô $(0,0)$ đến ô $(n,m)$. Hai cách được gọi là khác nhau nếu số bước di chuyển khác nhau hoặc trong quá trình di chuyển có một bước di chuyển khác nhau.\n\n## Input\n\nDữ liệu vào từ file văn bản **CRO.INP**:\n\n- Một dòng chứa hai số nguyên dương $n$ và $m$ $(0 \\le n,m \\le 10^6)$.\n\n## Output\n\nGhi ra file văn bản **CRO.OUT**:\n\n- Một dòng chứa một số nguyên duy nhất là số cách di chuyển. Do kết quả có thể rất lớn nên chỉ cần in ra phần dư khi chia cho $10^9+7$.\n\n## Sample Input\n\n```text\n1 2\n```\n\n## Sample Output\n\n```text\n5\n```\n\n## Note\n\nCó $5$ cách di chuyển:\n\n- Cách 1: $(0,0) \\rightarrow (0,1) \\rightarrow (0,2) \\rightarrow (1,2)$.\n- Cách 2: $(0,0) \\rightarrow (0,1) \\rightarrow (1,1) \\rightarrow (1,2)$.\n- Cách 3: $(0,0) \\rightarrow (0,1) \\rightarrow (1,2)$.\n- Cách 4: $(0,0) \\rightarrow (1,0) \\rightarrow (1,1) \\rightarrow (1,2)$.\n- Cách 5: $(0,0) \\rightarrow (1,1) \\rightarrow (1,2)$.\n\n## Subtask\n\n- Có 20% số test ứng với 20% số điểm của bài toán thỏa mãn $n,m \\le 10$.\n- Có 30% số test ứng với 30% số điểm của bài toán thỏa mãn $n,m \\le 1000$.\n- Có 30% số test ứng với 30% số điểm của bài toán thỏa mãn $n,m \\le 10^5$.\n- 20% số test còn lại ứng với 20% số điểm không có ràng buộc gì thêm.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_hatinh2026_bai4"
+}

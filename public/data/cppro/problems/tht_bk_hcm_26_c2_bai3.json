@@ -1,0 +1,13 @@
+{
+  "id": 63,
+  "slug": "tht_bk_hcm_26_c2_bai3",
+  "problem_code": "tht_bk_hcm_26_c2_bai3",
+  "title": "Bài 3: TRUNG TÂM DỮ LIỆU AI",
+  "difficulty": "easy",
+  "full_score": "1300.00",
+  "statement_format": "markdown",
+  "statement_md": "Một trung tâm dữ liệu AI hiện đại đang vận hành ~n~ cụm GPU, được đánh số từ ~1~ đến ~n~.\n\nHệ thống đang xử lý ~m~ tác vụ AI độc lập. Mỗi tác vụ có thể sử dụng tài nguyên tính toán trên tất cả các cluster, nhưng mức sử dụng trên mỗi cluster có thể khác nhau.\n\nCluster thứ ~n~ là một cụm GPU thử nghiệm mới, hiện chưa hoạt động ổn định. Để tránh nguy cơ hệ thống quá nóng hoặc mất ổn định, trung tâm điều phối muốn bảo đảm rằng sau khi cân bằng tải, cluster này không còn là cluster có tổng mức sử dụng tài nguyên lớn nhất.\n\nĐể thực hiện điều đó, trung tâm có thể hủy một số tác vụ AI. Khi một tác vụ bị hủy, nó sẽ không còn tiêu thụ tài nguyên trên bất kỳ cluster nào.\n\nVới mỗi cluster, tổng tải được tính bằng tổng mức sử dụng tài nguyên của các tác vụ còn lại trên cluster đó.\n\nCluster thử nghiệm được coi là overload nếu tổng tải của nó lớn hơn tổng tải của bất kỳ cluster nào khác.\n\nHãy xác định số lượng tác vụ tối thiểu cần hủy để cluster thử nghiệm không còn bị overload.\n\n## Input\n\nDòng đầu chứa hai số nguyên ~n~ và ~m~ ~(2 \\le n, m \\le 1000)~ là số lượng GPU cluster và số lượng tác vụ AI.\n\n~m~ dòng tiếp theo, dòng thứ ~i~ chứa ~n~ số nguyên:\n\n~a_{i,1}, a_{i,2}, \\ldots, a_{i,n}~\n\nTrong đó ~a_{i,j}~ là lượng tài nguyên mà tác vụ AI thứ ~i~ sử dụng trên cluster ~j~.\n\nCác giá trị thỏa mãn:\n\n~0 \\le a_{i,j} \\le 10^9~\n\n## Output\n\nDòng đầu in ra số nguyên ~k~ là số tác vụ tối thiểu cần hủy.\n\nDòng thứ hai in ra ~k~ số nguyên dương là chỉ số các tác vụ cần bị hủy, theo bất kỳ thứ tự nào.\n\nNếu ~k = 0~, có thể in dòng thứ hai rỗng.\n\n## Sample Input \n```\n5 3\n6 3 4 2 8\n3 7 5 6 7\n5 2 4 7 9\n```\n\n## Sample Output \n```\n2\n1 3\n```\n\n## Subtask\n\n- ~20\\%~ số test có ~n \\le 5, m \\le 20~\n- ~30\\%~ số test tiếp theo có ~n, m \\le 200~\n- ~50\\%~ số test còn lại không có ràng buộc bổ sung\n\n## Note\n\nBan đầu, tổng tải của ~5~ cluster lần lượt là:\n\n```text\n14 12 13 15 24\n```\n\nCluster thử nghiệm là cluster thứ ~5~, có tổng tải là ~24~, lớn hơn tất cả các cluster còn lại nên đang bị overload.\n\nNếu hủy tác vụ ~1~ và ~3~, tổng tải mới là:\n\n```text\n3 7 5 6 7\n```\n\nKhi đó cluster thứ ~5~ có tổng tải là ~7~, không còn lớn hơn tất cả cluster khác vì cluster thứ ~2~ cũng có tổng tải là ~7~.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/tht_bk_hcm_26_c2_bai3"
+}

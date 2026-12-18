@@ -1,0 +1,13 @@
+{
+  "id": 1456,
+  "slug": "hsg12_haiphong2027_b1",
+  "problem_code": "hsg12_haiphong2027_b1",
+  "title": "HSG12 Hải Phòng 2027 - Bài 1: Xâu cân bằng",
+  "difficulty": "easy",
+  "full_score": "900.00",
+  "statement_format": "markdown",
+  "statement_md": "Những ngày đầu tiên làm quen sử dụng máy vi tính, Bình luyện tập gõ các ký tự chữ cái latin `'A' - 'Z'`, `'a' - 'z'` và ký tự số `'0' - '9'`. Bình gọi một dãy có số lượng chữ cái bằng với số lượng chữ số là một \"xâu cân bằng\". Mỗi ngày luyện tập, Bình tò mò muốn biết ở trong chuỗi ký tự đã gõ, đoạn dài nhất là \"xâu cân bằng\" có bao nhiêu ký tự?\n\n**Yêu cầu:** Cho dãy ký tự ~S~ chỉ gồm các chữ cái latin `'A' - 'Z'`, `'a' - 'z'` và ký tự chữ số `'0' - '9'`. Tìm đoạn dài nhất trong ~S~ là \"xâu cân bằng\".\n\n## Input\n\nTừ tệp `CBAI1.INP`, dòng đầu tiên là dãy ký tự ~S~ có độ dài tối đa ~10^4~.\n\n## Output\n\nGhi ra tệp `CBAI1.OUT` một số là số lượng ký tự của đoạn dài nhất là \"xâu cân bằng\" trong dãy ký tự ~S~. Nếu không tồn tại \"xâu cân bằng\" thì ghi ra số ~0~.\n\n## Scoring\n\n- Subtask 1 (80%): Dữ liệu vào có ~S~ dài tối đa ~10^2~ ký tự.\n- Subtask 2 (20%): Không có giới hạn gì thêm.\n\n## Sample Input\n\n```text\nAbCde56f7\n```\n\n## Sample Output\n\n```text\n6\n```\n\n## Note\n\nXâu cân bằng dài nhất có ~6~ ký tự là đoạn `de56f7`.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_haiphong2027_b1"
+}

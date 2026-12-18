@@ -1,0 +1,34 @@
+[
+  {
+    "id": 6644,
+    "problem_code": "hsg9_nghean2027_bangb_b1",
+    "title": "HSG9 Nghệ An 2027 - Bảng B - Bài 1: Ước chẵn",
+    "points": 60.0,
+    "public_slug": "hsg9_nghean2027_bangb_b1",
+    "problem_url": "/problems/hsg9_nghean2027_bangb_b1"
+  },
+  {
+    "id": 6645,
+    "problem_code": "hsg9_nghean2027_bangb_b2",
+    "title": "HSG9 Nghệ An 2027 - Bảng B - Bài 2: Bộ sưu tập thẻ",
+    "points": 50.0,
+    "public_slug": "hsg9_nghean2027_bangb_b2",
+    "problem_url": "/problems/hsg9_nghean2027_bangb_b2"
+  },
+  {
+    "id": 6646,
+    "problem_code": "hsg9_nghean2027_bangb_b3",
+    "title": "HSG9 Nghệ An 2027 - Bảng B - Bài 3: Bội số đặc biệt",
+    "points": 50.0,
+    "public_slug": "hsg9_nghean2027_bangb_b3",
+    "problem_url": "/problems/hsg9_nghean2027_bangb_b3"
+  },
+  {
+    "id": 6647,
+    "problem_code": "hsg9_nghean2027_bangb_b4",
+    "title": "HSG9 Nghệ An 2027 - Bảng B - Bài 4: Thống kê mức sử dụng điện",
+    "points": 40.0,
+    "public_slug": "hsg9_nghean2027_bangb_b4",
+    "problem_url": "/problems/hsg9_nghean2027_bangb_b4"
+  }
+]

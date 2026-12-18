@@ -1,0 +1,13 @@
+{
+  "id": 1995,
+  "slug": "ts10_dongthap2025_bai4",
+  "problem_code": "ts10_dongthap2025_bai4",
+  "title": "TS10 Đồng Tháp 2025 - Bài 4: (2,0 điểm) ĐỔI QUÀ",
+  "difficulty": "medium",
+  "full_score": "1200.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Cuối năm học, Nam được bố mẹ cho tham gia hội trại hè. Tại hội trại, Nam tích cực tham gia các hoạt\nđộng và giành được số điểm m. Nam muốn tặng bố mẹ mỗi người một món quà theo chương trình đổi điểm\nlấy quà của Ban tổ chức. Biết rằng Ban tổ chức có <code class=\"language-math math-inline\">n</code> món quà, món quà thứ <code class=\"language-math math-inline\">i</code> có giá trị <code class=\"language-math math-inline\">a_{i}</code> tương ứng\nphải dùng <code class=\"language-math math-inline\">a_{i}</code> điểm để đổi (<code class=\"language-math math-inline\">1 \\le i \\le n</code>). Với số điểm hiện có, Nam quyết định sẽ đổi thành hai món quà\nkhác nhau có tổng giá trị lớn nhất.</p>\n\n<p><strong>Yêu cầu:</strong> Hãy xác định tổng giá trị lớn nhất của hai món quà mà Nam có thể đổi được tương ứng với\nđiểm số <code class=\"language-math math-inline\">m</code> hiện có.</p>\n\n<p><strong>Dữ liệu vào:</strong> Cho từ tệp văn bản <code>DOIQUA.INP</code> có dạng:</p>\n\n<ul>\n<li>Dòng thứ nhất ghi hai số nguyên <code class=\"language-math math-inline\">n</code> và <code class=\"language-math math-inline\">m</code> (<code class=\"language-math math-inline\">1 \\le n \\le 10^{5}, 1 \\le m \\le 10^{9}</code>).</li>\n<li>Dòng thứ hai ghi <code class=\"language-math math-inline\">n</code> số nguyên <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">1 \\le a_{i} \\le 10^{9}, i = 1</code>..n).</li>\n</ul>\n\n<p><strong>Kết quả:</strong> Ghi ra tệp văn bản <code>DOIQUA.OUT</code> gồm một dòng ghi một số nguyên là tổng giá trị lớn\nnhất của hai món quà mà Nam có thể đổi được tương ứng với điểm số <code class=\"language-math math-inline\">m</code> hiện có. Nếu không thể đổi được\nhai món quà khác nhau thì ghi số -1.</p>\n\n## Sample Input\n\n```text\n10 8\n6 3 8 10 6 1 9 4 1 9\n```\n\n## Sample Output\n\n```text\n7\n```\n\n<p><strong>Ràng buộc:</strong></p>\n\n<ul>\n<li>Có 60% số test tương ứng 60% số điểm có <code class=\"language-math math-inline\">1 \\le n \\le 10^{3}</code>;</li>\n<li>Có 40% số test tương ứng 40% số điểm có <code class=\"language-math math-inline\">10^{3} &lt; n \\le 10^{5}</code>.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_dongthap2025_bai4"
+}

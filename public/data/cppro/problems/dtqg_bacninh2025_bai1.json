@@ -1,0 +1,13 @@
+{
+  "id": 619,
+  "slug": "dtqg_bacninh2025_bai1",
+  "problem_code": "dtqg_bacninh2025_bai1",
+  "title": "Chọn ĐTQG Bắc Ninh 2025 - Bài 1: Đoạn con chính phương",
+  "difficulty": "easy",
+  "full_score": "1700.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho dãy ~N~ số nguyên dương ~A_1, A_2, \\dots, A_N~. Hàm ~F(u, v)~ được định nghĩa là tích của các phần tử từ vị trí ~u~ đến vị trí ~v~ (~u \\le v~), cụ thể hơn ~F(u, v) = A_u \\times A_{u+1} \\times \\dots \\times A_v~.\n\nCó ~Q~ truy vấn, với truy vấn thứ ~i~ gồm 2 số nguyên dương ~L_i, R_i~ (~1 \\le L_i \\le R_i \\le N~), hãy cho biết ~F(L_i, R_i)~ có phải là số chính phương hay không?\n\n## Input\n\n- Dòng đầu tiên là hai số nguyên dương ~N~ và ~Q~ (~1 \\le N, Q \\le 70000~) lần lượt là số phần tử của dãy số và số truy vấn.\n- Dòng thứ hai gồm ~N~ số nguyên dương ~a_1, a_2, \\dots, a_N~ (~1 \\le a_i \\le 70000~).\n- Dòng thứ ~i~ trong ~Q~ dòng tiếp theo, mỗi dòng gồm hai số nguyên dương ~L_i~ và ~R_i~.\n\n## Output\n\n- Gồm ~Q~ dòng, dòng thứ ~i~ in xâu ký tự `YES` nếu ~F(L_i, R_i)~ là số chính phương, ngược lại in xâu ký tự `NO`.\n\n## Subtask\n\n- **Subtask 1 (20% số điểm):** ~1 \\le N, Q \\le 18~, ~1 \\le a_i \\le 10~.\n- **Subtask 2 (20% số điểm):** ~1 \\le N, Q \\le 2000~, ~a_i = 2^k~ (~1 \\le a_i \\le 70000, k \\ge 0~).\n- **Subtask 3 (20% số điểm):** ~1 \\le N, Q \\le 70000~, ~a_i = 2^k~ (~1 \\le a_i \\le 70000, k \\ge 0~).\n- **Subtask 4 (40% số điểm):** Không có ràng buộc gì thêm.\n\n## Sample Input\n```text\n5 3\n2 4 8 16 32\n1 3\n2 4\n1 5\n```\n\n## Sample Output\n```text\nYES\nNO\nNO\n```\n\n## Note\n\n- Truy vấn (1, 3): Tích của dãy con ~[2, 4, 8]~ là ~2 \\times 4 \\times 8 = 64~, mà ~64 = 8^2~ là số chính phương -> `YES`.\n- Truy vấn (2, 4): Tích của dãy con ~[4, 8, 16]~ là ~4 \\times 8 \\times 16 = 512~, không phải số chính phương -> `NO`.\n- Truy vấn (1, 5): Tích của dãy con ~[2, 4, 8, 16, 32]~ là ~2 \\times 4 \\times 8 \\times 16 \\times 32 = 32768~, không phải số chính phương -> `NO`.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_bacninh2025_bai1"
+}

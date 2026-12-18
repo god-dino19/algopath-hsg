@@ -1,0 +1,13 @@
+{
+  "id": 26,
+  "slug": "ts10_26_db_bai1",
+  "problem_code": "ts10_26_db_bai1",
+  "title": "TS10 Điện Biên 2026 - Bài 1: Quản lý nông trại",
+  "difficulty": "easy",
+  "full_score": "800.00",
+  "statement_format": "markdown",
+  "statement_md": "Một nông trại thông minh sử dụng robot tự động để quản lý số lượng nông sản trong kho dữ liệu. Ban đầu, trong kho đang lưu trữ ~n~ quả cam. Mỗi ngày, robot sẽ kiểm tra số lượng cam hiện tại có trong kho và tự động thực hiện một trong hai hành động sau:\n- Nếu số cam trong kho là một số chẵn, robot sẽ tiến hành đóng gói và xuất đi một nửa số cam đó (số cam còn lại trong kho giảm đi một nửa).\n- Nếu số cam trong kho là một số lẻ, robot sẽ thu hoạch thêm từ vườn và bổ sung vào kho đúng 3 quả cam nữa.\n\nQuy trình kiểm tra và thay đổi số lượng cam này sẽ lặp đi lặp lại liên tục cho đến khi số lượng cam trong kho bằng 1 thì robot sẽ dừng lại và khóa kho. Nếu quy trình trên lặp vô hạn, hãy in ra -1.\n\n**Yêu cầu:**\n- Gọi ~S~ là số lần robot thực hiện thay đổi số lượng cam trong kho.\n- Gọi ~M~ là số lượng cam nhiều nhất từng xuất hiện trong kho trong suốt quy trình xử lý trên, tính cả số lượng cam ~n~ ban đầu.\n\nĐể hoàn thành ca làm việc, robot cần lập một Mã nhật ký vận hành dưới dạng một số nguyên duy nhất để gửi về trung tâm. Mã nhật ký này được tạo ra bằng cách viết ghép liền giá trị của số ~M~ ngay sau giá trị của số ~S~. Bạn hãy lập trình giúp robot tính và in ra Mã nhật ký vận hành này.\n\n## Input\nMột dòng duy nhất chứa số nguyên dương ~n~ (~n \\le 10^6~).\n\n## Output\nMột số nguyên duy nhất là Mã nhật ký vận hành tìm được.\n\n## Constraints\n- Subtask 1 (80% số điểm): ~n \\le 10^4~.\n- Subtask 2 (20% số điểm): ~n \\le 10^6~.\n\n## Ví dụ (Sample Input/Output)\n\n## Sample Input\n```text\n7\n```\n\n## Sample Output\n```text\n610\n```\n**Giải thích 1:**\n- Bắt đầu: ~n = 7~. (M = 7, S = 0)\n- Lần 1: 7 là số lẻ ~\\rightarrow~ cộng 3 thành 10. (M = 10, S = 1)\n- Lần 2: 10 là số chẵn ~\\rightarrow~ chia 2 thành 5. (M = 10, S = 2)\n- Lần 3: 5 là số lẻ ~\\rightarrow~ cộng 3 thành 8. (M = 10, S = 3)\n- Lần 4: 8 là số chẵn ~\\rightarrow~ chia 2 thành 4. (M = 10, S = 4)\n- Lần 5: 4 là số chẵn ~\\rightarrow~ chia 2 thành 2. (M = 10, S = 5)\n- Lần 6: 2 là số chẵn ~\\rightarrow~ chia 2 thành 1. (M = 10, S = 6)\n~\\rightarrow~ Số lần thực hiện là 6, số cam nhiều nhất từng xuất hiện là 10. Mã nhật ký là 610.",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/ts10_26_db_bai1"
+}

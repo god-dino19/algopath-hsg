@@ -1,0 +1,13 @@
+{
+  "id": 1878,
+  "slug": "hsg12_haiphong2026_b2",
+  "problem_code": "hsg12_haiphong2026_b2",
+  "title": "HSG12 Hải Phòng 2026 - Bài 2: Số nguyên tố đặc biệt",
+  "difficulty": "medium",
+  "full_score": "1100.00",
+  "statement_format": "markdown",
+  "statement_md": "<p>Số <code class=\"language-math math-inline\">P</code> được gọi là nguyên tố đặc biệt nếu <code class=\"language-math math-inline\">P</code> là số nguyên tố và tổng các chữ số của nó cũng là số\nnguyên tố. Ví dụ: 2, 3, 23, 29 là các số nguyên tố đặc biệt. Cho dãy <code class=\"language-math math-inline\">A</code> có <code class=\"language-math math-inline\">n</code> số nguyên dương\n<code>{a₁, a₂, …, aₙ}</code>.</p>\n\n<p><strong>Yêu cầu:</strong> Đếm số lượng số nguyên tố đặc biệt trong dãy A.</p>\n\n<p><strong>Dữ liệu:</strong> Vào từ file văn bản có thông tin sau:</p>\n\n<ul>\n<li>Dòng đầu tiên là số nguyên dương <code class=\"language-math math-inline\">n</code> (<code class=\"language-math math-inline\">n \\le 10^{6}</code>);</li>\n<li>Dòng thứ hai có <code class=\"language-math math-inline\">n</code> số nguyên dương <code class=\"language-math math-inline\">a_{1}</code>, <code class=\"language-math math-inline\">a_{2}</code>, …, <code class=\"language-math math-inline\">a_{n}</code> (<code class=\"language-math math-inline\">a_{i} \\le 10^{6}</code>).</li>\n</ul>\n\n<p>Các số trên cùng một dòng trong file dữ liệu được viết cách nhau bởi dấu cách trống.</p>\n\n<p><strong>Kết quả:</strong> Ghi ra file kết quả một số duy nhất là số lượng các số nguyên tố đặc biệt.</p>\n\n## Sample Input\n\n```text\n6\n2 3 19 23 29 17\n```\n\n## Sample Output\n\n```text\n4\n```\n\n<p><strong>Chấm điểm:</strong></p>\n\n<ul>\n<li>Subtask 1 (30% số điểm): Dữ liệu vào có <code class=\"language-math math-inline\">n \\le 10^{2}</code>.</li>\n<li>Subtask 2 (40% số điểm): Dữ liệu vào có <code class=\"language-math math-inline\">n \\le 10^{4}</code>.</li>\n<li>Subtask 3 (30% số điểm): Không có ràng buộc nào thêm.</li>\n</ul>",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/hsg12_haiphong2026_b2"
+}

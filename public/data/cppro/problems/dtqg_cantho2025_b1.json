@@ -1,0 +1,13 @@
+{
+  "id": 2098,
+  "slug": "dtqg_cantho2025_b1",
+  "problem_code": "dtqg_cantho2025_b1",
+  "title": "ĐTQG Cần Thơ 2025 - Bài 1: Biến đổi chuỗi nhị phân",
+  "difficulty": "hard_mid",
+  "full_score": "1500.00",
+  "statement_format": "markdown",
+  "statement_md": "Cho hai chuỗi nhị phân `s` và `t` có cùng độ dài ~n~, mỗi ký tự chỉ có thể là ~0~ hoặc ~1~, các phần tử trong hai chuỗi được đánh thứ tự từ ~1~ đến ~n~. Hai chuỗi này biểu diễn cấu hình trạng thái của hai hệ thống độc lập. Do yêu cầu đồng bộ dữ liệu, cần thực hiện các thao tác hoán đổi để đưa hai chuỗi này về trạng thái giống hệt nhau. Một thao tác được định nghĩa như sau:\n\n- Chọn một vị trí ~i~ trong chuỗi `s` và một vị trí ~j~ trong chuỗi `t`.\n- Hoán đổi giá trị ~s_i~ và ~t_j~.\n\n**Yêu cầu:** Hãy xác định số thao tác ít nhất để hai chuỗi trở nên giống hệt nhau.\n\n## Input\n\n- Dòng đầu chứa số nguyên dương ~n~ cho biết độ dài của hai chuỗi.\n- Dòng thứ hai chứa chuỗi nhị phân `s`.\n- Dòng thứ ba chứa chuỗi nhị phân `t`.\n\n## Output\n\n- Nếu không thể hoán đổi thì ghi ra ~-1~.\n- Ngược lại:\n    - Dòng đầu ghi số nguyên ~k~ cho biết số thao tác ít nhất.\n    - ~k~ dòng tiếp theo, mỗi dòng gồm hai số nguyên ~i~ và ~j~ cho biết hai chỉ số trong `s` và `t` được chọn ở thao tác đó. Nếu có nhiều phương án, ghi ra một phương án bất kỳ.\n\n## Sample Input 1\n\n```text\n4\n0101\n0011\n```\n\n## Sample Output 1\n\n```text\n2\n3 3\n3 2\n```\n\n## Sample Input 2\n\n```text\n3\n000\n111\n```\n\n## Sample Output 2\n\n```text\n-1\n```\n\n## Subtasks\n\n| Subtask | Điểm | Ràng buộc |\n| --- | --- | --- |\n| 1 | ~30\\%~ | ~n \\le 10~ |\n| 2 | ~40\\%~ | ~n \\le 10^2~ |\n| 3 | ~30\\%~ | ~n \\le 10^5~ |",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_cantho2025_b1"
+}

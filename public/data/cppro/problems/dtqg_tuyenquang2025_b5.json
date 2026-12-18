@@ -1,0 +1,13 @@
+{
+  "id": 2120,
+  "slug": "dtqg_tuyenquang2025_b5",
+  "problem_code": "dtqg_tuyenquang2025_b5",
+  "title": "ĐTQG Tuyên Quang 2025 - Bài 5: Mua kẹo",
+  "difficulty": "hard",
+  "full_score": "2200.00",
+  "statement_format": "markdown",
+  "statement_md": "Để chuẩn bị cho chuyến đi ôn thi học sinh giỏi quốc gia dài ngày sắp tới, Cuội được mẹ cho đi siêu thị để mua kẹo (thói quen của Cuội là khi suy nghĩ làm bài tập thường hay ăn kẹo).\n\nTrong siêu thị có ~n~ loại kẹo, được đánh số từ 1 đến ~n~. Các loại kẹo được bày bán từ trái sang phải, thông thường các loại kẹo có hương vị giống nhau sẽ được để gần nhau. Vì vậy, Cuội quyết định nếu chọn mua loại kẹo thứ ~i~ thì nhất định sẽ không mua ~l_{i}~ loại kẹo ở ngay bên trái và ~r_{i}~ loại kẹo ở ngay bên phải của loại kẹo thứ ~i~. Trong trường hợp có ít hơn ~l_{i}~ loại kẹo ở bên trái hoặc ít hơn ~r_{i}~ loại kẹo ở bên phải của loại kẹo ~i~ thì tất cả các loại kẹo ở phía đó vẫn không được mua nếu Cuội chọn mua loại kẹo thứ ~i~.\n\n**Yêu cầu:** Hãy lập trình cho biết Cuội có thể chọn tối đa bao nhiêu loại kẹo để mua.\n\n## Input\n\nVào từ tệp `MUAKEO.INP` có cấu trúc như sau:\n\n- Dòng 1: Chứa số nguyên ~n~ là số lượng loại kẹo bán trong siêu thị (~1\\le n\\le 2\\cdot10^5~);\n- Dòng thứ ~i~ trong ~n~ dòng sau, mỗi dòng chứa hai số nguyên ~l_{i}~ và ~r_{i}~ (~0 \\le  l_{i}, r_{i} \\le  n~; ~\\forall i=1,\\ldots,n~).\n\n## Output\n\nGhi ra tệp `MUAKEO.OUT` một số nguyên duy nhất là số lượng kẹo tối đa mà Cuội có thể chọn để mua.\n\n## Sample Input 1\n\n```text\n3\n0 2\n1 0\n1 0\n```\n\n## Sample Output 1\n\n```text\n1\n```\n\n## Note 1\n\nChọn được nhiều nhất một loại kẹo: loại 1 hoặc loại 2 hoặc loại 3\n\n## Sample Input 2\n\n```text\n5\n1 2\n1 0\n0 1\n2 1\n1 0\n```\n\n## Sample Output 2\n\n```text\n3\n```\n\n## Note 2\n\nChọn được nhiều nhất ba loại kẹo gồm các loại: ~2, 3, 5~\n\n## Ràng buộc\n\n- *Có 20% số test tương ứng 20% số điểm của bài có ~r_{i} = 0~; ~1 \\le  i \\le  n~;*\n- *Có 30% số test tương ứng 30% số điểm của bài có ~n \\le  10^{3}~;*\n- *Có 20% số test tương ứng 20% số điểm của bài có ~l_{i}, r_{i} \\le  2~; ~1 \\le  i \\le  n~;*\n- *Có 30% số test tương ứng 30% số điểm của bài không có thêm ràng buộc gì.*",
+  "statement_pdf_url": null,
+  "samples": [],
+  "source_url": "https://oj.cppro.vn/problems/dtqg_tuyenquang2025_b5"
+}
