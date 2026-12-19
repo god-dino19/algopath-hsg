@@ -65,11 +65,13 @@
     ]
   },
   "dtqg_angiang2025_bai4": {
-    "p": "unclassified",
+    "p": "counting_basic_str",
     "s": [],
-    "t": [],
+    "t": [
+      "xâu ký tự / chuỗi nhị phân / bảng chữ cái"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "low",
     "q": "full_md",
     "cats": [
       11
@@ -77,7 +79,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "counting_basic_str"
+    ],
     "exam_ids": [
       33,
       32
@@ -506,11 +510,13 @@
   "dtqg_bacninh2026_bai4": {
     "p": "nt_prime_sieve",
     "s": [
-      "nt_div_gcd"
+      "nt_div_gcd",
+      "ds_segtree_sparse"
     ],
     "t": [
       "số nguyên tố",
-      "bội chung nhỏ nhất (BCNN / LCM)"
+      "bội chung nhỏ nhất (BCNN / LCM)",
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -523,7 +529,8 @@
     ],
     "archetypes": [
       "nt_prime_sieve",
-      "nt_div_gcd"
+      "nt_div_gcd",
+      "ds_segtree_sparse"
     ],
     "exam_ids": [
       92,
@@ -919,9 +926,12 @@
     ]
   },
   "dtqg_daklak2025_bai3": {
-    "p": "graph_shortest_path",
-    "s": [],
+    "p": "tree_lca_tour",
+    "s": [
+      "graph_shortest_path"
+    ],
     "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cạnh có trọng số / độ dài / chi phí di chuyển"
     ],
     "b": "linear_<=1e6+",
@@ -934,6 +944,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "tree_lca_tour",
       "graph_shortest_path"
     ],
     "exam_ids": [
@@ -1013,11 +1024,13 @@
   "dtqg_daklak2026_bai1": {
     "p": "counting_basic_str",
     "s": [
+      "ds_segtree_sparse",
       "string_adv"
     ],
     "t": [
       "xâu ký tự / chuỗi nhị phân / bảng chữ cái",
       "xâu đối xứng / đảo ngược / nén xâu",
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
       "xâu con đối xứng dài nhất / đếm xâu đối xứng (Manacher / Hash)"
     ],
     "b": "nlogn_<=2e5",
@@ -1031,6 +1044,7 @@
     ],
     "archetypes": [
       "counting_basic_str",
+      "ds_segtree_sparse",
       "string_adv"
     ],
     "exam_ids": [
@@ -1127,17 +1141,18 @@
     ]
   },
   "dtqg_daklak2026_bai6": {
-    "p": "graph_traversal",
+    "p": "ds_segtree_sparse",
     "s": [
+      "graph_traversal",
       "binary_search_answer"
     ],
     "t": [
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
       "di chuyển 4/8 hướng trên lưới / mê cung (BFS)",
-      "MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể)",
-      "ma trận / bảng ô vuông"
+      "MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể)"
     ],
     "b": "linear_<=1e6+",
-    "c": "medium",
+    "c": "high",
     "q": "full_md",
     "cats": [
       11
@@ -1146,6 +1161,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "ds_segtree_sparse",
       "graph_traversal",
       "binary_search_answer"
     ],
@@ -1307,11 +1323,13 @@
     ]
   },
   "dtqg_dhsphn2026_bai1": {
-    "p": "unclassified",
+    "p": "ds_mono_stack_deque",
     "s": [],
-    "t": [],
+    "t": [
+      "hình chữ nhật lớn nhất (Histogram) / phần tử gần nhất lớn hơn"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "high",
     "q": "full_md",
     "cats": [
       11
@@ -1319,7 +1337,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "ds_mono_stack_deque"
+    ],
     "exam_ids": [
       105,
       104
@@ -1612,9 +1632,12 @@
     ]
   },
   "dtqg_dhvinh2026_bai8": {
-    "p": "graph_shortest_path",
-    "s": [],
+    "p": "tree_lca_tour",
+    "s": [
+      "graph_shortest_path"
+    ],
     "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cạnh có trọng số / độ dài / chi phí di chuyển",
       "thao tác biến đổi dãy / xâu"
     ],
@@ -1628,6 +1651,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "tree_lca_tour",
       "graph_shortest_path"
     ],
     "exam_ids": [
@@ -1679,13 +1703,13 @@
     ]
   },
   "dtqg_dongnai2025_bai3": {
-    "p": "graph_traversal",
+    "p": "tree_lca_tour",
     "s": [],
     "t": [
-      "đỉnh và cạnh đồ thị"
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
     ],
     "b": "nlogn_<=2e5",
-    "c": "low",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       11
@@ -1694,7 +1718,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
-      "graph_traversal"
+      "tree_lca_tour"
     ],
     "exam_ids": [
       146,
@@ -1721,11 +1745,13 @@
     ]
   },
   "dtqg_dongnai2025_bai5": {
-    "p": "unclassified",
+    "p": "graph_traversal",
     "s": [],
-    "t": [],
+    "t": [
+      "đỉnh và cạnh đồ thị"
+    ],
     "b": "quad_<=5000",
-    "c": "unclassified",
+    "c": "low",
     "q": "full_md",
     "cats": [
       11
@@ -1733,18 +1759,22 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "graph_traversal"
+    ],
     "exam_ids": [
       146,
       145
     ]
   },
   "dtqg_dongnai2025_bai6": {
-    "p": "unclassified",
+    "p": "geometry",
     "s": [],
-    "t": [],
+    "t": [
+      "tọa độ Oxy / tam giác / đa giác / diện tích"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "high",
     "q": "full_md",
     "cats": [
       11
@@ -1752,7 +1782,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "geometry"
+    ],
     "exam_ids": [
       146,
       145
@@ -2075,11 +2107,13 @@
     ]
   },
   "dtqg_dongthap2026_b2": {
-    "p": "unclassified",
+    "p": "tree_lca_tour",
     "s": [],
-    "t": [],
+    "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
+    ],
     "b": "quad_<=5000",
-    "c": "unclassified",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       11
@@ -2087,7 +2121,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "tree_lca_tour"
+    ],
     "exam_ids": [
       46,
       45
@@ -2468,10 +2504,13 @@
   },
   "dtqg_haiphong2025_bai1": {
     "p": "geometry",
-    "s": [],
+    "s": [
+      "binary_search_basic"
+    ],
     "t": [
       "tọa độ Oxy / tam giác / đa giác / diện tích",
-      "hình chữ nhật trên mặt phẳng tọa độ"
+      "hình chữ nhật trên mặt phẳng tọa độ",
+      "đếm phần tử trong đoạn giá trị [L, R]"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -2483,7 +2522,8 @@
       "dtqg_voi"
     ],
     "archetypes": [
-      "geometry"
+      "geometry",
+      "binary_search_basic"
     ],
     "exam_ids": [
       69,
@@ -2660,7 +2700,8 @@
     "p": "graph_traversal",
     "s": [
       "graph_topo_dag",
-      "ds_segtree_sparse"
+      "ds_segtree_sparse",
+      "tree_lca_tour"
     ],
     "t": [
       "đồ thị hai phía / chu trình / tô màu 2 màu",
@@ -2680,7 +2721,8 @@
     "archetypes": [
       "graph_traversal",
       "graph_topo_dag",
-      "ds_segtree_sparse"
+      "ds_segtree_sparse",
+      "tree_lca_tour"
     ],
     "exam_ids": [
       90,
@@ -3166,11 +3208,16 @@
     ]
   },
   "dtqg_hanoi2026_bai9": {
-    "p": "unclassified",
-    "s": [],
-    "t": [],
+    "p": "ds_segtree_sparse",
+    "s": [
+      "tree_lca_tour"
+    ],
+    "t": [
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "high",
     "q": "full_md",
     "cats": [
       11
@@ -3178,7 +3225,10 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "ds_segtree_sparse",
+      "tree_lca_tour"
+    ],
     "exam_ids": [
       88,
       86
@@ -3419,10 +3469,12 @@
   "dtqg_hue2026_b4": {
     "p": "dp_bitmask",
     "s": [
+      "tree_lca_tour",
       "graph_shortest_path"
     ],
     "t": [
       "hành trình qua tất cả đỉnh (TSP / Hamilton)",
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cạnh có trọng số / độ dài / chi phí di chuyển"
     ],
     "b": "nlogn_<=2e5",
@@ -3436,6 +3488,7 @@
     ],
     "archetypes": [
       "dp_bitmask",
+      "tree_lca_tour",
       "graph_shortest_path"
     ],
     "exam_ids": [
@@ -3541,12 +3594,13 @@
     "p": "dp_grid_interval_matrix",
     "s": [
       "backtracking_mitm",
+      "binary_search_basic",
       "counting_basic_str"
     ],
     "t": [
       "ghép 2 phần tử kề nhau / QHĐ trên đoạn [L, R]",
       "liệt kê hoán vị / chỉnh hợp / tổ hợp / tập con",
-      "xâu ký tự / chuỗi nhị phân / bảng chữ cái"
+      "đếm phần tử trong đoạn giá trị [L, R]"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -3560,6 +3614,7 @@
     "archetypes": [
       "dp_grid_interval_matrix",
       "backtracking_mitm",
+      "binary_search_basic",
       "counting_basic_str"
     ],
     "exam_ids": [
@@ -4342,9 +4397,12 @@
     ]
   },
   "dtqg_laocai2026_bai1": {
-    "p": "binary_search_basic",
-    "s": [],
+    "p": "ds_segtree_sparse",
+    "s": [
+      "binary_search_basic"
+    ],
     "t": [
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
       "đếm phần tử trong đoạn giá trị [L, R]"
     ],
     "b": "math_>=1e9",
@@ -4357,6 +4415,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "ds_segtree_sparse",
       "binary_search_basic"
     ],
     "exam_ids": [
@@ -4389,11 +4448,13 @@
     ]
   },
   "dtqg_laocai2026_bai3": {
-    "p": "graph_shortest_path",
+    "p": "tree_lca_tour",
     "s": [
+      "graph_shortest_path",
       "counting_basic_str"
     ],
     "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cạnh có trọng số / độ dài / chi phí di chuyển",
       "phân biệt / khác nhau"
     ],
@@ -4407,6 +4468,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "tree_lca_tour",
       "graph_shortest_path",
       "counting_basic_str"
     ],
@@ -4437,14 +4499,15 @@
   "dtqg_laocai2026_bai5": {
     "p": "tree_lca_tour",
     "s": [
+      "ds_segtree_sparse",
       "dp_tree",
       "binary_search_basic"
     ],
     "t": [
       "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cây con gốc u (Subtree / Euler Tour / HLD)",
-      "tổng khoảng cách từ mỗi đỉnh đến tất cả đỉnh khác (Rerooting)",
-      "truy vấn tìm kiếm trên dãy tăng dần"
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
+      "tổng khoảng cách từ mỗi đỉnh đến tất cả đỉnh khác (Rerooting)"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -4457,6 +4520,7 @@
     ],
     "archetypes": [
       "tree_lca_tour",
+      "ds_segtree_sparse",
       "dp_tree",
       "binary_search_basic"
     ],
@@ -4469,14 +4533,14 @@
     "p": "implementation",
     "s": [
       "graph_topo_dag",
-      "dp_basic",
-      "graph_traversal"
+      "tree_lca_tour",
+      "dp_basic"
     ],
     "t": [
       "biến đổi theo quy tắc",
       "xử lý ngày tháng / đồng hồ / bảng điểm",
       "đồ thị có hướng không chu trình (DAG) / tiên quyết",
-      "chọn phần tử không kề nhau / bước nhảy 1..K"
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -4490,8 +4554,8 @@
     "archetypes": [
       "implementation",
       "graph_topo_dag",
-      "dp_basic",
-      "graph_traversal"
+      "tree_lca_tour",
+      "dp_basic"
     ],
     "exam_ids": [
       121,
@@ -4621,12 +4685,14 @@
   "dtqg_nghean2026_bai6": {
     "p": "graph_shortest_path",
     "s": [
-      "dp_bitmask"
+      "dp_bitmask",
+      "tree_lca_tour"
     ],
     "t": [
       "đường đi ngắn nhất có trọng số (Dijkstra)",
       "cạnh có trọng số / độ dài / chi phí di chuyển",
-      "hành trình qua tất cả đỉnh (TSP / Hamilton)"
+      "hành trình qua tất cả đỉnh (TSP / Hamilton)",
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
     ],
     "b": "quad_<=5000",
     "c": "high",
@@ -4639,7 +4705,8 @@
     ],
     "archetypes": [
       "graph_shortest_path",
-      "dp_bitmask"
+      "dp_bitmask",
+      "tree_lca_tour"
     ],
     "exam_ids": [
       78,
@@ -4858,10 +4925,10 @@
       "dp_tree"
     ],
     "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "tổ tiên chung gần nhất (LCA) / đường đi trên cây",
       "cây con gốc u (Subtree / Euler Tour / HLD)",
-      "truy vấn đoạn [L, R] + cập nhật điểm/đoạn",
-      "đường đi ngắn nhất có trọng số (Dijkstra)"
+      "truy vấn đoạn [L, R] + cập nhật điểm/đoạn"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -4937,13 +5004,13 @@
     "p": "graph_shortest_path",
     "s": [
       "nt_prime_sieve",
-      "nt_div_gcd",
-      "graph_traversal"
+      "tree_lca_tour",
+      "nt_div_gcd"
     ],
     "t": [
       "đường đi ngắn nhất có trọng số (Dijkstra)",
       "số nguyên tố",
-      "ước số / tổng ước / số lượng ước"
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -4957,8 +5024,8 @@
     "archetypes": [
       "graph_shortest_path",
       "nt_prime_sieve",
-      "nt_div_gcd",
-      "graph_traversal"
+      "tree_lca_tour",
+      "nt_div_gcd"
     ],
     "exam_ids": [
       97,
@@ -5234,11 +5301,13 @@
     ]
   },
   "dtqg_phutho2026_bai5": {
-    "p": "unclassified",
+    "p": "tree_lca_tour",
     "s": [],
-    "t": [],
+    "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       11
@@ -5246,7 +5315,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "tree_lca_tour"
+    ],
     "exam_ids": [
       109,
       108
@@ -5352,14 +5423,14 @@
   "dtqg_ptnk2026_bai4": {
     "p": "graph_euler_flow",
     "s": [
-      "graph_traversal",
-      "ds_dsu",
-      "binary_search_answer"
+      "ds_segtree_sparse",
+      "tree_lca_tour",
+      "ds_dsu"
     ],
     "t": [
       "cặp ghép cực đại / luồng cực đại / lát cắt nhỏ nhất",
-      "thành phần liên thông / vùng liên thông",
-      "xóa cạnh / thêm cạnh kiểm tra liên thông offline"
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -5372,9 +5443,9 @@
     ],
     "archetypes": [
       "graph_euler_flow",
-      "graph_traversal",
-      "ds_dsu",
-      "binary_search_answer"
+      "ds_segtree_sparse",
+      "tree_lca_tour",
+      "ds_dsu"
     ],
     "exam_ids": [
       67,
@@ -5626,6 +5697,7 @@
     ],
     "t": [
       "thành phần liên thông / vùng liên thông",
+      "đỉnh và cạnh đồ thị",
       "MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể)"
     ],
     "b": "linear_<=1e6+",
@@ -5647,11 +5719,13 @@
     ]
   },
   "dtqg_quangngai2026_bai4": {
-    "p": "unclassified",
+    "p": "ds_segtree_sparse",
     "s": [],
-    "t": [],
+    "t": [
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)"
+    ],
     "b": "math_>=1e9",
-    "c": "unclassified",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       11
@@ -5659,7 +5733,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "ds_segtree_sparse"
+    ],
     "exam_ids": [
       107,
       106
@@ -6219,11 +6295,13 @@
     ]
   },
   "dtqg_quangtri2026_bai3": {
-    "p": "unclassified",
+    "p": "tree_lca_tour",
     "s": [],
-    "t": [],
+    "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
+    ],
     "b": "math_>=1e9",
-    "c": "unclassified",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       11
@@ -6231,7 +6309,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "tree_lca_tour"
+    ],
     "exam_ids": [
       115,
       114
@@ -6284,11 +6364,13 @@
     ]
   },
   "dtqg_quangtri2026_bai6": {
-    "p": "unclassified",
+    "p": "tree_lca_tour",
     "s": [],
-    "t": [],
+    "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       11
@@ -6296,7 +6378,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "tree_lca_tour"
+    ],
     "exam_ids": [
       115,
       114
@@ -6501,13 +6585,16 @@
     ]
   },
   "dtqg_sonla2026_bai4": {
-    "p": "geometry",
-    "s": [],
+    "p": "binary_search_answer",
+    "s": [
+      "geometry"
+    ],
     "t": [
+      "chia thành K đoạn sao cho tổng lớn nhất nhỏ nhất",
       "hình tròn / đoạn thẳng cắt nhau / thẳng hàng"
     ],
     "b": "nlogn_<=2e5",
-    "c": "medium",
+    "c": "high",
     "q": "full_md",
     "cats": [
       11
@@ -6516,6 +6603,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "binary_search_answer",
       "geometry"
     ],
     "exam_ids": [
@@ -6566,13 +6654,16 @@
     ]
   },
   "dtqg_tayninh2026_bai1": {
-    "p": "nt_div_gcd",
-    "s": [],
+    "p": "ds_segtree_sparse",
+    "s": [
+      "nt_div_gcd"
+    ],
     "t": [
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
       "ước số / tổng ước / số lượng ước"
     ],
     "b": "nlogn_<=2e5",
-    "c": "medium",
+    "c": "high",
     "q": "full_md",
     "cats": [
       11
@@ -6581,6 +6672,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "ds_segtree_sparse",
       "nt_div_gcd"
     ],
     "exam_ids": [
@@ -6697,9 +6789,12 @@
     ]
   },
   "dtqg_tayninh2026_bai6": {
-    "p": "graph_shortest_path",
-    "s": [],
+    "p": "tree_lca_tour",
+    "s": [
+      "graph_shortest_path"
+    ],
     "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cạnh có trọng số / độ dài / chi phí di chuyển"
     ],
     "b": "math_>=1e9",
@@ -6712,6 +6807,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "tree_lca_tour",
       "graph_shortest_path"
     ],
     "exam_ids": [
@@ -7015,11 +7111,13 @@
     ]
   },
   "dtqg_thanhhoa2026_bai1": {
-    "p": "unclassified",
+    "p": "geometry",
     "s": [],
-    "t": [],
+    "t": [
+      "tọa độ Oxy / tam giác / đa giác / diện tích"
+    ],
     "b": "math_>=1e9",
-    "c": "unclassified",
+    "c": "high",
     "q": "full_md",
     "cats": [
       11
@@ -7027,7 +7125,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "geometry"
+    ],
     "exam_ids": [
       83,
       82
@@ -7036,12 +7136,13 @@
   "dtqg_thanhhoa2026_bai2": {
     "p": "graph_mst",
     "s": [
-      "graph_traversal",
-      "graph_shortest_path"
+      "tree_lca_tour",
+      "graph_shortest_path",
+      "graph_traversal"
     ],
     "t": [
       "cây khung nhỏ nhất (MST)",
-      "thành phần liên thông / vùng liên thông",
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cạnh có trọng số / độ dài / chi phí di chuyển"
     ],
     "b": "nlogn_<=2e5",
@@ -7055,8 +7156,9 @@
     ],
     "archetypes": [
       "graph_mst",
-      "graph_traversal",
-      "graph_shortest_path"
+      "tree_lca_tour",
+      "graph_shortest_path",
+      "graph_traversal"
     ],
     "exam_ids": [
       83,
@@ -7352,11 +7454,13 @@
     ]
   },
   "dtqg_tphcm2026_bai3": {
-    "p": "unclassified",
+    "p": "graph_traversal",
     "s": [],
-    "t": [],
+    "t": [
+      "đỉnh và cạnh đồ thị"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "low",
     "q": "full_md",
     "cats": [
       11
@@ -7364,7 +7468,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "graph_traversal"
+    ],
     "exam_ids": [
       113,
       112
@@ -7664,16 +7770,17 @@
     ]
   },
   "dtqg_tuyenquang2026_bai4": {
-    "p": "graph_traversal",
+    "p": "binary_search_answer",
     "s": [
-      "binary_search_answer"
+      "graph_traversal"
     ],
     "t": [
-      "di chuyển 4/8 hướng trên lưới / mê cung (BFS)",
-      "MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể)"
+      "chia thành K đoạn sao cho tổng lớn nhất nhỏ nhất",
+      "MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể)",
+      "di chuyển 4/8 hướng trên lưới / mê cung (BFS)"
     ],
     "b": "nlogn_<=2e5",
-    "c": "medium",
+    "c": "high",
     "q": "full_md",
     "cats": [
       11
@@ -7682,8 +7789,8 @@
       "dtqg_voi"
     ],
     "archetypes": [
-      "graph_traversal",
-      "binary_search_answer"
+      "binary_search_answer",
+      "graph_traversal"
     ],
     "exam_ids": [
       119,
@@ -7910,12 +8017,13 @@
     "p": "prefix_diff",
     "s": [
       "dp_basic",
+      "dp_opt",
       "binary_search_answer"
     ],
     "t": [
       "hình chữ nhật con / tổng ma trận con 2D",
       "chia dãy thành các đoạn tối ưu",
-      "MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể)"
+      "chia dãy thành K đoạn với N <= 10^5"
     ],
     "b": "nlogn_<=2e5",
     "c": "medium",
@@ -7929,6 +8037,7 @@
     "archetypes": [
       "prefix_diff",
       "dp_basic",
+      "dp_opt",
       "binary_search_answer"
     ],
     "exam_ids": [
@@ -10519,10 +10628,12 @@
   "hsg12_thainguyen2026_b4": {
     "p": "ds_trie_sqrt",
     "s": [
+      "tree_lca_tour",
       "binary_search_answer"
     ],
     "t": [
       "đếm số giá trị phân biệt trên đoạn [L, R] (Mo / Sqrt)",
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể)"
     ],
     "b": "nlogn_<=2e5",
@@ -10536,6 +10647,7 @@
     ],
     "archetypes": [
       "ds_trie_sqrt",
+      "tree_lca_tour",
       "binary_search_answer"
     ],
     "exam_ids": [
@@ -14020,10 +14132,12 @@
   "thhv_2026_k10_bai1": {
     "p": "counting_basic_str",
     "s": [
+      "ds_segtree_sparse",
       "implementation"
     ],
     "t": [
       "tần suất / số lần xuất hiện",
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
       "xử lý ngày tháng / đồng hồ / bảng điểm"
     ],
     "b": "math_>=1e9",
@@ -14037,6 +14151,7 @@
     ],
     "archetypes": [
       "counting_basic_str",
+      "ds_segtree_sparse",
       "implementation"
     ],
     "exam_ids": [
@@ -14088,11 +14203,13 @@
     ]
   },
   "thhv_2026_k11_bai1": {
-    "p": "unclassified",
+    "p": "ds_segtree_sparse",
     "s": [],
-    "t": [],
+    "t": [
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "high",
     "q": "full_md",
     "cats": [
       9
@@ -14100,7 +14217,9 @@
     "tiers": [
       "hsg_thpt"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "ds_segtree_sparse"
+    ],
     "exam_ids": [
       51
     ]
@@ -14127,13 +14246,14 @@
     "p": "binary_search_answer",
     "s": [
       "implementation",
-      "graph_shortest_path"
+      "adhoc_constructive_game",
+      "tree_lca_tour"
     ],
     "t": [
       "MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể)",
       "mô phỏng quá trình",
       "xử lý ngày tháng / đồng hồ / bảng điểm",
-      "cạnh có trọng số / độ dài / chi phí di chuyển"
+      "trò chơi 2 người / chiến lược tối ưu / Nim"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -14147,7 +14267,8 @@
     "archetypes": [
       "binary_search_answer",
       "implementation",
-      "graph_shortest_path"
+      "adhoc_constructive_game",
+      "tree_lca_tour"
     ],
     "exam_ids": [
       51
@@ -14202,19 +14323,19 @@
     ]
   },
   "thpn_ix_bai3": {
-    "p": "graph_shortest_path",
+    "p": "ds_segtree_sparse",
     "s": [
-      "nt_div_gcd",
-      "nt_mod_pow",
-      "graph_traversal"
+      "tree_lca_tour",
+      "graph_shortest_path",
+      "nt_div_gcd"
     ],
     "t": [
-      "cạnh có trọng số / độ dài / chi phí di chuyển",
-      "ước số / tổng ước / số lượng ước",
-      "phép toán XOR / thao tác bit số học"
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
+      "cạnh có trọng số / độ dài / chi phí di chuyển"
     ],
     "b": "nlogn_<=2e5",
-    "c": "medium",
+    "c": "high",
     "q": "full_md",
     "cats": [
       9
@@ -14223,10 +14344,10 @@
       "hsg_thpt"
     ],
     "archetypes": [
+      "ds_segtree_sparse",
+      "tree_lca_tour",
       "graph_shortest_path",
-      "nt_div_gcd",
-      "nt_mod_pow",
-      "graph_traversal"
+      "nt_div_gcd"
     ],
     "exam_ids": [
       47
@@ -14522,9 +14643,12 @@
   },
   "tht_miennam_2026_sontdoixung": {
     "p": "nt_prime_sieve",
-    "s": [],
+    "s": [
+      "binary_search_basic"
+    ],
     "t": [
       "số nguyên tố",
+      "đếm phần tử trong đoạn giá trị [L, R]",
       "xâu đối xứng / đảo ngược / nén xâu"
     ],
     "b": "math_>=1e9",
@@ -14537,7 +14661,8 @@
       "thcs_ts10"
     ],
     "archetypes": [
-      "nt_prime_sieve"
+      "nt_prime_sieve",
+      "binary_search_basic"
     ],
     "exam_ids": [
       42,
@@ -19895,11 +20020,16 @@
     ]
   },
   "voi2005_b1": {
-    "p": "unclassified",
-    "s": [],
-    "t": [],
+    "p": "binary_search_answer",
+    "s": [
+      "dp_opt"
+    ],
+    "t": [
+      "chia thành K đoạn sao cho tổng lớn nhất nhỏ nhất",
+      "chia dãy thành K đoạn với N <= 10^5"
+    ],
     "b": "nlogn_<=2e5",
-    "c": "unclassified",
+    "c": "high",
     "q": "full_md",
     "cats": [
       1
@@ -19907,7 +20037,10 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "binary_search_answer",
+      "dp_opt"
+    ],
     "exam_ids": [
       285,
       284
@@ -20512,9 +20645,12 @@
     ]
   },
   "voi2010_b3": {
-    "p": "geometry",
-    "s": [],
+    "p": "nt_mod_pow",
+    "s": [
+      "geometry"
+    ],
     "t": [
+      "hệ cơ số / biểu diễn nhị phân / số học lớn",
       "hình tròn / đoạn thẳng cắt nhau / thẳng hàng"
     ],
     "b": "math_>=1e9",
@@ -20527,6 +20663,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "nt_mod_pow",
       "geometry"
     ],
     "exam_ids": [
@@ -20561,10 +20698,11 @@
     "p": "geometry",
     "s": [],
     "t": [
+      "tọa độ Oxy / tam giác / đa giác / diện tích",
       "hình chữ nhật trên mặt phẳng tọa độ"
     ],
     "b": "nlogn_<=2e5",
-    "c": "medium",
+    "c": "high",
     "q": "full_md",
     "cats": [
       1
@@ -20623,11 +20761,13 @@
     ]
   },
   "voi2011_b5": {
-    "p": "unclassified",
+    "p": "adhoc_constructive_game",
     "s": [],
-    "t": [],
+    "t": [
+      "trò chơi 2 người / chiến lược tối ưu / Nim"
+    ],
     "b": "quad_<=5000",
-    "c": "unclassified",
+    "c": "high",
     "q": "full_md",
     "cats": [
       1
@@ -20635,7 +20775,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "adhoc_constructive_game"
+    ],
     "exam_ids": [
       299,
       298
@@ -21005,10 +21147,13 @@
   },
   "voi2014_b4": {
     "p": "geometry",
-    "s": [],
+    "s": [
+      "adhoc_constructive_game"
+    ],
     "t": [
       "tọa độ Oxy / tam giác / đa giác / diện tích",
-      "hình tròn / đoạn thẳng cắt nhau / thẳng hàng"
+      "hình tròn / đoạn thẳng cắt nhau / thẳng hàng",
+      "trò chơi 2 người / chiến lược tối ưu / Nim"
     ],
     "b": "quad_<=5000",
     "c": "high",
@@ -21020,7 +21165,8 @@
       "dtqg_voi"
     ],
     "archetypes": [
-      "geometry"
+      "geometry",
+      "adhoc_constructive_game"
     ],
     "exam_ids": [
       281,
@@ -21073,12 +21219,13 @@
     "p": "geometry",
     "s": [
       "dp_basic",
+      "two_pointers",
       "implementation"
     ],
     "t": [
       "tọa độ Oxy / tam giác / đa giác / diện tích",
       "chọn phần tử không kề nhau / bước nhảy 1..K",
-      "xử lý ngày tháng / đồng hồ / bảng điểm"
+      "cặp (i, j) với điều kiện tổng / hiệu"
     ],
     "b": "tiny_<=20",
     "c": "high",
@@ -21092,6 +21239,7 @@
     "archetypes": [
       "geometry",
       "dp_basic",
+      "two_pointers",
       "implementation"
     ],
     "exam_ids": [
@@ -21917,11 +22065,13 @@
     ]
   },
   "voi2020_b6": {
-    "p": "graph_shortest_path",
+    "p": "tree_lca_tour",
     "s": [
+      "graph_shortest_path",
       "implementation"
     ],
     "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cạnh có trọng số / độ dài / chi phí di chuyển",
       "xử lý ngày tháng / đồng hồ / bảng điểm"
     ],
@@ -21935,6 +22085,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "tree_lca_tour",
       "graph_shortest_path",
       "implementation"
     ],
@@ -21971,13 +22122,16 @@
     ]
   },
   "voi2021_b2": {
-    "p": "dp_basic",
-    "s": [],
+    "p": "binary_search_basic",
+    "s": [
+      "dp_basic"
+    ],
     "t": [
+      "đếm phần tử trong đoạn giá trị [L, R]",
       "số cách đạt trạng thái / quy hoạch động 1D"
     ],
     "b": "quad_<=5000",
-    "c": "low",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       1
@@ -21986,6 +22140,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "binary_search_basic",
       "dp_basic"
     ],
     "exam_ids": [
@@ -22293,9 +22448,12 @@
   },
   "voi2023_b3": {
     "p": "geometry",
-    "s": [],
+    "s": [
+      "ds_segtree_sparse"
+    ],
     "t": [
       "hình chữ nhật trên mặt phẳng tọa độ",
+      "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
       "biến đổi theo quy tắc"
     ],
     "b": "math_>=1e9",
@@ -22308,7 +22466,8 @@
       "dtqg_voi"
     ],
     "archetypes": [
-      "geometry"
+      "geometry",
+      "ds_segtree_sparse"
     ],
     "exam_ids": [
       142,
@@ -22367,11 +22526,13 @@
     ]
   },
   "voi2023_b6": {
-    "p": "unclassified",
+    "p": "tree_lca_tour",
     "s": [],
-    "t": [],
+    "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường"
+    ],
     "b": "unknown",
-    "c": "unclassified",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       1
@@ -22379,7 +22540,9 @@
     "tiers": [
       "dtqg_voi"
     ],
-    "archetypes": [],
+    "archetypes": [
+      "tree_lca_tour"
+    ],
     "exam_ids": [
       142,
       141
@@ -22432,9 +22595,12 @@
     ]
   },
   "voi2024_b3": {
-    "p": "graph_shortest_path",
-    "s": [],
+    "p": "tree_lca_tour",
+    "s": [
+      "graph_shortest_path"
+    ],
     "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "cạnh có trọng số / độ dài / chi phí di chuyển"
     ],
     "b": "nlogn_<=2e5",
@@ -22447,6 +22613,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
+      "tree_lca_tour",
       "graph_shortest_path"
     ],
     "exam_ids": [
@@ -22478,13 +22645,14 @@
     ]
   },
   "voi2024_b5": {
-    "p": "implementation",
+    "p": "tree_lca_tour",
     "s": [],
     "t": [
+      "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
       "ma trận / bảng ô vuông"
     ],
     "b": "nlogn_<=2e5",
-    "c": "low",
+    "c": "medium",
     "q": "full_md",
     "cats": [
       1
@@ -22493,7 +22661,7 @@
       "dtqg_voi"
     ],
     "archetypes": [
-      "implementation"
+      "tree_lca_tour"
     ],
     "exam_ids": [
       140,
@@ -22744,11 +22912,13 @@
   "voi2026_b3": {
     "p": "ds_segtree_sparse",
     "s": [
-      "prefix_diff"
+      "prefix_diff",
+      "binary_search_basic"
     ],
     "t": [
       "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
-      "tăng tất cả phần tử trên đoạn [L, R] thêm X"
+      "tăng tất cả phần tử trên đoạn [L, R] thêm X",
+      "đếm phần tử trong đoạn giá trị [L, R]"
     ],
     "b": "nlogn_<=2e5",
     "c": "high",
@@ -22761,7 +22931,8 @@
     ],
     "archetypes": [
       "ds_segtree_sparse",
-      "prefix_diff"
+      "prefix_diff",
+      "binary_search_basic"
     ],
     "exam_ids": [
       136,

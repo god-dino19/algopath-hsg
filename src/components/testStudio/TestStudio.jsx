@@ -1,16 +1,11 @@
-import { useMemo, useState } from 'react';
-import { Archive, Code2, FlaskConical, Terminal } from 'lucide-react';
+import { useState } from 'react';
+import { Code2, FlaskConical } from 'lucide-react';
 import {
   buildAutoSubtasks,
-  buildSubtaskZipEntries,
-  materializeSubtasks,
+  buildTaskSpec,
+  downloadTaskJson,
 } from '../../utils/subtaskBuilder';
-import {
-  createDefaultGeneratorConfig,
-  generateStressKit,
-} from '../../utils/testGenerator';
-import { downloadZipFile } from '../../utils/zipBuilder';
-import { CopyableCodeBlock } from '../MarkdownMath';
+import { createDefaultGeneratorConfig } from '../../utils/testGenerator';
 import CodeEditorPanel from './CodeEditorPanel';
 import TestGeneratorPanel from './TestGeneratorPanel';
 import TestRunnerPanel from './TestRunnerPanel';
@@ -39,22 +34,30 @@ function createInitialTests(samples) {
 export default function TestStudio({
   draftKey = 'lab-sandbox',
   problemCode = 'TASK',
+  problemArchetype = '',
   statementMd = '',
   samples = [],
   injectedTest = null,
   onOpenSettings,
+  onOpenLesson,
 }) {
-  const [activeTab, setActiveTab] = useState('code'); // 'code' | 'generator' | 'stress'
+  const [activeTab, setActiveTab] = useState('code'); // 'code' | 'subtasks'
+  const [sourceMode, setSourceMode] = useState('inline'); // 'inline' | 'local_file'
   const [code, setCode] = useState('');
   const [bruteCode, setBruteCode] = useState('');
   const [checkerCode, setCheckerCode] = useState('');
+  const [ioMode, setIoMode] = useState({ mode: 'stdio', fileName: '' });
   const [testCases, setTestCases] = useState(() => createInitialTests(samples));
-  const [activeTestId, setActiveTestId] = useState(() => createInitialTests(samples)[0]?.id || 'custom-1');
+  const [activeTestId, setActiveTestId] = useState(
+    () => createInitialTests(samples)[0]?.id || 'custom-1'
+  );
   const [genConfig, setGenConfig] = useState(() => createDefaultGeneratorConfig());
   const [subtasks, setSubtasks] = useState(() =>
     buildAutoSubtasks(statementMd, samples, createDefaultGeneratorConfig())
   );
-  const [prevProblemSig, setPrevProblemSig] = useState(() => `${draftKey}::${samples?.length || 0}`);
+  const [prevProblemSig, setPrevProblemSig] = useState(
+    () => `${draftKey}::${samples?.length || 0}`
+  );
   const [prevInjectedToken, setPrevInjectedToken] = useState(null);
 
   const problemSig = `${draftKey}::${samples?.length || 0}`;
@@ -82,11 +85,6 @@ export default function TestStudio({
     setActiveTestId(newId);
     setActiveTab('code');
   }
-
-  const stressKit = useMemo(
-    () => generateStressKit(genConfig, problemCode),
-    [genConfig, problemCode]
-  );
 
   const handleAddTest = (input = '', expected = '', customName = '') => {
     const newId = `tc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -118,43 +116,25 @@ export default function TestStudio({
     });
   };
 
-  const handleInjectGenerated = (inputText, label) => {
-    handleAddTest(inputText, '', label);
-    setActiveTab('code');
-  };
-
-  const cleanCode = String(problemCode || 'TASK').replace(/[^A-Za-z0-9_]/g, '').toUpperCase() || 'TASK';
-
-  const handlePrepareSubtasks = () => materializeSubtasks(subtasks, samples, genConfig);
-
-  const handleDownloadSubtaskZip = (compareMode = 'tokens') => {
-    const materialized = handlePrepareSubtasks();
-    const entries = buildSubtaskZipEntries({
-      problemCode: cleanCode,
-      compareMode: typeof compareMode === 'string' ? compareMode : 'tokens',
-      subtasks: materialized,
+  const handleBuildTaskSpec = (compareMode = 'tokens') =>
+    buildTaskSpec({
+      problemId: problemCode,
+      subtasks,
+      samples,
       genConfig,
-      mainCpp: code,
       bruteCpp: bruteCode,
       checkerCpp: checkerCode,
+      comparator: typeof compareMode === 'string' ? compareMode : 'tokens',
+      ioMode,
     });
-    downloadZipFile(`${cleanCode}_subtask_pack.zip`, entries);
-  };
 
-  const handleDownloadStressZip = () => {
-    downloadZipFile(`${cleanCode}_stress_kit.zip`, [
-      { name: 'sol.cpp', content: code || '// Đặt lời giải tối ưu của bạn vào đây\n' },
-      { name: 'gen.cpp', content: stressKit.genCpp },
-      { name: 'brute.cpp', content: stressKit.bruteCpp },
-      { name: 'stress.ps1', content: stressKit.stressPs1 },
-      { name: 'stress.sh', content: stressKit.stressSh },
-    ]);
+  const handleDownloadTaskJson = (compareMode = 'tokens') => {
+    downloadTaskJson(handleBuildTaskSpec(compareMode));
   };
 
   const tabs = [
-    { id: 'code', label: 'Code & Chấm Test', icon: Code2 },
-    { id: 'generator', label: 'Sinh Test Mạnh', icon: FlaskConical },
-    { id: 'stress', label: 'Stress Kit C++17', icon: Terminal },
+    { id: 'code', label: 'Chấm Subtask & Coach', icon: Code2 },
+    { id: 'subtasks', label: 'Cấu hình Subtask & gen.cpp', icon: FlaskConical },
   ];
 
   return (
@@ -162,7 +142,7 @@ export default function TestStudio({
       {/* Studio Sub-Tabs */}
       <div
         role="tablist"
-        aria-label="Không gian Code và Sinh Test"
+        aria-label="Không gian Code và Chấm Subtask"
         className="algo-scroll flex items-center gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-[#30363D] dark:bg-[#0D1117]"
       >
         {tabs.map((tab) => {
@@ -190,21 +170,22 @@ export default function TestStudio({
 
       {activeTab === 'code' && (
         <div className="space-y-3">
-          <CodeEditorPanel
-            draftKey={draftKey}
-            problemCode={problemCode}
-            code={code}
-            onChangeCode={setCode}
-            bruteCode={bruteCode}
-            onChangeBruteCode={setBruteCode}
-            checkerCode={checkerCode}
-            onChangeCheckerCode={setCheckerCode}
-          />
+          {sourceMode === 'inline' && (
+            <CodeEditorPanel
+              draftKey={draftKey}
+              problemCode={problemCode}
+              code={code}
+              onChangeCode={setCode}
+              bruteCode={bruteCode}
+              onChangeBruteCode={setBruteCode}
+              checkerCode={checkerCode}
+              onChangeCheckerCode={setCheckerCode}
+            />
+          )}
           <TestRunnerPanel
             code={code}
-            bruteCode={bruteCode}
-            checkerCode={checkerCode}
             problemCode={problemCode}
+            problemArchetype={problemArchetype}
             testCases={testCases}
             activeTestId={activeTestId}
             onSelectTestId={setActiveTestId}
@@ -212,53 +193,31 @@ export default function TestStudio({
             onUpdateTest={handleUpdateTest}
             onDeleteTest={handleDeleteTest}
             onOpenSettings={onOpenSettings}
-            onPrepareSubtasks={handlePrepareSubtasks}
-            onDownloadSubtaskZip={handleDownloadSubtaskZip}
+            onOpenLesson={onOpenLesson}
+            onBuildTaskSpec={handleBuildTaskSpec}
+            onDownloadTaskJson={handleDownloadTaskJson}
+            ioMode={ioMode}
+            onChangeIoMode={setIoMode}
+            sourceMode={sourceMode}
+            onChangeSourceMode={setSourceMode}
           />
         </div>
       )}
 
-      {activeTab === 'generator' && (
+      {activeTab === 'subtasks' && (
         <TestGeneratorPanel
           config={genConfig}
           onChangeConfig={setGenConfig}
           statementMd={statementMd}
           sampleInput={samples?.[0]?.input ?? samples?.[0]?.in ?? ''}
           problemCode={problemCode}
-          onInjectInput={handleInjectGenerated}
           subtasks={subtasks}
           onChangeSubtasks={setSubtasks}
           onResetSubtasks={() => setSubtasks(buildAutoSubtasks(statementMd, samples, genConfig))}
-          onDownloadSubtaskZip={() => handleDownloadSubtaskZip('tokens')}
+          onDownloadTaskJson={() => handleDownloadTaskJson('tokens')}
+          ioMode={ioMode}
+          onChangeIoMode={setIoMode}
         />
-      )}
-
-      {activeTab === 'stress' && (
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-[#30363D] dark:bg-[#161B22]">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-[#E6EDF3]">
-                Bộ Stress-Test Themis / OI cho {cleanCode}
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-600 dark:text-[#8B949E]">
-                Tự động sinh khớp preset <span className="font-mono font-semibold">{genConfig.preset}</span> (N ≤ {genConfig.n}). Tự dừng tại counterexample đầu tiên và lưu vào <code className="font-mono">hack.inp</code>.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={handleDownloadStressZip}
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 dark:bg-[#2563EB] dark:hover:bg-blue-500"
-            >
-              <Archive className="h-3.5 w-3.5" />
-              <span>Tải trọn bộ Stress Kit (.zip)</span>
-            </button>
-          </div>
-
-          <CopyableCodeBlock codeText={stressKit.genCpp} language="cpp" title="gen.cpp (mt19937_64)" />
-          <CopyableCodeBlock codeText={stressKit.bruteCpp} language="cpp" title="brute.cpp (Vét cạn chuẩn)" />
-          <CopyableCodeBlock codeText={stressKit.stressPs1} language="text" title="stress.ps1 (Windows PowerShell)" />
-          <CopyableCodeBlock codeText={stressKit.stressSh} language="text" title="stress.sh (Linux / macOS)" />
-        </div>
       )}
     </div>
   );

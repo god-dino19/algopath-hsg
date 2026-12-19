@@ -17,6 +17,7 @@ dist-ssr
 *.tmp
 *.bak
 .cache/
+.local_judge_cache/
 __pycache__/
 *.pyc
 Thumbs.db

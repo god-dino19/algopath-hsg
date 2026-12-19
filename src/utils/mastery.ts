@@ -505,7 +505,7 @@ export async function executeRemoteCpp(
       errorMessage: isAbort
         ? `Quá thời gian chờ (${config.timeoutMs} ms).`
         : isLocalhost
-          ? 'Chưa bật Local Judge. Hãy mở cửa sổ dòng lệnh và chạy: python tools/local_judge.py --serve --port 8787'
+          ? 'Chưa bật Local Bridge. Hãy mở tools/start_judge.bat (hoặc chạy: python tools/local_judge.py --serve --port 8787).'
           : 'Không thể kết nối tới C++17 Remote Judge Endpoint (kiểm tra CORS / mạng / URL). Bạn vẫn có thể dùng chế độ Chấm Output dán tay offline.',
     };
   } finally {
@@ -570,32 +570,86 @@ export async function checkLocalJudgeHealth(config: RemoteRunnerConfig): Promise
       gppPath: '',
       guide: '',
       errorMessage:
-        'Không kết nối được Local Judge. Hãy chạy: python tools/local_judge.py --serve --port 8787 (nếu đang mở bản HTTPS, trình duyệt có thể chặn HTTP localhost — nên chạy npm run dev).',
+        'Chưa kết nối được Local Bridge (127.0.0.1:8787). Hãy nhấp đúp tools/start_judge.bat trên máy Windows rồi thử lại.',
     };
   }
 }
 
+export interface LocalFileWatchStatus {
+  ok: boolean;
+  exists: boolean;
+  path?: string;
+  mtimeMs?: number;
+  sizeBytes?: number;
+  error?: string;
+}
+
+export async function checkLocalFileStatus(
+  config: RemoteRunnerConfig,
+  localFilePath: string
+): Promise<LocalFileWatchStatus> {
+  const rawUrl = (config.endpointUrl || '').trim() || 'http://127.0.0.1:8787';
+  const cleanedPath = localFilePath.trim();
+  if (!cleanedPath) {
+    return { ok: false, exists: false, error: 'Chưa nhập đường dẫn file C++.' };
+  }
+  try {
+    const parsed = new URL(rawUrl);
+    const url = `${parsed.origin}/watch-status?path=${encodeURIComponent(cleanedPath)}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
+    try {
+      const res = await fetch(url, { method: 'GET', signal: controller.signal });
+      if (!res.ok) return { ok: false, exists: false, error: `HTTP ${res.status}` };
+      return (await res.json()) as LocalFileWatchStatus;
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch {
+    return { ok: false, exists: false, error: 'Chưa kết nối được Local Bridge (127.0.0.1:8787).' };
+  }
+}
+
 export interface SubtaskJudgePayload {
-  main_cpp: string;
+  problemId?: string;
+  sourceCode?: string;
+  main_cpp?: string;
+  localFilePath?: string;
+  genCpp?: string;
+  bruteCpp?: string;
   brute_cpp?: string;
+  checkerCpp?: string;
   checker_cpp?: string;
-  compare_mode: string;
+  comparator?: string;
+  compare_mode?: string;
+  seed?: number;
+  forceRegen?: boolean;
+  ioMode?: { mode: 'stdio' | 'file'; fileName?: string };
+  samples?: Array<{ name: string; input: string; expected?: string }>;
   stop_on_fail?: boolean;
   subtasks: Array<{
     id: string;
     name: string;
     points: number;
+    boundN?: number;
+    testCount?: number;
+    profile?: string;
     mode: string;
-    time_limit_ms: number;
-    tests: Array<{ name: string; input: string; expected?: string }>;
+    timeLimitMs?: number;
+    time_limit_ms?: number;
+    tests?: Array<{ name: string; input: string; expected?: string }>;
   }>;
 }
 
 export interface SubtaskJudgeResult {
   ok: boolean;
   verdict: string;
+  problemId?: string;
+  cacheHit?: boolean;
+  specHash?: string;
   error?: string;
   guide?: string;
+  compilerError?: string;
   compile_output?: string;
   verified_score: number;
   perf_only_score: number;
@@ -604,6 +658,8 @@ export interface SubtaskJudgeResult {
     id: string;
     name: string;
     points: number;
+    boundN?: number;
+    timeLimitMs?: number;
     requested_mode: string;
     effective_mode: string;
     verdict: string;
@@ -620,12 +676,17 @@ export interface SubtaskJudgeResult {
   }>;
   hack?: {
     subtask_id: string;
+    subtask_name?: string;
     test_name: string;
     verdict: string;
+    runtime_ms?: number;
+    boundN?: number;
+    hackPreview?: string;
     input: string;
     expected?: string;
     actual?: string;
     note?: string;
+    savedDir?: string;
   } | null;
 }
 
@@ -685,7 +746,7 @@ export async function executeSubtaskJudge(
       verdict: 'ERR',
       error: isAbort
         ? 'Quá thời gian chờ Local Judge.'
-        : 'Không kết nối được Local Judge (http://127.0.0.1:8787). Hãy chạy: python tools/local_judge.py --serve --port 8787',
+        : 'Không kết nối được Local Bridge (http://127.0.0.1:8787). Hãy mở tools/start_judge.bat trên máy trước khi chấm.',
       verified_score: 0,
       perf_only_score: 0,
       total_points: 0,

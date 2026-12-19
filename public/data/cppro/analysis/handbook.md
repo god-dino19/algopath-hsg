@@ -17,10 +17,10 @@
 
 ### Độ tin cậy phân loại
 
-- **High:** 311 bài (31.4%)
-- **Medium:** 266 bài (26.9%)
+- **High:** 324 bài (32.7%)
+- **Medium:** 269 bài (27.2%)
 - **Low:** 152 bài (15.4%)
-- **Unclassified (không ép gán nhãn):** 261 bài (26.4%)
+- **Unclassified (không ép gán nhãn):** 245 bài (24.7%)
 
 - **Cải thiện Vòng 1 → Vòng 2:** Pass 1 (397 high / 234 medium / 116 low / 243 unclassified) phát hiện 2 lỗi hệ thống: (1) mẫu ASCII 'dong du' khớp nhầm cụm 'dòng dữ liệu' làm phình nt_mod_pow lên 190 bài; (2) boost MinMax không ghi trigger và bỏ sót cú pháp '~N~' DMOJ, 'N-1 con đường' (cây), 'Q truy vấn'. Pass 2 đã loại bỏ >140 false positives ở nt_mod_pow, nâng độ chính xác cho ds_segtree_sparse (52 bài) và tree_lca_tour, đạt 311 high / 266 medium / 152 low / 261 unclassified trung thực.
 
@@ -28,39 +28,39 @@
 
 | # | Dạng bài | Primary | Tổng xuất hiện | Tỷ lệ (%) | THCS/TS10 | HSG THPT | ĐTQG/VOI |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | **Số học: Ước–Bội, GCD/LCM & Chia hết** (`nt_div_gcd`) | 96 | 157 | 15.9% | 89 | 21 | 47 |
-| 2 | **Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản** (`counting_basic_str`) | 85 | 128 | 12.9% | 54 | 21 | 53 |
-| 3 | **Mô phỏng & Cài đặt cẩn thận** (`implementation`) | 74 | 110 | 11.1% | 28 | 18 | 64 |
-| 4 | **Chặt nhị phân trên đáp án (MinMax / MaxMin)** (`binary_search_answer`) | 35 | 73 | 7.4% | 22 | 10 | 41 |
+| 1 | **Số học: Ước–Bội, GCD/LCM & Chia hết** (`nt_div_gcd`) | 95 | 157 | 15.9% | 89 | 21 | 47 |
+| 2 | **Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản** (`counting_basic_str`) | 86 | 129 | 13% | 54 | 21 | 54 |
+| 3 | **Mô phỏng & Cài đặt cẩn thận** (`implementation`) | 73 | 109 | 11% | 28 | 18 | 63 |
+| 4 | **Chặt nhị phân trên đáp án (MinMax / MaxMin)** (`binary_search_answer`) | 38 | 74 | 7.5% | 22 | 10 | 42 |
 | 5 | **Số học: Sàng nguyên tố & Phân tích thừa số** (`nt_prime_sieve`) | 62 | 67 | 6.8% | 42 | 12 | 13 |
-| 6 | **Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía** (`graph_traversal`) | 35 | 59 | 6% | 7 | 6 | 46 |
-| 7 | **Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford)** (`graph_shortest_path`) | 38 | 55 | 5.6% | 0 | 10 | 45 |
-| 8 | **CTDL: Segment Tree / Lazy Propagation & Sparse Table** (`ds_segtree_sparse`) | 35 | 52 | 5.3% | 10 | 7 | 35 |
-| 9 | **Mảng cộng dồn 1D/2D & Mảng hiệu** (`prefix_diff`) | 22 | 49 | 4.9% | 13 | 9 | 27 |
-| 10 | **Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi)** (`geometry`) | 42 | 48 | 4.8% | 7 | 4 | 37 |
-| 11 | **Quy hoạch động cơ bản (1D & Trạng thái tuyến tính)** (`dp_basic`) | 23 | 38 | 3.8% | 10 | 6 | 22 |
-| 12 | **QHĐ Đếm cấu hình & Digit DP (Chữ số)** (`dp_counting_digit`) | 20 | 36 | 3.6% | 20 | 8 | 8 |
-| 13 | **Sắp xếp, Tham lam, Xếp lịch & Sweep Line** (`greedy_sort_interval`) | 10 | 31 | 3.1% | 13 | 4 | 14 |
-| 14 | **Quy hoạch động Balo (Knapsack & Subset Sum)** (`dp_knapsack`) | 20 | 24 | 2.4% | 6 | 1 | 17 |
-| 15 | **Tổ hợp, Xác suất / Kỳ vọng & Nguyên lý Bù trừ (PIE)** (`combinatorics_prob`) | 12 | 24 | 2.4% | 3 | 4 | 17 |
-| 16 | **Số học: Lũy thừa nhanh, Đồng dư, Phi Euler & Hệ cơ số** (`nt_mod_pow`) | 15 | 22 | 2.2% | 5 | 4 | 13 |
-| 17 | **Ad-hoc, Xây dựng nghiệm (Constructive) & Lý thuyết trò chơi** (`adhoc_constructive_game`) | 14 | 21 | 2.1% | 7 | 2 | 12 |
-| 18 | **QHĐ Lưới 2D, QHĐ Đoạn (Interval DP) & Nhân ma trận** (`dp_grid_interval_matrix`) | 14 | 14 | 1.4% | 5 | 3 | 6 |
-| 19 | **Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD** (`tree_lca_tour`) | 8 | 14 | 1.4% | 0 | 2 | 12 |
-| 20 | **Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound)** (`binary_search_basic`) | 6 | 14 | 1.4% | 5 | 1 | 8 |
-| 21 | **Đệ quy, Quay lui, Nhánh cận & Meet in the Middle** (`backtracking_mitm`) | 7 | 13 | 1.3% | 5 | 1 | 7 |
-| 22 | **Hai con trỏ & Cửa sổ trượt** (`two_pointers`) | 10 | 12 | 1.2% | 6 | 2 | 4 |
+| 6 | **CTDL: Segment Tree / Lazy Propagation & Sparse Table** (`ds_segtree_sparse`) | 42 | 65 | 6.6% | 10 | 10 | 45 |
+| 7 | **Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía** (`graph_traversal`) | 34 | 56 | 5.7% | 7 | 5 | 44 |
+| 8 | **Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford)** (`graph_shortest_path`) | 31 | 54 | 5.5% | 0 | 9 | 45 |
+| 9 | **Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi)** (`geometry`) | 42 | 50 | 5.1% | 7 | 4 | 39 |
+| 10 | **Mảng cộng dồn 1D/2D & Mảng hiệu** (`prefix_diff`) | 22 | 49 | 4.9% | 13 | 9 | 27 |
+| 11 | **Quy hoạch động cơ bản (1D & Trạng thái tuyến tính)** (`dp_basic`) | 22 | 38 | 3.8% | 10 | 6 | 22 |
+| 12 | **Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD** (`tree_lca_tour`) | 21 | 38 | 3.8% | 0 | 5 | 33 |
+| 13 | **QHĐ Đếm cấu hình & Digit DP (Chữ số)** (`dp_counting_digit`) | 20 | 36 | 3.6% | 20 | 8 | 8 |
+| 14 | **Sắp xếp, Tham lam, Xếp lịch & Sweep Line** (`greedy_sort_interval`) | 10 | 31 | 3.1% | 13 | 4 | 14 |
+| 15 | **Quy hoạch động Balo (Knapsack & Subset Sum)** (`dp_knapsack`) | 20 | 24 | 2.4% | 6 | 1 | 17 |
+| 16 | **Ad-hoc, Xây dựng nghiệm (Constructive) & Lý thuyết trò chơi** (`adhoc_constructive_game`) | 15 | 24 | 2.4% | 7 | 3 | 14 |
+| 17 | **Tổ hợp, Xác suất / Kỳ vọng & Nguyên lý Bù trừ (PIE)** (`combinatorics_prob`) | 12 | 24 | 2.4% | 3 | 4 | 17 |
+| 18 | **Số học: Lũy thừa nhanh, Đồng dư, Phi Euler & Hệ cơ số** (`nt_mod_pow`) | 16 | 22 | 2.2% | 5 | 3 | 14 |
+| 19 | **Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound)** (`binary_search_basic`) | 6 | 19 | 1.9% | 6 | 1 | 12 |
+| 20 | **QHĐ Lưới 2D, QHĐ Đoạn (Interval DP) & Nhân ma trận** (`dp_grid_interval_matrix`) | 14 | 14 | 1.4% | 5 | 3 | 6 |
+| 21 | **Hai con trỏ & Cửa sổ trượt** (`two_pointers`) | 10 | 13 | 1.3% | 6 | 2 | 5 |
+| 22 | **Đệ quy, Quay lui, Nhánh cận & Meet in the Middle** (`backtracking_mitm`) | 7 | 13 | 1.3% | 5 | 1 | 7 |
 | 23 | **Đồ thị: Sắp xếp Topo & QHĐ trên DAG** (`graph_topo_dag`) | 5 | 12 | 1.2% | 1 | 0 | 11 |
 | 24 | **Quy hoạch động LIS, LCS & DP trên xâu** (`dp_lis_lcs_str`) | 10 | 10 | 1% | 2 | 2 | 6 |
 | 25 | **Quy hoạch động Trạng thái (Bitmask DP)** (`dp_bitmask`) | 9 | 10 | 1% | 3 | 1 | 6 |
 | 26 | **CTDL: Fenwick Tree (BIT) & Rời rạc hóa** (`ds_bit_compress`) | 2 | 6 | 0.6% | 0 | 0 | 6 |
-| 27 | **Xâu nâng cao: Rolling Hash, KMP, Z-Function & Palindrome** (`string_adv`) | 2 | 5 | 0.5% | 2 | 1 | 2 |
-| 28 | **CTDL: Ngăn xếp đơn điệu (Monotonic Stack) & Hàng đợi đơn điệu (Deque)** (`ds_mono_stack_deque`) | 3 | 4 | 0.4% | 0 | 2 | 2 |
-| 29 | **CTDL: DSU (Disjoint Set Union / Gộp tập hợp)** (`ds_dsu`) | 2 | 4 | 0.4% | 0 | 1 | 3 |
-| 30 | **Quy hoạch động trên Cây (Tree DP & Rerooting)** (`dp_tree`) | 0 | 4 | 0.4% | 0 | 1 | 3 |
-| 31 | **CTDL: Priority Queue (Heap) & Set / Map** (`ds_heap_set`) | 0 | 4 | 0.4% | 1 | 1 | 2 |
-| 32 | **Chia để trị (Divide & Conquer)** (`divide_conquer`) | 3 | 3 | 0.3% | 1 | 1 | 1 |
-| 33 | **Tối ưu hóa QHĐ (Deque, CHT / Bao lồi, Chia để trị)** (`dp_opt`) | 2 | 3 | 0.3% | 0 | 0 | 3 |
+| 27 | **CTDL: Ngăn xếp đơn điệu (Monotonic Stack) & Hàng đợi đơn điệu (Deque)** (`ds_mono_stack_deque`) | 4 | 5 | 0.5% | 0 | 2 | 3 |
+| 28 | **Tối ưu hóa QHĐ (Deque, CHT / Bao lồi, Chia để trị)** (`dp_opt`) | 2 | 5 | 0.5% | 0 | 0 | 5 |
+| 29 | **Xâu nâng cao: Rolling Hash, KMP, Z-Function & Palindrome** (`string_adv`) | 2 | 5 | 0.5% | 2 | 1 | 2 |
+| 30 | **CTDL: DSU (Disjoint Set Union / Gộp tập hợp)** (`ds_dsu`) | 2 | 4 | 0.4% | 0 | 1 | 3 |
+| 31 | **Quy hoạch động trên Cây (Tree DP & Rerooting)** (`dp_tree`) | 0 | 4 | 0.4% | 0 | 1 | 3 |
+| 32 | **CTDL: Priority Queue (Heap) & Set / Map** (`ds_heap_set`) | 0 | 4 | 0.4% | 1 | 1 | 2 |
+| 33 | **Chia để trị (Divide & Conquer)** (`divide_conquer`) | 3 | 3 | 0.3% | 1 | 1 | 1 |
 | 34 | **Đồ thị: Khớp, Cầu & Thành phần liên thông mạnh (Tarjan SCC)** (`graph_tarjan_scc`) | 2 | 3 | 0.3% | 0 | 0 | 3 |
 | 35 | **Đồ thị: Cây khung nhỏ nhất (MST — Kruskal / Prim)** (`graph_mst`) | 2 | 2 | 0.2% | 0 | 0 | 2 |
 | 36 | **Đồ thị: Chu trình Euler, Cặp ghép (Matching) & Luồng cực đại** (`graph_euler_flow`) | 2 | 2 | 0.2% | 0 | 0 | 2 |
@@ -70,13 +70,13 @@
 
 | Danh mục | Số đề | Số bài duy nhất | Top 3 dạng bài xuất hiện nhiều nhất |
 |---|---:|---:|---|
-| HSG Quốc gia | 40 | 123 | Mô phỏng & Cài đặt cẩn thận (25); Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) (23); Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (12) |
+| HSG Quốc gia | 40 | 123 | Mô phỏng & Cài đặt cẩn thận (24); Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) (23); Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (12) |
 | HSG THCS | 30 | 125 | Số học: Ước–Bội, GCD/LCM & Chia hết (26); Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (18); Số học: Sàng nguyên tố & Phân tích thừa số (16) |
 | HSG THPT | 33 | 135 | Số học: Ước–Bội, GCD/LCM & Chia hết (20); Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (18); Mô phỏng & Cài đặt cẩn thận (14) |
 | Tuyển sinh 10 Chuyên | 59 | 245 | Số học: Ước–Bội, GCD/LCM & Chia hết (59); Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (35); Số học: Sàng nguyên tố & Phân tích thừa số (25) |
-| Khác | 6 | 19 | Mảng cộng dồn 1D/2D & Mảng hiệu (5); CTDL: Segment Tree / Lazy Propagation & Sparse Table (4); Mô phỏng & Cài đặt cẩn thận (4) |
+| Khác | 6 | 19 | CTDL: Segment Tree / Lazy Propagation & Sparse Table (7); Mảng cộng dồn 1D/2D & Mảng hiệu (5); Mô phỏng & Cài đặt cẩn thận (4) |
 | Tin học trẻ | 4 | 13 | Số học: Ước–Bội, GCD/LCM & Chia hết (4); Sắp xếp, Tham lam, Xếp lịch & Sweep Line (3); Mô phỏng & Cài đặt cẩn thận (2) |
-| Chọn đội tuyển HSGQG | 107 | 330 | Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (41); Mô phỏng & Cài đặt cẩn thận (39); Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía (39) |
+| Chọn đội tuyển HSGQG | 107 | 330 | CTDL: Segment Tree / Lazy Propagation & Sparse Table (43); Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (42); Mô phỏng & Cài đặt cẩn thận (39) |
 
 ## Phần 3: Bảng tra cứu ngược siêu nhanh
 
@@ -85,25 +85,25 @@
 | Cụm từ khóa thật trong đề | Số bài khớp | Dạng bài đích |
 |---|---:|---|
 | ước số / tổng ước / số lượng ước | 137 | Số học: Ước–Bội, GCD/LCM & Chia hết (`nt_div_gcd`) |
-| xâu ký tự / chuỗi nhị phân / bảng chữ cái | 85 | Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (`counting_basic_str`) |
+| xâu ký tự / chuỗi nhị phân / bảng chữ cái | 86 | Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (`counting_basic_str`) |
 | xử lý ngày tháng / đồng hồ / bảng điểm | 67 | Mô phỏng & Cài đặt cẩn thận (`implementation`) |
+| truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn) | 57 | CTDL: Segment Tree / Lazy Propagation & Sparse Table (`ds_segtree_sparse`) |
 | số nguyên tố | 52 | Số học: Sàng nguyên tố & Phân tích thừa số (`nt_prime_sieve`) |
-| cạnh có trọng số / độ dài / chi phí di chuyển | 47 | Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) (`graph_shortest_path`) |
-| truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn) | 43 | CTDL: Segment Tree / Lazy Propagation & Sparse Table (`ds_segtree_sparse`) |
+| cạnh có trọng số / độ dài / chi phí di chuyển | 46 | Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) (`graph_shortest_path`) |
+| cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường | 37 | Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD (`tree_lca_tour`) |
 | phân biệt / khác nhau | 29 | Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (`counting_basic_str`) |
 | di chuyển 4/8 hướng trên lưới / mê cung (BFS) | 28 | Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía (`graph_traversal`) |
+| tọa độ Oxy / tam giác / đa giác / diện tích | 28 | Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) (`geometry`) |
 | đếm số nguyên trong đoạn [L, R] theo chữ số (Digit DP) | 27 | QHĐ Đếm cấu hình & Digit DP (Chữ số) (`dp_counting_digit`) |
 | số chính phương / hợp số / số siêu nguyên tố | 25 | Số học: Sàng nguyên tố & Phân tích thừa số (`nt_prime_sieve`) |
-| tọa độ Oxy / tam giác / đa giác / diện tích | 25 | Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) (`geometry`) |
 | đỉnh và cạnh đồ thị | 24 | Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía (`graph_traversal`) |
 | tổ hợp / chỉnh hợp / hoán vị / Catalan | 24 | Tổ hợp, Xác suất / Kỳ vọng & Nguyên lý Bù trừ (PIE) (`combinatorics_prob`) |
 | xâu đối xứng / đảo ngược / nén xâu | 23 | Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (`counting_basic_str`) |
 | biến đổi theo quy tắc | 22 | Mô phỏng & Cài đặt cẩn thận (`implementation`) |
-| tăng tất cả phần tử trên đoạn [L, R] thêm X | 21 | Mảng cộng dồn 1D/2D & Mảng hiệu (`prefix_diff`) |
 | hình tròn / đoạn thẳng cắt nhau / thẳng hàng | 21 | Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) (`geometry`) |
+| tăng tất cả phần tử trên đoạn [L, R] thêm X | 21 | Mảng cộng dồn 1D/2D & Mảng hiệu (`prefix_diff`) |
 | sắp xếp / chọn tham lam tối ưu chi phí | 21 | Sắp xếp, Tham lam, Xếp lịch & Sweep Line (`greedy_sort_interval`) |
 | đường đi ngắn nhất có trọng số (Dijkstra) | 19 | Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) (`graph_shortest_path`) |
-| ước chung lớn nhất (ƯCLN / GCD) | 17 | Số học: Ước–Bội, GCD/LCM & Chia hết (`nt_div_gcd`) |
 
 ### 3.2. Giới hạn kích thước `N, M, Q` → Độ phức tạp & Cấu trúc dữ liệu mục tiêu
 
@@ -126,34 +126,34 @@
 | thực hiện K <= 10^18 bước biến đổi | Mô phỏng từng bước sẽ TLE ngay lập tức dù đề tả như bài mô phỏng. | Tìm chu kỳ lặp (pigeonhole), công thức đóng hoặc nhân ma trận. |
 | tìm giá trị nhỏ nhất của tổng chi phí bất kỳ | Không phải mọi bài hỏi "nhỏ nhất" đều đơn điệu theo ngưỡng đáp án. | Kiểm tra xem hàm check(mid) có thực sự đơn điệu FFF...TTT không; nếu không thì dùng DP/Greedy. |
 | kiểm tra 1 số nguyên N <= 10^12 có nguyên tố không | Sàng mảng đến 10^12 gây MLE tức thì. | Duyệt ước trực tiếp đến sqrt(N) trong O(sqrt(N)) hoặc Miller-Rabin. |
+| Q truy vấn tăng đoạn [L, R] thêm X rồi in mảng sau cùng | Không có truy vấn hỏi xen kẽ online -> cài Lazy Segment Tree tốn thời gian không cần thiết. | Dùng Mảng hiệu (prefix_diff) chỉ 5 dòng code O(N + Q). |
 | chỉ được đi sang phải hoặc xuống dưới trên lưới | Đồ thị lưới một chiều không có chu trình, dùng BFS chậm và không tính được tổng lớn nhất. | Dùng Quy hoạch động lưới 2D (dp_grid_interval_matrix). |
 | nối tất cả các thành phố với tổng chi phí nhỏ nhất | Đề hỏi tổng chi phí CÂY KHUNG chứ không phải đường đi từ S đến T. | Dùng Kruskal / Prim MST (graph_mst). |
-| Q truy vấn tăng đoạn [L, R] thêm X rồi in mảng sau cùng | Không có truy vấn hỏi xen kẽ online -> cài Lazy Segment Tree tốn thời gian không cần thiết. | Dùng Mảng hiệu (prefix_diff) chỉ 5 dòng code O(N + Q). |
-| cập nhật 1 phần tử và hỏi tổng đoạn xen kẽ nhau | Mảng cộng dồn tĩnh phải xây lại O(N) mỗi khi cập nhật -> TLE. | Chuyển sang Fenwick Tree (BIT) hoặc Segment Tree. |
 | bảng ô vuông N x M và khoảng cách Manhattan |x1-x2| + |y1-y2| | Không cần tích có hướng hay đa giác; đây thường là BFS lưới hoặc xoay trục 45 độ (u = x+y, v = x-y). | BFS lưới hoặc đổi hệ tọa độ Chebyshev. |
+| cập nhật 1 phần tử và hỏi tổng đoạn xen kẽ nhau | Mảng cộng dồn tĩnh phải xây lại O(N) mỗi khi cập nhật -> TLE. | Chuyển sang Fenwick Tree (BIT) hoặc Segment Tree. |
 | đếm số cách với N <= 10^18 | Bảng DP O(N) sẽ TLE và MLE ngay. | Tìm công thức đóng Tổ hợp hoặc dùng Nhân ma trận O(D^3 log N). |
+| trồng N cây xanh dọc đại lộ / chặt hàng cây | Đây là "cây" thực vật xếp thành mảng 1 chiều, KHÔNG phải đồ thị dạng cây! | Xử lý mảng 1D (Prefix Sum / Binary Search / DP). |
 | tổng các chữ số của 1 số N duy nhất | Chỉ cần 1 vòng while (n > 0) tách chữ số, không phải Digit DP. | Vòng lặp cơ bản (0-6). |
 | mỗi công việc có lợi nhuận w_i khác nhau và không giao nhau | Khi có trọng số khác nhau, tham lam chọn kết thúc sớm nhất sẽ SAI. | Chuyển sang DP + Binary Search (Weighted Interval Scheduling). |
 | N <= 40 nhưng sức chứa W <= 10^15 và giá trị V_i <= 10^15 | Cả chiều W lẫn chiều sum(V) đều quá lớn cho bảng DP. | Dùng Meet in the Middle (backtracking_mitm) chia đôi thành 2 nửa <= 20. |
+| hai người chơi lấy điểm lớn nhất có thể trên mảng N <= 500 | Trò chơi có điểm số thay vì chỉ thắng/thua thường là Minimax Interval DP. | Dùng Interval DP dp[l][r] = max(a[l] - dp[l+1][r], a[r] - dp[l][r-1]). |
 | đếm số cách với điều kiện phụ thuộc phần tử đứng ngay trước | Không có công thức C(n, k) đóng đơn giản. | Chuyển sang Quy hoạch động đếm (dp_basic / dp_counting_digit). |
 | in đáp án theo modulo 10^9 + 7 | 90% bài DP/Tổ hợp đều yêu cầu in mod 10^9+7, không phải bài số học đồng dư. | Xác định bài toán đếm chính (DP / Tổ hợp) trước. |
-| hai người chơi lấy điểm lớn nhất có thể trên mảng N <= 500 | Trò chơi có điểm số thay vì chỉ thắng/thua thường là Minimax Interval DP. | Dùng Interval DP dp[l][r] = max(a[l] - dp[l+1][r], a[r] - dp[l][r-1]). |
-| trên bảng N x M được đi 4 hướng lên/xuống/trái/phải | Có thể đi ngược tạo chu trình nên bảng DP lưới 2D không tính được theo thứ tự hàng-cột. | Dùng BFS lưới hoặc Dijkstra lưới. |
-| trồng N cây xanh dọc đại lộ / chặt hàng cây | Đây là "cây" thực vật xếp thành mảng 1 chiều, KHÔNG phải đồ thị dạng cây! | Xử lý mảng 1D (Prefix Sum / Binary Search / DP). |
 | mảng chưa sắp xếp và có cập nhật xen kẽ truy vấn | Không giữ được thứ tự tăng dần tĩnh cho lower_bound trên mảng. | Dùng std::set/multiset hoặc BIT/Segment Tree. |
-| tìm 1 cách phân hoạch với N <= 10^5 | N lớn làm quay lui O(2^N) treo ngay từ test nhỏ. | Chuyển sang Tham lam, DP hoặc Constructive. |
+| trên bảng N x M được đi 4 hướng lên/xuống/trái/phải | Có thể đi ngược tạo chu trình nên bảng DP lưới 2D không tính được theo thứ tự hàng-cột. | Dùng BFS lưới hoặc Dijkstra lưới. |
 | đoạn con dài nhất có tổng <= S (nhưng mảng có SỐ ÂM) | Khi có số âm, kéo L sang phải có thể làm tổng TĂNG lên -> phá vỡ tính đơn điệu. | Dùng Prefix Sum + Monotonic Deque / Binary Search trên suffixMin. |
+| tìm 1 cách phân hoạch với N <= 10^5 | N lớn làm quay lui O(2^N) treo ngay từ test nhỏ. | Chuyển sang Tham lam, DP hoặc Constructive. |
 | đồ thị vô hướng cần xếp thứ tự đỉnh | Khái niệm thứ tự Topo chỉ tồn tại trên đồ thị CÓ HƯỚNG không chu trình (DAG). | Kiểm tra DFS/BFS hoặc cây. |
 | đoạn con tăng liên tiếp dài nhất | Từ "liên tiếp" nghĩa là subarray -> chỉ cần 1 vòng for O(N), không cần LIS. | Quét tuyến tính O(N) đếm chuỗi tăng liên tiếp. |
 | tập hợp N <= 100 phần tử cần chọn không trùng | 2^100 bất khả thi, không phải Bitmask DP. | Kiểm tra xem có phải Cặp ghép hai phía (Flow) hay DP đa thức không. |
 | truy vấn min/max trên đoạn [L, R] tùy ý có cập nhật | BIT chỉ hỗ trợ min/max TIỀN TỐ [1..x], không hỏi được min/max đoạn [L, R] bất kỳ. | Dùng Segment Tree (ds_segtree_sparse). |
-| kiểm tra toàn bộ xâu S có đối xứng không | Chỉ cần 2 con trỏ l=0, r=n-1 trong 5 dòng, không cần Manacher hay Hash. | Vòng lặp so sánh s[i] == s[n-1-i] O(N). |
 | hỏi min/max trên Q đoạn [L_i, R_i] độ dài bất kỳ | Cửa sổ không trượt đơn điệu cố định nên Deque không dùng được. | Dùng Sparse Table O(1) hoặc Segment Tree. |
+| N <= 3000 và chỉ cần O(N^2) | Cài CHT/Li Chao khi N <= 3000 vừa tốn thời gian vừa dễ bug không cần thiết. | Viết thẳng DP O(N^2) sạch gọn. |
+| kiểm tra toàn bộ xâu S có đối xứng không | Chỉ cần 2 con trỏ l=0, r=n-1 trong 5 dòng, không cần Manacher hay Hash. | Vòng lặp so sánh s[i] == s[n-1-i] O(N). |
 | đồ thị có hướng, hỏi có đường từ u đến v không | DSU chỉ biểu diễn quan hệ tương đương hai chiều (vô hướng). | Dùng DFS/BFS hoặc Tarjan SCC. |
 | có Q truy vấn cập nhật trọng số đỉnh trên cây | Tree DP tĩnh tính 1 lần không xử lý được cập nhật online. | Dùng Euler Tour + Segment Tree hoặc HLD. |
 | chỉ cần sắp xếp mảng 1 lần rồi duyệt từ đầu đến cuối | Dùng std::set thay std::sort tốn RAM gấp 4 lần và chậm hơn nhiều. | Dùng vector + std::sort O(N log N). |
 | chia dãy thành 2 phần có tổng chênh lệch nhỏ nhất | Từ "chia đôi" ở đây là phân hoạch tập hợp, không phải thuật toán Chia để trị. | Dùng DP Subset Sum (dp_knapsack) hoặc Meet in the Middle. |
-| N <= 3000 và chỉ cần O(N^2) | Cài CHT/Li Chao khi N <= 3000 vừa tốn thời gian vừa dễ bug không cần thiết. | Viết thẳng DP O(N^2) sạch gọn. |
 | đồ thị vô hướng hỏi số thành phần liên thông | Không cần Tarjan SCC cho đồ thị vô hướng. | Dùng DFS/BFS hoặc DSU. |
 | chi phí nhỏ nhất đi từ nhà A đến trường B | Đường đi ngắn nhất giữa 2 điểm có thể không nằm trên cây khung nhỏ nhất toàn cục. | Dùng Dijkstra (graph_shortest_path). |
 | đi qua mỗi ĐỈNH đúng 1 lần (N <= 20) | Đó là hành trình Hamilton (NP-hard), không phải Euler. | Dùng Bitmask DP TSP (dp_bitmask). |
@@ -166,21 +166,21 @@
 | Robot di chuyển theo lệnh U/D/L/R và quay hướng khi gặp tường | Mảng hướng dx[], dy[] + theo dõi trạng thái (x, y, dir) phát hiện chu kỳ. | Mô phỏng & Cài đặt cẩn thận |
 | Cắt gỗ thu ít nhất M mét gỗ với lưỡi cưa cao nhất có thể | Chặt nhị phân chiều cao H; check(H) tính tổng max(0, a[i] - H) >= M. | Chặt nhị phân trên đáp án (MinMax / MaxMin) |
 | Đếm số mã khóa "đặc biệt" có đúng 3 ước dương (số T-prime) | Số có đúng 3 ước chính là bình phương p^2 của số nguyên tố p -> sàng tới sqrt(R). | Số học: Sàng nguyên tố & Phân tích thừa số |
+| Hệ thống đèn trang trí bật/tắt cả dãy từ L đến R và đếm số đèn sáng | Lazy Segment Tree với nhãn đảo bit (flip XOR 1): st[id] = len - st[id]. | CTDL: Segment Tree / Lazy Propagation & Sparse Table |
 | Ngọn lửa lan rộng từng giây trên bản đồ, người cần thoát ra biên | Multi-source BFS cho lửa trước để tính fireTime[r][c], sau đó BFS cho người. | Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía |
 | Giao hàng giữa các thành phố, được miễn phí tối đa K tuyến đường | Dijkstra trên đồ thị phân tầng dist[u][k] (0 <= k <= K). | Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) |
-| Hệ thống đèn trang trí bật/tắt cả dãy từ L đến R và đếm số đèn sáng | Lazy Segment Tree với nhãn đảo bit (flip XOR 1): st[id] = len - st[id]. | CTDL: Segment Tree / Lazy Propagation & Sparse Table |
-| Đặt N khung ảnh / quét vùng nắng trên sân chữ nhật, tìm vùng nhận nhiều nắng nhất | Mảng hiệu 2D đánh dấu 4 góc (+1, -1, -1, +1) rồi cộng dồn 2 chiều. | Mảng cộng dồn 1D/2D & Mảng hiệu |
 | Rào quanh tất cả các cây trong vườn bằng dây ngắn nhất | Chu vi Bao lồi (Convex Hull — Andrew Monotone Chain). | Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) |
+| Đặt N khung ảnh / quét vùng nắng trên sân chữ nhật, tìm vùng nhận nhiều nắng nhất | Mảng hiệu 2D đánh dấu 4 góc (+1, -1, -1, +1) rồi cộng dồn 2 chiều. | Mảng cộng dồn 1D/2D & Mảng hiệu |
 | Trộm nhà / chọn học sinh đứng hàng ngang không chọn 2 người kề nhau | DP tuyến tính dp[i] = max(dp[i-1], dp[i-2] + a[i]). | Quy hoạch động cơ bản (1D & Trạng thái tuyến tính) |
+| Mạng lưới N thành phố nối bằng N-1 tuyến đường hai chiều, hỏi lộ trình giữa u và v | Cây vô hướng -> LCA Binary Lifting tính khoảng cách / cạnh max. | Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD |
 | Đếm số vé may mắn từ L đến R có tổng chữ số là số nguyên tố | Digit DP trạng thái (pos, tight, sumDigits <= 162). | QHĐ Đếm cấu hình & Digit DP (Chữ số) |
 | Thuê phòng hội thảo / xếp lịch chiếu phim được nhiều buổi nhất | Sort theo thời điểm kết thúc r tăng dần rồi chọn tham lam. | Sắp xếp, Tham lam, Xếp lịch & Sweep Line |
 | Chia N viên kẹo thành 2 túi có chênh lệch khối lượng nhỏ nhất | Subset Sum tới totalSum / 2 (tối ưu bằng std::bitset). | Quy hoạch động Balo (Knapsack & Subset Sum) |
+| Hai bạn An và Bình lần lượt bốc sỏi từ nhiều đống, ai hết nước đi thì thua | Định lý Nim: An thắng khi a_1 ^ a_2 ^ ... ^ a_n != 0. | Ad-hoc, Xây dựng nghiệm (Constructive) & Lý thuyết trò chơi |
 | Chia M chiếc kẹo giống nhau cho N em bé (mỗi em >= 1 hoặc >= 0) | Công thức chia kẹo Euler: C(M - 1, N - 1) hoặc C(M + N - 1, N - 1). | Tổ hợp, Xác suất / Kỳ vọng & Nguyên lý Bù trừ (PIE) |
 | Tìm 3 chữ số tận cùng của A^B với B <= 10^18 | Lũy thừa nhị phân powMod(A, B, 1000). | Số học: Lũy thừa nhanh, Đồng dư, Phi Euler & Hệ cơ số |
-| Hai bạn An và Bình lần lượt bốc sỏi từ nhiều đống, ai hết nước đi thì thua | Định lý Nim: An thắng khi a_1 ^ a_2 ^ ... ^ a_n != 0. | Ad-hoc, Xây dựng nghiệm (Constructive) & Lý thuyết trò chơi |
-| Gộp 2 đống sỏi kề nhau thành 1 đống với chi phí bằng tổng 2 đống | Interval DP dp[l][r] = min(dp[l][k] + dp[k+1][r]) + sum(l, r). | QHĐ Lưới 2D, QHĐ Đoạn (Interval DP) & Nhân ma trận |
-| Mạng lưới N thành phố nối bằng N-1 tuyến đường hai chiều, hỏi lộ trình giữa u và v | Cây vô hướng -> LCA Binary Lifting tính khoảng cách / cạnh max. | Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD |
 | Đếm số học sinh có điểm nằm trong khoảng [L, R] cho Q lớp | Sort mảng điểm + upper_bound(R) - lower_bound(L). | Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) |
+| Gộp 2 đống sỏi kề nhau thành 1 đống với chi phí bằng tổng 2 đống | Interval DP dp[l][r] = min(dp[l][k] + dp[k+1][r]) + sum(l, r). | QHĐ Lưới 2D, QHĐ Đoạn (Interval DP) & Nhân ma trận |
 
 ## Phần 4: Cặp thuật toán hay phối hợp nhất (Co-occurrence & Combo Playbook)
 
@@ -189,17 +189,17 @@
 | Cặp dạng bài kết hợp | Số bài |
 |---|---:|
 | Số học: Ước–Bội, GCD/LCM & Chia hết + Số học: Sàng nguyên tố & Phân tích thừa số | 27 |
+| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD | 17 |
 | QHĐ Đếm cấu hình & Digit DP (Chữ số) + Số học: Ước–Bội, GCD/LCM & Chia hết | 12 |
-| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Mô phỏng & Cài đặt cẩn thận | 11 |
 | Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) + Mô phỏng & Cài đặt cẩn thận | 11 |
+| CTDL: Segment Tree / Lazy Propagation & Sparse Table + Số học: Ước–Bội, GCD/LCM & Chia hết | 10 |
 | Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản + Mô phỏng & Cài đặt cẩn thận | 10 |
-| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 10 |
-| Chặt nhị phân trên đáp án (MinMax / MaxMin) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 9 |
+| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Mô phỏng & Cài đặt cẩn thận | 10 |
+| CTDL: Segment Tree / Lazy Propagation & Sparse Table + Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD | 9 |
 | Chặt nhị phân trên đáp án (MinMax / MaxMin) + Số học: Ước–Bội, GCD/LCM & Chia hết | 9 |
 | QHĐ Đếm cấu hình & Digit DP (Chữ số) + Số học: Sàng nguyên tố & Phân tích thừa số | 9 |
-| Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía + Mô phỏng & Cài đặt cẩn thận | 7 |
-| Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản + QHĐ Đếm cấu hình & Digit DP (Chữ số) | 7 |
-| Mô phỏng & Cài đặt cẩn thận + Số học: Ước–Bội, GCD/LCM & Chia hết | 7 |
+| Chặt nhị phân trên đáp án (MinMax / MaxMin) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 8 |
+| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 8 |
 
 ### THCS & TS10 Chuyên
 
@@ -221,30 +221,30 @@
 | Số học: Ước–Bội, GCD/LCM & Chia hết + Số học: Sàng nguyên tố & Phân tích thừa số | 3 |
 | QHĐ Đếm cấu hình & Digit DP (Chữ số) + Số học: Sàng nguyên tố & Phân tích thừa số | 3 |
 | QHĐ Đếm cấu hình & Digit DP (Chữ số) + Mảng cộng dồn 1D/2D & Mảng hiệu | 3 |
-| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 2 |
+| Chặt nhị phân trên đáp án (MinMax / MaxMin) + Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD | 3 |
 | Chặt nhị phân trên đáp án (MinMax / MaxMin) + Mô phỏng & Cài đặt cẩn thận | 2 |
 | Quy hoạch động cơ bản (1D & Trạng thái tuyến tính) + QHĐ Lưới 2D, QHĐ Đoạn (Interval DP) & Nhân ma trận | 2 |
-| Số học: Ước–Bội, GCD/LCM & Chia hết + Số học: Lũy thừa nhanh, Đồng dư, Phi Euler & Hệ cơ số | 2 |
 | Mô phỏng & Cài đặt cẩn thận + Số học: Ước–Bội, GCD/LCM & Chia hết | 2 |
+| Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản + Quy hoạch động cơ bản (1D & Trạng thái tuyến tính) | 2 |
 
 ### Chọn ĐTQG & VOI
 
 | Cặp dạng bài kết hợp | Số bài |
 |---|---:|
+| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD | 15 |
 | Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Mô phỏng & Cài đặt cẩn thận | 10 |
 | Số học: Ước–Bội, GCD/LCM & Chia hết + Số học: Sàng nguyên tố & Phân tích thừa số | 9 |
 | Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản + Mô phỏng & Cài đặt cẩn thận | 9 |
 | Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) + Mô phỏng & Cài đặt cẩn thận | 9 |
-| Chặt nhị phân trên đáp án (MinMax / MaxMin) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 8 |
-| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 8 |
-| Chặt nhị phân trên đáp án (MinMax / MaxMin) + Số học: Ước–Bội, GCD/LCM & Chia hết | 7 |
-| Quy hoạch động cơ bản (1D & Trạng thái tuyến tính) + Mô phỏng & Cài đặt cẩn thận | 6 |
+| CTDL: Segment Tree / Lazy Propagation & Sparse Table + Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD | 8 |
+| Chặt nhị phân trên đáp án (MinMax / MaxMin) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 7 |
+| Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) + Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía | 7 |
 
 ## Phần 5: Hồ sơ chuyên sâu từng dạng bài
 
 ### Số học: Ước–Bội, GCD/LCM & Chia hết (`nt_div_gcd`)
 
-- **Tần suất:** 157 bài (15.9% kho đề; Primary: 96 | THCS/TS10: 89 | HSG THPT: 21 | ĐTQG/VOI: 47)
+- **Tần suất:** 157 bài (15.9% kho đề; Primary: 95 | THCS/TS10: 89 | HSG THPT: 21 | ĐTQG/VOI: 47)
 - **Bài học liên kết:** Bài 1-5, Bài 2-1
 - **Từ khóa thật:** ước số / tổng ước / số lượng ước (137) · ước chung lớn nhất (ƯCLN / GCD) (17) · phân số tối giản / bội số (16) · bội chung nhỏ nhất (BCNN / LCM) (2)
 - **Dạng câu hỏi thường gặp:** Đếm chữ số / Ước số / Số nguyên tố / Chia hết (136 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (76 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (64 bài); Truy vấn đoạn / điểm (Online / Offline) (29 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (12 bài)
@@ -267,7 +267,7 @@
   - **Sub 3 (Full)** (`N <= 10^5, A_i <= 10^6`, `O(M log M)`): Duyệt bội + nguyên lý bù trừ Mobius trên ước số.
 - **Combo Playbook (Phối hợp thuật toán):**
   - **+ Số học: Sàng nguyên tố & Phân tích thừa số** (27 bài thực tế): Cần phân tích thừa số nguyên tố để đếm ước hoặc kiểm tra nguyên tố cùng nhau cho Q số. | *Thứ tự code:* Sàng SPF trước -> phân tích từng số -> đếm tần suất ước/bội.
-  - **+ CTDL: Segment Tree / Lazy Propagation & Sparse Table** (7 bài thực tế): Hỏi GCD trên nhiều đoạn [L, R] tĩnh hoặc có cập nhật. | *Thứ tự code:* Xây Sparse Table / Segment Tree với phép gộp std::gcd.
+  - **+ CTDL: Segment Tree / Lazy Propagation & Sparse Table** (10 bài thực tế): Hỏi GCD trên nhiều đoạn [L, R] tĩnh hoặc có cập nhật. | *Thứ tự code:* Xây Sparse Table / Segment Tree với phép gộp std::gcd.
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Chiếm tỷ trọng cực cao (89 bài): tìm ước chung lớn nhất dãy, đếm số chia hết trong [L, R] bằng công thức R/k - (L-1)/k.
   - *HSG THPT:* Tìm cặp có GCD lớn nhất bằng duyệt bội d từ maxA giảm dần; kết hợp mảng đánh dấu cnt[x].
@@ -292,10 +292,10 @@
 
 ### Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản (`counting_basic_str`)
 
-- **Tần suất:** 128 bài (12.9% kho đề; Primary: 85 | THCS/TS10: 54 | HSG THPT: 21 | ĐTQG/VOI: 53)
+- **Tần suất:** 129 bài (13% kho đề; Primary: 86 | THCS/TS10: 54 | HSG THPT: 21 | ĐTQG/VOI: 54)
 - **Bài học liên kết:** Bài 1-3, Bài 1-4, Bài 2-3
-- **Từ khóa thật:** xâu ký tự / chuỗi nhị phân / bảng chữ cái (85) · phân biệt / khác nhau (29) · xâu đối xứng / đảo ngược / nén xâu (23) · tần suất / số lần xuất hiện (17)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (70 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (37 bài); Truy vấn đoạn / điểm (Online / Offline) (23 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (14 bài); Tính tổng / tích / số cách chia dư Modulo (13 bài)
+- **Từ khóa thật:** xâu ký tự / chuỗi nhị phân / bảng chữ cái (86) · phân biệt / khác nhau (29) · xâu đối xứng / đảo ngược / nén xâu (23) · tần suất / số lần xuất hiện (17)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (71 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (38 bài); Truy vấn đoạn / điểm (Online / Offline) (24 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (15 bài); Tính tổng / tích / số cách chia dư Modulo (13 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs Xâu nâng cao (string_adv):* Chỉ cần duyệt tần suất ký tự, nén đoạn giống nhau, kiểm tra đối xứng toàn xâu; không cần so khớp mẫu P trong S.
   - *vs Hai con trỏ (two_pointers):* Đếm trên toàn mảng/xâu chứ không tối ưu độ dài đoạn con [L, R] thỏa điều kiện.
@@ -340,10 +340,10 @@
 
 ### Mô phỏng & Cài đặt cẩn thận (`implementation`)
 
-- **Tần suất:** 110 bài (11.1% kho đề; Primary: 74 | THCS/TS10: 28 | HSG THPT: 18 | ĐTQG/VOI: 64)
+- **Tần suất:** 109 bài (11% kho đề; Primary: 73 | THCS/TS10: 28 | HSG THPT: 18 | ĐTQG/VOI: 63)
 - **Bài học liên kết:** Bài 0-5, Bài 0-6, Bài 0-8, Bài 1-1, Bài 1-2, Bài 1-8
 - **Từ khóa thật:** xử lý ngày tháng / đồng hồ / bảng điểm (67) · biến đổi theo quy tắc (22) · mô phỏng quá trình (16) · thao tác biến đổi dãy / xâu (16) · ma trận / bảng ô vuông (12)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (81 bài); Truy vấn đoạn / điểm (Online / Offline) (21 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (18 bài); Hình học / Diện tích / Giao điểm / Bao lồi (17 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (15 bài)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (80 bài); Truy vấn đoạn / điểm (Online / Offline) (21 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (18 bài); Hình học / Diện tích / Giao điểm / Bao lồi (17 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (15 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs Tham lam (greedy_sort_interval):* Quy tắc biến đổi đã cố định 100% trong đề, không cần chứng minh lựa chọn tối ưu.
   - *vs BFS / DFS lưới (graph_traversal):* Đi theo hướng xác định (xoắn ốc, phản xạ, quay bảng) thay vì tìm đường đi ngắn nhất giữa các ô.
@@ -382,16 +382,16 @@
   - `thhv_2026_k11_bai3` — **Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11 - Bài 3: Tuần tra** (*Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11*): Rèn nhận diện mô phỏng & cài đặt cẩn thận ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Tỉnh ZZZ có $N$ thành phố, được đánh số từ $0$ đến $N-1$, và $N-1$ con đường hai chiều."*
   - `olympic_vnu2026_b4` — **Olympic ĐHQGHN 2026 - Bài 4: Tuyến xe khách** (*Đề thi Olympic bậc THPT Đại học Quốc gia Hà Nội năm 2026*): Rèn nhận diện mô phỏng & cài đặt cẩn thận ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Nam được chờ ở một bến bao lâu tùy ý, và được lên xuống cùng một tuyến nhiều lần, mỗi lượt lên xuống trả tiền riêng."*
   - `dtqg_hue2026_b2` — **Chọn ĐTQG Huế 2026 - Bài 2: SUGGEST – Gợi ý lệnh** (*Kỳ thi chọn ĐTQG Huế năm 2026*): Rèn nhận diện mô phỏng & cài đặt cẩn thận ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Hệ thống thực hiện lần lượt $q$ thao tác thuộc một trong hai loại:"*
+  - `dtqg_khanhhoa2026_bai4` — **ĐTQG Khánh Hoà 2026 - Bài 4: Robot lấy hàng** (*Kỳ thi chọn ĐTQG Khánh Hoà năm 2026 Ngày 2*): Rèn nhận diện mô phỏng & cài đặt cẩn thận ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Nếu giữa hai vị trí có nhiều đường đi, Robot luôn có thể chọn đường đi ngắn nhất."*
   - `voi2013_b6` — **VOI 13 Bài 6: Sản xuất đồ chơi** (*Kỳ thi Học sinh giỏi Quốc gia 2013 Ngày 2*): Rèn nhận diện mô phỏng & cài đặt cẩn thận ở mức ĐTQG/VOI (small <=200). | Trích dẫn: *"Quy trình sản xuất đàn của hãng thực hiện theo dây chuyền tự động hoá hoàn toàn như sau: Bắt đầu, robot A sẽ tự động mở một lô và xếp lần lượt $n$ ống có độ cao $h 1, h 2, \ldots, h n$ lên dây chuyền."*
   - `dtqg_camau2025_b1` — **ĐTQG Cà Mau 2025 - Bài 1: Phản đối xứng** (*Kỳ thi chọn ĐTQG Cà Mau năm 2025 Ngày 2*): Rèn nhận diện mô phỏng & cài đặt cẩn thận ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Alice có xâu S dài n, đánh số từ 1, và thực hiện lần lượt q thao tác:"*
-  - `dtqg_angiang2025_bai6` — **ĐTQG An Giang 2025 - Bài 6** (*Kỳ thi chọn ĐTQG An Giang năm 2025 Ngày 2*): Rèn nhận diện mô phỏng & cài đặt cẩn thận ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Alice đang mô phỏng một hệ thống rất phức tạp gồm N đoạn [L i, R i]."*
 
 ### Chặt nhị phân trên đáp án (MinMax / MaxMin) (`binary_search_answer`)
 
-- **Tần suất:** 73 bài (7.4% kho đề; Primary: 35 | THCS/TS10: 22 | HSG THPT: 10 | ĐTQG/VOI: 41)
+- **Tần suất:** 74 bài (7.5% kho đề; Primary: 38 | THCS/TS10: 22 | HSG THPT: 10 | ĐTQG/VOI: 42)
 - **Bài học liên kết:** Bài 2-6
-- **Từ khóa thật:** MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể) (12) · thời gian tối thiểu để hoàn thành tất cả (3) · trung bình cộng lớn nhất / trung vị lớn nhất (2) · chia thành K đoạn sao cho tổng lớn nhất nhỏ nhất (1)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (73 bài); MinMax / MaxMin (lớn nhất có thể nhỏ nhất) (62 bài); Truy vấn đoạn / điểm (Online / Offline) (14 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (12 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (11 bài)
+- **Từ khóa thật:** MinMax / MaxMin (nhỏ nhất có thể / lớn nhất có thể) (12) · chia thành K đoạn sao cho tổng lớn nhất nhỏ nhất (4) · thời gian tối thiểu để hoàn thành tất cả (3) · trung bình cộng lớn nhất / trung vị lớn nhất (2)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (74 bài); MinMax / MaxMin (lớn nhất có thể nhỏ nhất) (61 bài); Truy vấn đoạn / điểm (Online / Offline) (13 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (11 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (11 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs Tìm kiếm nhị phân cơ bản (binary_search_basic):* Không tìm phần tử trong mảng có sẵn mà tìm giá trị đáp án X và kiểm tra tính khả thi bằng hàm check(X) đơn điệu.
   - *vs Tham lam thuần (greedy_sort_interval):* Mục tiêu là MinMax/MaxMin (tối thiểu hóa giá trị lớn nhất hoặc tối đa hóa giá trị nhỏ nhất); tham lam nằm BÊN TRONG hàm check(X).
@@ -410,7 +410,7 @@
   - **Sub 2 (Medium)** (`N <= 10^4, Đáp án <= 10^9`, `O(N log MaxAns)`): Chặt nhị phân nguyên trên [lo, hi] với check(mid) O(N).
   - **Sub 3 (Full)** (`N <= 2*10^5, Đáp án <= 10^18`, `O(N log 10^18)`): Chặt nhị phân long long + check(mid) tối ưu O(N) chặn tràn sớm.
 - **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía** (9 bài thực tế): Tìm ngưỡng trọng số/mực nước nhỏ nhất để vẫn đi được từ S đến T. | *Thứ tự code:* Chặt nhị phân ngưỡng X; bên trong check(X) chạy BFS chỉ qua cạnh <= X.
+  - **+ Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía** (8 bài thực tế): Tìm ngưỡng trọng số/mực nước nhỏ nhất để vẫn đi được từ S đến T. | *Thứ tự code:* Chặt nhị phân ngưỡng X; bên trong check(X) chạy BFS chỉ qua cạnh <= X.
   - **+ Sắp xếp, Tham lam, Xếp lịch & Sweep Line** (4 bài thực tế): Hàm check(mid) cần chọn/phủ tối thiểu bao nhiêu đối tượng. | *Thứ tự code:* Sort dữ liệu 1 lần ngoài vòng chặt -> bên trong check(mid) quét tham lam O(N).
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Cắt gỗ, chia đoạn k phần tử, tìm tốc độ nhỏ nhất với hàm check(mid) duyệt O(N).
@@ -430,8 +430,8 @@
   - `hsg12_thanhhoa2026_b5` — **HSG12 Thanh Hóa 2026 - Bài 5: Bó hoa** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Thanh Hóa 2026*): Rèn nhận diện chặt nhị phân trên đáp án (minmax / maxmin) ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"<p Có <code class="language-math math-inline" n</code bông hoa được đánh số từ 1 đến <code class="language-math math-inline" n</code , bông hoa thứ <code class="language-math math-inline" i</code có…"*
   - `prevoi2027_b2` — **PREVOI Hải Phòng 2027 - Bài 2: Vận chuyển** (*PREVOI Hải Phòng 2027 – Ngày 2*): Rèn nhận diện chặt nhị phân trên đáp án (minmax / maxmin) ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"In ra một số nguyên là giá trị nhỏ nhất có thể của tải trọng lớn nhất trên tất cả các cạnh sau khi thêm đúng một cạnh và lựa chọn đường đi cho tất cả các yêu cầu vận chuyển."*
   - `dtqg_tuyenquang2026_bai6` — **ĐTQG Tuyên Quang 2026 - Bài 6: Nguy hiểm** (*Kỳ thi chọn ĐTQG Tuyên Quang năm 2026 Ngày 2*): Rèn nhận diện chặt nhị phân trên đáp án (minmax / maxmin) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Đất nước ABC có tất cả $n$ thôn được đánh số từ 1 đến $n$ và có $m$ con đường hai chiều nối các thôn với nhau."*
+  - `dtqg_tuyenquang2026_bai4` — **ĐTQG Tuyên Quang 2026 - Bài 4: Rô bốt** (*Kỳ thi chọn ĐTQG Tuyên Quang năm 2026 Ngày 2*): Rèn nhận diện chặt nhị phân trên đáp án (minmax / maxmin) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Yêu cầu: Hãy lập trình giúp rô bốt P chia lô sao cho tổng hàm lượng độc tố của tất cả $k$ lô cam là nhỏ nhất có thể."*
   - `dtqg_thainguyen2026_bai3` — **ĐTQG Thái Nguyên 2026 - Bài 3: Trại ven hồ** (*Kỳ thi chọn ĐTQG Thái Nguyên năm 2026*): Rèn nhận diện chặt nhị phân trên đáp án (minmax / maxmin) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khu cắm trại ven Hồ Núi Cốc có $N$ căn nhà gỗ, được đánh số từ $1$ đến $N$."*
-  - `dtqg_tphcm2026_bai5` — **ĐTQG TPHCM 2026 - Bài 5: BLOCKAGE** (*Kỳ thi chọn ĐTQG TPHCM năm 2026 Ngày 2*): Rèn nhận diện chặt nhị phân trên đáp án (minmax / maxmin) ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Hãy chọn hai vị trí sao cho giá trị lớn nhất của đường đi mà Elsa có thể đạt được từ $(1,1)$ đến $(N,M)$ là nhỏ nhất có thể."*
   - `thhv_2026_k11_bai3` — **Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11 - Bài 3: Tuần tra** (*Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11*): Rèn nhận diện chặt nhị phân trên đáp án (minmax / maxmin) ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Tỉnh ZZZ có $N$ thành phố, được đánh số từ $0$ đến $N-1$, và $N-1$ con đường hai chiều."*
 
 ### Số học: Sàng nguyên tố & Phân tích thừa số (`nt_prime_sieve`)
@@ -439,7 +439,7 @@
 - **Tần suất:** 67 bài (6.8% kho đề; Primary: 62 | THCS/TS10: 42 | HSG THPT: 12 | ĐTQG/VOI: 13)
 - **Bài học liên kết:** Bài 1-5, Bài 2-1
 - **Từ khóa thật:** số nguyên tố (52) · số chính phương / hợp số / số siêu nguyên tố (25) · đoạn [L, R] số nguyên tố (8) · phân tích thừa số nguyên tố (5)
-- **Dạng câu hỏi thường gặp:** Đếm chữ số / Ước số / Số nguyên tố / Chia hết (54 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (38 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (25 bài); Truy vấn đoạn / điểm (Online / Offline) (13 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (7 bài)
+- **Dạng câu hỏi thường gặp:** Đếm chữ số / Ước số / Số nguyên tố / Chia hết (54 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (38 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (25 bài); Truy vấn đoạn / điểm (Online / Offline) (14 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (7 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs Ước–Bội & GCD (nt_div_gcd):* Đề nhắc trực tiếp số nguyên tố, số ước nguyên tố, phân tích thừa số hoặc sàng trên đoạn [L, R].
   - *vs Số học đồng dư (nt_mod_pow):* Trọng tâm là tính nguyên tố / thừa số thay vì lũy thừa modulo hoặc đồng dư.
@@ -482,12 +482,60 @@
   - `dtqg_angiang2026_bai2` — **ĐTQG An Giang 2026 - Vòng 2 - Bài 2: Energy** (*Kỳ thi chọn ĐTQG An Giang năm 2026 - Vòng 2 - Ngày 2*): Rèn nhận diện số học: sàng nguyên tố & phân tích thừa số ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"- Hấp thụ năng lượng: e = e \times p (với p là một số nguyên tố)."*
   - `dtqg_quangngai2025_b1` — **ĐTQG Quảng Ngãi 2025 - Bài 1: Số đặc biệt** (*Kỳ thi chọn ĐTQG Quảng Ngãi năm 2025 Ngày 2*): Rèn nhận diện số học: sàng nguyên tố & phân tích thừa số ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Một số nguyên dương x bất kỳ luôn phân tích được ra thành tích các thừa số nguyên tố."*
 
+### CTDL: Segment Tree / Lazy Propagation & Sparse Table (`ds_segtree_sparse`)
+
+- **Tần suất:** 65 bài (6.6% kho đề; Primary: 42 | THCS/TS10: 10 | HSG THPT: 10 | ĐTQG/VOI: 45)
+- **Bài học liên kết:** Bài 3-10, Bài 3-12, Bài 3-13
+- **Từ khóa thật:** truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn) (57) · truy vấn đoạn [L, R] + cập nhật điểm/đoạn (12)
+- **Dạng câu hỏi thường gặp:** Truy vấn đoạn / điểm (Online / Offline) (65 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (34 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (21 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (8 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (8 bài)
+- **Phân biệt với dạng dễ nhầm:**
+  - *vs Fenwick Tree / BIT (ds_bit_compress):* Truy vấn không có phép nghịch đảo (min, max, gcd, max subarray sum) hoặc cần cập nhật đoạn phức tạp (gán + cộng).
+  - *vs Mảng cộng dồn (prefix_diff):* Có xen kẽ cập nhật giá trị và truy vấn đoạn (online), mảng cộng dồn tĩnh không xử lý được.
+- **Điều kiện tiên quyết (Preconditions):**
+  - Phép gộp merge(leftNode, rightNode) phải có tính kết hợp (associative).
+  - Với Sparse Table O(1), mảng phải TĨNH và phép toán phải lũy đẳng (idempotent: min, max, gcd, AND, OR).
+- **Bẫy từ khóa giả (False Triggers):**
+  - *Q truy vấn tăng đoạn [L, R] thêm X rồi in mảng sau cùng:* Không có truy vấn hỏi xen kẽ online -> cài Lazy Segment Tree tốn thời gian không cần thiết. → **Hướng thật:** Dùng Mảng hiệu (prefix_diff) chỉ 5 dòng code O(N + Q).
+  - *Q truy vấn đếm số giá trị phân biệt trong [L, R] không cập nhật:* Segment Tree thường không gộp được số lượng phần tử phân biệt trong O(1). → **Hướng thật:** Dùng Offline sort theo R + BIT hoặc Thuật toán Mo.
+- **Vỏ bọc đề thi (Story Disguises):**
+  - *Hệ thống đèn trang trí bật/tắt cả dãy từ L đến R và đếm số đèn sáng* → Lazy Segment Tree với nhãn đảo bit (flip XOR 1): st[id] = len - st[id].
+  - *Quản lý ghế trống rạp phim: đặt nhóm K ghế liên tiếp đầu tiên còn trống* → Segment Tree lưu maxPref/maxSuff/maxSub + Walk on SegTree O(log N).
+  - *Lịch sử thay đổi giá chứng khoán, hỏi biên độ/tổng lớn nhất đoạn [L, R]* → Segment Tree struct Node 4 trường (sum, pref, suff, best).
+- **Thang ăn điểm Subtask (Subtask Ladder):**
+  - **Sub 1 (Brute)** (`N, Q <= 2000`, `O(N * Q)`): Duyệt trực tiếp for từ L đến R cho mỗi cập nhật/truy vấn.
+  - **Sub 2 (Medium)** (`Không cập nhật, N, Q <= 2*10^5`, `O(N log N + Q)`): Sparse Table RMQ O(1) hoặc Prefix Sum.
+  - **Sub 3 (Full)** (`Cập nhật + hỏi online N, Q <= 2*10^5`, `O((N + Q) log N)`): Segment Tree mảng 4*N (kèm Lazy Propagation nếu cập nhật đoạn).
+- **Combo Playbook (Phối hợp thuật toán):**
+  - **+ Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD** (9 bài thực tế): Cập nhật giá trị cây con gốc u hoặc đường đi (u, v) trên cây. | *Thứ tự code:* Chạy Euler Tour (hoặc HLD) ánh xạ đỉnh sang chỉ số 1D -> dùng Lazy Segment Tree.
+  - **+ CTDL: Fenwick Tree (BIT) & Rời rạc hóa** (1 bài thực tế): Chỉ số/tọa độ truy vấn lớn tới 10^9. | *Thứ tự code:* Nén tọa độ toàn bộ điểm cập nhật và truy vấn trước khi build Segment Tree.
+- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
+  - *THCS/TS10:* Chủ yếu ăn subtask N, Q <= 5000 hoặc dùng Sparse Table / SegTree điểm cơ bản.
+  - *HSG THPT:* Segment Tree gộp struct Node (max prefix/suffix/subarray), Lazy Propagation tăng/gán đoạn.
+  - *ĐTQG/VOI:* Segment Tree kết hợp Euler Tour, chặt nhị phân trên cây phân đoạn (walk on SegTree O(log N)), hoặc Persistent IT.
+- **Bẫy WA/TLE/RTE hay gặp:**
+  - Cấp phát mảng cây kích thước 2*N thay vì 4*N gây ghi đè bộ nhớ (RTE/WA khó hiểu).
+  - Quên gọi pushDown(id) ở đầu cả hàm update lẫn hàm query trong Lazy Propagation.
+  - Trả về phần tử trung hòa sai (ví dụ trả 0 cho truy vấn tìm Max khi mảng có số âm; phải trả -4e18).
+- **Quy trình luyện sâu:**
+  1. Tách rõ hàm merge(Node a, Node b) và đặt phần tử trung hòa NEUTRAL riêng biệt.
+  2. Luyện mẫu Lazy Propagation hỗ trợ đồng thời gán đoạn (hasAssign) và cộng đoạn (addVal).
+  3. Luôn stress-test Segment Tree với vòng for O(N) trên N = 50, Q = 200 (có cả số âm và biên L = R).
+- **Đề thật CPPro tiêu biểu:**
+  - `hsg9_thainguyen2026_b4` — **HSG9 Thái Nguyên 2026 - Bài 4: Quản lí lịch học thông minh** (*Kỳ thi chọn Học sinh giỏi THCS Tỉnh Thái Nguyên 2026*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Yêu cầu: Có q truy vấn, mỗi truy vấn cho biết thời gian rảnh của học viên là t giây."*
+  - `ts10_khanhhoa2026_bai5` — **TS10 Khánh Hoà 2026 - Bài 5: Mã nghi vấn** (*Tuyển sinh vào 10 Tỉnh Khánh Hoà - năm 2026*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Hệ thống ghi nhận q truy vấn, mỗi truy vấn gồm hai số nguyên L, R."*
+  - `hsg12_thainguyen2026_b3` — **HSG12 Thái Nguyên 2026 - Bài 3: Tối ưu hàm** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Thái Nguyên 2026*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức HSG THPT (quad <=5000). | Trích dẫn: *"Sau khi cập nhật a[2]=6, tổ hợp chỉ số (1,2,3) cho giá trị lớn nhất ở truy vấn tiếp theo: 1\times2+2\times6+4\times5=34."*
+  - `prevoi2027_b1` — **PREVOI Hải Phòng 2027 - Bài 1: Hàng không** (*PREVOI Hải Phòng 2027 – Ngày 2*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức HSG THPT (linear <=1e6+). | Trích dẫn: *"Một liên minh hàng không quốc tế quản lý mạng lưới gồm N sân bay (được đánh số từ 1 đến N)."*
+  - `dtqg_angiang2026_bai4` — **ĐTQG An Giang 2026 - Vòng 2 - Bài 4: SUM** (*Kỳ thi chọn ĐTQG An Giang năm 2026 - Vòng 2 - Ngày 2*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Có Q truy vấn, truy vấn thứ i (i \le Q) có dạng:"*
+  - `dtqg_ninhbinh2025_bai6` — **Chọn ĐTQG Ninh Bình 2025 - Bài 6: TRUY VẤN** (*Kỳ thi chọn ĐTQG Ninh Bình năm 2025 Ngày 2*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Với truy vấn loại 1 u x thì 1 \le u \le n, 1 \le x \le 10^9; với truy vấn loại 2 L R thì 1 \le L \le R \le n; - Các số trên một dòng cách nhau bởi dấu cách."*
+  - `dtqg_ninhbinh2026_bai3` — **ĐTQG Ninh Bình 2026 - Bài 3: TREE** (*Kỳ thi chọn ĐTQG Ninh Bình năm 2026 Ngày 2*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho một cây gồm $N$ đỉnh, các đỉnh được đánh số từ $1$ đến $N$, gốc tại đỉnh $1$."*
+  - `dtqg_cantho2025_b3` — **ĐTQG Cần Thơ 2025 - Bài 3: Sơ đồ quản lý** (*Kỳ thi chọn ĐTQG Cần Thơ năm 2025*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Một doanh nghiệp có n nhân viên được đánh thứ tự từ 1 đến n, nhân viên thứ i có một chỉ số t i, cho biết thời gian ra quyết định của nhân viên là thời gian trung bình mà nhân viên thứ i này cần có…"*
+
 ### Đồ thị: DFS/BFS, Lưới, Liên thông & Hai phía (`graph_traversal`)
 
-- **Tần suất:** 59 bài (6% kho đề; Primary: 35 | THCS/TS10: 7 | HSG THPT: 6 | ĐTQG/VOI: 46)
+- **Tần suất:** 56 bài (5.7% kho đề; Primary: 34 | THCS/TS10: 7 | HSG THPT: 5 | ĐTQG/VOI: 44)
 - **Bài học liên kết:** Bài 3-4, Bài 3-5
-- **Từ khóa thật:** di chuyển 4/8 hướng trên lưới / mê cung (BFS) (28) · đỉnh và cạnh đồ thị (24) · thành phần liên thông / vùng liên thông (11) · đồ thị hai phía / chu trình / tô màu 2 màu (7)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (45 bài); Truy vấn đoạn / điểm (Online / Offline) (17 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (15 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (12 bài); MinMax / MaxMin (lớn nhất có thể nhỏ nhất) (9 bài)
+- **Từ khóa thật:** di chuyển 4/8 hướng trên lưới / mê cung (BFS) (28) · đỉnh và cạnh đồ thị (24) · thành phần liên thông / vùng liên thông (10) · đồ thị hai phía / chu trình / tô màu 2 màu (6)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (44 bài); Truy vấn đoạn / điểm (Online / Offline) (14 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (13 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (10 bài); MinMax / MaxMin (lớn nhất có thể nhỏ nhất) (8 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs Đường đi ngắn nhất (graph_shortest_path):* Cạnh không có trọng số (hoặc mọi trọng số bằng 1) nên BFS là đủ, không cần Dijkstra.
   - *vs QHĐ lưới 2D (dp_grid_interval_matrix):* Được di chuyển tự do 4 hướng (có thể quay lại/rẽ vòng) thay vì chỉ đi sang phải hoặc xuống dưới.
@@ -506,8 +554,8 @@
   - **Sub 2 (Medium)** (`V, E <= 2*10^5`, `O(V + E)`): BFS 1 lượt / Multi-source BFS bằng queue, đánh dấu khi push.
   - **Sub 3 (Full)** (`Đồ thị trạng thái V*K <= 10^6`, `O((V + E) * K)`): BFS/0-1 BFS trên cặp trạng thái (u, state) với deque.
 - **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (9 bài thực tế): Tìm độ cao/thời gian tối thiểu để vẫn còn đường đi từ S đến T. | *Thứ tự code:* Chặt nhị phân ngưỡng X bên ngoài, gọi BFS kiểm tra liên thông bên trong.
-  - **+ Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford)** (10 bài thực tế): Vừa cần đếm vùng liên thông vừa tìm đường ngắn nhất có trọng số. | *Thứ tự code:* Nén thành phần 0-cost bằng BFS/DSU rồi chạy Dijkstra.
+  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (8 bài thực tế): Tìm độ cao/thời gian tối thiểu để vẫn còn đường đi từ S đến T. | *Thứ tự code:* Chặt nhị phân ngưỡng X bên ngoài, gọi BFS kiểm tra liên thông bên trong.
+  - **+ Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford)** (8 bài thực tế): Vừa cần đếm vùng liên thông vừa tìm đường ngắn nhất có trọng số. | *Thứ tự code:* Nén thành phần 0-cost bằng BFS/DSU rồi chạy Dijkstra.
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Loang trên lưới (đếm đảo, diện tích vùng liên thông lớn nhất), tìm đường ngắn nhất trong mê cung.
   - *HSG THPT:* BFS đa nguồn (multi-source BFS), kiểm tra đồ thị hai phía, tìm chu trình trên đồ thị vô hướng/có hướng.
@@ -532,10 +580,10 @@
 
 ### Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford) (`graph_shortest_path`)
 
-- **Tần suất:** 55 bài (5.6% kho đề; Primary: 38 | THCS/TS10: 0 | HSG THPT: 10 | ĐTQG/VOI: 45)
+- **Tần suất:** 54 bài (5.5% kho đề; Primary: 31 | THCS/TS10: 0 | HSG THPT: 9 | ĐTQG/VOI: 45)
 - **Bài học liên kết:** Bài 3-6
-- **Từ khóa thật:** cạnh có trọng số / độ dài / chi phí di chuyển (47) · đường đi ngắn nhất có trọng số (Dijkstra) (19)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (38 bài); Đường đi ngắn nhất / Chi phí di chuyển nhỏ nhất (20 bài); Truy vấn đoạn / điểm (Online / Offline) (19 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (14 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (7 bài)
+- **Từ khóa thật:** cạnh có trọng số / độ dài / chi phí di chuyển (46) · đường đi ngắn nhất có trọng số (Dijkstra) (19)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (37 bài); Đường đi ngắn nhất / Chi phí di chuyển nhỏ nhất (20 bài); Truy vấn đoạn / điểm (Online / Offline) (18 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (14 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (7 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs BFS không trọng số (graph_traversal):* Các cạnh có trọng số/chi phí/thời gian khác nhau nên BFS thường sẽ cho kết quả sai.
   - *vs Cây khung nhỏ nhất (graph_mst):* Tối ưu tổng trọng số đường đi từ S đến T (hoặc từ S tới mọi đỉnh), không phải tổng trọng số mạng lưới nối toàn bộ đỉnh.
@@ -554,8 +602,8 @@
   - **Sub 2 (Medium)** (`V, E <= 2*10^5, K = 0`, `O((V + E) log V)`): Dijkstra chuẩn với Min-Heap priority_queue.
   - **Sub 3 (Full)** (`V, E <= 2*10^5, K <= 10`, `O(K(V + E) log(KV))`): Dijkstra phân tầng dist[u][k] hoặc Dijkstra 2 chiều.
 - **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Mô phỏng & Cài đặt cẩn thận** (11 bài thực tế): Mô phỏng thêm ràng buộc thời gian mở cửa/chờ đèn tại mỗi đỉnh. | *Thứ tự code:* Viết hàm tính thời điểm đến tiếp theo ngay trong bước thư giãn cạnh của Dijkstra.
-  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (5 bài thực tế): Tìm sức chứa bình xăng/vận tốc nhỏ nhất để đến đích kịp giờ T. | *Thứ tự code:* Chặt nhị phân tham số bên ngoài, chạy Dijkstra kiểm tra dist[n] <= T.
+  - **+ Mô phỏng & Cài đặt cẩn thận** (10 bài thực tế): Mô phỏng thêm ràng buộc thời gian mở cửa/chờ đèn tại mỗi đỉnh. | *Thứ tự code:* Viết hàm tính thời điểm đến tiếp theo ngay trong bước thư giãn cạnh của Dijkstra.
+  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (4 bài thực tế): Tìm sức chứa bình xăng/vận tốc nhỏ nhất để đến đích kịp giờ T. | *Thứ tự code:* Chặt nhị phân tham số bên ngoài, chạy Dijkstra kiểm tra dist[n] <= T.
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Hiếm xuất hiện trực tiếp; chủ yếu ở mức BFS lưới hoặc Dijkstra cơ bản đồ thị nhỏ.
   - *HSG THPT:* Dijkstra chuẩn + truy vết đường đi, Dijkstra 2 chiều (từ S và từ T gặp nhau tại cạnh/đỉnh trung gian).
@@ -578,108 +626,12 @@
   - `dtqg_nghean2026_bai6` — **ĐTQG Nghệ An 2026 - Bài 6: Taxi Ở Lâm Đồng** (*Kỳ thi chọn ĐTQG Nghệ An năm 2026 Ngày 2*): Rèn nhận diện đồ thị: đường đi ngắn nhất (dijkstra, 0-1 bfs, floyd, bellman-ford) ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Một chuyến taxi luôn đi theo đường đi ngắn nhất giữa hai thành phố đầu mút của nó; trên cây, đường đi này là duy nhất."*
   - `dtqg_quangngai2026_bai6` — **ĐTQG Quảng Ngãi 2026 - Bài 6: CUUHO** (*Kỳ thi chọn ĐTQG Quảng Ngãi năm 2026 Ngày 2*): Rèn nhận diện đồ thị: đường đi ngắn nhất (dijkstra, 0-1 bfs, floyd, bellman-ford) ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"Một khu vực có $n$ thành phố (đánh số 1 đến $n$) và $m$ con đường hai chiều, đường thứ $i$ nối hai thành phố $u i,v i$ với thời gian di chuyển $w i$ (nguyên dương), mạng lưới đường liên thông và…"*
 
-### CTDL: Segment Tree / Lazy Propagation & Sparse Table (`ds_segtree_sparse`)
-
-- **Tần suất:** 52 bài (5.3% kho đề; Primary: 35 | THCS/TS10: 10 | HSG THPT: 7 | ĐTQG/VOI: 35)
-- **Bài học liên kết:** Bài 3-10, Bài 3-12, Bài 3-13
-- **Từ khóa thật:** truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn) (43) · truy vấn đoạn [L, R] + cập nhật điểm/đoạn (12)
-- **Dạng câu hỏi thường gặp:** Truy vấn đoạn / điểm (Online / Offline) (52 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (28 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (17 bài); Tính tổng / tích / số cách chia dư Modulo (6 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (6 bài)
-- **Phân biệt với dạng dễ nhầm:**
-  - *vs Fenwick Tree / BIT (ds_bit_compress):* Truy vấn không có phép nghịch đảo (min, max, gcd, max subarray sum) hoặc cần cập nhật đoạn phức tạp (gán + cộng).
-  - *vs Mảng cộng dồn (prefix_diff):* Có xen kẽ cập nhật giá trị và truy vấn đoạn (online), mảng cộng dồn tĩnh không xử lý được.
-- **Điều kiện tiên quyết (Preconditions):**
-  - Phép gộp merge(leftNode, rightNode) phải có tính kết hợp (associative).
-  - Với Sparse Table O(1), mảng phải TĨNH và phép toán phải lũy đẳng (idempotent: min, max, gcd, AND, OR).
-- **Bẫy từ khóa giả (False Triggers):**
-  - *Q truy vấn tăng đoạn [L, R] thêm X rồi in mảng sau cùng:* Không có truy vấn hỏi xen kẽ online -> cài Lazy Segment Tree tốn thời gian không cần thiết. → **Hướng thật:** Dùng Mảng hiệu (prefix_diff) chỉ 5 dòng code O(N + Q).
-  - *Q truy vấn đếm số giá trị phân biệt trong [L, R] không cập nhật:* Segment Tree thường không gộp được số lượng phần tử phân biệt trong O(1). → **Hướng thật:** Dùng Offline sort theo R + BIT hoặc Thuật toán Mo.
-- **Vỏ bọc đề thi (Story Disguises):**
-  - *Hệ thống đèn trang trí bật/tắt cả dãy từ L đến R và đếm số đèn sáng* → Lazy Segment Tree với nhãn đảo bit (flip XOR 1): st[id] = len - st[id].
-  - *Quản lý ghế trống rạp phim: đặt nhóm K ghế liên tiếp đầu tiên còn trống* → Segment Tree lưu maxPref/maxSuff/maxSub + Walk on SegTree O(log N).
-  - *Lịch sử thay đổi giá chứng khoán, hỏi biên độ/tổng lớn nhất đoạn [L, R]* → Segment Tree struct Node 4 trường (sum, pref, suff, best).
-- **Thang ăn điểm Subtask (Subtask Ladder):**
-  - **Sub 1 (Brute)** (`N, Q <= 2000`, `O(N * Q)`): Duyệt trực tiếp for từ L đến R cho mỗi cập nhật/truy vấn.
-  - **Sub 2 (Medium)** (`Không cập nhật, N, Q <= 2*10^5`, `O(N log N + Q)`): Sparse Table RMQ O(1) hoặc Prefix Sum.
-  - **Sub 3 (Full)** (`Cập nhật + hỏi online N, Q <= 2*10^5`, `O((N + Q) log N)`): Segment Tree mảng 4*N (kèm Lazy Propagation nếu cập nhật đoạn).
-- **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD** (4 bài thực tế): Cập nhật giá trị cây con gốc u hoặc đường đi (u, v) trên cây. | *Thứ tự code:* Chạy Euler Tour (hoặc HLD) ánh xạ đỉnh sang chỉ số 1D -> dùng Lazy Segment Tree.
-  - **+ CTDL: Fenwick Tree (BIT) & Rời rạc hóa** (1 bài thực tế): Chỉ số/tọa độ truy vấn lớn tới 10^9. | *Thứ tự code:* Nén tọa độ toàn bộ điểm cập nhật và truy vấn trước khi build Segment Tree.
-- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
-  - *THCS/TS10:* Chủ yếu ăn subtask N, Q <= 5000 hoặc dùng Sparse Table / SegTree điểm cơ bản.
-  - *HSG THPT:* Segment Tree gộp struct Node (max prefix/suffix/subarray), Lazy Propagation tăng/gán đoạn.
-  - *ĐTQG/VOI:* Segment Tree kết hợp Euler Tour, chặt nhị phân trên cây phân đoạn (walk on SegTree O(log N)), hoặc Persistent IT.
-- **Bẫy WA/TLE/RTE hay gặp:**
-  - Cấp phát mảng cây kích thước 2*N thay vì 4*N gây ghi đè bộ nhớ (RTE/WA khó hiểu).
-  - Quên gọi pushDown(id) ở đầu cả hàm update lẫn hàm query trong Lazy Propagation.
-  - Trả về phần tử trung hòa sai (ví dụ trả 0 cho truy vấn tìm Max khi mảng có số âm; phải trả -4e18).
-- **Quy trình luyện sâu:**
-  1. Tách rõ hàm merge(Node a, Node b) và đặt phần tử trung hòa NEUTRAL riêng biệt.
-  2. Luyện mẫu Lazy Propagation hỗ trợ đồng thời gán đoạn (hasAssign) và cộng đoạn (addVal).
-  3. Luôn stress-test Segment Tree với vòng for O(N) trên N = 50, Q = 200 (có cả số âm và biên L = R).
-- **Đề thật CPPro tiêu biểu:**
-  - `hsg9_thainguyen2026_b4` — **HSG9 Thái Nguyên 2026 - Bài 4: Quản lí lịch học thông minh** (*Kỳ thi chọn Học sinh giỏi THCS Tỉnh Thái Nguyên 2026*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Yêu cầu: Có q truy vấn, mỗi truy vấn cho biết thời gian rảnh của học viên là t giây."*
-  - `ts10_khanhhoa2026_bai5` — **TS10 Khánh Hoà 2026 - Bài 5: Mã nghi vấn** (*Tuyển sinh vào 10 Tỉnh Khánh Hoà - năm 2026*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Hệ thống ghi nhận q truy vấn, mỗi truy vấn gồm hai số nguyên L, R."*
-  - `hsg12_thainguyen2026_b3` — **HSG12 Thái Nguyên 2026 - Bài 3: Tối ưu hàm** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Thái Nguyên 2026*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức HSG THPT (quad <=5000). | Trích dẫn: *"Sau khi cập nhật a[2]=6, tổ hợp chỉ số (1,2,3) cho giá trị lớn nhất ở truy vấn tiếp theo: 1\times2+2\times6+4\times5=34."*
-  - `prevoi2027_b1` — **PREVOI Hải Phòng 2027 - Bài 1: Hàng không** (*PREVOI Hải Phòng 2027 – Ngày 2*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức HSG THPT (linear <=1e6+). | Trích dẫn: *"Một liên minh hàng không quốc tế quản lý mạng lưới gồm N sân bay (được đánh số từ 1 đến N)."*
-  - `dtqg_angiang2026_bai4` — **ĐTQG An Giang 2026 - Vòng 2 - Bài 4: SUM** (*Kỳ thi chọn ĐTQG An Giang năm 2026 - Vòng 2 - Ngày 2*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Có Q truy vấn, truy vấn thứ i (i \le Q) có dạng:"*
-  - `dtqg_ninhbinh2025_bai6` — **Chọn ĐTQG Ninh Bình 2025 - Bài 6: TRUY VẤN** (*Kỳ thi chọn ĐTQG Ninh Bình năm 2025 Ngày 2*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Với truy vấn loại 1 u x thì 1 \le u \le n, 1 \le x \le 10^9; với truy vấn loại 2 L R thì 1 \le L \le R \le n; - Các số trên một dòng cách nhau bởi dấu cách."*
-  - `dtqg_cantho2025_b3` — **ĐTQG Cần Thơ 2025 - Bài 3: Sơ đồ quản lý** (*Kỳ thi chọn ĐTQG Cần Thơ năm 2025*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Một doanh nghiệp có n nhân viên được đánh thứ tự từ 1 đến n, nhân viên thứ i có một chỉ số t i, cho biết thời gian ra quyết định của nhân viên là thời gian trung bình mà nhân viên thứ i này cần có…"*
-  - `dtqg_dongthap2026_b3` — **Chọn ĐTQG Đồng Tháp 2026 - Bài 3** (*Kỳ thi chọn ĐTQG Đồng Tháp năm 2026 Ngày 2*): Rèn nhận diện ctdl: segment tree / lazy propagation & sparse table ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho hai mảng $a 1,a 2,\ldots,a n$ và $b 1,b 2,\ldots,b n$."*
-
-### Mảng cộng dồn 1D/2D & Mảng hiệu (`prefix_diff`)
-
-- **Tần suất:** 49 bài (4.9% kho đề; Primary: 22 | THCS/TS10: 13 | HSG THPT: 9 | ĐTQG/VOI: 27)
-- **Bài học liên kết:** Bài 2-2
-- **Từ khóa thật:** tăng tất cả phần tử trên đoạn [L, R] thêm X (21) · hình chữ nhật con / tổng ma trận con 2D (13) · tổng đoạn [L, R] / dãy con liên tiếp (12) · tổng chia hết cho K / tổng bằng S (5)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (34 bài); Truy vấn đoạn / điểm (Online / Offline) (13 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (11 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (10 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (9 bài)
-- **Phân biệt với dạng dễ nhầm:**
-  - *vs Segment Tree (ds_segtree_sparse):* Tất cả cập nhật đoạn diễn ra TRƯỚC khi truy vấn (offline), hoặc mảng hoàn toàn tĩnh.
-  - *vs Hai con trỏ (two_pointers):* Mảng có số âm nên tổng đoạn không đơn điệu; dùng prefix sum + map/min_pref thay cho hai con trỏ.
-- **Điều kiện tiên quyết (Preconditions):**
-  - Phép toán phải có nghịch đảo (tổng cộng/trừ hoặc XOR).
-  - Với Mảng hiệu, tất cả lệnh cập nhật đoạn đều xử lý xong trước khi đọc kết quả.
-- **Bẫy từ khóa giả (False Triggers):**
-  - *cập nhật 1 phần tử và hỏi tổng đoạn xen kẽ nhau:* Mảng cộng dồn tĩnh phải xây lại O(N) mỗi khi cập nhật -> TLE. → **Hướng thật:** Chuyển sang Fenwick Tree (BIT) hoặc Segment Tree.
-  - *tìm min/max trên đoạn [L, R]:* Phép min/max không có phép trừ ngược nên không thể lấy pref[r] - pref[l-1]. → **Hướng thật:** Dùng Sparse Table (tĩnh) hoặc Segment Tree.
-- **Vỏ bọc đề thi (Story Disguises):**
-  - *Đặt N khung ảnh / quét vùng nắng trên sân chữ nhật, tìm vùng nhận nhiều nắng nhất* → Mảng hiệu 2D đánh dấu 4 góc (+1, -1, -1, +1) rồi cộng dồn 2 chiều.
-  - *Chọn đoạn liên tiếp chia hết cho K ngày để tổng điểm tròn bội K* → Đếm số cặp tiền tố có cùng số dư ((pref[i] % K) + K) % K.
-  - *Cắt bớt 1 đoạn ở giữa dãy sao cho phần còn lại đạt tối ưu* → Ghép mảng tiền tố [1..l-1] với mảng hậu tố [r+1..n].
-- **Thang ăn điểm Subtask (Subtask Ladder):**
-  - **Sub 1 (Brute)** (`N, Q <= 2000`, `O(N * Q)`): Tính tổng bằng vòng for trực tiếp từ L đến R.
-  - **Sub 2 (Medium)** (`N <= 10^5, 1D`, `O(N + Q)`): Mảng cộng dồn 1D long long 1-based hoặc mảng hiệu 1D.
-  - **Sub 3 (Full)** (`N, M <= 2000 (2D) hoặc kết hợp Map`, `O(N * M + Q)`): Cộng dồn 2D / nén 2 hàng + Kadane / Prefix Sum + Map đếm đoạn.
-- **Combo Playbook (Phối hợp thuật toán):**
-  - **+ QHĐ Đếm cấu hình & Digit DP (Chữ số)** (4 bài thực tế): Tối ưu chuyển trạng thái DP cộng tổng trên đoạn [l, r]. | *Thứ tự code:* Dựng mảng cộng dồn hàng DP trước để mỗi trạng thái tính trong O(1).
-  - **+ Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound)** (1 bài thực tế): Mảng không âm, tìm đoạn ngắn nhất từ i có tổng >= S. | *Thứ tự code:* Xây pref[] tăng dần rồi gọi lower_bound(pref[i-1] + S).
-- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
-  - *THCS/TS10:* Tổng đoạn [L, R], đếm đoạn có tổng chia hết cho K (lưu tần suất pref[i] % K).
-  - *HSG THPT:* Cộng dồn 2D tìm hình chữ nhật con tổng lớn nhất (nén 2 hàng + Kadane O(N^2 * M)), mảng hiệu 2D.
-  - *ĐTQG/VOI:* Cộng dồn bậc 2 (cộng cấp số cộng trên đoạn), hoặc làm tiền xử lý cho DP và Binary Search.
-- **Bẫy WA/TLE/RTE hay gặp:**
-  - Dùng int cho mảng pref[] khi N = 10^5, a[i] = 10^9 gây tràn số ngay từ chỉ số đầu.
-  - Tính phần dư số âm pref[i] % K ra số âm trong C++; phải chuẩn hóa ((pref[i] % K) + K) % K.
-  - Quên cộng 1 vào phần tử r+1 (cần mảng diff kích thước N + 2) gây truy cập ngoài biên.
-- **Quy trình luyện sâu:**
-  1. Luôn dùng chỉ số 1-based cho cả Prefix Sum 1D/2D và Difference Array để tránh rẽ nhánh l == 0.
-  2. Tự chứng minh công thức bù trừ 2D bằng hình vẽ 4 hình chữ nhật lồng nhau.
-  3. Luyện bài đếm đoạn tổng bằng S (dùng map<ll, int> cnt; cnt[0] = 1) có chứa số âm và số 0.
-- **Đề thật CPPro tiêu biểu:**
-  - `ts10_hatinh2025_bai4` — **TS10 Hà Tĩnh 2025 - Bài 4: Đoạn con lớn nhất** (*Tuyển Sinh vào 10 Tỉnh Hà Tĩnh - Năm 2025*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức THCS/TS10 (linear <=1e6+). | Trích dẫn: *"<p Các đoạn con liên tiếp có độ dài bằng 2:<br/ 3, -2 có tổng bằng 1<br/ -2, 5 có tổng bằng 3<br/ 5, -1 có tổng bằng 4<br/ -1, 6 có tổng bằng 5<br/ Các đoạn con liên tiếp có độ dài bằng 3:<br/ 3,…"*
-  - `hsg9_hanoi2026_b4` — **HSG9 Hà Nội 2026 - Bài 4: Xóa đoạn** (*Kỳ thi chọn Học sinh giỏi THCS Thành Phố Hà Nội 2026*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức THCS/TS10 (math >=1e9). | Trích dẫn: *"Nếu không cần xóa đoạn nào thì kết quả là 0, nếu không có cách xóa thỏa mãn thì kết quả là -1."*
-  - `hsg12_dongnai2026_bangb_b4` — **HSG12 Đồng Nai 2026 - Bài 4: Số nguyên tố (Bảng B)** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Đồng Nai 2026 (Bảng B)*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Cô cho các bạn hai số nguyên dương <code class="language-math math-inline" N</code và <code class="language-math math-inline" M</code , các bạn có nhiệm vụ tìm tất cả các số nguyên tố từ <code…"*
-  - `olympic_vnu2026_b1` — **Olympic ĐHQGHN 2026 - Bài 1: Tháp lũy thừa** (*Đề thi Olympic bậc THPT Đại học Quốc gia Hà Nội năm 2026*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức HSG THPT (math >=1e9). | Trích dẫn: *"Tháp lũy thừa cơ số n, chiều cao h, ký hiệu là T(n,h), được định nghĩa như sau:"*
-  - `dtqg_cantho2026_bai2` — **ĐTQG Cần Thơ 2026 - Bài 2: Chia cụm dự án** (*Kỳ thi chọn ĐTQG Cần Thơ năm 2026*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Lợi nhuận của cụm gồm các dự án từ $l$ đến $r$ $(1 \le l \le r \le n)$ được tính bằng công thức sau:"*
-  - `dtqg_angiang2025_bai6` — **ĐTQG An Giang 2025 - Bài 6** (*Kỳ thi chọn ĐTQG An Giang năm 2025 Ngày 2*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Alice đang mô phỏng một hệ thống rất phức tạp gồm N đoạn [L i, R i]."*
-  - `dtqg_gialai2025_bai2` — **ĐTQG Gia Lai 2025 - Bài 2: Xây dựng tuyến đường giao thông** (*Kỳ thi chọn ĐTQG Gia Lai năm 2025 Ngày 2*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Mỗi yêu cầu của lãnh đạo có thể thực hiện một trong ba loại công việc sau:"*
-  - `dtqg_lamdong2025_b2` — **ĐTQG Lâm Đồng 2025 - Bài 2: Kinh doanh cà phê** (*Kỳ thi chọn ĐTQG Lâm Đồng năm 2025*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khoảng cách giữa hai phường u và v là độ dài của đường đi ngắn nhất từ u đến v."*
-
 ### Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi) (`geometry`)
 
-- **Tần suất:** 48 bài (4.8% kho đề; Primary: 42 | THCS/TS10: 7 | HSG THPT: 4 | ĐTQG/VOI: 37)
+- **Tần suất:** 50 bài (5.1% kho đề; Primary: 42 | THCS/TS10: 7 | HSG THPT: 4 | ĐTQG/VOI: 39)
 - **Bài học liên kết:** Bài 4-12
-- **Từ khóa thật:** tọa độ Oxy / tam giác / đa giác / diện tích (25) · hình tròn / đoạn thẳng cắt nhau / thẳng hàng (21) · hình chữ nhật trên mặt phẳng tọa độ (16)
-- **Dạng câu hỏi thường gặp:** Hình học / Diện tích / Giao điểm / Bao lồi (39 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (35 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (10 bài); Chia nhóm / Phân hoạch / Xếp lịch (10 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (8 bài)
+- **Từ khóa thật:** tọa độ Oxy / tam giác / đa giác / diện tích (28) · hình tròn / đoạn thẳng cắt nhau / thẳng hàng (21) · hình chữ nhật trên mặt phẳng tọa độ (16)
+- **Dạng câu hỏi thường gặp:** Hình học / Diện tích / Giao điểm / Bao lồi (41 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (36 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (12 bài); Chia nhóm / Phân hoạch / Xếp lịch (10 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (9 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs Sweep Line / Tham lam 1D (greedy_sort_interval):* Bài toán có đủ 2 chiều (x, y), diện tích, góc, giao đoạn thẳng hoặc bao lồi.
   - *vs Đồ thị (graph_shortest_path):* Khoảng cách là Euclid/Manhattan trong mặt phẳng Oxy chứ không phải cạnh rời rạc cho trước.
@@ -722,9 +674,57 @@
   - `dtqg_ninhbinh2026_bai5` — **ĐTQG Ninh Bình 2026 - Bài 5: CIRCUIT** (*Kỳ thi chọn ĐTQG Ninh Bình năm 2026 Ngày 2*): Rèn nhận diện hình học tính toán (2d, diện tích, giao điểm & bao lồi) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Trong hệ trục tọa độ Decartes vuông góc $Oxy$, xét góc phần tư thứ I."*
   - `dtqg_phutho2026_bai2` — **ĐTQG Phú Thọ 2026 - Bài 2: Quy hoạch** (*Kỳ thi chọn ĐTQG Phú Thọ năm 2026 Ngày 2*): Rèn nhận diện hình học tính toán (2d, diện tích, giao điểm & bao lồi) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Phòng quy hoạch đô thị sử dụng hệ trục tọa độ $Oxy$ để mô hình hóa phần đất quản lý."*
 
+### Mảng cộng dồn 1D/2D & Mảng hiệu (`prefix_diff`)
+
+- **Tần suất:** 49 bài (4.9% kho đề; Primary: 22 | THCS/TS10: 13 | HSG THPT: 9 | ĐTQG/VOI: 27)
+- **Bài học liên kết:** Bài 2-2
+- **Từ khóa thật:** tăng tất cả phần tử trên đoạn [L, R] thêm X (21) · hình chữ nhật con / tổng ma trận con 2D (13) · tổng đoạn [L, R] / dãy con liên tiếp (12) · tổng chia hết cho K / tổng bằng S (5)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (34 bài); Truy vấn đoạn / điểm (Online / Offline) (13 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (11 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (10 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (9 bài)
+- **Phân biệt với dạng dễ nhầm:**
+  - *vs Segment Tree (ds_segtree_sparse):* Tất cả cập nhật đoạn diễn ra TRƯỚC khi truy vấn (offline), hoặc mảng hoàn toàn tĩnh.
+  - *vs Hai con trỏ (two_pointers):* Mảng có số âm nên tổng đoạn không đơn điệu; dùng prefix sum + map/min_pref thay cho hai con trỏ.
+- **Điều kiện tiên quyết (Preconditions):**
+  - Phép toán phải có nghịch đảo (tổng cộng/trừ hoặc XOR).
+  - Với Mảng hiệu, tất cả lệnh cập nhật đoạn đều xử lý xong trước khi đọc kết quả.
+- **Bẫy từ khóa giả (False Triggers):**
+  - *cập nhật 1 phần tử và hỏi tổng đoạn xen kẽ nhau:* Mảng cộng dồn tĩnh phải xây lại O(N) mỗi khi cập nhật -> TLE. → **Hướng thật:** Chuyển sang Fenwick Tree (BIT) hoặc Segment Tree.
+  - *tìm min/max trên đoạn [L, R]:* Phép min/max không có phép trừ ngược nên không thể lấy pref[r] - pref[l-1]. → **Hướng thật:** Dùng Sparse Table (tĩnh) hoặc Segment Tree.
+- **Vỏ bọc đề thi (Story Disguises):**
+  - *Đặt N khung ảnh / quét vùng nắng trên sân chữ nhật, tìm vùng nhận nhiều nắng nhất* → Mảng hiệu 2D đánh dấu 4 góc (+1, -1, -1, +1) rồi cộng dồn 2 chiều.
+  - *Chọn đoạn liên tiếp chia hết cho K ngày để tổng điểm tròn bội K* → Đếm số cặp tiền tố có cùng số dư ((pref[i] % K) + K) % K.
+  - *Cắt bớt 1 đoạn ở giữa dãy sao cho phần còn lại đạt tối ưu* → Ghép mảng tiền tố [1..l-1] với mảng hậu tố [r+1..n].
+- **Thang ăn điểm Subtask (Subtask Ladder):**
+  - **Sub 1 (Brute)** (`N, Q <= 2000`, `O(N * Q)`): Tính tổng bằng vòng for trực tiếp từ L đến R.
+  - **Sub 2 (Medium)** (`N <= 10^5, 1D`, `O(N + Q)`): Mảng cộng dồn 1D long long 1-based hoặc mảng hiệu 1D.
+  - **Sub 3 (Full)** (`N, M <= 2000 (2D) hoặc kết hợp Map`, `O(N * M + Q)`): Cộng dồn 2D / nén 2 hàng + Kadane / Prefix Sum + Map đếm đoạn.
+- **Combo Playbook (Phối hợp thuật toán):**
+  - **+ QHĐ Đếm cấu hình & Digit DP (Chữ số)** (4 bài thực tế): Tối ưu chuyển trạng thái DP cộng tổng trên đoạn [l, r]. | *Thứ tự code:* Dựng mảng cộng dồn hàng DP trước để mỗi trạng thái tính trong O(1).
+  - **+ Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound)** (2 bài thực tế): Mảng không âm, tìm đoạn ngắn nhất từ i có tổng >= S. | *Thứ tự code:* Xây pref[] tăng dần rồi gọi lower_bound(pref[i-1] + S).
+- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
+  - *THCS/TS10:* Tổng đoạn [L, R], đếm đoạn có tổng chia hết cho K (lưu tần suất pref[i] % K).
+  - *HSG THPT:* Cộng dồn 2D tìm hình chữ nhật con tổng lớn nhất (nén 2 hàng + Kadane O(N^2 * M)), mảng hiệu 2D.
+  - *ĐTQG/VOI:* Cộng dồn bậc 2 (cộng cấp số cộng trên đoạn), hoặc làm tiền xử lý cho DP và Binary Search.
+- **Bẫy WA/TLE/RTE hay gặp:**
+  - Dùng int cho mảng pref[] khi N = 10^5, a[i] = 10^9 gây tràn số ngay từ chỉ số đầu.
+  - Tính phần dư số âm pref[i] % K ra số âm trong C++; phải chuẩn hóa ((pref[i] % K) + K) % K.
+  - Quên cộng 1 vào phần tử r+1 (cần mảng diff kích thước N + 2) gây truy cập ngoài biên.
+- **Quy trình luyện sâu:**
+  1. Luôn dùng chỉ số 1-based cho cả Prefix Sum 1D/2D và Difference Array để tránh rẽ nhánh l == 0.
+  2. Tự chứng minh công thức bù trừ 2D bằng hình vẽ 4 hình chữ nhật lồng nhau.
+  3. Luyện bài đếm đoạn tổng bằng S (dùng map<ll, int> cnt; cnt[0] = 1) có chứa số âm và số 0.
+- **Đề thật CPPro tiêu biểu:**
+  - `ts10_hatinh2025_bai4` — **TS10 Hà Tĩnh 2025 - Bài 4: Đoạn con lớn nhất** (*Tuyển Sinh vào 10 Tỉnh Hà Tĩnh - Năm 2025*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức THCS/TS10 (linear <=1e6+). | Trích dẫn: *"<p Các đoạn con liên tiếp có độ dài bằng 2:<br/ 3, -2 có tổng bằng 1<br/ -2, 5 có tổng bằng 3<br/ 5, -1 có tổng bằng 4<br/ -1, 6 có tổng bằng 5<br/ Các đoạn con liên tiếp có độ dài bằng 3:<br/ 3,…"*
+  - `hsg9_hanoi2026_b4` — **HSG9 Hà Nội 2026 - Bài 4: Xóa đoạn** (*Kỳ thi chọn Học sinh giỏi THCS Thành Phố Hà Nội 2026*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức THCS/TS10 (math >=1e9). | Trích dẫn: *"Nếu không cần xóa đoạn nào thì kết quả là 0, nếu không có cách xóa thỏa mãn thì kết quả là -1."*
+  - `hsg12_dongnai2026_bangb_b4` — **HSG12 Đồng Nai 2026 - Bài 4: Số nguyên tố (Bảng B)** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Đồng Nai 2026 (Bảng B)*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Cô cho các bạn hai số nguyên dương <code class="language-math math-inline" N</code và <code class="language-math math-inline" M</code , các bạn có nhiệm vụ tìm tất cả các số nguyên tố từ <code…"*
+  - `olympic_vnu2026_b1` — **Olympic ĐHQGHN 2026 - Bài 1: Tháp lũy thừa** (*Đề thi Olympic bậc THPT Đại học Quốc gia Hà Nội năm 2026*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức HSG THPT (math >=1e9). | Trích dẫn: *"Tháp lũy thừa cơ số n, chiều cao h, ký hiệu là T(n,h), được định nghĩa như sau:"*
+  - `dtqg_cantho2026_bai2` — **ĐTQG Cần Thơ 2026 - Bài 2: Chia cụm dự án** (*Kỳ thi chọn ĐTQG Cần Thơ năm 2026*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Lợi nhuận của cụm gồm các dự án từ $l$ đến $r$ $(1 \le l \le r \le n)$ được tính bằng công thức sau:"*
+  - `dtqg_angiang2025_bai6` — **ĐTQG An Giang 2025 - Bài 6** (*Kỳ thi chọn ĐTQG An Giang năm 2025 Ngày 2*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Alice đang mô phỏng một hệ thống rất phức tạp gồm N đoạn [L i, R i]."*
+  - `dtqg_gialai2025_bai2` — **ĐTQG Gia Lai 2025 - Bài 2: Xây dựng tuyến đường giao thông** (*Kỳ thi chọn ĐTQG Gia Lai năm 2025 Ngày 2*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Mỗi yêu cầu của lãnh đạo có thể thực hiện một trong ba loại công việc sau:"*
+  - `dtqg_lamdong2025_b2` — **ĐTQG Lâm Đồng 2025 - Bài 2: Kinh doanh cà phê** (*Kỳ thi chọn ĐTQG Lâm Đồng năm 2025*): Rèn nhận diện mảng cộng dồn 1d/2d & mảng hiệu ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khoảng cách giữa hai phường u và v là độ dài của đường đi ngắn nhất từ u đến v."*
+
 ### Quy hoạch động cơ bản (1D & Trạng thái tuyến tính) (`dp_basic`)
 
-- **Tần suất:** 38 bài (3.8% kho đề; Primary: 23 | THCS/TS10: 10 | HSG THPT: 6 | ĐTQG/VOI: 22)
+- **Tần suất:** 38 bài (3.8% kho đề; Primary: 22 | THCS/TS10: 10 | HSG THPT: 6 | ĐTQG/VOI: 22)
 - **Bài học liên kết:** Bài 3-2
 - **Từ khóa thật:** số cách đạt trạng thái / quy hoạch động 1D (17) · chọn phần tử không kề nhau / bước nhảy 1..K (17) · chia dãy thành các đoạn tối ưu (5)
 - **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (26 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (20 bài); Hình học / Diện tích / Giao điểm / Bao lồi (8 bài); Tính tổng / tích / số cách chia dư Modulo (7 bài); MinMax / MaxMin (lớn nhất có thể nhỏ nhất) (5 bài)
@@ -747,7 +747,7 @@
   - **Sub 3 (Full)** (`N <= 2*10^5`, `O(N) / O(N log N)`): Rút gọn trạng thái xuống O(N) hoặc tối ưu chuyển bằng Deque/BIT.
 - **Combo Playbook (Phối hợp thuật toán):**
   - **+ CTDL: Ngăn xếp đơn điệu (Monotonic Stack) & Hàng đợi đơn điệu (Deque)** (1 bài thực tế): Chuyển trạng thái lấy min/max trong cửa sổ cố định [i-K, i-1]. | *Thứ tự code:* Duy trì Monotonic Deque song song vòng lặp DP để giảm O(N*K) -> O(N).
-  - **+ Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound)** (0 bài thực tế): Chọn tập đoạn có trọng số không giao nhau (Weighted Interval Scheduling). | *Thứ tự code:* Sort theo r -> dùng upper_bound tìm đoạn cuối kết thúc <= l[i] -> chuyển DP.
+  - **+ Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound)** (1 bài thực tế): Chọn tập đoạn có trọng số không giao nhau (Weighted Interval Scheduling). | *Thứ tự code:* Sort theo r -> dùng upper_bound tìm đoạn cuối kết thúc <= l[i] -> chuyển DP.
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Bậc thang, chọn phần tử không kề nhau, dãy con liên tiếp tổng lớn nhất (Kadane).
   - *HSG THPT:* QHĐ nhiều trạng thái tại vị trí i (dp[i][0/1/2]), chia dãy thành K đoạn tối ưu O(N^2).
@@ -769,6 +769,54 @@
   - `voi2005_b4` — **VOI 05 Bảng A Bài 4: Khuôn thép** (*Kỳ thi Học sinh giỏi Quốc gia 2005 Bảng B*): Rèn nhận diện quy hoạch động cơ bản (1d & trạng thái tuyến tính) ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Để chuẩn bị cho Lễ hội kỷ niệm 30 năm ngày Chiến dịch Hồ Chí Minh toàn thắng, giải phóng miền Nam, thống nhất đất nước, người ta cần gia công các loại khuôn thép có hình dạng là các hình đa giác lồi…"*
   - `voi2015_b1` — **VOI 15 Bài 1: Ruộng bậc thang** (*Kỳ thi Học sinh giỏi Quốc gia 2015 Ngày 2*): Rèn nhận diện quy hoạch động cơ bản (1d & trạng thái tuyến tính) ở mức ĐTQG/VOI (tiny <=20). | Trích dẫn: *"Khi nhìn từ trên cao xuống, ta thấy các khoang bậc thang này có hình dạng của các đa giác lồi lồng nhau."*
   - `dtqg_gialai2025_bai3` — **ĐTQG Gia Lai 2025 - Bài 3: Vòng ngọc cổ** (*Kỳ thi chọn ĐTQG Gia Lai năm 2025 Ngày 2*): Rèn nhận diện quy hoạch động cơ bản (1d & trạng thái tuyến tính) ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"- Một số nguyên duy nhất là tổng chi phí nhỏ nhất để chia chuỗi ngọc thành K đoạn."*
+
+### Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD (`tree_lca_tour`)
+
+- **Tần suất:** 38 bài (3.8% kho đề; Primary: 21 | THCS/TS10: 0 | HSG THPT: 5 | ĐTQG/VOI: 33)
+- **Bài học liên kết:** Bài 4-1, Bài 4-2, Bài 4-11
+- **Từ khóa thật:** cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường (37) · cây con gốc u (Subtree / Euler Tour / HLD) (3) · tổ tiên chung gần nhất (LCA) / đường đi trên cây (1)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (25 bài); Truy vấn đoạn / điểm (Online / Offline) (18 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (12 bài); Đường đi ngắn nhất / Chi phí di chuyển nhỏ nhất (6 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (5 bài)
+- **Phân biệt với dạng dễ nhầm:**
+  - *vs Đồ thị tổng quát (graph_traversal):* Đồ thị liên thông có đúng N đỉnh và N-1 cạnh (hoặc N thành phố, N-1 con đường) nên giữa 2 đỉnh có duy nhất 1 đường đi đơn.
+  - *vs Tree DP (dp_tree):* Đề hỏi nhiều truy vấn Q trên các cặp đỉnh (u, v) hoặc cập nhật cây con, thay vì tính 1 giá trị tối ưu toàn cục trên cây.
+- **Điều kiện tiên quyết (Preconditions):**
+  - Đồ thị liên thông có đúng N đỉnh và N - 1 cạnh (không có chu trình).
+  - Với Binary Lifting, độ sâu gốc đặt depth[root] = 1 và bảng up[N][20] đủ cho N <= 5*10^5.
+- **Bẫy từ khóa giả (False Triggers):**
+  - *trồng N cây xanh dọc đại lộ / chặt hàng cây:* Đây là "cây" thực vật xếp thành mảng 1 chiều, KHÔNG phải đồ thị dạng cây! → **Hướng thật:** Xử lý mảng 1D (Prefix Sum / Binary Search / DP).
+  - *đồ thị N đỉnh, M cạnh bất kỳ (M >= N):* Có chu trình nên không tồn tại duy nhất đường đi giữa u và v. → **Hướng thật:** Đồ thị tổng quát (BFS/Dijkstra/Tarjan) hoặc xây cây khung trước.
+- **Vỏ bọc đề thi (Story Disguises):**
+  - *Mạng lưới N thành phố nối bằng N-1 tuyến đường hai chiều, hỏi lộ trình giữa u và v* → Cây vô hướng -> LCA Binary Lifting tính khoảng cách / cạnh max.
+  - *Sơ đồ tổ chức công ty (mỗi nhân viên có 1 sếp trực tiếp), hỏi toàn bộ cấp dưới của u* → Cây có gốc -> Euler Tour biến cây con gốc u thành đoạn [tin[u], tout[u]].
+  - *Đặt trạm trung tâm sao cho khoảng cách tới điểm xa nhất là nhỏ nhất* → Trung điểm của Đường kính cây (2 lần BFS/DFS).
+- **Thang ăn điểm Subtask (Subtask Ladder):**
+  - **Sub 1 (Brute)** (`N, Q <= 2000`, `O(N * Q)`): Mỗi truy vấn (u, v) chạy DFS/nhảy từng bước lên cha.
+  - **Sub 2 (Medium)** (`Cây đường thẳng (Path)`, `O((N + Q) log N)`): Đánh số lại dọc đường thẳng rồi dùng Prefix Sum / Segment Tree 1D.
+  - **Sub 3 (Full)** (`N, Q <= 2*10^5`, `O((N + Q) log N)`): Binary Lifting LCA / Euler Tour + BIT / HLD.
+- **Combo Playbook (Phối hợp thuật toán):**
+  - **+ CTDL: Segment Tree / Lazy Propagation & Sparse Table** (9 bài thực tế): Cập nhật và truy vấn động trên cây con hoặc đường đi cây. | *Thứ tự code:* Euler Tour (hoặc HLD) tạo mảng tin[] -> quản lý bằng Segment Tree.
+  - **+ Quy hoạch động trên Cây (Tree DP & Rerooting)** (4 bài thực tế): Kết hợp kích thước cây con / độ sâu với nhảy nhị phân LCA. | *Thứ tự code:* Tính đồng thời sz[], depth[], up[][0] trong 1 lượt DFS/BFS đầu.
+- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
+  - *THCS/TS10:* Tìm đường kính cây (2 lần BFS/DFS), đếm số đỉnh trong cây con.
+  - *HSG THPT:* LCA Binary Lifting tính khoảng cách dist(u, v) = d[u] + d[v] - 2*d[lca], Euler Tour + BIT.
+  - *ĐTQG/VOI:* HLD, Centroid Decomposition, Small-to-Large (DSU on Tree), Virtual Tree.
+- **Bẫy WA/TLE/RTE hay gặp:**
+  - Đặt LOG quá nhỏ (ví dụ 17 cho N = 2*10^5, 2^17 = 131072 < 200000) khiến nhảy nhị phân thiếu tầng.
+  - Quên xử lý gốc cây khi độ sâu depth[root] = 0 (nên đặt depth[0] = 0, depth[root] = 1 để up[u][j] = 0 an toàn).
+  - DFS đệ quy trên cây hình chuỗi N = 2*10^5 gây tràn Stack nếu không tăng stack hoặc khử đệ quy.
+- **Quy trình luyện sâu:**
+  1. Thuộc lòng bộ 3 công cụ trên cây: 2-BFS Đường kính, Binary Lifting LCA, và Euler Tour tin/tout.
+  2. Kiểm tra công thức khoảng cách trên cây có trọng số bằng d[u] + d[v] - 2*d[lca(u,v)].
+  3. Sinh cây hình đường thẳng (path), cây hình sao (star) và cây nhị phân để test LCA/Euler Tour.
+- **Đề thật CPPro tiêu biểu:**
+  - `hsg12_thainguyen2026_b4` — **HSG12 Thái Nguyên 2026 - Bài 4: Hệ thống điện** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Thái Nguyên 2026*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Vì yêu cầu kỹ thuật cân bằng tải của hệ thống, việc phân chia cần có sự cân bằng số trạm biến áp trong các cụm."*
+  - `prevoi2027_b2` — **PREVOI Hải Phòng 2027 - Bài 2: Vận chuyển** (*PREVOI Hải Phòng 2027 – Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"In ra một số nguyên là giá trị nhỏ nhất có thể của tải trọng lớn nhất trên tất cả các cạnh sau khi thêm đúng một cạnh và lựa chọn đường đi cho tất cả các yêu cầu vận chuyển."*
+  - `dtqg_ninhbinh2026_bai3` — **ĐTQG Ninh Bình 2026 - Bài 3: TREE** (*Kỳ thi chọn ĐTQG Ninh Bình năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho một cây gồm $N$ đỉnh, các đỉnh được đánh số từ $1$ đến $N$, gốc tại đỉnh $1$."*
+  - `dtqg_laocai2026_bai5` — **ĐTQG Lào Cai 2026 - Bài 5: Cây con gốc v** (*Kỳ thi chọn ĐTQG Lào Cai năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho một cây có gốc là đỉnh $1$, gồm $n$ đỉnh, đỉnh $i$ mang giá trị $w[i]$."*
+  - `dtqg_langson2026_bai5` — **ĐTQG Lạng Sơn 2026 - Bài 5: Đồng bộ TEMIS** (*Kỳ thi chọn ĐTQG Lạng Sơn năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Hệ thống quản lý nội bộ gồm $N$ máy chủ được kết nối dạng cây."*
+  - `dtqg_bacninh2025_bai3` — **Chọn ĐTQG Bắc Ninh 2025 - Bài 3: Kế hoạch dự phòng** (*Kỳ thi chọn ĐTQG Bắc Ninh năm 2025 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"Yêu cầu: Kế hoạch gồm Q truy vấn thuộc một trong hai loại sau: - 1 u v : Cho biết tải trọng nhỏ nhất của các đường đi trên tuyến từ thành phố u đến thành phố v."*
+  - `dtqg_haiphong2026_bai3` — **ĐTQG Hải Phòng 2026 - Bài 3: PATH – Đường đi giao nhau trên cây** (*Kỳ thi chọn ĐTQG Hải Phòng năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cây là một đồ thị vô hướng liên thông không có chu trình."*
+  - `dtqg_hanoi2026_bai9` — **ĐTQG Hà Nội 2026 - Bài 9: Tuyến xe** (*Kỳ thi chọn ĐTQG Hà Nội năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Yêu cầu: Có $Q$ truy vấn, mỗi truy vấn cho hai số nguyên $a$ và $b$, hãy xác định xem có tồn tại ít nhất một tuyến xe đi qua cả $a$ và $b$ không (có thể đi từ $a$ tới $b$ mà không cần đổi tuyến)."*
 
 ### QHĐ Đếm cấu hình & Digit DP (Chữ số) (`dp_counting_digit`)
 
@@ -914,6 +962,53 @@
   - `dtqg_hanoi2025_bangb_b3` — **ĐTQG Hà Nội 2025 - Bài 3: Đếm đoạn con (Bảng B)** (*Kỳ thi chọn ĐTQG Hà Nội năm 2025 (Bảng B) Ngày 2*): Rèn nhận diện quy hoạch động balo (knapsack & subset sum) ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"<ul <li Gồm đúng ba loại giá trị;</li <li Số lần xuất hiện của các loại giá trị bằng nhau.</li </ul"*
   - `dtqg_khanhhoa2025_bai2` — **ĐTQG Khánh Hoà 2025 - Bài 2: VẬN CHUYỂN** (*Kỳ thi chọn ĐTQG Khánh Hoà năm 2025 Ngày 2*): Rèn nhận diện quy hoạch động balo (knapsack & subset sum) ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"Để thuận lợi cho việc bốc xếp hàng lên xe thì công ty chọn các kiện hàng liên tiếp trong dãy $a$, trong đó phải có đúng $k$ kiện hàng dễ vỡ (sức chứa của xe tối đa là $n$ kiện hàng)."*
 
+### Ad-hoc, Xây dựng nghiệm (Constructive) & Lý thuyết trò chơi (`adhoc_constructive_game`)
+
+- **Tần suất:** 24 bài (2.4% kho đề; Primary: 15 | THCS/TS10: 7 | HSG THPT: 3 | ĐTQG/VOI: 14)
+- **Bài học liên kết:** Bài 1-8, Bài 4-12
+- **Từ khóa thật:** trò chơi 2 người / chiến lược tối ưu / Nim (15) · bất biến / suy luận toán học (Ad-hoc) (8) · xây dựng dãy / cấu hình thỏa điều kiện (Constructive) (1)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (17 bài); Trò chơi 2 người chơi tối ưu (14 bài); Hình học / Diện tích / Giao điểm / Bao lồi (5 bài); Truy vấn đoạn / điểm (Online / Offline) (5 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (4 bài)
+- **Phân biệt với dạng dễ nhầm:**
+  - *vs Tham lam (greedy_sort_interval):* Không tối ưu hóa một hàm mục tiêu mà yêu cầu tìm BẤT KỲ cấu hình nào thỏa điều kiện, hoặc xác định người thắng cuộc.
+  - *vs Quay lui (backtracking_mitm):* N lớn tới 10^5 nên không thể duyệt thử; phải tìm công thức xây dựng tường minh.
+- **Điều kiện tiên quyết (Preconditions):**
+  - Với Game Theory (Impartial Game): trạng thái thắng (N) chuyển được sang ít nhất 1 trạng thái thua (P).
+  - Với Constructive: nghiệm tự xây dựng phải thỏa 100% ràng buộc (viết checker.cpp để xác minh).
+- **Bẫy từ khóa giả (False Triggers):**
+  - *hai người chơi lấy điểm lớn nhất có thể trên mảng N <= 500:* Trò chơi có điểm số thay vì chỉ thắng/thua thường là Minimax Interval DP. → **Hướng thật:** Dùng Interval DP dp[l][r] = max(a[l] - dp[l+1][r], a[r] - dp[l][r-1]).
+- **Vỏ bọc đề thi (Story Disguises):**
+  - *Hai bạn An và Bình lần lượt bốc sỏi từ nhiều đống, ai hết nước đi thì thua* → Định lý Nim: An thắng khi a_1 ^ a_2 ^ ... ^ a_n != 0.
+  - *Xây dựng hoán vị độ dài N có đúng K vị trí cố định / K nghịch thế* → Constructive: ghép khối đảo ngược hoặc giữ đầu + xoay vòng đuôi.
+  - *Biến đổi bảng 0/1 theo hàng/cột xem có đưa về toàn 0 được không* → Tìm bất biến chẵn lẻ (parity invariant) của tổng hàng/cột.
+- **Thang ăn điểm Subtask (Subtask Ladder):**
+  - **Sub 1 (Brute)** (`N <= 10`, `O(N!)`): Vét cạn tìm nghiệm hoặc tính bảng Grundy soi quy luật.
+  - **Sub 2 (Medium)** (`N <= 2000`, `O(N^2)`): Tính DP trạng thái thắng/thua hoặc xây dựng từng bước O(N^2).
+  - **Sub 3 (Full)** (`N <= 10^6`, `O(N) / O(1)`): Công thức bất biến / XOR Nim / xây dựng tuyến tính O(N).
+- **Combo Playbook (Phối hợp thuật toán):**
+  - **+ Mô phỏng & Cài đặt cẩn thận** (4 bài thực tế): In cấu hình Constructive có nhiều điều kiện biên N = 1, 2, 3. | *Thứ tự code:* Xử lý riêng biên nhỏ -> sinh cấu hình theo công thức -> tự kiểm tra lại nghiệm.
+  - **+ Số học: Lũy thừa nhanh, Đồng dư, Phi Euler & Hệ cơ số** (0 bài thực tế): Phân tích tổng XOR trong trò chơi Nim / biến đổi bit. | *Thứ tự code:* Tính XOR toàn mảng rồi xét bit cao nhất khác 0.
+- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
+  - *THCS/TS10:* Trò chơi bốc sỏi tính chẵn lẻ / chia dư K+1, xây dựng dãy thỏa điều kiện chẵn lẻ.
+  - *HSG THPT:* Bài Constructive trên hoán vị/bảng số, trò chơi Nim cơ bản (XOR != 0).
+  - *ĐTQG/VOI:* Tìm bất biến ẩn, định lý Sprague-Grundy tổng hợp nhiều trò chơi, xây dựng đồ thị/cây thỏa bậc.
+- **Bẫy WA/TLE/RTE hay gặp:**
+  - Đoán quy luật từ N = 1, 2, 3 mà không viết brute kiểm tra đến N = 12 dẫn đến quy luật sai ở trường hợp đặc biệt.
+  - In ra nghiệm có phần tử trùng lặp hoặc vượt miền giá trị cho phép trong bài Constructive.
+  - Quên kiểm tra trường hợp vô nghiệm (-1 / NO) trước khi in cấu hình.
+- **Quy trình luyện sâu:**
+  1. Với mọi bài Game Theory / Constructive, viết ngay chương trình vét cạn nhỏ in kết quả N = 1..10 để soi quy luật.
+  2. Với bài Constructive, luôn viết kèm một checker.cpp kiểm tra tính hợp lệ của nghiệm tự xây dựng.
+  3. Nắm vững định lý Nim và quy tắc mex() của Sprague-Grundy.
+- **Đề thật CPPro tiêu biểu:**
+  - `hsg9_nghean2026_b1` — **HSG9 Nghệ An 2026 - Bài 1: Tích hai số nguyên tố khác nhau** (*Kỳ thi chọn Học sinh giỏi THCS Tỉnh Nghệ An 2026*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức THCS/TS10 (linear <=1e6+). | Trích dẫn: *"Alice và Bob đang cùng nhau ôn tập để chuẩn bị cho một kì thi lập trình."*
+  - `hsg9_nghean2026_b2` — **HSG9 Nghệ An 2026 - Bài 2: Dàn đèn** (*Kỳ thi chọn Học sinh giỏi THCS Tỉnh Nghệ An 2026*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức THCS/TS10 (linear <=1e6+). | Trích dẫn: *"Sau khi hoàn thành bài thi, Alice, Bob cùng các bạn thi lập trình tham quan trải nghiệm tại công viên ánh sáng."*
+  - `prevoi2027_b4` — **PREVOI Hải Phòng 2027 - Bài 4: Vé thưởng** (*PREVOI Hải Phòng 2027 – Ngày 2*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Khi đó, Alice có thể mua vé i (với giá 0) hoặc không mua vé i tùy theo chiến lược tối ưu của mình."*
+  - `thhv_2026_k11_bai3` — **Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11 - Bài 3: Tuần tra** (*Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Tỉnh ZZZ có $N$ thành phố, được đánh số từ $0$ đến $N-1$, và $N-1$ con đường hai chiều."*
+  - `dtqg_camau2025_b5` — **ĐTQG Cà Mau 2025 - Bài 5: Trò chơi** (*Kỳ thi chọn ĐTQG Cà Mau năm 2025 Ngày 2*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Alice và Bob chơi trên lưới ô vuông m\times n."*
+  - `dtqg_dongthap2025_b4` — **ĐTQG Đồng Tháp 2025 - Bài 4: Hoán vị** (*Kỳ thi chọn ĐTQG Đồng Tháp năm 2025 Ngày 2*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Tiếp theo, Alice tạo ra m kịch bản độc lập trên hoán vị P, kịch bản thứ t (1\le t\le m) sẽ tráo đổi hai phần tử ở vị trí x t,y t (0\le x t<y t\le n-1) cho nhau và đố Bob biết trên hoán vị P sau khi…"*
+  - `dtqg_quangngai2026_bai1` — **ĐTQG Quảng Ngãi 2026 - Bài 1: RUTGO** (*Kỳ thi chọn ĐTQG Quảng Ngãi năm 2026 Ngày 2*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Biết cả hai người đều chơi tối ưu."*
+  - `voi2007_b2` — **VOI 07 Bài 2: Siêu thị may mắn** (*Kỳ thi Học sinh giỏi Quốc gia 2007*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"An sẽ là người thắng cuộc nếu tìm được tổng số cách mua hàng thỏa mãn yêu cầu đặt ra và chỉ ra một cách mua hàng nếu có."*
+
 ### Tổ hợp, Xác suất / Kỳ vọng & Nguyên lý Bù trừ (PIE) (`combinatorics_prob`)
 
 - **Tần suất:** 24 bài (2.4% kho đề; Primary: 12 | THCS/TS10: 3 | HSG THPT: 4 | ĐTQG/VOI: 17)
@@ -964,10 +1059,10 @@
 
 ### Số học: Lũy thừa nhanh, Đồng dư, Phi Euler & Hệ cơ số (`nt_mod_pow`)
 
-- **Tần suất:** 22 bài (2.2% kho đề; Primary: 15 | THCS/TS10: 5 | HSG THPT: 4 | ĐTQG/VOI: 13)
+- **Tần suất:** 22 bài (2.2% kho đề; Primary: 16 | THCS/TS10: 5 | HSG THPT: 3 | ĐTQG/VOI: 14)
 - **Bài học liên kết:** Bài 0-4, Bài 3-8, Bài 4-10
-- **Từ khóa thật:** lũy thừa / a^b mod m (13) · hệ cơ số / biểu diễn nhị phân / số học lớn (7) · phép toán XOR / thao tác bit số học (6) · đồng dư / phương trình Diophantine / Phi Euler (1)
-- **Dạng câu hỏi thường gặp:** Đếm số cách / số cấu hình / số cặp / số đoạn (12 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (10 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (8 bài); Tính tổng / tích / số cách chia dư Modulo (7 bài); Truy vấn đoạn / điểm (Online / Offline) (7 bài)
+- **Từ khóa thật:** lũy thừa / a^b mod m (13) · hệ cơ số / biểu diễn nhị phân / số học lớn (8) · phép toán XOR / thao tác bit số học (5) · đồng dư / phương trình Diophantine / Phi Euler (1)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (11 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (11 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (8 bài); Tính tổng / tích / số cách chia dư Modulo (7 bài); Truy vấn đoạn / điểm (Online / Offline) (7 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs Tổ hợp (combinatorics_prob):* Trọng tâm là tính lũy thừa, chữ số tận cùng, phép toán bit XOR/AND/OR hoặc phương trình đồng dư chứ không phải đếm tổ hợp.
   - *vs Chặt nhị phân (binary_search_basic):* Từ 'nhị phân' ở đây là hệ cơ số 2 / biểu diễn bit, không phải thuật toán chia đôi mảng.
@@ -1010,59 +1105,59 @@
   - `dtqg_phutho2025_b5` — **ĐTQG Phú Thọ 2025 - Bài 5: Vẻ đẹp đất nước** (*Kỳ thi chọn ĐTQG Phú Thọ năm 2025 Ngày 2*): Rèn nhận diện số học: lũy thừa nhanh, đồng dư, phi euler & hệ cơ số ở mức ĐTQG/VOI (small <=200). | Trích dẫn: *"Phép XOR theo từng bit (hay phép cộng từng bit modulo 2) là một phép toán nhị phân, kết quả của phép toán tương đương phép XOR logic cho từng cặp bit đứng ở cùng vị trí trong biểu diễn nhị phân của…"*
   - `dtqg_quangtri2026_bai4` — **ĐTQG Quảng Trị 2026 - Bài 4: DKEY** (*Kỳ thi chọn ĐTQG Quảng Trị năm 2026 Ngày 2*): Rèn nhận diện số học: lũy thừa nhanh, đồng dư, phi euler & hệ cơ số ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Tiếp theo IT viết chương trình cho sinh ra một số ngẫu nhiên $N$ và tính số $T$ là tổng các lũy thừa bậc $N$ của số lượng xâu của các cụm, $T$ được gọi là khóa số của xâu $S$."*
 
-### Ad-hoc, Xây dựng nghiệm (Constructive) & Lý thuyết trò chơi (`adhoc_constructive_game`)
+### Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) (`binary_search_basic`)
 
-- **Tần suất:** 21 bài (2.1% kho đề; Primary: 14 | THCS/TS10: 7 | HSG THPT: 2 | ĐTQG/VOI: 12)
-- **Bài học liên kết:** Bài 1-8, Bài 4-12
-- **Từ khóa thật:** trò chơi 2 người / chiến lược tối ưu / Nim (12) · bất biến / suy luận toán học (Ad-hoc) (8) · xây dựng dãy / cấu hình thỏa điều kiện (Constructive) (1)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (14 bài); Trò chơi 2 người chơi tối ưu (12 bài); Hình học / Diện tích / Giao điểm / Bao lồi (4 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (4 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (4 bài)
+- **Tần suất:** 19 bài (1.9% kho đề; Primary: 6 | THCS/TS10: 6 | HSG THPT: 1 | ĐTQG/VOI: 12)
+- **Bài học liên kết:** Bài 2-5
+- **Từ khóa thật:** đếm phần tử trong đoạn giá trị [L, R] (10) · truy vấn tìm kiếm trên dãy tăng dần (8) · tìm phần tử gần nhất / lớn hơn hoặc bằng X (1)
+- **Dạng câu hỏi thường gặp:** Truy vấn đoạn / điểm (Online / Offline) (11 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (11 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (8 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (5 bài); Tính tổng / tích / số cách chia dư Modulo (2 bài)
 - **Phân biệt với dạng dễ nhầm:**
-  - *vs Tham lam (greedy_sort_interval):* Không tối ưu hóa một hàm mục tiêu mà yêu cầu tìm BẤT KỲ cấu hình nào thỏa điều kiện, hoặc xác định người thắng cuộc.
-  - *vs Quay lui (backtracking_mitm):* N lớn tới 10^5 nên không thể duyệt thử; phải tìm công thức xây dựng tường minh.
+  - *vs Chặt nhị phân đáp án (binary_search_answer):* Tìm trực tiếp phần tử hoặc số lượng phần tử trong mảng đã sắp xếp, không cần xây hàm check(X) cho đáp án.
+  - *vs Hai con trỏ (two_pointers):* Các truy vấn Q đến theo thứ tự bất kỳ (không đơn điệu), nên mỗi truy vấn cần O(log N) độc lập.
 - **Điều kiện tiên quyết (Preconditions):**
-  - Với Game Theory (Impartial Game): trạng thái thắng (N) chuyển được sang ít nhất 1 trạng thái thua (P).
-  - Với Constructive: nghiệm tự xây dựng phải thỏa 100% ràng buộc (viết checker.cpp để xác minh).
+  - Mảng/vector tra cứu phải được sắp xếp không giảm trước khi gọi lower_bound / upper_bound.
+  - Luôn kiểm tra iterator != end() và != begin() trước khi giải tham chiếu.
 - **Bẫy từ khóa giả (False Triggers):**
-  - *hai người chơi lấy điểm lớn nhất có thể trên mảng N <= 500:* Trò chơi có điểm số thay vì chỉ thắng/thua thường là Minimax Interval DP. → **Hướng thật:** Dùng Interval DP dp[l][r] = max(a[l] - dp[l+1][r], a[r] - dp[l][r-1]).
+  - *mảng chưa sắp xếp và có cập nhật xen kẽ truy vấn:* Không giữ được thứ tự tăng dần tĩnh cho lower_bound trên mảng. → **Hướng thật:** Dùng std::set/multiset hoặc BIT/Segment Tree.
 - **Vỏ bọc đề thi (Story Disguises):**
-  - *Hai bạn An và Bình lần lượt bốc sỏi từ nhiều đống, ai hết nước đi thì thua* → Định lý Nim: An thắng khi a_1 ^ a_2 ^ ... ^ a_n != 0.
-  - *Xây dựng hoán vị độ dài N có đúng K vị trí cố định / K nghịch thế* → Constructive: ghép khối đảo ngược hoặc giữ đầu + xoay vòng đuôi.
-  - *Biến đổi bảng 0/1 theo hàng/cột xem có đưa về toàn 0 được không* → Tìm bất biến chẵn lẻ (parity invariant) của tổng hàng/cột.
+  - *Đếm số học sinh có điểm nằm trong khoảng [L, R] cho Q lớp* → Sort mảng điểm + upper_bound(R) - lower_bound(L).
+  - *Hỏi số lần xuất hiện của mã X trong đoạn chỉ số [l, r]* → Lưu vector<int> pos[X] tăng dần -> upper_bound(r) - lower_bound(l).
+  - *Tìm vị trí gần nhất bên phải có tổng tích lũy đạt ngưỡng S* → lower_bound trên mảng cộng dồn dương pref[].
 - **Thang ăn điểm Subtask (Subtask Ladder):**
-  - **Sub 1 (Brute)** (`N <= 10`, `O(N!)`): Vét cạn tìm nghiệm hoặc tính bảng Grundy soi quy luật.
-  - **Sub 2 (Medium)** (`N <= 2000`, `O(N^2)`): Tính DP trạng thái thắng/thua hoặc xây dựng từng bước O(N^2).
-  - **Sub 3 (Full)** (`N <= 10^6`, `O(N) / O(1)`): Công thức bất biến / XOR Nim / xây dựng tuyến tính O(N).
+  - **Sub 1 (Brute)** (`N, Q <= 2000`, `O(N * Q)`): Duyệt tuyến tính từng phần tử cho mỗi truy vấn.
+  - **Sub 2 (Medium)** (`N, Q <= 10^5`, `O((N + Q) log N)`): Sort 1 lần + lower_bound/upper_bound.
+  - **Sub 3 (Full)** (`N, Q <= 5*10^5`, `O((N + Q) log N)`): Sort + binary search kết hợp mảng vị trí pos[val] / nén tọa độ.
 - **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Mô phỏng & Cài đặt cẩn thận** (3 bài thực tế): In cấu hình Constructive có nhiều điều kiện biên N = 1, 2, 3. | *Thứ tự code:* Xử lý riêng biên nhỏ -> sinh cấu hình theo công thức -> tự kiểm tra lại nghiệm.
-  - **+ Số học: Lũy thừa nhanh, Đồng dư, Phi Euler & Hệ cơ số** (0 bài thực tế): Phân tích tổng XOR trong trò chơi Nim / biến đổi bit. | *Thứ tự code:* Tính XOR toàn mảng rồi xét bit cao nhất khác 0.
+  - **+ Mảng cộng dồn 1D/2D & Mảng hiệu** (2 bài thực tế): Chặt nhị phân vị trí đạt tổng >= S trên dãy không âm. | *Thứ tự code:* Xây pref[] O(N) -> gọi lower_bound cho từng điểm xuất phát.
+  - **+ Quy hoạch động LIS, LCS & DP trên xâu** (1 bài thực tế): Tìm vị trí thay thế nhỏ nhất trong mảng tail[] của LIS. | *Thứ tự code:* Duyệt mảng gốc -> gọi lower_bound/upper_bound trên tail[].
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
-  - *THCS/TS10:* Trò chơi bốc sỏi tính chẵn lẻ / chia dư K+1, xây dựng dãy thỏa điều kiện chẵn lẻ.
-  - *HSG THPT:* Bài Constructive trên hoán vị/bảng số, trò chơi Nim cơ bản (XOR != 0).
-  - *ĐTQG/VOI:* Tìm bất biến ẩn, định lý Sprague-Grundy tổng hợp nhiều trò chơi, xây dựng đồ thị/cây thỏa bậc.
+  - *THCS/TS10:* Tìm phần tử >= X nhỏ nhất, đếm số phần tử trong khoảng [L, R] với Q truy vấn.
+  - *HSG THPT:* Kết hợp mảng cộng dồn + lower_bound tìm đoạn ngắn nhất có tổng >= S; tìm kiếm theo từng nhóm vị trí (vector<int> pos[val]).
+  - *ĐTQG/VOI:* Tăng tốc bước chuyển trạng thái DP hoặc truy vấn vị trí kế tiếp trong bài toán dãy số.
 - **Bẫy WA/TLE/RTE hay gặp:**
-  - Đoán quy luật từ N = 1, 2, 3 mà không viết brute kiểm tra đến N = 12 dẫn đến quy luật sai ở trường hợp đặc biệt.
-  - In ra nghiệm có phần tử trùng lặp hoặc vượt miền giá trị cho phép trong bài Constructive.
-  - Quên kiểm tra trường hợp vô nghiệm (-1 / NO) trước khi in cấu hình.
+  - Quên sắp xếp mảng trước khi gọi lower_bound / upper_bound.
+  - Nhầm giữa lower_bound (phần tử đầu tiên >= X) và upper_bound (phần tử đầu tiên > X).
+  - Truy cập *it khi it == v.end() gây Segmentation Fault (RTE).
 - **Quy trình luyện sâu:**
-  1. Với mọi bài Game Theory / Constructive, viết ngay chương trình vét cạn nhỏ in kết quả N = 1..10 để soi quy luật.
-  2. Với bài Constructive, luôn viết kèm một checker.cpp kiểm tra tính hợp lệ của nghiệm tự xây dựng.
-  3. Nắm vững định lý Nim và quy tắc mex() của Sprague-Grundy.
+  1. Thuộc lòng 4 công thức: >= X (lower_bound), > X (upper_bound), <= X (upper_bound - 1), < X (lower_bound - 1).
+  2. Luôn kiểm tra biên it == v.begin() và it == v.end() trước khi giải tham chiếu.
+  3. Luyện kỹ thuật lưu vector<int> pos[val] để đếm số lần xuất hiện của val trong đoạn [L, R] bằng 2 lần lower/upper_bound.
 - **Đề thật CPPro tiêu biểu:**
-  - `hsg9_nghean2026_b1` — **HSG9 Nghệ An 2026 - Bài 1: Tích hai số nguyên tố khác nhau** (*Kỳ thi chọn Học sinh giỏi THCS Tỉnh Nghệ An 2026*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức THCS/TS10 (linear <=1e6+). | Trích dẫn: *"Alice và Bob đang cùng nhau ôn tập để chuẩn bị cho một kì thi lập trình."*
-  - `hsg9_nghean2026_b2` — **HSG9 Nghệ An 2026 - Bài 2: Dàn đèn** (*Kỳ thi chọn Học sinh giỏi THCS Tỉnh Nghệ An 2026*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức THCS/TS10 (linear <=1e6+). | Trích dẫn: *"Sau khi hoàn thành bài thi, Alice, Bob cùng các bạn thi lập trình tham quan trải nghiệm tại công viên ánh sáng."*
-  - `prevoi2027_b4` — **PREVOI Hải Phòng 2027 - Bài 4: Vé thưởng** (*PREVOI Hải Phòng 2027 – Ngày 2*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Khi đó, Alice có thể mua vé i (với giá 0) hoặc không mua vé i tùy theo chiến lược tối ưu của mình."*
-  - `hsg12_khanhhoa2026_b4` — **HSG12 Khánh Hòa 2026 - Bài 4: Mảnh đất trồng cây** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Khánh Hòa 2026*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức HSG THPT (math >=1e9). | Trích dẫn: *"Po trồng cây vào các ô theo quy luật như sau:"*
-  - `dtqg_camau2025_b5` — **ĐTQG Cà Mau 2025 - Bài 5: Trò chơi** (*Kỳ thi chọn ĐTQG Cà Mau năm 2025 Ngày 2*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Alice và Bob chơi trên lưới ô vuông m\times n."*
-  - `dtqg_dongthap2025_b4` — **ĐTQG Đồng Tháp 2025 - Bài 4: Hoán vị** (*Kỳ thi chọn ĐTQG Đồng Tháp năm 2025 Ngày 2*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Tiếp theo, Alice tạo ra m kịch bản độc lập trên hoán vị P, kịch bản thứ t (1\le t\le m) sẽ tráo đổi hai phần tử ở vị trí x t,y t (0\le x t<y t\le n-1) cho nhau và đố Bob biết trên hoán vị P sau khi…"*
-  - `dtqg_quangngai2026_bai1` — **ĐTQG Quảng Ngãi 2026 - Bài 1: RUTGO** (*Kỳ thi chọn ĐTQG Quảng Ngãi năm 2026 Ngày 2*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Biết cả hai người đều chơi tối ưu."*
-  - `voi2007_b2` — **VOI 07 Bài 2: Siêu thị may mắn** (*Kỳ thi Học sinh giỏi Quốc gia 2007*): Rèn nhận diện ad-hoc, xây dựng nghiệm (constructive) & lý thuyết trò chơi ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"An sẽ là người thắng cuộc nếu tìm được tổng số cách mua hàng thỏa mãn yêu cầu đặt ra và chỉ ra một cách mua hàng nếu có."*
+  - `tht_miennam_2026_sontdoixung` — **THT KV Miền Nam: Số nguyên tố đối xứng** (*THT Bảng C2 - Khu vực Miền Nam 2026*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức THCS/TS10 (math >=1e9). | Trích dẫn: *"Số này được định nghĩa là một số đặc biệt nếu tổng của các cặp chữ số đối xứng từ hai đầu chạy vào tâm đều cho ra một số nguyên tố."*
+  - `ts10_quangninh2025_bai4` — **TS10 Quảng Ninh 2025 – Bài 4: Dãy con chung** (*Tuyển Sinh vào 10 Tỉnh Quảng Ninh - Năm 2025*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Dãy C được gọi là dãy con chung của A và B nếu C vừa là dãy con của A, vừa là dãy con của B."*
+  - `hsg12_thainguyen2026_b3` — **HSG12 Thái Nguyên 2026 - Bài 3: Tối ưu hàm** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Thái Nguyên 2026*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức HSG THPT (quad <=5000). | Trích dẫn: *"Sau khi cập nhật a[2]=6, tổ hợp chỉ số (1,2,3) cho giá trị lớn nhất ở truy vấn tiếp theo: 1\times2+2\times6+4\times5=34."*
+  - `dtqg_haiphong2025_bai1` — **ĐTQG Hải Phòng 2025 - Bài 1: RECT** (*Kỳ thi chọn ĐTQG Hải Phòng năm 2025 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho $n$ điểm trên mặt phẳng tọa độ."*
+  - `dtqg_hungyen2026_bai2` — **ĐTQG Hưng Yên 2026 - Bài 2: Dán băng rôn** (*Kỳ thi chọn ĐTQG Hưng Yên năm 2026*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khẩu hiệu được cắt thành các băng rôn: mỗi băng rôn là một đoạn gồm các chữ cái liên tiếp của $S$, hai băng rôn bất kỳ không chồng lên nhau, và ghép tất cả các băng rôn lại theo đúng thứ tự thì được…"*
+  - `dtqg_phutho2025_b3` — **ĐTQG Phú Thọ 2025 - Bài 3: Truy vấn OR** (*Kỳ thi chọn ĐTQG Phú Thọ năm 2025 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Tuệ Minh có một mảng a {1}, a {2}, \ldots , a {n} gồm n số nguyên và hai số nguyên không âm x, y."*
+  - `voi2026_b3` — **VOI 26 Bài 3: Bài đăng** (*Kỳ thi Học sinh giỏi Quốc gia 2026 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Alice lần lượt đưa ra $Q$ truy vấn, mỗi truy vấn cho biết một cặp số nguyên $U,V$ ($1 \le U \le V \le N$) và yêu cầu thí sinh đếm số đoạn $[L,R]$ là toàn vẹn với $U \le L \le R \le V$."*
+  - `dtqg_gialai2026_bai3` — **ĐTQG Gia Lai 2026 - Bài 3: ROBOT ĐỊA HÌNH** (*Kỳ thi chọn ĐTQG Gia Lai năm 2026 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khi đến khảo sát tại trạm $i$, robot được nạp thêm số năng lượng đúng bằng tổng các chữ số của $a i$."*
 
 ### QHĐ Lưới 2D, QHĐ Đoạn (Interval DP) & Nhân ma trận (`dp_grid_interval_matrix`)
 
 - **Tần suất:** 14 bài (1.4% kho đề; Primary: 14 | THCS/TS10: 5 | HSG THPT: 3 | ĐTQG/VOI: 6)
 - **Bài học liên kết:** Bài 3-2, Bài 4-4, Bài 4-10
 - **Từ khóa thật:** ghép 2 phần tử kề nhau / QHĐ trên đoạn [L, R] (8) · đi từ (1,1) đến (N,M) chỉ đi sang phải / xuống dưới (5) · nhân ma trận / truy hồi tuyến tính N <= 10^18 (1)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (8 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (5 bài); Tính tổng / tích / số cách chia dư Modulo (2 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (2 bài); Kiểm tra tồn tại (YES/NO, Có/Không) (2 bài)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (8 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (5 bài); Truy vấn đoạn / điểm (Online / Offline) (2 bài); Tính tổng / tích / số cách chia dư Modulo (2 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (2 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs BFS/Dijkstra lưới (graph_traversal):* Chỉ được đi theo chiều tăng dần tọa độ (phải/xuống) nên đồ thị trạng thái là DAG, không có chu trình.
   - *vs DP 1D (dp_basic):* Cần ghép 2 đoạn liền kề [l, k] và [k+1, r] nên trạng thái bắt buộc phải có 2 đầu mút (l, r).
@@ -1104,154 +1199,12 @@
   - `dtqg_quangngai2025_b5` — **ĐTQG Quảng Ngãi 2025 - Bài 5** (*Kỳ thi chọn ĐTQG Quảng Ngãi năm 2025 Ngày 2*): Rèn nhận diện qhđ lưới 2d, qhđ đoạn (interval dp) & nhân ma trận ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"Robot nhận nhiệm vụ di chuyển từ ô (1, 1) đến ô (n, n)."*
   - `dtqg_hungyen2026_bai2` — **ĐTQG Hưng Yên 2026 - Bài 2: Dán băng rôn** (*Kỳ thi chọn ĐTQG Hưng Yên năm 2026*): Rèn nhận diện qhđ lưới 2d, qhđ đoạn (interval dp) & nhân ma trận ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khẩu hiệu được cắt thành các băng rôn: mỗi băng rôn là một đoạn gồm các chữ cái liên tiếp của $S$, hai băng rôn bất kỳ không chồng lên nhau, và ghép tất cả các băng rôn lại theo đúng thứ tự thì được…"*
 
-### Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD (`tree_lca_tour`)
-
-- **Tần suất:** 14 bài (1.4% kho đề; Primary: 8 | THCS/TS10: 0 | HSG THPT: 2 | ĐTQG/VOI: 12)
-- **Bài học liên kết:** Bài 4-1, Bài 4-2, Bài 4-11
-- **Từ khóa thật:** cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường (12) · cây con gốc u (Subtree / Euler Tour / HLD) (3) · tổ tiên chung gần nhất (LCA) / đường đi trên cây (1)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (10 bài); Truy vấn đoạn / điểm (Online / Offline) (7 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (4 bài); Đường đi ngắn nhất / Chi phí di chuyển nhỏ nhất (4 bài); Tính tổng / tích / số cách chia dư Modulo (2 bài)
-- **Phân biệt với dạng dễ nhầm:**
-  - *vs Đồ thị tổng quát (graph_traversal):* Đồ thị liên thông có đúng N đỉnh và N-1 cạnh (hoặc N thành phố, N-1 con đường) nên giữa 2 đỉnh có duy nhất 1 đường đi đơn.
-  - *vs Tree DP (dp_tree):* Đề hỏi nhiều truy vấn Q trên các cặp đỉnh (u, v) hoặc cập nhật cây con, thay vì tính 1 giá trị tối ưu toàn cục trên cây.
-- **Điều kiện tiên quyết (Preconditions):**
-  - Đồ thị liên thông có đúng N đỉnh và N - 1 cạnh (không có chu trình).
-  - Với Binary Lifting, độ sâu gốc đặt depth[root] = 1 và bảng up[N][20] đủ cho N <= 5*10^5.
-- **Bẫy từ khóa giả (False Triggers):**
-  - *trồng N cây xanh dọc đại lộ / chặt hàng cây:* Đây là "cây" thực vật xếp thành mảng 1 chiều, KHÔNG phải đồ thị dạng cây! → **Hướng thật:** Xử lý mảng 1D (Prefix Sum / Binary Search / DP).
-  - *đồ thị N đỉnh, M cạnh bất kỳ (M >= N):* Có chu trình nên không tồn tại duy nhất đường đi giữa u và v. → **Hướng thật:** Đồ thị tổng quát (BFS/Dijkstra/Tarjan) hoặc xây cây khung trước.
-- **Vỏ bọc đề thi (Story Disguises):**
-  - *Mạng lưới N thành phố nối bằng N-1 tuyến đường hai chiều, hỏi lộ trình giữa u và v* → Cây vô hướng -> LCA Binary Lifting tính khoảng cách / cạnh max.
-  - *Sơ đồ tổ chức công ty (mỗi nhân viên có 1 sếp trực tiếp), hỏi toàn bộ cấp dưới của u* → Cây có gốc -> Euler Tour biến cây con gốc u thành đoạn [tin[u], tout[u]].
-  - *Đặt trạm trung tâm sao cho khoảng cách tới điểm xa nhất là nhỏ nhất* → Trung điểm của Đường kính cây (2 lần BFS/DFS).
-- **Thang ăn điểm Subtask (Subtask Ladder):**
-  - **Sub 1 (Brute)** (`N, Q <= 2000`, `O(N * Q)`): Mỗi truy vấn (u, v) chạy DFS/nhảy từng bước lên cha.
-  - **Sub 2 (Medium)** (`Cây đường thẳng (Path)`, `O((N + Q) log N)`): Đánh số lại dọc đường thẳng rồi dùng Prefix Sum / Segment Tree 1D.
-  - **Sub 3 (Full)** (`N, Q <= 2*10^5`, `O((N + Q) log N)`): Binary Lifting LCA / Euler Tour + BIT / HLD.
-- **Combo Playbook (Phối hợp thuật toán):**
-  - **+ CTDL: Segment Tree / Lazy Propagation & Sparse Table** (4 bài thực tế): Cập nhật và truy vấn động trên cây con hoặc đường đi cây. | *Thứ tự code:* Euler Tour (hoặc HLD) tạo mảng tin[] -> quản lý bằng Segment Tree.
-  - **+ Quy hoạch động trên Cây (Tree DP & Rerooting)** (4 bài thực tế): Kết hợp kích thước cây con / độ sâu với nhảy nhị phân LCA. | *Thứ tự code:* Tính đồng thời sz[], depth[], up[][0] trong 1 lượt DFS/BFS đầu.
-- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
-  - *THCS/TS10:* Tìm đường kính cây (2 lần BFS/DFS), đếm số đỉnh trong cây con.
-  - *HSG THPT:* LCA Binary Lifting tính khoảng cách dist(u, v) = d[u] + d[v] - 2*d[lca], Euler Tour + BIT.
-  - *ĐTQG/VOI:* HLD, Centroid Decomposition, Small-to-Large (DSU on Tree), Virtual Tree.
-- **Bẫy WA/TLE/RTE hay gặp:**
-  - Đặt LOG quá nhỏ (ví dụ 17 cho N = 2*10^5, 2^17 = 131072 < 200000) khiến nhảy nhị phân thiếu tầng.
-  - Quên xử lý gốc cây khi độ sâu depth[root] = 0 (nên đặt depth[0] = 0, depth[root] = 1 để up[u][j] = 0 an toàn).
-  - DFS đệ quy trên cây hình chuỗi N = 2*10^5 gây tràn Stack nếu không tăng stack hoặc khử đệ quy.
-- **Quy trình luyện sâu:**
-  1. Thuộc lòng bộ 3 công cụ trên cây: 2-BFS Đường kính, Binary Lifting LCA, và Euler Tour tin/tout.
-  2. Kiểm tra công thức khoảng cách trên cây có trọng số bằng d[u] + d[v] - 2*d[lca(u,v)].
-  3. Sinh cây hình đường thẳng (path), cây hình sao (star) và cây nhị phân để test LCA/Euler Tour.
-- **Đề thật CPPro tiêu biểu:**
-  - `prevoi2027_b2` — **PREVOI Hải Phòng 2027 - Bài 2: Vận chuyển** (*PREVOI Hải Phòng 2027 – Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"In ra một số nguyên là giá trị nhỏ nhất có thể của tải trọng lớn nhất trên tất cả các cạnh sau khi thêm đúng một cạnh và lựa chọn đường đi cho tất cả các yêu cầu vận chuyển."*
-  - `hsg12_tphochiminh2026_b3` — **HSG12 Thành phố Hồ Chí Minh 2026 - Bài 3: Tiếp sức** (*Kỳ thi chọn Học sinh giỏi THPT Thành Phố Hồ Chí Minh 2026*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Các trạm này được kết nối với nhau theo cấu trúc dạng cây (có N-1 con đường hai chiều, giữa hai trạm bất kỳ luôn có duy nhất một lộ trình di chuyển ngắn nhất)."*
-  - `dtqg_ninhbinh2026_bai3` — **ĐTQG Ninh Bình 2026 - Bài 3: TREE** (*Kỳ thi chọn ĐTQG Ninh Bình năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khoảng cách giữa hai đỉnh trên cây được định nghĩa là số cạnh trên đường đi ngắn nhất từ đỉnh này đến đỉnh kia."*
-  - `dtqg_laocai2026_bai5` — **ĐTQG Lào Cai 2026 - Bài 5: Cây con gốc v** (*Kỳ thi chọn ĐTQG Lào Cai năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho một cây có gốc là đỉnh $1$, gồm $n$ đỉnh, đỉnh $i$ mang giá trị $w[i]$."*
-  - `dtqg_langson2026_bai5` — **ĐTQG Lạng Sơn 2026 - Bài 5: Đồng bộ TEMIS** (*Kỳ thi chọn ĐTQG Lạng Sơn năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Hệ thống quản lý nội bộ gồm $N$ máy chủ được kết nối dạng cây."*
-  - `dtqg_bacninh2025_bai3` — **Chọn ĐTQG Bắc Ninh 2025 - Bài 3: Kế hoạch dự phòng** (*Kỳ thi chọn ĐTQG Bắc Ninh năm 2025 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"Yêu cầu: Kế hoạch gồm Q truy vấn thuộc một trong hai loại sau: - 1 u v : Cho biết tải trọng nhỏ nhất của các đường đi trên tuyến từ thành phố u đến thành phố v."*
-  - `dtqg_khanhhoa2026_bai6` — **ĐTQG Khánh Hoà 2026 - Bài 6: Cây thần cổ đại** (*Kỳ thi chọn ĐTQG Khánh Hoà năm 2026 Ngày 2*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Một đường đi ngắn nhất trên cây của chú Tắc kè hoa (mỗi đỉnh chỉ qua một lần) từ đỉnh xuất phát $u$ đến đỉnh kết thúc $v$, tại mỗi đỉnh trên đường đi chỉ chọn một màu và thu được giá trị tương ứng."*
-  - `dtqg_lamdong2025_b2` — **ĐTQG Lâm Đồng 2025 - Bài 2: Kinh doanh cà phê** (*Kỳ thi chọn ĐTQG Lâm Đồng năm 2025*): Rèn nhận diện cây: đường kính, lca / binary lifting & euler tour / hld ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khoảng cách giữa hai phường u và v là độ dài của đường đi ngắn nhất từ u đến v."*
-
-### Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) (`binary_search_basic`)
-
-- **Tần suất:** 14 bài (1.4% kho đề; Primary: 6 | THCS/TS10: 5 | HSG THPT: 1 | ĐTQG/VOI: 8)
-- **Bài học liên kết:** Bài 2-5
-- **Từ khóa thật:** truy vấn tìm kiếm trên dãy tăng dần (8) · đếm phần tử trong đoạn giá trị [L, R] (5) · tìm phần tử gần nhất / lớn hơn hoặc bằng X (1)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (9 bài); Truy vấn đoạn / điểm (Online / Offline) (8 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (5 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (5 bài); Tính tổng / tích / số cách chia dư Modulo (2 bài)
-- **Phân biệt với dạng dễ nhầm:**
-  - *vs Chặt nhị phân đáp án (binary_search_answer):* Tìm trực tiếp phần tử hoặc số lượng phần tử trong mảng đã sắp xếp, không cần xây hàm check(X) cho đáp án.
-  - *vs Hai con trỏ (two_pointers):* Các truy vấn Q đến theo thứ tự bất kỳ (không đơn điệu), nên mỗi truy vấn cần O(log N) độc lập.
-- **Điều kiện tiên quyết (Preconditions):**
-  - Mảng/vector tra cứu phải được sắp xếp không giảm trước khi gọi lower_bound / upper_bound.
-  - Luôn kiểm tra iterator != end() và != begin() trước khi giải tham chiếu.
-- **Bẫy từ khóa giả (False Triggers):**
-  - *mảng chưa sắp xếp và có cập nhật xen kẽ truy vấn:* Không giữ được thứ tự tăng dần tĩnh cho lower_bound trên mảng. → **Hướng thật:** Dùng std::set/multiset hoặc BIT/Segment Tree.
-- **Vỏ bọc đề thi (Story Disguises):**
-  - *Đếm số học sinh có điểm nằm trong khoảng [L, R] cho Q lớp* → Sort mảng điểm + upper_bound(R) - lower_bound(L).
-  - *Hỏi số lần xuất hiện của mã X trong đoạn chỉ số [l, r]* → Lưu vector<int> pos[X] tăng dần -> upper_bound(r) - lower_bound(l).
-  - *Tìm vị trí gần nhất bên phải có tổng tích lũy đạt ngưỡng S* → lower_bound trên mảng cộng dồn dương pref[].
-- **Thang ăn điểm Subtask (Subtask Ladder):**
-  - **Sub 1 (Brute)** (`N, Q <= 2000`, `O(N * Q)`): Duyệt tuyến tính từng phần tử cho mỗi truy vấn.
-  - **Sub 2 (Medium)** (`N, Q <= 10^5`, `O((N + Q) log N)`): Sort 1 lần + lower_bound/upper_bound.
-  - **Sub 3 (Full)** (`N, Q <= 5*10^5`, `O((N + Q) log N)`): Sort + binary search kết hợp mảng vị trí pos[val] / nén tọa độ.
-- **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Mảng cộng dồn 1D/2D & Mảng hiệu** (1 bài thực tế): Chặt nhị phân vị trí đạt tổng >= S trên dãy không âm. | *Thứ tự code:* Xây pref[] O(N) -> gọi lower_bound cho từng điểm xuất phát.
-  - **+ Quy hoạch động LIS, LCS & DP trên xâu** (1 bài thực tế): Tìm vị trí thay thế nhỏ nhất trong mảng tail[] của LIS. | *Thứ tự code:* Duyệt mảng gốc -> gọi lower_bound/upper_bound trên tail[].
-- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
-  - *THCS/TS10:* Tìm phần tử >= X nhỏ nhất, đếm số phần tử trong khoảng [L, R] với Q truy vấn.
-  - *HSG THPT:* Kết hợp mảng cộng dồn + lower_bound tìm đoạn ngắn nhất có tổng >= S; tìm kiếm theo từng nhóm vị trí (vector<int> pos[val]).
-  - *ĐTQG/VOI:* Tăng tốc bước chuyển trạng thái DP hoặc truy vấn vị trí kế tiếp trong bài toán dãy số.
-- **Bẫy WA/TLE/RTE hay gặp:**
-  - Quên sắp xếp mảng trước khi gọi lower_bound / upper_bound.
-  - Nhầm giữa lower_bound (phần tử đầu tiên >= X) và upper_bound (phần tử đầu tiên > X).
-  - Truy cập *it khi it == v.end() gây Segmentation Fault (RTE).
-- **Quy trình luyện sâu:**
-  1. Thuộc lòng 4 công thức: >= X (lower_bound), > X (upper_bound), <= X (upper_bound - 1), < X (lower_bound - 1).
-  2. Luôn kiểm tra biên it == v.begin() và it == v.end() trước khi giải tham chiếu.
-  3. Luyện kỹ thuật lưu vector<int> pos[val] để đếm số lần xuất hiện của val trong đoạn [L, R] bằng 2 lần lower/upper_bound.
-- **Đề thật CPPro tiêu biểu:**
-  - `ts10_quangninh2025_bai4` — **TS10 Quảng Ninh 2025 – Bài 4: Dãy con chung** (*Tuyển Sinh vào 10 Tỉnh Quảng Ninh - Năm 2025*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Dãy C được gọi là dãy con chung của A và B nếu C vừa là dãy con của A, vừa là dãy con của B."*
-  - `hsg9_vinhlong2026_b4` — **HSG9 Vĩnh Long 2026 - Bài 4: Tổ chức nhóm học tập tối ưu** (*Kỳ thi chọn Học sinh giỏi THCS Tỉnh Vĩnh Long 2026*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức THCS/TS10 (quad <=5000). | Trích dẫn: *"<p <em Nhiệm vụ 3 - Nhóm Cân Bằng:</em Tìm bộ ba học sinh khác nhau (<code class="language-math math-inline" i &lt; j &lt; k</code ) sao cho tổng điểm của họ gần nhất với 3 lần điểm trung bình của…"*
-  - `hsg12_thainguyen2026_b3` — **HSG12 Thái Nguyên 2026 - Bài 3: Tối ưu hàm** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Thái Nguyên 2026*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức HSG THPT (quad <=5000). | Trích dẫn: *"Sau khi cập nhật a[2]=6, tổ hợp chỉ số (1,2,3) cho giá trị lớn nhất ở truy vấn tiếp theo: 1\times2+2\times6+4\times5=34."*
-  - `dtqg_phutho2025_b3` — **ĐTQG Phú Thọ 2025 - Bài 3: Truy vấn OR** (*Kỳ thi chọn ĐTQG Phú Thọ năm 2025 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Tuệ Minh có một mảng a {1}, a {2}, \ldots , a {n} gồm n số nguyên và hai số nguyên không âm x, y."*
-  - `dtqg_gialai2026_bai3` — **ĐTQG Gia Lai 2026 - Bài 3: ROBOT ĐỊA HÌNH** (*Kỳ thi chọn ĐTQG Gia Lai năm 2026 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khi đến khảo sát tại trạm $i$, robot được nạp thêm số năng lượng đúng bằng tổng các chữ số của $a i$."*
-  - `dtqg_laocai2026_bai5` — **ĐTQG Lào Cai 2026 - Bài 5: Cây con gốc v** (*Kỳ thi chọn ĐTQG Lào Cai năm 2026 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho một cây có gốc là đỉnh $1$, gồm $n$ đỉnh, đỉnh $i$ mang giá trị $w[i]$."*
-  - `dtqg_laocai2026_bai1` — **ĐTQG Lào Cai 2026 - Bài 1: Đếm số phần tử** (*Kỳ thi chọn ĐTQG Lào Cai năm 2026 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Yêu cầu: với mỗi truy vấn $(L,R,K)$, hãy đếm số phần tử của đoạn $A[L..R]$ có giá trị không vượt quá $K$ (nghĩa là đếm số chỉ số $j$ thỏa $L \le j \le R$ và $A[j] \le K$)."*
-  - `dtqg_tuyenquang2025_b3` — **ĐTQG Tuyên Quang 2025 - Bài 3: Tập đỉnh** (*Kỳ thi chọn ĐTQG Tuyên Quang năm 2025 Ngày 2*): Rèn nhận diện tìm kiếm nhị phân cơ bản (lower_bound / upper_bound) ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"Bạn cần lập trình để trả lời câu hỏi “Có bao nhiêu đỉnh thuộc tập V nằm trong đoạn [u {i}; v {i}]?”"*
-
-### Đệ quy, Quay lui, Nhánh cận & Meet in the Middle (`backtracking_mitm`)
-
-- **Tần suất:** 13 bài (1.3% kho đề; Primary: 7 | THCS/TS10: 5 | HSG THPT: 1 | ĐTQG/VOI: 7)
-- **Bài học liên kết:** Bài 2-9, Bài 2-10
-- **Từ khóa thật:** liệt kê hoán vị / chỉnh hợp / tổ hợp / tập con (9) · quay lui / xếp hậu / mê cung / sudoku (4)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (5 bài); Truy vấn đoạn / điểm (Online / Offline) (5 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (3 bài); Hình học / Diện tích / Giao điểm / Bao lồi (3 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (3 bài)
-- **Phân biệt với dạng dễ nhầm:**
-  - *vs Bitmask DP (dp_bitmask):* Cần liệt kê mọi cấu hình, hoặc N <= 40 dùng Meet in the Middle, hoặc nhánh cận cắt được phần lớn không gian tìm kiếm.
-  - *vs DP Balo (dp_knapsack):* Khi N <= 40 nhưng W <= 10^15 khiến DP O(N*W) bất khả thi, Meet in the Middle là lời giải duy nhất.
-- **Điều kiện tiên quyết (Preconditions):**
-  - Không gian tìm kiếm nhỏ (N <= 22 cho 2^N, N <= 10 cho N!, N <= 40 cho Meet in the Middle).
-  - Mọi thay đổi trạng thái trước lời gọi đệ quy đều được hoàn tác nguyên vẹn sau khi quay về.
-- **Bẫy từ khóa giả (False Triggers):**
-  - *tìm 1 cách phân hoạch với N <= 10^5:* N lớn làm quay lui O(2^N) treo ngay từ test nhỏ. → **Hướng thật:** Chuyển sang Tham lam, DP hoặc Constructive.
-- **Vỏ bọc đề thi (Story Disguises):**
-  - *Chia N <= 40 túi vàng sao cho tổng gần S nhất nhưng không vượt S* → Meet in the Middle: sinh 2 nửa <= 20, sort nửa phải, chặt nhị phân.
-  - *Đặt thiết bị / bật công tắc trên hệ thống nhỏ <= 20 nút thỏa ràng buộc* → Duyệt bitmask O(2^N) hoặc quay lui cắt nhánh sớm.
-  - *Xếp thứ tự ghé thăm <= 10 địa điểm với chi phí nhỏ nhất* → Quay lui nhánh cận với cận dưới curCost + (n - cnt) * minEdge.
-- **Thang ăn điểm Subtask (Subtask Ladder):**
-  - **Sub 1 (Brute)** (`N <= 12`, `O(N!)`): Quay lui / next_permutation thuần.
-  - **Sub 2 (Medium)** (`N <= 22`, `O(2^N)`): Duyệt bitmask O(2^N) không đệ quy hoặc nhánh cận chặt.
-  - **Sub 3 (Full)** (`N <= 40`, `O(2^(N/2) * N)`): Meet in the Middle kết hợp sort + upper_bound / 2 con trỏ.
-- **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound)** (0 bài thực tế): Ghép 2 nửa sinh ra trong Meet in the Middle. | *Thứ tự code:* Sinh nửa trái A, nửa phải B -> sort(B) -> duyệt x in A gọi upper_bound(S - x).
-  - **+ Quy hoạch động Trạng thái (Bitmask DP)** (0 bài thực tế): Nâng cấp từ quay lui O(N!) lên DP O(2^N * N) khi N = 16..20. | *Thứ tự code:* Giữ nguyên trạng thái (mask, last) của quay lui rồi thêm bảng nhớ dp[mask][last].
-- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
-  - *THCS/TS10:* Liệt kê tổ hợp/hoán vị, xếp hậu, tìm đường mê cung nhỏ, vét subtask 1 mọi bài.
-  - *HSG THPT:* Quay lui nhánh cận (đánh giá cận dưới/trên), Meet in the Middle cho bài chọn tập con N <= 40.
-  - *ĐTQG/VOI:* Vũ khí ăn 20–30% điểm Subtask 1 bắt buộc trong phòng thi và làm brute.cpp cho Stress Test.
-- **Bẫy WA/TLE/RTE hay gặp:**
-  - Quên khôi phục trạng thái (used[i] = false) sau lời gọi đệ quy trong quay lui.
-  - Không cắt nhánh sớm (curCost >= bestAns) khiến nhánh cận chạy chậm như vét cạn thuần.
-  - Quên xử lý tập rỗng hoặc tràn số khi tính tổng tập con trong Meet in the Middle.
-- **Quy trình luyện sâu:**
-  1. Luyện viết brute.cpp O(2^N) hoặc O(N!) trong dưới 5 phút cho mọi bài thi để vừa ăn Subtask 1 vừa có oracle stress-test.
-  2. Thuộc lòng khuôn mẫu Meet in the Middle: sinh nửa trái A, sinh nửa phải B, sort(B), duyệt x in A rồi upper_bound(S - x).
-  3. Luôn kiểm tra cận dưới (lower bound) chặt khi dùng nhánh cận.
-- **Đề thật CPPro tiêu biểu:**
-  - `hsg9_tphochiminh2026_b2` — **HSG9 Thành phố Hồ Chí Minh 2026 - Bài 2: Hệ thống đèn LED** (*Kỳ thi chọn Học sinh giỏi THCS Thành Phố Hồ Chí Minh 2026*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"- Tổng công suất chia hết cho một số nguyên dương K; - Tổng công suất phải lớn hơn hoặc bằng K."*
-  - `ts10_danang2026_bai2` — **TS10 Đà Nẵng - 2026 - Bài 2: Hệ thống gợi ý** (*Tuyển sinh vào 10 Thành Phố Đà Nẵng - năm 2026*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Khi người dùng nhập vào một từ W (cũng chỉ gồm các kí tự latin in thường), ứng dụng gợi ý sẽ liệt kê tất cả các từ vựng trong danh mục nhận W làm tiền tố để người dùng có thể nhanh chóng lựa chọn."*
-  - `hsg12_thanhhoa2027_b5` — **HSG12 Thanh Hóa 2027 - Bài 5: Đường huyết mạch** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Thanh Hóa 2027*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Con đường thứ i được gọi là đường huyết mạch nếu khi con đường này bị cấm lưu thông thì thời gian ngắn nhất để đi từ Tòa thị chính đến sân bay tăng lên, hoặc không còn đi được từ Tòa thị chính tới…"*
-  - `voi2022_b5` — **VOI 22 Bài 5: Phần mềm vẽ** (*Kỳ thi Học sinh giỏi Quốc gia 2022 Ngày 2*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Nam đã vẽ $n$ đa giác lồi trên bảng vẽ để thử nghiệm phần mềm, đa giác nào cũng có đúng $m$ đỉnh."*
-  - `dtqg_hungyen2026_bai2` — **ĐTQG Hưng Yên 2026 - Bài 2: Dán băng rôn** (*Kỳ thi chọn ĐTQG Hưng Yên năm 2026*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khẩu hiệu được cắt thành các băng rôn: mỗi băng rôn là một đoạn gồm các chữ cái liên tiếp của $S$, hai băng rôn bất kỳ không chồng lên nhau, và ghép tất cả các băng rôn lại theo đúng thứ tự thì được…"*
-  - `voi2024_b6` — **VOI 24 Bài 6: Bài tập đêm giáng sinh** (*Kỳ thi Học sinh giỏi Quốc gia 2024 Ngày 2*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *""Khi liệt kê tất cả các dãy mã hóa phân đoạn của dãy $C$ rồi sắp xếp chúng theo thứ tự từ điển ngược thì dãy mã hóa phân đoạn thứ $X$ và dãy mã hóa phân đoạn thứ $Y$ có độ dài tiền tố chung dài nhất…"*
-  - `dtqg_lamdong2025_b3` — **ĐTQG Lâm Đồng 2025 - Bài 3: Tô màu trên lưới** (*Kỳ thi chọn ĐTQG Lâm Đồng năm 2025*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Yêu cầu: Hãy đếm số cách tô màu hợp lệ cho lưới ô vuông này."*
-  - `dtqg_nghean2026_bai4` — **ĐTQG Nghệ An 2026 - Bài 4: Xếp Hậu** (*Kỳ thi chọn ĐTQG Nghệ An năm 2026 Ngày 2*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Minh rất thích cờ vua và lập trình."*
-
 ### Hai con trỏ & Cửa sổ trượt (`two_pointers`)
 
-- **Tần suất:** 12 bài (1.2% kho đề; Primary: 10 | THCS/TS10: 6 | HSG THPT: 2 | ĐTQG/VOI: 4)
+- **Tần suất:** 13 bài (1.3% kho đề; Primary: 10 | THCS/TS10: 6 | HSG THPT: 2 | ĐTQG/VOI: 5)
 - **Bài học liên kết:** Bài 2-7
-- **Từ khóa thật:** cặp (i, j) với điều kiện tổng / hiệu (9) · đoạn con ngắn nhất / dài nhất thỏa điều kiện (2) · cửa sổ độ dài K / K phần tử liên tiếp (1)
-- **Dạng câu hỏi thường gặp:** Đếm số cách / số cấu hình / số cặp / số đoạn (9 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (8 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (2 bài); Độ dài xâu con / dãy con dài nhất (2 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (1 bài)
+- **Từ khóa thật:** cặp (i, j) với điều kiện tổng / hiệu (10) · đoạn con ngắn nhất / dài nhất thỏa điều kiện (2) · cửa sổ độ dài K / K phần tử liên tiếp (1)
+- **Dạng câu hỏi thường gặp:** Đếm số cách / số cấu hình / số cặp / số đoạn (9 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (9 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (2 bài); Độ dài xâu con / dãy con dài nhất (2 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (1 bài)
 - **Phân biệt với dạng dễ nhầm:**
   - *vs Mảng cộng dồn (prefix_diff):* Điều kiện đoạn [L, R] mang tính đơn điệu (mảng không âm, hoặc đếm số loại <= K) nên kéo L sẽ luôn làm giảm/giữ tính hợp lệ.
   - *vs Chặt nhị phân (binary_search_basic):* Hai con trỏ loại bỏ thừa số log N khi cả hai đầu mút đều dịch chuyển đơn điệu.
@@ -1290,9 +1243,56 @@
   - `hsg12_phutho2026_b3` — **HSG12 Phú Thọ 2026 - Bài 3: Xâu con dài nhất** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Phú Thọ 2026*): Rèn nhận diện hai con trỏ & cửa sổ trượt ở mức HSG THPT (small <=200). | Trích dẫn: *"Hãy tính độ dài xâu con dài nhất mà xuất hiện ít nhất hai lần trong S."*
   - `hsg12_camau2026_b1` — **HSG12 Cà Mau 2026 - Bài 1: Dãy số** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Cà Mau 2026*): Rèn nhận diện hai con trỏ & cửa sổ trượt ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"<ul <li <code class="language-math math-inline" S</code là số cặp chỉ số (<code class="language-math math-inline" i</code , <code class="language-math math-inline" j</code ) với <code…"*
   - `dtqg_tayninh2026_bai4` — **ĐTQG Tây Ninh 2026 - Bài 4: Kết nối khác nhóm** (*Kỳ thi chọn ĐTQG Tây Ninh năm 2026 Ngày 2*): Rèn nhận diện hai con trỏ & cửa sổ trượt ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Hãy đếm số cặp chỉ số $(i,j)$, $i<j$, sao cho hai thiết bị thuộc hai khu khác nhau và ước chung lớn nhất của $a[i]$ và $a[j]$ bằng $1$."*
+  - `voi2015_b1` — **VOI 15 Bài 1: Ruộng bậc thang** (*Kỳ thi Học sinh giỏi Quốc gia 2015 Ngày 2*): Rèn nhận diện hai con trỏ & cửa sổ trượt ở mức ĐTQG/VOI (tiny <=20). | Trích dẫn: *"Khi nhìn từ trên cao xuống, ta thấy các khoang bậc thang này có hình dạng của các đa giác lồi lồng nhau."*
   - `dtqg_angiang2025_bai3` — **ĐTQG An Giang 2025 - Bài 3** (*Kỳ thi chọn ĐTQG An Giang năm 2025 Ngày 2*): Rèn nhận diện hai con trỏ & cửa sổ trượt ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Hãy đếm số cặp (i, j) thỏa mãn:"*
   - `dtqg_vinhlong2025_b3` — **ĐTQG Vĩnh Long 2025 - Bài 3: Ghép đôi** (*Kỳ thi chọn ĐTQG Vĩnh Long năm 2025 Buổi chiều*): Rèn nhận diện hai con trỏ & cửa sổ trượt ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Phương án ghép đôi là 1-3, 2-3 (tổng mã số của các cặp đôi một chênh lệch không quá 1)"*
-  - `hsg9_quangninh2026_b4` — **HSG9 Quảng Ninh 2026 - Bài 4: Số cặp** (*Kỳ thi chọn Học sinh giỏi THCS Tỉnh Quảng Ninh 2026*): Rèn nhận diện hai con trỏ & cửa sổ trượt ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Yêu cầu: Hãy đếm số cặp chỉ số (i,j) (1 \le i \le j \le n) mà số lớn nhất của các số a i,a {i+1},\ldots,a j bằng số nhỏ nhất của các số b i,b {i+1},\ldots,b j."*
+
+### Đệ quy, Quay lui, Nhánh cận & Meet in the Middle (`backtracking_mitm`)
+
+- **Tần suất:** 13 bài (1.3% kho đề; Primary: 7 | THCS/TS10: 5 | HSG THPT: 1 | ĐTQG/VOI: 7)
+- **Bài học liên kết:** Bài 2-9, Bài 2-10
+- **Từ khóa thật:** liệt kê hoán vị / chỉnh hợp / tổ hợp / tập con (9) · quay lui / xếp hậu / mê cung / sudoku (4)
+- **Dạng câu hỏi thường gặp:** Truy vấn đoạn / điểm (Online / Offline) (6 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (5 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (3 bài); Hình học / Diện tích / Giao điểm / Bao lồi (3 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (3 bài)
+- **Phân biệt với dạng dễ nhầm:**
+  - *vs Bitmask DP (dp_bitmask):* Cần liệt kê mọi cấu hình, hoặc N <= 40 dùng Meet in the Middle, hoặc nhánh cận cắt được phần lớn không gian tìm kiếm.
+  - *vs DP Balo (dp_knapsack):* Khi N <= 40 nhưng W <= 10^15 khiến DP O(N*W) bất khả thi, Meet in the Middle là lời giải duy nhất.
+- **Điều kiện tiên quyết (Preconditions):**
+  - Không gian tìm kiếm nhỏ (N <= 22 cho 2^N, N <= 10 cho N!, N <= 40 cho Meet in the Middle).
+  - Mọi thay đổi trạng thái trước lời gọi đệ quy đều được hoàn tác nguyên vẹn sau khi quay về.
+- **Bẫy từ khóa giả (False Triggers):**
+  - *tìm 1 cách phân hoạch với N <= 10^5:* N lớn làm quay lui O(2^N) treo ngay từ test nhỏ. → **Hướng thật:** Chuyển sang Tham lam, DP hoặc Constructive.
+- **Vỏ bọc đề thi (Story Disguises):**
+  - *Chia N <= 40 túi vàng sao cho tổng gần S nhất nhưng không vượt S* → Meet in the Middle: sinh 2 nửa <= 20, sort nửa phải, chặt nhị phân.
+  - *Đặt thiết bị / bật công tắc trên hệ thống nhỏ <= 20 nút thỏa ràng buộc* → Duyệt bitmask O(2^N) hoặc quay lui cắt nhánh sớm.
+  - *Xếp thứ tự ghé thăm <= 10 địa điểm với chi phí nhỏ nhất* → Quay lui nhánh cận với cận dưới curCost + (n - cnt) * minEdge.
+- **Thang ăn điểm Subtask (Subtask Ladder):**
+  - **Sub 1 (Brute)** (`N <= 12`, `O(N!)`): Quay lui / next_permutation thuần.
+  - **Sub 2 (Medium)** (`N <= 22`, `O(2^N)`): Duyệt bitmask O(2^N) không đệ quy hoặc nhánh cận chặt.
+  - **Sub 3 (Full)** (`N <= 40`, `O(2^(N/2) * N)`): Meet in the Middle kết hợp sort + upper_bound / 2 con trỏ.
+- **Combo Playbook (Phối hợp thuật toán):**
+  - **+ Tìm kiếm nhị phân cơ bản (lower_bound / upper_bound)** (1 bài thực tế): Ghép 2 nửa sinh ra trong Meet in the Middle. | *Thứ tự code:* Sinh nửa trái A, nửa phải B -> sort(B) -> duyệt x in A gọi upper_bound(S - x).
+  - **+ Quy hoạch động Trạng thái (Bitmask DP)** (0 bài thực tế): Nâng cấp từ quay lui O(N!) lên DP O(2^N * N) khi N = 16..20. | *Thứ tự code:* Giữ nguyên trạng thái (mask, last) của quay lui rồi thêm bảng nhớ dp[mask][last].
+- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
+  - *THCS/TS10:* Liệt kê tổ hợp/hoán vị, xếp hậu, tìm đường mê cung nhỏ, vét subtask 1 mọi bài.
+  - *HSG THPT:* Quay lui nhánh cận (đánh giá cận dưới/trên), Meet in the Middle cho bài chọn tập con N <= 40.
+  - *ĐTQG/VOI:* Vũ khí ăn 20–30% điểm Subtask 1 bắt buộc trong phòng thi và làm brute.cpp cho Stress Test.
+- **Bẫy WA/TLE/RTE hay gặp:**
+  - Quên khôi phục trạng thái (used[i] = false) sau lời gọi đệ quy trong quay lui.
+  - Không cắt nhánh sớm (curCost >= bestAns) khiến nhánh cận chạy chậm như vét cạn thuần.
+  - Quên xử lý tập rỗng hoặc tràn số khi tính tổng tập con trong Meet in the Middle.
+- **Quy trình luyện sâu:**
+  1. Luyện viết brute.cpp O(2^N) hoặc O(N!) trong dưới 5 phút cho mọi bài thi để vừa ăn Subtask 1 vừa có oracle stress-test.
+  2. Thuộc lòng khuôn mẫu Meet in the Middle: sinh nửa trái A, sinh nửa phải B, sort(B), duyệt x in A rồi upper_bound(S - x).
+  3. Luôn kiểm tra cận dưới (lower bound) chặt khi dùng nhánh cận.
+- **Đề thật CPPro tiêu biểu:**
+  - `hsg9_tphochiminh2026_b2` — **HSG9 Thành phố Hồ Chí Minh 2026 - Bài 2: Hệ thống đèn LED** (*Kỳ thi chọn Học sinh giỏi THCS Thành Phố Hồ Chí Minh 2026*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"- Tổng công suất chia hết cho một số nguyên dương K; - Tổng công suất phải lớn hơn hoặc bằng K."*
+  - `ts10_danang2026_bai2` — **TS10 Đà Nẵng - 2026 - Bài 2: Hệ thống gợi ý** (*Tuyển sinh vào 10 Thành Phố Đà Nẵng - năm 2026*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức THCS/TS10 (nlogn <=2e5). | Trích dẫn: *"Khi người dùng nhập vào một từ W (cũng chỉ gồm các kí tự latin in thường), ứng dụng gợi ý sẽ liệt kê tất cả các từ vựng trong danh mục nhận W làm tiền tố để người dùng có thể nhanh chóng lựa chọn."*
+  - `hsg12_thanhhoa2027_b5` — **HSG12 Thanh Hóa 2027 - Bài 5: Đường huyết mạch** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Thanh Hóa 2027*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Con đường thứ i được gọi là đường huyết mạch nếu khi con đường này bị cấm lưu thông thì thời gian ngắn nhất để đi từ Tòa thị chính đến sân bay tăng lên, hoặc không còn đi được từ Tòa thị chính tới…"*
+  - `voi2022_b5` — **VOI 22 Bài 5: Phần mềm vẽ** (*Kỳ thi Học sinh giỏi Quốc gia 2022 Ngày 2*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Nam đã vẽ $n$ đa giác lồi trên bảng vẽ để thử nghiệm phần mềm, đa giác nào cũng có đúng $m$ đỉnh."*
+  - `dtqg_hungyen2026_bai2` — **ĐTQG Hưng Yên 2026 - Bài 2: Dán băng rôn** (*Kỳ thi chọn ĐTQG Hưng Yên năm 2026*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khẩu hiệu được cắt thành các băng rôn: mỗi băng rôn là một đoạn gồm các chữ cái liên tiếp của $S$, hai băng rôn bất kỳ không chồng lên nhau, và ghép tất cả các băng rôn lại theo đúng thứ tự thì được…"*
+  - `voi2024_b6` — **VOI 24 Bài 6: Bài tập đêm giáng sinh** (*Kỳ thi Học sinh giỏi Quốc gia 2024 Ngày 2*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *""Khi liệt kê tất cả các dãy mã hóa phân đoạn của dãy $C$ rồi sắp xếp chúng theo thứ tự từ điển ngược thì dãy mã hóa phân đoạn thứ $X$ và dãy mã hóa phân đoạn thứ $Y$ có độ dài tiền tố chung dài nhất…"*
+  - `dtqg_lamdong2025_b3` — **ĐTQG Lâm Đồng 2025 - Bài 3: Tô màu trên lưới** (*Kỳ thi chọn ĐTQG Lâm Đồng năm 2025*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Yêu cầu: Hãy đếm số cách tô màu hợp lệ cho lưới ô vuông này."*
+  - `dtqg_nghean2026_bai4` — **ĐTQG Nghệ An 2026 - Bài 4: Xếp Hậu** (*Kỳ thi chọn ĐTQG Nghệ An năm 2026 Ngày 2*): Rèn nhận diện đệ quy, quay lui, nhánh cận & meet in the middle ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Minh rất thích cờ vua và lập trình."*
 
 ### Đồ thị: Sắp xếp Topo & QHĐ trên DAG (`graph_topo_dag`)
 
@@ -1481,6 +1481,94 @@
   - `dtqg_gialai2026_bai6` — **ĐTQG Gia Lai 2026 - Bài 6: TỔNG XOR** (*Kỳ thi chọn ĐTQG Gia Lai năm 2026 Ngày 2*): Rèn nhận diện ctdl: fenwick tree (bit) & rời rạc hóa ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho dãy $n$ số nguyên $a 1,a 2,\ldots,a n$."*
   - `dtqg_vinhlong2026_bai4` — **ĐTQG Vĩnh Long 2026 - Bài 4: Mã hóa không gian - DZERO27** (*Kỳ thi chọn ĐTQG Vĩnh Long năm 2026 Ngày 2*): Rèn nhận diện ctdl: fenwick tree (bit) & rời rạc hóa ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Tuy nhiên, do ảnh hưởng của nhiễu bức xạ không gian, các bit dữ liệu tương ứng với các chữ số $0$ liên tiếp tính từ cuối của giá trị $N!$ bị suy hao tần số và biến dạng hoàn toàn."*
 
+### CTDL: Ngăn xếp đơn điệu (Monotonic Stack) & Hàng đợi đơn điệu (Deque) (`ds_mono_stack_deque`)
+
+- **Tần suất:** 5 bài (0.5% kho đề; Primary: 4 | THCS/TS10: 0 | HSG THPT: 2 | ĐTQG/VOI: 3)
+- **Bài học liên kết:** Bài 3-1
+- **Từ khóa thật:** ngăn xếp / dãy ngoặc đúng (3) · hình chữ nhật lớn nhất (Histogram) / phần tử gần nhất lớn hơn (2)
+- **Dạng câu hỏi thường gặp:** Đếm số cách / số cấu hình / số cặp / số đoạn (2 bài); Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (2 bài); Truy vấn đoạn / điểm (Online / Offline) (1 bài); Kiểm tra tồn tại (YES/NO, Có/Không) (1 bài); Chia nhóm / Phân hoạch / Xếp lịch (1 bài)
+- **Phân biệt với dạng dễ nhầm:**
+  - *vs Segment Tree / Sparse Table (ds_segtree_sparse):* Truy vấn có độ dài cửa sổ cố định K trượt đều hoặc tìm phần tử lớn/nhỏ hơn gần nhất bên trái/phải; Deque/Stack chạy O(N) nhanh hơn O(N log N).
+  - *vs Hai con trỏ (two_pointers):* Cần biết chính xác min/max hiện tại bên trong cửa sổ trượt hoặc biên trái/phải của từng phần tử.
+- **Điều kiện tiên quyết (Preconditions):**
+  - Mỗi phần tử chỉ bị loại vĩnh viễn khi có phần tử mới hơn VÀ tốt hơn nó xuất hiện.
+  - Quy tắc chống đếm trùng: một bên so sánh ngặt (<), bên còn lại không ngặt (<=).
+- **Bẫy từ khóa giả (False Triggers):**
+  - *hỏi min/max trên Q đoạn [L_i, R_i] độ dài bất kỳ:* Cửa sổ không trượt đơn điệu cố định nên Deque không dùng được. → **Hướng thật:** Dùng Sparse Table O(1) hoặc Segment Tree.
+- **Vỏ bọc đề thi (Story Disguises):**
+  - *Tòa nhà / cột phát sóng cao hơn che khuất tầm nhìn các cột thấp phía sau* → Monotonic Stack tìm phần tử lớn hơn gần nhất bên trái/phải.
+  - *Tìm khu đất hình chữ nhật trống lớn nhất trong bản đồ có cây/vật cản* → Histogram 2D: cập nhật chiều cao h[j] theo hàng rồi chạy Monotonic Stack O(M).
+  - *Theo dõi nhiệt độ cao nhất trong mỗi khung K giờ liên tiếp* → Monotonic Deque trượt cửa sổ độ dài K trong O(N).
+- **Thang ăn điểm Subtask (Subtask Ladder):**
+  - **Sub 1 (Brute)** (`N <= 2000`, `O(N^2)`): Duyệt mọi đoạn con cập nhật min/max trực tiếp.
+  - **Sub 2 (Medium)** (`N <= 10^5`, `O(N log N)`): Sparse Table / Segment Tree cho cửa sổ K.
+  - **Sub 3 (Full)** (`N <= 10^6`, `O(N)`): Monotonic Stack / Monotonic Deque O(N) thuần.
+- **Combo Playbook (Phối hợp thuật toán):**
+  - **+ Quy hoạch động cơ bản (1D & Trạng thái tuyến tính)** (1 bài thực tế): Tối ưu chuyển trạng thái DP trên cửa sổ [i - K, i - 1]. | *Thứ tự code:* Chèn dp[i] vào Monotonic Deque ngay sau khi tính xong.
+  - **+ Mô phỏng & Cài đặt cẩn thận** (0 bài thực tế): Xử lý biểu đồ cột 2D trên lưới ký tự 0/1. | *Thứ tự code:* Tách hàm solveHistogram(h) chạy cho từng hàng của lưới.
+- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
+  - *THCS/TS10:* Kiểm tra dãy ngoặc đúng, tìm phần tử gần nhất bên trái lớn hơn.
+  - *HSG THPT:* Hình chữ nhật lớn nhất trong biểu đồ cột (Histogram) và ma trận nhị phân 0/1, min/max cửa sổ trượt độ dài K.
+  - *ĐTQG/VOI:* Tính tổng (max - min) của mọi đoạn con O(N), tối ưu chuyển trạng thái QHĐ bằng Monotonic Deque.
+- **Bẫy WA/TLE/RTE hay gặp:**
+  - Xử lý sai các phần tử BẰNG NHAU khi tính biên trái/phải (cần 1 bên dùng < và 1 bên dùng <= để không đếm trùng đoạn con).
+  - Quên đẩy giá trị lính canh (sentinel) hoặc xử lý các phần tử còn sót lại trong stack sau khi kết thúc vòng lặp.
+  - Loại phần tử quá hạn trong Deque bằng điều kiện < i - K thay vì <= i - K.
+- **Quy trình luyện sâu:**
+  1. Thuộc lòng 2 mẫu kinh điển: L[i]/R[i] (phần tử nhỏ hơn gần nhất) và Sliding Window Min/Max bằng deque lưu chỉ số.
+  2. Ghi nhớ quy tắc chống đếm trùng: biên trái dùng strictly (<), biên phải dùng non-strictly (<=).
+  3. Áp dụng bài tổng min/max mọi đoạn con để kiểm chứng ngay trên mảng có nhiều số trùng nhau.
+- **Đề thật CPPro tiêu biểu:**
+  - `hsg12_tphochiminh2026_b1` — **HSG12 Thành phố Hồ Chí Minh 2026 - Bài 1: Biên độ** (*Kỳ thi chọn Học sinh giỏi THPT Thành Phố Hồ Chí Minh 2026*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức HSG THPT (linear <=1e6+). | Trích dẫn: *"Cho dãy số T n(x 1,x 2,x 3,....,x n) biết rằng biên độ nhiệt của T n sẽ bằng nhiệt độ lớn nhất trừ đi nhiệt độ nhỏ nhất, hay nói cách khác:"*
+  - `hsg12_hanoi2027_b4` — **HSG12 Hà Nội 2027 - Bài 4: Xoá đoạn ngoặc** (*Kỳ thi chọn Học sinh giỏi THPT Thành Phố Hà Nội 2027 (Bảng A)*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Định nghĩa chuỗi ngoặc đúng:"*
+  - `dtqg_dhsphn2026_bai1` — **ĐTQG Đại học Sư Phạm Hà Nội 2026 - Bài 1: Đếm đoạn** (*Kỳ thi chọn ĐTQG Đại Học Sư Phạm Hà Nội năm 2026 Ngày 2*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho dãy số nguyên dương $a 1,a 2,\ldots,a n$."*
+  - `dtqg_dongnai2026_bai5` — **ĐTQG Đồng Nai 2026 - Bài 5: Xâu ngoặc đúng** (*Kỳ thi chọn ĐTQG Đồng Nai năm 2026 Ngày 2*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho số nguyên dương $n$ và xâu $S$ có $2n$ kí tự, được đánh số từ $1$ đến $2n$, mỗi kí tự là dấu ngoặc mở ( hoặc dấu ngoặc đóng ) ."*
+  - `voi2016_b5` — **VOI 16 Bài 5: Tạo đề thi** (*Kỳ thi Học sinh giỏi Quốc gia 2016 Ngày 2*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Với cùng một biểu thức, có thể đặt thêm các cặp dấu ngoặc để chỉ ra trình tự thực hiện các phép toán và có thể dẫn đến các kết quả khác nhau."*
+
+### Tối ưu hóa QHĐ (Deque, CHT / Bao lồi, Chia để trị) (`dp_opt`)
+
+- **Tần suất:** 5 bài (0.5% kho đề; Primary: 2 | THCS/TS10: 0 | HSG THPT: 0 | ĐTQG/VOI: 5)
+- **Bài học liên kết:** Bài 3-1, Bài 4-5
+- **Từ khóa thật:** chi phí bậc hai / hàm tuyến tính ax + b (CHT) (3) · chia dãy thành K đoạn với N <= 10^5 (3)
+- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (5 bài); Chia nhóm / Phân hoạch / Xếp lịch (2 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (1 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (1 bài); Trò chơi 2 người chơi tối ưu (1 bài)
+- **Phân biệt với dạng dễ nhầm:**
+  - *vs DP cơ bản (dp_basic):* Công thức DP O(N^2) đã rõ ràng nhưng N <= 10^5; cần khai thác tính lồi / đơn điệu của hàm chi phí.
+  - *vs Chặt nhị phân đáp án (binary_search_answer):* Chỉ dùng Aliens Trick (WQS Binary Search) kết hợp CHT khi K lớn và hàm đáp án theo K lồi.
+- **Điều kiện tiên quyết (Preconditions):**
+  - CHT: biểu thức chuyển trạng thái tách được thành dạng tuyến tính a_j * x_i + b_j.
+  - D&C DP Optimization: điểm chia tối ưu opt(k, i) phải đơn điệu không giảm theo i.
+- **Bẫy từ khóa giả (False Triggers):**
+  - *N <= 3000 và chỉ cần O(N^2):* Cài CHT/Li Chao khi N <= 3000 vừa tốn thời gian vừa dễ bug không cần thiết. → **Hướng thật:** Viết thẳng DP O(N^2) sạch gọn.
+- **Vỏ bọc đề thi (Story Disguises):**
+  - *Chia dãy thành K cụm với chi phí cụm là bình phương tổng (sum)^2* → Tách bình phương thành dạng đường thẳng -> Convex Hull Trick / Li Chao Tree.
+  - *Thuê máy / vận chuyển chi phí c_j * x_i + d_j với N <= 10^5* → Li Chao Tree (hoặc CHT Deque nếu hệ số góc đơn điệu).
+  - *Chia N phần tử vào K nhóm giảm thiểu tổng cặp nghịch thế/độ lệch nội bộ* → Divide & Conquer DP Optimization kết hợp 2 con trỏ tính cost(l, r).
+- **Thang ăn điểm Subtask (Subtask Ladder):**
+  - **Sub 1 (Brute)** (`N <= 2000`, `O(K * N^2)`): DP O(K * N^2) chuẩn làm đáp án gốc.
+  - **Sub 2 (Medium)** (`K <= 50, N <= 10^5`, `O(K * N log N)`): D&C DP Optimization O(K * N log N).
+  - **Sub 3 (Full)** (`N <= 2*10^5`, `O(N) / O(N log X)`): Convex Hull Trick (Deque / Li Chao Tree) dùng __int128 chống tràn.
+- **Combo Playbook (Phối hợp thuật toán):**
+  - **+ Quy hoạch động cơ bản (1D & Trạng thái tuyến tính)** (2 bài thực tế): Hạ bậc công thức DP O(N^2) đã xây dựng đúng. | *Thứ tự code:* Viết DP O(N^2) trước -> tách hệ số a_j, b_j -> thay vòng j bằng CHT/Li Chao.
+  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (2 bài thực tế): Khi K lớn tới 10^5 và hàm đáp án theo K lồi (Aliens Trick). | *Thứ tự code:* Chặt nhị phân chi phí phạt lambda bên ngoài -> bên trong chạy CHT O(N).
+- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
+  - *THCS/TS10:* Không xuất hiện.
+  - *HSG THPT:* Tối ưu DP 1D bằng Monotonic Deque cho cửa sổ cố định.
+  - *ĐTQG/VOI:* Convex Hull Trick (Deque / Li Chao Tree), Divide & Conquer DP, Knuth Optimization.
+- **Bẫy WA/TLE/RTE hay gặp:**
+  - Tràn long long khi so sánh giao điểm 2 đường thẳng trong CHT (phải dùng __int128 hoặc long double).
+  - Áp dụng D&C DP Optimization mà chưa kiểm tra bất đẳng thức tứ giác / tính đơn điệu của opt[i].
+  - Quên xử lý 2 đường thẳng song song cùng hệ số góc trong CHT.
+- **Quy trình luyện sâu:**
+  1. Luôn viết bản DP O(N^2) đúng trước, in ra điểm chia tối ưu opt[i] trên test nhỏ để xác nhận tính đơn điệu.
+  2. Học Li Chao Tree (chỉ ~25 dòng code) vì không cần giả thiết hệ số góc hay truy vấn x_i đơn điệu.
+  3. Stress-test bản tối ưu với DP O(N^2) trên hàng trăm test ngẫu nhiên N <= 30.
+- **Đề thật CPPro tiêu biểu:**
+  - `dtqg_gialai2025_bai3` — **ĐTQG Gia Lai 2025 - Bài 3: Vòng ngọc cổ** (*Kỳ thi chọn ĐTQG Gia Lai năm 2025 Ngày 2*): Rèn nhận diện tối ưu hóa qhđ (deque, cht / bao lồi, chia để trị) ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"- Một số nguyên duy nhất là tổng chi phí nhỏ nhất để chia chuỗi ngọc thành K đoạn."*
+  - `voi2023_b4` — **VOI 23 Bài 4: Nhà gỗ** (*Kỳ thi Học sinh giỏi Quốc gia 2023 Ngày 2*): Rèn nhận diện tối ưu hóa qhđ (deque, cht / bao lồi, chia để trị) ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"Phòng kinh doanh dự kiến chi phí để khắc phục sự không đồng đều chiều cao các cột bằng một giá trị $(max-min)^2\times C$, với $C$ là hệ số giá thành thi công, $max$ và $min$ lần lượt là chiều cao…"*
+  - `dtqg_cantho2026_bai2` — **ĐTQG Cần Thơ 2026 - Bài 2: Chia cụm dự án** (*Kỳ thi chọn ĐTQG Cần Thơ năm 2026*): Rèn nhận diện tối ưu hóa qhđ (deque, cht / bao lồi, chia để trị) ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Lợi nhuận của cụm gồm các dự án từ $l$ đến $r$ $(1 \le l \le r \le n)$ được tính bằng công thức sau:"*
+  - `voi2005_b1` — **VOI 05 Bảng A Bài 1: Phân đoạn** (*Kỳ thi Học sinh giỏi Quốc gia 2005 Bảng B*): Rèn nhận diện tối ưu hóa qhđ (deque, cht / bao lồi, chia để trị) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho dãy số nguyên $$a 1, a 2, \ldots, a n$$ và số nguyên dương $$k$$."*
+  - `dtqg_vinhlong2026_bai2` — **ĐTQG Vĩnh Long 2026 - Bài 2: Phân Bổ Dữ Liệu - BDARR27** (*Kỳ thi chọn ĐTQG Vĩnh Long năm 2026 Ngày 2*): Rèn nhận diện tối ưu hóa qhđ (deque, cht / bao lồi, chia để trị) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Tổng năng lượng giải mã thu được từ toàn bộ chuỗi tín hiệu được tính bằng công thức:"*
+
 ### Xâu nâng cao: Rolling Hash, KMP, Z-Function & Palindrome (`string_adv`)
 
 - **Tần suất:** 5 bài (0.5% kho đề; Primary: 2 | THCS/TS10: 2 | HSG THPT: 1 | ĐTQG/VOI: 2)
@@ -1525,49 +1613,6 @@
   - `dtqg_danang2026_bai2` — **ĐTQG Đà Nẵng 2026 - Bài 2: Đếm hậu tố** (*Kỳ thi chọn ĐTQG Đà Nẵng năm 2026 Ngày 2*): Rèn nhận diện xâu nâng cao: rolling hash, kmp, z-function & palindrome ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho $n$ xâu $s 1,s 2,s 3,\ldots,s n$ khác rỗng."*
   - `dtqg_daklak2026_bai1` — **ĐTQG Đăk Lăk 2026 - Bài 1: Bảo mật** (*Kỳ thi chọn ĐTQG Đăk Lăk năm 2026 Ngày 2*): Rèn nhận diện xâu nâng cao: rolling hash, kmp, z-function & palindrome ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Yêu cầu: Cho $s$ là một xâu kí tự có độ dài $n$ đại diện cho nhật kí truyền thông tin được ghi lại và $q$ truy vấn."*
 
-### CTDL: Ngăn xếp đơn điệu (Monotonic Stack) & Hàng đợi đơn điệu (Deque) (`ds_mono_stack_deque`)
-
-- **Tần suất:** 4 bài (0.4% kho đề; Primary: 3 | THCS/TS10: 0 | HSG THPT: 2 | ĐTQG/VOI: 2)
-- **Bài học liên kết:** Bài 3-1
-- **Từ khóa thật:** ngăn xếp / dãy ngoặc đúng (3) · hình chữ nhật lớn nhất (Histogram) / phần tử gần nhất lớn hơn (1)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (2 bài); Kiểm tra tồn tại (YES/NO, Có/Không) (1 bài); Chia nhóm / Phân hoạch / Xếp lịch (1 bài); Đếm số cách / số cấu hình / số cặp / số đoạn (1 bài)
-- **Phân biệt với dạng dễ nhầm:**
-  - *vs Segment Tree / Sparse Table (ds_segtree_sparse):* Truy vấn có độ dài cửa sổ cố định K trượt đều hoặc tìm phần tử lớn/nhỏ hơn gần nhất bên trái/phải; Deque/Stack chạy O(N) nhanh hơn O(N log N).
-  - *vs Hai con trỏ (two_pointers):* Cần biết chính xác min/max hiện tại bên trong cửa sổ trượt hoặc biên trái/phải của từng phần tử.
-- **Điều kiện tiên quyết (Preconditions):**
-  - Mỗi phần tử chỉ bị loại vĩnh viễn khi có phần tử mới hơn VÀ tốt hơn nó xuất hiện.
-  - Quy tắc chống đếm trùng: một bên so sánh ngặt (<), bên còn lại không ngặt (<=).
-- **Bẫy từ khóa giả (False Triggers):**
-  - *hỏi min/max trên Q đoạn [L_i, R_i] độ dài bất kỳ:* Cửa sổ không trượt đơn điệu cố định nên Deque không dùng được. → **Hướng thật:** Dùng Sparse Table O(1) hoặc Segment Tree.
-- **Vỏ bọc đề thi (Story Disguises):**
-  - *Tòa nhà / cột phát sóng cao hơn che khuất tầm nhìn các cột thấp phía sau* → Monotonic Stack tìm phần tử lớn hơn gần nhất bên trái/phải.
-  - *Tìm khu đất hình chữ nhật trống lớn nhất trong bản đồ có cây/vật cản* → Histogram 2D: cập nhật chiều cao h[j] theo hàng rồi chạy Monotonic Stack O(M).
-  - *Theo dõi nhiệt độ cao nhất trong mỗi khung K giờ liên tiếp* → Monotonic Deque trượt cửa sổ độ dài K trong O(N).
-- **Thang ăn điểm Subtask (Subtask Ladder):**
-  - **Sub 1 (Brute)** (`N <= 2000`, `O(N^2)`): Duyệt mọi đoạn con cập nhật min/max trực tiếp.
-  - **Sub 2 (Medium)** (`N <= 10^5`, `O(N log N)`): Sparse Table / Segment Tree cho cửa sổ K.
-  - **Sub 3 (Full)** (`N <= 10^6`, `O(N)`): Monotonic Stack / Monotonic Deque O(N) thuần.
-- **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Quy hoạch động cơ bản (1D & Trạng thái tuyến tính)** (1 bài thực tế): Tối ưu chuyển trạng thái DP trên cửa sổ [i - K, i - 1]. | *Thứ tự code:* Chèn dp[i] vào Monotonic Deque ngay sau khi tính xong.
-  - **+ Mô phỏng & Cài đặt cẩn thận** (0 bài thực tế): Xử lý biểu đồ cột 2D trên lưới ký tự 0/1. | *Thứ tự code:* Tách hàm solveHistogram(h) chạy cho từng hàng của lưới.
-- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
-  - *THCS/TS10:* Kiểm tra dãy ngoặc đúng, tìm phần tử gần nhất bên trái lớn hơn.
-  - *HSG THPT:* Hình chữ nhật lớn nhất trong biểu đồ cột (Histogram) và ma trận nhị phân 0/1, min/max cửa sổ trượt độ dài K.
-  - *ĐTQG/VOI:* Tính tổng (max - min) của mọi đoạn con O(N), tối ưu chuyển trạng thái QHĐ bằng Monotonic Deque.
-- **Bẫy WA/TLE/RTE hay gặp:**
-  - Xử lý sai các phần tử BẰNG NHAU khi tính biên trái/phải (cần 1 bên dùng < và 1 bên dùng <= để không đếm trùng đoạn con).
-  - Quên đẩy giá trị lính canh (sentinel) hoặc xử lý các phần tử còn sót lại trong stack sau khi kết thúc vòng lặp.
-  - Loại phần tử quá hạn trong Deque bằng điều kiện < i - K thay vì <= i - K.
-- **Quy trình luyện sâu:**
-  1. Thuộc lòng 2 mẫu kinh điển: L[i]/R[i] (phần tử nhỏ hơn gần nhất) và Sliding Window Min/Max bằng deque lưu chỉ số.
-  2. Ghi nhớ quy tắc chống đếm trùng: biên trái dùng strictly (<), biên phải dùng non-strictly (<=).
-  3. Áp dụng bài tổng min/max mọi đoạn con để kiểm chứng ngay trên mảng có nhiều số trùng nhau.
-- **Đề thật CPPro tiêu biểu:**
-  - `hsg12_tphochiminh2026_b1` — **HSG12 Thành phố Hồ Chí Minh 2026 - Bài 1: Biên độ** (*Kỳ thi chọn Học sinh giỏi THPT Thành Phố Hồ Chí Minh 2026*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức HSG THPT (linear <=1e6+). | Trích dẫn: *"Cho dãy số T n(x 1,x 2,x 3,....,x n) biết rằng biên độ nhiệt của T n sẽ bằng nhiệt độ lớn nhất trừ đi nhiệt độ nhỏ nhất, hay nói cách khác:"*
-  - `hsg12_hanoi2027_b4` — **HSG12 Hà Nội 2027 - Bài 4: Xoá đoạn ngoặc** (*Kỳ thi chọn Học sinh giỏi THPT Thành Phố Hà Nội 2027 (Bảng A)*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"Định nghĩa chuỗi ngoặc đúng:"*
-  - `dtqg_dongnai2026_bai5` — **ĐTQG Đồng Nai 2026 - Bài 5: Xâu ngoặc đúng** (*Kỳ thi chọn ĐTQG Đồng Nai năm 2026 Ngày 2*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho số nguyên dương $n$ và xâu $S$ có $2n$ kí tự, được đánh số từ $1$ đến $2n$, mỗi kí tự là dấu ngoặc mở ( hoặc dấu ngoặc đóng ) ."*
-  - `voi2016_b5` — **VOI 16 Bài 5: Tạo đề thi** (*Kỳ thi Học sinh giỏi Quốc gia 2016 Ngày 2*): Rèn nhận diện ctdl: ngăn xếp đơn điệu (monotonic stack) & hàng đợi đơn điệu (deque) ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"Với cùng một biểu thức, có thể đặt thêm các cặp dấu ngoặc để chỉ ra trình tự thực hiện các phép toán và có thể dẫn đến các kết quả khác nhau."*
-
 ### CTDL: DSU (Disjoint Set Union / Gộp tập hợp) (`ds_dsu`)
 
 - **Tần suất:** 4 bài (0.4% kho đề; Primary: 2 | THCS/TS10: 0 | HSG THPT: 1 | ĐTQG/VOI: 3)
@@ -1592,7 +1637,7 @@
   - **Sub 3 (Full)** (`Xóa cạnh offline / Weighted DSU`, `O((N + Q) alpha(N))`): Đảo ngược thời gian + DSU (hoặc DSU có trọng số).
 - **Combo Playbook (Phối hợp thuật toán):**
   - **+ Đồ thị: Cây khung nhỏ nhất (MST — Kruskal / Prim)** (0 bài thực tế): Xây cây khung nhỏ nhất Kruskal. | *Thứ tự code:* Sort cạnh tăng dần -> dùng dsu.unite(u, v) kiểm tra tạo chu trình.
-  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (1 bài thực tế): Tìm thời điểm/ngưỡng đầu tiên hai đỉnh u, v liên thông. | *Thứ tự code:* Thêm cạnh theo thứ tự trọng số bằng DSU (hoặc Parallel Binary Search).
+  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (0 bài thực tế): Tìm thời điểm/ngưỡng đầu tiên hai đỉnh u, v liên thông. | *Thứ tự code:* Thêm cạnh theo thứ tự trọng số bằng DSU (hoặc Parallel Binary Search).
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Đếm số thành phần liên thông khi thêm cạnh dần.
   - *HSG THPT:* Đảo ngược truy vấn xóa cạnh/đỉnh, DSU quản lý kích thước nhóm lớn nhất, tô màu đoạn chưa tô.
@@ -1652,7 +1697,7 @@
   - `prevoi2027_b2` — **PREVOI Hải Phòng 2027 - Bài 2: Vận chuyển** (*PREVOI Hải Phòng 2027 – Ngày 2*): Rèn nhận diện quy hoạch động trên cây (tree dp & rerooting) ở mức HSG THPT (nlogn <=2e5). | Trích dẫn: *"In ra một số nguyên là giá trị nhỏ nhất có thể của tải trọng lớn nhất trên tất cả các cạnh sau khi thêm đúng một cạnh và lựa chọn đường đi cho tất cả các yêu cầu vận chuyển."*
   - `dtqg_langson2026_bai5` — **ĐTQG Lạng Sơn 2026 - Bài 5: Đồng bộ TEMIS** (*Kỳ thi chọn ĐTQG Lạng Sơn năm 2026 Ngày 2*): Rèn nhận diện quy hoạch động trên cây (tree dp & rerooting) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Hệ thống quản lý nội bộ gồm $N$ máy chủ được kết nối dạng cây."*
   - `dtqg_laocai2026_bai5` — **ĐTQG Lào Cai 2026 - Bài 5: Cây con gốc v** (*Kỳ thi chọn ĐTQG Lào Cai năm 2026 Ngày 2*): Rèn nhận diện quy hoạch động trên cây (tree dp & rerooting) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho một cây có gốc là đỉnh $1$, gồm $n$ đỉnh, đỉnh $i$ mang giá trị $w[i]$."*
-  - `dtqg_ninhbinh2026_bai3` — **ĐTQG Ninh Bình 2026 - Bài 3: TREE** (*Kỳ thi chọn ĐTQG Ninh Bình năm 2026 Ngày 2*): Rèn nhận diện quy hoạch động trên cây (tree dp & rerooting) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Khoảng cách giữa hai đỉnh trên cây được định nghĩa là số cạnh trên đường đi ngắn nhất từ đỉnh này đến đỉnh kia."*
+  - `dtqg_ninhbinh2026_bai3` — **ĐTQG Ninh Bình 2026 - Bài 3: TREE** (*Kỳ thi chọn ĐTQG Ninh Bình năm 2026 Ngày 2*): Rèn nhận diện quy hoạch động trên cây (tree dp & rerooting) ở mức ĐTQG/VOI (nlogn <=2e5). | Trích dẫn: *"Cho một cây gồm $N$ đỉnh, các đỉnh được đánh số từ $1$ đến $N$, gốc tại đỉnh $1$."*
 
 ### CTDL: Priority Queue (Heap) & Set / Map (`ds_heap_set`)
 
@@ -1738,48 +1783,6 @@
   - `hsg12_quangtri2027_b3` — **HSG12 Quảng Trị 2027 - Bài 3: Xâu chia đôi** (*Kỳ thi chọn Học sinh giỏi THPT Tỉnh Quảng Trị 2027*): Rèn nhận diện chia để trị (divide & conquer) ở mức HSG THPT (unknown). | Trích dẫn: *"Một xâu được gọi là xâu chia đôi nếu tồn tại ít nhất một cách sắp xếp lại xâu này để chia thành hai phần trái phải giống nhau hoàn toàn."*
   - `dtqg_hanoi2026_bai3` — **ĐTQG Hà Nội 2026 - Bài 3: Chuỗi cân bằng** (*Kỳ thi chọn ĐTQG Hà Nội năm 2026 Ngày 2*): Rèn nhận diện chia để trị (divide & conquer) ở mức ĐTQG/VOI (unknown). | Trích dẫn: *"- "aaazzaaz" là chuỗi cân bằng vì mỗi nửa chuỗi "aaaz" | "zaaz" chứa đúng hai ký tự phân biệt 'a' và 'z' ; - "abbba" không là chuỗi cân bằng vì độ dài chuỗi là số lẻ (không chia đôi được); - "aaab"…"*
 
-### Tối ưu hóa QHĐ (Deque, CHT / Bao lồi, Chia để trị) (`dp_opt`)
-
-- **Tần suất:** 3 bài (0.3% kho đề; Primary: 2 | THCS/TS10: 0 | HSG THPT: 0 | ĐTQG/VOI: 3)
-- **Bài học liên kết:** Bài 3-1, Bài 4-5
-- **Từ khóa thật:** chi phí bậc hai / hàm tuyến tính ax + b (CHT) (3) · chia dãy thành K đoạn với N <= 10^5 (1)
-- **Dạng câu hỏi thường gặp:** Tìm giá trị lớn nhất / nhỏ nhất (tối ưu) (3 bài); Xây dựng / Khôi phục nghiệm / In cấu hình (1 bài); Đếm chữ số / Ước số / Số nguyên tố / Chia hết (1 bài); Trò chơi 2 người chơi tối ưu (1 bài)
-- **Phân biệt với dạng dễ nhầm:**
-  - *vs DP cơ bản (dp_basic):* Công thức DP O(N^2) đã rõ ràng nhưng N <= 10^5; cần khai thác tính lồi / đơn điệu của hàm chi phí.
-  - *vs Chặt nhị phân đáp án (binary_search_answer):* Chỉ dùng Aliens Trick (WQS Binary Search) kết hợp CHT khi K lớn và hàm đáp án theo K lồi.
-- **Điều kiện tiên quyết (Preconditions):**
-  - CHT: biểu thức chuyển trạng thái tách được thành dạng tuyến tính a_j * x_i + b_j.
-  - D&C DP Optimization: điểm chia tối ưu opt(k, i) phải đơn điệu không giảm theo i.
-- **Bẫy từ khóa giả (False Triggers):**
-  - *N <= 3000 và chỉ cần O(N^2):* Cài CHT/Li Chao khi N <= 3000 vừa tốn thời gian vừa dễ bug không cần thiết. → **Hướng thật:** Viết thẳng DP O(N^2) sạch gọn.
-- **Vỏ bọc đề thi (Story Disguises):**
-  - *Chia dãy thành K cụm với chi phí cụm là bình phương tổng (sum)^2* → Tách bình phương thành dạng đường thẳng -> Convex Hull Trick / Li Chao Tree.
-  - *Thuê máy / vận chuyển chi phí c_j * x_i + d_j với N <= 10^5* → Li Chao Tree (hoặc CHT Deque nếu hệ số góc đơn điệu).
-  - *Chia N phần tử vào K nhóm giảm thiểu tổng cặp nghịch thế/độ lệch nội bộ* → Divide & Conquer DP Optimization kết hợp 2 con trỏ tính cost(l, r).
-- **Thang ăn điểm Subtask (Subtask Ladder):**
-  - **Sub 1 (Brute)** (`N <= 2000`, `O(K * N^2)`): DP O(K * N^2) chuẩn làm đáp án gốc.
-  - **Sub 2 (Medium)** (`K <= 50, N <= 10^5`, `O(K * N log N)`): D&C DP Optimization O(K * N log N).
-  - **Sub 3 (Full)** (`N <= 2*10^5`, `O(N) / O(N log X)`): Convex Hull Trick (Deque / Li Chao Tree) dùng __int128 chống tràn.
-- **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Quy hoạch động cơ bản (1D & Trạng thái tuyến tính)** (1 bài thực tế): Hạ bậc công thức DP O(N^2) đã xây dựng đúng. | *Thứ tự code:* Viết DP O(N^2) trước -> tách hệ số a_j, b_j -> thay vòng j bằng CHT/Li Chao.
-  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (0 bài thực tế): Khi K lớn tới 10^5 và hàm đáp án theo K lồi (Aliens Trick). | *Thứ tự code:* Chặt nhị phân chi phí phạt lambda bên ngoài -> bên trong chạy CHT O(N).
-- **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
-  - *THCS/TS10:* Không xuất hiện.
-  - *HSG THPT:* Tối ưu DP 1D bằng Monotonic Deque cho cửa sổ cố định.
-  - *ĐTQG/VOI:* Convex Hull Trick (Deque / Li Chao Tree), Divide & Conquer DP, Knuth Optimization.
-- **Bẫy WA/TLE/RTE hay gặp:**
-  - Tràn long long khi so sánh giao điểm 2 đường thẳng trong CHT (phải dùng __int128 hoặc long double).
-  - Áp dụng D&C DP Optimization mà chưa kiểm tra bất đẳng thức tứ giác / tính đơn điệu của opt[i].
-  - Quên xử lý 2 đường thẳng song song cùng hệ số góc trong CHT.
-- **Quy trình luyện sâu:**
-  1. Luôn viết bản DP O(N^2) đúng trước, in ra điểm chia tối ưu opt[i] trên test nhỏ để xác nhận tính đơn điệu.
-  2. Học Li Chao Tree (chỉ ~25 dòng code) vì không cần giả thiết hệ số góc hay truy vấn x_i đơn điệu.
-  3. Stress-test bản tối ưu với DP O(N^2) trên hàng trăm test ngẫu nhiên N <= 30.
-- **Đề thật CPPro tiêu biểu:**
-  - `dtqg_gialai2025_bai3` — **ĐTQG Gia Lai 2025 - Bài 3: Vòng ngọc cổ** (*Kỳ thi chọn ĐTQG Gia Lai năm 2025 Ngày 2*): Rèn nhận diện tối ưu hóa qhđ (deque, cht / bao lồi, chia để trị) ở mức ĐTQG/VOI (quad <=5000). | Trích dẫn: *"- Một số nguyên duy nhất là tổng chi phí nhỏ nhất để chia chuỗi ngọc thành K đoạn."*
-  - `voi2023_b4` — **VOI 23 Bài 4: Nhà gỗ** (*Kỳ thi Học sinh giỏi Quốc gia 2023 Ngày 2*): Rèn nhận diện tối ưu hóa qhđ (deque, cht / bao lồi, chia để trị) ở mức ĐTQG/VOI (linear <=1e6+). | Trích dẫn: *"Phòng kinh doanh dự kiến chi phí để khắc phục sự không đồng đều chiều cao các cột bằng một giá trị $(max-min)^2\times C$, với $C$ là hệ số giá thành thi công, $max$ và $min$ lần lượt là chiều cao…"*
-  - `dtqg_cantho2026_bai2` — **ĐTQG Cần Thơ 2026 - Bài 2: Chia cụm dự án** (*Kỳ thi chọn ĐTQG Cần Thơ năm 2026*): Rèn nhận diện tối ưu hóa qhđ (deque, cht / bao lồi, chia để trị) ở mức ĐTQG/VOI (math >=1e9). | Trích dẫn: *"Lợi nhuận của cụm gồm các dự án từ $l$ đến $r$ $(1 \le l \le r \le n)$ được tính bằng công thức sau:"*
-
 ### Đồ thị: Khớp, Cầu & Thành phần liên thông mạnh (Tarjan SCC) (`graph_tarjan_scc`)
 
 - **Tần suất:** 3 bài (0.3% kho đề; Primary: 2 | THCS/TS10: 0 | HSG THPT: 0 | ĐTQG/VOI: 3)
@@ -1846,7 +1849,7 @@
   - **Sub 3 (Full)** (`V, E <= 2*10^5`, `O(E log E)`): Kruskal sort cạnh + DSU.
 - **Combo Playbook (Phối hợp thuật toán):**
   - **+ CTDL: DSU (Disjoint Set Union / Gộp tập hợp)** (0 bài thực tế): Kiểm tra và gộp thành phần liên thông trong Kruskal. | *Thứ tự code:* Sort cạnh -> duyệt cạnh gọi dsu.unite(u, v).
-  - **+ Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD** (0 bài thực tế): Tìm cây khung nhỏ thứ hai hoặc hỏi cạnh lớn nhất trên đường đi MST. | *Thứ tự code:* Xây MST trước -> dựng Binary Lifting maxEdge[u][j] trên cây MST.
+  - **+ Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD** (1 bài thực tế): Tìm cây khung nhỏ thứ hai hoặc hỏi cạnh lớn nhất trên đường đi MST. | *Thứ tự code:* Xây MST trước -> dựng Binary Lifting maxEdge[u][j] trên cây MST.
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Ít gặp trực tiếp; nếu có là Kruskal cơ bản nối N thành phố.
   - *HSG THPT:* Kruskal chuẩn, MST có sẵn một số cạnh bắt buộc/miễn phí (gộp sẵn trước khi sort).
@@ -1887,7 +1890,7 @@
   - **Sub 3 (Full)** (`Euler V, E <= 2*10^5 / Flow V <= 500`, `O(V + E) / O(V^2 E)`): Hierholzer O(V + E) / Dinic Max Flow.
 - **Combo Playbook (Phối hợp thuật toán):**
   - **+ Đồ thị: Khớp, Cầu & Thành phần liên thông mạnh (Tarjan SCC)** (0 bài thực tế): Kiểm tra thỏa mãn hệ mệnh đề logic 2-SAT. | *Thứ tự code:* Biến mệnh đề thành cạnh kéo theo -> chạy Tarjan SCC.
-  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (1 bài thực tế): Tìm thời gian/công suất nhỏ nhất để ghép đủ K cặp. | *Thứ tự code:* Chặt nhị phân ngưỡng X -> xây đồ thị cạnh <= X -> chạy Dinic kiểm tra flow >= K.
+  - **+ Chặt nhị phân trên đáp án (MinMax / MaxMin)** (0 bài thực tế): Tìm thời gian/công suất nhỏ nhất để ghép đủ K cặp. | *Thứ tự code:* Chặt nhị phân ngưỡng X -> xây đồ thị cạnh <= X -> chạy Dinic kiểm tra flow >= K.
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Không xuất hiện.
   - *HSG THPT:* Kiểm tra điều kiện tồn tại đường đi/chu trình Euler theo bậc đỉnh, cặp ghép hai phía Kuhn.
@@ -1927,7 +1930,7 @@
   - **Sub 2 (Medium)** (`N <= 10^5 (Trie / Chia căn)`, `O(sum|S|) / O(Q sqrt(N))`): Trie mảng tĩnh hoặc chia khối cỡ B = 320.
   - **Sub 3 (Full)** (`N, Q <= 10^5 (Mo tối ưu)`, `O((N + Q) sqrt(N))`): Mo zic-zac + nén tọa độ tránh dùng std::map trong add/remove.
 - **Combo Playbook (Phối hợp thuật toán):**
-  - **+ Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD** (0 bài thực tế): Truy vấn đếm màu/tần suất trên cây con hoặc đường đi cây (offline). | *Thứ tự code:* Euler Tour trải phẳng cây -> chạy Thuật toán Mo trên đoạn [tin[u], tout[u]].
+  - **+ Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD** (1 bài thực tế): Truy vấn đếm màu/tần suất trên cây con hoặc đường đi cây (offline). | *Thứ tự code:* Euler Tour trải phẳng cây -> chạy Thuật toán Mo trên đoạn [tin[u], tout[u]].
   - **+ Số học: Lũy thừa nhanh, Đồng dư, Phi Euler & Hệ cơ số** (0 bài thực tế): Tìm đoạn con có XOR cực đại. | *Thứ tự code:* Xây mảng prefXor[] -> chèn 0 -> duyệt i hỏi Max XOR trên Trie nhị phân.
 - **Biến thể qua 3 cấp đề & chiến thuật Subtask:**
   - *THCS/TS10:* Ít gặp.
@@ -1947,12 +1950,12 @@
 
 ## Phụ lục minh bạch: Danh sách đề PDF-only, Short Markdown & Chưa gán nhãn
 
-Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
+Tổng số bài cần lưu ý / kiểm tra thủ công: **397** bài.
 
 | Slug | Tên bài | Chất lượng đề | Độ tin cậy | Nhãn sơ bộ |
 |---|---|---|---|---|
 | `dtqg_angiang2025_bai2` | ĐTQG An Giang 2025 - Bài 2 | full_md | unclassified | `unclassified` |
-| `dtqg_angiang2025_bai4` | ĐTQG An Giang 2025 - Bài 4 | full_md | unclassified | `unclassified` |
+| `dtqg_angiang2025_bai4` | ĐTQG An Giang 2025 - Bài 4 | full_md | low | `counting_basic_str` |
 | `dtqg_angiang2026_bai3` | ĐTQG An Giang 2026 - Vòng 2 - Bài 3: Garden | full_md | unclassified | `unclassified` |
 | `dtqg_angiang2026_bai5` | ĐTQG An Giang 2026 - Vòng 2 - Bài 5: Ball | full_md | unclassified | `unclassified` |
 | `dtqg_angiang2026_bai6` | ĐTQG An Giang 2026 - Vòng 2 - Bài 6: CROSS | full_md | low | `implementation` |
@@ -1966,7 +1969,6 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `dtqg_daklak2025_bai5` | ĐTQG Đăk Lăk 2025 - Bài 5: Trang sức | full_md | unclassified | `unclassified` |
 | `dtqg_daklak2026_bai4` | ĐTQG Đăk Lăk 2026 - Bài 4: TẬP THUẦN KHIẾT | full_md | unclassified | `unclassified` |
 | `dtqg_danang2026_bai4` | ĐTQG Đà Nẵng 2026 - Bài 4: Trung thu | full_md | unclassified | `unclassified` |
-| `dtqg_dhsphn2026_bai1` | ĐTQG Đại học Sư Phạm Hà Nội 2026 - Bài 1: Đếm đoạn | full_md | unclassified | `unclassified` |
 | `dtqg_dhsphn2026_bai2` | ĐTQG Đại học Sư Phạm Hà Nội 2026 - Bài 2: Mái che | full_md | low | `binary_search_answer` |
 | `dtqg_dhsphn2026_bai3` | ĐTQG Đại học Sư Phạm Hà Nội 2026 - Bài 3: Biến nguyên | full_md | low | `binary_search_basic` |
 | `dtqg_dhsphn2026_bai4` | ĐTQG Đại học Sư Phạm Hà Nội 2026 - Bài 4: Đoàn tàu | full_md | low | `binary_search_answer` |
@@ -1974,10 +1976,8 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `dtqg_dhvinh2026_bai6` | ĐTQG Đại học Vinh 2026 - Bài 6: BA TRẠM BAO TÂM | full_md | low | `implementation` |
 | `dtqg_dhvinh2026_bai7` | ĐTQG Đại học Vinh 2026 - Bài 7: HIỆU CHỈNH | full_md | low | `implementation` |
 | `dtqg_dongnai2025_bai1` | ĐTQG Đồng Nai 2025 - Bài 1: Trạm quan trắc | full_md | unclassified | `unclassified` |
-| `dtqg_dongnai2025_bai3` | ĐTQG Đồng Nai 2025 - Bài 3: Bắt chuột | full_md | low | `graph_traversal` |
 | `dtqg_dongnai2025_bai4` | ĐTQG Đồng Nai 2025 - Bài 4: Trò chơi | full_md | unclassified | `unclassified` |
-| `dtqg_dongnai2025_bai5` | ĐTQG Đồng Nai 2025 - Bài 5: Lồng cá | full_md | unclassified | `unclassified` |
-| `dtqg_dongnai2025_bai6` | ĐTQG Đồng Nai 2025 - Bài 6: Hình vuông | full_md | unclassified | `unclassified` |
+| `dtqg_dongnai2025_bai5` | ĐTQG Đồng Nai 2025 - Bài 5: Lồng cá | full_md | low | `graph_traversal` |
 | `dtqg_dongnai2026_bai1` | ĐTQG Đồng Nai 2026 - Bài 1: Lễ hội ánh sáng | full_md | low | `counting_basic_str` |
 | `dtqg_dongnai2026_bai2` | ĐTQG Đồng Nai 2026 - Bài 2: Ổ khóa số | full_md | low | `counting_basic_str` |
 | `dtqg_dongnai2026_bai6` | ĐTQG Đồng Nai 2026 - Bài 6: Thu thập mẫu vật | full_md | unclassified | `unclassified` |
@@ -1985,7 +1985,6 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `dtqg_dongthap2025_b3` | ĐTQG Đồng Tháp 2025 - Bài 3: Hội thảo tối ưu hóa | full_md | low | `implementation` |
 | `dtqg_dongthap2025_b5` | ĐTQG Đồng Tháp 2025 - Bài 5: Cứu hộ | full_md | unclassified | `unclassified` |
 | `dtqg_dongthap2025_b6` | ĐTQG Đồng Tháp 2025 - Bài 6: Tạo đồ thị | full_md | low | `graph_traversal` |
-| `dtqg_dongthap2026_b2` | Chọn ĐTQG Đồng Tháp 2026 - Bài 2 | full_md | unclassified | `unclassified` |
 | `dtqg_dongthap2026_b4` | Chọn ĐTQG Đồng Tháp 2026 - Bài 4 | full_md | unclassified | `unclassified` |
 | `dtqg_dongthap2026_b5` | Chọn ĐTQG Đồng Tháp 2026 - Bài 5 | full_md | low | `dp_lis_lcs_str` |
 | `dtqg_gialai2025_bai1` | ĐTQG Gia Lai 2025 - Bài 1: Doraemon truyền năng lượng | full_md | unclassified | `unclassified` |
@@ -2005,7 +2004,6 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `dtqg_hanoi2026_bai4` | ĐTQG Hà Nội 2026 - Bài 4: Siêu máy tính | full_md | unclassified | `unclassified` |
 | `dtqg_hanoi2026_bai5` | ĐTQG Hà Nội 2026 - Bài 5: Nâng cấp cổng | full_md | unclassified | `unclassified` |
 | `dtqg_hanoi2026_bai7` | ĐTQG Hà Nội 2026 - Bài 7: San lấp mặt bằng | full_md | unclassified | `unclassified` |
-| `dtqg_hanoi2026_bai9` | ĐTQG Hà Nội 2026 - Bài 9: Tuyến xe | full_md | unclassified | `unclassified` |
 | `dtqg_hatinh2026_bai1` | ĐTQG Hà Tĩnh 2026  - Bài 1: Số may mắn | full_md | unclassified | `unclassified` |
 | `dtqg_hatinh2026_bai4` | ĐTQG Hà Tĩnh 2026 - Bài 4: Chuyển quà | full_md | low | `dp_basic` |
 | `dtqg_hatinh2026_bai6` | ĐTQG Hà Tĩnh 2026 - Bài 6: Thử nghiệm | full_md | low | `graph_traversal` |
@@ -2027,14 +2025,12 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `dtqg_phutho2025_b1` | ĐTQG Phú Thọ 2025 - Bài 1: Tích số | full_md | unclassified | `unclassified` |
 | `dtqg_phutho2025_b6` | ĐTQG Phú Thọ 2025 - Bài 6: Đếm chuỗi con | full_md | low | `counting_basic_str` |
 | `dtqg_phutho2026_bai4` | ĐTQG Phú Thọ 2026 - Bài 4: Bàn tròn | full_md | low | `implementation` |
-| `dtqg_phutho2026_bai5` | ĐTQG Phú Thọ 2026 - Bài 5: Thu hoạch | full_md | unclassified | `unclassified` |
 | `dtqg_ptnk2026_bai3` | ĐTQG PTNK 2026 - Bài 3: Woodlen | full_md | low | `implementation` |
 | `dtqg_quangngai2025_b2` | ĐTQG Quảng Ngãi 2025 - Bài 2: Thu hoạch | full_md | unclassified | `unclassified` |
 | `dtqg_quangngai2025_b3` | ĐTQG Quảng Ngãi 2025 - Bài 3: Thuê nhân viên | full_md | unclassified | `unclassified` |
 | `dtqg_quangngai2025_b4` | ĐTQG Quảng Ngãi 2025 - Bài 4 | full_md | unclassified | `unclassified` |
 | `dtqg_quangngai2025_b6` | ĐTQG Quảng Ngãi 2025 - Bài 6 | full_md | low | `graph_traversal` |
 | `dtqg_quangngai2026_bai2` | ĐTQG Quảng Ngãi 2026 - Bài 2: RENLUYEN | full_md | unclassified | `unclassified` |
-| `dtqg_quangngai2026_bai4` | ĐTQG Quảng Ngãi 2026 - Bài 4: TIEPSUC | full_md | unclassified | `unclassified` |
 | `dtqg_quangngai2026_bai5` | ĐTQG Quảng Ngãi 2026 - Bài 5: PHANKHU | full_md | low | `binary_search_answer` |
 | `dtqg_quangninh2025_b1` | ĐTQG Quảng Ninh 2025 - Bài 1: Liên minh | full_md | unclassified | `unclassified` |
 | `dtqg_quangninh2025_b3` | ĐTQG Quảng Ninh 2025 - Bài 3: Đoạn phủ mạnh | full_md | low | `binary_search_answer` |
@@ -2042,9 +2038,7 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `dtqg_quangninh2026_bai4` | ĐTQG Quảng Ninh 2026 - Bài 4: ROBOT | full_md | unclassified | `unclassified` |
 | `dtqg_quangtri2025_b1` | ĐTQG Quảng Trị 2025 - Vòng 1 - Bài 1: Trò chơi tập thể | full_md | low | `implementation` |
 | `dtqg_quangtri2025_b2` | ĐTQG Quảng Trị 2025 - Vòng 1 - Bài 2: Hành lang an toàn | full_md | low | `implementation` |
-| `dtqg_quangtri2026_bai3` | ĐTQG Quảng Trị 2026 - Bài 3: SUPPLYTREE | full_md | unclassified | `unclassified` |
 | `dtqg_quangtri2026_bai5` | ĐTQG Quảng Trị 2026 - Bài 5: SEPA | full_md | unclassified | `unclassified` |
-| `dtqg_quangtri2026_bai6` | ĐTQG Quảng Trị 2026 - Bài 6: VINNEXT | full_md | unclassified | `unclassified` |
 | `dtqg_sonla2025_b1` | ĐTQG Sơn La 2025 - Bài 1: Số may mắn | full_md | unclassified | `unclassified` |
 | `dtqg_sonla2025_b3` | ĐTQG Sơn La 2025 - Bài 3: Những người nổi tiếng | full_md | unclassified | `unclassified` |
 | `dtqg_sonla2025_b5` | ĐTQG Sơn La 2025 - Bài 5: Ánh sáng và hoa | full_md | unclassified | `unclassified` |
@@ -2056,11 +2050,10 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `dtqg_thainguyen2025_b3` | ĐTQG Thái Nguyên 2025 - Bài 3: Sắp xếp nhân sự | full_md | low | `greedy_sort_interval` |
 | `dtqg_thanhhoa2025_bai2` | Chọn ĐTQG Thanh Hoá 2025 - Bài 2: ZEN | full_md | low | `implementation` |
 | `dtqg_thanhhoa2025_bai5` | Chọn ĐTQG Thanh Hoá 2025 - Bài 5: SUPERIOR | full_md | unclassified | `unclassified` |
-| `dtqg_thanhhoa2026_bai1` | ĐTQG Thanh Hoá 2026 - Bài 1: ĐƯỜNG ĐI | full_md | unclassified | `unclassified` |
 | `dtqg_tphcm2025_b1` | ĐTQG TP.HCM 2025 - Ngày 1 - Bài 1: Bản đồ cổ | full_md | unclassified | `unclassified` |
 | `dtqg_tphcm2025_b5` | ĐTQG TP.HCM 2025 - Ngày 2 - Bài 2: Ảnh đẹp | full_md | unclassified | `unclassified` |
 | `dtqg_tphcm2026_bai1` | ĐTQG TPHCM 2026 - Bài 1: EMBED | full_md | low | `binary_search_answer` |
-| `dtqg_tphcm2026_bai3` | ĐTQG TPHCM 2026 - Bài 3: DATACENTER | full_md | unclassified | `unclassified` |
+| `dtqg_tphcm2026_bai3` | ĐTQG TPHCM 2026 - Bài 3: DATACENTER | full_md | low | `graph_traversal` |
 | `dtqg_tphcm2026_bai4` | ĐTQG TPHCM 2026 - Bài 4: NEURON | full_md | low | `implementation` |
 | `dtqg_tuyenquang2025_b1` | ĐTQG Tuyên Quang 2025 - Bài 1: Calo | full_md | low | `binary_search_answer` |
 | `dtqg_tuyenquang2025_b4` | ĐTQG Tuyên Quang 2025 - Bài 4: Song ca | full_md | low | `dp_basic` |
@@ -2202,7 +2195,6 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `olympic_vnu2026_b2` | Olympic ĐHQGHN 2026 - Bài 2: Xâu nén | full_md | low | `counting_basic_str` |
 | `thhv_2026_k10_bai2` | Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 10 - Bài 2: Áo ấm | full_md | unclassified | `unclassified` |
 | `thhv_2026_k10_bai3` | Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 10 - Bài 3: Tiệc trên núi | full_md | low | `counting_basic_str` |
-| `thhv_2026_k11_bai1` | Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11 - Bài 1: Đếm đảo | full_md | unclassified | `unclassified` |
 | `thhv_2026_k11_bai2` | Trại hè Hùng Vương lần thứ XX Năm 2026 - Khối 11 - Bài 2: Chọn đội | full_md | unclassified | `unclassified` |
 | `tht26_kvbt_giaithua` | THT KV Miền Bắc & Trung 2026: Giai thừa | full_md | unclassified | `unclassified` |
 | `tht_bk_hcm_26_c2_bai1` | Bài 1: GIAO LƯU TIN HỌC TRẺ | full_md | low | `implementation` |
@@ -2319,7 +2311,6 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `ts10_vinhphuc2025_bai2` | TS10 Vĩnh Phúc 2025 - Bài 2: Tàu điện [METRO] | full_md | low | `implementation` |
 | `ts10_vinhphuc2025_bai3` | TS10 Vĩnh Phúc 2025 - Bài 3: Trò chơi [GAME] | full_md | low | `counting_basic_str` |
 | `ts10_vinhphuc2025_bai4` | TS10 Vĩnh Phúc 2025 - Bài 4: Chọn [SELECT] | full_md | low | `implementation` |
-| `voi2005_b1` | VOI 05 Bảng A Bài 1: Phân đoạn | full_md | unclassified | `unclassified` |
 | `voi2006_b1` | VOI 06 Bảng A Bài 1: Dãy con dài nhất | full_md | unclassified | `unclassified` |
 | `voi2006_b3` | VOI 06 Bảng A Bài 3: Mạng máy tính | full_md | unclassified | `unclassified` |
 | `voi2006_b4` | VOI 06 Bảng A Bài 4: Xoá cặp ô | full_md | unclassified | `unclassified` |
@@ -2331,7 +2322,6 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `voi2010_b2` | VOI 10 Bài 2: Ổn định | full_md | unclassified | `unclassified` |
 | `voi2011_b3` | VOI 11 Bài 3: Hàng cây | full_md | low | `dp_basic` |
 | `voi2011_b4` | VOI 11 Bài 4: Nối điểm đen trắng | full_md | unclassified | `unclassified` |
-| `voi2011_b5` | VOI 11 Bài 5: Trò chơi chẵn lẻ | full_md | unclassified | `unclassified` |
 | `voi2011_b6` | VOI 11 Bài 6: Nâng cấp mạng | full_md | unclassified | `unclassified` |
 | `voi2012_b1` | VOI 12 Bài 1: Khoảng cách Hamming | full_md | low | `implementation` |
 | `voi2012_b4` | VOI 12 Bài 4: Bản vanxơ Fibonacci | full_md | unclassified | `unclassified` |
@@ -2352,15 +2342,12 @@ Tổng số bài cần lưu ý / kiểm tra thủ công: **413** bài.
 | `voi2019_b3` | VOI 19 Bài 3: Số siêu đối xứng | full_md | low | `counting_basic_str` |
 | `voi2020_b2` | VOI 20 Bài 2: Đi xe buýt | full_md | unclassified | `unclassified` |
 | `voi2020_b4` | VOI 20 Bài 4: Giàn đèn | full_md | low | `implementation` |
-| `voi2021_b2` | VOI 21 Bài 2: Mạng truyền thông | full_md | low | `dp_basic` |
 | `voi2021_b4` | VOI 21 Bài 4: Phần thưởng | full_md | low | `counting_basic_str` |
 | `voi2021_b5` | VOI 21 Bài 5: Rút gọn ma trận | full_md | low | `implementation` |
 | `voi2022_b1` | VOI 22 Bài 1: Chọn cặp | full_md | unclassified | `unclassified` |
 | `voi2022_b4` | VOI 22 Bài 4: Đoạn số | full_md | unclassified | `unclassified` |
 | `voi2023_b1` | VOI 23 Bài 1: Chuỗi ADN | full_md | low | `counting_basic_str` |
 | `voi2023_b2` | VOI 23 Bài 2: Thu nhập ổn định | full_md | unclassified | `unclassified` |
-| `voi2023_b6` | VOI 23 Bài 6: Canh tác lương thực | full_md | unclassified | `unclassified` |
 | `voi2024_b1` | VOI 24 Bài 1: Ba đường truyền điện | full_md | low | `binary_search_answer` |
-| `voi2024_b5` | VOI 24 Bài 5: Mạng truyền tin | full_md | low | `implementation` |
 | `voi2025_b4` | VOI 25 Bài 4: Vòng tròn | full_md | unclassified | `unclassified` |
 | `voi2026_b4` | VOI 26 Bài 4: Tất niên | full_md | unclassified | `unclassified` |

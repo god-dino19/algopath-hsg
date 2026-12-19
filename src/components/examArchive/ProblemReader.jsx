@@ -162,6 +162,7 @@ export default function ProblemReader({
   onToggleFocusMode,
   onExitFocusMode,
   onOpenSettings,
+  onOpenLesson,
 }) {
   const [activeHeadingId, setActiveHeadingId] = useState('');
   const [splitLayout, setSplitLayout] = useState('split_50'); // 'split_50' | 'split_60' | 'read_only'
@@ -744,6 +745,7 @@ export default function ProblemReader({
                 samples={samples}
                 injectedTest={injectedTest}
                 onOpenSettings={onOpenSettings}
+                onOpenLesson={onOpenLesson}
               />
             </div>
           )}

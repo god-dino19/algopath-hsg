@@ -37,7 +37,10 @@ function stripAccents(str) {
 function normalizeForMatch(raw) {
   const nfc = String(raw || '').normalize('NFC').toLowerCase();
   const mathNorm = nfc
-    .replace(/~/g, ' ')
+    .replace(/[~$\r\n]+/g, ' ')
+    .replace(/toạ/g, 'tọa')
+    .replace(/hoà/g, 'hòa')
+    .replace(/thuỷ/g, 'thủy')
     .replace(/\\leqslant|\\leq|\\le/g, '<=')
     .replace(/\\geqslant|\\geq|\\ge/g, '>=')
     .replace(/\\cdot|\\times/g, '*')
@@ -221,7 +224,7 @@ const ARCHETYPE_DEFS = [
     rules: [
       { term: 'tần suất / số lần xuất hiện', rx: /tần suất|tan suat|số lần xuất hiện|so lan xuat hien|xuất hiện nhiều nhất|xuat hien nhieu nhat|đếm số lần|dem so lan/i, w: 3.5 },
       { term: 'phân biệt / khác nhau', rx: /giá trị khác nhau|gia tri khac nhau|đôi một khác nhau|doi mot khac nhau|phần tử phân biệt|phan tu phan biet|ký tự khác nhau|ky tu khac nhau/i, w: 2.5 },
-      { term: 'xâu ký tự / chuỗi nhị phân / bảng chữ cái', rx: /xâu ký tự|xau ky tu|xâu kí tự|xau ki tu|chuỗi ký tự|chuỗi nhị phân|chuoi nhi phan|xâu nhị phân|xau nhi phan|chữ cái tiếng anh|chữ cái in thường|chữ cái in hoa|bảng chữ cái/i, w: 2.8 },
+      { term: 'xâu ký tự / chuỗi nhị phân / bảng chữ cái', rx: /xâu ký tự|xau ky tu|xâu kí tự|xau ki tu|chuỗi ký tự|chuỗi kí tự|chuoi ky tu|chuoi ki tu|chuỗi nhị phân|chuoi nhi phan|xâu nhị phân|xau nhi phan|chữ cái tiếng anh|chữ cái in thường|chữ cái in hoa|bảng chữ cái/i, w: 2.8 },
       { term: 'xâu đối xứng / đảo ngược / nén xâu', rx: /đối xứng|doi xung|palindrome|đảo ngược xâu|dao nguoc xau|nén xâu|nen xau|xâu con liên tiếp/i, w: 2.2 },
     ],
   },
@@ -416,7 +419,7 @@ const ARCHETYPE_DEFS = [
       { term: 'thành phần liên thông / vùng liên thông', rx: /thành phần liên thông|thanh phan lien thong|vùng liên thông|vung lien thong|miền liên thông|mien lien thong|liên thông với nhau/i, w: 4.5 },
       { term: 'di chuyển 4/8 hướng trên lưới / mê cung (BFS)', rx: /4 ô kề|4 o ke|bốn ô kề|bon o ke|ô chung cạnh|o chung canh|mê cung|me cung|vật cản|vat can|chướng ngại vật|chuong ngai vat|ô cấm|o cam/i, w: 4 },
       { term: 'đồ thị hai phía / chu trình / tô màu 2 màu', rx: /đồ thị hai phía|do thi hai phia|bipartite|tô 2 màu|to 2 mau|chu trình đơn|chu trinh don|có chu trình/i, w: 4 },
-      { term: 'đỉnh và cạnh đồ thị', rx: /đồ thị vô hướng|do thi vo huong|đồ thị có hướng|do thi co huong|n đỉnh và m cạnh|n dinh va m canh|đỉnh.*cạnh nối/i, w: 2.5 },
+      { term: 'đỉnh và cạnh đồ thị', rx: /đồ thị vô hướng|do thi vo huong|đồ thị có hướng|do thi co huong|n đỉnh và m cạnh|n dinh va m canh|đỉnh.*cạnh nối|mạng lưới.*kênh nối|cổng nối một chiều|trạm.*được nối/i, w: 2.5 },
     ],
   },
   {
@@ -470,7 +473,7 @@ const ARCHETYPE_DEFS = [
     name: 'Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD',
     lesson_ids: ['4-1', '4-2', '4-11'],
     rules: [
-      { term: 'cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường', rx: /cây gồm n đỉnh|cay gom n dinh|n đỉnh và n\s*-\s*1 cạnh|n dinh va n\s*-\s*1 canh|n\s*-\s*1\s*(?:con đường|đoạn đường|tuyến đường|cầu nối|dây cáp)|đồ thị dạng cây|do thi dang cay|cây có gốc|cay co goc|cây vô hướng/i, w: 4.2 },
+      { term: 'cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường', rx: /cây gồm\s*n\s*đỉnh|cay gom\s*n\s*dinh|cây có\s*n\s*đỉnh|cay co\s*n\s*dinh|n\s*đỉnh và\s*n\s*-\s*1\s*cạnh|n\s*dinh va\s*n\s*-\s*1\s*canh|n\s*-\s*1\s*(?:con đường|đoạn đường|tuyến đường|cầu nối|dây cáp)|đồ thị dạng cây|do thi dang cay|cây có gốc|cay co goc|cây vô hướng/i, w: 4.2 },
       { term: 'tổ tiên chung gần nhất (LCA) / đường đi trên cây', rx: /tổ tiên chung|to tien chung|\blca\b|đường đi giữa hai đỉnh trên cây|khoảng cách giữa hai đỉnh trên cây|đường kính của cây|duong kinh cua cay/i, w: 5 },
       { term: 'cây con gốc u (Subtree / Euler Tour / HLD)', rx: /cây con gốc|cay con goc|subtree|euler tour|heavy-light|\bhld\b|cập nhật trên đường đi.*cây/i, w: 4.5 },
     ],
@@ -481,7 +484,7 @@ const ARCHETYPE_DEFS = [
     lesson_ids: ['3-1'],
     rules: [
       { term: 'ngăn xếp / dãy ngoặc đúng', rx: /dãy ngoặc|day ngoac|ngoặc đúng|ngoac dung|dấu ngoặc|dau ngoac|biểu thức hậu tố|ngăn xếp|ngan xep/i, w: 4.5 },
-      { term: 'hình chữ nhật lớn nhất (Histogram) / phần tử gần nhất lớn hơn', rx: /hình chữ nhật lớn nhất|hinh chu nhat lon nhat|histogram|gần nhất bên trái.*lớn hơn|gần nhất bên phải.*nhỏ hơn|min.*max.*mọi đoạn con/i, w: 4.5 },
+      { term: 'hình chữ nhật lớn nhất (Histogram) / phần tử gần nhất lớn hơn', rx: /hình chữ nhật lớn nhất|hinh chu nhat lon nhat|histogram|gần nhất bên trái.*lớn hơn|gần nhất bên phải.*nhỏ hơn|min.*max.*mọi đoạn con|\\min_\{l\s*<=\s*i\s*<=\s*r\}|\\max_\{l\s*<=\s*i\s*<=\s*r\}/i, w: 4.5 },
       { term: 'tìm min/max trên cửa sổ trượt độ dài K', rx: /nhỏ nhất trong mỗi đoạn độ dài k|lớn nhất trong mỗi đoạn độ dài k|tất cả các đoạn con độ dài k.*lớn nhất/i, w: 4 },
     ],
   },
@@ -554,7 +557,7 @@ const ARCHETYPE_DEFS = [
     name: 'Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi)',
     lesson_ids: ['4-12'],
     rules: [
-      { term: 'tọa độ Oxy / tam giác / đa giác / diện tích', rx: /hệ trục tọa độ|he truc toa do|mặt phẳng oxy|mat phang oxy|mặt phẳng tọa độ|diện tích tam giác|diện tích đa giác|đa giác lồi|da giac loi|bao lồi|bao loi/i, w: 5 },
+      { term: 'tọa độ Oxy / tam giác / đa giác / diện tích', rx: /hệ trục tọa độ|he truc toa do|hệ tọa độ\s*oxy|he toa do\s*oxy|mặt phẳng oxy|mat phang oxy|mặt phẳng tọa độ|diện tích tam giác|diện tích đa giác|đa giác lồi|da giac loi|bao lồi|bao loi/i, w: 5 },
       { term: 'hình tròn / đoạn thẳng cắt nhau / thẳng hàng', rx: /thẳng hàng|thang hang|đoạn thẳng cắt nhau|doan thang cat nhau|hình tròn|hinh tron|đường tròn|duong tron|bán kính.*tâm|tích có hướng/i, w: 4 },
       { term: 'hình chữ nhật trên mặt phẳng tọa độ', rx: /hình chữ nhật.*tọa độ|hinh chu nhat.*toa do|giao của.*hình chữ nhật|phủ hình chữ nhật/i, w: 4 },
     ],
@@ -564,7 +567,7 @@ const ARCHETYPE_DEFS = [
     name: 'Ad-hoc, Xây dựng nghiệm (Constructive) & Lý thuyết trò chơi',
     lesson_ids: ['1-8', '4-12'],
     rules: [
-      { term: 'trò chơi 2 người / chiến lược tối ưu / Nim', rx: /hai người chơi|hai nguoi choi|chơi tối ưu|choi toi uu|người thắng cuộc|nguoi thang cuoc|chiến lược tối ưu|trò chơi nim|grundy|alice.*bob/i, w: 5 },
+      { term: 'trò chơi 2 người / chiến lược tối ưu / Nim', rx: /hai người chơi|hai nguoi choi|chơi tối ưu|choi toi uu|người thắng cuộc|nguoi thang cuoc|chiến lược tối ưu|trò chơi nim|grundy|alice.*bob|luân phiên.*lượt/i, w: 5 },
       { term: 'xây dựng dãy / cấu hình thỏa điều kiện (Constructive)', rx: /hãy xây dựng một|hay xay dung mot|tìm một hoán vị|tim mot hoan vi|xây dựng bảng|xay dung bang|tìm một cách sắp xếp|in ra một phương án/i, w: 4 },
       { term: 'bất biến / suy luận toán học (Ad-hoc)', rx: /bất biến|bat bien|tính chẵn lẻ|tinh chan le|quy luật|quy luat/i, w: 2.5 },
     ],

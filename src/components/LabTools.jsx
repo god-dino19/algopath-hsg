@@ -7,7 +7,7 @@ import {
   TwoPointersVisualizer,
 } from './visualizers';
 
-export default function LabTools({ onOpenHandbook, onOpenSettings }) {
+export default function LabTools({ onOpenHandbook, onOpenSettings, onOpenLesson }) {
   const [activeLabTab, setActiveLabTab] = useState('studio'); // 'studio' | 'complexity' | 'visualizers'
   const [nVal, setNVal] = useState(100000);
   const [bytesPerItem, setBytesPerItem] = useState(8);
@@ -85,6 +85,7 @@ export default function LabTools({ onOpenHandbook, onOpenSettings }) {
             draftKey="lab-sandbox"
             problemCode="SANDBOX"
             onOpenSettings={onOpenSettings}
+            onOpenLesson={onOpenLesson}
           />
         </div>
       )}

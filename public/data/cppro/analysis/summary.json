@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:31:36.136Z",
+  "generated_at": "2026-12-19T08:07:17.952Z",
   "total_exams": 279,
   "total_slots": 1416,
   "total_problems_analyzed": 990,
@@ -26,10 +26,10 @@
     "empty_or_broken": 0
   },
   "confidence_distribution": {
-    "high": 311,
-    "medium": 266,
+    "high": 324,
+    "medium": 269,
     "low": 152,
-    "unclassified": 261
+    "unclassified": 245
   },
   "by_tier": {
     "thcs_ts10": 383,
@@ -43,7 +43,9 @@
       "exams": 40,
       "unique_problems": 123,
       "archetypes": {
-        "implementation": 25,
+        "binary_search_answer": 8,
+        "dp_opt": 2,
+        "implementation": 24,
         "geometry": 23,
         "dp_knapsack": 7,
         "dp_basic": 7,
@@ -52,28 +54,27 @@
         "graph_traversal": 7,
         "prefix_diff": 7,
         "dp_lis_lcs_str": 3,
-        "adhoc_constructive_game": 6,
-        "binary_search_answer": 7,
+        "adhoc_constructive_game": 8,
         "combinatorics_prob": 6,
+        "nt_mod_pow": 3,
         "dp_bitmask": 1,
         "graph_shortest_path": 7,
         "graph_topo_dag": 2,
+        "two_pointers": 1,
         "ds_mono_stack_deque": 1,
         "dp_grid_interval_matrix": 2,
         "greedy_sort_interval": 5,
         "backtracking_mitm": 3,
         "ds_heap_set": 1,
-        "nt_mod_pow": 2,
+        "tree_lca_tour": 5,
+        "binary_search_basic": 3,
         "ds_bit_compress": 2,
         "ds_dsu": 1,
         "nt_prime_sieve": 1,
-        "dp_opt": 1,
+        "ds_segtree_sparse": 2,
         "ds_trie_sqrt": 1,
         "graph_tarjan_scc": 1,
-        "dp_counting_digit": 1,
-        "binary_search_basic": 1,
-        "ds_segtree_sparse": 1,
-        "tree_lca_tour": 1
+        "dp_counting_digit": 1
       }
     },
     {
@@ -140,8 +141,8 @@
         "dp_bitmask": 1,
         "binary_search_basic": 1,
         "ds_trie_sqrt": 1,
+        "tree_lca_tour": 2,
         "backtracking_mitm": 1,
-        "tree_lca_tour": 1,
         "geometry": 3
       }
     },
@@ -183,23 +184,22 @@
       "exams": 6,
       "unique_problems": 19,
       "archetypes": {
-        "nt_mod_pow": 2,
+        "nt_mod_pow": 1,
         "dp_counting_digit": 2,
         "prefix_diff": 5,
-        "ds_segtree_sparse": 4,
+        "ds_segtree_sparse": 7,
         "counting_basic_str": 3,
         "ds_dsu": 1,
         "implementation": 4,
         "binary_search_answer": 4,
         "dp_tree": 1,
-        "tree_lca_tour": 1,
-        "adhoc_constructive_game": 1,
+        "tree_lca_tour": 3,
+        "adhoc_constructive_game": 2,
         "geometry": 1,
-        "graph_shortest_path": 2,
         "combinatorics_prob": 1,
         "greedy_sort_interval": 1,
-        "nt_div_gcd": 1,
-        "graph_traversal": 1
+        "graph_shortest_path": 1,
+        "nt_div_gcd": 1
       }
     },
     {
@@ -218,7 +218,8 @@
         "greedy_sort_interval": 3,
         "backtracking_mitm": 1,
         "adhoc_constructive_game": 1,
-        "nt_prime_sieve": 1
+        "nt_prime_sieve": 1,
+        "binary_search_basic": 1
       }
     },
     {
@@ -227,31 +228,31 @@
       "exams": 107,
       "unique_problems": 330,
       "archetypes": {
-        "ds_segtree_sparse": 34,
+        "ds_segtree_sparse": 43,
         "two_pointers": 4,
+        "counting_basic_str": 42,
         "greedy_sort_interval": 9,
         "implementation": 39,
         "prefix_diff": 20,
-        "geometry": 14,
+        "geometry": 16,
         "nt_prime_sieve": 12,
         "binary_search_answer": 34,
-        "counting_basic_str": 41,
-        "graph_traversal": 39,
-        "tree_lca_tour": 11,
+        "graph_traversal": 37,
+        "tree_lca_tour": 28,
         "graph_topo_dag": 9,
         "nt_div_gcd": 37,
         "graph_shortest_path": 38,
         "dp_counting_digit": 7,
         "adhoc_constructive_game": 6,
         "nt_mod_pow": 11,
-        "dp_opt": 2,
+        "dp_opt": 3,
         "combinatorics_prob": 11,
         "string_adv": 2,
-        "binary_search_basic": 7,
+        "ds_mono_stack_deque": 2,
+        "binary_search_basic": 9,
         "dp_lis_lcs_str": 3,
         "dp_grid_interval_matrix": 4,
         "dp_basic": 15,
-        "ds_mono_stack_deque": 1,
         "graph_mst": 2,
         "dp_knapsack": 10,
         "ds_bit_compress": 4,
@@ -275,7 +276,7 @@
     },
     {
       "term": "xâu ký tự / chuỗi nhị phân / bảng chữ cái",
-      "count": 85,
+      "count": 86,
       "archetype": "Đếm tần suất, Mảng đánh dấu & Xử lý xâu cơ bản",
       "archetype_id": "counting_basic_str"
     },
@@ -286,6 +287,12 @@
       "archetype_id": "implementation"
     },
     {
+      "term": "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
+      "count": 57,
+      "archetype": "CTDL: Segment Tree / Lazy Propagation & Sparse Table",
+      "archetype_id": "ds_segtree_sparse"
+    },
+    {
       "term": "số nguyên tố",
       "count": 52,
       "archetype": "Số học: Sàng nguyên tố & Phân tích thừa số",
@@ -293,15 +300,15 @@
     },
     {
       "term": "cạnh có trọng số / độ dài / chi phí di chuyển",
-      "count": 47,
+      "count": 46,
       "archetype": "Đồ thị: Đường đi ngắn nhất (Dijkstra, 0-1 BFS, Floyd, Bellman-Ford)",
       "archetype_id": "graph_shortest_path"
     },
     {
-      "term": "truy vấn min / max / gcd / tổng đoạn (RMQ / Q truy vấn)",
-      "count": 43,
-      "archetype": "CTDL: Segment Tree / Lazy Propagation & Sparse Table",
-      "archetype_id": "ds_segtree_sparse"
+      "term": "cây có N đỉnh và N-1 cạnh / N thành phố N-1 đường",
+      "count": 37,
+      "archetype": "Cây: Đường kính, LCA / Binary Lifting & Euler Tour / HLD",
+      "archetype_id": "tree_lca_tour"
     },
     {
       "term": "phân biệt / khác nhau",
@@ -316,6 +323,12 @@
       "archetype_id": "graph_traversal"
     },
     {
+      "term": "tọa độ Oxy / tam giác / đa giác / diện tích",
+      "count": 28,
+      "archetype": "Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi)",
+      "archetype_id": "geometry"
+    },
+    {
       "term": "đếm số nguyên trong đoạn [L, R] theo chữ số (Digit DP)",
       "count": 27,
       "archetype": "QHĐ Đếm cấu hình & Digit DP (Chữ số)",
@@ -326,12 +339,6 @@
       "count": 25,
       "archetype": "Số học: Sàng nguyên tố & Phân tích thừa số",
       "archetype_id": "nt_prime_sieve"
-    },
-    {
-      "term": "tọa độ Oxy / tam giác / đa giác / diện tích",
-      "count": 25,
-      "archetype": "Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi)",
-      "archetype_id": "geometry"
     },
     {
       "term": "đỉnh và cạnh đồ thị",
@@ -358,16 +365,16 @@
       "archetype_id": "implementation"
     },
     {
-      "term": "tăng tất cả phần tử trên đoạn [L, R] thêm X",
-      "count": 21,
-      "archetype": "Mảng cộng dồn 1D/2D & Mảng hiệu",
-      "archetype_id": "prefix_diff"
-    },
-    {
       "term": "hình tròn / đoạn thẳng cắt nhau / thẳng hàng",
       "count": 21,
       "archetype": "Hình học tính toán (2D, Diện tích, Giao điểm & Bao lồi)",
       "archetype_id": "geometry"
+    },
+    {
+      "term": "tăng tất cả phần tử trên đoạn [L, R] thêm X",
+      "count": 21,
+      "archetype": "Mảng cộng dồn 1D/2D & Mảng hiệu",
+      "archetype_id": "prefix_diff"
     },
     {
       "term": "sắp xếp / chọn tham lam tối ưu chi phí",
@@ -410,12 +417,6 @@
       "count": 16,
       "archetype": "Số học: Ước–Bội, GCD/LCM & Chia hết",
       "archetype_id": "nt_div_gcd"
-    },
-    {
-      "term": "mô phỏng quá trình",
-      "count": 16,
-      "archetype": "Mô phỏng & Cài đặt cẩn thận",
-      "archetype_id": "implementation"
     }
   ],
   "co_occurrences": {
@@ -425,27 +426,31 @@
         "count": 27
       },
       {
-        "pair": "dp_counting_digit + nt_div_gcd",
-        "count": 12
+        "pair": "graph_shortest_path + tree_lca_tour",
+        "count": 17
       },
       {
-        "pair": "graph_shortest_path + implementation",
-        "count": 11
+        "pair": "dp_counting_digit + nt_div_gcd",
+        "count": 12
       },
       {
         "pair": "geometry + implementation",
         "count": 11
       },
       {
+        "pair": "ds_segtree_sparse + nt_div_gcd",
+        "count": 10
+      },
+      {
         "pair": "counting_basic_str + implementation",
         "count": 10
       },
       {
-        "pair": "graph_shortest_path + graph_traversal",
+        "pair": "graph_shortest_path + implementation",
         "count": 10
       },
       {
-        "pair": "binary_search_answer + graph_traversal",
+        "pair": "ds_segtree_sparse + tree_lca_tour",
         "count": 9
       },
       {
@@ -457,16 +462,12 @@
         "count": 9
       },
       {
-        "pair": "graph_traversal + implementation",
-        "count": 7
+        "pair": "binary_search_answer + graph_traversal",
+        "count": 8
       },
       {
-        "pair": "counting_basic_str + dp_counting_digit",
-        "count": 7
-      },
-      {
-        "pair": "implementation + nt_div_gcd",
-        "count": 7
+        "pair": "graph_shortest_path + graph_traversal",
+        "count": 8
       }
     ],
     "thcs_ts10": [
@@ -517,8 +518,8 @@
         "count": 3
       },
       {
-        "pair": "graph_shortest_path + graph_traversal",
-        "count": 2
+        "pair": "binary_search_answer + tree_lca_tour",
+        "count": 3
       },
       {
         "pair": "binary_search_answer + implementation",
@@ -529,15 +530,19 @@
         "count": 2
       },
       {
-        "pair": "nt_div_gcd + nt_mod_pow",
+        "pair": "implementation + nt_div_gcd",
         "count": 2
       },
       {
-        "pair": "implementation + nt_div_gcd",
+        "pair": "counting_basic_str + dp_basic",
         "count": 2
       }
     ],
     "dtqg_voi": [
+      {
+        "pair": "graph_shortest_path + tree_lca_tour",
+        "count": 15
+      },
       {
         "pair": "graph_shortest_path + implementation",
         "count": 10
@@ -555,20 +560,16 @@
         "count": 9
       },
       {
+        "pair": "ds_segtree_sparse + tree_lca_tour",
+        "count": 8
+      },
+      {
         "pair": "binary_search_answer + graph_traversal",
-        "count": 8
-      },
-      {
-        "pair": "graph_shortest_path + graph_traversal",
-        "count": 8
-      },
-      {
-        "pair": "binary_search_answer + nt_div_gcd",
         "count": 7
       },
       {
-        "pair": "dp_basic + implementation",
-        "count": 6
+        "pair": "graph_shortest_path + graph_traversal",
+        "count": 7
       }
     ]
   },

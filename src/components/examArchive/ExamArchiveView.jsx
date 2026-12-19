@@ -59,6 +59,7 @@ export default function ExamArchiveView({
   onToggleFocusMode,
   onExitFocusMode,
   onOpenSettings,
+  onOpenLesson,
   titleOverride = '',
   subtitleOverride = '',
 }) {
@@ -550,6 +551,7 @@ export default function ExamArchiveView({
                 onToggleFocusMode={onToggleFocusMode}
                 onExitFocusMode={onExitFocusMode}
                 onOpenSettings={onOpenSettings}
+                onOpenLesson={onOpenLesson}
               />
             ) : selectedExam ? (
               <div className="algo-card overflow-hidden">

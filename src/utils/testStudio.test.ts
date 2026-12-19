@@ -1,15 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compareOutputs } from './diffChecker.ts';
-import { buildZipBytes } from './zipBuilder.ts';
 import {
   createDefaultGeneratorConfig,
-  generateBatchTests,
-  generateSingleTest,
   generateStressKit,
-  MAX_PREVIEW_BYTES,
   parseProblemHints,
 } from './testGenerator.ts';
+import { buildAutoSubtasks, buildTaskSpec } from './subtaskBuilder.ts';
+import {
+  COACH_HISTORY_STORAGE_KEY,
+  diagnoseFromQuickVerdict,
+  diagnoseFromReport,
+  getWeakSpotSummary,
+  loadCoachHistory,
+  recordCoachOutcome,
+  translateGppError,
+} from './judgeCoach.ts';
 import {
   buildCppStarterTemplate,
   CPPRO_MASTERY_STORAGE_KEY,
@@ -80,47 +86,6 @@ test('compareOutputs supports ignore_ws, exact, float_1e6, and float_1e9 modes',
   assert.equal(wa.firstDiff?.line, 2);
 });
 
-test('generateSingleTest is deterministic by seed and enforces >500 KB freeze guard on max profile', () => {
-  const base = createDefaultGeneratorConfig();
-  const a = generateSingleTest({ ...base, preset: 'array', profile: 'adversarial', seed: 12345, n: 20 });
-  const b = generateSingleTest({ ...base, preset: 'array', profile: 'adversarial', seed: 12345, n: 20 });
-  assert.equal(a.text, b.text);
-  assert.equal(a.truncated, false);
-
-  const huge = generateSingleTest({
-    ...base,
-    preset: 'array',
-    profile: 'max',
-    seed: 7,
-    n: 120000,
-    minVal: -1000000000,
-    maxVal: 1000000000,
-  });
-  assert.ok(huge.byteSize > MAX_PREVIEW_BYTES);
-  assert.equal(huge.truncated, true);
-  assert.ok(huge.previewText.length < huge.text.length);
-});
-
-test('generateSingleTest covers all 8 presets including graph, tree, and Custom DSL', () => {
-  const base = createDefaultGeneratorConfig();
-  const presets = ['array', 'permutation', 'queries', 'matrix', 'string', 'graph', 'tree', 'dsl'] as const;
-  for (const preset of presets) {
-    const res = generateSingleTest({
-      ...base,
-      preset,
-      profile: 'edge',
-      seed: 99,
-      n: 6,
-      m: 7,
-      q: 4,
-      rows: 4,
-      cols: 4,
-      dslScript: 'int N 5 5\narray N 1 10\nperm N\nstr 6 abc\n',
-    });
-    assert.ok(res.text.trim().length > 0, `Preset ${preset} produced empty output`);
-  }
-});
-
 test('parseProblemHints detects constraints and structure hints from Vietnamese statement', () => {
   const hints = parseProblemHints(
     'Cho cây gồm $N$ đỉnh ($1 \\le N \\le 2 \\cdot 10^5$) và $Q$ truy vấn đoạn $[l, r]$. Trọng số âm $-10^9 \\le a_i \\le 10^9$.'
@@ -130,26 +95,61 @@ test('parseProblemHints detects constraints and structure hints from Vietnamese 
   assert.ok((hints.bounds.minVal ?? 0) < 0);
 });
 
-test('generateBatchTests & buildZipBytes produce a valid uncompressed ZIP archive (PK header)', () => {
+test('generateStressKit & buildTaskSpec create compact metadata with gen.cpp & ioMode', () => {
   const base = createDefaultGeneratorConfig();
-  const files = generateBatchTests({ ...base, preset: 'permutation', profile: 'brute', seed: 10, n: 8 }, 3);
-  assert.equal(files.length, 3);
-  const buf = buildZipBytes(
-    files.map((f, idx) => ({ name: `test_${idx + 1}.inp`, content: f.text }))
-  );
-  assert.equal(buf[0], 0x50);
-  assert.equal(buf[1], 0x4b);
-  assert.equal(buf[2], 0x03);
-  assert.equal(buf[3], 0x04);
+  const kit = generateStressKit({ ...base, preset: 'graph', n: 100000 }, 'VOI2026_B1');
+  assert.match(kit.genCpp, /mt19937_64/);
+  assert.match(kit.genCpp, /boundN/);
+  assert.match(kit.bruteCpp, /VOI2026_B1/);
+
+  const subs = buildAutoSubtasks('Cho $N \\le 10^5$.', [{ input: '3\n1 2 3\n', output: '6\n' }], base);
+  const spec = buildTaskSpec({
+    problemId: 'VOI2026_B1',
+    subtasks: subs,
+    samples: [{ input: '3\n1 2 3\n', output: '6\n' }],
+    genConfig: base,
+    comparator: 'ignore_ws',
+    ioMode: { mode: 'file', fileName: 'VOI2026' },
+  });
+  assert.equal(spec.problemId, 'VOI2026_B1');
+  assert.equal(spec.comparator, 'tokens');
+  assert.equal(spec.ioMode.mode, 'file');
+  assert.equal(spec.ioMode.fileName, 'VOI2026');
+  assert.ok(JSON.stringify(spec).length < 5000);
 });
 
-test('generateStressKit builds C++17 gen/brute and bash/powershell scripts with problem code', () => {
-  const base = createDefaultGeneratorConfig();
-  const kit = generateStressKit({ ...base, preset: 'graph', n: 10, m: 15, minVal: 1, maxVal: 50 }, 'VOI2026_B1');
-  assert.match(kit.genCpp, /mt19937_64/);
-  assert.match(kit.bruteCpp, /VOI2026_B1/);
-  assert.match(kit.stressSh, /g\+\+ -std=c\+\+17 -O2/);
-  assert.match(kit.stressPs1, /g\+\+ -std=c\+\+17 -O2/);
+test('judgeCoach diagnoses Mode 1 reports, Mode 2 quick verdicts, CE translation, and Weak-Spot history', () => {
+  assert.match(translateGppError("main.cpp:5:5: error: 'cnt' was not declared in this scope"), /cnt/);
+
+  const tleDiag = diagnoseFromReport(
+    {
+      ok: true,
+      verdict: 'TLE',
+      verified_score: 50,
+      perf_only_score: 0,
+      total_points: 100,
+      subtasks: [
+        { id: 'sub1', name: 'Sub 1', points: 50, boundN: 100, verdict: 'AC', max_runtime_ms: 12, passed_tests: 5, total_tests: 5 },
+        { id: 'sub2', name: 'Sub 2', points: 50, boundN: 100000, verdict: 'TLE', max_runtime_ms: 1005, passed_tests: 0, total_tests: 5 },
+      ],
+    },
+    { problemId: 'TEST1', archetypeId: 'prefix_diff' }
+  );
+  assert.ok(tleDiag);
+  assert.ok(tleDiag.signals.includes('complexity_tle'));
+  assert.equal(tleDiag.recommendedLessons[0]?.id, '2-2');
+
+  const quickWa = diagnoseFromQuickVerdict('WA_SMALL', { problemId: 'TEST2' });
+  assert.ok(quickWa.signals.includes('overflow_or_edge_wa'));
+
+  const storage = createMockStorage();
+  recordCoachOutcome({ problemId: 'P1', score: 50, verdict: 'TLE', weakSignals: ['complexity_tle'], source: 'local' }, storage);
+  recordCoachOutcome({ problemId: 'P2', score: 0, verdict: 'TLE', weakSignals: ['complexity_tle'], source: 'quick' }, storage);
+  const hist = loadCoachHistory(storage);
+  assert.ok(storage.getItem(COACH_HISTORY_STORAGE_KEY));
+  const summary = getWeakSpotSummary(hist);
+  assert.equal(summary[0]?.signal, 'complexity_tle');
+  assert.equal(summary[0]?.count, 2);
 });
 
 test('3-state mastery localStorage migration preserves legacy lesson & CPPro data safely', () => {

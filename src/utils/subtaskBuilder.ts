@@ -1,14 +1,18 @@
-import localJudgePyRaw from '../../tools/local_judge.py?raw';
 import {
-  generateBatchTests,
   generateStressKit,
+  parseProblemHints,
   type GeneratorConfig,
   type StrengthProfile,
-  parseProblemHints,
-} from './testGenerator';
-import type { ZipEntryInput } from './zipBuilder';
+} from './testGenerator.ts';
 
 export type SubtaskMode = 'sample' | 'brute' | 'checker' | 'perf_only';
+
+export type IoModeKind = 'stdio' | 'file';
+
+export interface IoModeSpec {
+  mode: IoModeKind;
+  fileName?: string;
+}
 
 export interface SubtaskConfigItem {
   id: string;
@@ -21,19 +25,27 @@ export interface SubtaskConfigItem {
   mode: SubtaskMode;
 }
 
-export interface MaterializedSubtaskTest {
+export interface SampleTestItem {
   name: string;
   input: string;
-  expected?: string;
+  expected: string;
 }
 
-export interface MaterializedSubtask {
-  id: string;
-  name: string;
-  points: number;
-  mode: SubtaskMode;
-  time_limit_ms: number;
-  tests: MaterializedSubtaskTest[];
+/**
+ * Lightweight problem task metadata sent to Local Companion Bridge (127.0.0.1:8787)
+ * or exported as tiny `task.json` (< 5 KB). All heavy test generation & disk caching
+ * happens locally in Python + C++17 `gen.cpp`.
+ */
+export interface TaskSpec {
+  problemId: string;
+  comparator: string;
+  ioMode: IoModeSpec;
+  seed: number;
+  subtasks: SubtaskConfigItem[];
+  samples: SampleTestItem[];
+  genCpp: string;
+  bruteCpp?: string;
+  checkerCpp?: string;
 }
 
 export function buildAutoSubtasks(
@@ -89,170 +101,65 @@ export function buildAutoSubtasks(
   return list;
 }
 
-export function materializeSubtasks(
-  subtasks: SubtaskConfigItem[],
-  samples: Array<{ input?: string; in?: string; output?: string; out?: string }> = [],
-  baseConfig: GeneratorConfig
-): MaterializedSubtask[] {
-  return subtasks.map((sub, sIdx) => {
-    if (sub.mode === 'sample' && Array.isArray(samples) && samples.length > 0) {
-      return {
-        id: sub.id,
-        name: sub.name,
-        points: sub.points,
-        mode: sub.mode,
-        time_limit_ms: sub.timeLimitMs,
-        tests: samples.map((s, idx) => ({
-          name: `sample_${idx + 1}`,
-          input: String(s.input ?? s.in ?? ''),
-          expected: String(s.output ?? s.out ?? ''),
-        })),
-      };
-    }
-
-    const count = Math.max(1, Math.min(30, Number(sub.testCount) || 5));
-    const subCfg: GeneratorConfig = {
-      ...baseConfig,
-      n: Math.max(1, Math.min(200_000, Number(sub.boundN) || baseConfig.n)),
-      profile: sub.profile || baseConfig.profile,
-      seed: (Number(baseConfig.seed) || 202605) + (sIdx + 1) * 1000,
-    };
-    const batch = generateBatchTests(subCfg, count);
-    return {
-      id: sub.id,
-      name: sub.name,
-      points: sub.points,
-      mode: sub.mode,
-      time_limit_ms: sub.timeLimitMs,
-      tests: batch.map((item, tIdx) => ({
-        name: `${sub.id}_t${String(tIdx + 1).padStart(2, '0')}`,
-        input: item.text,
-      })),
-    };
-  });
-}
-
-export function buildSubtaskZipEntries(params: {
-  problemCode: string;
-  compareMode: string;
-  subtasks: MaterializedSubtask[];
+export function buildTaskSpec(params: {
+  problemId: string;
+  subtasks: SubtaskConfigItem[];
+  samples?: Array<{ input?: string; in?: string; output?: string; out?: string }>;
   genConfig: GeneratorConfig;
-  mainCpp: string;
+  customGenCpp?: string;
   bruteCpp?: string;
   checkerCpp?: string;
-}): ZipEntryInput[] {
-  const {
-    problemCode,
-    compareMode,
-    subtasks,
-    genConfig,
-    mainCpp,
-    bruteCpp = '',
-    checkerCpp = '',
-  } = params;
-
-  const cleanCode =
-    String(problemCode || 'TASK')
-      .replace(/[^A-Za-z0-9_]/g, '')
+  comparator?: string;
+  ioMode?: IoModeSpec;
+}): TaskSpec {
+  const cleanId =
+    String(params.problemId || 'TASK')
+      .replace(/[^A-Za-z0-9_-]/g, '')
       .toUpperCase() || 'TASK';
 
-  const entries: ZipEntryInput[] = [];
-  const manifestSubtasks = subtasks.map((sub) => {
-    const testRefs = sub.tests.map((tc, idx) => {
-      const idxStr = String(idx + 1).padStart(2, '0');
-      const inpRel = `tests/${sub.id}/test_${idxStr}.inp`;
-      entries.push({ name: inpRel, content: tc.input });
+  const normalizedComparator =
+    params.comparator === 'ignore_ws' ? 'tokens' : params.comparator || 'tokens';
 
-      const ref: { name: string; input_file: string; expected_file?: string } = {
-        name: tc.name,
-        input_file: inpRel,
-      };
+  const sampleItems: SampleTestItem[] = (params.samples || []).map((s, idx) => ({
+    name: `sample_${idx + 1}`,
+    input: String(s.input ?? s.in ?? ''),
+    expected: String(s.output ?? s.out ?? ''),
+  }));
 
-      if (typeof tc.expected === 'string' && tc.expected !== '') {
-        const outRel = `tests/${sub.id}/test_${idxStr}.out`;
-        entries.push({ name: outRel, content: tc.expected });
-        ref.expected_file = outRel;
-      }
-      return ref;
-    });
+  const genCpp =
+    params.customGenCpp?.trim() || generateStressKit(params.genConfig, cleanId).genCpp;
 
-    return {
-      id: sub.id,
-      name: sub.name,
-      points: sub.points,
-      mode: sub.mode,
-      time_limit_ms: sub.time_limit_ms,
-      tests: testRefs,
-    };
-  });
+  const ioMode: IoModeSpec =
+    params.ioMode?.mode === 'file'
+      ? {
+          mode: 'file',
+          fileName: (params.ioMode.fileName || cleanId).replace(/[^A-Za-z0-9_]/g, '') || cleanId,
+        }
+      : { mode: 'stdio' };
 
-  const normalizedCompare =
-    compareMode === 'ignore_ws' ? 'tokens' : compareMode || 'tokens';
+  return {
+    problemId: cleanId,
+    comparator: normalizedComparator,
+    ioMode,
+    seed: Number(params.genConfig.seed) || 202605,
+    subtasks: params.subtasks,
+    samples: sampleItems,
+    genCpp,
+    ...(params.bruteCpp?.trim() ? { bruteCpp: params.bruteCpp } : {}),
+    ...(params.checkerCpp?.trim() ? { checkerCpp: params.checkerCpp } : {}),
+  };
+}
 
-  entries.push({
-    name: 'subtasks.json',
-    content: JSON.stringify(
-      {
-        problem: cleanCode,
-        compare_mode: normalizedCompare,
-        subtasks: manifestSubtasks,
-      },
-      null,
-      2
-    ),
-  });
+export function downloadTextFile(filename: string, content: string): void {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
-  const stressKit = generateStressKit(genConfig, cleanCode);
-  entries.push({ name: 'gen.cpp', content: stressKit.genCpp });
-  entries.push({
-    name: 'main.cpp',
-    content: mainCpp?.trim() ? mainCpp : '// Dat loi giai C++17 cua ban tai day\n',
-  });
-
-  if (bruteCpp?.trim()) {
-    entries.push({ name: 'brute.cpp', content: bruteCpp });
-  }
-  if (checkerCpp?.trim()) {
-    entries.push({ name: 'checker.cpp', content: checkerCpp });
-  }
-
-  entries.push({ name: 'run_judge.py', content: localJudgePyRaw });
-
-  const judgeArgs = [
-    '"run_judge.py"',
-    '--dir "."',
-    '--main "main.cpp"',
-    bruteCpp?.trim() ? '--brute "brute.cpp"' : '',
-    checkerCpp?.trim() ? '--checker "checker.cpp"' : '',
-    `--compare "${normalizedCompare}"`,
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  entries.push({
-    name: 'run.bat',
-    content: [
-      '@echo off',
-      'chcp 65001 >nul',
-      'cd /d "%~dp0"',
-      `echo === AlgoPath HSG Local Judge (${cleanCode}) ===`,
-      'python --version >nul 2>&1',
-      'if %errorlevel%==0 (',
-      `  python ${judgeArgs}`,
-      '  goto :done',
-      ')',
-      'py -3 --version >nul 2>&1',
-      'if %errorlevel%==0 (',
-      `  py -3 ${judgeArgs}`,
-      '  goto :done',
-      ')',
-      'echo [LOI] Khong tim thay Python 3. Hay cai Python 3 tai https://www.python.org/downloads/',
-      ':done',
-      'echo.',
-      'pause',
-      '',
-    ].join('\r\n'),
-  });
-
-  return entries;
+export function downloadTaskJson(spec: TaskSpec): void {
+  downloadTextFile(`${spec.problemId.toLowerCase()}_task.json`, JSON.stringify(spec, null, 2));
 }

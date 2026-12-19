@@ -424,6 +424,7 @@ export default function App() {
               onToggleFocusMode={() => setFocusMode((v) => !v)}
               onExitFocusMode={() => setFocusMode(false)}
               onOpenSettings={() => handleSelectTab('settings')}
+              onOpenLesson={handleOpenLesson}
             />
           )}
 
@@ -434,6 +435,7 @@ export default function App() {
               onToggleFocusMode={() => setFocusMode((v) => !v)}
               onExitFocusMode={() => setFocusMode(false)}
               onOpenSettings={() => handleSelectTab('settings')}
+              onOpenLesson={handleOpenLesson}
               titleOverride="Kho đề Tin học trẻ (Bảng A · B · C)"
               subtitleOverride="Tuyển tập đề thi Tin học trẻ các cấp trong kho CPPro — đọc đề trực tiếp kèm Test Studio & Sinh test mạnh."
             />
@@ -463,6 +465,7 @@ export default function App() {
             <LabTools
               onOpenHandbook={() => handleSelectTab('handbook')}
               onOpenSettings={() => handleSelectTab('settings')}
+              onOpenLesson={handleOpenLesson}
             />
           )}
 

@@ -143,13 +143,15 @@ export default function SettingsView({ onExport, onImport, onReset }) {
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 font-mono text-[11px] leading-relaxed text-slate-600 dark:border-[#30363D] dark:bg-[#0D1117]/80 dark:text-[#8B949E]">
-          <div className="font-bold text-slate-800 dark:text-[#E6EDF3]">Chế độ Local Judge Bridge (khuyên dùng trên Windows):</div>
+          <div className="font-bold text-slate-800 dark:text-[#E6EDF3]">
+            Chế độ Local Companion Bridge (1-Click trên Windows · chạy thẳng với Vercel HTTPS):
+          </div>
           <div className="mt-1">
-            1. Chạy lệnh: <code>python tools/local_judge.py --serve --port 8787</code>
+            1. Nhấp đúp <code>tools/start_judge.bat</code> (có thể tạo Shortcut ra Desktop, không cần mở VS Code hay chạy <code>npm run dev</code>).
           </div>
           <div>
-            2. Nếu mở bản web HTTPS (Vercel) bị trình duyệt chặn gọi <code>http://127.0.0.1:8787</code>, hãy chạy{' '}
-            <code>npm run dev</code> và mở <code>http://localhost:3000</code> hoặc tải gói Subtask (.zip) về chạy <code>run.bat</code>.
+            2. Mở thẳng <code>https://algopath-hsg.vercel.app</code> trên Chrome / Edge / Cốc Cốc — Local Bridge đã bật sẵn CORS +{' '}
+            <code>Access-Control-Allow-Private-Network: true</code> và lưu cache test trên ổ cứng (<code>.local_judge_cache/</code>).
           </div>
         </div>
 
