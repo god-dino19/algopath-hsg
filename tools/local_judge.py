@@ -314,6 +314,23 @@ def kill_process_tree(proc: subprocess.Popen[bytes]) -> None:
                 pass
 
 
+def _build_gpp_env(gpp_path: str | None) -> dict[str, str]:
+    env = os.environ.copy()
+    if not gpp_path:
+        return env
+    try:
+        bin_dir = str(Path(gpp_path).resolve().parent)
+    except OSError:
+        bin_dir = str(Path(gpp_path).parent)
+    if not bin_dir:
+        return env
+    cur_path = env.get("PATH", "")
+    parts = [p for p in cur_path.split(os.pathsep) if p]
+    if not any(p.rstrip("\\/").lower() == bin_dir.rstrip("\\/").lower() for p in parts):
+        env["PATH"] = f"{bin_dir}{os.pathsep}{cur_path}" if cur_path else bin_dir
+    return env
+
+
 def compile_cpp(
     gpp_info: dict[str, Any],
     source_code: str,
@@ -341,6 +358,7 @@ def compile_cpp(
             timeout=COMPILE_TIMEOUT_SEC,
             encoding="utf-8",
             errors="replace",
+            env=_build_gpp_env(gpp_info.get("path")),
         )
     except subprocess.TimeoutExpired:
         return False, None, f"Compile Error: Quá thời gian biên dịch ({COMPILE_TIMEOUT_SEC}s)."
@@ -360,6 +378,7 @@ def run_executable(
     work_dir: Path,
     args: list[str] | None = None,
     io_mode: dict[str, Any] | None = None,
+    env: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     tl_ms = max(50, min(MAX_TIME_LIMIT_MS, int(time_limit_ms or 1000)))
     tl_sec = tl_ms / 1000.0
@@ -394,6 +413,7 @@ def run_executable(
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             creationflags=creationflags,
+            env=env,
         )
     except (PermissionError, OSError) as exc:
         return {
@@ -607,6 +627,7 @@ def ensure_cached_tests(
     cache_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="algopath_gen_", ignore_cleanup_errors=True) as tmp:
         gen_work = Path(tmp)
+        gen_env = _build_gpp_env(gpp_info.get("path"))
         gen_exe: Path | None = None
         needs_gen = any(str(s.get("mode") or "sample").lower() != "sample" for s in subtasks)
 
@@ -653,7 +674,7 @@ def ensure_cached_tests(
                 for t_idx in range(test_count):
                     t_seed = seed + (s_idx + 1) * 1000 + t_idx + 1
                     t_name = f"{sub_id}_t{t_idx + 1:02d}"
-                    gen_res = run_executable(gen_exe, "", 8000, gen_work, args=[str(t_seed), str(bound_n)])
+                    gen_res = run_executable(gen_exe, "", 8000, gen_work, args=[str(t_seed), str(bound_n)], env=gen_env)
                     if gen_res["status"] != "OK":
                         shutil.rmtree(cache_dir, ignore_errors=True)
                         return (
@@ -668,7 +689,7 @@ def ensure_cached_tests(
                     ref = {"name": t_name, "input_file": inp_rel}
 
                     if brute_exe is not None and sub_mode in ("brute", "oracle"):
-                        brute_res = run_executable(brute_exe, gen_res["stdout"], 8000, gen_work)
+                        brute_res = run_executable(brute_exe, gen_res["stdout"], 8000, gen_work, env=gen_env)
                         if brute_res["status"] != "OK":
                             shutil.rmtree(cache_dir, ignore_errors=True)
                             return (
@@ -782,6 +803,7 @@ def judge_subtasks(
             for idx, s in enumerate(subtasks)
         ]
 
+    run_env = _build_gpp_env(gpp_info.get("path"))
     with tempfile.TemporaryDirectory(prefix="algopath_judge_", ignore_cleanup_errors=True) as tmp:
         work_dir = Path(tmp)
 
@@ -895,7 +917,7 @@ def judge_subtasks(
                 else:
                     exp_text = str(tc.get("expected") or tc.get("output") or "")
 
-                run_res = run_executable(main_exe, inp_text, tl_ms, work_dir, io_mode=io_mode)
+                run_res = run_executable(main_exe, inp_text, tl_ms, work_dir, io_mode=io_mode, env=run_env)
                 rt = run_res["runtime_ms"]
                 if rt > max_runtime_ms:
                     max_runtime_ms = rt
@@ -929,7 +951,7 @@ def judge_subtasks(
                     ref_out = exp_text
                     if brute_exe is not None and not has_cached_oracle:
                         brute_tl = max(5000, tl_ms * 5)
-                        brute_res = run_executable(brute_exe, inp_text, brute_tl, work_dir)
+                        brute_res = run_executable(brute_exe, inp_text, brute_tl, work_dir, env=run_env)
                         if brute_res["status"] != "OK":
                             verdict = "ERR"
                             note = f"brute.cpp lỗi ({brute_res['status']}): {_truncate(brute_res['stderr'], 180)}"
@@ -951,6 +973,7 @@ def judge_subtasks(
                                 3000,
                                 work_dir,
                                 args=[str(inp_f), str(out_f), str(ref_f)],
+                                env=run_env,
                             )
                             if chk_res["status"] == "OK":
                                 verdict = "AC"
@@ -1225,7 +1248,7 @@ def make_handler():
                         },
                     )
                     return
-                run_res = run_executable(exe_p, stdin_text, tl_ms, work_dir, io_mode=io_mode)
+                run_res = run_executable(exe_p, stdin_text, tl_ms, work_dir, io_mode=io_mode, env=_build_gpp_env(info.get("path")))
                 self._send_json(
                     200,
                     {
