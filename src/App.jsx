@@ -15,8 +15,6 @@ import { ALL_LESSONS, getLessonById } from './data/curriculum';
 import { useCpproArchive } from './hooks/useCpproArchive';
 import { useProgress } from './hooks/useProgress';
 import { useStudyExtras } from './hooks/useStudyExtras';
-import { COACH_HISTORY_STORAGE_KEY, loadCoachHistory } from './utils/judgeCoach';
-import { loadRunnerConfig, saveRunnerConfig } from './utils/mastery';
 import { WORKSPACE_NAV_META } from './utils/uiHelpers';
 
 const THEME_STORAGE_KEY = 'algopath_theme_v1';
@@ -177,8 +175,6 @@ export default function App() {
       practiceSolvedMap: studyExtras.practiceSolvedMap,
       passedQuizzes: studyExtras.passedQuizzes,
       checkedChecklist: studyExtras.checkedChecklist,
-      judgeCoachHistory: loadCoachHistory(),
-      runnerConfig: loadRunnerConfig(),
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -201,8 +197,7 @@ export default function App() {
         const hasKnownKey =
           'progressMap' in parsed ||
           'cpproSolvedMap' in parsed ||
-          'cpproMasteryMap' in parsed ||
-          'judgeCoachHistory' in parsed;
+          'cpproMasteryMap' in parsed;
         if (!hasKnownKey) return false;
 
         if (mode === 'replace') {
@@ -236,20 +231,6 @@ export default function App() {
               cpproArchive.saveProblemNote(slug, noteText);
             }
           }
-        }
-        if (parsed.judgeCoachHistory && typeof parsed.judgeCoachHistory === 'object') {
-          try {
-            const mergedCoach =
-              mode === 'replace'
-                ? parsed.judgeCoachHistory
-                : { ...loadCoachHistory(), ...parsed.judgeCoachHistory };
-            window.localStorage.setItem(COACH_HISTORY_STORAGE_KEY, JSON.stringify(mergedCoach));
-          } catch {
-            // ignore quota
-          }
-        }
-        if (parsed.runnerConfig && typeof parsed.runnerConfig === 'object') {
-          saveRunnerConfig(parsed.runnerConfig);
         }
         studyExtras.restoreExtras({
           practiceSolvedMap: parsed.practiceSolvedMap,
@@ -539,11 +520,7 @@ export default function App() {
           )}
 
           {activeTab === 'lab' && (
-            <LabTools
-              onOpenHandbook={() => handleSelectTab('handbook')}
-              onOpenSettings={() => handleSelectTab('settings')}
-              onOpenLesson={handleOpenLesson}
-            />
+            <LabTools onOpenHandbook={() => handleSelectTab('handbook')} />
           )}
 
           {activeTab === 'settings' && (

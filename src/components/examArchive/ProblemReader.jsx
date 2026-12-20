@@ -16,7 +16,6 @@ import {
   Maximize2,
   Minimize2,
   RefreshCw,
-  Send,
   StickyNote,
 } from 'lucide-react';
 import {
@@ -29,7 +28,7 @@ import { MASTERY_OPTIONS } from '../../utils/mastery';
 import { fetchJudgeSpec } from '../../utils/judgeSpecsClient';
 import { extractMarkdownHeadings } from '../../utils/uiHelpers';
 import MarkdownMath from '../MarkdownMath';
-import TestStudio from '../testStudio/TestStudio';
+import CpjGuideCard from './CpjGuideCard';
 
 function SampleBox({ label, content, testIndex }) {
   const [copied, setCopied] = useState(false);
@@ -162,13 +161,10 @@ export default function ProblemReader({
   focusMode = false,
   onToggleFocusMode,
   onExitFocusMode,
-  onOpenSettings,
-  onOpenLesson,
 }) {
   const [activeHeadingId, setActiveHeadingId] = useState('');
   const [splitLayout, setSplitLayout] = useState('split_50'); // 'split_50' | 'split_60' | 'read_only'
   const [mobileTab, setMobileTab] = useState('statement'); // 'statement' | 'studio' | 'notes'
-  const [injectedTest, setInjectedTest] = useState(null);
   const [draftNote, setDraftNote] = useState(problemNote);
   const [noteSavedTick, setNoteSavedTick] = useState(false);
   const [judgeSpec, setJudgeSpec] = useState(null);
@@ -265,19 +261,6 @@ export default function ProblemReader({
       title,
       problemCode: code,
     });
-  };
-
-  const handleLoadSampleToTest = (sample, idx) => {
-    setInjectedTest({
-      token: Date.now(),
-      name: `Sample #${idx + 1}`,
-      input: String(sample.input ?? sample.in ?? ''),
-      expected: String(sample.output ?? sample.out ?? ''),
-    });
-    if (splitLayout === 'read_only') {
-      setSplitLayout('split_50');
-    }
-    setMobileTab('studio');
   };
 
   const handleSaveNote = () => {
@@ -471,7 +454,7 @@ export default function ProblemReader({
         >
           {[
             { id: 'statement', label: 'Đề bài' },
-            { id: 'studio', label: 'Code & Test' },
+            { id: 'studio', label: 'VS Code (cpj)' },
             { id: 'notes', label: 'Ghi chú' },
           ].map((tab) => (
             <button
@@ -712,14 +695,6 @@ export default function ProblemReader({
                         <span className="font-mono text-xs font-semibold text-slate-500 dark:text-[#8B949E]">
                           Ví dụ #{idx + 1}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => handleLoadSampleToTest(sample, idx)}
-                          className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100 dark:border-[#30363D] dark:bg-[#0D1117] dark:text-[#58A6FF] dark:hover:bg-[#21262D]"
-                        >
-                          <Send className="h-3 w-3" />
-                          <span>Nạp vào Test</span>
-                        </button>
                       </div>
                       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         <SampleBox
@@ -753,23 +728,18 @@ export default function ProblemReader({
             {notesCard}
           </div>
 
-          {/* RIGHT PANE (Desktop Split) / Studio Tab (Mobile): Unified Test & Stress-Test Studio */}
+          {/* RIGHT PANE (Desktop Split) / cpj Tab (Mobile): VS Code (cpj) & I/O Guide */}
           {(isSplitDesktop || mobileTab === 'studio') && (
             <div
               className={`min-w-0 bg-slate-50/50 p-4 dark:bg-[#0D1117]/40 ${
                 isSplitDesktop ? 'lg:max-h-[calc(100vh-170px)] lg:overflow-y-auto algo-scroll' : ''
               } ${mobileTab !== 'studio' ? 'hidden lg:block' : 'block'}`}
             >
-              <TestStudio
-                draftKey={`cppro-${slug}`}
-                problemSlug={slug}
-                problemCode={code}
+              <CpjGuideCard
+                problemId={slug}
+                problemDetail={problemDetail}
                 judgeSpec={judgeSpec}
-                statementMd={problemDetail.statement_md || ''}
-                samples={samples}
-                injectedTest={injectedTest}
-                onOpenSettings={onOpenSettings}
-                onOpenLesson={onOpenLesson}
+                externalUrl={externalUrl}
               />
             </div>
           )}

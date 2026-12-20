@@ -1,14 +1,13 @@
 import { useState } from 'react';
-import { ArrowRight, Code2, Cpu, FlaskConical, Sliders } from 'lucide-react';
-import TestStudio from './testStudio/TestStudio';
+import { ArrowRight, Code2, Cpu, Sliders } from 'lucide-react';
 import {
   BinarySearchVisualizer,
   PrefixSumVisualizer,
   TwoPointersVisualizer,
 } from './visualizers';
 
-export default function LabTools({ onOpenHandbook, onOpenSettings, onOpenLesson }) {
-  const [activeLabTab, setActiveLabTab] = useState('studio'); // 'studio' | 'complexity' | 'visualizers'
+export default function LabTools({ onOpenHandbook }) {
+  const [activeLabTab, setActiveLabTab] = useState('complexity'); // 'complexity' | 'visualizers'
   const [nVal, setNVal] = useState(100000);
   const [bytesPerItem, setBytesPerItem] = useState(8);
 
@@ -17,7 +16,6 @@ export default function LabTools({ onOpenHandbook, onOpenSettings, onOpenLesson 
   const nSquared = nVal <= 10000 ? nVal * nVal : Infinity;
 
   const tabs = [
-    { id: 'studio', label: 'Test & Stress-Test Studio', icon: FlaskConical },
     { id: 'complexity', label: 'Ước lượng Big-O & RAM', icon: Cpu },
     { id: 'visualizers', label: 'Trực quan hóa thuật toán', icon: Sliders },
   ];
@@ -28,13 +26,13 @@ export default function LabTools({ onOpenHandbook, onOpenSettings, onOpenLesson 
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="font-mono text-[11px] font-semibold tracking-wider text-blue-600 uppercase dark:text-[#58A6FF]">
-              Themis Test Studio · Complexity & Visualizers
+              Complexity Calculator & Visualizers
             </div>
             <h1 className="mt-0.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-[#E6EDF3]">
-              Phòng Lab Thuật toán & Sinh Test Mạnh
+              Phòng Lab Độ phức tạp &amp; Trực quan hóa
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-[#8B949E]">
-              Soạn code C++17, chấm diff chuẩn Themis offline, sinh test biên/hiểm/cực đại, tải bộ Stress Kit và trực quan hóa thuật toán.
+              Ước lượng Big-O, dung lượng RAM tránh TLE/MLE và trực quan hóa thuật toán kinh điển.
             </p>
           </div>
           {onOpenHandbook && (
@@ -78,17 +76,6 @@ export default function LabTools({ onOpenHandbook, onOpenSettings, onOpenLesson 
           })}
         </div>
       </div>
-
-      {activeLabTab === 'studio' && (
-        <div className="algo-card p-4 sm:p-5">
-          <TestStudio
-            draftKey="lab-sandbox"
-            problemCode="SANDBOX"
-            onOpenSettings={onOpenSettings}
-            onOpenLesson={onOpenLesson}
-          />
-        </div>
-      )}
 
       {activeLabTab === 'complexity' && (
         <div className="algo-card p-5 sm:p-6">

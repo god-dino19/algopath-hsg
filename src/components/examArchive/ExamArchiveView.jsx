@@ -21,8 +21,11 @@ import {
   getExamMetaSummary,
 } from '../../utils/cppro';
 import { getCompetitionIdentity } from '../../utils/uiHelpers';
+import judgeBankIds from '../../data/judgeBankIds.json';
 import CompetitionIcon from '../CompetitionIcon';
 import ProblemReader from './ProblemReader';
+
+const BANK_ID_SET = new Set(judgeBankIds);
 
 function ExamListSkeleton() {
   return (
@@ -84,7 +87,6 @@ export default function ExamArchiveView({
     bankFilter,
     setBankFilter,
     judgeSpecsIndex,
-    localBankIds,
     availableArchetypes,
     problemTagsMap,
 
@@ -115,24 +117,21 @@ export default function ExamArchiveView({
     retryProblem,
   } = archive;
 
-  const localBankSet = useMemo(() => new Set(localBankIds || []), [localBankIds]);
   const bankProblemsList = useMemo(() => {
     const map = judgeSpecsIndex?.problems || {};
-    return Object.entries(map)
-      .filter(([slug, info]) => {
-        if (bankFilter === 'bank') return Boolean(info?.bank);
-        if (bankFilter === 'local') return localBankSet.has(slug);
-        if (bankFilter === 'samples') return Number(info?.sc || 0) > 0;
-        return false;
-      })
-      .map(([slug, info]) => ({ slug, ...info }))
-      .sort((a, b) => a.slug.localeCompare(b.slug));
-  }, [judgeSpecsIndex, bankFilter, localBankSet]);
+    if (bankFilter === 'bank') {
+      return judgeBankIds.map((slug) => ({ slug, ...(map[slug] || {}) }));
+    }
+    if (bankFilter === 'samples') {
+      return Object.entries(map)
+        .filter(([, info]) => Number(info?.sc || 0) > 0)
+        .map(([slug, info]) => ({ slug, ...info }))
+        .sort((a, b) => a.slug.localeCompare(b.slug));
+    }
+    return [];
+  }, [judgeSpecsIndex, bankFilter]);
 
-  const bankCountTotal = useMemo(() => {
-    const map = judgeSpecsIndex?.problems || {};
-    return Object.values(map).filter((info) => Boolean(info?.bank)).length;
-  }, [judgeSpecsIndex]);
+  const bankCountTotal = judgeBankIds.length;
 
   const samplesCountTotal = useMemo(() => {
     const map = judgeSpecsIndex?.problems || {};
@@ -156,13 +155,12 @@ export default function ExamArchiveView({
       }
       if (bankFilter && bankFilter !== 'all') {
         const info = judgeSpecsIndex?.problems?.[p.public_slug];
-        if (bankFilter === 'bank' && !info?.bank) return false;
-        if (bankFilter === 'local' && !localBankSet.has(p.public_slug)) return false;
+        if (bankFilter === 'bank' && !BANK_ID_SET.has(p.public_slug)) return false;
         if (bankFilter === 'samples' && !(Number(info?.sc || 0) > 0)) return false;
       }
       return true;
     });
-  }, [examProblems, statusFilter, masteryMap, archetypeFilter, problemTagsMap, bankFilter, judgeSpecsIndex, localBankSet]);
+  }, [examProblems, statusFilter, masteryMap, archetypeFilter, problemTagsMap, bankFilter, judgeSpecsIndex]);
 
   const selectedExamMeta = useMemo(
     () => (selectedExam ? getExamMetaSummary(selectedExam) : null),
@@ -187,7 +185,7 @@ export default function ExamArchiveView({
 
   const mobileStep = selectedProblemSlug
     ? 'reader'
-    : selectedExam || bankFilter === 'bank' || bankFilter === 'local'
+    : selectedExam || bankFilter === 'bank'
       ? 'problems'
       : 'exams';
   const isReaderExpanded = Boolean(selectedProblemSlug);
@@ -375,8 +373,7 @@ export default function ExamArchiveView({
           >
             {[
               { id: 'all', label: 'Tất cả' },
-              { id: 'bank', label: `Có sẵn gen+brute (${bankCountTotal || 38})` },
-              { id: 'local', label: `Đã lưu trên máy (${localBankSet.size})` },
+              { id: 'bank', label: `Có sẵn gen+brute (${bankCountTotal})` },
               { id: 'samples', label: `Có Sample (${samplesCountTotal || 988})` },
             ].map((opt) => {
               const active = bankFilter === opt.id;
@@ -767,11 +764,7 @@ export default function ExamArchiveView({
                                     · Chưa chắc chắn
                                   </span>
                                 )}
-                                {localBankSet.has(problem.public_slug) ? (
-                                  <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-[#58A6FF]">
-                                    Đã lưu
-                                  </span>
-                                ) : judgeSpecsIndex?.problems?.[problem.public_slug]?.bank ? (
+                                {BANK_ID_SET.has(problem.public_slug) ? (
                                   <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                                     gen+brute
                                   </span>
@@ -801,7 +794,7 @@ export default function ExamArchiveView({
                   </ul>
                 )}
               </div>
-            ) : bankFilter === 'bank' || bankFilter === 'local' ? (
+            ) : bankFilter === 'bank' ? (
               <div className="algo-card overflow-hidden">
                 <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2 lg:hidden dark:border-[#30363D] dark:bg-[#0D1117]">
                   <button
@@ -815,12 +808,10 @@ export default function ExamArchiveView({
                 </div>
                 <div className="border-b border-slate-200 px-5 py-4 dark:border-[#30363D]">
                   <h2 className="text-base font-extrabold text-slate-900 dark:text-[#E6EDF3]">
-                    {bankFilter === 'bank'
-                      ? `Kho ${bankProblemsList.length} bài độc lập đã kiểm chứng (Sample + gen + brute)`
-                      : `Bài có bộ test tự lưu trong C:\\CP_Data\\local_tests (${bankProblemsList.length})`}
+                    Kho {bankProblemsList.length} bài có sẵn gen + brute (chạy `cpj stress` trên VS Code)
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-500 dark:text-[#8B949E]">
-                    Nhấp trực tiếp vào bài để mở Test Studio và chấm offline bằng g++ ngay lập tức.
+                    Nhấp trực tiếp vào bài để xem đề bài và copy lệnh VS Code (cpj).
                   </p>
                 </div>
                 {bankProblemsList.length === 0 ? (
