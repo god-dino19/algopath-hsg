@@ -26,6 +26,7 @@ import {
   resolveSafeExternalUrl,
 } from '../../utils/cppro';
 import { MASTERY_OPTIONS } from '../../utils/mastery';
+import { fetchJudgeSpec } from '../../utils/judgeSpecsClient';
 import { extractMarkdownHeadings } from '../../utils/uiHelpers';
 import MarkdownMath from '../MarkdownMath';
 import TestStudio from '../testStudio/TestStudio';
@@ -170,6 +171,7 @@ export default function ProblemReader({
   const [injectedTest, setInjectedTest] = useState(null);
   const [draftNote, setDraftNote] = useState(problemNote);
   const [noteSavedTick, setNoteSavedTick] = useState(false);
+  const [judgeSpec, setJudgeSpec] = useState(null);
 
   const slug = problemSummary?.public_slug || problemDetail?.slug || '';
   const code = problemDetail?.problem_code || problemSummary?.problem_code || slug;
@@ -178,10 +180,30 @@ export default function ProblemReader({
   const pdfUrl = resolveSafeExternalUrl(problemDetail?.statement_pdf_url);
   const difficulty = formatDifficulty(problemDetail?.difficulty);
   const scoreDisplay = formatScore(problemDetail?.full_score ?? problemSummary?.points);
-  const samples = useMemo(
-    () => (Array.isArray(problemDetail?.samples) ? problemDetail.samples : []),
-    [problemDetail]
-  );
+
+  useEffect(() => {
+    let alive = true;
+    if (!slug) return undefined;
+    fetchJudgeSpec(slug).then((spec) => {
+      if (alive) setJudgeSpec(spec || null);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [slug]);
+
+  const samples = useMemo(() => {
+    if (Array.isArray(problemDetail?.samples) && problemDetail.samples.length > 0) {
+      return problemDetail.samples;
+    }
+    if (Array.isArray(judgeSpec?.samples) && judgeSpec.samples.length > 0) {
+      return judgeSpec.samples.map((s) => ({
+        input: s.input ?? '',
+        output: s.expected ?? s.output ?? '',
+      }));
+    }
+    return [];
+  }, [problemDetail, judgeSpec]);
 
   const noteSyncKey = `${slug}::${problemNote}`;
   const [prevNoteSyncKey, setPrevNoteSyncKey] = useState(noteSyncKey);
@@ -740,7 +762,9 @@ export default function ProblemReader({
             >
               <TestStudio
                 draftKey={`cppro-${slug}`}
+                problemSlug={slug}
                 problemCode={code}
+                judgeSpec={judgeSpec}
                 statementMd={problemDetail.statement_md || ''}
                 samples={samples}
                 injectedTest={injectedTest}

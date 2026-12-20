@@ -519,6 +519,12 @@ export interface LocalJudgeHealth {
   gppVersion: string;
   gppPath: string;
   guide: string;
+  dataDir?: string;
+  bankCount?: number;
+  localCount?: number;
+  cacheMb?: number;
+  maxCacheMb?: number;
+  serveWeb?: boolean;
   errorMessage?: string;
 }
 
@@ -555,9 +561,15 @@ export async function checkLocalJudgeHealth(config: RemoteRunnerConfig): Promise
       return {
         ok: Boolean(data?.ok),
         gppAvailable: Boolean(data?.gpp_available),
-        gppVersion: String(data?.version || data?.gpp_version || ''),
-        gppPath: String(data?.path || data?.gpp_path || ''),
-        guide: String(data?.guide || ''),
+        gppVersion: String(data?.gcc_version || data?.version || data?.gpp_version || ''),
+        gppPath: String(data?.gpp_path || data?.path || ''),
+        guide: String(data?.gpp_guide || data?.guide || ''),
+        dataDir: String(data?.data_dir || ''),
+        bankCount: Number(data?.bank_count ?? 0),
+        localCount: Number(data?.local_count ?? 0),
+        cacheMb: Number(data?.cache_mb ?? 0),
+        maxCacheMb: Number(data?.max_cache_mb ?? 200),
+        serveWeb: Boolean(data?.serve_web),
       };
     } finally {
       clearTimeout(timer);
@@ -756,3 +768,132 @@ export async function executeSubtaskJudge(
     clearTimeout(timer);
   }
 }
+
+function getBridgeOrigin(config?: RemoteRunnerConfig): string {
+  const raw = (config?.endpointUrl || '').trim() || 'http://127.0.0.1:8787';
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return 'http://127.0.0.1:8787';
+  }
+}
+
+async function bridgeJson<T = Record<string, unknown>>(
+  config: RemoteRunnerConfig | undefined,
+  path: string,
+  method: 'GET' | 'POST' = 'GET',
+  body?: unknown,
+  timeoutMs = 15000
+): Promise<T> {
+  const origin = getBridgeOrigin(config);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${origin}${path}`, {
+      method,
+      headers: method === 'POST' ? { 'Content-Type': 'application/json' } : undefined,
+      body: method === 'POST' ? JSON.stringify(body ?? {}) : undefined,
+      signal: controller.signal,
+    });
+    return (await res.json()) as T;
+  } catch (err: unknown) {
+    const isAbort = err instanceof Error && err.name === 'AbortError';
+    return {
+      ok: false,
+      error: isAbort
+        ? 'Quá thời gian chờ Local Bridge.'
+        : 'Chưa kết nối được Local Bridge (127.0.0.1:8787). Hãy mở tools/start_judge.bat.',
+    } as T;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export const fetchBridgeBankStatus = (config?: RemoteRunnerConfig) =>
+  bridgeJson<{ ok: boolean; bankIds?: string[]; localIds?: string[]; bankCount?: number; localCount?: number }>(
+    config,
+    '/bank/status',
+    'GET',
+    undefined,
+    4000
+  );
+
+export const fetchBridgeProblemPack = (config: RemoteRunnerConfig | undefined, problemId: string) =>
+  bridgeJson<Record<string, unknown>>(
+    config,
+    `/bank/problem/${encodeURIComponent(problemId)}`,
+    'GET',
+    undefined,
+    6000
+  );
+
+export const saveBridgeProblemPack = (
+  config: RemoteRunnerConfig | undefined,
+  payload: { problemId: string; genCode?: string; bruteCode?: string; checkerCode?: string; meta?: Record<string, unknown> }
+) => bridgeJson<{ ok: boolean; savedDir?: string; error?: string }>(config, '/bank/save', 'POST', payload, 10000);
+
+export const pickLocalCppFile = (config?: RemoteRunnerConfig) =>
+  bridgeJson<{ ok: boolean; cancelled?: boolean; path?: string; error?: string }>(
+    config,
+    '/dialog/pick-cpp',
+    'POST',
+    {},
+    120000
+  );
+
+export const startBridgeWatch = (config: RemoteRunnerConfig | undefined, payload: Record<string, unknown>) =>
+  bridgeJson<{ ok: boolean; active?: boolean; filePath?: string; error?: string }>(
+    config,
+    '/watch/start',
+    'POST',
+    payload,
+    6000
+  );
+
+export const stopBridgeWatch = (config?: RemoteRunnerConfig) =>
+  bridgeJson<{ ok: boolean; active?: boolean }>(config, '/watch/stop', 'POST', {}, 5000);
+
+export const fetchBridgeWatchStatus = (config?: RemoteRunnerConfig) =>
+  bridgeJson<{ ok: boolean; active?: boolean; filePath?: string; revision?: number; lastReport?: Record<string, unknown> | null; lastError?: string }>(
+    config,
+    '/watch/status',
+    'GET',
+    undefined,
+    4000
+  );
+
+export const runStandaloneJudge = (config: RemoteRunnerConfig | undefined, payload: Record<string, unknown>) =>
+  bridgeJson<Record<string, unknown>>(config, '/judge', 'POST', payload, 90000);
+
+export const replayBridgeSeed = (config: RemoteRunnerConfig | undefined, payload: Record<string, unknown>) =>
+  bridgeJson<Record<string, unknown>>(config, '/replay-seed', 'POST', payload, 30000);
+
+export const exportBridgeThemis = (config: RemoteRunnerConfig | undefined, payload: Record<string, unknown>) =>
+  bridgeJson<{ ok: boolean; exportPath?: string; testCount?: number; sizeBytes?: number; error?: string }>(
+    config,
+    '/export/themis',
+    'POST',
+    payload,
+    60000
+  );
+
+export const openLocalDataFile = (config: RemoteRunnerConfig | undefined, path: string) =>
+  bridgeJson<{ ok: boolean; opened?: string; error?: string }>(config, '/open-file', 'POST', { path }, 5000);
+
+export const fetchBridgeStorage = (config?: RemoteRunnerConfig) =>
+  bridgeJson<{ ok: boolean; dataDir?: string; cacheMb?: number; maxCacheMb?: number; totalMb?: number }>(
+    config,
+    '/storage/status',
+    'GET',
+    undefined,
+    4000
+  );
+
+export const clearBridgeCache = (config?: RemoteRunnerConfig) =>
+  bridgeJson<{ ok: boolean; storage?: { cacheMb?: number; maxCacheMb?: number; totalMb?: number } }>(
+    config,
+    '/cache/clear',
+    'POST',
+    {},
+    10000
+  );

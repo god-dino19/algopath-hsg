@@ -1,0 +1,31 @@
+{
+  "problemId": "dtqg_quangninh2025_b4",
+  "track": "graph_dfs",
+  "ioMode": "freopen",
+  "inputFile": "cpo.inp",
+  "outputFile": "cpo.out",
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N <= 50)",
+      "points": 50,
+      "boundN": 50,
+      "testCount": 5,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N <= 1e5)",
+      "points": 50,
+      "boundN": 100000,
+      "testCount": 2,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 1,
+  "notes": "Smallest vertex whose removal destroys all cycles (or -1).",
+  "verifiedAt": "2026-12-20"
+}

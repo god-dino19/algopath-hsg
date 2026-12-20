@@ -8,12 +8,15 @@ import {
   fetchProblemTags,
 } from '../utils/cpproClient';
 import {
+  fetchBridgeBankStatus,
   loadCpproMasteryMap,
   loadCpproNotesMap,
+  loadRunnerConfig,
   masteryMapToLegacySolvedMap,
   saveCpproMasteryMap,
   saveCpproNotesMap,
 } from '../utils/mastery';
+import { fetchJudgeSpecsIndex } from '../utils/judgeSpecsClient';
 
 /**
  * Manages lazy-loaded CPPro exam archive state, in-memory caching, AbortController cancellation,
@@ -30,7 +33,10 @@ export function useCpproArchive({ active = true } = {}) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'unlearned' | 'review' | 'mastered'
   const [archetypeFilter, setArchetypeFilter] = useState('all');
+  const [bankFilter, setBankFilter] = useState('all'); // 'all' | 'bank' | 'local' | 'samples'
   const [problemTagsMap, setProblemTagsMap] = useState(null);
+  const [judgeSpecsIndex, setJudgeSpecsIndex] = useState(null);
+  const [localBankIds, setLocalBankIds] = useState([]);
 
   const [masteryMap, setMasteryMap] = useState(() => loadCpproMasteryMap(loadSolvedMap()));
   const [notesMap, setNotesMap] = useState(() => loadCpproNotesMap());
@@ -119,10 +125,12 @@ export function useCpproArchive({ active = true } = {}) {
     setCatalogState('loading');
     setCatalogError('');
     try {
-      const [cats, exams, tagsRes] = await Promise.all([
+      const [cats, exams, tagsRes, specsIdx, bridgeBank] = await Promise.all([
         fetchCategories({ signal }),
         fetchCatalog({ signal }),
         fetchProblemTags({ signal }).catch(() => ({ status: 'not_found', data: null })),
+        fetchJudgeSpecsIndex().catch(() => null),
+        fetchBridgeBankStatus(loadRunnerConfig()).catch(() => ({ ok: false })),
       ]);
       if (signal?.aborted) return;
       catalogLoadedRef.current = true;
@@ -130,6 +138,12 @@ export function useCpproArchive({ active = true } = {}) {
       setCatalog(exams);
       if (tagsRes?.status === 'ok' && tagsRes.data && typeof tagsRes.data === 'object') {
         setProblemTagsMap(tagsRes.data);
+      }
+      if (specsIdx && typeof specsIdx === 'object') {
+        setJudgeSpecsIndex(specsIdx);
+      }
+      if (bridgeBank?.ok && Array.isArray(bridgeBank.localIds)) {
+        setLocalBankIds(bridgeBank.localIds);
       }
       setCatalogState('ready');
     } catch (err) {
@@ -368,6 +382,10 @@ export function useCpproArchive({ active = true } = {}) {
     setStatusFilter,
     archetypeFilter,
     setArchetypeFilter,
+    bankFilter,
+    setBankFilter,
+    judgeSpecsIndex,
+    localBankIds,
     problemTagsMap,
     availableArchetypes,
 

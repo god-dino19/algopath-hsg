@@ -1,0 +1,31 @@
+{
+  "problemId": "ts10_danang2025_bai1",
+  "track": "implementation",
+  "ioMode": "freopen",
+  "inputFile": "TINHIEU.INP",
+  "outputFile": "TINHIEU.OUT",
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N <= 200)",
+      "points": 40,
+      "boundN": 200,
+      "testCount": 6,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N <= 3e5)",
+      "points": 60,
+      "boundN": 300000,
+      "testCount": 3,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 1,
+  "notes": "Alternating L->R and R->L triple deletion simulation.",
+  "verifiedAt": "2026-12-20"
+}

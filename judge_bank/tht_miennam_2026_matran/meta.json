@@ -1,0 +1,39 @@
+{
+  "problemId": "tht_miennam_2026_matran",
+  "track": "implementation",
+  "ioMode": "stdio",
+  "inputFile": null,
+  "outputFile": null,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N, K <= 1000)",
+      "points": 30,
+      "boundN": 100,
+      "testCount": 5,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (K = 1, N <= 1e9)",
+      "points": 30,
+      "boundN": 1000000000,
+      "testCount": 4,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub3",
+      "name": "Subtask 3 (N <= 1e9, K <= 1000)",
+      "points": 40,
+      "boundN": 1000000000,
+      "testCount": 4,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 1,
+  "notes": "Concentric layer cycling 1..K..1; row x + col y - (x,y).",
+  "verifiedAt": "2026-12-20"
+}

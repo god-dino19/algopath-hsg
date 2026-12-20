@@ -1,0 +1,31 @@
+{
+  "problemId": "ts10_quangngai2026_bai4",
+  "track": "binary_search",
+  "ioMode": "stdio",
+  "inputFile": null,
+  "outputFile": null,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (M, P <= 500)",
+      "points": 40,
+      "boundN": 500,
+      "testCount": 6,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (M, P <= 1e5)",
+      "points": 60,
+      "boundN": 100000,
+      "testCount": 3,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 2,
+  "notes": "Count intervals [l_i, r_i] containing no station x_j (sort + lower_bound).",
+  "verifiedAt": "2026-12-20"
+}

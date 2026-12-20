@@ -18,6 +18,12 @@ dist-ssr
 *.bak
 .cache/
 .local_judge_cache/
+local_tests_cache/
+tmp_run/
+local_tests/
+*.inp
+*.out
+*.exe
 __pycache__/
 *.pyc
 Thumbs.db

@@ -1,0 +1,31 @@
+{
+  "problemId": "ts10_quangninh2026_bai1",
+  "track": "strings",
+  "ioMode": "freopen",
+  "inputFile": "enco.inp",
+  "outputFile": "enco.out",
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N <= 1000)",
+      "points": 80,
+      "boundN": 1000,
+      "testCount": 6,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N <= 1e5)",
+      "points": 20,
+      "boundN": 100000,
+      "testCount": 3,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 2,
+  "notes": "Run-Length Encoding of lowercase string (omit count when count == 1).",
+  "verifiedAt": "2026-12-20"
+}

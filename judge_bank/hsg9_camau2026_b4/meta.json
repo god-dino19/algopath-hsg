@@ -1,0 +1,31 @@
+{
+  "problemId": "hsg9_camau2026_b4",
+  "track": "grid_matrix",
+  "ioMode": "freopen",
+  "inputFile": "MATRAN.INP",
+  "outputFile": "MATRAN.OUT",
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N <= 20)",
+      "points": 50,
+      "boundN": 20,
+      "testCount": 5,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N <= 40)",
+      "points": 50,
+      "boundN": 40,
+      "testCount": 5,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 2,
+  "notes": "Mark cells 1..n^2 having <= k divisors with '*' else '.'.",
+  "verifiedAt": "2026-12-20"
+}

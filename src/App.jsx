@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Minimize2, Moon, Sun } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronRight, Download, Minimize2, Moon, Sun, Upload } from 'lucide-react';
 import ArchetypesView from './components/ArchetypesView';
 import CurriculumView from './components/CurriculumView';
 import DashboardView from './components/DashboardView';
@@ -15,6 +15,7 @@ import { ALL_LESSONS, getLessonById } from './data/curriculum';
 import { useCpproArchive } from './hooks/useCpproArchive';
 import { useProgress } from './hooks/useProgress';
 import { useStudyExtras } from './hooks/useStudyExtras';
+import { COACH_HISTORY_STORAGE_KEY, loadCoachHistory } from './utils/judgeCoach';
 import { loadRunnerConfig, saveRunnerConfig } from './utils/mastery';
 import { WORKSPACE_NAV_META } from './utils/uiHelpers';
 
@@ -156,10 +157,13 @@ export default function App() {
     [cpproArchive]
   );
 
-  // Unified v3 backup across all isolated localStorage stores (backwards compatible with v1 & v2)
+  const quickImportRef = useRef(null);
+  const [backupToast, setBackupToast] = useState('');
+
+  // Unified v4 backup across all isolated localStorage stores (backwards compatible with v1..v3)
   const handleExportAll = useCallback(() => {
     const payload = {
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
       progressMap: progress.progressMap,
       notesMap: progress.notesMap,
@@ -173,6 +177,7 @@ export default function App() {
       practiceSolvedMap: studyExtras.practiceSolvedMap,
       passedQuizzes: studyExtras.passedQuizzes,
       checkedChecklist: studyExtras.checkedChecklist,
+      judgeCoachHistory: loadCoachHistory(),
       runnerConfig: loadRunnerConfig(),
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -182,15 +187,28 @@ export default function App() {
     a.download = `algopath-hsg-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
+    setBackupToast('Đã xuất bản sao lưu .json!');
+    setTimeout(() => setBackupToast(''), 2500);
   }, [progress, cpproArchive.solvedMap, cpproArchive.masteryMap, cpproArchive.notesMap, studyExtras]);
 
   const handleImportAll = useCallback(
-    async (file) => {
+    async (file, mode = 'merge') => {
       if (!file) return false;
       try {
         const text = await file.text();
         const parsed = JSON.parse(text);
-        if (!parsed || typeof parsed !== 'object') return false;
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+        const hasKnownKey =
+          'progressMap' in parsed ||
+          'cpproSolvedMap' in parsed ||
+          'cpproMasteryMap' in parsed ||
+          'judgeCoachHistory' in parsed;
+        if (!hasKnownKey) return false;
+
+        if (mode === 'replace') {
+          progress.resetData();
+          studyExtras.resetAllExtras();
+        }
 
         const ok = await progress.importData(
           new File([text], file.name || 'backup.json', { type: 'application/json' })
@@ -198,10 +216,15 @@ export default function App() {
         if (!ok) return false;
 
         if (parsed.cpproSolvedMap && typeof parsed.cpproSolvedMap === 'object') {
-          cpproArchive.replaceSolvedMap(parsed.cpproSolvedMap);
+          if (mode === 'replace') {
+            cpproArchive.replaceSolvedMap(parsed.cpproSolvedMap);
+          } else {
+            cpproArchive.replaceSolvedMap({ ...cpproArchive.solvedMap, ...parsed.cpproSolvedMap });
+          }
         }
         if (parsed.cpproMasteryMap && typeof parsed.cpproMasteryMap === 'object') {
-          for (const [slug, st] of Object.entries(parsed.cpproMasteryMap)) {
+          for (const [slug, val] of Object.entries(parsed.cpproMasteryMap)) {
+            const st = typeof val === 'string' ? val : val?.status;
             if (st === 'mastered' || st === 'review' || st === 'unlearned') {
               cpproArchive.setProblemMastery(slug, st);
             }
@@ -214,6 +237,17 @@ export default function App() {
             }
           }
         }
+        if (parsed.judgeCoachHistory && typeof parsed.judgeCoachHistory === 'object') {
+          try {
+            const mergedCoach =
+              mode === 'replace'
+                ? parsed.judgeCoachHistory
+                : { ...loadCoachHistory(), ...parsed.judgeCoachHistory };
+            window.localStorage.setItem(COACH_HISTORY_STORAGE_KEY, JSON.stringify(mergedCoach));
+          } catch {
+            // ignore quota
+          }
+        }
         if (parsed.runnerConfig && typeof parsed.runnerConfig === 'object') {
           saveRunnerConfig(parsed.runnerConfig);
         }
@@ -222,6 +256,8 @@ export default function App() {
           passedQuizzes: parsed.passedQuizzes,
           checkedChecklist: parsed.checkedChecklist,
         });
+        setBackupToast(mode === 'replace' ? 'Đã khôi phục (ghi đè) tiến độ!' : 'Đã gộp tiến độ từ tệp sao lưu!');
+        setTimeout(() => setBackupToast(''), 2800);
         return true;
       } catch {
         return false;
@@ -331,7 +367,48 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
+            {backupToast && (
+              <span className="hidden rounded-md bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700 sm:inline-block dark:bg-emerald-950/40 dark:text-emerald-300">
+                {backupToast}
+              </span>
+            )}
+            <button
+              type="button"
+              data-testid="quick-export-backup"
+              onClick={handleExportAll}
+              title="Sao lưu nhanh tiến độ học tập (.json)"
+              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#C9D1D9] dark:hover:bg-[#21262D]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Sao lưu</span>
+            </button>
+            <button
+              type="button"
+              data-testid="quick-import-backup"
+              onClick={() => quickImportRef.current?.click()}
+              title="Khôi phục nhanh tiến độ từ tệp .json"
+              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#C9D1D9] dark:hover:bg-[#21262D]"
+            >
+              <Upload className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Khôi phục</span>
+            </button>
+            <input
+              ref={quickImportRef}
+              type="file"
+              accept="application/json"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const ok = await handleImportAll(file, 'merge');
+                if (!ok) {
+                  setBackupToast('Tệp JSON sao lưu không hợp lệ.');
+                  setTimeout(() => setBackupToast(''), 2500);
+                }
+                e.target.value = '';
+              }}
+              className="hidden"
+            />
             {effectiveFocusMode && (
               <>
                 <button

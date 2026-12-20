@@ -1,0 +1,31 @@
+{
+  "problemId": "hsg9_nghean2026_b1",
+  "track": "number_theory",
+  "ioMode": "freopen",
+  "inputFile": "TICHSO.INP",
+  "outputFile": "TICHSO.OUT",
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N <= 1000)",
+      "points": 80,
+      "boundN": 1000,
+      "testCount": 6,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N <= 1e6)",
+      "points": 20,
+      "boundN": 1000000,
+      "testCount": 4,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 2,
+  "notes": "Count semiprimes p*q <= n with distinct primes p < q.",
+  "verifiedAt": "2026-12-20"
+}

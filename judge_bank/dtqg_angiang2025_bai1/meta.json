@@ -1,0 +1,31 @@
+{
+  "problemId": "dtqg_angiang2025_bai1",
+  "track": "segment_tree",
+  "ioMode": "stdio",
+  "inputFile": null,
+  "outputFile": null,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N <= 100, Q = 1)",
+      "points": 30,
+      "boundN": 100,
+      "testCount": 6,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N <= 3e5, Q <= 1e5)",
+      "points": 70,
+      "boundN": 200000,
+      "testCount": 3,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 2,
+  "notes": "Segment Tree storing top-3 max & top-3 min for max a_i * a_j * a_k in [l, r].",
+  "verifiedAt": "2026-12-20"
+}

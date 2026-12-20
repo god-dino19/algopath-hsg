@@ -1,0 +1,31 @@
+{
+  "problemId": "dtqg_hungyen2025_b3",
+  "track": "graph_bfs",
+  "ioMode": "stdio",
+  "inputFile": null,
+  "outputFile": null,
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N, M <= 15)",
+      "points": 50,
+      "boundN": 15,
+      "testCount": 5,
+      "timeLimitMs": 2000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N, M <= 1000)",
+      "points": 50,
+      "boundN": 500,
+      "testCount": 2,
+      "timeLimitMs": 2000
+    }
+  ],
+  "maxBruteSubtask": 1,
+  "notes": "Grid shortest path with 4-neighbor moves + same-color teleport (multi-source BFS per color).",
+  "verifiedAt": "2026-12-20"
+}

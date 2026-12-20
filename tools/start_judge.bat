@@ -1,26 +1,21 @@
 @echo off
 chcp 65001 >nul
-title AlgoPath HSG - Local Companion Judge (127.0.0.1:8787)
+title AlgoPath HSG - Local C++17 Judge Bridge (127.0.0.1:8787)
 cd /d "%~dp0\.."
 
-echo.
-echo ============================================================
-echo   AlgoPath HSG - 1-Click Local Companion Judge Bridge
-echo ============================================================
-echo   Mo trang web: https://algopath-hsg.vercel.app
-echo   (Co the tao Shortcut file nay ra Desktop de dung hang ngay)
-echo ============================================================
-echo.
+set EXTRA_ARGS=
+if /I "%~1"=="--offline" set EXTRA_ARGS=--serve-web
+if /I "%~1"=="--serve-web" set EXTRA_ARGS=--serve-web
 
 where python >nul 2>&1
 if %errorlevel%==0 (
-    python "tools\local_judge.py" --serve --port 8787
+    python "tools\local_judge.py" --serve --port 8787 %EXTRA_ARGS%
     goto :end
 )
 
 where py >nul 2>&1
 if %errorlevel%==0 (
-    py -3 "tools\local_judge.py" --serve --port 8787
+    py -3 "tools\local_judge.py" --serve --port 8787 %EXTRA_ARGS%
     goto :end
 )
 

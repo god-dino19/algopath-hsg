@@ -23,6 +23,7 @@ export default function SettingsView({ onExport, onImport, onReset }) {
   const fileRef = useRef(null);
   const [message, setMessage] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [importMode, setImportMode] = useState('merge'); // 'merge' | 'replace'
 
   // Remote C++17 Runner Config state
   const [runnerConfig, setRunnerConfig] = useState(() => loadRunnerConfig());
@@ -33,8 +34,14 @@ export default function SettingsView({ onExport, onImport, onReset }) {
   const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const ok = await onImport?.(file);
-    setMessage(ok ? 'Đã khôi phục dữ liệu thành công.' : 'Tệp JSON không hợp lệ.');
+    const ok = await onImport?.(file, importMode);
+    setMessage(
+      ok
+        ? importMode === 'replace'
+          ? 'Đã khôi phục (ghi đè) dữ liệu thành công.'
+          : 'Đã gộp dữ liệu sao lưu vào tiến độ hiện tại.'
+        : 'Tệp JSON không hợp lệ hoặc sai định dạng.'
+    );
     e.target.value = '';
   };
 
@@ -151,7 +158,7 @@ export default function SettingsView({ onExport, onImport, onReset }) {
           </div>
           <div>
             2. Mở thẳng <code>https://algopath-hsg.vercel.app</code> trên Chrome / Edge / Cốc Cốc — Local Bridge đã bật sẵn CORS +{' '}
-            <code>Access-Control-Allow-Private-Network: true</code> và lưu cache test trên ổ cứng (<code>.local_judge_cache/</code>).
+            <code>Access-Control-Allow-Private-Network: true</code>, lưu dữ liệu siêu nhẹ tại <code>C:\CP_Data\</code> (chỉ lưu seed + tự giới hạn 200 MB). Khi mất mạng, chạy <code>tools\start_judge.bat --offline</code> và mở <code>http://127.0.0.1:8787/app/</code>.
           </div>
         </div>
 
@@ -320,6 +327,16 @@ export default function SettingsView({ onExport, onImport, onReset }) {
             <Download className="h-4 w-4" />
             <span>Xuất bản sao lưu JSON</span>
           </button>
+
+          <select
+            aria-label="Chế độ nhập sao lưu"
+            value={importMode}
+            onChange={(e) => setImportMode(e.target.value)}
+            className="min-h-[42px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 dark:border-[#30363D] dark:bg-[#0D1117] dark:text-[#C9D1D9]"
+          >
+            <option value="merge">Gộp tiến độ (An toàn)</option>
+            <option value="replace">Ghi đè toàn bộ</option>
+          </select>
 
           <button
             type="button"

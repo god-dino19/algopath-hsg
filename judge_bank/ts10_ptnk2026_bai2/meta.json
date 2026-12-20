@@ -1,0 +1,31 @@
+{
+  "problemId": "ts10_ptnk2026_bai2",
+  "track": "prefix_sum",
+  "ioMode": "stdio",
+  "inputFile": null,
+  "outputFile": null,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N <= 300)",
+      "points": 25,
+      "boundN": 300,
+      "testCount": 6,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N <= 3e5)",
+      "points": 75,
+      "boundN": 300000,
+      "testCount": 3,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 2,
+  "notes": "Count [l, r] where sum(a[l..r])/(r-l+1) = l+r <=> sum(a_i - 2i) = 0.",
+  "verifiedAt": "2026-12-20"
+}

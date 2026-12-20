@@ -1,0 +1,31 @@
+{
+  "problemId": "hsg12_vinhlong2026_b1",
+  "track": "sorting_greedy",
+  "ioMode": "freopen",
+  "inputFile": "B1XT.INP",
+  "outputFile": "B1XT.OUT",
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checkerMode": "token",
+  "subtasks": [
+    {
+      "id": "sub1",
+      "name": "Subtask 1 (N <= 100)",
+      "points": 50,
+      "boundN": 100,
+      "testCount": 6,
+      "timeLimitMs": 1000
+    },
+    {
+      "id": "sub2",
+      "name": "Subtask 2 (N <= 5e4)",
+      "points": 50,
+      "boundN": 50000,
+      "testCount": 3,
+      "timeLimitMs": 1000
+    }
+  ],
+  "maxBruteSubtask": 2,
+  "notes": "Largest number formed by concatenating N digit cards (sort x+y > y+x).",
+  "verifiedAt": "2026-12-20"
+}

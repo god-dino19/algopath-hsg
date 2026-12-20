@@ -81,6 +81,10 @@ export default function ExamArchiveView({
     setStatusFilter,
     archetypeFilter,
     setArchetypeFilter,
+    bankFilter,
+    setBankFilter,
+    judgeSpecsIndex,
+    localBankIds,
     availableArchetypes,
     problemTagsMap,
 
@@ -106,9 +110,34 @@ export default function ExamArchiveView({
     problemError,
     problemDetail,
     selectProblem,
+    openStandaloneProblem,
     closeProblemReader,
     retryProblem,
   } = archive;
+
+  const localBankSet = useMemo(() => new Set(localBankIds || []), [localBankIds]);
+  const bankProblemsList = useMemo(() => {
+    const map = judgeSpecsIndex?.problems || {};
+    return Object.entries(map)
+      .filter(([slug, info]) => {
+        if (bankFilter === 'bank') return Boolean(info?.bank);
+        if (bankFilter === 'local') return localBankSet.has(slug);
+        if (bankFilter === 'samples') return Number(info?.sc || 0) > 0;
+        return false;
+      })
+      .map(([slug, info]) => ({ slug, ...info }))
+      .sort((a, b) => a.slug.localeCompare(b.slug));
+  }, [judgeSpecsIndex, bankFilter, localBankSet]);
+
+  const bankCountTotal = useMemo(() => {
+    const map = judgeSpecsIndex?.problems || {};
+    return Object.values(map).filter((info) => Boolean(info?.bank)).length;
+  }, [judgeSpecsIndex]);
+
+  const samplesCountTotal = useMemo(() => {
+    const map = judgeSpecsIndex?.problems || {};
+    return Object.values(map).filter((info) => Number(info?.sc || 0) > 0).length;
+  }, [judgeSpecsIndex]);
 
   const currentProblemIndex = useMemo(() => {
     if (!selectedProblemSlug) return -1;
@@ -125,9 +154,15 @@ export default function ExamArchiveView({
         const tags = problemTagsMap[p.public_slug]?.archetypes || [];
         if (!tags.includes(archetypeFilter)) return false;
       }
+      if (bankFilter && bankFilter !== 'all') {
+        const info = judgeSpecsIndex?.problems?.[p.public_slug];
+        if (bankFilter === 'bank' && !info?.bank) return false;
+        if (bankFilter === 'local' && !localBankSet.has(p.public_slug)) return false;
+        if (bankFilter === 'samples' && !(Number(info?.sc || 0) > 0)) return false;
+      }
       return true;
     });
-  }, [examProblems, statusFilter, masteryMap, archetypeFilter, problemTagsMap]);
+  }, [examProblems, statusFilter, masteryMap, archetypeFilter, problemTagsMap, bankFilter, judgeSpecsIndex, localBankSet]);
 
   const selectedExamMeta = useMemo(
     () => (selectedExam ? getExamMetaSummary(selectedExam) : null),
@@ -150,7 +185,11 @@ export default function ExamArchiveView({
     Math.round((reviewCount / CPPRO_TOTAL_PROBLEMS) * 100)
   );
 
-  const mobileStep = selectedProblemSlug ? 'reader' : selectedExam ? 'problems' : 'exams';
+  const mobileStep = selectedProblemSlug
+    ? 'reader'
+    : selectedExam || bankFilter === 'bank' || bankFilter === 'local'
+      ? 'problems'
+      : 'exams';
   const isReaderExpanded = Boolean(selectedProblemSlug);
 
   const handleSelectExam = (exam) => {
@@ -325,6 +364,38 @@ export default function ExamArchiveView({
                 );
               })}
             </div>
+          </div>
+
+          {/* Bank / Standalone Judge Filter Pills */}
+          <div
+            role="group"
+            aria-label="Lọc theo kho bộ test độc lập"
+            data-testid="bank-filter-pills"
+            className="algo-scroll mt-2.5 flex items-center gap-2 overflow-x-auto pb-0.5"
+          >
+            {[
+              { id: 'all', label: 'Tất cả' },
+              { id: 'bank', label: `Có sẵn gen+brute (${bankCountTotal || 38})` },
+              { id: 'local', label: `Đã lưu trên máy (${localBankSet.size})` },
+              { id: 'samples', label: `Có Sample (${samplesCountTotal || 988})` },
+            ].map((opt) => {
+              const active = bankFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setBankFilter(opt.id)}
+                  className={`inline-flex min-h-[32px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
+                    active
+                      ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-600'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-[#30363D] dark:bg-[#0D1117] dark:text-[#C9D1D9] dark:hover:bg-[#161B22]'
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Category Filter Chips */}
@@ -696,6 +767,19 @@ export default function ExamArchiveView({
                                     · Chưa chắc chắn
                                   </span>
                                 )}
+                                {localBankSet.has(problem.public_slug) ? (
+                                  <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-[#58A6FF]">
+                                    Đã lưu
+                                  </span>
+                                ) : judgeSpecsIndex?.problems?.[problem.public_slug]?.bank ? (
+                                  <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                    gen+brute
+                                  </span>
+                                ) : Number(judgeSpecsIndex?.problems?.[problem.public_slug]?.sc || 0) > 0 ? (
+                                  <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">
+                                    Sample
+                                  </span>
+                                ) : null}
                               </div>
                               <div className="truncate text-sm font-semibold text-slate-800 group-hover:text-blue-700 sm:text-[15px] dark:text-[#C9D1D9] dark:group-hover:text-[#58A6FF]">
                                 {problem.title}
@@ -714,6 +798,61 @@ export default function ExamArchiveView({
                         </li>
                       );
                     })}
+                  </ul>
+                )}
+              </div>
+            ) : bankFilter === 'bank' || bankFilter === 'local' ? (
+              <div className="algo-card overflow-hidden">
+                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2 lg:hidden dark:border-[#30363D] dark:bg-[#0D1117]">
+                  <button
+                    type="button"
+                    onClick={() => setBankFilter('all')}
+                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200/70 dark:text-[#C9D1D9]"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span>Quay lại danh sách đề</span>
+                  </button>
+                </div>
+                <div className="border-b border-slate-200 px-5 py-4 dark:border-[#30363D]">
+                  <h2 className="text-base font-extrabold text-slate-900 dark:text-[#E6EDF3]">
+                    {bankFilter === 'bank'
+                      ? `Kho ${bankProblemsList.length} bài độc lập đã kiểm chứng (Sample + gen + brute)`
+                      : `Bài có bộ test tự lưu trong C:\\CP_Data\\local_tests (${bankProblemsList.length})`}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-[#8B949E]">
+                    Nhấp trực tiếp vào bài để mở Test Studio và chấm offline bằng g++ ngay lập tức.
+                  </p>
+                </div>
+                {bankProblemsList.length === 0 ? (
+                  <div className="px-6 py-10 text-center text-sm text-slate-500 dark:text-[#8B949E]">
+                    Chưa có bài nào trong nhóm lọc này.
+                  </div>
+                ) : (
+                  <ul className="divide-y divide-slate-200/80 dark:divide-[#30363D]">
+                    {bankProblemsList.map((item) => (
+                      <li key={item.slug}>
+                        <button
+                          type="button"
+                          onClick={() => openStandaloneProblem?.(item.slug)}
+                          className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-slate-50 dark:hover:bg-[#0D1117]/60"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono text-xs font-bold text-slate-900 dark:text-[#E6EDF3]">
+                                {item.slug}
+                              </span>
+                              <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                {item.arch || 'verified'}
+                              </span>
+                              <span className="font-mono text-[11px] text-slate-500 dark:text-[#8B949E]">
+                                {item.io === 'freopen' ? 'Themis freopen' : 'stdio'} · {item.sc || 0} sample
+                              </span>
+                            </div>
+                          </div>
+                          <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+                        </button>
+                      </li>
+                    ))}
                   </ul>
                 )}
               </div>
