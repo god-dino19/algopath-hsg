@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, ChevronRight, Circle, Clock } from 'lucide-react';
-import { ALL_LESSONS, STAGES } from '../data/curriculum';
+import { ALL_LESSONS, EXAM_SCOPES, STAGES } from '../data/curriculum';
 
 const STATUS_FILTERS = [
   { id: 'all', label: 'Tất cả' },
@@ -16,6 +16,12 @@ export default function CurriculumView({
   onOpenLesson,
 }) {
   const [statusFilter, setStatusFilter] = useState('all');
+  const [scopeFilter, setScopeFilter] = useState('all');
+
+  const activeScopeSet = useMemo(() => {
+    const found = EXAM_SCOPES.find((sc) => sc.id === scopeFilter);
+    return found?.lessonIds ? new Set(found.lessonIds) : null;
+  }, [scopeFilter]);
 
   const stats = useMemo(() => {
     let completed = 0;
@@ -41,16 +47,20 @@ export default function CurriculumView({
         ? STAGES
         : STAGES.filter((s) => Number(s.id) === Number(selectedStage));
 
-    if (statusFilter === 'all') return base;
+    if (statusFilter === 'all' && !activeScopeSet) return base;
     return base
       .map((stage) => ({
         ...stage,
-        lessons: stage.lessons.filter(
-          (l) => (progressMap[l.id] || 'not_started') === statusFilter
-        ),
+        lessons: stage.lessons.filter((l) => {
+          if (activeScopeSet && !activeScopeSet.has(l.id)) return false;
+          if (statusFilter !== 'all' && (progressMap[l.id] || 'not_started') !== statusFilter) {
+            return false;
+          }
+          return true;
+        }),
       }))
       .filter((stage) => stage.lessons.length > 0);
-  }, [selectedStage, statusFilter, progressMap]);
+  }, [selectedStage, statusFilter, activeScopeSet, progressMap]);
 
   return (
     <div className="space-y-5">
@@ -125,6 +135,7 @@ export default function CurriculumView({
           <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-10 md:grid-cols-13">
             {ALL_LESSONS.map((lesson) => {
               const status = progressMap[lesson.id] || 'not_started';
+              const dimmed = activeScopeSet && !activeScopeSet.has(lesson.id);
               return (
                 <button
                   key={lesson.id}
@@ -132,6 +143,8 @@ export default function CurriculumView({
                   onClick={() => onOpenLesson(lesson.id)}
                   title={`${lesson.id}: ${lesson.title}`}
                   className={`flex h-9 cursor-pointer items-center justify-center rounded-md border font-mono text-[11px] font-semibold tabular-nums transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 sm:h-8 dark:focus-visible:outline-blue-400 ${
+                    dimmed ? 'opacity-30 hover:opacity-80' : ''
+                  } ${
                     status === 'completed'
                       ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500 dark:text-[#0D1117]'
                       : status === 'in_progress'
@@ -146,8 +159,48 @@ export default function CurriculumView({
           </div>
         </div>
 
+        {/* Exam Scope Tags */}
+        <div
+          role="group"
+          aria-label="Lọc theo phạm vi thi"
+          className="mt-4 flex flex-wrap items-center gap-1.5"
+        >
+          <span className="mr-1 font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-[#8B949E]">
+            Phạm vi thi:
+          </span>
+          {EXAM_SCOPES.map((sc) => {
+            const active = scopeFilter === sc.id;
+            const total = sc.lessonIds ? sc.lessonIds.length : ALL_LESSONS.length;
+            const done = sc.lessonIds
+              ? sc.lessonIds.filter((id) => progressMap[id] === 'completed').length
+              : stats.completed;
+            return (
+              <button
+                key={sc.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setScopeFilter(sc.id)}
+                className={`inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  active
+                    ? sc.id === 'cum-01'
+                      ? 'border-violet-600 bg-violet-600 text-white dark:border-violet-500 dark:bg-violet-500 dark:text-[#0D1117]'
+                      : sc.id === 'cap-truong'
+                        ? 'border-cyan-600 bg-cyan-600 text-white dark:border-cyan-500 dark:bg-cyan-500 dark:text-[#0D1117]'
+                        : 'border-slate-800 bg-slate-800 text-white dark:border-[#E6EDF3] dark:bg-[#E6EDF3] dark:text-[#0D1117]'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-[#30363D] dark:bg-[#161B22] dark:text-[#8B949E] dark:hover:bg-[#21262D]'
+                }`}
+              >
+                <span>{sc.label}</span>
+                <span className="font-mono text-[11px] opacity-80 tabular-nums">
+                  {sc.lessonIds ? `${done}/${total}` : total}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Stage & Status Filters */}
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="group"
             aria-label="Lọc theo chặng lộ trình"
@@ -232,6 +285,7 @@ export default function CurriculumView({
             type="button"
             onClick={() => {
               setStatusFilter('all');
+              setScopeFilter('all');
               onSelectStage?.('all');
             }}
             className="mt-3 cursor-pointer rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-blue-600 hover:bg-slate-50 dark:border-[#30363D] dark:bg-[#161B22] dark:text-blue-400"

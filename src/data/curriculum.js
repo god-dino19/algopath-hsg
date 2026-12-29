@@ -22,7 +22,7 @@ export const STAGES = [
       { id: '1-1', title: 'Mảng 1 chiều tĩnh toàn cục, chỉ số 1-based & Thao tác min/max, chèn/xóa, xoay mảng' },
       { id: '1-2', title: 'Mảng 2 chiều (Ma trận), đường chéo & Kỹ thuật mảng hướng dx[], dy[] (4/8 hướng)' },
       { id: '1-3', title: 'Mảng đánh dấu tần suất (Counting Array), đếm phân phối & Giới hạn bộ nhớ' },
-      { id: '1-4', title: 'Xâu ký tự std::string (getline + cin.ignore(), ASCII, đối xứng, chuyển đổi số)' },
+      { id: '1-4', title: 'Xâu ký tự std::string (getline + cin.ignore(), ASCII, đối xứng, RLE & BigInt)' },
       { id: '1-5', title: 'Số học sơ cấp (Kiểm tra nguyên tố O(√N), ước số, thừa số, Euclid ƯCLN/BCNN)' },
       { id: '1-6', title: 'Đánh giá độ phức tạp Big-O, quy tắc 10^8 phép tính/giây & Ước lượng RAM tránh TLE/MLE' },
       { id: '1-7', title: 'Làm quen STL (vector, lỗi size() - 1, sort O(N log N) & Comparator chuẩn)' },
@@ -84,6 +84,32 @@ export const STAGES = [
       { id: '4-10', title: 'Toán nâng cao: Nguyên lý Bao hàm – Loại trừ (PIE), Nhân ma trận & Cơ sở XOR' },
       { id: '4-11', title: 'Kỹ thuật VOI: Chia căn (Sqrt Decomposition), Thuật toán Mo, Gộp nhỏ sang lớn & HLD' },
       { id: '4-12', title: 'Chuyên đề mở rộng VOI: Hình học 2D (Sweep Line, Bao lồi), Trò chơi Nim & Persistent IT' },
+    ],
+  },
+];
+
+export const EXAM_SCOPES = [
+  {
+    id: 'all',
+    label: 'Tất cả phạm vi',
+    lessonIds: null,
+  },
+  {
+    id: 'cap-truong',
+    label: 'Cấp Trường',
+    lessonIds: [
+      '0-1', '0-2', '0-3', '0-4', '0-5', '0-6', '0-7', '0-8',
+      '1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8',
+      '2-1', '2-2', '3-14',
+    ],
+  },
+  {
+    id: 'cum-01',
+    label: 'Cụm 01 (27/02)',
+    lessonIds: [
+      '0-3', '0-5', '0-6',
+      '1-1', '1-3', '1-4', '1-6', '1-7',
+      '2-2', '2-3', '2-5', '2-7',
     ],
   },
 ];
